@@ -23,27 +23,30 @@ export function buildWorld(scene, renderer) {
 
   // ground: asphalt ramp with tie-down markings, grass beyond
   const r = rng(21);
-  const ramp = canvasTex(2048, 2048, (g, w, h) => {
+  const maxA = renderer.capabilities.getMaxAnisotropy();
+  const ramp = canvasTex(1024, 1024, (g, w, h) => {
     g.fillStyle = '#5B5D5E'; g.fillRect(0, 0, w, h);
     const im = g.getImageData(0, 0, w, h); for (let i = 0; i < im.data.length; i += 4) { const n = (r() - 0.5) * 34 + (r() < 0.01 ? 30 : 0); im.data[i] += n; im.data[i + 1] += n; im.data[i + 2] += n * 0.95; } g.putImageData(im, 0, 0);
-    for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(20,20,20,${0.15 + r() * 0.2})`; g.lineWidth = 2 + r() * 3; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 140; y += (r() - 0.5) * 140; g.lineTo(x, y); } g.stroke(); }
-    for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(30,28,25,${0.05 + r() * 0.08})`; g.beginPath(); g.ellipse(r() * w, r() * h, 40 + r() * 120, 20 + r() * 60, r() * 3, 0, 7); g.fill(); }
-  }, { repeat: true });
+    for (let i = 0; i < 6; i++) { g.strokeStyle = `rgba(20,20,20,${0.12 + r() * 0.15})`; g.lineWidth = 2 + r() * 3; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 140; y += (r() - 0.5) * 140; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '210,205,195' : '25,25,25'},${0.12 + r() * 0.2})`; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 2.5, 0, 7); g.fill(); }
+  }, { repeat: true, aniso: maxA });
   const markings = canvasTex(2048, 2048, (g, w, h) => {
     // 60 m square; 1 m = 34.13 px. Plane parked nose east (+x), centered near x = -3.
     const m = w / 60, X = (x) => (x + 30) * m, Z = (z) => (z + 30) * m;
     g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(25,24,22,${0.04 + r() * 0.07})`; g.beginPath(); g.ellipse(r() * w, r() * h, 20 + r() * 110, 10 + r() * 50, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 30; i++) { g.strokeStyle = `rgba(18,18,18,${0.18 + r() * 0.2})`; g.lineWidth = 1.5 + r() * 2; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (r() - 0.5) * 90; y += (r() - 0.5) * 90; g.lineTo(x, y); } g.stroke(); }
     g.strokeStyle = 'rgba(242,190,40,.92)'; g.lineWidth = 0.15 * m;
     g.beginPath(); g.moveTo(X(-30), Z(-14)); g.lineTo(X(30), Z(-14)); g.stroke();
     g.beginPath(); g.moveTo(X(6), Z(-14)); g.quadraticCurveTo(X(6), Z(0), X(-4), Z(0)); g.stroke();
     g.fillStyle = 'rgba(245,245,240,.82)';
     for (const [x, z] of [[-3, 0], [-3, 13], [-3, -27]]) { for (const dz of [-1.27, 1.27]) { g.fillRect(X(x - 0.15), Z(z + dz - 1.2), 0.3 * m, 2.4 * m); } g.fillRect(X(x - 2.6), Z(z - 0.12), 0.24 * m * 6, 0.24 * m); }
     g.strokeStyle = 'rgba(245,245,240,.6)'; g.lineWidth = 0.12 * m; g.strokeRect(X(-9.5), Z(-6.3), 12.5 * m, 12.6 * m);
-  });
-  const rampMat = new THREE.MeshStandardMaterial({ map: ramp, roughness: 0.92, envMapIntensity: 0.6 }); ramp.repeat.set(1, 1);
+  }, { aniso: maxA });
+  const rampMat = new THREE.MeshStandardMaterial({ map: ramp, roughness: 0.92, envMapIntensity: 0.6 }); ramp.repeat.set(16, 16);
   const rampMesh = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), rampMat); rampMesh.rotation.x = -Math.PI / 2; rampMesh.receiveShadow = true; scene.add(rampMesh);
   const mk = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: markings, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 })); mk.rotation.x = -Math.PI / 2; mk.position.y = 0.002; mk.receiveShadow = true; scene.add(mk);
-  const grassTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6B8A45'; g.fillRect(0, 0, w, h); for (let i = 0; i < 20000; i++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(40,70,25,${r() * 0.25})` : `rgba(190,200,120,${r() * 0.15})`; g.fillRect(r() * w, r() * h, 2, 3); } }, { repeat: true });
+  const grassTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6B8A45'; g.fillRect(0, 0, w, h); for (let i = 0; i < 20000; i++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(40,70,25,${r() * 0.25})` : `rgba(190,200,120,${r() * 0.15})`; g.fillRect(r() * w, r() * h, 2, 3); } }, { repeat: true, aniso: maxA });
   grassTex.repeat.set(220, 220);
   const grass = new THREE.Mesh(new THREE.CircleGeometry(2200, 64), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1, envMapIntensity: 0.4 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.01; grass.receiveShadow = true; scene.add(grass);
 

@@ -3,17 +3,23 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildWorld } from './world.js';
 import { buildPlane, applyState } from './plane.js';
 import { Sounds } from './audio.js';
 import { ease, clamp, lerp, deg, inCut } from './util.js';
 
 const $ = (s) => document.querySelector(s);
-const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), toast: $('#toast'), fade: $('#fade'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow') };
+const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), fade: $('#fade'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow') };
 
 // ---------- renderer ----------
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+// Quality levels: Sharp renders above screen resolution (supersampling), Standard at screen resolution.
+const DPR = window.devicePixelRatio || 1;
+const LEVELS = [{ name: 'Sharp', pr: Math.min(2.6, DPR * 1.6) }, { name: 'Standard', pr: DPR }, { name: 'Fast', pr: Math.max(0.7, DPR * 0.75) }];
+let level = 0, levelLocked = false;
+try { const saved = localStorage.getItem('c172-quality'); if (saved !== null && LEVELS[+saved]) { level = +saved; levelLocked = true; } } catch {}
+let pixelRatio = LEVELS[level].pr;
 renderer.setPixelRatio(pixelRatio);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
@@ -21,6 +27,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 ui.stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.02, 6000); camera.rotation.order = 'YXZ';
+renderer.userData = { maxAniso: renderer.capabilities.getMaxAnisotropy() };
 const world = buildWorld(scene, renderer);
 const plane = buildPlane(scene.environment); scene.add(plane.group);
 const sounds = new Sounds();
@@ -39,6 +46,33 @@ const rig = { pos: new THREE.Vector3(-3.6, EYE, -1.6), yaw: 37 * deg, pitch: -6 
 const START = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
 function applyCamera(bob = 0) { camera.position.copy(rig.pos); camera.position.y += bob; camera.rotation.set(rig.pitch, -rig.yaw - Math.PI / 2, 0); }
 const fwd = () => new THREE.Vector3(Math.cos(rig.yaw), 0, Math.sin(rig.yaw));
+
+// Outside the airplane the camera orbits a point, like turning a model in your hands. Drag to go around, scroll to come closer.
+const orbit = new OrbitControls(camera, renderer.domElement);
+Object.assign(orbit, { enableDamping: true, dampingFactor: 0.085, rotateSpeed: 0.5, zoomSpeed: 0.8, panSpeed: 0.7, minDistance: 0.8, maxDistance: 26, minPolarAngle: 0.12, maxPolarAngle: 1.5, screenSpacePanning: false });
+orbit.zoomToCursor = true;
+const SPOTS = {
+  door: { pos: new THREE.Vector3(-3.6, 1.65, -1.6), target: new THREE.Vector3(-2.35, 1.45, -0.56) },
+  nose: { pos: new THREE.Vector3(2.9, 1.55, -2.9), target: new THREE.Vector3(-0.6, 1.15, 0) },
+  wing: { pos: new THREE.Vector3(-1.6, 1.6, -6.2), target: new THREE.Vector3(-2.6, 1.9, -3.6) },
+  tail: { pos: new THREE.Vector3(-11.2, 2.1, -3.8), target: new THREE.Vector3(-7.3, 1.5, 0) },
+  whole: { pos: new THREE.Vector3(3.2, 3.4, -8.6), target: new THREE.Vector3(-3.3, 1.1, 0) },
+};
+camera.position.copy(SPOTS.door.pos); orbit.target.copy(SPOTS.door.target); orbit.update();
+let glide = null;
+function glideTo(spot, then, dur = 1.4) {
+  if (anim) return; rig.mode = 'walk';
+  glide = { t: 0, dur, p0: camera.position.clone(), t0: orbit.target.clone(), p1: spot.pos.clone(), t1: spot.target.clone(), then };
+}
+function stepGlide(dt) {
+  if (!glide) return; glide.t += dt; const k = ease.inOut(clamp(glide.t / glide.dur, 0, 1));
+  // arc gently up and around instead of cutting straight through the airplane
+  const mid = new THREE.Vector3().lerpVectors(glide.p0, glide.p1, k); mid.y += Math.sin(Math.PI * k) * Math.min(2.2, glide.p0.distanceTo(glide.p1) * 0.18);
+  camera.position.copy(mid); orbit.target.lerpVectors(glide.t0, glide.t1, k);
+  if (k >= 1) { const g = glide; glide = null; g.then && g.then(); }
+}
+// camera pose -> rig (used when the climb-in takes over from the orbit)
+function rigFromCamera() { const d = new THREE.Vector3(); camera.getWorldDirection(d); rig.pos.copy(camera.position); rig.yaw = Math.atan2(d.z, d.x); rig.pitch = Math.asin(clamp(d.y, -1, 1)); }
 
 // The climb-in path: stand at the door, step onto the gear-leg step, lean through the doorway, turn to the panel, sit.
 const SEAT = { pos: new THREE.Vector3(-2.72, 1.8, -0.27), yaw: 0, pitch: -14 * deg };
@@ -61,20 +95,25 @@ function makePath(points, from) {
 }
 let slow = false;
 function startEntry({ replay = false } = {}) {
-  if (anim) return;
+  if (anim || glide) return;
   if (!doorIsOpen()) { nudge('handle'); return; }
+  if (!replay && walking()) {
+    rigFromCamera();
+    if (camera.position.distanceTo(ENTRY[0].pos) > 2.6 || camera.position.z > -0.9) { glideTo({ pos: ENTRY[0].pos, target: SPOTS.door.target }, () => { rigFromCamera(); rig.mode = 'walk'; startEntry(); }, 1.3); return; }
+  }
   hover(null); rig.mode = 'moving'; setHint('');
   const from = replay ? null : { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
   const path = makePath(ENTRY, from);
   const walk = path.lead ? path.curve.getLength() - makePath(ENTRY).length : 0;
-  anim = { ...path, t: 0, dur: (walk / 1.15 + 4.4) * (slow ? 2 : 1), kind: 'enter', steps: [0.3], stepDone: false,
+  ui.spots.hidden = true;
+  anim = { ...path, t: 0, dur: (walk / 1.6 + 4.4) * (slow ? 2 : 1), kind: 'enter', steps: [0.3], stepDone: false,
     onEnd: () => { rig.mode = 'seated'; rig.settle = 0; sounds.seat(); showSeated(); } };
 }
 function startExit() {
   if (anim) return; hover(null); rig.mode = 'moving'; ui.seatBar.hidden = true;
   const back = ENTRY.slice().reverse(); back[0] = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
   const path = makePath(back);
-  anim = { ...path, t: 0, dur: 3.4 * (slow ? 2 : 1), kind: 'exit', onEnd: () => { rig.mode = 'walk'; rig.pos.y = EYE; rig.yaw = 90 * deg; rig.fovTarget = 62; afterWalkState(); } };
+  anim = { ...path, t: 0, dur: 3.4 * (slow ? 2 : 1), kind: 'exit', onEnd: () => { rig.mode = 'walk'; rig.fovTarget = 62; camera.fov = 62; camera.updateProjectionMatrix(); camera.position.copy(rig.pos); orbit.target.copy(SPOTS.door.target); orbit.update(); afterWalkState(); } };
 }
 function replayEntry() {
   if (anim) return; ui.seatBar.hidden = true;
@@ -178,7 +217,7 @@ function pick(x, y) {
 function hover(it) {
   if (hovered === it) return; glow(hovered, false); hovered = it; glow(it, true);
   outline.selectedObjects = it ? [it.obj] : [];
-  renderer.domElement.style.cursor = it ? (it.drag ? 'grab' : 'pointer') : rig.mode === 'walk' ? 'crosshair' : 'default';
+  renderer.domElement.style.cursor = it ? (it.drag ? 'grab' : 'pointer') : rig.mode === 'walk' ? 'grab' : 'default';
   if (it) seenHover.add(it.id);
   updateTip();
 }
@@ -205,7 +244,7 @@ el.addEventListener('pointermove', (e) => {
   if (down) {
     const dx = e.clientX - down.lx, dy = e.clientY - down.ly; down.lx = e.clientX; down.ly = e.clientY; down.moved += Math.abs(dx) + Math.abs(dy);
     if (dragging && !dragging.press) { dragAccumY += dy; dragging.item.drag(dx, dy, false); }
-    else if (!dragging && !anim) { rig.yaw += dx * 0.0042 * (camera.fov / 62); rig.pitch = clamp(rig.pitch - dy * 0.0042 * (camera.fov / 62), -1.2, 1.1); clampLook(); }
+    else if (!dragging && !anim && !walking()) { rig.yaw += dx * 0.0042 * (camera.fov / 62); rig.pitch = clamp(rig.pitch - dy * 0.0042 * (camera.fov / 62), -1.2, 1.1); clampLook(); }
   } else pointer.dirty = { x: e.clientX, y: e.clientY };
   updateTip();
 });
@@ -215,16 +254,23 @@ const endPointer = (e) => {
   const wasClick = down.moved < 7;
   if (dragging?.press) dragging.item.press(false);
   if (wasClick && down.it && down.it.click && !dragging?.press) down.it.click();
-  if (wasClick && !down.it && walking()) walkToPointer(e.clientX, e.clientY);
   if (wasClick && down.it) bump(down.it);
   dragging = null; down = null; hover(anim ? null : pick(e.clientX, e.clientY)); updateTip();
 };
 el.addEventListener('pointerup', endPointer); el.addEventListener('pointercancel', endPointer);
-el.addEventListener('dblclick', (e) => { const it = pick(e.clientX, e.clientY); if (it && it.dblclick) it.dblclick(); });
+el.addEventListener('dblclick', (e) => {
+  const it = pick(e.clientX, e.clientY); if (it && it.dblclick) { it.dblclick(); return; }
+  if (!walking() || anim) return;
+  // double-click anything (ground or airplane) to move there
+  const r = el.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects([plane.group], true).find((h) => !h.object.material?.transparent);
+  const p = hit ? hit.point : new THREE.Vector3(); if (!hit && !ray.ray.intersectPlane(ground, p)) return;
+  const off = camera.position.clone().sub(orbit.target); if (off.length() > 6) off.setLength(6); if (!hit) p.y = 1.0;
+  const pos = p.clone().add(off); pos.y = Math.max(0.5, pos.y); glideTo({ pos: solve(pos), target: p }, null, 1.0);
+});
 el.addEventListener('wheel', (e) => {
   e.preventDefault();
   if (seated()) { rig.fovTarget = clamp(rig.fovTarget + e.deltaY * 0.03, 26, 66); }
-  else if (walking()) { const f = fwd(); rig.walkTo = null; tryMove(f.multiplyScalar(-e.deltaY * 0.004)); }
 }, { passive: false });
 function clampLook() { if (seated()) { rig.yaw = clamp(rig.yaw, -115 * deg, 115 * deg); rig.pitch = clamp(rig.pitch, -60 * deg, 38 * deg); } }
 function bump(it) { if (it.noBump || it.drag) return; it.obj.userData.bump = 1; }
@@ -235,15 +281,11 @@ addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('b
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-function walkToPointer(x, y) {
-  const r = el.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
-  const p = new THREE.Vector3(); if (!ray.ray.intersectPlane(ground, p)) return;
-  if (p.distanceTo(rig.pos) > 40) return; rig.walkTo = new THREE.Vector3(p.x, EYE, p.z);
-}
 // keep-out zones so you walk around the airplane, not through it
 function solve(p) {
   const boxes = [[-8.25, 0.15, -0.72, 0.72], [-8.35, -6.75, -1.85, 1.85], [-0.55, 0.55, -1.08, 1.08]];
   if (door.angle > 8 * deg) boxes.push([-2.02, -1.7, -1.62, -0.55]);
+  if (p.y > 2.3) { p.x = clamp(p.x, -45, 45); p.z = clamp(p.z, -45, 45); return p; }
   for (const [x0, x1, z0, z1] of boxes) if (p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1) {
     const opts = [[p.x - x0, () => (p.x = x0)], [x1 - p.x, () => (p.x = x1)], [p.z - z0, () => (p.z = z0)], [z1 - p.z, () => (p.z = z1)]].sort((a, b) => a[0] - b[0]); opts[0][1]();
   }
@@ -251,23 +293,29 @@ function solve(p) {
   p.x = clamp(p.x, -45, 45); p.z = clamp(p.z, -45, 45); return p;
 }
 function tryMove(v) { const p = rig.pos.clone().add(v); solve(p); rig.pos.copy(p); }
-let bobT = 0;
 function stepWalk(dt) {
   if (!walking()) return 0;
-  const f = fwd(), rgt = new THREE.Vector3(-f.z, 0, f.x), mv = new THREE.Vector3();
-  if (keys.has('w') || keys.has('arrowup')) mv.add(f); if (keys.has('s') || keys.has('arrowdown')) mv.sub(f);
-  if (keys.has('d')) mv.add(rgt); if (keys.has('a')) mv.sub(rgt);
-  if (keys.has('arrowleft')) rig.yaw -= 1.6 * dt; if (keys.has('arrowright')) rig.yaw += 1.6 * dt;
-  const speed = keys.has('shift') ? 3.2 : 1.4;
-  if (mv.lengthSq() > 0) { rig.walkTo = null; mv.normalize().multiplyScalar(speed * dt); tryMove(mv); bobT += dt * 9; return Math.sin(bobT) * 0.012; }
-  if (rig.walkTo) { const d = rig.walkTo.clone().sub(rig.pos); d.y = 0; const L = d.length(); if (L < 0.05) { rig.walkTo = null; return 0; } tryMove(d.normalize().multiplyScalar(Math.min(L, 1.4 * dt))); bobT += dt * 9; return Math.sin(bobT) * 0.01; }
+  orbit.enabled = !glide;
+  if (!glide) {
+    const d = new THREE.Vector3(); camera.getWorldDirection(d); d.y = 0; d.normalize(); const rgt = new THREE.Vector3(-d.z, 0, d.x), mv = new THREE.Vector3();
+    if (keys.has('w') || keys.has('arrowup')) mv.add(d); if (keys.has('s') || keys.has('arrowdown')) mv.sub(d);
+    if (keys.has('d')) mv.add(rgt); if (keys.has('a')) mv.sub(rgt);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar((keys.has('shift') ? 5 : 2.4) * dt); camera.position.add(mv); orbit.target.add(mv); }
+    const turn = (keys.has('arrowleft') ? -1 : 0) + (keys.has('arrowright') ? 1 : 0);
+    if (turn) { const off = camera.position.clone().sub(orbit.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), -turn * 1.4 * dt); camera.position.copy(orbit.target).add(off); }
+    orbit.update();
+  }
+  if (camera.position.y < 0.35) camera.position.y = 0.35;
+  solve(camera.position);
+  orbit.target.y = clamp(orbit.target.y, 0.3, 3); orbit.target.x = clamp(orbit.target.x, -45, 45); orbit.target.z = clamp(orbit.target.z, -45, 45);
   return 0;
 }
 
 // ---------- hints ----------
 function setHint(html) { ui.hint.innerHTML = html; ui.hint.hidden = !html; }
 function afterWalkState() {
-  if (rig.mode === 'walk') setHint(doorIsOpen() ? '<b>Click the pilot’s seat</b> to climb in.' : '<b>Click the door handle</b> to open the door. Drag to look around, use W A S D or click the ground to walk.');
+  ui.spots.hidden = rig.mode !== 'walk';
+  if (rig.mode === 'walk') setHint(doorIsOpen() ? '<b>Click the pilot’s seat</b> to climb in.' : '<b>Click the door handle</b> to open the door. Drag to walk around the plane, scroll to get closer, or jump to a spot below.');
   else if (seated()) setHint('');
 }
 function showSeated() { setHint(''); ui.seatBar.hidden = false; toast('Drag to look around, scroll to lean in. Try the yoke, throttle, master switch and flap lever.', 5200); }
@@ -277,7 +325,14 @@ $('#replay').addEventListener('click', replayEntry); $('#out').addEventListener(
 $('#ahead').addEventListener('click', () => { rig.lookTo = { yaw: 0, pitch: -14 * deg }; rig.fovTarget = 62; });
 ui.slow.addEventListener('click', () => { slow = !slow; ui.slow.setAttribute('aria-pressed', slow); ui.slow.textContent = slow ? 'Normal speed' : 'Slow motion'; });
 ui.sound.addEventListener('click', () => { sounds.setOn(!sounds.on); ui.sound.setAttribute('aria-pressed', !sounds.on); ui.sound.textContent = sounds.on ? 'Sound on' : 'Sound off'; });
-$('#reset').addEventListener('click', () => { if (anim) return; if (seated()) { startExit(); return; } Object.assign(rig, { pos: START.pos.clone(), yaw: START.yaw, pitch: START.pitch, walkTo: null }); });
+$('#reset').addEventListener('click', () => { if (anim) return; if (seated()) { startExit(); return; } glideTo(SPOTS.door); });
+document.querySelectorAll('#spots [data-spot]').forEach((b) => b.addEventListener('click', () => { if (walking()) glideTo(SPOTS[b.dataset.spot]); }));
+function setLevel(i, manual) { level = i; pixelRatio = LEVELS[i].pr; renderer.setPixelRatio(pixelRatio); resize(); ui.quality.textContent = 'Quality: ' + LEVELS[i].name; if (manual) { levelLocked = true; try { localStorage.setItem('c172-quality', String(i)); } catch {} } }
+ui.quality.addEventListener('click', () => setLevel((level + 1) % LEVELS.length, true));
+const fsBtn = $('#fullscreen');
+if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+fsBtn.addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch { toast('Full screen is not available here. Try opening the page in its own browser tab.'); } });
+document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 
 // ---------- attention markers ----------
 const ringTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 12; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); g.strokeStyle = '#C2257E'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
@@ -295,14 +350,14 @@ const clock = new THREE.Clock(); let frames = 0, ftAcc = 0, adaptT = 0;
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-  stepDoor(dt); stepAnim(dt); const bob = stepWalk(dt);
+  stepDoor(dt); stepAnim(dt); stepGlide(dt); const bob = stepWalk(dt);
   // rudder pedals ease in and out
   S.rudder += (S.rudderT - S.rudder) * Math.min(1, dt * 6);
   if (rig.lookTo) { rig.yaw = lerp(rig.yaw, rig.lookTo.yaw, Math.min(1, dt * 4)); rig.pitch = lerp(rig.pitch, rig.lookTo.pitch, Math.min(1, dt * 4)); if (Math.abs(rig.yaw - rig.lookTo.yaw) < 0.002) rig.lookTo = null; }
   // settle into the seat: a soft dip as the cushion takes your weight
   let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.014 * (1 - rig.settle * 0.4); }
   if (Math.abs(camera.fov - rig.fovTarget) > 0.01) { camera.fov = lerp(camera.fov, rig.fovTarget, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
-  applyCamera(bob + settle);
+  if (!walking()) { orbit.enabled = false; applyCamera(bob + settle); }
   applyState(plane, dt);
   sounds.motor(plane.flapsMoving);
   for (const it of items) { const o = it.obj; if (o.userData.bump > 0) { o.userData.bump = Math.max(0, o.userData.bump - dt * 6); const s = 1 + Math.sin(o.userData.bump * Math.PI) * 0.06; o.scale.setScalar(s); } }
@@ -314,11 +369,11 @@ function frame() {
   composer.render();
   // adapt resolution on slow machines
   frames++; ftAcc += dt; adaptT += dt;
-  if (adaptT > 2.5) { const avg = ftAcc / frames; if (avg > 0.028 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio - 0.35); renderer.setPixelRatio(pixelRatio); resize(); } frames = 0; ftAcc = 0; adaptT = 0; }
+  if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }
-resize(); applyCamera(); afterWalkState();
+resize(); afterWalkState(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });
 frame();
 
-window.__c172 = { plane, rig, camera, door, toggleDoor, startEntry, startExit, replayEntry, ENTRY, items, setT: (t) => { if (anim) anim.t = t * anim.dur; }, get anim() { return anim; }, renderer };
+window.__c172 = { plane, rig, camera, orbit, glideTo, SPOTS, setLevel, door, toggleDoor, startEntry, startExit, replayEntry, ENTRY, items, setT: (t) => { if (anim) anim.t = t * anim.dur; }, get anim() { return anim; }, renderer };

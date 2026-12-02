@@ -103,7 +103,7 @@ why:
 Since a stall is caused by too much angle of attack, the cure is to **reduce angle of attack**. The AFH calls this the most important action (AFH 5-15). Its recovery template is:
 
 1. Disconnect the autopilot or wing leveler, if engaged.
-2. **Pitch nose-down** until the stall warning stops.
+2. **Pitch nose-down** until the impending stall indications are gone (and trim nose-down if needed).
 3. **Roll the wings level.**
 4. **Add power** as needed.
 5. Retract speedbrakes or spoilers, if equipped.
@@ -171,4 +171,4 @@ Next: [[AERO-03 Load factor and turning flight]]
 
 - [[02 Source Index#PHAK-5|PHAK ch. 5]], pp. 5-3, 5-25 to 5-27 — critical angle of attack (16°–20° typical); stall at any speed or attitude. Checked 2026-12-01.
 - [[02 Source Index#AFH-5|AFH ch. 5]], pp. 5-3, 5-9, 5-12, 5-13 — any airspeed, attitude, or power; impending vs. full stall; warning systems can fail. Checked 2026-12-01.
-- [[02 Source Index#AFH-5|AFH ch. 5]], pp. 5-15 to 5-16 — stall recovery template; secondary stall. Checked 2026-12-01.
+- [[02 Source Index#AFH-5|AFH ch. 5]], pp. 5-15 to 5-16 — stall recovery template; p. 5-18 — secondary stall. Checked 2026-12-01.

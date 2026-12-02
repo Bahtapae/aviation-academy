@@ -17,7 +17,7 @@ acs: [PA.I.G.K1h, PA.I.F.R2]
 | Yellow arc | V<sub>NO</sub> → V<sub>NE</sub> | Caution: smooth air only |
 | Red line | V<sub>NE</sub> | Never exceed |
 
-- **V<sub>S0</sub>:** stall speed in the landing configuration. **V<sub>S1</sub>:** stall speed in a specified configuration, normally clean.
+- **V<sub>S0</sub>:** stall speed in the landing configuration, at maximum landing weight. **V<sub>S1</sub>:** stall speed in a specified configuration, normally clean, at maximum takeoff weight (PHAK 8-9). Lighter airplanes stall a little slower.
 - **V<sub>A</sub>** isn't marked. See [[Maneuvering speed]].
 
 > [!trap] Common trap

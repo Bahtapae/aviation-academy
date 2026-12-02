@@ -154,10 +154,10 @@ why:
 > None directly. You will use this lesson to meet a legal requirement later: 14 CFR 91.103 requires you to review takeoff and landing distance data, and that data depends on the atmosphere.
 
 > [!guidance] FAA guidance in this lesson
-> Standard atmosphere values (15 °C, 29.92 inHg), the approximate lapse rates (2 °C and about 1 inHg per 1,000 feet), and humidity's effect all come from the Pilot's Handbook of Aeronautical Knowledge, chapter 11.
+> Standard atmosphere values (15 °C, 29.92 inHg) and humidity's effect on density come from the Pilot's Handbook of Aeronautical Knowledge, chapter 11.
 
 > [!thumb] Rules of thumb in this lesson
-> "Hot, high, and humid" is a memory aid, not a calculation. The "1 inch per 1,000 feet" rate is an approximation that works near the ground; the exact rate shrinks as you climb.
+> The lapse rates, about 2 °C and about 1 inHg per 1,000 feet, are approximations the PHAK itself prints. The pressure rate works near the ground; the exact rate shrinks as you climb. "Hot, high, and humid" is a memory aid, not a calculation.
 
 ## Before you go
 

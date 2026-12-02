@@ -45,7 +45,7 @@ why:
 
 ## 1. Two pressures, three instruments
 
-Three instruments are driven by air pressure:
+Three instruments are driven by air pressure, which comes from two sources:
 
 - The **pitot tube** points into the wind and senses **ram pressure**: the air being pushed into it plus the surrounding pressure.
 - The **static port**, usually a small hole on the side of the fuselage, senses the surrounding **static pressure** only.
@@ -80,7 +80,7 @@ Because the altimeter measures pressure, it can only show correct altitude if yo
 
 If you fly toward lower pressure and don't update the setting, the altimeter thinks you've climbed, so it reads **higher than you really are**. The PHAK's memory aid: **"From high to low, look out below."** Roughly, each 0.01 inHg of error is 10 feet, so 0.30 inHg is about 300 feet.
 
-Temperature does something similar. In air **colder** than standard, you're **lower** than the altimeter shows, even with the correct setting (PHAK 8-5). That matters most when you need to clear terrain.
+Temperature does something similar. In air **colder** than standard, you're **lower** than the altimeter shows, even with the correct setting (PHAK 8-4 to 8-5). That matters most when you need to clear terrain.
 
 ```quiz
 id: INS-01-Q2

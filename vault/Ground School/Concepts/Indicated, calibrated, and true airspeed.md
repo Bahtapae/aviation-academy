@@ -17,7 +17,7 @@ acs: [PA.I.G.K1h]
 
 Taught in: [[INS-02 Airspeed markings and V-speeds]]
 Related: [[Density altitude]]
-Sources: [[02 Source Index#PHAK-8|PHAK 8-8]]
+Sources: [[02 Source Index#PHAK-8|PHAK 8-8, 8-9]]
 
 ## Review questions
 

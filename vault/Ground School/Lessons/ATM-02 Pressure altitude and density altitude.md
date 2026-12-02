@@ -80,7 +80,7 @@ Two steps:
 1. Find the **standard temperature** at your pressure altitude: 15 − 2 × (pressure altitude in thousands of feet).
 2. **Density altitude ≈ pressure altitude + 120 × (actual temp − standard temp)**, temperatures in °C.
 
-The 120-feet-per-degree figure is a widely used rule of thumb. It isn't in the PHAK. Compared with an exact calculation, it comes out a little high (about 2–4% in typical cases), which errs on the safe side. Your airplane's handbook, a density altitude chart, or an E6B gives the precise number.
+The 120-feet-per-degree figure is a widely used rule of thumb. It isn't in the PHAK. Compared with an exact calculation, it comes out a little high: by about 25 to 230 feet in this course's examples, and more the hotter it is. That errs on the safe side. Your airplane's handbook, a density altitude chart, or an E6B gives the precise number.
 
 ```quiz
 id: ATM-02-Q2
@@ -141,7 +141,7 @@ why:
 >
 > **Step 4, density altitude.** 25.2 × 120 ≈ 3,024 ft. 5,100 + 3,024 ≈ **8,100 ft**.
 >
-> **Interpretation.** The runway is at 5,000 feet, but the airplane will perform as if it's above 8,000 feet. An exact calculation gives about 7,900 feet, so the rule of thumb is about 2% high, on the safe side. Either way, expect a much longer takeoff roll and a weak climb. The next step is to look up the actual distance in your airplane's performance chart ([[PERF-01 Reading takeoff performance data]]).
+> **Interpretation.** The runway is at 5,000 feet, but the airplane will perform as if it's above 8,000 feet. An exact calculation gives about 7,900 feet, so the rule of thumb is about 200 feet high, on the safe side. Either way, expect a much longer takeoff roll and a weak climb. The next step is to look up the actual distance in your airplane's performance chart ([[PERF-01 Reading takeoff performance data]]).
 
 ## Your turn
 
@@ -197,7 +197,7 @@ why:
 > The definitions of pressure altitude and density altitude, the effects on engine, propeller, and wing, and "same IAS, higher TAS" come from PHAK chapter 11. The FAA density altitude pamphlet (FAA-P-8740-2) gives the +230% / −76% example, the advice to add 10% on humid days, and the advice to fly in cooler hours.
 
 > [!thumb] Rules of thumb in this lesson
-> **120 feet per °C** for density altitude, and **1,000 feet per inch** for pressure altitude. Both are approximations. The 120-foot rule runs slightly high, which errs on the safe side.
+> **120 feet per °C** for density altitude, and **1,000 feet per inch** for pressure altitude. Both are approximations; the second one is printed in the PHAK, but it's still an approximation. The 120-foot rule runs slightly high, which errs on the safe side.
 
 ## Before you go
 

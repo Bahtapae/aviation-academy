@@ -9,7 +9,7 @@ acs: [PA.I.G.K1h]
 # Altimeter errors
 
 - **Pressure:** if you don't update the altimeter setting while flying toward **lower** pressure, the altimeter reads **higher** than your true altitude. About 10 ft per 0.01 inHg.
-- **Temperature:** in **colder** than standard air, you're **lower** than indicated, even with the correct setting (PHAK 8-5). In warmer air, higher.
+- **Temperature:** in **colder** than standard air, you're **lower** than indicated, even with the correct setting (PHAK 8-4 to 8-5). In warmer air, higher.
 - **Memory aid (PHAK):** "From high to low, or hot to cold, look out below."
 
 Taught in: [[INS-01 The pitot-static instruments]]

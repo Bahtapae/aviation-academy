@@ -52,11 +52,14 @@ check('lure 15C', 3400 + 120 * 13, 4960);
 check('predict sea level 35C rot', daRot(0, 35), 2400); check('predict exact ~2,275', Math.round(daExact(0, 35)), 2275, 10);
 check('scenario morning', daRot(5000, 10), 5600); check('scenario afternoon', daRot(5000, 32), 8240); says(L.A2, 'about 8,200 feet versus about 5,600 feet');
 check('PHAK table vs shortcut at 29.70 (shortcut)', pa(0, 29.70), 220, 0.01);
-// rule-of-thumb error band claimed 2–4% across typical cases
-for (const [p, t] of [[0, 35], [4000, 30], [5000, 25], [3400, 28], [2200, 25]]) {
-  const e = (daRot(p, t) - daExact(p, t)) / daExact(p, t) * 100;
-  check(`120-ft rule error at PA ${p}, ${t}°C within 1–6%`, e >= 1 && e <= 6, true);
-}
+// content claims the 120-ft rule runs high by "about 25 to 230 feet in this course's examples"
+const courseDA = [[0, 35], [4000, 30], [5100, 30], [3400, 28], [5000, 10], [5000, 32], [5000, 25]];
+const diffs = courseDA.map(([p, t]) => Math.round(daRot(p, t) - daExact(p, t)));
+console.log('120-ft rule minus exact, course examples (ft):', diffs.join(', '));
+check('120-ft rule is high in every course example', diffs.every(d => d > 0), true);
+check('120-ft rule error within the stated 25–230 ft', Math.min(...diffs) >= 20 && Math.max(...diffs) <= 235, true);
+says('Lessons/ATM-02 Pressure altitude and density altitude.md', 'about 25 to 230 feet');
+says('Lessons/ATM-02 Pressure altitude and density altitude.md', 'about 200 feet high');
 check('concept: PA 1,000/30.12', pa(1000, 30.12), 800, 0.01);
 check('concept: DA PA5000 25C', daRot(5000, 25), 7400);
 

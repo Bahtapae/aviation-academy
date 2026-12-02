@@ -1,7 +1,7 @@
 ---
 id: knowledge-and-practical-tests
 title: Knowledge and practical tests
-summary: "Knowledge test (PAR): 60 questions, 2 hours, 70% to pass, valid for 24 calendar months. Practical test: an oral exam then a flight, graded against the ACS, whose codes are K (knowledge), R (risk management), and S (skill)."
+summary: "Knowledge test (PAR): 60 questions, 2 hours, 70% to pass; it must fall within the 24 calendar months before the month of your checkride. Practical test: an oral exam then a flight, graded against the ACS, whose codes are K (knowledge), R (risk management), and S (skill)."
 lessons: [GS-01]
 acs: [PA.I.A.K1]
 ---
@@ -10,7 +10,7 @@ acs: [PA.I.A.K1]
 
 **Knowledge test (PAR):** 60 multiple-choice questions, **2.0 hours**, **70%** to pass, minimum age 15, instructor endorsement required. Your score report lists ACS codes for the areas you missed.
 
-**Validity:** you must complete the practical test within the **24 calendar months** before the month of the checkride (14 CFR 61.39).
+**Validity:** you must have passed the knowledge test within the **24 calendar months** before the month you complete the practical test (14 CFR 61.39).
 
 **Practical test:** an **oral** portion, then a **flight** portion, conducted by an FAA inspector or designated pilot examiner and graded against the **ACS**.
 

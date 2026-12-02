@@ -1,16 +1,17 @@
 ---
 id: maneuvering-speed
 title: Maneuvering speed (VA)
-summary: "Below VA, a single full control deflection or a sharp gust stalls the wing before it can exceed the design limit load. Not marked on the airspeed indicator. Decreases as weight decreases. Slow to VA, or the handbook's turbulence speed, in extremely rough air."
+summary: "The speed below which you can make one full control input, on one axis, in smooth air, without risk of damage. Not marked on the airspeed indicator. Decreases as weight decreases. No protection against combined or repeated full inputs, and gusts can exceed limits at any speed, but slowing to VA (or the handbook's turbulence speed) in extremely rough air still reduces the loads."
 lessons: [INS-02, AERO-03]
 acs: [PA.V.A.K2c]
 ---
 
 # Maneuvering speed (V<sub>A</sub>)
 
-- **PHAK:** the speed below which you can move a single flight control, **one time**, to full deflection (PHAK 5-35).
+- **PHAK:** the speed below which you can move a single flight control, **one time**, to full deflection, **for one axis only, in smooth air**, without risk of damage (PHAK 5-35).
 - **AFH:** the maximum speed at which the positive design load limit can be imposed (AFH 5-19).
-- **Why it protects you:** below V<sub>A</sub>, the wing **stalls first**, before the load reaches the structural limit.
+- **Why it helps:** at or below V<sub>A</sub> for your weight, a single full pitch-up input normally **stalls the wing first**, before the load reaches the structural limit.
+- **What it doesn't cover:** multiple full inputs on one axis, or full inputs on more than one axis at once (PHAK 5-35).
 - **Not marked** on the airspeed indicator. It's in the handbook or on a placard.
 - **Lower weight → lower V<sub>A</sub>.**
 - **Rough air:** in extremely rough air, slow to V<sub>A</sub> or the handbook's turbulent-air penetration speed. Gusts can still exceed limits at any speed (PHAK 5-37).
@@ -33,7 +34,7 @@ choices:
   c: "It's the top of the yellow arc"
 answer: a
 why:
-  a: "Correct. VA changes with weight, so it isn't painted on the dial."
+  a: "Correct. VA changes with weight and isn't a required marking on the airspeed indicator."
   b: "The red line is VNE, the never-exceed speed."
   c: "The top of the yellow arc is also VNE."
 ```

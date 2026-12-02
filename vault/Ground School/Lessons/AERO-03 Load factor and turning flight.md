@@ -109,7 +109,9 @@ why:
 
 Airplanes are designed for a maximum load factor. Under the certification categories, a **normal** category airplane is designed for **+3.8 G and −1.52 G**, and a **utility** category airplane for **+4.4 G and −1.76 G** (PHAK 5-34). Your handbook tells you which applies.
 
-This is where maneuvering speed (V<sub>A</sub>, from [[INS-02 Airspeed markings and V-speeds]]) comes in. Below V<sub>A</sub>, a sudden full control input or sharp gust will **stall the wing before it can exceed the design limit load**. The stall acts like a fuse. Above V<sub>A</sub>, the wing can make enough lift to overstress the structure before it stalls.
+This is where maneuvering speed (V<sub>A</sub>, from [[INS-02 Airspeed markings and V-speeds]]) comes in. At or below V<sub>A</sub> **for your current weight**, a single full pitch-up input will normally **stall the wing before the load reaches the design limit**. The stall acts like a fuse. Above V<sub>A</sub>, the wing can make enough lift to overstress the structure before it stalls.
+
+The fuse has limits. It covers one full input on one axis, in smooth air (PHAK 5-35). It doesn't protect against repeated or combined full inputs, and the PHAK warns that strong gusts can exceed load limits at any speed (PHAK 5-37). Slowing down still reduces the loads, which is why you slow to V<sub>A</sub> or your handbook's turbulence speed in rough air.
 
 ```quiz
 id: AERO-03-Q3
@@ -117,14 +119,14 @@ kind: check
 concept: maneuvering-speed
 prompt: "Why does slowing to VA help in severe turbulence?"
 choices:
-  a: "A sharp gust or full control input will stall the wing before it can exceed the design limit load"
+  a: "It reduces gust loads, and the wing will normally stall before a sharp gust or single full pitch input can push it past the design limit load"
   b: "VA is the speed with the smoothest ride"
   c: "Below VA the airplane can't stall"
 answer: a
 why:
-  a: "Correct. At or below VA, the wing runs out of lift (stalls) before the load gets high enough to damage the structure. That's the protection VA gives."
+  a: "Correct. At or below VA for your weight, the wing usually runs out of lift (stalls) before the load gets high enough to damage the structure. It isn't absolute: the PHAK warns that strong gusts can exceed limits at any speed, and VA doesn't cover combined or repeated full inputs."
   b: "Ride comfort isn't what defines VA. It's about protecting the structure."
-  c: "It's the opposite. Below VA, the wing **will** stall before it's overstressed. That's what makes it protective."
+  c: "It's the opposite. Below VA, the wing can still stall, and that stall is what normally protects the structure."
 ```
 
 ## Worked example
@@ -196,13 +198,13 @@ why:
 - **Load factor = 1 ÷ cos(bank).** 30° ≈ 1.15 G, 45° ≈ 1.41 G, 60° = 2 G.
 - **Stall speed × √(load factor).** At 60°, stall speed rises about 41%.
 - An **accelerated stall** can happen at an airspeed that looks safe.
-- **Normal category:** +3.8 / −1.52 G. **Below VA**, the wing stalls before it's overstressed.
+- **Normal category:** +3.8 / −1.52 G. **At or below VA for your weight**, a single full pitch input normally stalls the wing before it's overstressed. It's not a guarantee against gusts or combined inputs.
 - **Steep and slow near the ground is the dangerous combination.**
 
 Next: [[PERF-01 Reading takeoff performance data]]
 
 ## Sources
 
-- [[02 Source Index#PHAK-5|PHAK ch. 5]], pp. 5-33 to 5-36 — load factor definition; 2 G at 60°; square-root rule; category limits; VA. Checked 2026-12-01.
+- [[02 Source Index#PHAK-5|PHAK ch. 5]], pp. 5-33 to 5-37 — load factor definition; 2 G at 60°; square-root rule; category limits; VA and its limits; rough air. Checked 2026-12-01.
 - [[02 Source Index#AFH-5|AFH ch. 5]], pp. 5-9, 5-19 — stall speed about 41% higher at 60°; accelerated stalls; VA. Checked 2026-12-01.
 - [[02 Source Index#CFR-91.9|14 CFR 91.9(a)]] — operating limitations. Checked 2026-12-01.

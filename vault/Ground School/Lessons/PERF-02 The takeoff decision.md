@@ -54,7 +54,7 @@ why:
 **14 CFR 91.103(b)** applies to **every** flight, not only cross-countries. Before you fly, you must become familiar with:
 
 - the **runway lengths** at the airports you plan to use, and
-- the **takeoff and landing distance** information for your airplane, from its approved flight manual (or other reliable data, if it doesn't have one), considering the expected airport elevation, runway slope, weight, wind, and temperature.
+- the **takeoff and landing distance** data in your airplane's approved flight manual. For aircraft that don't have approved distance data, the rule requires other reliable information covering airport elevation, runway slope, gross weight, wind, and temperature.
 
 That's the legal requirement. Notice what it **doesn't** say: no Part 91 regulation sets a margin you must add for a typical private flight in a light airplane. The margin is your call.
 

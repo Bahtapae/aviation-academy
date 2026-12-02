@@ -46,7 +46,7 @@ Back to [[00 Curriculum Map]].
 - **Title:** 14 CFR 61.39 — Prerequisites for practical tests
 - **Type:** Regulation
 - **URL:** https://www.law.cornell.edu/cfr/text/14/61.39
-- **Used for:** Knowledge test must be passed within the 24 calendar months before the month of the practical test (61.39(a)(1)(i))
+- **Used for:** The knowledge test must have been passed within the 24 calendar months before the month you complete the practical test (61.39(a)(1)(i))
 - **Checked:** 2026-12-01
 
 ### CFR-61.83
@@ -90,14 +90,14 @@ Back to [[00 Curriculum Map]].
 - **Title:** Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 5: Aerodynamics of Flight
 - **Type:** FAA handbook
 - **URL:** https://www.faa.gov/sites/faa.gov/files/07_phak_ch5.pdf
-- **Used for:** Four forces (5-2); angle of attack (5-2); lift equation (5-4, 5-5); critical AOA and stalls (5-3, 5-25 to 5-27); load factor (5-33 to 5-36); load limits by category (5-34); VA (5-35); rough air — reduce to VA in extremely rough air, use the POH's turbulent-air information (5-37); forward CG raises stall speed (5-44)
+- **Used for:** Four forces (5-2); angle of attack (5-2); lift equation (5-4, 5-5); critical AOA and stalls (5-3, 5-25 to 5-27); load factor (5-33 to 5-36); load limits by category (5-34); VA: one input, one axis, smooth air, no protection against multiple or combined inputs (5-35); rough air — reduce to VA in extremely rough air, use the POH's turbulent-air information (5-37); forward CG raises stall speed (5-44)
 - **Checked:** 2026-12-01
 
 ### PHAK-8
 - **Title:** Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 8: Flight Instruments
 - **Type:** FAA handbook
 - **URL:** https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
-- **Used for:** Pitot-static system (8-1 to 8-3); altimeter errors (8-4, 8-5); types of altitude (8-6, 8-7); IAS/CAS/TAS (8-8); ASI markings (8-9); VA not marked (8-10); blockages (8-10, 8-11); alternate static (8-2, 8-3, 8-11)
+- **Used for:** Pitot-static system (8-1 to 8-3); altimeter errors (8-4, 8-5); types of altitude (8-6, 8-7); IAS (8-8); CAS, TAS, and the 2% rule (8-9); ASI markings, VS0 and VS1 at maximum weights (8-9); VA not marked (8-10); blockages (8-10, 8-11); alternate static (8-2, 8-3, 8-11)
 - **Checked:** 2026-12-01
 
 ### PHAK-11
@@ -118,7 +118,7 @@ Back to [[00 Curriculum Map]].
 - **Title:** Airplane Flying Handbook (FAA-H-8083-3C), Chapter 5: Maintaining Aircraft Control — Upset Prevention and Recovery Training
 - **Type:** FAA handbook
 - **URL:** https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf
-- **Used for:** Stall at any airspeed/attitude/power (5-9, 5-12); load factor and stall speed (5-9); impending vs. full stall and warning systems (5-3, 5-12, 5-13); stall recovery template (5-15, 5-16); accelerated stalls and VA (5-19)
+- **Used for:** Stall at any airspeed/attitude/power (5-9, 5-12); load factor and stall speed (5-9); impending vs. full stall and warning systems (5-3, 5-12, 5-13); stall recovery template (5-15, 5-16); secondary stall (5-18); accelerated stalls and VA (5-19)
 - **Checked:** 2026-12-01
 
 ### AFH-6

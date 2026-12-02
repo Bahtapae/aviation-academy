@@ -1,7 +1,7 @@
 ---
 id: stall-recovery
 title: Stall recognition and recovery
-summary: "Recognize an impending stall (horn or light, buffet, mushy controls, high nose with falling airspeed), and recover by reducing angle of attack first, then wings level, power as needed, and a return to the flight path without a secondary stall."
+summary: "Recognize an impending stall (horn or light, buffet, mushy controls, high nose with falling airspeed). Recover by reducing angle of attack first until the stall indications are gone, then wings level, power as needed, and a return to the flight path without a secondary stall."
 lessons: [AERO-02]
 acs: [PA.VII.B.K2, PA.VII.B.K4, PA.VII.B.R2, PA.VII.B.R4]
 ---
@@ -14,9 +14,9 @@ acs: [PA.VII.B.K2, PA.VII.B.K4, PA.VII.B.R2, PA.VII.B.R4]
 - mushy, less effective controls;
 - high nose with decaying airspeed, or a sink you can't stop by pulling.
 
-**Recover (AFH template, 5-15 to 5-16):**
+**Recover (AFH template, 5-15 to 5-16; secondary stall, 5-18):**
 1. Autopilot or wing leveler off.
-2. **Pitch nose-down until the stall warning stops** (reduce AOA).
+2. **Pitch nose-down until the impending stall indications are gone** (reduce AOA); trim nose-down if needed.
 3. Roll wings level.
 4. Add power as needed.
 5. Speedbrakes or spoilers in, if equipped.

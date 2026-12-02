@@ -45,14 +45,14 @@ why:
 
 ## 1. The color bands
 
-The airspeed indicator is color-coded so you can read your limits at a glance. The numbers below are for a fictional trainer; your airplane's will differ.
+The airspeed indicator is color-coded so you can read your limits at a glance. The numbers below are for a fictional trainer; your airplane's will differ. The stall speeds at the bottom of the arcs are for **maximum weight**. A lighter airplane stalls at a slightly lower speed.
 
 ![[airspeed-indicator.svg]]
 
 | Marking | Bottom edge | Top edge | Meaning |
 |---|---|---|---|
-| **White arc** | V<sub>S0</sub>, stall speed in the landing configuration | V<sub>FE</sub>, maximum flaps-extended speed | Flap operating range |
-| **Green arc** | V<sub>S1</sub>, stall speed in a specified configuration, normally clean | V<sub>NO</sub>, maximum structural cruising speed | Normal operating range |
+| **White arc** | V<sub>S0</sub>, stall speed in the landing configuration, at maximum landing weight | V<sub>FE</sub>, maximum flaps-extended speed | Flap operating range |
+| **Green arc** | V<sub>S1</sub>, stall speed in a specified configuration, normally clean, at maximum takeoff weight | V<sub>NO</sub>, maximum structural cruising speed | Normal operating range |
 | **Yellow arc** | V<sub>NO</sub> | V<sub>NE</sub> | Caution range: **smooth air only** |
 | **Red line** | | V<sub>NE</sub> | Never exceed |
 
@@ -76,12 +76,13 @@ why:
 
 **Design maneuvering speed (V<sub>A</sub>)** isn't marked on the airspeed indicator. You'll find it in the airplane's handbook or on a placard (PHAK 8-10).
 
-The PHAK describes V<sub>A</sub> as the speed below which you can move a single flight control, **one time**, to its full deflection without overstressing the airplane (PHAK 5-35). Below V<sub>A</sub>, a sudden full control input or a sharp gust stalls the wing before it can overload the structure. Above V<sub>A</sub>, the same input could exceed the design load.
+The PHAK defines V<sub>A</sub> as the speed below which you can move a single flight control, **one time**, to its full deflection, **for one axis of rotation only** (pitch, roll, or yaw), **in smooth air**, without risk of damage to the airplane (PHAK 5-35). The idea behind it: at or below V<sub>A</sub>, a single full pitch-up input will normally stall the wing before the load reaches the structural limit.
 
-Two things to know:
+Three things to know:
 
 - **V<sub>A</sub> gets lower as the airplane gets lighter.** The handbook number is usually for maximum weight. Flying solo with half fuel, your real V<sub>A</sub> is lower.
-- **It's not a shield against everything.** "One time" means one input, not back-and-forth inputs. The PHAK also warns that gusts can exceed load limits at any speed. In **extremely rough air**, it advises slowing to V<sub>A</sub>, or to the turbulent-air penetration speed in your handbook (PHAK 5-37).
+- **It doesn't protect against multiple or combined inputs.** The PHAK says flying at or below V<sub>A</sub> gives no structural protection against several full inputs in one axis, or full inputs in more than one axis at once. Avoid large, rapid, alternating control inputs.
+- **It isn't a guarantee in turbulence.** The PHAK warns that gusts can exceed load limits at any speed. Even so, in **extremely rough air** it advises slowing to V<sub>A</sub>, or to the turbulent-air penetration speed in your handbook, because a lower speed reduces the loads gusts create (PHAK 5-37).
 
 ```quiz
 id: INS-02-Q2
@@ -94,9 +95,9 @@ choices:
   c: "Still 105 knots; VA is fixed"
 answer: a
 why:
-  a: "Correct. VA decreases as weight decreases. A lighter airplane needs less lift to stay up, so it's farther below the stall and can reach the structural limit before it stalls."
+  a: "Correct. VA decreases as weight decreases. A lighter airplane needs less lift to stay up, so at a given speed it's farther from the stall, and a full pitch input can build more G before the wing stalls."
   b: "This is the common mix-up. Lighter means a lower VA, not higher."
-  c: "Unlike the color-coded speeds, VA changes with weight. That's one reason it's not painted on the dial."
+  c: "VA changes with weight, and it isn't a required marking on the airspeed indicator. (The marked stall speeds vary with weight too; they're shown for maximum weight.)"
 ```
 
 ## 3. Indicated, calibrated, true
@@ -153,15 +154,15 @@ why:
 > Your airplane's speed limits (VNE, VFE, VNO and the others) are operating limitations shown in its approved flight manual and markings. You must comply with them (14 CFR 91.9(a)).
 
 > [!guidance] FAA guidance in this lesson
-> The meanings of the color bands, the definition of VA, slowing to VA in extremely rough air, and IAS/CAS/TAS come from PHAK chapters 5 and 8. "VA decreases as weight decreases" is from an FAA Safety Briefing article.
+> The meanings of the color bands, the definition and limits of VA, slowing to VA in extremely rough air, and the definitions of IAS, CAS, and TAS come from PHAK chapters 5 and 8. "VA decreases as weight decreases" is from an FAA Safety Briefing article.
 
 > [!thumb] Rules of thumb in this lesson
-> **TAS ≈ CAS + 2% per 1,000 feet.** It's quick, and good enough to estimate. Use a flight computer for navigation planning.
+> **TAS ≈ CAS + 2% per 1,000 feet.** The PHAK prints it (p. 8-9), but it's an approximation: good for estimates. Use a flight computer for navigation planning.
 
 ## Before you go
 
 - **White** = flaps (VS0 to VFE). **Green** = normal (VS1 to VNO). **Yellow** = smooth air only (VNO to VNE). **Red** = VNE.
-- **VA isn't on the dial.** It's in the handbook, and it **decreases at lower weight**.
+- **VA isn't on the dial.** It's in the handbook, it **decreases at lower weight**, and it covers **one full input on one axis in smooth air**, not everything.
 - In **rough air**, get out of the yellow arc. In strong turbulence, slow to VA or the handbook's turbulence speed.
 - **Fly by indicated airspeed. Navigate by true airspeed.**
 
@@ -169,9 +170,9 @@ Next: [[AERO-01 Four forces and how a wing makes lift]]
 
 ## Sources
 
-- [[02 Source Index#PHAK-8|PHAK ch. 8]], p. 8-9 — airspeed indicator markings. Checked 2026-12-01.
+- [[02 Source Index#PHAK-8|PHAK ch. 8]], p. 8-9 — airspeed indicator markings; VS0 and VS1 at maximum weights. Checked 2026-12-01.
 - [[02 Source Index#PHAK-8|PHAK ch. 8]], p. 8-10 — limitations not marked on the dial, such as VA. Checked 2026-12-01.
-- [[02 Source Index#PHAK-8|PHAK ch. 8]], p. 8-8 — IAS, CAS, TAS; 2% per 1,000 feet. Checked 2026-12-01.
+- [[02 Source Index#PHAK-8|PHAK ch. 8]], pp. 8-8 to 8-9 — IAS, CAS, TAS; 2% per 1,000 feet. Checked 2026-12-01.
 - [[02 Source Index#PHAK-5|PHAK ch. 5]], pp. 5-35, 5-37 — VA definition; rough air. Checked 2026-12-01.
 - [[02 Source Index#FAA-VSPEED|FAA Safety Briefing, May/June 2015]] — VA decreases as weight decreases. Checked 2026-12-01.
 - [[02 Source Index#CFR-91.9|14 CFR 91.9(a)]] — comply with operating limitations. Checked 2026-12-01.

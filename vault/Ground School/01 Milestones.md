@@ -29,20 +29,33 @@ A lesson counts toward a milestone only when **all** of these are true:
 **Theme:** the physics and performance foundation, ending in a real takeoff go/no-go decision with a performance chart.
 
 **Testable features:**
-- [ ] Home page with a clear start, and **Resume** that returns you to the exact segment you left
-- [ ] Lesson player: decision hook → prediction → segments with a question each → worked example → scenario
-- [ ] Feedback on every answer explaining the right answer and the trap in the option you picked
-- [ ] Wrong answer → **one click to the concept** you missed → **try a different question** on it
-- [ ] "Not sure" option that changes scheduling
-- [ ] End-of-lesson re-check of anything missed in that lesson
-- [ ] **Review queue** with spaced scheduling (same day, 1, 3, 7, 16, 35 days)
-- [ ] Progress showing **Studied** and **Demonstrated** separately
-- [ ] Curriculum map page showing all 40 lessons and phases
-- [ ] Source index page with links and check dates
-- [ ] Works on desktop and phone, light and dark
-- [ ] Obsidian vault: curriculum map, milestones, source index, learning design, 10 lesson notes, concept notes, diagrams
-- [ ] One build script that turns the vault into the website, plus a validator
-- [ ] Tested end-to-end: first lesson → wrong answer → concept → retry → review queue
+- [x] Home page with a clear start, and **Resume** that returns you to the exact segment you left
+- [x] Lesson player: decision hook → prediction → segments with a question each → worked example → scenario
+- [x] Feedback on every answer explaining the right answer and the trap in the option you picked
+- [x] Wrong answer → **one click to the concept** you missed → **try a different question** on it
+- [x] "Not sure" option that changes scheduling
+- [x] End-of-lesson re-check of anything missed in that lesson
+- [x] **Review queue** with spaced scheduling (same day, 1, 3, 7, 16, 35 days)
+- [x] Progress showing **Studied** and **Demonstrated** separately
+- [x] Curriculum map page showing all 40 lessons and phases
+- [x] Source index page with links and check dates
+- [x] Works on desktop and phone, light and dark
+- [x] Obsidian vault: curriculum map, milestones, source index, learning design, 10 lesson notes, concept notes, diagrams
+- [x] One build script that turns the vault into the website, plus a validator
+- [x] Tested end-to-end: first lesson → wrong answer → concept → retry → review queue
+
+### Phase 1 verification record (2026-12-01)
+
+- **Validator:** `scripts/build.mjs --check` passes: every link resolves, every answer key is a valid choice, every choice has an explanation, every ACS code is on the verified list, and every concept has at least 3 standalone questions.
+- **Numbers:** `scripts/verify-numbers.mjs` recomputes 91 values (pressure and density altitude, load factor, stall speeds, TAS, every chart interpolation and margin) and checks the notes state them.
+- **Browser test:** `tests/journey.mjs` passes 47 checks: first lesson → wrong answer → concept → different question → end-of-lesson recheck → resume → review a day later (time-shifted) → missed item returns in the session → Demonstrated count. Every lesson completes, all 99 questions render, and no page scrolls sideways at phone width.
+- **Accessibility:** automated WCAG 2 A/AA check (axe-core) shows no violations on any page, light or dark.
+- **Independent technical review** against PHAK, AFH, ACS, 14 CFR, and FAA safety publications found 4 errors and 7 minor issues, all fixed:
+  - PERF-01's prediction key said "test pilot in ideal conditions"; the PHAK says average piloting skill.
+  - VA was presented as absolute protection; it now carries the PHAK's limits (one input, one axis, smooth air; gusts can exceed limits at any speed).
+  - The 14 CFR 61.39 rule was worded backwards; the example was right.
+  - The suggestion that only VA varies with weight was wrong; VS0 and VS1 are marked at maximum weights.
+  - Minor fixes: 91.103(b)(1) vs (b)(2) scope, the density-altitude error band, the rule-of-thumb definition, three page citations, the stall-recovery wording, the full VA definition, and two editorial fixes.
 
 ## Phase 2 — 50%
 

@@ -14,7 +14,7 @@ acs: [PA.I.F.K2a, PA.IV.A.K1, PA.VII.B.R6]
 1. Standard temp = 15 − 2 × (pressure altitude in thousands)
 2. **Density altitude ≈ pressure altitude + 120 × (actual temp − standard temp)**
 
-It runs about 2–4% high compared with an exact calculation, which errs on the safe side.
+It runs a little high compared with an exact calculation (about 25 to 230 feet in this course's examples, more on hotter days), which errs on the safe side.
 
 **Effects of high density altitude:**
 - less engine power and propeller thrust;

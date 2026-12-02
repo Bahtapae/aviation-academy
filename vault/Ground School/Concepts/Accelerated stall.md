@@ -52,5 +52,5 @@ answer: a
 why:
   a: "Correct. Pulling G raises the angle of attack needed, so the wing reaches its critical angle at a higher airspeed (AFH 5-19)."
   b: "Steep turns and abrupt pull-ups are common setups, in any attitude."
-  c: "Below VA the wing **will** stall before it's overstressed. That's an accelerated stall, and it's what protects the structure."
+  c: "Below VA a hard pull still stalls the wing. That's an accelerated stall, and it's what normally protects the structure."
 ```

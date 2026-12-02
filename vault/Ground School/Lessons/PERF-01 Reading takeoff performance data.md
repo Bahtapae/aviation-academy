@@ -33,12 +33,12 @@ kind: predict
 concept: performance-data-assumptions
 prompt: "A takeoff chart in the handbook was most likely produced using:"
 choices:
-  a: "A new airplane in good condition, flown by a test pilot in ideal conditions"
+  a: "A new airplane in good working order, flown with average piloting skill under normal conditions"
   b: "An average rental airplane, flown by an average student"
   c: "A worn airplane, so the numbers are conservative"
 answer: a
 why:
-  a: "Correct. The PHAK says the data come from a new airplane in good working order. That's why your numbers may be worse than the chart."
+  a: "Correct. The PHAK says the data come from test flights in a new airplane in good working order, with average piloting skills. An older airplane, or less practiced technique, can do worse than the chart."
   b: "Manufacturers test new airplanes. A tired engine, dirty wings, or soft tires make real-world numbers worse."
   c: "The chart has no built-in safety margin. If anything, it's optimistic for an older airplane."
 ```

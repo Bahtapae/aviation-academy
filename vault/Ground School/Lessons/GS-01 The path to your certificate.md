@@ -56,7 +56,7 @@ Your path to a private pilot certificate is set by law in Part 61 of the Federal
 - meet the **aeronautical experience** requirements;
 - get an instructor's **endorsement** saying you're ready for the practical test, and **pass** it.
 
-The experience requirement is in **14 CFR 61.109**: at least **40 hours** of flight time, including at least **20 hours** of training with an instructor and **10 hours** of solo. Inside those totals are specific items, such as 3 hours of night training, 3 hours of instrument training, a 150-nautical-mile solo cross-country with landings at three points, and 3 takeoffs and landings at a towered airport.
+The experience requirement is in **14 CFR 61.109**: at least **40 hours** of flight time, including at least **20 hours** of training with an instructor and **10 hours** of solo. Inside those totals are specific items, such as 3 hours of night training, 3 hours of instrument training, a 150-nautical-mile solo cross-country with landings at three points, and 3 solo full-stop takeoffs and landings at a towered airport.
 
 Forty hours is a legal **minimum**, not a prediction. Budget for more.
 
@@ -84,7 +84,7 @@ You'll take two exams, and the second one has two parts.
 
 **The knowledge test** (the "written") is a computer test at an approved testing center. For Private Pilot Airplane (test code PAR) it is **60 multiple-choice questions**, **2 hours**, and a passing score of **70%**. You can take it at 15. You need an instructor's endorsement first. Your score report lists an **ACS code** for each area you missed, so you and your examiner know what to review.
 
-Once you pass, the clock starts. Under 14 CFR 61.39, you must complete the practical test within the **24 calendar months** before the month you take it. Pass the written in March 2027, and your checkride must be done by the end of March 2029.
+Once you pass, the clock starts. Under 14 CFR 61.39, you must have passed the knowledge test within the **24 calendar months** before the month you complete the practical test. Pass the written in March 2027, and your checkride must be done by the end of March 2029.
 
 **The practical test** (the "checkride") is given by an FAA inspector or a designated pilot examiner. It starts with an **oral** portion on the ground, then a **flight** portion. Both are graded against the **Airman Certification Standards (ACS)**.
 
@@ -141,7 +141,7 @@ You'll hear a lot of advice in aviation. Sorting it into three bins will save yo
 |---|---|---|
 | **Legal requirement** | 14 CFR (the regulations) | You **must**. Breaking it is a violation. |
 | **FAA guidance** | FAA handbooks, the ACS, advisory circulars, FAA safety publications | Not law, but it's the FAA's recommended practice and what you're tested on. |
-| **Rule of thumb** | Instructors, experienced pilots, common practice | A useful approximation or personal safety margin. Not required, and sometimes not precise. |
+| **Rule of thumb** | Instructors, experienced pilots, common practice, and sometimes FAA handbooks | A useful approximation or personal safety margin, even when a handbook prints it. Not required, and sometimes not precise. |
 
 Three examples about the same topic, runway length:
 
@@ -188,7 +188,7 @@ why:
 ## Legal, guidance, or rule of thumb?
 
 > [!legal] Legal requirements in this lesson
-> Age 17, English, endorsements, both tests, and 40 hours with the 61.109 specifics (14 CFR 61.103, 61.109). Student pilot certificate at 16 (61.83). Third-class medical to fly solo (61.23). Knowledge test within 24 calendar months of the checkride (61.39).
+> Age 17, English, endorsements, both tests, and 40 hours with the 61.109 specifics (14 CFR 61.103, 61.109). Student pilot certificate at 16 (61.83). Third-class medical to fly solo (61.23). Knowledge test passed within the 24 calendar months before the month of the checkride (61.39).
 
 > [!guidance] FAA guidance in this lesson
 > The ACS defines how you're graded. The FAA testing matrix sets the knowledge test format: 60 questions, 2 hours, 70%.
@@ -200,7 +200,7 @@ why:
 
 - The **regulations** (Part 61) set the requirements. The **ACS** sets the grading standard.
 - 16 to solo, 17 for the certificate, a medical before solo, 40 hours minimum.
-- The written is 60 questions, 2 hours, 70%, and it's good for 24 calendar months.
+- The written is 60 questions, 2 hours, 70%. Your checkride must come within 24 calendar months of passing it.
 - Sort every piece of advice into **legal**, **guidance**, or **rule of thumb**.
 
 Next: [[ATM-01 The standard atmosphere]]

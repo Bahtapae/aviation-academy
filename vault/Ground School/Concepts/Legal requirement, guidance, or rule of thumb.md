@@ -1,7 +1,7 @@
 ---
 id: rule-types
 title: Legal requirement, guidance, or rule of thumb
-summary: "Regulations (14 CFR) are law: you must. FAA handbooks, the ACS, and safety publications are guidance and the testing standard. Rules of thumb are useful approximations or personal margins, not requirements."
+summary: "Regulations (14 CFR) are law: you must. FAA handbooks, the ACS, and safety publications are guidance and the testing standard. A rule of thumb is an approximation or personal margin, not a requirement, even when a handbook prints it."
 lessons: [GS-01]
 acs: []
 ---
@@ -12,9 +12,12 @@ acs: []
 |---|---|---|
 | **Legal** | 14 CFR | You must. Breaking it is a violation. |
 | **Guidance** | FAA handbooks, ACS, advisory circulars, FAA safety publications | Recommended practice and the testing standard. Not law. |
-| **Rule of thumb** | Common practice | An approximation or personal margin. Useful, not required. |
+| **Rule of thumb** | Common practice, instructors, and sometimes handbooks | An approximation or personal margin. Useful, not required. |
 
-**How to tell:** ask "where is this written?" If it's a 14 CFR section, it's legal. If it's in an FAA handbook or the ACS, it's guidance. If nobody can point to either, it's a rule of thumb.
+**How to tell:**
+1. Is it in 14 CFR? Then it's **legal**.
+2. Is it an **approximation** (like "about 2% per 1,000 feet") or a **personal margin** (like "add 50%")? Then it's a **rule of thumb**, even if an FAA handbook prints it.
+3. Otherwise, if it's recommended practice in an FAA handbook, the ACS, or an FAA safety publication, it's **guidance**.
 
 Every lesson on this site ends with a "Legal, guidance, or rule of thumb?" section.
 

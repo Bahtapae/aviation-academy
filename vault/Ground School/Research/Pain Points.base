@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.inFolder("Ground School/Research/Pain Points")
+views:
+  - type: table
+    name: By impact
+    order:
+      - file.name
+      - note.impact
+      - note.area
+      - note.evidence
+      - note.site_status
+  - type: table
+    name: By area
+    groupBy:
+      property: note.area
+      direction: ASC
+    order:
+      - file.name
+      - note.impact
+      - note.evidence

@@ -85,6 +85,13 @@ const PAGES = {
 };
 for (const [n, r] of Object.entries(PAGES)) linkMap.set(n, { kind: 'page', id: r });
 linkMap.set('04 How to use this vault', { kind: 'vault-only' });
+// Research and reference notes live only in Obsidian; links to them render as plain text on the site.
+for (const sub of ['Research', 'Reference']) {
+  const walk = (dir) => { if (!fs.existsSync(dir)) return; for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (f.isDirectory()) walk(path.join(dir, f.name)); else if (f.name.endsWith('.md')) linkMap.set(f.name.replace(/\.md$/, ''), { kind: 'vault-only' });
+  } };
+  walk(path.join(VAULT, sub));
+}
 
 // ---------- sources ----------
 const sources = {};

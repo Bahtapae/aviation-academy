@@ -12,7 +12,7 @@ checked: 2026-12-01
 
 Start here → [[GS-01 The path to your certificate]]
 
-Related notes: [[01 Milestones]] · [[02 Source Index]] · [[03 Learning Design]] · [[04 How to use this vault]]
+Related notes: [[01 Milestones]] · [[02 Source Index]] · [[03 Learning Design]] · [[04 How to use this vault]] · [[R00 Research Map]] (what students struggle with) · [[Glossary]] · [[Mnemonics and memory aids]]
 
 ## How the curriculum is built
 

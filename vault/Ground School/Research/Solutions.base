@@ -1,0 +1,10 @@
+filters:
+  and:
+    - file.inFolder("Ground School/Research/Solutions")
+views:
+  - type: table
+    name: All solutions
+    order:
+      - file.name
+      - note.strength
+      - note.fixes

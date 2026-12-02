@@ -70,6 +70,13 @@ Back to [[00 Curriculum Map]].
 - **Used for:** 40 hours total; 20 training; 10 solo; cross-country, night, instrument, test-prep and solo specifics (61.109(a)(1)–(5))
 - **Checked:** 2026-12-01
 
+### CFR-91.205
+- **Title:** 14 CFR 91.205 — Powered civil aircraft with standard category U.S. airworthiness certificates: Instrument and equipment requirements
+- **Type:** Regulation
+- **URL:** https://www.law.cornell.edu/cfr/text/14/91.205
+- **Used for:** Required equipment for VFR day (91.205(b)) and VFR night (91.205(c)); the TOMATO FLAMES and FLAPS memory aids
+- **Checked:** 2026-12-01
+
 ### CFR-91.9
 - **Title:** 14 CFR 91.9 — Civil aircraft flight manual, marking, and placard requirements
 - **Type:** Regulation
@@ -86,6 +93,13 @@ Back to [[00 Curriculum Map]].
 
 ## FAA handbooks
 
+### PHAK-2
+- **Title:** Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 2: Aeronautical Decision-Making
+- **Type:** FAA handbook
+- **URL:** https://www.faa.gov/sites/faa.gov/files/04_phak_ch2.pdf
+- **Used for:** Hazardous attitudes and antidotes (2-5); IMSAFE and PAVE (2-8); 3P model (2-15); DECIDE model (2-18)
+- **Checked:** 2026-12-01
+
 ### PHAK-5
 - **Title:** Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 5: Aerodynamics of Flight
 - **Type:** FAA handbook
@@ -97,7 +111,7 @@ Back to [[00 Curriculum Map]].
 - **Title:** Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 8: Flight Instruments
 - **Type:** FAA handbook
 - **URL:** https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
-- **Used for:** Pitot-static system (8-1 to 8-3); altimeter errors (8-4, 8-5); types of altitude (8-6, 8-7); IAS (8-8); CAS, TAS, and the 2% rule (8-9); ASI markings, VS0 and VS1 at maximum weights (8-9); VA not marked (8-10); blockages (8-10, 8-11); alternate static (8-2, 8-3, 8-11)
+- **Used for:** Pitot-static system (8-1 to 8-3); altimeter errors (8-4, 8-5); types of altitude (8-6, 8-7); IAS (8-8); CAS, TAS, and the 2% rule (8-9); ASI markings, VS0 and VS1 at maximum weights (8-9); magnetic compass variation, deviation, dip, turning and acceleration errors, agonic line (8-24 to 8-27); VA not marked (8-10); blockages (8-10, 8-11); alternate static (8-2, 8-3, 8-11)
 - **Checked:** 2026-12-01
 
 ### PHAK-11
@@ -128,6 +142,13 @@ Back to [[00 Curriculum Map]].
 - **Used for:** Check POH/AFM performance before flight (6-1); density altitude (6-1, 6-11); wind (6-3); soft surfaces (6-13); takeoff abort point (6-14)
 - **Checked:** 2026-12-01
 
+### AIM-4-3-13
+- **Title:** Aeronautical Information Manual, 4-3-13: Traffic Control Light Signals (Table 4-3-13)
+- **Type:** FAA guidance
+- **URL:** https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html
+- **Used for:** Meaning of each tower light gun signal on the ground and in flight
+- **Checked:** 2026-12-01
+
 ## FAA safety publications
 
 ### FAA-P-8740-2
@@ -152,6 +173,6 @@ Back to [[00 Curriculum Map]].
 - **Checked:** 2026-12-01
 
 ## Coming in later phases
-- **AIM** (Aeronautical Information Manual) — airports, airspace, radio, weather (Phases 3–4)
+- **AIM** (Aeronautical Information Manual) — more sections for airports, airspace, radio, weather (Phases 3–4)
 - **PHAK chapters 2, 6, 7, 9, 10, 12–17** — as each module is built
 - **FAA-CT-8080-2H** Airman Knowledge Testing Supplement — the charts and figures used on the real test (Phase 3–4)

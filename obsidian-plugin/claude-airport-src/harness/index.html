@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+body{margin:0;--text-normal:#222;--text-muted:#666;--text-faint:#999;--background-modifier-hover:rgba(0,0,0,.05);--interactive-accent:#7a5af8;background:#fff;font-family:system-ui}
+body.theme-dark{--text-normal:#ddd;--text-muted:#999;--text-faint:#777;--background-modifier-hover:rgba(255,255,255,.06);background:#1e1e1e}
+#root{width:100vw;height:100vh}
+</style></head><body><div id="root"></div>
+<script src="ca3.js"></script>
+<script>
+const night = location.hash.includes('dark'); if (night) document.body.classList.add('theme-dark');
+const now = new Date().toISOString();
+window.STATUS = {updated: now, state:'working', current:'Building the Instrument Playground lesson', completed: 4, lead:'b2',
+ bots:[
+  {id:'b1',name:'Scout',station:'research',state:'working',task:'Reading FAA handbook chapter 8',note:''},
+  {id:'b2',name:'Wright',station:'build',state:'working',task:'Drawing the six-pack instruments in SVG',note:''},
+  {id:'b3',name:'Checklist',station:'test',state:'working',task:'Running 47 browser checks',note:''},
+  {id:'b4',name:'Planner',station:'plan',state:'done',task:'Scope for the next 5%',note:''},
+  {id:'b5',name:'Courier',station:'publish',state:'idle',task:'',note:''},
+  {id:'b6',name:'Sajjad',station:'you',state:'waiting',task:'Move nav lessons earlier?',note:''},
+  {id:'b7',name:'Rivet',station:'build',state:'working',task:'Lesson quiz blocks',note:''},
+ ],
+ log:[{t:now,text:'Planner finished the scope'},{t:now,text:'Scout started research'}]};
+window.panel = new CA3.AirportPanel(document.getElementById('root'), {night});
+panel.update(STATUS);
+</script></body></html>

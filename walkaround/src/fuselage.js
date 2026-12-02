@@ -43,8 +43,11 @@ export function buildUpperCowl(M) {
   const g = new THREE.Group(); g.name = 'Upper cowling';
   const inletCut = (z) => ({ poly: [[z - 0.028, 1.252], [z + 0.028, 1.252], [z + 0.028, 1.268], [z - 0.028, 1.268]], r: 0.046, plane: 'front', maxS: 0.3 });
   const cm = applyCuts(M.paint.clone(), [{ ...OIL_DOOR, plane: 'top', minY: 1.35 }], { extra: STRIPES, clip: 'vObjPos.y < 1.15', clipJS: (q) => q.y < 1.15 });
-  cm.side = THREE.DoubleSide;
-  const shell = withCuts(new THREE.Mesh(loft({ s0: S0, s1: 1.552, ns: 70, nt: 160 }), cm)); g.add(shell);
+  const shellGeo = loft({ s0: S0, s1: 1.552, ns: 70, nt: 160 });
+  const shell = withCuts(new THREE.Mesh(shellGeo, cm)); g.add(shell);
+  // inside of the cowling: grey primer, seen when it is lifted off
+  const im = applyCuts(new THREE.MeshStandardMaterial({ color: '#8E918C', roughness: 0.8, metalness: 0.1, side: THREE.BackSide }), [{ ...OIL_DOOR, plane: 'top', minY: 1.35 }], { clip: 'vObjPos.y < 1.15', clipJS: (q) => q.y < 1.15 });
+  g.add(withCuts(new THREE.Mesh(shellGeo, im)));
   const nm = applyCuts(M.paint.clone(), [inletCut(-0.27), inletCut(0.27)], { clip: 'vObjPos.y < 1.15', clipJS: (q) => q.y < 1.15 }); nm.side = THREE.DoubleSide;
   const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), nm);
   const q0 = section(S0); nose.scale.set(q0.b, 0.04, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); nose.updateMatrix(); nose.geometry.applyMatrix4(nose.matrix); nose.position.set(0, 0, 0); nose.rotation.set(0, 0, 0); nose.scale.set(1, 1, 1); withCuts(nose); g.add(nose);
@@ -59,7 +62,18 @@ export function buildUpperCowl(M) {
   const latch = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.004, 16), M.chromeDark); latch.position.copy(topPt(1.24, 0.29, 0.005)).sub(pivotAt); pivot.add(latch);
   g.add(tubeAlong(outline(OIL_DOOR.poly, OIL_DOOR.r + 0.002, 6).map(([s, z]) => topPt(s, z, 0.001)), 0.0025, M.rubber));
   pivot.name = 'Oil access door';
-  return { group: g, oilDoor: pivot };
+  // quarter-turn camloc fasteners along the split line, six per side; they turn before the cowling lifts
+  const fasteners = [], headM = M.chromeDark, slotM = M.rubber;
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const s = 0.42 + i * 0.2, at = sidePt(s, 1.175, side, 0.0012);
+    const f = new THREE.Group(); f.position.copy(at); f.rotation.y = side > 0 ? 0 : Math.PI; g.add(f);
+    const spin = new THREE.Group(); f.add(spin);
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0095, 0.003, 24), headM); head.rotation.x = Math.PI / 2; spin.add(head);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.0016, 0.0012), slotM); slot.position.z = 0.0018; spin.add(slot);
+    const well = new THREE.Mesh(new THREE.RingGeometry(0.0094, 0.0115, 24), M.rubber); well.position.z = -0.0004; f.add(well);
+    fasteners.push(spin);
+  }
+  return { group: g, oilDoor: pivot, fasteners };
 }
 
 export function fuselageCuts() {
@@ -95,11 +109,7 @@ const STRIPES = `
     float rv = 0.0;
     for (int i = 0; i < 4; i++) { float js = 3.95 + float(i) * 1.067; if (i == 1) js = 5.05; if (i == 2) js = 6.1; if (i == 3) js = 7.15;
       vec2 d = vec2(st - js - 0.018, (fract(y / 0.04) - 0.5) * 0.04); rv = max(rv, 1.0 - smoothstep(0.0016, 0.0024, length(d))); }
-    float cl = step(0.32, st) * step(st, 1.5) * step(0.22, az);
-    vec2 cd = vec2((fract(st / 0.115) - 0.5) * 0.115, y - 1.135); float cam = cl * (1.0 - smoothstep(0.0045, 0.006, length(cd)));
-    float camRing = cl * (smoothstep(0.0035, 0.0045, length(cd)) - smoothstep(0.0055, 0.0065, length(cd)));
-    diffuseColor.rgb *= 1.0 - 0.17 * sl - 0.1 * rv - 0.18 * camRing;
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.63, 0.64), cam * 0.7);
+    diffuseColor.rgb *= 1.0 - 0.17 * sl - 0.1 * rv;
   }`;
 
 export function loft({ s0 = S0, s1 = S1, inset = 0, ns = 230, nt = 120, flip = false } = {}) {

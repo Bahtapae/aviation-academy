@@ -174,24 +174,31 @@ plane.doorL.handle.userData.z0 = plane.doorL.handle.position.z;
 
 // ---------- cowling, oil door and dipstick ----------
 const COWL_C = V(-0.85, 1.35, 0), cowlPivot = new THREE.Group(); cowlPivot.position.copy(COWL_C); plane.group.add(cowlPivot); cowlPivot.attach(plane.cowl.group);
-const COWL_OFF = { pos: V(-0.4, 0.24, -2.6), rot: 0.55 };
+const COWL_OFF = { pos: V(-0.3, 0.24, 2.5), rot: -0.55 };
 const cowl = { state: 'on', t: 0 }; const oil = { angle: 0, target: 0 }, dip = { out: 0, target: 0 };
 const DIP_AXIS = V(0.06, 0.16, 0.03).normalize(), DIP_HOME = plane.engine.dipstick.position.clone();
+// Timeline (seconds): fasteners turn one by one, the front tips up, the cowling lifts clear, then it is carried aside and set down.
+const FAST = plane.cowl.fasteners, T_FAST = 0.07, T_F = FAST.length * T_FAST + 0.15, T_TIP = T_F + 0.45, T_LIFT = T_TIP + 0.5, T_END = T_LIFT + 1.5;
 function toggleCowl() {
-  if (move) return;
-  if (cowl.state === 'on') { cowl.state = 'removing'; cowl.t = 0; oil.target = 0; for (let i = 0; i < 6; i++) setTimeout(() => sounds.detent(), i * 90); }
-  else if (cowl.state === 'off') { cowl.state = 'replacing'; cowl.t = 0; dip.target = 0; }
+  if (cowl.state === 'on') { cowl.state = 'removing'; cowl.t = 0; oil.target = 0; dip.target = 0; cowl.ticked = 0; refreshUI(); }
+  else if (cowl.state === 'off') { cowl.state = 'replacing'; cowl.t = 0; dip.target = 0; cowl.ticked = 0; refreshUI(); }
 }
+function openCowl() { if (cowl.state === 'on') { toggleCowl(); setTimeout(() => { if (exploring()) goTo(SPOTS.engine); }, (T_LIFT + 0.3) * 1000); } else if (cowl.state === 'off') toggleCowl(); }
 function stepCowl(dt) {
   const L = COWL_OFF, P0 = COWL_C;
   if (cowl.state === 'removing' || cowl.state === 'replacing') {
-    cowl.t += dt; const dur = 2.6, k0 = clamp(cowl.t / dur, 0, 1), k = cowl.state === 'removing' ? k0 : 1 - k0;
-    // release the camlocs, lift straight up off the engine, then carry it aside and set it down on the ramp
-    const lift = ease.inOut(clamp((k - 0.2) / 0.3, 0, 1)) * 0.3, carry = ease.inOut(clamp((k - 0.45) / 0.55, 0, 1));
-    cowlPivot.position.set(lerp(P0.x, L.pos.x, carry), lerp(P0.y + lift, L.pos.y, carry) + Math.sin(Math.PI * carry) * 0.25, lerp(P0.z, L.pos.z, carry));
-    cowlPivot.rotation.y = L.rot * carry;
-    door.cowlOff = k > 0.35;
-    if (k0 >= 1) { if (cowl.state === 'replacing') { for (let i = 0; i < 6; i++) setTimeout(() => sounds.detent(), i * 90); sounds.thunk(0.4); } else sounds.thunk(0.5); cowl.state = cowl.state === 'removing' ? 'off' : 'on'; refreshUI(); }
+    cowl.t += dt;
+    // removing plays the timeline forward; replacing plays it backward
+    const tl = cowl.state === 'removing' ? cowl.t : T_END - cowl.t;
+    FAST.forEach((f, i) => { const k = clamp((tl - i * T_FAST) / T_FAST, 0, 1); f.rotation.z = ease.out(k) * Math.PI / 2; });
+    const ticks = cowl.state === 'removing' ? Math.min(FAST.length, Math.floor(tl / T_FAST + 0.5)) : Math.min(FAST.length, Math.floor((T_F - 0.15 - Math.min(tl, T_F - 0.15)) / T_FAST));
+    while (cowl.ticked < ticks) { cowl.ticked++; sounds.detent(); }
+    const tip = ease.inOut(clamp((tl - T_F) / (T_TIP - T_F), 0, 1)), lift = ease.inOut(clamp((tl - T_TIP) / (T_LIFT - T_TIP), 0, 1)), carry = ease.inOut(clamp((tl - T_LIFT) / (T_END - T_LIFT), 0, 1));
+    const settle = carry > 0.9 ? Math.sin((carry - 0.9) / 0.1 * Math.PI) * 0.01 : 0;
+    cowlPivot.position.set(lerp(P0.x, L.pos.x, carry), lerp(P0.y + tip * 0.05 + lift * 0.28, L.pos.y, carry) + Math.sin(Math.PI * carry) * 0.3 - settle, lerp(P0.z, L.pos.z, carry));
+    cowlPivot.rotation.set(0, L.rot * carry, (tip * 5 - carry * 5) * deg);
+    door.cowlOff = tl > T_TIP;
+    if (cowl.t >= T_END) { sounds.thunk(cowl.state === 'removing' ? 0.45 : 0.6); cowl.state = cowl.state === 'removing' ? 'off' : 'on'; refreshUI(); }
   }
   oil.angle += (oil.target - oil.angle) * Math.min(1, dt * 7); plane.cowl.oilDoor.rotation.x = -oil.angle;
   dip.out += (dip.target - dip.out) * Math.min(1, dt * 5); plane.engine.dipstick.position.copy(DIP_HOME).addScaledVector(DIP_AXIS, dip.out * 0.27);
@@ -200,8 +207,9 @@ const engineOpen = () => cowl.state === 'off' || oil.target > 0;
 
 // ---------- the study card ----------
 let studied = null;
+const SHOW_FACTS = false; // the descriptions stay in the code for the lessons later
 function study(part) {
-  studied = part; if (!part) { ui.card.hidden = true; return; }
+  studied = part; if (!part || !SHOW_FACTS) { ui.card.hidden = true; return; }
   ui.card.hidden = false; ui.card.querySelector('h2').textContent = part.name; ui.card.querySelector('.what').textContent = part.what;
   const ck = ui.card.querySelector('.check'); ck.hidden = !part.check; ck.querySelector('span').textContent = part.check || '';
 }
@@ -227,9 +235,9 @@ const C = plane.controls, G = plane.gauges;
 const pct = (v) => Math.round(v * 100) + '%';
 const items = [
   { id: 'handle', obj: plane.doorL.handle, name: 'Door handle', when: exploring, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close' : 'Click to open') },
-  { id: 'cowling', obj: plane.cowl.group, name: 'Upper cowling', when: () => exploring() && cowl.state === 'on', noBump: true, click: () => study({ name: 'Upper cowling', what: 'The top half of the engine cover, held by quarter-turn camloc fasteners along the split line. It streamlines the nose and, with the baffles, steers cooling air through the cylinders. Use Open the cowling to lift it off and see the engine.', check: 'On preflight, check the fasteners are all secure and the cowling is not cracked.' }), info: () => 'Click to learn about it' },
+  { id: 'cowling', obj: plane.cowl.group, name: 'Upper cowling', when: () => exploring() && cowl.state === 'on', noBump: true, click: () => openCowl(), info: () => 'Click to take it off' },
   { id: 'oildoor', obj: plane.cowl.oilDoor, name: 'Oil access door', when: exploring, click: () => { oil.target = oil.target ? 0 : 105 * deg; sounds.detent(); if (!oil.target) dip.target = 0; refreshUI(); }, info: () => (oil.target ? 'Click to close' : 'Click to open and check the oil') },
-  { id: 'dip', obj: plane.engine.dipstick, name: 'Dipstick', when: () => exploring() && engineOpen(), click: () => { dip.target = dip.target ? 0 : 1; sounds.detent(); if (dip.target) setTimeout(() => toast('The oil reaches the 7-quart mark. Minimum is 5 quarts; fill to 8 for normal flights under 3 hours.', 5200), 500); }, info: () => (dip.target ? 'Click to put it back' : 'Click to pull it and read the level') },
+  { id: 'dip', obj: plane.engine.dipstick, name: 'Dipstick', when: () => exploring() && engineOpen(), click: () => { dip.target = dip.target ? 0 : 1; sounds.detent(); }, info: () => (dip.target ? 'Click to put it back' : 'Click to pull it and read the level') },
   { id: 'inner', obj: plane.doorL.innerHandle, name: 'Door handle', when: seated, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close the door' : 'Click to open the door') },
   { id: 'yoke', obj: C.yokes[0].wheel, name: 'Control wheel', when: seated, drag: yokeDrag, info: () => `Pitch ${S.yoke[0] > 0.02 ? 'nose up' : S.yoke[0] < -0.02 ? 'nose down' : 'neutral'}, roll ${S.yoke[1] > 0.02 ? 'right' : S.yoke[1] < -0.02 ? 'left' : 'level'}`, dblclick: () => { S.yoke = [0, 0]; } },
   { id: 'yoke2', obj: C.yokes[1].wheel, name: 'Control wheel (right seat)', when: seated, drag: yokeDrag, info: () => 'Linked to yours' },
@@ -247,12 +255,12 @@ const items = [
   { id: 'hdg', obj: G.hi.knob, name: 'Heading indicator knob', when: seated, drag: (dx, dy) => { S.hdg = (S.hdg + (dx - dy) * 0.25 + 360) % 360; }, info: () => String(Math.round(S.hdg)).padStart(3, '0') + '°' },
 ];
 // every engine part is clickable once you can see it
-for (const part of plane.engine.parts) if (part.id !== 'dipstick') items.push({ id: 'p-' + part.id, obj: part.obj, name: part.name, noBump: true, when: () => exploring() && cowl.state === 'off', click: () => study(part), info: () => 'Click to learn what it does' });
-items.push({ id: 'p-dipstick-filler', obj: plane.engine.oilFiller.children[0], name: 'Oil filler neck', noBump: true, when: () => exploring() && engineOpen(), click: () => study(plane.engine.parts.find((p) => p.id === 'dipstick')), info: () => 'Click to learn about it' });
+for (const part of plane.engine.parts) if (part.id !== 'dipstick') items.push({ id: 'p-' + part.id, obj: part.obj, name: part.name, noBump: true, when: () => exploring() && cowl.state === 'off', click: () => focusPart(part), info: () => 'Click to look closer' });
+items.push({ id: 'p-dipstick-filler', obj: plane.engine.oilFiller.children[0], name: 'Oil filler neck', noBump: true, when: () => exploring() && engineOpen(), click: () => focusPart(plane.engine.parts.find((p) => p.id === 'dipstick')), info: () => 'Click to look closer' });
 for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive && !o.userData.glowable) { const m0 = o.material, m = m0.clone(); m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; m.userData = m0.userData; o.material = m; o.userData.glowable = true; o.userData.baseEmissive = m.emissive.clone(); } });
 function glow(it, on) { if (!it) return; it.obj.traverse((o) => { if (o.userData.glowable) { if (on) o.material.emissive.set('#5A3A00'); else o.material.emissive.copy(o.userData.baseEmissive); } }); }
 const flapName = (v) => (v === 30 ? 'FULL' : v + '°');
-function flapNote() { if (!S.master) toast('The flaps are electric. Turn on the master switch and they will move.'); }
+function flapNote() {}
 let dragStartFlap = 0, dragAccumY = 0;
 function flapDrag(dx, dy, st) { if (st) { dragStartFlap = S.flapsSet; return; } const nv = clamp(Math.round((dragStartFlap + dragAccumY * 0.25) / 10) * 10, 0, 30); if (nv !== S.flapsSet) { S.flapsSet = nv; sounds.detent(); flapNote(); } }
 function yokeDrag(dx, dy) { S.yoke[0] = clamp(S.yoke[0] - dy * 0.0055, -1, 1); S.yoke[1] = clamp(S.yoke[1] + dx * 0.005, -1, 1); }
@@ -354,14 +362,14 @@ function setHint(html) { ui.hint.innerHTML = html; ui.hint.hidden = !html; }
 function refreshUI() {
   ui.spots.hidden = !exploring(); ui.seatBar.hidden = !seated();
   ui.getin2.hidden = !(exploring() && door.state === 'open');
-  ui.cowlBtn.textContent = cowl.state === 'off' ? 'Put the cowling back' : 'Open the cowling'; ui.partsBtn.hidden = cowl.state !== 'off';
+  ui.cowlBtn.textContent = cowl.state === 'off' ? 'Put the cowling back' : cowl.state === 'on' ? 'Take the cowling off' : 'Working…'; ui.cowlBtn.disabled = cowl.state !== 'on' && cowl.state !== 'off'; ui.partsBtn.hidden = cowl.state !== 'off';
   if (cowl.state !== 'off') ui.parts.hidden = true;
   if (exploring()) setHint(door.state === 'open' ? 'The door is open. <b>Click Get in</b> when you are ready to climb aboard.' : '<b>Click the door handle</b> to open the door. Fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Space</kbd> up, <kbd>C</kbd> or <kbd>Ctrl</kbd> down, <kbd>Shift</kbd> faster. Drag to look.');
   else setHint('');
 }
 let toastT = 0; function toast(msg, ms = 3200) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (ui.toast.hidden = true), ms); }
 function nudge() { plane.doorL.handle.userData.bump = 1.6; toast('Open the door first. The handle is on the back edge of the door, below the window.'); }
-ui.cowlBtn.addEventListener('click', () => { if (cowl.state === 'on') { toggleCowl(); setTimeout(() => goTo(SPOTS.engine), 300); } else if (cowl.state === 'off') { study(null); toggleCowl(); } });
+ui.cowlBtn.addEventListener('click', openCowl);
 ui.partsBtn.addEventListener('click', () => { ui.parts.hidden = !ui.parts.hidden; });
 ui.parts.querySelector('ol').innerHTML = plane.engine.parts.map((p, i) => `<li><button data-i="${i}">${p.name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button></li>`).join('');
 ui.parts.querySelectorAll('button[data-i]').forEach((b) => b.addEventListener('click', () => focusPart(plane.engine.parts[+b.dataset.i])));
@@ -451,4 +459,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { cowl, toggleCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

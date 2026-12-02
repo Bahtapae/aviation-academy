@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { P, canvasTex, rng, deg, clamp } from './util.js';
-import { buildFuselage, buildDoor, section, sideZ, topY } from './fuselage.js';
+import { buildFuselage, buildDoor, section, sideZ, topY, S0 } from './fuselage.js';
+import { detailMaterials, buildGearDetailed, buildCowlInlets, spinner } from './details.js';
 import { naca, liftingLoft, hinged } from './aero.js';
 import { faceTexture, gauge, needle, knob, lcd, asiAngle, altAngle, vsiAngle, tachAngle } from './instruments.js';
 
@@ -82,7 +83,8 @@ export function buildPlane(env) {
   plane.add(doorL.pivot, doorL.hinges, doorR.pivot, doorR.hinges);
   api.doorL = doorL; api.doorR = doorR;
 
-  buildWing(M, plane, api); buildTail(M, plane, api); buildGear(M, plane, api); buildProp(M, plane, api); buildDetails(M, plane, api);
+  const DM = detailMaterials(); api.DM = DM;
+  buildWing(M, plane, api); buildTail(M, plane, api); buildGearDetailed(M, DM, plane, api); buildProp(M, plane, api, DM); buildCowlInlets(M, DM, plane, S0); buildDetails(M, plane, api);
   buildCabin(M, plane, api);
   return api;
 }
@@ -182,44 +184,9 @@ function buildTail(M, plane, api) {
   const bea = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), M.redLens); bea.scale.set(1, 1.4, 1); bea.position.copy(P(7.72, 2.69, 0)); plane.add(bea); api.beacon = bea;
 }
 
-// ---------------- landing gear: spring-steel mains, oleo nose strut ----------------
-function buildGear(M, plane, api) {
-  const wheel = (r, w, at, pant = true) => {
-    const g = new THREE.Group(); g.position.copy(at);
-    const tire = sh(new THREE.Mesh(new THREE.TorusGeometry(r - w * 0.42, w * 0.5, 16, 40), M.tire)); g.add(tire);
-    const hub = sh(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.52, r * 0.52, w * 0.9, 28), M.hub)); hub.rotation.x = Math.PI / 2; g.add(hub);
-    if (pant) {
-      const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, x = t; pts.push(new THREE.Vector2(Math.max(0.001, Math.sin(Math.PI * Math.pow(t, 0.8)) * 0.5), x - 0.5)); }
-      const p = sh(new THREE.Mesh(new THREE.LatheGeometry(pts, 36), M.paint)); p.rotation.z = Math.PI / 2; p.scale.set(r * 1.25, r * 3.6, w * 2.1); p.position.set(-0.05, r * 0.32, 0); g.add(p);
-    }
-    plane.add(g); return g;
-  };
-  for (const side of [-1, 1]) {
-    const axle = P(3.0, 0.222, side * 1.265); wheel(0.222, 0.15, axle);
-    // tapered flat spring leg
-    const a = P(2.97, 0.76, side * 0.46), b = axle.clone().add(new THREE.Vector3(0.02, 0.06, -side * 0.12)), len = a.distanceTo(b);
-    const leg = sh(new THREE.Mesh(new THREE.BoxGeometry(0.07, len, 0.022), M.paint)); leg.position.copy(a).add(b).multiplyScalar(0.5);
-    leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); plane.add(leg);
-    // step on the left leg (where you put your foot to climb in) and a matching one on the right
-    const st = box(0.11, 0.012, 0.13, M.metal, 0.003); st.position.copy(a.clone().lerp(b, 0.42)).add(new THREE.Vector3(-0.07, 0.0, side * 0.03)); plane.add(st);
-    const brace = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 8), M.metal)); brace.position.copy(st.position).add(new THREE.Vector3(0.05, 0.04, 0)); brace.rotation.z = 0.7; plane.add(brace);
-    if (side < 0) api.step = st;
-    // chocks
-    for (const dx of [-0.32, 0.32]) { const ch = box(0.12, 0.1, 0.22, M.chock, 0.01); ch.position.copy(axle).add(new THREE.Vector3(dx, -0.17, 0)); ch.rotation.z = dx > 0 ? -0.35 : 0.35; plane.add(ch); }
-  }
-  // nose gear
-  const nAxle = P(1.33, 0.18, 0);
-  const nose = new THREE.Group(); plane.add(nose); api.noseGear = nose; nose.position.copy(P(1.2, 0.0, 0));
-  const nw = wheel(0.18, 0.12, nAxle, true); plane.remove(nw); nw.position.sub(nose.position); nose.add(nw);
-  const strutTop = P(1.12, 0.84, 0).sub(nose.position), strutBot = nAxle.clone().sub(nose.position).add(new THREE.Vector3(0, 0.18, 0));
-  const oleo = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, strutTop.distanceTo(strutBot), 16), M.chrome)); oleo.position.copy(strutTop).add(strutBot).multiplyScalar(0.5); oleo.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), strutTop.clone().sub(strutBot).normalize()); nose.add(oleo);
-  const upper = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.22, 16), M.paint)); upper.position.copy(strutTop).add(new THREE.Vector3(0, -0.12, 0)); upper.quaternion.copy(oleo.quaternion); nose.add(upper);
-  const fork = box(0.08, 0.14, 0.16, M.paint, 0.01); fork.position.copy(nAxle).sub(nose.position).add(new THREE.Vector3(0.02, 0.17, 0)); nose.add(fork);
-}
-
 // ---------------- propeller (76 in two-blade, fixed pitch) and spinner ----------------
-function buildProp(M, plane, api) {
-  const hubC = new THREE.Vector3(-0.2, 1.2, 0);
+function buildProp(M, plane, api, DM) {
+  const hubC = new THREE.Vector3(-0.12, 1.2, 0);
   const prop = new THREE.Group(); prop.position.copy(hubC); prop.rotation.x = 68 * deg; plane.add(prop); api.prop = prop;
   const af = naca(0.04, 0.3, 0.11), pitch = 1.52;
   for (const k of [0, 1]) {
@@ -238,9 +205,7 @@ function buildProp(M, plane, api) {
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     const blade = sh(new THREE.Mesh(geo, M.prop)); blade.rotation.x = k * Math.PI; prop.add(blade);
   }
-  const prof = [[0, 0.3], [0.06, 0.27], [0.115, 0.21], [0.155, 0.13], [0.18, 0.05], [0.19, 0.0]].map(([r, h]) => new THREE.Vector2(r, h));
-  const sp = sh(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), M.paint)); sp.rotation.z = -Math.PI / 2; sp.position.set(0.12 - 0.3 + 0.08, 0, 0); prop.add(sp);
-  sp.position.x = 0.2 - 0.3; // spinner from s 0.30 to tip at s 0
+  const spn = spinner(M, DM); spn.scale.x = 0.75; spn.position.x = -0.1; prop.add(spn);
 }
 
 // ---------------- exterior details ----------------
@@ -405,6 +370,9 @@ function buildCabin(M, plane, api) {
     return g;
   };
   C.throttle = plunger(-0.02, 1.11, '#141414', false, 'Throttle'); C.mixture = plunger(0.075, 1.11, '#C8231C', true, 'Mixture');
+  // throttle friction lock: a knurled ring at the panel around the throttle shaft
+  const fl = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.012, 24), M.chromeDark)); fl.rotation.z = Math.PI / 2; fl.position.set(PX - 0.012, 1.11, -0.02); cab.add(fl);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, k = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.0015, 0.0015), M.chrome); k.position.set(PX - 0.012, 1.11 + Math.cos(a) * 0.0162, -0.02 + Math.sin(a) * 0.0162); cab.add(k); }
   // flap lever with detents and position pointer
   const flapG = new THREE.Group(); flapG.position.set(PX - 0.005, 1.14, 0.168); cab.add(flapG); flapG.name = 'Flap lever';
   const slot = box(0.004, 0.11, 0.008, M.bezelInner, 0.001); slot.position.set(PX - 0.002, 1.135, 0.168); cab.add(slot);
@@ -510,8 +478,7 @@ export function applyState(api, dt) {
   // trim: wheel turns, indicator moves, tab deflects opposite to the elevator it helps hold
   C.trimWheel.rotation.z = -s.trim * Math.PI * 3; C.trimInd.position.y = 0.955 + s.trim * 0.03; S.tab.userData.deflect(s.trim * 20 * deg);
   // flaps are electric: they only move with the master switch on, about 3.5 deg per second
-  if (s.master) { const d = s.flapsSet - s.flaps; s.flaps += Math.sign(d) * Math.min(Math.abs(d), 3.5 * dt); }
-  api.flapsMoving = s.master && Math.abs(s.flapsSet - s.flaps) > 0.01;
+  api.flapsMoving = s.flapsMoving;
   const fr = s.flaps * deg; S.flapL.userData.deflect(fr, (s.flaps / 30) * 0.14); S.flapR.userData.deflect(fr, (s.flaps / 30) * 0.14);
   C.flapKnob.position.y = -(s.flapsSet / 30) * 0.09 + 0.03; C.flapPtr.position.y = 1.18 - (s.flaps / 30) * 0.09;
   C.throttle.position.x = PX - (1 - s.throttle) * 0.07; C.mixture.position.x = PX - (1 - s.mixture) * 0.07;
@@ -526,7 +493,8 @@ export function applyState(api, dt) {
   api.fuelNeedleR = (api.fuelNeedleR ?? 60) + ((s.master ? -18 : 60) - (api.fuelNeedleR ?? 60)) * k;
   G.fuelL.rotation.z = api.fuelNeedle * deg; G.fuelR.rotation.z = api.fuelNeedleR * deg;
   api.voltN = (api.voltN ?? 60) + ((s.master ? -8 : 60) - (api.voltN ?? 60)) * k; G.volts.rotation.z = api.voltN * deg;
-  G.amps.rotation.z = (s.master ? 10 + (api.flapsMoving ? 12 : 0) : 0) * deg;
+  G.amps.rotation.z = (s.master ? (s.engine && s.engine.rpm > 1100 ? 12 : -s.ampsLoad * 1.2) : 0) * deg;
+  if (s.engine) G.tach.needle.rotation.z = -tachAngle(s.engine.rpm);
   G.annunciators.forEach((a) => (a.m.emissiveIntensity = s.master && a.lit ? 2.2 : 0));
   const radiosOn = s.master && s.avionics;
   if (api._radios !== radiosOn) { api._radios = radiosOn; G.radios.forEach((r) => r.tex.userData.draw(r.lines, radiosOn)); }

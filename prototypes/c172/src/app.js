@@ -3,18 +3,20 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildWorld } from './world.js';
 import { buildPlane, applyState } from './plane.js';
 import { Sounds } from './audio.js';
+import { Sim } from './sim/core.js';
+import { controls as ctlSys, electrical, engine, aero } from './sim/systems.js';
+import { makeCollider } from './collide.js';
 import { ease, clamp, lerp, deg, inCut } from './util.js';
 
 const $ = (s) => document.querySelector(s);
-const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), fade: $('#fade'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow') };
+const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow'), getin: $('#getin'), getin2: $('#getin2') };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- renderer ----------
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-// Quality levels: Sharp renders above screen resolution (supersampling), Standard at screen resolution.
 const DPR = window.devicePixelRatio || 1;
 const LEVELS = [{ name: 'Sharp', pr: Math.min(2.6, DPR * 1.6) }, { name: 'Standard', pr: DPR }, { name: 'Fast', pr: Math.max(0.7, DPR * 0.75) }];
 let level = 0, levelLocked = false;
@@ -25,12 +27,21 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 ui.stage.appendChild(renderer.domElement);
+const el = renderer.domElement; el.tabIndex = 0;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.02, 6000); camera.rotation.order = 'YXZ';
-renderer.userData = { maxAniso: renderer.capabilities.getMaxAnisotropy() };
 const world = buildWorld(scene, renderer);
 const plane = buildPlane(scene.environment); scene.add(plane.group);
 const sounds = new Sounds();
+
+// ---------- simulation ----------
+const S = plane.state; S.rudderT = 0;
+const sim = new Sim(S).add(ctlSys).add(electrical).add(engine).add(aero);
+sim.defineMode({ id: 'explore', systems: ['controls', 'electrical'] });
+// Planned modes. They switch on the engine and aerodynamics systems; their lesson UI comes later.
+sim.defineMode({ id: 'engine-test', systems: ['controls', 'electrical', 'engine'], enter: (s) => { s.engine.running = true; } , exit: (s) => { s.engine.running = false; } });
+sim.defineMode({ id: 'aerodynamics', systems: ['controls', 'electrical', 'aero'] });
+sim.setMode('explore');
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(2, 2, { samples: 4, type: THREE.HalfFloatType }));
 composer.addPass(new RenderPass(scene, camera));
@@ -40,123 +51,119 @@ composer.addPass(outline); composer.addPass(new OutputPass());
 function resize() { const w = ui.stage.clientWidth, h = ui.stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(pixelRatio); composer.setSize(w, h); outline.setSize(w * pixelRatio, h * pixelRatio); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(ui.stage);
 
-// ---------- camera rig (yaw measured from the nose direction, +x, toward the right wing, +z) ----------
-const EYE = 1.65;
-const rig = { pos: new THREE.Vector3(-3.6, EYE, -1.6), yaw: 37 * deg, pitch: -6 * deg, mode: 'walk', fovTarget: 62 };
-const START = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
-function applyCamera(bob = 0) { camera.position.copy(rig.pos); camera.position.y += bob; camera.rotation.set(rig.pitch, -rig.yaw - Math.PI / 2, 0); }
-const fwd = () => new THREE.Vector3(Math.cos(rig.yaw), 0, Math.sin(rig.yaw));
-
-// Outside the airplane the camera orbits a point, like turning a model in your hands. Drag to go around, scroll to come closer.
-const orbit = new OrbitControls(camera, renderer.domElement);
-Object.assign(orbit, { enableDamping: true, dampingFactor: 0.085, rotateSpeed: 0.5, zoomSpeed: 0.8, panSpeed: 0.7, minDistance: 0.8, maxDistance: 26, minPolarAngle: 0.12, maxPolarAngle: 1.5, screenSpacePanning: false });
-orbit.zoomToCursor = true;
-const SPOTS = {
-  door: { pos: new THREE.Vector3(-3.6, 1.65, -1.6), target: new THREE.Vector3(-2.35, 1.45, -0.56) },
-  nose: { pos: new THREE.Vector3(2.9, 1.55, -2.9), target: new THREE.Vector3(-0.6, 1.15, 0) },
-  wing: { pos: new THREE.Vector3(-1.6, 1.6, -6.2), target: new THREE.Vector3(-2.6, 1.9, -3.6) },
-  tail: { pos: new THREE.Vector3(-11.2, 2.1, -3.8), target: new THREE.Vector3(-7.3, 1.5, 0) },
-  whole: { pos: new THREE.Vector3(3.2, 3.4, -8.6), target: new THREE.Vector3(-3.3, 1.1, 0) },
-};
-camera.position.copy(SPOTS.door.pos); orbit.target.copy(SPOTS.door.target); orbit.update();
-let glide = null;
-function glideTo(spot, then, dur = 1.4) {
-  if (anim) return; rig.mode = 'walk';
-  glide = { t: 0, dur, p0: camera.position.clone(), t0: orbit.target.clone(), p1: spot.pos.clone(), t1: spot.target.clone(), then };
-}
-function stepGlide(dt) {
-  if (!glide) return; glide.t += dt; const k = ease.inOut(clamp(glide.t / glide.dur, 0, 1));
-  // arc gently up and around instead of cutting straight through the airplane
-  const mid = new THREE.Vector3().lerpVectors(glide.p0, glide.p1, k); mid.y += Math.sin(Math.PI * k) * Math.min(2.2, glide.p0.distanceTo(glide.p1) * 0.18);
-  camera.position.copy(mid); orbit.target.lerpVectors(glide.t0, glide.t1, k);
-  if (k >= 1) { const g = glide; glide = null; g.then && g.then(); }
-}
-// camera pose -> rig (used when the climb-in takes over from the orbit)
-function rigFromCamera() { const d = new THREE.Vector3(); camera.getWorldDirection(d); rig.pos.copy(camera.position); rig.yaw = Math.atan2(d.z, d.x); rig.pitch = Math.asin(clamp(d.y, -1, 1)); }
-
-// The climb-in path: stand at the door, step onto the gear-leg step, lean through the doorway, turn to the panel, sit.
-const SEAT = { pos: new THREE.Vector3(-2.72, 1.8, -0.27), yaw: 0, pitch: -14 * deg };
-const ENTRY = [
-  { pos: new THREE.Vector3(-2.52, EYE, -1.32), yaw: 90 * deg, pitch: -7 * deg },
-  { pos: new THREE.Vector3(-2.52, 1.9, -0.95), yaw: 74 * deg, pitch: -16 * deg },
-  { pos: new THREE.Vector3(-2.6, 1.84, -0.6), yaw: 46 * deg, pitch: -12 * deg },
-  { pos: new THREE.Vector3(-2.69, 1.85, -0.36), yaw: 14 * deg, pitch: -10 * deg },
-  SEAT,
-];
-let anim = null; // { curve, ori, dur, t, onEnd, kind }
-function makePath(points, from) {
-  const pts = points.slice();
-  if (from && from.pos.distanceTo(pts[0].pos) > 0.2) pts.unshift(from);
-  // keep yaw continuous
-  for (let i = 1; i < pts.length; i++) { let y = pts[i].yaw; while (y - pts[i - 1].yaw > Math.PI) y -= Math.PI * 2; while (y - pts[i - 1].yaw < -Math.PI) y += Math.PI * 2; pts[i] = { ...pts[i], yaw: y }; }
-  const curve = new THREE.CatmullRomCurve3(pts.map((p) => p.pos.clone()), false, 'centripetal');
-  const ori = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p.yaw, p.pitch, 0)), false, 'catmullrom', 0.5);
-  return { curve, ori, length: curve.getLength(), lead: pts.length - points.length };
-}
-let slow = false;
-function startEntry({ replay = false } = {}) {
-  if (anim || glide) return;
-  if (!doorIsOpen()) { nudge('handle'); return; }
-  if (!replay && walking()) {
-    rigFromCamera();
-    if (camera.position.distanceTo(ENTRY[0].pos) > 2.6 || camera.position.z > -0.9) { glideTo({ pos: ENTRY[0].pos, target: SPOTS.door.target }, () => { rigFromCamera(); rig.mode = 'walk'; startEntry(); }, 1.3); return; }
-  }
-  hover(null); rig.mode = 'moving'; setHint('');
-  const from = replay ? null : { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
-  const path = makePath(ENTRY, from);
-  const walk = path.lead ? path.curve.getLength() - makePath(ENTRY).length : 0;
-  ui.spots.hidden = true;
-  anim = { ...path, t: 0, dur: (walk / 1.6 + 4.4) * (slow ? 2 : 1), kind: 'enter', steps: [0.3], stepDone: false,
-    onEnd: () => { rig.mode = 'seated'; rig.settle = 0; sounds.seat(); showSeated(); } };
-}
-function startExit() {
-  if (anim) return; hover(null); rig.mode = 'moving'; ui.seatBar.hidden = true;
-  const back = ENTRY.slice().reverse(); back[0] = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch };
-  const path = makePath(back);
-  anim = { ...path, t: 0, dur: 3.4 * (slow ? 2 : 1), kind: 'exit', onEnd: () => { rig.mode = 'walk'; rig.fovTarget = 62; camera.fov = 62; camera.updateProjectionMatrix(); camera.position.copy(rig.pos); orbit.target.copy(SPOTS.door.target); orbit.update(); afterWalkState(); } };
-}
-function replayEntry() {
-  if (anim) return; ui.seatBar.hidden = true;
-  ui.fade.classList.add('on');
-  setTimeout(() => {
-    if (!doorIsOpen()) { door.angle = OPEN; door.state = 'open'; }
-    Object.assign(rig, { pos: ENTRY[0].pos.clone(), yaw: ENTRY[0].yaw, pitch: ENTRY[0].pitch, fovTarget: 62 }); camera.fov = 62; camera.updateProjectionMatrix(); applyCamera();
-    ui.fade.classList.remove('on'); setTimeout(() => startEntry({ replay: true }), 380);
-  }, 260);
-}
-function stepAnim(dt) {
-  if (!anim) return;
-  anim.t += dt; const raw = clamp(anim.t / anim.dur, 0, 1), u = ease.inOutSine(raw);
-  const p = anim.curve.getPointAt(u), tt = anim.curve.getUtoTmapping(u), o = anim.ori.getPoint(tt);
-  rig.pos.copy(p); rig.yaw = o.x; rig.pitch = o.y;
-  if (anim.kind === 'enter' && !anim.stepDone && rig.pos.y > EYE + 0.09) { anim.stepDone = true; sounds.step(); }
-  if (raw >= 1) { const a = anim; anim = null; a.onEnd && a.onEnd(); }
-}
-
-// ---------- door: handle turns, latch retracts, door pops and swings on its hinge ----------
+// ---------- door ----------
 const OPEN = 78 * deg;
 const door = { angle: 0, vel: 0, state: 'closed', t: 0, handle: 0, latch: 0 };
 const doorIsOpen = () => door.state === 'open' || door.state === 'opening';
+const col = makeCollider(door);
+
+// ---------- camera rig: one pose that every mode moves smoothly ----------
+// yaw is measured from the nose direction (+x) toward the right wing (+z); pitch is up/down. Roll is always zero, so the horizon stays level.
+const rig = { pos: V(-3.6, 1.65, -1.6), yaw: 0, pitch: 0, yawT: 0, pitchT: 0, vel: V(0, 0, 0), mode: 'explore', fovTarget: 62 };
+const aim = (from, to) => { const d = to.clone().sub(from); return { yaw: Math.atan2(d.z, d.x), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z)) }; };
+const pose = (pos, look) => ({ pos: pos.clone(), ...(look.isVector3 ? aim(pos, look) : look) });
+Object.assign(rig, aim(rig.pos, V(-2.35, 1.45, -0.56))); rig.yawT = rig.yaw; rig.pitchT = rig.pitch;
+function applyCamera(dy = 0) { camera.position.copy(rig.pos); camera.position.y += dy; camera.rotation.set(rig.pitch, -rig.yaw - Math.PI / 2, 0); }
+const lookDir = () => V(Math.cos(rig.pitch) * Math.cos(rig.yaw), Math.sin(rig.pitch), Math.cos(rig.pitch) * Math.sin(rig.yaw));
+const exploring = () => rig.mode === 'explore', seated = () => rig.mode === 'seated';
+
+// Camera paths: a smooth curve through key poses, travelled at a speed set per stretch, easing in and out at the ends.
+let move = null, slow = false;
+function playPath(keys, { onEnd, kind = 'move' } = {}) {
+  const pts = keys.slice();
+  for (let i = 1; i < pts.length; i++) { let y = pts[i].yaw; while (y - pts[i - 1].yaw > Math.PI) y -= Math.PI * 2; while (y - pts[i - 1].yaw < -Math.PI) y += Math.PI * 2; pts[i] = { ...pts[i], yaw: y }; }
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => p.pos.clone()), false, 'centripetal');
+  const ori = new THREE.CatmullRomCurve3(pts.map((p) => V(p.yaw, p.pitch, 0)), false, 'centripetal');
+  const L = Math.max(curve.getLength(), 1e-4), N = 400, table = [0]; let tt = 0;
+  for (let i = 1; i <= N; i++) {
+    const u = i / N, t = curve.getUtoTmapping(u), f = t * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(f)), w = ease.inOutSine(f - k);
+    let v = lerp(pts[k].speed ?? 1.2, pts[k + 1].speed ?? pts[k].speed ?? 1.2, w) * (slow ? 0.5 : 1);
+    const sArc = u * L, ramp = Math.min(0.7, L * 0.35); v *= (0.18 + 0.82 * ease.inOutSine(clamp(sArc / ramp, 0, 1))) * (0.18 + 0.82 * ease.inOutSine(clamp((L - sArc) / ramp, 0, 1)));
+    // ...but never so slow that a short move drags, nor so fast that the turn outruns the eye
+    const turn = Math.abs(ori.getPoint(t).x - ori.getPoint(curve.getUtoTmapping((i - 1) / N)).x);
+    tt += (L / N) / Math.max(0.05, v) + turn * 0.35 * (slow ? 2 : 1); table.push(tt);
+  }
+  // even a pure turn on the spot needs some time
+  move = { curve, ori, table, T: tt, t: 0, onEnd, kind, pts };
+  rig.mode = 'moving'; rig.vel.set(0, 0, 0); hover(null);
+}
+function stepMove(dt) {
+  if (!move) return;
+  move.t = Math.min(move.T, move.t + dt);
+  const tb = move.table; let i = 1; while (i < tb.length - 1 && tb[i] < move.t) i++;
+  const u = clamp((i - 1 + (move.t - tb[i - 1]) / Math.max(1e-6, tb[i] - tb[i - 1])) / (tb.length - 1), 0, 1);
+  const p = move.curve.getPointAt(u), o = move.ori.getPoint(move.curve.getUtoTmapping(u));
+  rig.pos.copy(p); rig.yaw = o.x; rig.pitch = o.y; rig.yawT = rig.yaw; rig.pitchT = rig.pitch;
+  if (move.kind === 'enter' && !move.stepped && p.y > 1.76 && p.z > -1.05) { move.stepped = true; sounds.step(); }
+  if (move.t >= move.T) { const m = move; move = null; m.onEnd && m.onEnd(); }
+}
+// a route from where the camera is to a target pose, going around the airplane when needed, always looking at `look`
+function routeTo(target, look, speed = 2.4) {
+  const start = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed };
+  const via = col.route(rig.pos, target.pos).map((p) => ({ ...pose(p, look), speed }));
+  return [start, ...via, { ...target, speed }];
+}
+function toExplore() { rig.mode = 'explore'; rig.vel.set(0, 0, 0); rig.fovTarget = 62; refreshUI(); }
+
+// ---------- the climb in ----------
+// Reference: C172S left door, forward hinged; the step is on the left main gear leg. Seated design eye: about 0.8 m above the cushion,
+// centred on the left seat. Every key pose was checked against the door frame, roof lining and seat (see clearance check below).
+const COCKPIT = V(-2.25, 1.3, -0.2);
+const DOOR_OUT = pose(V(-2.58, 1.65, -1.3), COCKPIT);
+const SEAT = { pos: V(-2.72, 1.8, -0.27), yaw: 0, pitch: -14 * deg };
+const IN_KEYS = [
+  { ...pose(V(-2.57, 1.87, -0.93), V(-2.3, 1.28, -0.22)), speed: 0.55 }, // step up onto the gear-leg step, rising over the sill
+  { pos: V(-2.62, 1.8, -0.6), yaw: 50 * deg, pitch: -12 * deg, speed: 0.4 }, // through the doorway, head below the frame
+  { pos: V(-2.69, 1.82, -0.39), yaw: 18 * deg, pitch: -11 * deg, speed: 0.32 }, // turning toward the panel over the seat
+  { ...SEAT, speed: 0.22 }, // settle down to seated eye height
+];
+function getIn() {
+  if (move || !exploring()) return;
+  if (!doorIsOpen()) { nudge(); return; }
+  ui.spots.hidden = true; setHint(''); ui.getin.hidden = true;
+  const near = rig.pos.distanceTo(DOOR_OUT.pos) < 0.25;
+  const keys = near ? [{ pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed: 0.55 }] : routeTo({ ...DOOR_OUT }, COCKPIT, 2.2);
+  keys[keys.length - 1].speed = 0.55;
+  playPath([...keys, ...IN_KEYS], { kind: 'enter', onEnd: () => { rig.mode = 'seated'; rig.settle = 0; sounds.seat(); refreshUI(); toast('You are in the left seat at pilot eye height. Drag to look around, scroll to lean in.', 4800); } });
+}
+function getOut(then) {
+  if (move || !seated()) return;
+  ui.seatBar.hidden = true;
+  const back = [{ pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed: 0.3 }, { ...IN_KEYS[2], speed: 0.35, yaw: 30 * deg }, { ...IN_KEYS[1], yaw: 80 * deg, pitch: -8 * deg, speed: 0.45 }, { ...IN_KEYS[0], yaw: 100 * deg, pitch: -14 * deg, speed: 0.55 }, { ...pose(V(-2.62, 1.65, -1.42), V(-2.45, 1.4, -0.3)), speed: 0.7 }, { ...pose(V(-2.95, 1.65, -1.85), COCKPIT), speed: 0.6 }];
+  playPath(back, { kind: 'exit', onEnd: () => { camera.fov = 62; camera.updateProjectionMatrix(); if (then) then(); else toExplore(); } });
+}
+function replay() { getOut(() => { toExplore(); setTimeout(getIn, 250); }); }
+
+// ---------- door ----------
 function toggleDoor() {
-  if (door.state === 'closed') { door.state = 'opening'; door.t = 0; sounds.latch(); }
-  else if (door.state === 'open') { door.state = 'closing'; door.t = 0; door.vel = -0.4; }
+  if (door.state === 'closed') {
+    door.state = 'opening'; door.t = 0; sounds.latch();
+    // ease a little toward the doorway so the seat comes into view, then leave you standing outside
+    if (exploring()) setTimeout(() => {
+      if (!exploring() || keys.size) return;
+      const view = V(-3.0, 1.65, -1.72), d = rig.pos.distanceTo(view);
+      if (d < 0.15) return;
+      const to = rig.pos.clone().lerp(view, Math.min(1, Math.min(d * 0.45, 1.6) / d)); to.y = clamp(to.y, 1.2, 3); col.resolve(to, 0.12);
+      playPath(routeTo(pose(to, V(-2.58, 1.12, -0.27)), V(-2.58, 1.12, -0.27), 1.3), { onEnd: toExplore });
+    }, 280);
+  } else if (door.state === 'open') { door.state = 'closing'; door.t = 0; door.vel = -0.4; }
 }
 function stepDoor(dt) {
   const d = plane.doorL;
   if (door.state === 'opening') {
     door.t += dt;
-    door.handle = ease.out(clamp(door.t / 0.14, 0, 1)) * (door.t < 0.55 ? 1 : 1 - ease.inOut(clamp((door.t - 0.55) / 0.3, 0, 1)));
-    door.latch = clamp((door.t - 0.04) / 0.1, 0, 1) * (door.t < 0.6 ? 1 : 1 - clamp((door.t - 0.6) / 0.2, 0, 1));
-    if (door.t > 0.16) { // spring toward the stop, a heavy light-aircraft door
-      const target = door.t < 0.28 ? 3 * deg : OPEN; const k = door.t < 0.28 ? 260 : 15, c = door.t < 0.28 ? 26 : 5.6;
+    door.handle = ease.out(clamp(door.t / 0.12, 0, 1)) * (door.t < 0.55 ? 1 : 1 - ease.inOut(clamp((door.t - 0.55) / 0.3, 0, 1)));
+    door.latch = clamp((door.t - 0.03) / 0.08, 0, 1) * (door.t < 0.6 ? 1 : 1 - clamp((door.t - 0.6) / 0.2, 0, 1));
+    if (door.t > 0.14) {
+      const target = door.t < 0.26 ? 3 * deg : OPEN, k = door.t < 0.26 ? 260 : 15, c = door.t < 0.26 ? 26 : 5.6;
       door.vel += (k * (target - door.angle) - c * door.vel) * dt; door.angle += door.vel * dt;
       if (door.angle > OPEN + 2.5 * deg) { door.angle = OPEN + 2.5 * deg; door.vel *= -0.25; if (!door.stopped) { door.stopped = true; sounds.thunk(0.55); } }
       if (door.t > 0.2 && !door.creak) { door.creak = true; sounds.hinge(); }
     }
-    if (door.t > 1.9 && Math.abs(door.vel) < 0.02) { door.state = 'open'; door.stopped = false; door.creak = false; afterWalkState(); }
+    if (door.t > 1.9 && Math.abs(door.vel) < 0.02) { door.state = 'open'; door.stopped = false; door.creak = false; refreshUI(); }
   } else if (door.state === 'closing') {
     door.t += dt; door.vel -= 3.2 * dt; door.angle += door.vel * dt;
-    if (door.angle <= 0) { door.angle = 0; door.vel = 0; door.state = 'closed'; sounds.close(); afterWalkState(); }
+    if (door.angle <= 0) { door.angle = 0; door.vel = 0; door.state = 'closed'; sounds.close(); refreshUI(); }
   }
   d.pivot.rotation.y = d.side * door.angle;
   d.handle.rotation.z = door.handle * 58 * deg; d.handle.position.z = d.handle.userData.z0 + d.side * door.handle * 0.006;
@@ -166,16 +173,14 @@ function stepDoor(dt) {
 plane.doorL.handle.userData.z0 = plane.doorL.handle.position.z;
 
 // ---------- interactive parts ----------
-const C = plane.controls, G = plane.gauges, S = plane.state;
-const seated = () => rig.mode === 'seated', walking = () => rig.mode === 'walk';
+const C = plane.controls, G = plane.gauges;
 const pct = (v) => Math.round(v * 100) + '%';
 const items = [
-  { id: 'handle', obj: plane.doorL.handle, name: 'Door handle', when: walking, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close' : 'Click to open') },
-  { id: 'seat', noBump: true, obj: C.pilotSeat, name: "Pilot's seat", when: () => walking() && doorIsOpen(), click: () => startEntry(), info: () => 'Click to climb in' },
+  { id: 'handle', obj: plane.doorL.handle, name: 'Door handle', when: exploring, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close' : 'Click to open') },
   { id: 'inner', obj: plane.doorL.innerHandle, name: 'Door handle', when: seated, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close the door' : 'Click to open the door') },
   { id: 'yoke', obj: C.yokes[0].wheel, name: 'Control wheel', when: seated, drag: yokeDrag, info: () => `Pitch ${S.yoke[0] > 0.02 ? 'nose up' : S.yoke[0] < -0.02 ? 'nose down' : 'neutral'}, roll ${S.yoke[1] > 0.02 ? 'right' : S.yoke[1] < -0.02 ? 'left' : 'level'}`, dblclick: () => { S.yoke = [0, 0]; } },
   { id: 'yoke2', obj: C.yokes[1].wheel, name: 'Control wheel (right seat)', when: seated, drag: yokeDrag, info: () => 'Linked to yours' },
-  { id: 'throttle', obj: C.throttle, name: 'Throttle', when: seated, drag: (dx, dy) => { S.throttle = clamp(S.throttle - dy * 0.004 + dx * 0.0, 0, 1); }, info: () => (S.throttle < 0.03 ? 'Idle' : S.throttle > 0.97 ? 'Full power' : pct(S.throttle)) },
+  { id: 'throttle', obj: C.throttle, name: 'Throttle', when: seated, drag: (dx, dy) => { S.throttle = clamp(S.throttle - dy * 0.004, 0, 1); }, info: () => (S.throttle < 0.03 ? 'Idle' : S.throttle > 0.97 ? 'Full power' : pct(S.throttle)) },
   { id: 'mixture', obj: C.mixture, name: 'Mixture', when: seated, drag: (dx, dy) => { S.mixture = clamp(S.mixture - dy * 0.004, 0, 1); }, info: () => (S.mixture < 0.03 ? 'Idle cut-off' : S.mixture > 0.97 ? 'Full rich' : pct(S.mixture)) },
   { id: 'master', obj: C.master, name: 'Master switch', when: seated, click: () => { S.master = !S.master; sounds.switch(); sounds.relay(); sounds.gyro(S.master); }, info: () => (S.master ? 'ON' : 'OFF') },
   { id: 'avionics', obj: C.avionics, name: 'Avionics switch', when: seated, click: () => { S.avionics = !S.avionics; sounds.switch(); }, info: () => (S.avionics ? (S.master ? 'ON' : 'ON, but the master is off') : 'OFF') },
@@ -188,40 +193,35 @@ const items = [
   { id: 'baro', obj: G.alt.knob, name: 'Altimeter setting knob', when: seated, drag: (dx, dy) => { S.baro = Math.round(clamp(S.baro + (dx - dy) * 0.0004, 28.5, 30.8) * 100) / 100; }, info: () => S.baro.toFixed(2) + ' inHg' },
   { id: 'hdg', obj: G.hi.knob, name: 'Heading indicator knob', when: seated, drag: (dx, dy) => { S.hdg = (S.hdg + (dx - dy) * 0.25 + 360) % 360; }, info: () => String(Math.round(S.hdg)).padStart(3, '0') + '°' },
 ];
-S.rudderT = 0;
-for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive) { o.material = o.material.clone(); o.userData.glowable = true; } });
-function glow(it, on) { if (!it) return; it.obj.traverse((o) => { if (o.userData.glowable) { o.material.emissive.set(on ? '#5A3A00' : '#000000'); if (!on && o.userData.baseEmissive) o.material.emissive.copy(o.userData.baseEmissive); } }); }
-for (const it of items) it.obj.traverse((o) => { if (o.userData.glowable) o.userData.baseEmissive = o.material.emissive.clone(); });
+for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive) { o.material = o.material.clone(); o.userData.glowable = true; o.userData.baseEmissive = o.material.emissive.clone(); } });
+function glow(it, on) { if (!it) return; it.obj.traverse((o) => { if (o.userData.glowable) { if (on) o.material.emissive.set('#5A3A00'); else o.material.emissive.copy(o.userData.baseEmissive); } }); }
 const flapName = (v) => (v === 30 ? 'FULL' : v + '°');
 function flapNote() { if (!S.master) toast('The flaps are electric. Turn on the master switch and they will move.'); }
-let dragStartFlap = 0;
+let dragStartFlap = 0, dragAccumY = 0;
 function flapDrag(dx, dy, st) { if (st) { dragStartFlap = S.flapsSet; return; } const nv = clamp(Math.round((dragStartFlap + dragAccumY * 0.25) / 10) * 10, 0, 30); if (nv !== S.flapsSet) { S.flapsSet = nv; sounds.detent(); flapNote(); } }
 function yokeDrag(dx, dy) { S.yoke[0] = clamp(S.yoke[0] - dy * 0.0055, -1, 1); S.yoke[1] = clamp(S.yoke[1] + dx * 0.005, -1, 1); }
 
-// ---------- picking and hover ----------
+// ---------- picking ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let hovered = null, pointer = { x: 0, y: 0, inside: false };
+const solidHit = (h) => h.object.material && !h.object.material.transparent && h.object.visible && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone())));
 function pick(x, y) {
-  const r = renderer.domElement.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+  const r = el.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const active = items.filter((i) => i.when());
+  const active = items.filter((i) => i.when()); if (!active.length) return null;
   const hits = ray.intersectObjects(active.map((i) => i.obj), true).filter((h) => h.object.visible);
-  // things like the door glass can sit in front; check what is really nearest among everything solid
-  if (!hits.length) return null;
-  const blockers = ray.intersectObjects([plane.group], true).filter((h) => h.object.material && !h.object.material.transparent && h.object !== marker && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone()))));
-  const it = hits[0].object.userData.item;
+  if (!hits.length || hits[0].distance > (seated() ? 1.4 : 12)) return null;
+  const blockers = ray.intersectObjects([plane.group], true).filter(solidHit);
   if (blockers.length && blockers[0].distance < hits[0].distance - 0.01 && !blockers[0].object.userData.item) return null;
-  if (hits[0].distance > (seated() ? 1.4 : 9)) return null;
-  return it;
+  return hits[0].object.userData.item;
 }
+const seenHover = new Set();
 function hover(it) {
   if (hovered === it) return; glow(hovered, false); hovered = it; glow(it, true);
   outline.selectedObjects = it ? [it.obj] : [];
-  renderer.domElement.style.cursor = it ? (it.drag ? 'grab' : 'pointer') : rig.mode === 'walk' ? 'grab' : 'default';
-  if (it) seenHover.add(it.id);
-  updateTip();
+  el.style.cursor = it ? (it.drag ? 'grab' : 'pointer') : 'default';
+  if (it) seenHover.add(it.id); updateTip();
 }
-const seenHover = new Set();
 function updateTip() {
   const it = dragging?.item || hovered;
   if (!it || !pointer.inside) { ui.tip.hidden = true; return; }
@@ -230,12 +230,11 @@ function updateTip() {
 }
 
 // ---------- pointer: drag to look, drag a control to move it, click to use ----------
-let down = null, dragging = null, dragAccumY = 0;
-const el = renderer.domElement;
+let down = null, dragging = null;
 el.addEventListener('pointerdown', (e) => {
-  sounds.ensure(); el.setPointerCapture(e.pointerId);
-  const it = anim ? null : pick(e.clientX, e.clientY);
-  down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, it, moved: 0, t: performance.now() };
+  sounds.ensure(); el.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId);
+  const it = move ? null : pick(e.clientX, e.clientY);
+  down = { lx: e.clientX, ly: e.clientY, it, moved: 0 };
   if (it && it.drag) { dragging = { item: it }; dragAccumY = 0; it.drag(0, 0, true); el.style.cursor = 'grabbing'; }
   if (it && it.press) { it.press(true); dragging = { item: it, press: true }; }
 });
@@ -244,7 +243,11 @@ el.addEventListener('pointermove', (e) => {
   if (down) {
     const dx = e.clientX - down.lx, dy = e.clientY - down.ly; down.lx = e.clientX; down.ly = e.clientY; down.moved += Math.abs(dx) + Math.abs(dy);
     if (dragging && !dragging.press) { dragAccumY += dy; dragging.item.drag(dx, dy, false); }
-    else if (!dragging && !anim && !walking()) { rig.yaw += dx * 0.0042 * (camera.fov / 62); rig.pitch = clamp(rig.pitch - dy * 0.0042 * (camera.fov / 62), -1.2, 1.1); clampLook(); }
+    else if (!dragging && (exploring() || seated())) {
+      const k = 0.0034 * (camera.fov / 62);
+      rig.yawT += dx * k; rig.pitchT = clamp(rig.pitchT - dy * k, -1.45, 1.45);
+      if (seated()) { rig.yawT = clamp(rig.yawT, -115 * deg, 115 * deg); rig.pitchT = clamp(rig.pitchT, -60 * deg, 38 * deg); }
+    }
   } else pointer.dirty = { x: e.clientX, y: e.clientY };
   updateTip();
 });
@@ -253,80 +256,71 @@ const endPointer = (e) => {
   if (!down) return;
   const wasClick = down.moved < 7;
   if (dragging?.press) dragging.item.press(false);
-  if (wasClick && down.it && down.it.click && !dragging?.press) down.it.click();
-  if (wasClick && down.it) bump(down.it);
-  dragging = null; down = null; hover(anim ? null : pick(e.clientX, e.clientY)); updateTip();
+  if (wasClick && down.it && down.it.click && !dragging?.press) { down.it.click(); if (!down.it.drag) down.it.obj.userData.bump = 1; }
+  dragging = null; down = null; pointer.dirty = { x: e.clientX, y: e.clientY };
 };
 el.addEventListener('pointerup', endPointer); el.addEventListener('pointercancel', endPointer);
-el.addEventListener('dblclick', (e) => {
-  const it = pick(e.clientX, e.clientY); if (it && it.dblclick) { it.dblclick(); return; }
-  if (!walking() || anim) return;
-  // double-click anything (ground or airplane) to move there
-  const r = el.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects([plane.group], true).find((h) => !h.object.material?.transparent);
-  const p = hit ? hit.point : new THREE.Vector3(); if (!hit && !ray.ray.intersectPlane(ground, p)) return;
-  const off = camera.position.clone().sub(orbit.target); if (off.length() > 6) off.setLength(6); if (!hit) p.y = 1.0;
-  const pos = p.clone().add(off); pos.y = Math.max(0.5, pos.y); glideTo({ pos: solve(pos), target: p }, null, 1.0);
-});
+el.addEventListener('dblclick', (e) => { const it = pick(e.clientX, e.clientY); if (it && it.dblclick) it.dblclick(); });
 el.addEventListener('wheel', (e) => {
   e.preventDefault();
-  if (seated()) { rig.fovTarget = clamp(rig.fovTarget + e.deltaY * 0.03, 26, 66); }
+  if (seated()) rig.fovTarget = clamp(rig.fovTarget + e.deltaY * 0.03, 26, 66);
+  else if (exploring()) rig.vel.addScaledVector(lookDir(), clamp(-e.deltaY * 0.006, -1.5, 1.5));
 }, { passive: false });
-function clampLook() { if (seated()) { rig.yaw = clamp(rig.yaw, -115 * deg, 115 * deg); rig.pitch = clamp(rig.pitch, -60 * deg, 38 * deg); } }
-function bump(it) { if (it.noBump || it.drag) return; it.obj.userData.bump = 1; }
 
-// ---------- walking ----------
+// ---------- free flight ----------
 const keys = new Set();
-addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('button')) return; keys.add(e.key.toLowerCase()); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); });
-addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+const keyName = (e) => (e.code === 'Space' ? 'space' : e.key === 'Control' ? 'control' : e.key === 'Shift' ? 'shift' : e.key.toLowerCase());
+addEventListener('keydown', (e) => {
+  if (e.target.closest && (e.target.closest('button') && (e.code === 'Space' || e.key === 'Enter'))) return;
+  const k = keyName(e); keys.add(k);
+  if (['space', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k) || (k === 'control' && exploring())) e.preventDefault();
+});
+addEventListener('keyup', (e) => { keys.delete(keyName(e)); if (e.key === 'Control') keys.delete('control'); });
 addEventListener('blur', () => keys.clear());
-const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-// keep-out zones so you walk around the airplane, not through it
-function solve(p) {
-  const boxes = [[-8.25, 0.15, -0.72, 0.72], [-8.35, -6.75, -1.85, 1.85], [-0.55, 0.55, -1.08, 1.08]];
-  if (door.angle > 8 * deg) boxes.push([-2.02, -1.7, -1.62, -0.55]);
-  if (p.y > 2.3) { p.x = clamp(p.x, -45, 45); p.z = clamp(p.z, -45, 45); return p; }
-  for (const [x0, x1, z0, z1] of boxes) if (p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1) {
-    const opts = [[p.x - x0, () => (p.x = x0)], [x1 - p.x, () => (p.x = x1)], [p.z - z0, () => (p.z = z0)], [z1 - p.z, () => (p.z = z1)]].sort((a, b) => a[0] - b[0]); opts[0][1]();
-  }
-  for (const zc of [-1.265, 1.265]) { const dx = p.x + 3.0, dz = p.z - zc, d = Math.hypot(dx, dz); if (d < 0.5) { p.x = -3.0 + (dx / (d || 1)) * 0.5; p.z = zc + (dz / (d || 1)) * 0.5; } }
-  p.x = clamp(p.x, -45, 45); p.z = clamp(p.z, -45, 45); return p;
-}
-function tryMove(v) { const p = rig.pos.clone().add(v); solve(p); rig.pos.copy(p); }
-function stepWalk(dt) {
-  if (!walking()) return 0;
-  orbit.enabled = !glide;
-  if (!glide) {
-    const d = new THREE.Vector3(); camera.getWorldDirection(d); d.y = 0; d.normalize(); const rgt = new THREE.Vector3(-d.z, 0, d.x), mv = new THREE.Vector3();
-    if (keys.has('w') || keys.has('arrowup')) mv.add(d); if (keys.has('s') || keys.has('arrowdown')) mv.sub(d);
-    if (keys.has('d')) mv.add(rgt); if (keys.has('a')) mv.sub(rgt);
-    if (mv.lengthSq()) { mv.normalize().multiplyScalar((keys.has('shift') ? 5 : 2.4) * dt); camera.position.add(mv); orbit.target.add(mv); }
-    const turn = (keys.has('arrowleft') ? -1 : 0) + (keys.has('arrowright') ? 1 : 0);
-    if (turn) { const off = camera.position.clone().sub(orbit.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), -turn * 1.4 * dt); camera.position.copy(orbit.target).add(off); }
-    orbit.update();
-  }
-  if (camera.position.y < 0.35) camera.position.y = 0.35;
-  solve(camera.position);
-  orbit.target.y = clamp(orbit.target.y, 0.3, 3); orbit.target.x = clamp(orbit.target.x, -45, 45); orbit.target.z = clamp(orbit.target.z, -45, 45);
-  return 0;
+function stepFly(dt) {
+  if (!exploring()) return;
+  const f = lookDir(), flat = V(Math.cos(rig.yaw), 0, Math.sin(rig.yaw)), rgt = V(-flat.z, 0, flat.x), input = V(0, 0, 0);
+  if (keys.has('w') || keys.has('arrowup')) input.add(f); if (keys.has('s') || keys.has('arrowdown')) input.sub(f);
+  if (keys.has('d')) input.add(rgt); if (keys.has('a')) input.sub(rgt);
+  if (keys.has('space') || keys.has('e')) input.y += 1; if (keys.has('control') || keys.has('c') || keys.has('q')) input.y -= 1;
+  if (keys.has('arrowleft')) rig.yawT -= 1.5 * dt; if (keys.has('arrowright')) rig.yawT += 1.5 * dt;
+  const max = keys.has('shift') ? 7 : 2.6, has = input.lengthSq() > 0;
+  const target = has ? input.normalize().multiplyScalar(max) : V(0, 0, 0);
+  // gentle acceleration, firmer braking, so you can stop right where you want
+  rig.vel.lerp(target, 1 - Math.exp(-dt * (has ? 3.2 : 5.5)));
+  if (!has && rig.vel.lengthSq() < 1e-5) rig.vel.set(0, 0, 0);
+  const before = rig.pos.clone(); rig.pos.addScaledVector(rig.vel, dt);
+  if (col.resolve(rig.pos, 0.08)) { const pushed = rig.pos.clone().sub(before).sub(rig.vel.clone().multiplyScalar(dt)); if (pushed.lengthSq() > 0) { const n = pushed.normalize(), vn = rig.vel.dot(n); if (vn < 0) rig.vel.addScaledVector(n, -vn); } }
 }
 
-// ---------- hints ----------
+// ---------- UI ----------
 function setHint(html) { ui.hint.innerHTML = html; ui.hint.hidden = !html; }
-function afterWalkState() {
-  ui.spots.hidden = rig.mode !== 'walk';
-  if (rig.mode === 'walk') setHint(doorIsOpen() ? '<b>Click the pilot’s seat</b> to climb in.' : '<b>Click the door handle</b> to open the door. Drag to walk around the plane, scroll to get closer, or jump to a spot below.');
-  else if (seated()) setHint('');
+function refreshUI() {
+  ui.spots.hidden = !exploring(); ui.seatBar.hidden = !seated();
+  ui.getin2.hidden = !(exploring() && door.state === 'open');
+  if (exploring()) setHint(door.state === 'open' ? 'The door is open. <b>Click Get in</b> when you are ready to climb aboard.' : '<b>Click the door handle</b> to open the door. Fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Space</kbd> up, <kbd>C</kbd> or <kbd>Ctrl</kbd> down, <kbd>Shift</kbd> faster. Drag to look.');
+  else setHint('');
 }
-function showSeated() { setHint(''); ui.seatBar.hidden = false; toast('Drag to look around, scroll to lean in. Try the yoke, throttle, master switch and flap lever.', 5200); }
 let toastT = 0; function toast(msg, ms = 3200) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (ui.toast.hidden = true), ms); }
 function nudge() { plane.doorL.handle.userData.bump = 1.6; toast('Open the door first. The handle is on the back edge of the door, below the window.'); }
-$('#replay').addEventListener('click', replayEntry); $('#out').addEventListener('click', startExit);
-$('#ahead').addEventListener('click', () => { rig.lookTo = { yaw: 0, pitch: -14 * deg }; rig.fovTarget = 62; });
+ui.getin.addEventListener('click', getIn); ui.getin2.addEventListener('click', getIn);
+$('#out').addEventListener('click', () => getOut()); $('#replay').addEventListener('click', replay);
+$('#ahead').addEventListener('click', () => { if (!seated()) return; rig.yawT = 0; rig.pitchT = -14 * deg; rig.fovTarget = 62; });
 ui.slow.addEventListener('click', () => { slow = !slow; ui.slow.setAttribute('aria-pressed', slow); ui.slow.textContent = slow ? 'Normal speed' : 'Slow motion'; });
 ui.sound.addEventListener('click', () => { sounds.setOn(!sounds.on); ui.sound.setAttribute('aria-pressed', !sounds.on); ui.sound.textContent = sounds.on ? 'Sound on' : 'Sound off'; });
-$('#reset').addEventListener('click', () => { if (anim) return; if (seated()) { startExit(); return; } glideTo(SPOTS.door); });
-document.querySelectorAll('#spots [data-spot]').forEach((b) => b.addEventListener('click', () => { if (walking()) glideTo(SPOTS[b.dataset.spot]); }));
+const spot = (p, t) => ({ ...pose(p, t), target: t });
+const SPOTS = {
+  door: spot(V(-3.6, 1.65, -1.6), V(-2.35, 1.45, -0.56)),
+  nose: spot(V(1.7, 1.45, -1.9), V(-0.2, 1.2, 0)),
+  nosegear: spot(V(-0.4, 0.55, -1.0), V(-1.3, 0.32, 0)),
+  wheel: spot(V(-2.55, 0.5, -2.05), V(-3.0, 0.22, -1.27)),
+  wing: spot(V(-1.6, 1.6, -6.2), V(-2.6, 1.9, -3.6)),
+  tail: spot(V(-11.2, 2.1, -3.8), V(-7.3, 1.5, 0)),
+  whole: spot(V(3.2, 3.4, -8.6), V(-3.3, 1.1, 0)),
+};
+function goTo(s) { if (!exploring() || move) return; playPath(routeTo(s, s.target, 4.5), { onEnd: toExplore }); }
+document.querySelectorAll('#spots [data-spot]').forEach((b) => b.addEventListener('click', () => goTo(SPOTS[b.dataset.spot])));
+$('#reset').addEventListener('click', () => { if (move) return; if (seated()) getOut(() => { toExplore(); goTo(SPOTS.door); }); else goTo(SPOTS.door); });
 function setLevel(i, manual) { level = i; pixelRatio = LEVELS[i].pr; renderer.setPixelRatio(pixelRatio); resize(); ui.quality.textContent = 'Quality: ' + LEVELS[i].name; if (manual) { levelLocked = true; try { localStorage.setItem('c172-quality', String(i)); } catch {} } }
 ui.quality.addEventListener('click', () => setLevel((level + 1) % LEVELS.length, true));
 const fsBtn = $('#fullscreen');
@@ -334,15 +328,24 @@ if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
 fsBtn.addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch { toast('Full screen is not available here. Try opening the page in its own browser tab.'); } });
 document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 
-// ---------- attention markers ----------
+// "Get in" label pinned beside the pilot's seat
+const SEAT_LABEL = V(-2.6, 1.42, -0.32), tmpV = V(0, 0, 0);
+function placeGetIn() {
+  const show = exploring() && door.state === 'open';
+  if (!show) { ui.getin.hidden = true; return; }
+  tmpV.copy(SEAT_LABEL).project(camera);
+  const onScreen = tmpV.z < 1 && Math.abs(tmpV.x) < 0.92 && Math.abs(tmpV.y) < 0.9 && rig.pos.distanceTo(SEAT_LABEL) < 14;
+  ui.getin.hidden = !onScreen; if (!onScreen) return;
+  ui.getin.style.transform = `translate(${((tmpV.x + 1) / 2) * ui.stage.clientWidth}px, ${((1 - tmpV.y) / 2) * ui.stage.clientHeight}px) translate(-50%, -100%)`;
+}
+
+// attention ring on the door handle until you have found it
 const ringTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 12; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); g.strokeStyle = '#C2257E'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, transparent: true, depthTest: false, opacity: 0 })); marker.renderOrder = 10; scene.add(marker);
 function stepMarker(t) {
-  let target = null;
-  if (walking() && door.state === 'closed' && !seenHover.has('handle')) target = plane.doorL.handle;
-  else if (walking() && door.state === 'open' && !seenHover.has('seat')) target = C.pilotSeat;
-  const m = marker.material; m.opacity = lerp(m.opacity, target ? 0.85 : 0, 0.12);
-  if (target) { const p = new THREE.Vector3(); target === C.pilotSeat ? p.set(-2.58, 1.06, -0.27) : target.getWorldPosition(p).add(new THREE.Vector3(-0.05, 0, 0)); marker.position.copy(p); const s = 0.09 + Math.sin(t * 3.2) * 0.012; marker.scale.set(s, s, s); }
+  const on = exploring() && door.state === 'closed' && !seenHover.has('handle');
+  marker.material.opacity = lerp(marker.material.opacity, on ? 0.85 : 0, 0.12);
+  if (on) { plane.doorL.handle.getWorldPosition(marker.position).add(V(-0.05, 0, 0)); const s = 0.09 + Math.sin(t * 3.2) * 0.012; marker.scale.set(s, s, s); }
 }
 
 // ---------- loop ----------
@@ -350,30 +353,38 @@ const clock = new THREE.Clock(); let frames = 0, ftAcc = 0, adaptT = 0;
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-  stepDoor(dt); stepAnim(dt); stepGlide(dt); const bob = stepWalk(dt);
-  // rudder pedals ease in and out
-  S.rudder += (S.rudderT - S.rudder) * Math.min(1, dt * 6);
-  if (rig.lookTo) { rig.yaw = lerp(rig.yaw, rig.lookTo.yaw, Math.min(1, dt * 4)); rig.pitch = lerp(rig.pitch, rig.lookTo.pitch, Math.min(1, dt * 4)); if (Math.abs(rig.yaw - rig.lookTo.yaw) < 0.002) rig.lookTo = null; }
-  // settle into the seat: a soft dip as the cushion takes your weight
-  let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.014 * (1 - rig.settle * 0.4); }
+  stepDoor(dt); stepMove(dt); stepFly(dt);
+  if (!move) { const k = 1 - Math.exp(-dt * 18); rig.yaw += (rig.yawT - rig.yaw) * k; rig.pitch += (rig.pitchT - rig.pitch) * k; }
+  let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.012 * (1 - rig.settle * 0.4); }
   if (Math.abs(camera.fov - rig.fovTarget) > 0.01) { camera.fov = lerp(camera.fov, rig.fovTarget, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
-  if (!walking()) { orbit.enabled = false; applyCamera(bob + settle); }
-  applyState(plane, dt);
-  sounds.motor(plane.flapsMoving);
-  for (const it of items) { const o = it.obj; if (o.userData.bump > 0) { o.userData.bump = Math.max(0, o.userData.bump - dt * 6); const s = 1 + Math.sin(o.userData.bump * Math.PI) * 0.06; o.scale.setScalar(s); } }
+  applyCamera(settle);
+  sim.step(dt); applyState(plane, dt);
+  sounds.motor(S.flapsMoving);
+  for (const it of items) { const o = it.obj; if (o.userData.bump > 0) { o.userData.bump = Math.max(0, o.userData.bump - dt * 6); o.scale.setScalar(1 + Math.sin(o.userData.bump * Math.PI) * 0.06); } }
   plane.beacon.material.emissiveIntensity = S.master ? (Math.sin(t * 6.3) > 0.8 ? 6 : 0.3) : 0.3;
   world.sock.rotation.y = 0.8 + Math.sin(t * 0.4) * 0.12;
-  stepMarker(t);
-  if (pointer.dirty && !down) { hover(anim ? null : pick(pointer.dirty.x, pointer.dirty.y)); pointer.dirty = null; }
+  stepMarker(t); placeGetIn();
+  if (pointer.dirty && !down) { hover(move ? null : pick(pointer.dirty.x, pointer.dirty.y)); pointer.dirty = null; }
   if (dragging || hovered) updateTip();
   composer.render();
-  // adapt resolution on slow machines
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }
-resize(); afterWalkState(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
+resize(); refreshUI(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });
 frame();
 
-window.__c172 = { plane, rig, camera, orbit, glideTo, SPOTS, setLevel, door, toggleDoor, startEntry, startExit, replayEntry, ENTRY, items, setT: (t) => { if (anim) anim.t = t * anim.dur; }, get anim() { return anim; }, renderer };
+// ---------- clearance check for camera paths (used by the automated tests) ----------
+const DIRS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) DIRS.push(V(x, y, z).normalize());
+function clearanceAt(p) {
+  let best = Infinity, what = '';
+  for (const d of DIRS) { ray.set(p, d); ray.far = 0.4; const h = ray.intersectObjects([plane.group], true).find(solidHit); if (h && h.distance < best) { best = h.distance; what = h.object.name || h.object.parent?.name || h.object.material?.name || ''; } }
+  ray.far = Infinity; return { d: best, what };
+}
+function checkPath(n = 160) {
+  if (!move) return null; let worst = { d: Infinity };
+  for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
+  return worst;
+}
+window.__c172 = { plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

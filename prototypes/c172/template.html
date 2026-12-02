@@ -28,6 +28,9 @@ button.primary:hover{background:#8F1D5D}
 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #hint{left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:11px 16px;font-size:14px;max-width:min(640px,calc(100vw - 32px));text-align:center}
 #hint b{color:var(--mag)}
+kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:22px;padding:1px 6px;margin:0 2px;border-radius:5px;background:#fff;border:1px solid rgba(24,35,43,.25);box-shadow:0 1px 0 rgba(24,35,43,.25)}
+#getin{position:fixed;left:0;top:0;z-index:4;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(120,10,70,.7)}
+#getin::after{content:'';position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--mag);transform:translateX(-50%) rotate(45deg);border-radius:2px}
 #spots{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
 #spots span{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--glass);border-radius:8px;padding:10px 10px;backdrop-filter:blur(10px)}
 #seatbar{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
@@ -48,11 +51,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 </style>
 <div id="stage" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>
-<div id="tools"><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Start over</button></div>
+<div id="tools"><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Back to the door</button></div>
 <div id="hint" class="placard" role="status"></div>
-<div id="spots" role="group" aria-label="Jump to a spot"><span>Go to</span><button data-spot="door" class="primary">The door</button><button data-spot="nose">The nose</button><button data-spot="wing">Under the wing</button><button data-spot="tail">The tail</button><button data-spot="whole">See the whole plane</button></div>
+<div id="spots" role="group" aria-label="Fly to a spot"><button id="getin2" class="primary" hidden>Get in</button><span>Fly to</span><button data-spot="door">Door</button><button data-spot="nose">Nose</button><button data-spot="nosegear">Nose gear</button><button data-spot="wheel">Main wheel</button><button data-spot="wing">Wing</button><button data-spot="tail">Tail</button><button data-spot="whole">Whole plane</button></div>
+<button id="getin" class="primary" hidden>Get in</button>
 <div id="toast" class="placard" role="status" hidden></div>
-<div id="seatbar" hidden><button id="replay" class="primary">Replay entrance</button><button id="slow" aria-pressed="false">Slow motion</button><button id="ahead">Look at the panel</button><button id="out">Climb out</button></div>
+<div id="seatbar" hidden><button id="out" class="primary">Get out</button><button id="replay">Replay entrance</button><button id="slow" aria-pressed="false">Slow motion</button><button id="ahead">Look at the panel</button></div>
 <div id="tip" hidden><b></b><span></span></div>
 <div id="fade"></div>
 <div id="loading"><div>Rolling the airplane out of the hangar…</div></div>

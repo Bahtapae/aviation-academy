@@ -108,7 +108,7 @@ export function applyCuts(material, shapes, { extra = '', extraUniforms = {} } =
     const s = shapes[k];
     for (let v = 0; v < MAXV; v++) polys.push(s && s.poly[v] ? new THREE.Vector2(...s.poly[v]) : new THREE.Vector2());
     counts.push(s ? s.poly.length : 0); radii.push(s ? s.r : 0);
-    modes.push(s ? new THREE.Vector4(s.plane === 'top' ? 1 : 0, s.side || 0, s.minAbsZ || 0, s.minY ?? -99) : new THREE.Vector4());
+    modes.push(s ? new THREE.Vector4(s.plane === 'top' ? 1 : s.plane === 'front' ? 2 : 0, s.side || 0, s.minAbsZ || s.maxS || 0, s.minY ?? -99) : new THREE.Vector4());
   }
   const uniforms = { uPoly: { value: polys }, uCount: { value: counts }, uR: { value: radii }, uMode: { value: modes }, ...extraUniforms };
   const glsl = `
@@ -133,7 +133,8 @@ export function applyCuts(material, shapes, { extra = '', extraUniforms = {} } =
         if (uCount[k] == 0) continue;
         vec4 m = uMode[k];
         if (m.x < 0.5) { if (m.y != 0.0 && sign(q.z) != m.y) continue; if (abs(q.z) < m.z) continue; if (sdPolyC(k, vec2(st, q.y)) < uR[k]) return true; }
-        else { if (q.y < m.w) continue; if (sdPolyC(k, vec2(st, q.z)) < uR[k]) return true; }
+        else if (m.x < 1.5) { if (q.y < m.w) continue; if (sdPolyC(k, vec2(st, q.z)) < uR[k]) return true; }
+        else { if (st > m.z) continue; if (sdPolyC(k, vec2(q.z, q.y)) < uR[k]) return true; }
       }
       return false;
     }`;
@@ -160,6 +161,7 @@ export function inCut(shapes, q) {
   const st = -q.x;
   for (const s of shapes) {
     if (s.plane === 'top') { if (q.y < (s.minY ?? -99)) continue; if (sdPoly(s.poly, [st, q.z]) < s.r) return true; }
+    else if (s.plane === 'front') { if (st > s.maxS) continue; if (sdPoly(s.poly, [q.z, q.y]) < s.r) return true; }
     else { if (s.side && Math.sign(q.z) !== s.side) continue; if (Math.abs(q.z) < (s.minAbsZ || 0)) continue; if (sdPoly(s.poly, [st, q.y]) < s.r) return true; }
   }
   return false;

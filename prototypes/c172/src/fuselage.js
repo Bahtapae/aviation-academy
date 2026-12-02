@@ -4,7 +4,7 @@ import { P, pchip, applyCuts, withCuts, shapePatch, outlineStrip, outline, ccw, 
 // Cross-sections: station s, top T, bottom B, half-width a, superellipse exponent n.
 // Shaped to the 172's side and plan view: 8.28 m overall (with rudder), cabin about 1.12 m wide outside.
 const ST = [
-  [0.24, 1.38, 1.00, 0.30, 2.3], [0.28, 1.45, 0.93, 0.41, 2.4], [0.38, 1.50, 0.87, 0.47, 2.5],
+  [0.22, 1.44, 0.96, 0.36, 2.4], [0.27, 1.49, 0.905, 0.44, 2.5], [0.38, 1.52, 0.865, 0.48, 2.6],
   [0.65, 1.54, 0.80, 0.51, 2.7], [1.05, 1.57, 0.75, 0.545, 2.9], [1.55, 1.60, 0.72, 0.56, 3.2],
   [1.70, 1.68, 0.72, 0.563, 3.3], [1.85, 1.79, 0.72, 0.565, 3.4], [2.00, 1.91, 0.72, 0.565, 3.5],
   [2.15, 1.97, 0.72, 0.565, 3.5], [2.50, 1.99, 0.73, 0.565, 3.5], [3.10, 1.985, 0.75, 0.56, 3.4],
@@ -46,6 +46,7 @@ export function fuselageCuts() {
 
 // Paint scheme drawn in the shader: two sweeping stripes along each side (the site's blue and magenta).
 const STRIPES = `
+  #define sm(v, w) (1.0 - smoothstep((w), (w) + fwidth(v) * 1.2, abs(v)))
   {
     float st = -vObjPos.x; float y = vObjPos.y;
     float c = 1.06 + 0.012 * st + smoothstep(4.2, 7.6, st) * 0.16;
@@ -57,6 +58,22 @@ const STRIPES = `
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.06, 0.28), mag * fade);
     float belly = 1.0 - smoothstep(0.80, 0.86, y);
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.9, belly);
+    // skin seams: cowl to fuselage joint, upper/lower cowl split line, oil access door, bulkhead joints aft
+    float az = abs(vObjPos.z);
+    float sl = sm(st - 1.55, 0.0011);
+    sl = max(sl, sm(y - 1.15, 0.0011) * step(0.3, st) * step(st, 1.55) * step(0.22, az));
+    float od = step(1.47, y) * step(st, 1.02) * step(0.72, st);
+    sl = max(sl, od * max(max(sm(st - 0.72, 0.0011), sm(st - 1.02, 0.0011)) * step(az, 0.14), sm(az - 0.14, 0.0011)));
+    sl = max(sl, 0.65 * max(max(sm(st - 3.95, 0.0009), sm(st - 5.05, 0.0009)), max(sm(st - 6.1, 0.0009), sm(st - 7.15, 0.0009))));
+    // rivet rows along the aft joints, camloc fasteners along the cowl split line
+    float rv = 0.0;
+    for (int i = 0; i < 4; i++) { float js = 3.95 + float(i) * 1.067; if (i == 1) js = 5.05; if (i == 2) js = 6.1; if (i == 3) js = 7.15;
+      vec2 d = vec2(st - js - 0.018, (fract(y / 0.04) - 0.5) * 0.04); rv = max(rv, 1.0 - smoothstep(0.0016, 0.0024, length(d))); }
+    float cl = step(0.32, st) * step(st, 1.5) * step(0.22, az);
+    vec2 cd = vec2((fract(st / 0.115) - 0.5) * 0.115, y - 1.135); float cam = cl * (1.0 - smoothstep(0.0045, 0.006, length(cd)));
+    float camRing = cl * (smoothstep(0.0035, 0.0045, length(cd)) - smoothstep(0.0055, 0.0065, length(cd)));
+    diffuseColor.rgb *= 1.0 - 0.17 * sl - 0.1 * rv - 0.18 * camRing;
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.63, 0.64), cam * 0.7);
   }`;
 
 export function loft({ s0 = S0, s1 = S1, inset = 0, ns = 230, nt = 120, flip = false } = {}) {
@@ -80,11 +97,10 @@ export function buildFuselage(M) {
   const paint = applyCuts(M.paint.clone(), fuselageCuts(), { extra: STRIPES });
   const skin = withCuts(new THREE.Mesh(loft(), paint)); skin.name = 'skin'; group.add(skin);
   // nose bowl face with the two cooling-air inlets
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), M.paint);
-  const q0 = section(S0); nose.scale.set(q0.b, 0.06, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); withCuts(nose); group.add(nose);
-  for (const z of [-0.24, 0.24]) {
-    const inlet = new THREE.Mesh(new THREE.CircleGeometry(0.075, 28), M.inlet); inlet.scale.set(1, 0.72, 1); inlet.rotation.y = Math.PI / 2; inlet.position.set(-S0 + 0.05, 1.24, z); group.add(inlet);
-  }
+  const inletCut = (z) => ({ poly: [[z - 0.028, 1.252], [z + 0.028, 1.252], [z + 0.028, 1.268], [z - 0.028, 1.268]], r: 0.046, plane: 'front', maxS: 0.3 });
+  const noseM = applyCuts(M.paint.clone(), [inletCut(-0.27), inletCut(0.27)]);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), noseM);
+  const q0 = section(S0); nose.scale.set(q0.b, 0.04, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); nose.updateMatrix(); nose.geometry.applyMatrix4(nose.matrix); nose.position.set(0, 0, 0); nose.rotation.set(0, 0, 0); nose.scale.set(1, 1, 1); nose.material.side = THREE.DoubleSide; withCuts(nose); group.add(nose);
   // cabin lining (seen from inside), with the same openings
   const lineM = applyCuts(M.lining.clone(), fuselageCuts());
   const lining = withCuts(new THREE.Mesh(loft({ s0: 1.62, s1: 4.32, inset: 0.042, ns: 120, nt: 120 }), lineM)); lining.material.side = THREE.BackSide; group.add(lining);
@@ -161,6 +177,8 @@ export function buildDoor(M, side) {
     const k = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.075, 16), M.hinge); k.position.set(-hingeS, y, hingeZ); k.castShadow = true; hinges.add(k);
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.004), M.hinge); leaf.position.copy(sidePt(hingeS - 0.035, y, side, 0.006)); hinges.add(leaf);
     const leaf2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.055, 0.004), M.hinge); leaf2.position.copy(sidePt(hingeS + 0.04, y, side, 0.006)); door.add(leaf2);
+    // screw heads on both hinge leaves
+    for (const [k, dy] of [[0, -0.018], [0, 0.018], [1, -0.018], [1, 0.018]]) { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.003, 10), M.chromeDark); sc.rotation.x = Math.PI / 2; sc.position.copy(sidePt(1.75 + k * 0.03, y + dy, side, 0.0085)); hinges.add(sc); const sc2 = sc.clone(); sc2.position.copy(sidePt(1.825 + k * 0.03, y + dy, side, 0.0085)); door.add(sc2); }
   }
   // keeper plate on the jamb where the latch engages
   const keeper = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.06, 0.03), M.chromeDark); keeper.position.copy(sidePt(2.795, hy, side, -0.02)); hinges.add(keeper);

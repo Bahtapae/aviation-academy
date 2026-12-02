@@ -78,10 +78,10 @@ function playPath(keys, { onEnd, kind = 'move' } = {}) {
   for (let i = 1; i <= N; i++) {
     const u = i / N, t = curve.getUtoTmapping(u), f = t * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(f)), w = ease.inOutSine(f - k);
     let v = lerp(pts[k].speed ?? 1.2, pts[k + 1].speed ?? pts[k].speed ?? 1.2, w) * (slow ? 0.5 : 1);
-    const sArc = u * L, ramp = Math.min(0.7, L * 0.35); v *= (0.18 + 0.82 * ease.inOutSine(clamp(sArc / ramp, 0, 1))) * (0.18 + 0.82 * ease.inOutSine(clamp((L - sArc) / ramp, 0, 1)));
+    const sArc = u * L, rs = Math.min(0.55, L * 0.25), re = Math.min(0.3, L * 0.18); v *= (0.28 + 0.72 * ease.inOutSine(clamp(sArc / rs, 0, 1))) * (0.42 + 0.58 * ease.out(clamp((L - sArc) / re, 0, 1)));
     // ...but never so slow that a short move drags, nor so fast that the turn outruns the eye
     const turn = Math.abs(ori.getPoint(t).x - ori.getPoint(curve.getUtoTmapping((i - 1) / N)).x);
-    tt += (L / N) / Math.max(0.05, v) + turn * 0.35 * (slow ? 2 : 1); table.push(tt);
+    tt += (L / N) / Math.max(0.05, v) + turn * 0.22 * (slow ? 2 : 1); table.push(tt);
   }
   // even a pure turn on the spot needs some time
   move = { curve, ori, table, T: tt, t: 0, onEnd, kind, pts };
@@ -93,9 +93,10 @@ function stepMove(dt) {
   const tb = move.table; let i = 1; while (i < tb.length - 1 && tb[i] < move.t) i++;
   const u = clamp((i - 1 + (move.t - tb[i - 1]) / Math.max(1e-6, tb[i] - tb[i - 1])) / (tb.length - 1), 0, 1);
   const p = move.curve.getPointAt(u), o = move.ori.getPoint(move.curve.getUtoTmapping(u));
+  const sp = dt > 0 ? p.distanceTo(rig.pos) / dt : 0; rig.kick = lerp(rig.kick || 0, clamp((sp - 1.2) * 1.6, 0, 8), Math.min(1, dt * 6));
   rig.pos.copy(p); rig.yaw = o.x; rig.pitch = o.y; rig.yawT = rig.yaw; rig.pitchT = rig.pitch;
   if (move.kind === 'enter' && !move.stepped && p.y > 1.76 && p.z > -1.05) { move.stepped = true; sounds.step(); }
-  if (move.t >= move.T) { const m = move; move = null; m.onEnd && m.onEnd(); }
+  if (move.t >= move.T) { const m = move; move = null; rig.land = 0; m.onEnd && m.onEnd(); }
 }
 // a route from where the camera is to a target pose, going around the airplane when needed, always looking at `look`
 function routeTo(target, look, speed = 2.4) {
@@ -112,10 +113,10 @@ const COCKPIT = V(-2.25, 1.3, -0.2);
 const DOOR_OUT = pose(V(-2.58, 1.65, -1.3), COCKPIT);
 const SEAT = { pos: V(-2.72, 1.8, -0.27), yaw: 0, pitch: -14 * deg };
 const IN_KEYS = [
-  { ...pose(V(-2.57, 1.87, -0.93), V(-2.3, 1.28, -0.22)), speed: 0.55 }, // step up onto the gear-leg step, rising over the sill
-  { pos: V(-2.62, 1.8, -0.6), yaw: 50 * deg, pitch: -12 * deg, speed: 0.4 }, // through the doorway, head below the frame
-  { pos: V(-2.69, 1.82, -0.39), yaw: 18 * deg, pitch: -11 * deg, speed: 0.32 }, // turning toward the panel over the seat
-  { ...SEAT, speed: 0.22 }, // settle down to seated eye height
+  { ...pose(V(-2.57, 1.87, -0.93), V(-2.3, 1.28, -0.22)), speed: 0.75 }, // step up onto the gear-leg step, rising over the sill
+  { pos: V(-2.62, 1.8, -0.6), yaw: 50 * deg, pitch: -12 * deg, speed: 0.6 }, // through the doorway, head below the frame
+  { pos: V(-2.69, 1.82, -0.39), yaw: 18 * deg, pitch: -11 * deg, speed: 0.5 }, // turning toward the panel over the seat
+  { ...SEAT, speed: 0.4 }, // settle down to seated eye height
 ];
 function getIn() {
   if (move || !exploring()) return;
@@ -129,7 +130,7 @@ function getIn() {
 function getOut(then) {
   if (move || !seated()) return;
   ui.seatBar.hidden = true;
-  const back = [{ pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed: 0.3 }, { ...IN_KEYS[2], speed: 0.35, yaw: 30 * deg }, { ...IN_KEYS[1], yaw: 80 * deg, pitch: -8 * deg, speed: 0.45 }, { ...IN_KEYS[0], yaw: 100 * deg, pitch: -14 * deg, speed: 0.55 }, { ...pose(V(-2.62, 1.65, -1.42), V(-2.45, 1.4, -0.3)), speed: 0.7 }, { ...pose(V(-2.95, 1.65, -1.85), COCKPIT), speed: 0.6 }];
+  const back = [{ pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed: 0.45 }, { ...IN_KEYS[2], speed: 0.55, yaw: 30 * deg }, { ...IN_KEYS[1], yaw: 80 * deg, pitch: -8 * deg, speed: 0.65 }, { ...IN_KEYS[0], yaw: 100 * deg, pitch: -14 * deg, speed: 0.8 }, { ...pose(V(-2.62, 1.65, -1.42), V(-2.45, 1.4, -0.3)), speed: 1.0 }, { ...pose(V(-2.95, 1.65, -1.85), COCKPIT), speed: 0.9 }];
   playPath(back, { kind: 'exit', onEnd: () => { camera.fov = 62; camera.updateProjectionMatrix(); if (then) then(); else toExplore(); } });
 }
 function replay() { getOut(() => { toExplore(); setTimeout(getIn, 250); }); }
@@ -428,7 +429,10 @@ function frame() {
   stepDoor(dt); stepCowl(dt); stepMove(dt); stepFly(dt);
   if (!move) { const k = 1 - Math.exp(-dt * 18); rig.yaw += (rig.yawT - rig.yaw) * k; rig.pitch += (rig.pitchT - rig.pitch) * k; }
   let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.012 * (1 - rig.settle * 0.4); }
-  if (Math.abs(camera.fov - rig.fovTarget) > 0.01) { camera.fov = lerp(camera.fov, rig.fovTarget, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
+  if (!move) rig.kick = lerp(rig.kick || 0, 0, Math.min(1, dt * 5));
+  const fovGoal = rig.fovTarget + (rig.kick || 0);
+  if (Math.abs(camera.fov - fovGoal) > 0.01) { camera.fov = lerp(camera.fov, fovGoal, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
+  if (rig.land !== undefined && rig.land < 1) { rig.land = Math.min(1, rig.land + dt / 0.45); settle += Math.sin(Math.PI * rig.land) * -0.006 * (1 - rig.land); }
   applyCamera(settle);
   sim.step(dt); applyState(plane, dt);
   sounds.motor(S.flapsMoving);

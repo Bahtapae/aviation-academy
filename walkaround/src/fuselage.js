@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, pchip, applyCuts, withCuts, shapePatch, outlineStrip, outline, ccw, tubeAlong } from './util.js';
+import { P, pchip, applyCuts, withCuts, shapePatch, outlineStrip, outline, ccw, tubeAlong, sweepTrim } from './util.js';
 
 // Cross-sections: station s, top T, bottom B, half-width a, superellipse exponent n.
 // Shaped to the 172's side and plan view: 8.28 m overall (with rudder), cabin about 1.12 m wide outside.
@@ -138,7 +138,32 @@ export function buildFuselage(M) {
   const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), noseM);
   const q0 = section(S0); nose.scale.set(q0.b, 0.04, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); nose.updateMatrix(); nose.geometry.applyMatrix4(nose.matrix); nose.position.set(0, 0, 0); nose.rotation.set(0, 0, 0); nose.scale.set(1, 1, 1); nose.material.side = THREE.DoubleSide; withCuts(nose); group.add(nose);
   // cabin lining (seen from inside), with the same openings
-  const lineM = applyCuts(M.lining.clone(), fuselageCuts());
+  // Cabin trim drawn in the lining shader: a padded headliner with sewn seams across the roof, molded side panels with
+  // joints at the door posts and window line, an armrest-height joint, and darker kick panels low down.
+  const LINING = `
+  {
+    float st = -vObjPos.x, y = vObjPos.y, az = abs(vObjPos.z);
+    float head = smoothstep(1.86, 1.9, y);
+    vec3 wall = vec3(0.63, 0.61, 0.57), liner = vec3(0.83, 0.81, 0.765), kick = vec3(0.34, 0.33, 0.315);
+    vec3 c = mix(wall, liner, head);
+    c = mix(kick, c, smoothstep(0.94, 0.965, y));
+    float bp = fract((st - 1.95) / 0.27), dseam = min(bp, 1.0 - bp) * 0.27;
+    float aa = fwidth(st) * 1.5 + 0.0008;
+    float stitch = 1.0 - smoothstep(0.0012, 0.0012 + aa, dseam);
+    float puff = 0.8 + 0.2 * pow(smoothstep(0.0, 0.12, dseam), 0.7);
+    c *= mix(1.0, puff * (1.0 - 0.45 * stitch), head * step(st, 4.2));
+    float vs = 0.0;
+    vs = max(vs, 1.0 - smoothstep(0.0012, 0.0012 + aa, abs(st - 1.76)));
+    vs = max(vs, 1.0 - smoothstep(0.0012, 0.0012 + aa, abs(st - 2.86)));
+    vs = max(vs, 1.0 - smoothstep(0.0012, 0.0012 + aa, abs(st - 3.78)));
+    float ay = fwidth(y) * 1.5 + 0.0008;
+    float hs = max(1.0 - smoothstep(0.0012, 0.0012 + ay, abs(y - 1.07)), 1.0 - smoothstep(0.0012, 0.0012 + ay, abs(y - 1.86)));
+    c *= 1.0 - 0.32 * max(vs * (1.0 - head), hs);
+    float g = fract(sin(dot(floor(vObjPos.zy * 1400.0 + vObjPos.x * 700.0), vec2(12.9898, 78.233))) * 43758.5453);
+    c *= 0.975 + 0.035 * g;
+    diffuseColor.rgb = c;
+  }`;
+  const lineM = applyCuts(M.lining.clone(), fuselageCuts(), { extra: LINING });
   const lining = withCuts(new THREE.Mesh(loft({ s0: 1.62, s1: 4.32, inset: 0.042, ns: 120, nt: 120 }), lineM)); lining.material.side = THREE.BackSide; group.add(lining);
   // window and door frames: strips from the skin to the lining around every opening
   const jamb = M.jamb;
@@ -152,11 +177,19 @@ export function buildFuselage(M) {
     const o = outline(sh.poly, sh.r, 12);
     group.add(withCuts(new THREE.Mesh(outlineStrip(o, (s, z) => topPt(s, z, 0), (s, z) => topPt(s, z, 0, 0.042)), jamb)));
   }
+  // inside trim: rounded posts around the windshield (thicker, it forms the windshield posts and header), the door openings and the rear windows
+  const trim = M.trim || jamb;
+  group.add(withCuts(new THREE.Mesh(sweepTrim(outline(WINDSHIELD.poly, WINDSHIELD.r, 14, 0.01), (s, z) => topPt(s, z, 0), (s, z) => topPt(s, z, 0, 0.042), { width: 0.034, overhang: 0.009, lip: 0.016, n: 2.6 }), trim)));
+  group.add(withCuts(new THREE.Mesh(sweepTrim(outline(OMNI.poly, OMNI.r, 12, 0.01), (s, z) => topPt(s, z, 0), (s, z) => topPt(s, z, 0, 0.042), { width: 0.022, overhang: 0.006, lip: 0.011 }), trim)));
+  for (const side of [-1, 1]) {
+    group.add(withCuts(new THREE.Mesh(sweepTrim(outline(DOOR.poly, DOOR.r, 14, 0.01), (s, y) => sidePt(s, y, side, 0), (s, y) => sidePt(s, y, side, 0, 0.042), { width: 0.024, overhang: 0.004, lip: 0.012 }), trim)));
+    group.add(withCuts(new THREE.Mesh(sweepTrim(outline(REAR_WIN.poly, REAR_WIN.r, 12, 0.01), (s, y) => sidePt(s, y, side, 0), (s, y) => sidePt(s, y, side, 0, 0.042), { width: 0.02, overhang: 0.007, lip: 0.011 }), trim)));
+  }
   // glass
   const glassR = shapePatch(REAR_WIN, (s, y) => sidePt(s, y, 1, -0.004));
   const glassL = shapePatch(REAR_WIN, (s, y) => sidePt(s, y, -1, -0.004));
   for (const g of [glassL, glassR]) group.add(new THREE.Mesh(g, M.glass));
-  group.add(new THREE.Mesh(shapePatch(WINDSHIELD, (s, z) => topPt(s, z, -0.004), 30, 30), M.glass));
+  group.add(new THREE.Mesh(shapePatch(WINDSHIELD, (s, z) => topPt(s, z, -0.004), 30, 30), M.wsGlass || M.glass));
   group.add(new THREE.Mesh(shapePatch(OMNI, (s, z) => topPt(s, z, -0.004), 20, 16), M.glass));
   // rubber seals around the fixed windows
   for (const side of [-1, 1]) group.add(tubeAlong(outline(REAR_WIN.poly, REAR_WIN.r, 6).map(([s, y]) => sidePt(s, y, side, 0.001)), 0.0045, M.rubber));
@@ -185,6 +218,8 @@ export function buildDoor(M, side) {
   door.add(withCuts(new THREE.Mesh(outlineStrip(wo, (s, y) => sidePt(s, y, side, 0.003), (s, y) => sidePt(s, y, side, 0, 0.05)), M.jamb)));
   door.add(new THREE.Mesh(shapePatch(win, (s, y) => sidePt(s, y, side, -0.006)), M.glass));
   door.add(tubeAlong(wo.map(([s, y]) => sidePt(s, y, side, 0.004)), 0.0042, M.rubber));
+  // rounded trim around the door window on the inside panel
+  door.add(withCuts(new THREE.Mesh(sweepTrim(outline(win.poly, win.r, 12, 0.01), (s, y) => sidePt(s, y, side, 0.003), (s, y) => sidePt(s, y, side, 0, 0.05), { width: 0.02, overhang: 0.007, lip: 0.011 }), M.trim || M.jamb)));
   // small opening storm window outline in the lower front of the door window
   const storm = outline(ccw([[2.03, 1.36], [2.24, 1.36], [2.24, 1.52], [2.03, 1.52]]), 0.03, 6).map(([s, y]) => sidePt(s, y, side, -0.004));
   door.add(tubeAlong(storm, 0.0035, M.rubber));

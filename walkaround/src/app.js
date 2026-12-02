@@ -239,6 +239,7 @@ const items = [
   { id: 'cowling', obj: plane.cowl.group, name: 'Upper cowling', when: () => exploring() && cowl.state === 'on', noBump: true, click: () => openCowl(), info: () => 'Click to take it off' },
   { id: 'oildoor', obj: plane.cowl.oilDoor, name: 'Oil access door', when: exploring, click: () => { oil.target = oil.target ? 0 : 105 * deg; sounds.detent(); if (!oil.target) dip.target = 0; refreshUI(); }, info: () => (oil.target ? 'Click to close' : 'Click to open and check the oil') },
   { id: 'dip', obj: plane.engine.dipstick, name: 'Dipstick', when: () => exploring() && engineOpen(), click: () => { dip.target = dip.target ? 0 : 1; sounds.detent(); }, info: () => (dip.target ? 'Click to put it back' : 'Click to pull it and read the level') },
+  ...C.vents.map((vt, i) => ({ id: 'vent' + i, obj: vt.group, name: 'Air vent', when: seated, noBump: true, click: () => { vt.nozzle.userData.out = vt.nozzle.userData.out ? 0 : 1; sounds.detent(); }, info: () => (vt.nozzle.userData.out ? 'Click to push it closed' : 'Click to pull it open') })),
   { id: 'inner', obj: plane.doorL.innerHandle, name: 'Door handle', when: seated, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close the door' : 'Click to open the door') },
   { id: 'yoke', obj: C.yokes[0].wheel, name: 'Control wheel', when: seated, drag: yokeDrag, info: () => `Pitch ${S.yoke[0] > 0.02 ? 'nose up' : S.yoke[0] < -0.02 ? 'nose down' : 'neutral'}, roll ${S.yoke[1] > 0.02 ? 'right' : S.yoke[1] < -0.02 ? 'left' : 'level'}`, dblclick: () => { S.yoke = [0, 0]; } },
   { id: 'yoke2', obj: C.yokes[1].wheel, name: 'Control wheel (right seat)', when: seated, drag: yokeDrag, info: () => 'Linked to yours' },
@@ -427,6 +428,7 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
   stepDoor(dt); stepCowl(dt); stepMove(dt); stepFly(dt);
+  for (const vt of C.vents) { const n = vt.nozzle, k = Math.min(1, dt * 9); n.position.z = lerp(n.position.z, n.userData.out * 0.026, k); n.rotation.z = lerp(n.rotation.z, n.userData.out * 0.6, k); }
   if (!move) { const k = 1 - Math.exp(-dt * 18); rig.yaw += (rig.yawT - rig.yaw) * k; rig.pitch += (rig.pitchT - rig.pitch) * k; }
   let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.012 * (1 - rig.settle * 0.4); }
   if (!move) rig.kick = lerp(rig.kick || 0, 0, Math.min(1, dt * 5));

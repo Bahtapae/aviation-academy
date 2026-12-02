@@ -93,6 +93,27 @@ export function outlineStrip(pts, fa, fb) {
   for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = i * 2, b = a + 1, c = j * 2, d = c + 1; idx.push(a, b, c, c, b, d); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
+// Rounded trim around an opening. fa maps the outline onto the outer skin, fb onto the inside wall. A soft rectangular
+// cross-section is swept around the outline: it fills the gap between skin and wall, laps a little over the inside wall
+// and the opening edge, and stands proud of the wall so the frame reads as a solid post.
+export function sweepTrim(pts, fa, fb, { width = 0.018, overhang = 0.006, lip = 0.01, n = 2.8, seg = 16 } = {}) {
+  const N = pts.length, A = pts.map(([u, v]) => fa(u, v)), B = pts.map(([u, v]) => fb(u, v));
+  const cen = B.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(N);
+  const pos = [], idx = [];
+  for (let i = 0; i < N; i++) {
+    const a = A[i], b = B[i], D = b.clone().sub(a), depth = D.length(); D.normalize();
+    const T = B[(i + 1) % N].clone().sub(B[(i - 1 + N) % N]).normalize();
+    const O = new THREE.Vector3().crossVectors(T, D).normalize(); if (O.dot(b.clone().sub(cen)) < 0) O.negate();
+    const dc = (depth + lip - 0.003) / 2, hd = (depth + lip + 0.003) / 2, oc = (width - overhang) / 2, ho = (width + overhang) / 2;
+    for (let k = 0; k < seg; k++) {
+      const th = (k / seg) * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
+      const o = oc + ho * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), d = dc + hd * Math.sign(s) * Math.pow(Math.abs(s), 2 / n);
+      const p = a.clone().addScaledVector(O, o).addScaledVector(D, d); pos.push(p.x, p.y, p.z);
+    }
+  }
+  for (let i = 0; i < N; i++) for (let k = 0; k < seg; k++) { const a = i * seg + k, b = i * seg + ((k + 1) % seg), c = ((i + 1) % N) * seg + k, d = ((i + 1) % N) * seg + ((k + 1) % seg); idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
 export function tubeAlong(pts3, radius, material, closed = true) {
   const curve = new THREE.CatmullRomCurve3(pts3, closed, 'centripetal');
   return new THREE.Mesh(new THREE.TubeGeometry(curve, Math.min(1400, Math.max(24, pts3.length * 2)), radius, 6, closed), material);

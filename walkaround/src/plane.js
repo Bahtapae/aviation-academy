@@ -35,6 +35,7 @@ export function materials(env) {
     inlet: std('#0C0D0E', { roughness: 0.9 }),
     lining: std('#BDB7AC', { roughness: 0.9, ...IN }),
     jamb: std('#8F9193', { roughness: 0.6, ...IN }),
+    trim: std('#BDB7AB', { roughness: 0.55, side: THREE.DoubleSide, ...IN }),
     glass: phys('#E2F0F2', { transparent: true, opacity: 0.12, roughness: 0.02, metalness: 0, envMapIntensity: 1.4, depthWrite: false, side: THREE.DoubleSide }),
     rubber: std('#2A2C2E', { roughness: 0.75 }),
     doorTrim: std('#ADA79B', { roughness: 0.85, ...IN }), doorTrimDark: std('#4A4743', { roughness: 0.8, ...IN }),
@@ -57,6 +58,16 @@ export function materials(env) {
     chock: std('#F2B21B', { roughness: 0.7 }),
   };
   M.paint2 = M.paint.clone(); M.paint2.side = THREE.DoubleSide;
+  M.wsGlass = M.glass.clone();
+  M.wsGlass.onBeforeCompile = (sh2) => {
+    sh2.vertexShader = 'varying vec3 vWs;\n' + sh2.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWs = position;');
+    sh2.fragmentShader = 'varying vec3 vWs;\n' + sh2.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      float base = 1.0 - smoothstep(1.6, 1.745, vWs.y);
+      float band = exp(-pow((vWs.y - 1.655) / 0.012, 2.0)) * (1.0 - smoothstep(0.33, 0.42, abs(vWs.z)));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015), clamp(base * 0.9 + band * 0.6, 0.0, 1.0));
+      diffuseColor.a = clamp(diffuseColor.a + base * 0.3 + band * 0.1, 0.0, 1.0);`);
+  };
+  M.wsGlass.customProgramCacheKey = () => 'wsglass';
   // skin panel seams and rivet rows on the flying surfaces
   M.paint2.onBeforeCompile = (sh) => {
     sh.vertexShader = 'varying vec3 vP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vP = position;');
@@ -268,9 +279,7 @@ function buildCabin(M, plane, api) {
   const ptex = panelTexture(spots);
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.555), std('#FFFFFF', { map: ptex, roughness: 0.85, envMapIntensity: 0.25 })); panel.rotation.y = -Math.PI / 2; panel.position.set(PX, (0.975 + 1.53) / 2, 0); panel.receiveShadow = true; cab.add(panel);
   // glareshield hood
-  const gs = new THREE.Shape(); gs.moveTo(PX - 0.02, 1.52); gs.lineTo(PX - 0.028, 1.545); gs.quadraticCurveTo(PX - 0.022, 1.562, PX + 0.02, 1.565); gs.quadraticCurveTo(-1.76, 1.585, -1.62, 1.592); gs.lineTo(-1.62, 1.52); gs.lineTo(PX - 0.02, 1.52);
-  const geo = new THREE.ExtrudeGeometry(gs, { depth: 0.88, bevelEnabled: false, curveSegments: 12 }); geo.translate(0, 0, -0.44);
-  const glare = sh(new THREE.Mesh(geo, M.glare)); cab.add(glare);
+  cab.add(glareshield(M));
   // panel side closeouts down to the floor
 
   const C = api.controls = {};
@@ -459,7 +468,52 @@ function buildCabin(M, plane, api) {
   card.position.set(-0.03, 0, 0); comp.add(card);
   const cw = new THREE.Mesh(new THREE.CircleGeometry(0.022, 24), M.gaugeGlass); cw.rotation.y = -Math.PI / 2; cw.position.x = -0.0355; comp.add(cw);
   // eyeball vents in the wing roots
-  for (const z of [-0.47, 0.47]) { const v = sh(new THREE.Mesh(new THREE.SphereGeometry(0.014, 16, 12), std('#9A958C', IN))); v.position.set(-2.12, 1.925, z * 0.97); cab.add(v); }
+  // fresh-air vents in the wing roots, in the upper front corners of the cabin: a molded bezel and a ribbed nozzle you can pull open
+  C.vents = [];
+  for (const side of [-1, 1]) {
+    const sAt = 2.26, zz = side * 0.4, at = P(sAt, topY(sAt, zz, 0.042) - 0.003, zz);
+    const normal = new THREE.Vector3(0, 1.35 - at.y, -zz * 0.9).normalize(); // on the headliner corner, facing down and into the cabin
+    const v = new THREE.Group(); v.position.copy(at); v.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal); cab.add(v); v.name = 'Fresh air vent';
+    const plastic = std('#B3AEA4', { roughness: 0.5, ...IN }), dark = std('#2A2B2D', { roughness: 0.6, ...IN });
+    const bezel = sh(new THREE.Mesh(new RoundedBoxGeometry(0.085, 0.07, 0.012, 3, 0.005), plastic)); bezel.position.z = 0.004; v.add(bezel);
+    const well = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.014, 32, 1, true), dark); well.rotation.x = Math.PI / 2; well.position.z = 0.006; v.add(well);
+    const nozzle = new THREE.Group(); v.add(nozzle);
+    const tube = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.022, 0.045, 32, 1, true), plastic)); tube.rotation.x = Math.PI / 2; tube.position.z = -0.006; nozzle.add(tube);
+    for (let i = 0; i < 4; i++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0222, 0.0012, 6, 32), plastic); ring.position.z = -0.022 + i * 0.008; nozzle.add(ring); }
+    const face = new THREE.Mesh(new THREE.RingGeometry(0.008, 0.021, 32), dark); face.position.z = 0.0165; nozzle.add(face);
+    const vane = sh(new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.003, 0.012), plastic)); vane.position.z = 0.011; nozzle.add(vane);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 16), plastic); hub.rotation.x = Math.PI / 2; hub.position.z = 0.012; nozzle.add(hub);
+    nozzle.userData.out = 0; C.vents.push({ group: v, nozzle });
+  }
+}
+
+// Glareshield: a molded hood over the panel. A rounded lip overhangs the instruments, the top is gently crowned
+// side to side and sweeps forward to the windshield base. Finished in a fine black crinkle texture.
+function glareshield(M) {
+  const prof = [], lipC = [PX - 0.016, 1.552], r = 0.013;
+  prof.push([PX + 0.004, 1.528], [PX - 0.004, 1.538]);
+  for (let i = 0; i <= 14; i++) { const a = -Math.PI / 2 - (i / 14) * Math.PI; prof.push([lipC[0] + Math.cos(a) * r, lipC[1] + Math.sin(a) * r]); }
+  const top = new THREE.QuadraticBezierCurve(new THREE.Vector2(lipC[0], lipC[1] + r), new THREE.Vector2(-1.79, 1.584), new THREE.Vector2(-1.625, 1.594));
+  for (let i = 1; i <= 16; i++) { const v = top.getPoint(i / 16); prof.push([v.x, v.y]); }
+  prof.push([-1.62, 1.58], [-1.62, 1.52], [PX + 0.004, 1.52]);
+  const n = prof.length, segs = 44, half = 0.445, pos = [], uv = [], idx = [];
+  let acc = [0]; for (let i = 1; i < n; i++) acc.push(acc[i - 1] + Math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]));
+  for (let j = 0; j <= segs; j++) {
+    const z = -half + (2 * half * j) / segs, w = z / half, crown = -0.016 * w * w, endRound = Math.abs(w) > 0.93 ? (Math.abs(w) - 0.93) / 0.07 : 0;
+    for (let i = 0; i < n; i++) {
+      // the lip curls back slightly at the two ends so they read as rounded corners, not cut-off boxes
+      const x = prof[i][0] + (prof[i][0] < PX - 0.004 ? endRound * endRound * 0.012 : 0);
+      pos.push(x, prof[i][1] + crown * (prof[i][1] > 1.53 ? 1 : 0.3), z); uv.push(z * 4.5, acc[i] * 4.5);
+    }
+  }
+  for (let j = 0; j < segs; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const r2 = rng(31), crinkle = canvasTex(256, 256, (c, W, H) => { const im = c.createImageData(W, H); for (let i = 0; i < W * H; i++) { const v = 110 + (r2() - 0.5) * 120; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } c.putImageData(im, 0, 0); c.filter = 'blur(0.6px)'; c.drawImage(c.canvas, 0, 0); }, { repeat: true, srgb: false });
+  const mat = std('#242424', { roughness: 0.85, roughnessMap: crinkle, bumpMap: crinkle, bumpScale: 0.9, envMapIntensity: 0.18, side: THREE.DoubleSide });
+  const mesh = sh(new THREE.Mesh(g, mat)); mesh.name = 'Glareshield';
+  const capGeo = (z) => { const sh2 = new THREE.Shape(prof.map(([x, y]) => new THREE.Vector2(x, y))); const cg = new THREE.ShapeGeometry(sh2, 4); const k = Math.sign(z), cr = -0.016; const pa = cg.attributes.position; for (let i = 0; i < pa.count; i++) pa.setY(i, pa.getY(i) + cr * (pa.getY(i) > 1.53 ? 1 : 0.3)); cg.translate(0, 0, z); return cg; };
+  const grp = new THREE.Group(); grp.add(mesh); for (const z of [-half, half]) grp.add(new THREE.Mesh(capGeo(z), mat));
+  return grp;
 }
 
 function faceBase(g, S = 512) { g.fillStyle = '#0B0D0F'; g.fillRect(0, 0, S, S); g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, 7); g.fill(); }

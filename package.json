@@ -1,0 +1,16 @@
+{
+  "name": "aviation-academy",
+  "private": true,
+  "type": "module",
+  "description": "Private pilot ground school: Obsidian vault -> static website",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/build.mjs --check",
+    "verify-numbers": "node scripts/verify-numbers.mjs",
+    "test": "node tests/journey.mjs"
+  },
+  "devDependencies": {
+    "marked": "^12.0.2",
+    "yaml": "^2.4.5"
+  }
+}

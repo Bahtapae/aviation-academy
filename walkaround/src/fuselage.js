@@ -36,6 +36,32 @@ export const WINDSHIELD = { poly: wsPoly, r: 0.05 };
 const omniPoly = ccw([[3.86, -0.30], [4.30, -0.22], [4.30, 0.22], [3.86, 0.30]]);
 export const OMNI = { poly: omniPoly, r: 0.05 };
 
+// The upper cowling: a separate shell above the cowl split line, from the nose bowl back to the firewall, with the
+// right-side oil access door (the 172S dipstick and filler are at the right rear of the engine).
+export const OIL_DOOR = { poly: ccw([[1.14, 0.14], [1.34, 0.14], [1.34, 0.3], [1.14, 0.3]]), r: 0.02 };
+export function buildUpperCowl(M) {
+  const g = new THREE.Group(); g.name = 'Upper cowling';
+  const inletCut = (z) => ({ poly: [[z - 0.028, 1.252], [z + 0.028, 1.252], [z + 0.028, 1.268], [z - 0.028, 1.268]], r: 0.046, plane: 'front', maxS: 0.3 });
+  const cm = applyCuts(M.paint.clone(), [{ ...OIL_DOOR, plane: 'top', minY: 1.35 }], { extra: STRIPES, clip: 'vObjPos.y < 1.15', clipJS: (q) => q.y < 1.15 });
+  cm.side = THREE.DoubleSide;
+  const shell = withCuts(new THREE.Mesh(loft({ s0: S0, s1: 1.552, ns: 70, nt: 160 }), cm)); g.add(shell);
+  const nm = applyCuts(M.paint.clone(), [inletCut(-0.27), inletCut(0.27)], { clip: 'vObjPos.y < 1.15', clipJS: (q) => q.y < 1.15 }); nm.side = THREE.DoubleSide;
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), nm);
+  const q0 = section(S0); nose.scale.set(q0.b, 0.04, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); nose.updateMatrix(); nose.geometry.applyMatrix4(nose.matrix); nose.position.set(0, 0, 0); nose.rotation.set(0, 0, 0); nose.scale.set(1, 1, 1); withCuts(nose); g.add(nose);
+  // a lip along the split line so the shell has visible thickness when it is lifted off
+  const lip = []; for (let i = 0; i <= 60; i++) { const s = S0 + 0.02 + (1.55 - S0 - 0.02) * (i / 60); lip.push(sidePt(s, 1.152, 1, -0.004)); }
+  const lipL = lip.map((p) => p.clone().setZ(-p.z)).reverse();
+  g.add(tubeAlong([...lip, ...lipL], 0.005, M.jamb, false));
+  // oil access door, hinged on its inboard edge
+  const pivotAt = topPt(1.24, 0.13, 0.004), pivot = new THREE.Group(); pivot.position.copy(pivotAt); g.add(pivot);
+  const dg = shapePatch(OIL_DOOR, (s, z) => topPt(s, z, 0.0025), 20, 14); dg.translate(-pivotAt.x, -pivotAt.y, -pivotAt.z);
+  const dm = M.paint.clone(); dm.side = THREE.DoubleSide; const doorMesh = withCuts(new THREE.Mesh(dg, dm)); pivot.add(doorMesh);
+  const latch = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.004, 16), M.chromeDark); latch.position.copy(topPt(1.24, 0.29, 0.005)).sub(pivotAt); pivot.add(latch);
+  g.add(tubeAlong(outline(OIL_DOOR.poly, OIL_DOOR.r + 0.002, 6).map(([s, z]) => topPt(s, z, 0.001)), 0.0025, M.rubber));
+  pivot.name = 'Oil access door';
+  return { group: g, oilDoor: pivot };
+}
+
 export function fuselageCuts() {
   return [
     { ...DOOR, plane: 'side', side: -1, minAbsZ: 0.3 }, { ...DOOR, plane: 'side', side: 1, minAbsZ: 0.3 },
@@ -94,11 +120,11 @@ export function loft({ s0 = S0, s1 = S1, inset = 0, ns = 230, nt = 120, flip = f
 export function buildFuselage(M) {
   const group = new THREE.Group();
   // outer skin
-  const paint = applyCuts(M.paint.clone(), fuselageCuts(), { extra: STRIPES });
+  const paint = applyCuts(M.paint.clone(), fuselageCuts(), { extra: STRIPES, clip: '-vObjPos.x < 1.552 && vObjPos.y > 1.15', clipJS: (q) => -q.x < 1.552 && q.y > 1.15 });
   const skin = withCuts(new THREE.Mesh(loft(), paint)); skin.name = 'skin'; group.add(skin);
   // nose bowl face with the two cooling-air inlets
   const inletCut = (z) => ({ poly: [[z - 0.028, 1.252], [z + 0.028, 1.252], [z + 0.028, 1.268], [z - 0.028, 1.268]], r: 0.046, plane: 'front', maxS: 0.3 });
-  const noseM = applyCuts(M.paint.clone(), [inletCut(-0.27), inletCut(0.27)]);
+  const noseM = applyCuts(M.paint.clone(), [], { clip: 'vObjPos.y > 1.15', clipJS: (q) => q.y > 1.15 });
   const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), noseM);
   const q0 = section(S0); nose.scale.set(q0.b, 0.04, q0.a); nose.rotation.z = -Math.PI / 2; nose.position.set(-S0, q0.yc, 0); nose.updateMatrix(); nose.geometry.applyMatrix4(nose.matrix); nose.position.set(0, 0, 0); nose.rotation.set(0, 0, 0); nose.scale.set(1, 1, 1); nose.material.side = THREE.DoubleSide; withCuts(nose); group.add(nose);
   // cabin lining (seen from inside), with the same openings

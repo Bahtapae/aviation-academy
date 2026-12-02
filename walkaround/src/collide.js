@@ -28,7 +28,12 @@ export function makeCollider(door) {
       let m = false;
       const s = -p.x;
       // fuselage, using the real cross-sections
-      if (s > S0 - 0.02 && s < S1 + 0.05) {
+      const cowlGone = door.cowlOff && s < 1.53 && p.y > 1.15;
+      if (cowlGone) { // engine block instead of the cowling skin
+        const dx = (p.x + 0.78) / (0.58 + pad), dy = (p.y - 1.12) / (0.36 + pad), dz = p.z / (0.46 + pad), v = dx ** 4 + dy ** 4 + dz ** 4;
+        if (v < 1) { const k = Math.pow(v, -0.25); p.x = -0.78 + (p.x + 0.78) * k; p.y = 1.12 + (p.y - 1.12) * k; p.z *= k; m = true; }
+      }
+      if (!cowlGone && s > S0 - 0.02 && s < S1 + 0.05) {
         const q = section(clamp(s, S0, S1)), dz = p.z, dy = p.y - q.yc, A = q.a + pad, B = q.b + pad;
         const v = Math.pow(Math.abs(dz) / A, q.n) + Math.pow(Math.abs(dy) / B, q.n);
         if (v < 1) { if (v < 1e-6) p.y = q.yc + B; else { const k = Math.pow(v, -1 / q.n); p.z = dz * k; p.y = q.yc + dy * k; } m = true; }

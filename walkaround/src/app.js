@@ -12,7 +12,7 @@ import { makeCollider } from './collide.js';
 import { ease, clamp, lerp, deg, inCut } from './util.js';
 
 const $ = (s) => document.querySelector(s);
-const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow'), getin: $('#getin'), getin2: $('#getin2') };
+const ui = { card: $('#card'), parts: $('#parts'), cowlBtn: $('#cowlbtn'), partsBtn: $('#partsbtn'), stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow'), getin: $('#getin'), getin2: $('#getin2') };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- renderer ----------
@@ -172,11 +172,64 @@ function stepDoor(dt) {
 }
 plane.doorL.handle.userData.z0 = plane.doorL.handle.position.z;
 
+// ---------- cowling, oil door and dipstick ----------
+const COWL_C = V(-0.85, 1.35, 0), cowlPivot = new THREE.Group(); cowlPivot.position.copy(COWL_C); plane.group.add(cowlPivot); cowlPivot.attach(plane.cowl.group);
+const COWL_OFF = { pos: V(-0.4, 0.24, -2.6), rot: 0.55 };
+const cowl = { state: 'on', t: 0 }; const oil = { angle: 0, target: 0 }, dip = { out: 0, target: 0 };
+const DIP_AXIS = V(0.06, 0.16, 0.03).normalize(), DIP_HOME = plane.engine.dipstick.position.clone();
+function toggleCowl() {
+  if (move) return;
+  if (cowl.state === 'on') { cowl.state = 'removing'; cowl.t = 0; oil.target = 0; for (let i = 0; i < 6; i++) setTimeout(() => sounds.detent(), i * 90); }
+  else if (cowl.state === 'off') { cowl.state = 'replacing'; cowl.t = 0; dip.target = 0; }
+}
+function stepCowl(dt) {
+  const L = COWL_OFF, P0 = COWL_C;
+  if (cowl.state === 'removing' || cowl.state === 'replacing') {
+    cowl.t += dt; const dur = 2.6, k0 = clamp(cowl.t / dur, 0, 1), k = cowl.state === 'removing' ? k0 : 1 - k0;
+    // release the camlocs, lift straight up off the engine, then carry it aside and set it down on the ramp
+    const lift = ease.inOut(clamp((k - 0.2) / 0.3, 0, 1)) * 0.3, carry = ease.inOut(clamp((k - 0.45) / 0.55, 0, 1));
+    cowlPivot.position.set(lerp(P0.x, L.pos.x, carry), lerp(P0.y + lift, L.pos.y, carry) + Math.sin(Math.PI * carry) * 0.25, lerp(P0.z, L.pos.z, carry));
+    cowlPivot.rotation.y = L.rot * carry;
+    door.cowlOff = k > 0.35;
+    if (k0 >= 1) { if (cowl.state === 'replacing') { for (let i = 0; i < 6; i++) setTimeout(() => sounds.detent(), i * 90); sounds.thunk(0.4); } else sounds.thunk(0.5); cowl.state = cowl.state === 'removing' ? 'off' : 'on'; refreshUI(); }
+  }
+  oil.angle += (oil.target - oil.angle) * Math.min(1, dt * 7); plane.cowl.oilDoor.rotation.x = -oil.angle;
+  dip.out += (dip.target - dip.out) * Math.min(1, dt * 5); plane.engine.dipstick.position.copy(DIP_HOME).addScaledVector(DIP_AXIS, dip.out * 0.27);
+}
+const engineOpen = () => cowl.state === 'off' || oil.target > 0;
+
+// ---------- the study card ----------
+let studied = null;
+function study(part) {
+  studied = part; if (!part) { ui.card.hidden = true; return; }
+  ui.card.hidden = false; ui.card.querySelector('h2').textContent = part.name; ui.card.querySelector('.what').textContent = part.what;
+  const ck = ui.card.querySelector('.check'); ck.hidden = !part.check; ck.querySelector('span').textContent = part.check || '';
+}
+// fly to a viewpoint that can actually see the part
+function focusPart(part) {
+  if (!exploring() || move) return;
+  const box = new THREE.Box3().setFromObject(part.obj), c = box.getCenter(V(0, 0, 0)), size = box.getSize(V(0, 0, 0)).length();
+  const dist = clamp(size * 1.4, 0.55, 1.6), dirs = [V(0.25, 0.75, -0.6), V(0.25, 0.75, 0.6), V(0.1, 0.25, -1), V(0.1, 0.25, 1), V(0.9, 0.35, -0.3), V(-0.2, -0.45, -1), V(-0.2, -0.45, 1), V(0, 1, 0)];
+  let best = null;
+  for (const d of dirs) {
+    const pos = c.clone().addScaledVector(d.normalize(), dist); if (pos.y < 0.3) continue; const p2 = pos.clone(); col.resolve(p2, 0.1);
+    ray.set(p2, c.clone().sub(p2).normalize()); ray.far = p2.distanceTo(c) + 0.2;
+    const h = ray.intersectObjects([plane.group], true).find(solidHit); ray.far = Infinity;
+    let o = h && h.object; while (o && o !== part.obj) o = o.parent;
+    if (o === part.obj || (h && h.object.isInstancedMesh && part.id.startsWith('cyl'))) { best = p2; break; }
+    if (!best) best = p2;
+  }
+  playPath(routeTo(pose(best, c), c, 3), { onEnd: toExplore }); study(part);
+}
+
 // ---------- interactive parts ----------
 const C = plane.controls, G = plane.gauges;
 const pct = (v) => Math.round(v * 100) + '%';
 const items = [
   { id: 'handle', obj: plane.doorL.handle, name: 'Door handle', when: exploring, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close' : 'Click to open') },
+  { id: 'cowling', obj: plane.cowl.group, name: 'Upper cowling', when: () => exploring() && cowl.state === 'on', noBump: true, click: () => study({ name: 'Upper cowling', what: 'The top half of the engine cover, held by quarter-turn camloc fasteners along the split line. It streamlines the nose and, with the baffles, steers cooling air through the cylinders. Use Open the cowling to lift it off and see the engine.', check: 'On preflight, check the fasteners are all secure and the cowling is not cracked.' }), info: () => 'Click to learn about it' },
+  { id: 'oildoor', obj: plane.cowl.oilDoor, name: 'Oil access door', when: exploring, click: () => { oil.target = oil.target ? 0 : 105 * deg; sounds.detent(); if (!oil.target) dip.target = 0; refreshUI(); }, info: () => (oil.target ? 'Click to close' : 'Click to open and check the oil') },
+  { id: 'dip', obj: plane.engine.dipstick, name: 'Dipstick', when: () => exploring() && engineOpen(), click: () => { dip.target = dip.target ? 0 : 1; sounds.detent(); if (dip.target) setTimeout(() => toast('The oil reaches the 7-quart mark. Minimum is 5 quarts; fill to 8 for normal flights under 3 hours.', 5200), 500); }, info: () => (dip.target ? 'Click to put it back' : 'Click to pull it and read the level') },
   { id: 'inner', obj: plane.doorL.innerHandle, name: 'Door handle', when: seated, click: toggleDoor, info: () => (doorIsOpen() ? 'Click to close the door' : 'Click to open the door') },
   { id: 'yoke', obj: C.yokes[0].wheel, name: 'Control wheel', when: seated, drag: yokeDrag, info: () => `Pitch ${S.yoke[0] > 0.02 ? 'nose up' : S.yoke[0] < -0.02 ? 'nose down' : 'neutral'}, roll ${S.yoke[1] > 0.02 ? 'right' : S.yoke[1] < -0.02 ? 'left' : 'level'}`, dblclick: () => { S.yoke = [0, 0]; } },
   { id: 'yoke2', obj: C.yokes[1].wheel, name: 'Control wheel (right seat)', when: seated, drag: yokeDrag, info: () => 'Linked to yours' },
@@ -193,7 +246,10 @@ const items = [
   { id: 'baro', obj: G.alt.knob, name: 'Altimeter setting knob', when: seated, drag: (dx, dy) => { S.baro = Math.round(clamp(S.baro + (dx - dy) * 0.0004, 28.5, 30.8) * 100) / 100; }, info: () => S.baro.toFixed(2) + ' inHg' },
   { id: 'hdg', obj: G.hi.knob, name: 'Heading indicator knob', when: seated, drag: (dx, dy) => { S.hdg = (S.hdg + (dx - dy) * 0.25 + 360) % 360; }, info: () => String(Math.round(S.hdg)).padStart(3, '0') + '°' },
 ];
-for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive) { o.material = o.material.clone(); o.userData.glowable = true; o.userData.baseEmissive = o.material.emissive.clone(); } });
+// every engine part is clickable once you can see it
+for (const part of plane.engine.parts) if (part.id !== 'dipstick') items.push({ id: 'p-' + part.id, obj: part.obj, name: part.name, noBump: true, when: () => exploring() && cowl.state === 'off', click: () => study(part), info: () => 'Click to learn what it does' });
+items.push({ id: 'p-dipstick-filler', obj: plane.engine.oilFiller.children[0], name: 'Oil filler neck', noBump: true, when: () => exploring() && engineOpen(), click: () => study(plane.engine.parts.find((p) => p.id === 'dipstick')), info: () => 'Click to learn about it' });
+for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive && !o.userData.glowable) { const m0 = o.material, m = m0.clone(); m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; m.userData = m0.userData; o.material = m; o.userData.glowable = true; o.userData.baseEmissive = m.emissive.clone(); } });
 function glow(it, on) { if (!it) return; it.obj.traverse((o) => { if (o.userData.glowable) { if (on) o.material.emissive.set('#5A3A00'); else o.material.emissive.copy(o.userData.baseEmissive); } }); }
 const flapName = (v) => (v === 30 ? 'FULL' : v + '°');
 function flapNote() { if (!S.master) toast('The flaps are electric. Turn on the master switch and they will move.'); }
@@ -204,7 +260,7 @@ function yokeDrag(dx, dy) { S.yoke[0] = clamp(S.yoke[0] - dy * 0.0055, -1, 1); S
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let hovered = null, pointer = { x: 0, y: 0, inside: false };
-const solidHit = (h) => h.object.material && !h.object.material.transparent && h.object.visible && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone())));
+const solidHit = (h) => h.object.material && !h.object.material.transparent && h.object.visible && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone()), h.object.material.userData.clipJS));
 function pick(x, y) {
   const r = el.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
@@ -298,11 +354,18 @@ function setHint(html) { ui.hint.innerHTML = html; ui.hint.hidden = !html; }
 function refreshUI() {
   ui.spots.hidden = !exploring(); ui.seatBar.hidden = !seated();
   ui.getin2.hidden = !(exploring() && door.state === 'open');
+  ui.cowlBtn.textContent = cowl.state === 'off' ? 'Put the cowling back' : 'Open the cowling'; ui.partsBtn.hidden = cowl.state !== 'off';
+  if (cowl.state !== 'off') ui.parts.hidden = true;
   if (exploring()) setHint(door.state === 'open' ? 'The door is open. <b>Click Get in</b> when you are ready to climb aboard.' : '<b>Click the door handle</b> to open the door. Fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Space</kbd> up, <kbd>C</kbd> or <kbd>Ctrl</kbd> down, <kbd>Shift</kbd> faster. Drag to look.');
   else setHint('');
 }
 let toastT = 0; function toast(msg, ms = 3200) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (ui.toast.hidden = true), ms); }
 function nudge() { plane.doorL.handle.userData.bump = 1.6; toast('Open the door first. The handle is on the back edge of the door, below the window.'); }
+ui.cowlBtn.addEventListener('click', () => { if (cowl.state === 'on') { toggleCowl(); setTimeout(() => goTo(SPOTS.engine), 300); } else if (cowl.state === 'off') { study(null); toggleCowl(); } });
+ui.partsBtn.addEventListener('click', () => { ui.parts.hidden = !ui.parts.hidden; });
+ui.parts.querySelector('ol').innerHTML = plane.engine.parts.map((p, i) => `<li><button data-i="${i}">${p.name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button></li>`).join('');
+ui.parts.querySelectorAll('button[data-i]').forEach((b) => b.addEventListener('click', () => focusPart(plane.engine.parts[+b.dataset.i])));
+ui.card.querySelector('.close').addEventListener('click', () => study(null));
 ui.getin.addEventListener('click', getIn); ui.getin2.addEventListener('click', getIn);
 $('#out').addEventListener('click', () => getOut()); $('#replay').addEventListener('click', replay);
 $('#ahead').addEventListener('click', () => { if (!seated()) return; rig.yawT = 0; rig.pitchT = -14 * deg; rig.fovTarget = 62; });
@@ -317,6 +380,7 @@ const SPOTS = {
   wing: spot(V(-1.6, 1.6, -6.2), V(-2.6, 1.9, -3.6)),
   tail: spot(V(-11.2, 2.1, -3.8), V(-7.3, 1.5, 0)),
   whole: spot(V(3.2, 3.4, -8.6), V(-3.3, 1.1, 0)),
+  engine: spot(V(0.35, 1.95, -1.55), V(-0.75, 1.15, 0)),
 };
 function goTo(s) { if (!exploring() || move) return; playPath(routeTo(s, s.target, 4.5), { onEnd: toExplore }); }
 document.querySelectorAll('#spots [data-spot]').forEach((b) => b.addEventListener('click', () => goTo(SPOTS[b.dataset.spot])));
@@ -353,7 +417,7 @@ const clock = new THREE.Clock(); let frames = 0, ftAcc = 0, adaptT = 0;
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-  stepDoor(dt); stepMove(dt); stepFly(dt);
+  stepDoor(dt); stepCowl(dt); stepMove(dt); stepFly(dt);
   if (!move) { const k = 1 - Math.exp(-dt * 18); rig.yaw += (rig.yawT - rig.yaw) * k; rig.pitch += (rig.pitchT - rig.pitch) * k; }
   let settle = 0; if (seated() && rig.settle !== undefined && rig.settle < 1) { rig.settle = Math.min(1, rig.settle + dt / 0.7); settle = -Math.sin(Math.PI * rig.settle) * 0.012 * (1 - rig.settle * 0.4); }
   if (Math.abs(camera.fov - rig.fovTarget) > 0.01) { camera.fov = lerp(camera.fov, rig.fovTarget, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
@@ -387,4 +451,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { cowl, toggleCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

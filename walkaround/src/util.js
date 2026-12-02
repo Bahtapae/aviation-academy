@@ -101,7 +101,7 @@ export function tubeAlong(pts3, radius, material, closed = true) {
 // Cut holes in a material with a signed-distance test per fragment, so edges stay perfectly smooth.
 // shapes: [{ poly, r, plane: 'side' | 'top', side: -1 | 1 | 0, minAbsZ, minY }]
 let cutId = 0;
-export function applyCuts(material, shapes, { extra = '', extraUniforms = {} } = {}) {
+export function applyCuts(material, shapes, { extra = '', extraUniforms = {}, clip = '', clipJS = null } = {}) {
   const MAXS = 8, MAXV = 8, id = ++cutId;
   const polys = [], counts = [], radii = [], modes = [];
   for (let k = 0; k < MAXS; k++) {
@@ -141,13 +141,13 @@ export function applyCuts(material, shapes, { extra = '', extraUniforms = {} } =
   const patch = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec3 vObjPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vObjPos = position;');
-    shader.fragmentShader = glsl + '\n' + shader.fragmentShader.replace('void main() {', 'void main() {\n if (inCut(vObjPos)) discard;');
+    shader.fragmentShader = glsl + '\n' + shader.fragmentShader.replace('void main() {', 'void main() {\n if (inCut(vObjPos)) discard;' + (clip ? `\n if (${clip}) discard;` : ''));
     if (extra) shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + extra);
   };
   material.onBeforeCompile = patch; material.customProgramCacheKey = () => 'cut' + id;
   const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   depth.onBeforeCompile = patch; depth.customProgramCacheKey = () => 'cutd' + id;
-  material.userData.depth = depth; material.userData.uniforms = uniforms; material.userData.shapes = shapes;
+  material.userData.depth = depth; material.userData.uniforms = uniforms; material.userData.shapes = shapes; material.userData.clipJS = clipJS;
   return material;
 }
 export function withCuts(mesh) { if (mesh.material.userData.depth) mesh.customDepthMaterial = mesh.material.userData.depth; mesh.castShadow = true; mesh.receiveShadow = true; return mesh; }
@@ -157,7 +157,8 @@ export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const deg = Math.PI / 180;
 
-export function inCut(shapes, q) {
+export function inCut(shapes, q, clipJS) {
+  if (clipJS && clipJS(q)) return true;
   const st = -q.x;
   for (const s of shapes) {
     if (s.plane === 'top') { if (q.y < (s.minY ?? -99)) continue; if (sdPoly(s.poly, [st, q.z]) < s.r) return true; }

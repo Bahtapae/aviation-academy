@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { P, canvasTex, rng, deg, clamp } from './util.js';
-import { buildFuselage, buildDoor, section, sideZ, topY, S0 } from './fuselage.js';
+import { buildFuselage, buildDoor, buildUpperCowl, section, sideZ, topY, S0 } from './fuselage.js';
+import { buildEngine } from './engine.js';
 import { detailMaterials, buildGearDetailed, buildCowlInlets, spinner } from './details.js';
 import { naca, liftingLoft, hinged } from './aero.js';
 import { faceTexture, gauge, needle, knob, lcd, asiAngle, altAngle, vsiAngle, tachAngle } from './instruments.js';
@@ -84,7 +85,8 @@ export function buildPlane(env) {
   api.doorL = doorL; api.doorR = doorR;
 
   const DM = detailMaterials(); api.DM = DM;
-  buildWing(M, plane, api); buildTail(M, plane, api); buildGearDetailed(M, DM, plane, api); buildProp(M, plane, api, DM); buildCowlInlets(M, DM, plane, S0); buildDetails(M, plane, api);
+  buildWing(M, plane, api); buildTail(M, plane, api); buildGearDetailed(M, DM, plane, api); buildProp(M, plane, api, DM); const cowl = buildUpperCowl(M); plane.add(cowl.group); api.cowl = cowl; buildCowlInlets(M, DM, cowl.group, S0);
+  const eng = buildEngine(); plane.add(eng.group); api.engine = eng; buildDetails(M, plane, api);
   buildCabin(M, plane, api);
   return api;
 }

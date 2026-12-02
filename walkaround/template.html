@@ -36,6 +36,18 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 #spots span{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--glass);border-radius:8px;padding:10px 10px;backdrop-filter:blur(10px)}
 #seatbar{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
 #toast{left:50%;top:calc(124px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:10px 14px;font-size:13.5px;max-width:min(560px,calc(100vw - 32px));text-align:center}
+#card{right:max(16px,env(safe-area-inset-right,0px));top:calc(70px + env(safe-area-inset-top,0px));width:min(340px,calc(100vw - 32px));padding:14px 16px 16px;z-index:6}
+#card h2{margin:0 60px 6px 0;font-size:17px;line-height:1.25}
+#card p{margin:6px 0 0;font-size:13.5px;line-height:1.5}
+#card .check{margin-top:10px;padding:9px 11px;border-radius:8px;background:rgba(29,95,168,.09)}
+#card .check b{display:block;font-size:12.5px;color:var(--blue)}
+#card .close{position:absolute;top:10px;right:10px;min-height:32px;padding:6px 10px}
+#parts{left:max(16px,env(safe-area-inset-left,0px));top:calc(96px + env(safe-area-inset-top,0px));width:250px;max-height:calc(100vh - 240px);overflow:auto;padding:12px 10px;z-index:5}
+#parts h2{margin:0 6px 6px;font-size:15px}
+#parts ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#parts li button{width:100%;text-align:left;min-height:34px;padding:6px 8px;background:transparent;border:0;box-shadow:none;font-weight:400;backdrop-filter:none}
+#parts li button:hover{background:#fff}
+@media (max-width:760px){#parts{top:auto;bottom:150px;max-height:40vh}#card{top:auto;bottom:150px}}
 #tip{position:fixed;left:0;top:0;pointer-events:none;padding:7px 10px;border-radius:8px;background:rgba(24,35,43,.9);color:var(--paper);font-size:12.5px;line-height:1.3;white-space:nowrap;z-index:5}
 #tip b{display:block;font-size:13px}
 #tip span{color:#C9D3D9}
@@ -54,7 +66,9 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 <div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>
 <div id="tools"><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Back to the door</button></div>
 <div id="hint" class="placard" role="status"></div>
-<div id="spots" role="group" aria-label="Fly to a spot"><button id="getin2" class="primary" hidden>Get in</button><span>Fly to</span><button data-spot="door">Door</button><button data-spot="nose">Nose</button><button data-spot="nosegear">Nose gear</button><button data-spot="wheel">Main wheel</button><button data-spot="wing">Wing</button><button data-spot="tail">Tail</button><button data-spot="whole">Whole plane</button></div>
+<div id="spots" role="group" aria-label="Fly to a spot"><button id="getin2" class="primary" hidden>Get in</button><button id="cowlbtn">Open the cowling</button><button id="partsbtn" hidden>Engine parts</button><span>Fly to</span><button data-spot="door">Door</button><button data-spot="nose">Nose</button><button data-spot="nosegear">Nose gear</button><button data-spot="wheel">Main wheel</button><button data-spot="wing">Wing</button><button data-spot="tail">Tail</button><button data-spot="engine">Engine</button><button data-spot="whole">Whole plane</button></div>
+<aside id="card" class="placard" hidden aria-live="polite"><button class="close" aria-label="Close">Close</button><h2></h2><p class="what"></p><p class="check"><b>On preflight</b><span></span></p></aside>
+<nav id="parts" class="placard" hidden aria-label="Engine parts"><h2>Engine parts</h2><ol></ol></nav>
 <button id="getin" class="primary" hidden>Get in</button>
 <div id="toast" class="placard" role="status" hidden></div>
 <div id="seatbar" hidden><button id="out" class="primary">Get out</button><button id="replay">Replay entrance</button><button id="slow" aria-pressed="false">Slow motion</button><button id="ahead">Look at the panel</button></div>

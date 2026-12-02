@@ -219,7 +219,7 @@
       <section class="home-intro">
         <h1>Private pilot ground school, built to stick.</h1>
         <p class="lede">Short lessons built around real cockpit decisions. Every fact is checked against FAA sources, every question explains the trap, and reviews are timed so you still know it on checkride day.</p>
-        <div class="btn-row">${primary}${reviewBtn}</div>
+        <div class="btn-row">${primary}${reviewBtn}<a class="btn ghost" href="walkaround/">Explore the plane in 3D</a></div>
         <div class="stats">
           <div class="stat"><b>${studied} of ${order.length}</b><span>lessons studied</span></div>
           <div class="stat"><b>${demo} of ${allConcepts.length}</b><span>concepts demonstrated</span></div>

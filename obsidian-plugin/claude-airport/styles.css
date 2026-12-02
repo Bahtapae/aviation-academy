@@ -1,0 +1,49 @@
+.ca-root { padding: 10px 12px 20px; }
+.ca-wrap { font-family: var(--font-interface); color: var(--text-normal); }
+.ca-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.ca-title { font-weight: 700; font-size: 1.1em; }
+.ca-status { display: flex; align-items: center; gap: 7px; font-size: .9em; margin-top: 2px; }
+.ca-dot { width: 9px; height: 9px; border-radius: 50%; background: #9AA7AE; }
+.ca-s-working .ca-dot { background: #F5B53D; animation: ca-pulse 1.2s ease-in-out infinite; }
+.ca-s-waiting .ca-dot { background: #E2569F; animation: ca-pulse 1.6s ease-in-out infinite; }
+.ca-s-done .ca-dot { background: #3DBE7A; }
+.ca-s-error .ca-dot, .ca-stale .ca-dot { background: #E5534B; }
+.ca-ago { color: var(--text-muted); font-size: .85em; }
+.ca-now { font-size: .9em; padding: 6px 9px; border-radius: 6px; background: var(--background-secondary); margin: 4px 0 8px; }
+.ca-note { font-size: .85em; padding: 6px 9px; border-radius: 6px; background: rgba(229, 83, 75, .12); margin-bottom: 8px; }
+.ca-stage { position: relative; border-radius: 10px; overflow: hidden; background: linear-gradient(#BFE0F5, #E7F3FA 55%); }
+.theme-dark .ca-stage { background: linear-gradient(#0E2233, #1D3A52 60%); }
+.ca-svg { display: block; width: 100%; height: auto; }
+.ca-bot { cursor: pointer; transition: transform 1.4s cubic-bezier(.5, 0, .3, 1); }
+.ca-working .ca-body { animation: ca-bob .9s ease-in-out infinite; }
+.ca-working .ca-light { animation: ca-blink 1s steps(2) infinite; }
+.ca-waiting .ca-light { animation: ca-pulse 1.4s ease-in-out infinite; }
+.ca-done .ca-eye { fill: #7DE3A6; }
+.ca-bot .ca-eye { animation: ca-wink 5s infinite; transform-box: fill-box; transform-origin: center; }
+.ca-beacon { animation: ca-blink 1.6s steps(2) infinite; }
+.ca-sock { animation: ca-sway 3s ease-in-out infinite; }
+.ca-screen { animation: ca-blink 2.2s steps(2) infinite; }
+.ca-bubbles, .ca-labels { position: absolute; inset: 0; pointer-events: none; }
+.ca-bubble { position: absolute; transform: translate(-50%, calc(-100% - 56px)); max-width: 60%; overflow: hidden; text-overflow: ellipsis; padding: 3px 7px; border-radius: 8px; font-size: 10.5px; line-height: 1.3; background: #fff; color: #18232B; box-shadow: 0 2px 6px rgba(0,0,0,.18); white-space: nowrap; }
+.ca-bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.ca-b-waiting { background: #FCE4F0; } .ca-b-waiting::after { border-top-color: #FCE4F0; }
+.ca-labels span { position: absolute; transform: translate(-50%, -50%); font-size: 10px; font-weight: 600; color: #fff; background: rgba(24, 35, 43, .55); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.ca-list { margin-top: 10px; display: grid; gap: 4px; }
+.ca-row { display: grid; grid-template-columns: 18px 1fr auto; grid-template-areas: "pill name where" ". task task"; gap: 2px 8px; align-items: center; text-align: left; padding: 7px 9px; border-radius: 6px; background: var(--background-secondary); border: 0; cursor: pointer; height: auto; font: inherit; color: inherit; box-shadow: none; }
+.ca-row[disabled] { cursor: default; opacity: 1; }
+.ca-row:not([disabled]):hover { background: var(--background-modifier-hover); }
+.ca-pill { grid-area: pill; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #18232B; }
+.ca-name { grid-area: name; font-weight: 600; }
+.ca-where { grid-area: where; font-size: .8em; color: var(--text-muted); }
+.ca-task { grid-area: task; font-size: .85em; color: var(--text-muted); }
+.ca-empty, .ca-foot { font-size: .85em; color: var(--text-muted); }
+.ca-log { margin-top: 10px; font-size: .85em; }
+.ca-log ol { list-style: none; padding: 0; margin: 6px 0 0; }
+.ca-log li { padding: 3px 0; border-bottom: 1px solid var(--background-modifier-border); }
+.ca-log time { color: var(--text-muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+@keyframes ca-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ca-blink { 0% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes ca-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ca-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+@keyframes ca-wink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .ca-root * { animation: none !important; transition: none !important; } }

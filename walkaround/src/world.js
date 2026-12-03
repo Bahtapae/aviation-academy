@@ -46,6 +46,40 @@ export function buildWorld(scene, renderer) {
   const rampMat = new THREE.MeshStandardMaterial({ map: ramp, roughness: 0.92, envMapIntensity: 0.6 }); ramp.repeat.set(16, 16);
   const rampMesh = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), rampMat); rampMesh.rotation.x = -Math.PI / 2; rampMesh.receiveShadow = true; scene.add(rampMesh);
   const mk = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: markings, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 })); mk.rotation.x = -Math.PI / 2; mk.position.y = 0.002; mk.receiveShadow = true; scene.add(mk);
+  // Where the airplane meets the ground: ambient occlusion under the fuselage and wings, dark contact patches where
+  // the tires press on the ramp, and oil drips under the engine. Drawn into one decal over the parking spot.
+  {
+    const x0 = -9, x1 = 1.5, z0 = -6, z1 = 6, W = 1024, H = 1170, PX = W / (x1 - x0), X = (x) => (x - x0) * PX, Z = (z) => (z - z0) * PX;
+    const blob = (g, x, z, rx, rz, a, rot = 0, soft = 0) => { g.save(); g.translate(X(x), Z(z)); g.rotate(rot); g.scale(rx * PX, rz * PX); const gr = g.createRadialGradient(0, 0, soft, 0, 0, 1);
+      gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(0.45, `rgba(0,0,0,${a * 0.55})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
+    const ao = canvasTex(W, H, (g) => {
+      // under the fuselage: deepest below the cabin where the belly is lowest, fading toward the tail as it rises
+      for (let i = 0; i <= 24; i++) { const t = i / 24, x = -0.6 - t * 7.0; blob(g, x, 0, 0.55 + 0.25 * Math.sin(t * Math.PI), 0.75 - 0.45 * t, 0.26 * (1 - t * 0.75)); }
+      // a faint broad shade under each wing
+      for (const side of [-1, 1]) for (let i = 0; i <= 8; i++) blob(g, -2.85, side * (0.8 + i * 0.6), 1.1, 0.75, 0.045);
+      // tire contact patches: a tight dark core where rubber meets pavement inside a softer occlusion ring
+      for (const [x, z, r] of [[-3.0, -1.265, 0.222], [-3.0, 1.265, 0.222], [-1.33, 0, 0.18]]) {
+        blob(g, x, z, r * 1.8, r * 1.3, 0.5); blob(g, x, z, r * 0.75, r * 0.55, 0.72); blob(g, x, z, 0.075, 0.055, 0.85, 0, 0.4);
+      }
+      // wheel chocks
+      for (const z of [-1.265, 1.265]) for (const dx of [-0.3, 0.3]) blob(g, -3.0 + dx, z, 0.13, 0.17, 0.4);
+    }, { srgb: false });
+    const aoMesh = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshBasicMaterial({ map: ao, transparent: true, fog: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+    aoMesh.rotation.x = -Math.PI / 2; aoMesh.position.set((x0 + x1) / 2, 0.003, (z0 + z1) / 2); aoMesh.renderOrder = 1; scene.add(aoMesh);
+    // oil: an old, wide, faded stain and a few fresher drips with darker, slightly glossy centres
+    const rr = rng(1172);
+    const oil = canvasTex(512, 512, (g, w, h) => {
+      g.clearRect(0, 0, w, h); const S = w / 2.4, cx = (x) => (x + 2.2) * S, cz = (z) => (z + 1.2) * S; // covers x -2.2..0.2, z -1.2..1.2
+      const stain = (x, z, r, a) => { for (let i = 0; i < 26; i++) { const ang = rr() * 7, d = rr() * r * 0.55, rad = r * (0.25 + rr() * 0.45);
+        const gr = g.createRadialGradient(cx(x) + Math.cos(ang) * d * S, cz(z) + Math.sin(ang) * d * S, 0, cx(x) + Math.cos(ang) * d * S, cz(z) + Math.sin(ang) * d * S, rad * S);
+        gr.addColorStop(0, `rgba(22,17,11,${a})`); gr.addColorStop(0.7, `rgba(26,20,13,${a * 0.6})`); gr.addColorStop(1, 'rgba(30,24,16,0)'); g.fillStyle = gr; g.beginPath(); g.arc(cx(x) + Math.cos(ang) * d * S, cz(z) + Math.sin(ang) * d * S, rad * S, 0, 7); g.fill(); } };
+      stain(-1.08, 0.02, 0.42, 0.06);
+      stain(-1.24, 0.06, 0.14, 0.32); stain(-1.22, 0.04, 0.05, 0.5);
+      stain(-0.92, -0.09, 0.08, 0.3); stain(-1.47, 0.15, 0.06, 0.28); stain(-0.7, 0.03, 0.05, 0.24); stain(-1.62, -0.05, 0.035, 0.2);
+    });
+    const oilMat = new THREE.MeshStandardMaterial({ map: oil, transparent: true, depthWrite: false, roughness: 0.38, envMapIntensity: 0.7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const oilMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), oilMat); oilMesh.rotation.x = -Math.PI / 2; oilMesh.position.set(-1.0, 0.004, 0); oilMesh.receiveShadow = true; oilMesh.renderOrder = 2; scene.add(oilMesh);
+  }
   const grassTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6B8A45'; g.fillRect(0, 0, w, h); for (let i = 0; i < 20000; i++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(40,70,25,${r() * 0.25})` : `rgba(190,200,120,${r() * 0.15})`; g.fillRect(r() * w, r() * h, 2, 3); } }, { repeat: true, aniso: maxA });
   grassTex.repeat.set(220, 220);
   const grass = new THREE.Mesh(new THREE.CircleGeometry(2200, 64), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1, envMapIntensity: 0.4 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.01; grass.receiveShadow = true; scene.add(grass);

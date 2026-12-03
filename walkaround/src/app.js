@@ -465,4 +465,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { THREE, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

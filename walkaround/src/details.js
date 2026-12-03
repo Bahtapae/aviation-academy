@@ -4,7 +4,7 @@
 // Wheel fairings are removable on the real airplane; this model shows them off so tires, hubs and brakes can be inspected.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { P, canvasTex, deg } from './util.js';
+import { P, canvasTex, deg, rng } from './util.js';
 
 const sh = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
@@ -23,6 +23,22 @@ export function detailMaterials() {
     baffle: std('#2A2B2C', { roughness: 0.8 }),
     screen: std('#1A1A1A', { roughness: 0.7, map: meshTex(), transparent: false }),
   };
+}
+
+// Step tread: black non-skid grit, worn smooth and grey in the middle where boots land, with fore-aft scuffs.
+function stepTex() {
+  const r = rng(172);
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#1B1B1B'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = 20 + r() * 40; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+    const wg = g.createRadialGradient(w * 0.52, h * 0.55, 6, w * 0.52, h * 0.55, w * 0.42);
+    wg.addColorStop(0, 'rgba(132,132,128,0.85)'); wg.addColorStop(0.5, 'rgba(100,100,97,0.55)'); wg.addColorStop(1, 'rgba(60,60,58,0)');
+    g.save(); g.translate(w * 0.52, h * 0.55); g.scale(1, 1.25); g.translate(-w * 0.52, -h * 0.55); g.fillStyle = wg; g.fillRect(0, 0, w, h); g.restore();
+    for (let i = 0; i < 40; i++) { const x = w * (0.2 + r() * 0.6), y = h * (0.15 + r() * 0.7), L = 10 + r() * 40, a = (r() - 0.5) * 0.35;
+      g.strokeStyle = `rgba(${150 + r() * 50},${150 + r() * 50},${145 + r() * 50},${0.15 + r() * 0.3})`; g.lineWidth = 0.6 + r() * 1.2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * L, y + Math.cos(a) * L); g.stroke(); }
+    g.strokeStyle = 'rgba(140,140,136,0.55)'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
+  });
 }
 
 function meshTex() {
@@ -54,9 +70,19 @@ function tireGeometry(ro, rr, w) {
   return { g, tex };
 }
 
-export function wheel(DM, { ro, rr, w, brake = false, side = 1 }) {
+export function wheel(DM, { ro, rr, w, brake = false, side = 1, load = 0 }) {
   const grp = new THREE.Group();
   const { g, tex } = tireGeometry(ro, rr, w);
+  // the airplane's weight flattens the bottom of the tire into a contact patch and bulges the sidewalls just above it
+  if (load > 0) {
+    const p = g.attributes.position, nrm = g.attributes.normal, flat = -(ro - load), band = 0.035;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i); if (y > flat + band) continue;
+      const t = Math.min(1, (flat + band - y) / band); p.setZ(i, p.getZ(i) * (1 + 0.075 * t * t));
+      if (y < flat) { p.setY(i, flat); if (nrm && nrm.getY(i) < -0.5) nrm.setXYZ(i, 0, -1, 0); }
+    }
+    p.needsUpdate = true;
+  }
   const tm = std('#FFFFFF', { roughness: 0.9, map: tex, bumpMap: tex, bumpScale: 1.2, side: THREE.DoubleSide });
   grp.add(sh(new THREE.Mesh(g, tm)));
   // split wheel: two dished halves, six through-bolts, bearing cap and axle nut
@@ -83,8 +109,8 @@ const rbox = (w, h, d, r, mat) => sh(new THREE.Mesh(new RoundedBoxGeometry(w, h,
 export function buildGearDetailed(M, DM, plane, api) {
   // ---- mains: tubular spring-steel legs, axle fitting, brake, step on the left leg ----
   for (const side of [-1, 1]) {
-    const axle = P(3.0, 0.222, side * 1.265);
-    const wl = wheel(DM, { ro: 0.222, rr: 0.076, w: 0.152, brake: true, side }); wl.position.copy(axle); plane.add(wl);
+    const axle = P(3.0, 0.212, side * 1.265);
+    const wl = wheel(DM, { ro: 0.222, rr: 0.076, w: 0.152, brake: true, side, load: 0.01 }); wl.position.copy(axle); plane.add(wl);
     const top = P(2.97, 0.76, side * 0.47), foot = P(3.0, 0.27, side * 1.15);
     plane.add(tube(top, foot, 0.034, 0.026, M.paint));
     const fit = rbox(0.09, 0.07, 0.05, 0.01, M.paint); fit.position.copy(foot).add(new THREE.Vector3(0, -0.02, side * 0.03)); plane.add(fit);
@@ -95,20 +121,20 @@ export function buildGearDetailed(M, DM, plane, api) {
     if (side < 0) { // the step you use to climb in
       const sp = top.clone().lerp(foot, 0.3);
       const plate = rbox(0.12, 0.012, 0.14, 0.004, M.metal); plate.position.copy(sp).add(new THREE.Vector3(-0.09, -0.01, 0.02)); plane.add(plate);
-      const grip = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.12), std('#2A2A2A', { roughness: 1, map: meshTex() })); grip.rotation.x = -Math.PI / 2; grip.position.copy(plate.position).add(new THREE.Vector3(0, 0.0065, 0)); plane.add(grip);
+      const grip = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.12), std('#FFFFFF', { roughness: 0.82, map: stepTex() })); grip.rotation.x = -Math.PI / 2; grip.position.copy(plate.position).add(new THREE.Vector3(0, 0.0065, 0)); plane.add(grip);
       plane.add(tube(sp.clone().add(new THREE.Vector3(-0.02, 0, 0)), plate.position.clone().add(new THREE.Vector3(0.02, 0, 0)), 0.01, 0.01, M.metal));
       api.step = plate;
     }
-    for (const dx of [-0.3, 0.3]) { const ch = rbox(0.11, 0.09, 0.2, 0.01, M.chock); ch.position.copy(axle).add(new THREE.Vector3(dx, -0.177, 0)); ch.rotation.z = dx > 0 ? -0.4 : 0.4; plane.add(ch); }
+    for (const dx of [-0.3, 0.3]) { const ch = rbox(0.11, 0.09, 0.2, 0.01, M.chock); ch.position.copy(axle).add(new THREE.Vector3(dx, -0.167, 0)); ch.rotation.z = dx > 0 ? -0.4 : 0.4; plane.add(ch); }
   }
 
   // ---- nose gear: steerable assembly pivoting about the strut axis ----
   const axisS = 1.25, nose = new THREE.Group(); nose.position.copy(P(axisS, 0, 0)); plane.add(nose); api.noseGear = nose;
   const L = (s, y, z = 0) => P(s, y, z).sub(nose.position);
-  const nw = wheel(DM, { ro: 0.18, rr: 0.0635, w: 0.127, side: 1 }); nw.position.copy(L(1.33, 0.18)); nose.add(nw);
+  const nw = wheel(DM, { ro: 0.18, rr: 0.0635, w: 0.127, side: 1, load: 0.008 }); nw.position.copy(L(1.33, 0.172)); nose.add(nw);
   // fork: crown above the tire, two tapered arms down to the axle
   const crown = rbox(0.12, 0.045, 0.2, 0.012, M.paint); crown.position.copy(L(1.29, 0.41)); nose.add(crown);
-  for (const z of [-0.085, 0.085]) { nose.add(tube(L(1.28, 0.395, z), L(1.33, 0.18, z), 0.017, 0.012, M.paint)); const b = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 6), DM.bolt)); b.rotation.x = Math.PI / 2; b.position.copy(L(1.33, 0.18, z * 1.08)); nose.add(b); }
+  for (const z of [-0.085, 0.085]) { nose.add(tube(L(1.28, 0.395, z), L(1.33, 0.172, z), 0.017, 0.012, M.paint)); const b = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 6), DM.bolt)); b.rotation.x = Math.PI / 2; b.position.copy(L(1.33, 0.18, z * 1.08)); nose.add(b); }
   // oleo: polished inner tube, painted upper barrel, steering collar
   nose.add(tube(L(axisS, 0.43), L(axisS, 0.64), 0.026, 0.026, DM.chrome));
   nose.add(tube(L(axisS, 0.62), L(axisS, 0.86), 0.042, 0.04, M.paint));
@@ -121,7 +147,7 @@ export function buildGearDetailed(M, DM, plane, api) {
   nose.add(tube(L(axisS + 0.02, 0.74, 0.07), L(axisS - 0.05, 0.68, 0.11), 0.014, 0.014, DM.strutGrey));
   nose.add(tube(L(axisS - 0.05, 0.68, 0.11), L(axisS - 0.09, 0.66, 0.13), 0.007, 0.007, DM.chrome));
   // tow-bar lugs on the axle ends
-  for (const z of [-0.105, 0.105]) { const lug = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 12), DM.bolt)); lug.rotation.x = Math.PI / 2; lug.position.copy(L(1.33, 0.18, z)); nose.add(lug); }
+  for (const z of [-0.105, 0.105]) { const lug = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 12), DM.bolt)); lug.rotation.x = Math.PI / 2; lug.position.copy(L(1.33, 0.172, z)); nose.add(lug); }
 }
 
 // Nose bowl: two round cooling-air inlets either side of the spinner with ducts and a baffle behind, and the induction air filter below.

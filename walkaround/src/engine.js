@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { P, canvasTex, deg } from './util.js';
+import { crossPanel } from './fuselage.js';
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...o });
 const sh = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
@@ -184,7 +185,7 @@ export function buildEngine() {
   add('baffles', 'Cooling baffles and seals', baffles, 'Aluminium walls with rubber seals that pressurize the space above the cylinders. Air from the two nose inlets is forced down through the cylinder fins and out the bottom of the cowling.', 'Seals should be in place and not folded over; a gap lets cooling air bypass the cylinders.');
 
   // ---- firewall: battery, contactors, fuel strainer ----
-  const fwall = sh(new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.78), M.firewall)); fwall.rotation.y = Math.PI / 2; fwall.position.copy(P(1.535, 1.18, 0)); add('firewall', 'Firewall', fwall, 'The stainless-steel wall between the engine and the cabin. It keeps fire, heat and fumes out of the cockpit.');
+  const fwall = sh(new THREE.Mesh(crossPanel(1.535, 0.7, 1.57, { inset: 0.01, facing: 1 }), M.firewall)); add('firewall', 'Firewall', fwall, 'The stainless-steel wall between the engine and the cabin. It keeps fire, heat and fumes out of the cockpit.');
   const bat = grp(); const box = rbox(0.24, 0.18, 0.14, 0.012, M.battery); bat.add(box); const lid = rbox(0.25, 0.02, 0.15, 0.006, M.black); lid.position.y = 0.1; bat.add(lid);
   for (const dz of [-0.04, 0.04]) { const t = cyl(0.01, 0.01, 0.02, dz < 0 ? M.copper : M.steel, 12); t.position.set(0.05, 0.12, dz); bat.add(t); }
   bat.position.copy(P(1.43, 1.36, -0.3)); add('battery', 'Battery', bat, 'A 24-volt battery in a box on the firewall. It powers the starter and everything electrical until the alternator comes online, and is the backup if the alternator fails.');

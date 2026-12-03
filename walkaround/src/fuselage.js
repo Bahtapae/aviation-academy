@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { P, pchip, applyCuts, withCuts, shapePatch, outlineStrip, outline, ccw, tubeAlong, sweepTrim } from './util.js';
 
 // Cross-sections: station s, top T, bottom B, half-width a, superellipse exponent n.
-// Shaped to the 172's side and plan view: 8.28 m overall (with rudder), cabin about 1.12 m wide outside.
+// Shaped to the 172's side and plan view: 8.28 m overall (with rudder; the tail cone ends at the rudder post), cabin about 1.12 m wide outside.
 const ST = [
   [0.22, 1.44, 0.96, 0.36, 2.4], [0.27, 1.49, 0.905, 0.44, 2.5], [0.38, 1.52, 0.865, 0.48, 2.6],
   [0.65, 1.54, 0.80, 0.51, 2.7], [1.05, 1.57, 0.75, 0.545, 2.9], [1.55, 1.60, 0.72, 0.56, 3.2],
@@ -10,7 +10,7 @@ const ST = [
   [2.15, 1.97, 0.72, 0.565, 3.5], [2.50, 1.99, 0.73, 0.565, 3.5], [3.10, 1.985, 0.75, 0.56, 3.4],
   [3.60, 1.94, 0.79, 0.53, 3.2], [4.10, 1.78, 0.85, 0.47, 3.0], [4.80, 1.58, 0.92, 0.38, 2.8],
   [5.70, 1.43, 0.99, 0.27, 2.6], [6.60, 1.33, 1.05, 0.17, 2.5], [7.40, 1.27, 1.09, 0.10, 2.4],
-  [7.95, 1.235, 1.115, 0.05, 2.3], [8.10, 1.22, 1.13, 0.02, 2.2],
+  [7.70, 1.25, 1.102, 0.068, 2.35], [7.84, 1.24, 1.11, 0.046, 2.25],
 ];
 const col = (k) => ST.map((r) => r[k]);
 const fT = pchip(col(0), col(1)), fB = pchip(col(0), col(2)), fA = pchip(col(0), col(3)), fN = pchip(col(0), col(4));
@@ -87,6 +87,9 @@ export function fuselageCuts() {
 // Paint scheme drawn in the shader: two sweeping stripes along each side (the site's blue and magenta).
 const STRIPES = `
   #define sm(v, w) (1.0 - smoothstep((w), (w) + fwidth(v) * 1.2, abs(v)))
+  #define HSH(p) fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453)
+  #define VN(p) mix(mix(HSH(floor(p)), HSH(floor(p) + vec2(1.0, 0.0)), smoothstep(0.0, 1.0, fract(p).x)), mix(HSH(floor(p) + vec2(0.0, 1.0)), HSH(floor(p) + vec2(1.0, 1.0)), smoothstep(0.0, 1.0, fract(p).x)), smoothstep(0.0, 1.0, fract(p).y))
+  float wearR = 0.0, wearC = 0.0;
   {
     float st = -vObjPos.x; float y = vObjPos.y;
     float c = 1.06 + 0.012 * st + smoothstep(4.2, 7.6, st) * 0.16;
@@ -110,7 +113,64 @@ const STRIPES = `
     for (int i = 0; i < 4; i++) { float js = 3.95 + float(i) * 1.067; if (i == 1) js = 5.05; if (i == 2) js = 6.1; if (i == 3) js = 7.15;
       vec2 d = vec2(st - js - 0.018, (fract(y / 0.04) - 0.5) * 0.04); rv = max(rv, 1.0 - smoothstep(0.0016, 0.0024, length(d))); }
     diffuseColor.rgb *= 1.0 - 0.17 * sl - 0.1 * rv;
+
+    // ---- grime under the belly ----
+    // height above the bottom of the fuselage (the belly line rises toward the tail)
+    float hb = y - (0.72 + max(0.0, st - 3.1) * 0.108);
+    float low = 1.0 - smoothstep(0.04, 0.2, hb);
+    // exhaust soot: from the tailpipe (right side, just aft of the cowl) streaking back with the airflow, spreading and fading
+    float sz = vObjPos.z, ze = 0.22 + (st - 1.3) * 0.05, we = 0.05 + max(0.0, st - 1.3) * 0.075;
+    float soot = exp(-pow((sz - ze) / we, 2.0)) * smoothstep(1.3, 1.48, st) * (1.0 - smoothstep(1.9, 4.8, st)) * low;
+    soot *= 0.35 + 0.8 * VN(vec2(sz * 60.0, st * 1.3)) * (0.6 + 0.4 * VN(vec2(sz * 13.0 + 7.0, st * 3.0)));
+    // oil film blown back along the bottom centre from the breather and cowl, with a few darker runs
+    float oil = exp(-pow(sz / 0.3, 2.0)) * smoothstep(1.5, 1.85, st) * (1.0 - smoothstep(3.2, 6.6, st)) * (1.0 - smoothstep(0.02, 0.13, hb));
+    oil *= 0.3 + 0.7 * VN(vec2(sz * 34.0 + 3.0, st * 0.9));
+    float runs = smoothstep(0.72, 0.9, VN(vec2(sz * 95.0, st * 0.55))) * oil;
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.53, 0.4), clamp(oil * 0.32, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.3, 0.22), clamp(runs * 0.45, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.27, 0.25, 0.23), clamp(soot * 0.62, 0.0, 1.0));
+    wearR += soot * 0.35 + oil * 0.1; wearC += clamp(soot * 0.7, 0.0, 0.8);
+
+    // ---- wear where hands and feet go (more on the pilot's side) ----
+    float sideK = vObjPos.z < 0.0 ? 1.0 : 0.45, inDoor = step(1.8, st) * step(st, 2.8);
+    // along the door's aft edge and bottom edge, on both sides of the seam
+    float eA = (1.0 - smoothstep(0.008, 0.035, abs(st - 2.78))) * step(0.82, y) * (1.0 - smoothstep(1.45, 1.75, y));
+    float eB = (1.0 - smoothstep(0.008, 0.035, abs(y - 0.80))) * step(1.86, st) * step(st, 2.8);
+    float edge = max(eA, eB) * (0.4 + 0.6 * VN(vec2(st * 16.0, y * 16.0)));
+    float tight = max(1.0 - smoothstep(0.004, 0.014, abs(st - 2.78)) * step(0.82, y), (1.0 - smoothstep(0.004, 0.014, abs(y - 0.80))) * inDoor);
+    // around the outside handle, where fingers pull the door open
+    float hnd = exp(-pow((st - 2.6) / 0.085, 2.0) - pow((y - 1.16) / 0.055, 2.0)) * (0.5 + 0.5 * VN(vec2(st * 60.0, y * 60.0)));
+    // boot scuffs on the skin below the door, above the step
+    float sill = (1.0 - smoothstep(0.83, 0.9, y)) * step(0.74, y) * smoothstep(1.92, 2.05, st) * (1.0 - smoothstep(2.6, 2.75, st));
+    float boot = sill * smoothstep(0.45, 0.8, VN(vec2(st * 18.0, y * 70.0)));
+    float chips = smoothstep(0.7, 0.8, VN(vec2(st * 260.0 + y * 37.0, y * 260.0 - st * 23.0))) * tight * (1.0 - smoothstep(1.4, 1.7, y));
+    float wear = (edge * 0.55 + hnd * 0.5) * sideK, sc = boot * sideK;
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.85, 0.82), clamp(wear * 0.6, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.66, 0.67, 0.68), clamp(chips * sideK * 0.7, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.41, 0.4), clamp(sc * 0.5, 0.0, 1.0));
+    wearR += wear * 0.35 + chips * 0.25 + sc * 0.3; wearC += clamp(wear * 0.9 + sc, 0.0, 0.9);
   }`;
+
+// A flat panel across the fuselage at station s (firewall, toe board, bulkhead) whose outline follows the skin, inset so it
+// never shows through. facing +1 faces the nose, -1 faces the tail.
+export function crossPanel(s, y0, y1, { inset = 0.012, facing = 1, nz = 20, ny = 16 } = {}) {
+  const q = section(s, inset), ya = Math.max(y0, q.B + 0.002), yb = Math.min(y1, q.T - 0.002), pos = [], uv = [], idx = [];
+  for (let i = 0; i <= ny; i++) { const y = ya + (yb - ya) * (i / ny), w = sideZ(s, y, inset);
+    for (let j = 0; j <= nz; j++) { const z = -w + 2 * w * (j / nz); pos.push(-s, y, z); uv.push(z + 0.5, y); } }
+  for (let i = 0; i < ny; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + 1, c = a + nz + 1, d = c + 1; if (facing > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+// A floor that follows the inside of the skin from s0 to s1, at height y, rising where the belly rises.
+export function cabinFloor(s0, s1, y, { inset = 0.012, ns = 40, nz = 12 } = {}) {
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= ns; i++) { const s = s0 + (s1 - s0) * (i / ns), q = section(s, inset), yf = Math.max(y, q.B + 0.03), w = sideZ(s, yf, inset);
+    for (let j = 0; j <= nz; j++) { const z = -w + 2 * w * (j / nz); pos.push(-s, yf, z); uv.push((s - s0) / (s1 - s0), z / 1.02 + 0.5); } }
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + 1, c = a + nz + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
 
 export function loft({ s0 = S0, s1 = S1, inset = 0, ns = 230, nt = 120, flip = false } = {}) {
   const pos = [], uv = [], idx = [];
@@ -123,6 +183,10 @@ export function loft({ s0 = S0, s1 = S1, inset = 0, ns = 230, nt = 120, flip = f
     }
   }
   for (let i = 0; i < ns; i++) for (let j = 0; j < nt; j++) { const a = i * (nt + 1) + j, b = a + 1, c = a + nt + 1, d = c + 1; if (flip) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); }
+  if (s1 === S1 && !flip) { // aft end: a shallow dome so the tail cone is closed behind the rudder post
+    const q = section(s1, inset), base = ns * (nt + 1), ci = pos.length / 3; pos.push(-(s1 + 0.018), q.yc, 0); uv.push(1, 0.5);
+    for (let j = 0; j < nt; j++) idx.push(ci, base + j + 1, base + j);
+  }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 }

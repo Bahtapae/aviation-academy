@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { P, canvasTex, rng, deg, clamp } from './util.js';
-import { buildFuselage, buildDoor, buildUpperCowl, section, sideZ, topY, S0 } from './fuselage.js';
+import { buildFuselage, buildDoor, buildUpperCowl, section, sideZ, topY, S0, crossPanel, cabinFloor } from './fuselage.js';
 import { buildEngine } from './engine.js';
+import { buildUnderWing } from './underwing.js';
 import { detailMaterials, buildGearDetailed, buildCowlInlets, spinner } from './details.js';
 import { naca, liftingLoft, hinged } from './aero.js';
 import { faceTexture, gauge, needle, knob, lcd, asiAngle, altAngle, vsiAngle, tachAngle } from './instruments.js';
@@ -31,11 +32,12 @@ function fabricTex() {
 
 export function materials(env) {
   const M = {
-    paint: phys('#F4F4F0', { roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.08 }),
+    paint: phys('#F4F4F0', { roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.045, envMapIntensity: 1.15 }),
     inlet: std('#0C0D0E', { roughness: 0.9 }),
     lining: std('#BDB7AC', { roughness: 0.9, ...IN }),
     jamb: std('#8F9193', { roughness: 0.6, ...IN }),
     trim: std('#BDB7AB', { roughness: 0.55, side: THREE.DoubleSide, ...IN }),
+    gapDark: std('#202224', { roughness: 0.9, envMapIntensity: 0.15 }), hingeMetal: std('#A8ADB1', { roughness: 0.35, metalness: 0.85 }),
     glass: phys('#E2F0F2', { transparent: true, opacity: 0.12, roughness: 0.02, metalness: 0, envMapIntensity: 1.4, depthWrite: false, side: THREE.DoubleSide }),
     rubber: std('#2A2C2E', { roughness: 0.75 }),
     doorTrim: std('#ADA79B', { roughness: 0.85, ...IN }), doorTrimDark: std('#4A4743', { roughness: 0.8, ...IN }),
@@ -52,7 +54,7 @@ export function materials(env) {
     seat: std('#C2BDB3', { roughness: 0.95, map: fabricTex(), ...IN }), seatDark: std('#5C5852', { roughness: 0.9, ...IN }),
     metal: std('#B8BCC0', { metalness: 0.7, roughness: 0.35 }), dark: std('#2A2C2F', { roughness: 0.6 }),
     tire: std('#19191A', { roughness: 0.85 }), hub: std('#D2D4D6', { metalness: 0.6, roughness: 0.3 }),
-    prop: std('#2E3134', { roughness: 0.4, metalness: 0.4, vertexColors: true }),
+    prop: std('#FFFFFF', { roughness: 0.5, metalness: 0.0 }),
     redLens: std('#FF2A1A', { emissive: '#FF2A1A', emissiveIntensity: 1.2 }), greenLens: std('#2AFF6A', { emissive: '#2AFF6A', emissiveIntensity: 1.2 }), whiteLens: std('#FFFFFF', { emissive: '#FFFFFF', emissiveIntensity: 0.6 }),
     yoke: std('#1B1C1E', { roughness: 0.42, ...IN }), yokeBar: std('#2A2C2E', { roughness: 0.5, ...IN }),
     chock: std('#F2B21B', { roughness: 0.7 }),
@@ -88,7 +90,7 @@ const box = (w, h, d, mat, r = 0.004) => sh(new THREE.Mesh(r > 0 ? new RoundedBo
 export function buildPlane(env) {
   const M = materials(env);
   const plane = new THREE.Group(); plane.name = 'C172S';
-  const api = { group: plane, M, parts: {}, surfaces: {}, state: { yoke: [0, 0], rudder: 0, trim: 0, flapsSet: 0, flaps: 0, throttle: 0, mixture: 0, master: false, avionics: false, ign: 0, fuel: 'BOTH', baro: 29.92, hdg: 95, doorL: 0 } };
+  const api = { group: plane, M, section, parts: {}, surfaces: {}, state: { yoke: [0, 0], rudder: 0, trim: 0, flapsSet: 0, flaps: 0, throttle: 0, mixture: 0, master: false, avionics: false, ign: 0, fuel: 'BOTH', baro: 29.92, hdg: 95, doorL: 0 } };
 
   plane.add(buildFuselage(M));
   const doorL = buildDoor(M, -1), doorR = buildDoor(M, 1);
@@ -97,7 +99,7 @@ export function buildPlane(env) {
 
   const DM = detailMaterials(); api.DM = DM;
   buildWing(M, plane, api); buildTail(M, plane, api); buildGearDetailed(M, DM, plane, api); buildProp(M, plane, api, DM); const cowl = buildUpperCowl(M); plane.add(cowl.group); api.cowl = cowl; buildCowlInlets(M, DM, cowl.group, S0);
-  const eng = buildEngine(); plane.add(eng.group); api.engine = eng; buildDetails(M, plane, api);
+  const eng = buildEngine(); plane.add(eng.group); api.engine = eng; buildDetails(M, plane, api); buildUnderWing(M, DM, plane, api);
   buildCabin(M, plane, api);
   return api;
 }
@@ -127,10 +129,12 @@ function buildWing(M, plane, api) {
   const hingePt = (zs, chordAbs, down = 0) => { const f = frameAt(zs); const h = 1 - chordAbs / chordAt(Math.abs(zs)); return f.L.clone().addScaledVector(f.C, h * f.c).addScaledVector(f.U, (af.mid(h) - down) * f.c); };
   for (const side of [-1, 1]) {
     const fl = surf(side * FLAP[0], side * FLAP[1], fc, 8);
+    plane.add(new THREE.Mesh(liftingLoft(fl.fr, af, (i, f) => 1 - fc / chordAt(Math.abs(f.z)) + 0.0006, (i, f) => 1 - fc / chordAt(Math.abs(f.z)) + 0.0036, 6), M.gapDark));
     const a = hingePt(side * FLAP[0], fc, 0.06), b = hingePt(side * FLAP[1], fc, 0.06);
     const flap = hinged(fl.geo, M.paint2, a, b, { sign: Math.sign(b.z - a.z), slide: frameAt(1).C.clone() });
     flap.userData.sideAxis = Math.sign(b.z - a.z); plane.add(flap);
     const al = surf(side * AIL[0], side * AIL[1], ac, 8);
+    plane.add(new THREE.Mesh(liftingLoft(al.fr, af, (i, f) => 1 - ac / chordAt(Math.abs(f.z)) + 0.0006, (i, f) => 1 - ac / chordAt(Math.abs(f.z)) + 0.0036, 6), M.gapDark));
     const c = hingePt(side * AIL[0], ac), d = hingePt(side * AIL[1], ac);
     const ail = hinged(al.geo, M.paint2, c, d, { sign: Math.sign(d.z - c.z) }); plane.add(ail);
     api.surfaces[side < 0 ? 'flapL' : 'flapR'] = flap; api.surfaces[side < 0 ? 'ailL' : 'ailR'] = ail;
@@ -163,8 +167,9 @@ function buildTail(M, plane, api) {
     return { L: P(sle + shift, Y, zs), C: new THREE.Vector3(-1, 0, 0), U: new THREE.Vector3(0, 1, 0), c, k, z, sle: sle + shift };
   };
   const hfrac = (f) => clamp((HS - f.sle) / f.c, 0.05, 0.98);
-  const frames = [], n = 14; for (let i = 0; i <= n * 2; i++) frames.push(hFrame(-1.73 + (3.46 * i) / (n * 2)));
-  plane.add(sh(new THREE.Mesh(liftingLoft(frames, af, 0, (i, f) => (f.z < 0.12 ? 1 : hfrac(f)), 22), M.paint2)));
+  const RP = 7.8, frames = [], n = 14; // RP: rudder post, where the fixed centre section between the elevators ends
+  for (let i = 0; i <= n * 2; i++) { const z = -1.73 + (3.46 * i) / (n * 2); if (Math.abs(z) > 0.14) frames.push(hFrame(z)); if (i === n - 1) frames.push(hFrame(-0.13), hFrame(-0.127), hFrame(0), hFrame(0.127), hFrame(0.13)); }
+  plane.add(sh(new THREE.Mesh(liftingLoft(frames, af, 0, (i, f) => (f.z < 0.128 ? (RP - f.sle) / f.c : hfrac(f)), 22), M.paint2)));
   const tabSpan = [0.3, 0.66], tabC = 0.075;
   for (const side of [-1, 1]) {
     const fr = [], x1 = []; const add = (z, t) => { const f = hFrame(side * z); fr.push(f); x1.push(t ? 1 - tabC / f.c : 1); };
@@ -175,12 +180,24 @@ function buildTail(M, plane, api) {
     const geo = liftingLoft(fr, af, (i, f) => hfrac(f) + 0.004, (i) => x1[i], 16);
     const a = P(HS, Y, side * 0.13), b = P(HS, Y, side * 1.72);
     const elev = hinged(geo, M.paint2, a, b, { sign: Math.sign(b.z - a.z) }); plane.add(elev); api.surfaces[side < 0 ? 'elevL' : 'elevR'] = elev;
+    plane.add(new THREE.Mesh(liftingLoft(fr, af, (i, f) => hfrac(f) + 0.0006, (i, f) => hfrac(f) + 0.0036, 6), M.gapDark));
+    // hinge brackets: three per elevator, bridging the hinge line and standing just proud of the skin
+    for (const z of [0.42, 1.0, 1.5]) { const f = hFrame(side * z), h = hfrac(f), th = (af.up(h) - af.lo(h)) * f.c * f.k; hingeBracket(plane, M, P(HS, Y, side * z), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), th); }
     if (side > 0) {
       const tf = []; for (let i = 0; i <= 4; i++) tf.push(hFrame(tabSpan[0] + (tabSpan[1] - tabSpan[0]) * (i / 4)));
       const tgeo = liftingLoft(tf, af, (i, f) => 1 - tabC / f.c + 0.003, 1, 8);
       const ta = P(hFrame(tabSpan[0]).sle + hFrame(tabSpan[0]).c - tabC, Y, tabSpan[0]), tb = P(hFrame(tabSpan[1]).sle + hFrame(tabSpan[1]).c - tabC, Y, tabSpan[1]);
       tgeo.translate(-a.x, -a.y, -a.z);
       const tab = hinged(tgeo, M.paint2, ta.clone().sub(a), tb.clone().sub(a), { sign: 1 }); elev.add(tab); api.surfaces.tab = tab;
+      const tgap = liftingLoft(tf, af, (i, f) => 1 - tabC / f.c - 0.002, (i, f) => 1 - tabC / f.c + 0.0026, 6); tgap.translate(-a.x, -a.y, -a.z); elev.add(new THREE.Mesh(tgap, M.gapDark));
+      // trim tab linkage under the right elevator: actuator fairing, push rod, and a horn on the tab
+      const zL = 0.36, fs = hFrame(zL), lowY = (st) => Y + af.lo(clamp((st - fs.sle) / fs.c, 0, 1)) * fs.c * fs.k;
+      const fair = sh(new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.1, 6, 16), M.paint)); fair.rotation.z = Math.PI / 2; fair.scale.set(0.55, 1, 1);
+      fair.position.copy(P(7.86, lowY(7.86) - 0.004, zL)).sub(a); elev.add(fair);
+      const hs = 8.062, horn = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.026, 0.004, 2, 0.0015), M.hingeMetal); horn.castShadow = true;
+      horn.position.copy(P(hs, lowY(hs) - 0.012, zL)).sub(ta); tab.add(horn);
+      const rod = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 1, 8), M.hingeMetal)); elev.add(rod);
+      api.trimLink = { rod, from: P(7.925, lowY(7.86) - 0.006, zL).sub(a), horn, hornTip: new THREE.Vector3(0.008, -0.009, 0), elev };
     }
   }
   // vertical fin and rudder
@@ -188,8 +205,23 @@ function buildTail(M, plane, api) {
   const rh = (y) => 7.79 + 0.11 * ((y - 1.16) / 1.5), rfrac = (f) => clamp((rh(f.y) - f.sle) / f.c, 0.05, 0.97);
   const ff = []; for (let i = 0; i <= 24; i++) ff.push(vf(1.16 + 1.51 * (i / 24)));
   plane.add(sh(new THREE.Mesh(liftingLoft(ff, af, 0, (i, f) => rfrac(f), 20), M.paint2)));
-  const rf = []; for (let i = 0; i <= 18; i++) rf.push(vf(1.2 + 1.45 * (i / 18)));
+  for (const y of [1.42, 1.96, 2.44]) { const f = vf(y), h = rfrac(f), th = (af.up(h) - af.lo(h)) * f.c * f.k; hingeBracket(plane, M, P(rh(y), y, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), th); }
+  const rf = [];
+  // below the stabilizer the rudder's trailing edge curves forward into a rounded bottom (the fiberglass tip that carries the tail light)
+  const RB = 1.04, rlow = (y) => { const f = vf(y), h = rh(y), g = Math.sqrt(Math.max(0.02, 1 - ((1.2 - y) / (1.2 - RB + 0.004)) ** 2)), ste = h + (f.sle + f.c - h) * (0.62 + 0.38 * g);
+    return { ...f, c: ste - f.sle, k: f.k * (f.c / (ste - f.sle)) * Math.pow(g, 0.35) }; };
+  for (let i = 0; i <= 5; i++) rf.push(rlow(RB + (1.2 - RB) * (i / 5)));
+  for (let i = 1; i <= 18; i++) rf.push(vf(1.2 + 1.45 * (i / 18)));
   const rudder = hinged(liftingLoft(rf, af, (i, f) => rfrac(f) + 0.004, 1, 14), M.paint2, P(rh(1.2), 1.2, 0), P(rh(2.65), 2.65, 0), { sign: -1 }); plane.add(rudder); api.surfaces.rudder = rudder;
+  plane.add(new THREE.Mesh(liftingLoft(rf.filter((f) => f.y >= 1.2), af, (i, f) => rfrac(f) + 0.0006, (i, f) => rfrac(f) + 0.0036, 6), M.gapDark));
+  { const fb = rf[1], tl = new THREE.Mesh(new THREE.SphereGeometry(0.013, 14, 10), M.whiteLens); tl.scale.set(1.6, 0.9, 0.9);
+    tl.position.copy(P(fb.sle + fb.c - 0.006, fb.y + 0.005, 0)).sub(P(rh(1.2), 1.2, 0)); tl.name = 'Tail light'; rudder.add(tl); }
+  // tail tie-down ring under the tail cone
+  { const td = new THREE.Group(), bot = section(7.62).B; td.position.copy(P(7.62, bot + 0.004, 0));
+    const br = sh(new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.03, 0.03, 2, 0.008), M.hingeMetal)); br.position.y = -0.012; td.add(br);
+    const ring = sh(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.006, 12, 32), M.hingeMetal)); ring.position.y = -0.05; td.add(ring);
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.04, 8), M.hingeMetal); bolt.rotation.x = Math.PI / 2; bolt.position.y = -0.026; td.add(bolt);
+    td.name = 'Tail tie-down'; plane.add(td); }
   // dorsal fin fillet
   const ds = new THREE.Shape(); ds.moveTo(-5.2, topY(5.2, 0) - 0.02); ds.quadraticCurveTo(-6.0, topY(6.0, 0) + 0.06, -6.45, 1.5); ds.lineTo(-6.6, 1.25); ds.lineTo(-5.2, topY(5.2, 0) - 0.04);
   const dorsal = sh(new THREE.Mesh(new THREE.ExtrudeGeometry(ds, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 3 }), M.paint)); dorsal.position.z = -0.025; plane.add(dorsal);
@@ -213,11 +245,21 @@ function buildProp(M, plane, api, DM) {
       fr.push({ L: new THREE.Vector3(0, r, 0).addScaledVector(C, -0.35 * c), C, U, c, k: kk * Math.max(0.4, tipF) });
     }
     const geo = liftingLoft(fr, af, 0, 1, 16);
-    const p = geo.attributes.position, cols = [];
-    for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getY(i), p.getZ(i)); const white = r > 0.89 && r < 0.915, red = r >= 0.915 && r < 0.94, yel = r >= 0.94; const cc = white ? [0.95, 0.95, 0.93] : red ? [0.75, 0.08, 0.07] : yel ? [0.95, 0.95, 0.93] : [1, 1, 1]; cols.push(...cc); }
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     const blade = sh(new THREE.Mesh(geo, M.prop)); blade.rotation.x = k * Math.PI; prop.add(blade);
   }
+  // Paint as on McCauley/Hartzell aluminium props: grey on the cambered front side, flat black on the face the pilot sees
+  // (so it doesn't glare), and white tip stripes on the front side only. Edges are drawn in the shader so they stay crisp.
+  M.prop.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying vec3 vBP; varying vec3 vBN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBP = position; vBN = objectNormal;');
+    sh.fragmentShader = 'varying vec3 vBP; varying vec3 vBN;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float pr = length(vBP.yz), cam = smoothstep(-0.25, 0.25, normalize(vBN).x), aw = fwidth(pr) * 1.2;
+        float tip = smoothstep(0.858 - aw, 0.858 + aw, pr) * cam;
+        vec3 grey = vec3(0.12, 0.125, 0.13), black = vec3(0.011, 0.011, 0.012), white = vec3(0.82, 0.82, 0.8);
+        diffuseColor.rgb = mix(mix(black, grey, cam), white, tip);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(0.72, mix(0.42, 0.36, tip), cam);');
+  };
+  M.prop.customProgramCacheKey = () => 'propblade';
   const spn = spinner(M, DM); spn.scale.x = 0.75; spn.position.x = -0.1; prop.add(spn);
 }
 
@@ -268,10 +310,11 @@ function buildCabin(M, plane, api) {
   const cab = new THREE.Group(); plane.add(cab); api.cabin = cab;
   const P2 = (z, y, dx = 0) => new THREE.Vector3(PX - dx, y, z);
   // floor and firewall closeout
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.02), M.carpet); floor.rotation.x = -Math.PI / 2; floor.position.set(-3.08, 0.80, 0); floor.receiveShadow = true; cab.add(floor);
-  const fw = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 0.24), M.carpet); fw.rotation.y = -Math.PI / 2; fw.position.set(PX + 0.01, 0.86, 0); cab.add(fw);
+  // floor, toe board and rear bulkhead are cut to the inside of the skin so none of them can show through it
+  const floor = new THREE.Mesh(cabinFloor(1.93, 4.29, 0.80), M.carpet); floor.receiveShadow = true; cab.add(floor);
+  const fw = new THREE.Mesh(crossPanel(-(PX + 0.01), 0.7, 0.98, { facing: -1 }), M.carpet); cab.add(fw);
   // rear bulkhead (baggage area)
-  const bh = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.1), M.seatDark); bh.rotation.y = Math.PI / 2; bh.position.set(-4.3, 1.33, 0); cab.add(bh);
+  const bh = new THREE.Mesh(crossPanel(4.3, 0.7, 1.9, { facing: 1 }), M.seatDark); cab.add(bh);
 
   // panel with sub-panels, placards and labelled switch areas
   const r6 = 0.040, six = [['asi', -0.395, 1.405], ['ai', -0.3, 1.405], ['alt', -0.205, 1.405], ['tc', -0.395, 1.305], ['hi', -0.3, 1.305], ['vsi', -0.205, 1.305]];
@@ -430,14 +473,15 @@ function buildCabin(M, plane, api) {
     const back = new THREE.Group(); back.position.set(-0.24, 1.02, 0); back.rotation.z = (front ? 14 : 12) * deg; g.add(back);
     const bk = box(0.11, front ? 0.64 : 0.6, w, M.seat, 0.045); bk.position.set(-0.03, front ? 0.33 : 0.31, 0); back.add(bk);
     if (front) { const hr = box(0.1, 0.16, w * 0.62, M.seat, 0.04); hr.position.set(-0.03, 0.74, 0); back.add(hr); const post = box(0.012, 0.08, 0.012, M.chromeDark, 0.002); for (const dz of [-0.07, 0.07]) { const p = post.clone(); p.position.set(-0.03, 0.66, dz); back.add(p); } }
-    const base = box(0.4, 0.14, w * 0.8, M.seatDark, 0.01); base.position.set(0.02, 0.87, 0); g.add(base);
+    // the base is kept narrow enough to stay inside the rounded lower corners of the cabin
+    const base = box(0.4, front ? 0.14 : 0.1, w * (front ? 0.64 : 0.7), M.seatDark, 0.01); base.position.set(0.02, front ? 0.875 : 0.905, 0); g.add(base);
     if (front) for (const dz of [-0.15, 0.15]) { const rail = box(0.7, 0.02, 0.025, M.chromeDark, 0.003); rail.position.set(0.05, 0.81, dz); g.add(rail); }
     return g;
   };
-  C.pilotSeat = seat(-0.27); C.pilotSeat.name = "Pilot's seat"; seat(0.27); seat(0, false, 0.98);
+  C.pilotSeat = seat(-0.27); C.pilotSeat.name = "Pilot's seat"; seat(0.27); seat(0, false, 0.84);
   // shoulder harness hanging from the ceiling by each door
   for (const side of [-1, 1]) {
-    const pts = [new THREE.Vector3(-2.95, 1.9, side * 0.5), new THREE.Vector3(-2.92, 1.6, side * 0.47), new THREE.Vector3(-2.86, 1.3, side * 0.42), new THREE.Vector3(-2.82, 1.08, side * 0.4)];
+    const pts = [new THREE.Vector3(-2.95, 1.88, side * 0.4), new THREE.Vector3(-2.92, 1.6, side * 0.47), new THREE.Vector3(-2.86, 1.3, side * 0.42), new THREE.Vector3(-2.82, 1.08, side * 0.4)];
     const strap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.008, 4), std('#3B3E42', { roughness: 0.9, ...IN })); strap.scale.z = 1; cab.add(strap);
   }
 
@@ -516,6 +560,16 @@ function glareshield(M) {
   return grp;
 }
 
+// A hinge bracket at a point on a hinge line: a small machined block across the gap with a bolt through it.
+function hingeBracket(plane, M, at, chordDir, thickDir, thickness) {
+  const g = new THREE.Group(); g.position.copy(at);
+  const span = new THREE.Vector3().crossVectors(chordDir, thickDir).normalize();
+  g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(chordDir, thickDir, span));
+  const blk = sh(new THREE.Mesh(new RoundedBoxGeometry(0.05, thickness + 0.006, 0.016, 2, 0.003), M.hingeMetal)); g.add(blk);
+  const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.022, 8), M.hingeMetal); bolt.rotation.x = Math.PI / 2; g.add(bolt);
+  plane.add(g); return g;
+}
+
 function faceBase(g, S = 512) { g.fillStyle = '#0B0D0F'; g.fillRect(0, 0, S, S); g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, 7); g.fill(); }
 
 // ---------------- live state -> geometry ----------------
@@ -532,6 +586,7 @@ export function applyState(api, dt) {
   S.rudder.userData.deflect(s.rudder * 24 * deg); api.noseGear.rotation.y = s.rudder * 10 * deg;
   C.pedals[0].position.x = -2.0 + Math.max(0, s.rudder) * 0.05; C.pedals[1].position.x = -2.0 + Math.max(0, -s.rudder) * 0.05;
   // trim: wheel turns, indicator moves, tab deflects opposite to the elevator it helps hold
+  if (api.trimLink) { const L = api.trimLink, w = new THREE.Vector3(); L.horn.updateWorldMatrix(true, false); L.horn.localToWorld(w.copy(L.hornTip)); L.elev.worldToLocal(w); const len = w.distanceTo(L.from); L.rod.position.copy(L.from).add(w).multiplyScalar(0.5); L.rod.scale.set(1, len, 1); L.rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), w.clone().sub(L.from).normalize()); }
   C.trimWheel.rotation.z = -s.trim * Math.PI * 3; C.trimInd.position.y = 0.955 + s.trim * 0.03; S.tab.userData.deflect(s.trim * 20 * deg);
   // flaps are electric: they only move with the master switch on, about 3.5 deg per second
   api.flapsMoving = s.flapsMoving;

@@ -164,6 +164,10 @@ export function applyCuts(material, shapes, { extra = '', extraUniforms = {}, cl
     shader.vertexShader = 'varying vec3 vObjPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vObjPos = position;');
     shader.fragmentShader = glsl + '\n' + shader.fragmentShader.replace('void main() {', 'void main() {\n if (inCut(vObjPos)) discard;' + (clip ? `\n if (${clip}) discard;` : ''));
     if (extra) shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + extra);
+    // an extra block may declare wearR / wearC to roughen the paint and dull its clear coat where it is worn or dirty
+    if (extra.includes('wearR')) shader.fragmentShader = shader.fragmentShader
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + wearR, 0.0, 1.0);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n #ifdef USE_CLEARCOAT\n material.clearcoat *= 1.0 - wearC;\n #endif');
   };
   material.onBeforeCompile = patch; material.customProgramCacheKey = () => 'cut' + id;
   const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });

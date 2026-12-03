@@ -87,11 +87,15 @@ export function createStudy({ root, onEnv, onLayout }) {
       const all = shuffle(unitsFor(() => true)).sort((x, y) => Math.floor(rank(x)) - Math.floor(rank(y)) || (rank(x) - rank(y)));
       units = []; let n = 0;
       for (const u of all) { if (n >= SHORT) break; if (n + u.ids.length > SHORT + 3) continue; units.push(u); n += u.ids.length; }
+    } else if (kind === 'all') {
+      // every question in the chosen source, the ones not yet answered first, then the ones missed, then the rest
+      const rank = (u) => { const a = u.ids.map((id) => st.answers[id]); return a.some((x) => !x) ? 0 : a.some((x) => !x.ok) ? 1 : 2; };
+      units = shuffle(unitsFor(() => true)).sort((x, y) => rank(x) - rank(y));
     } else if (kind === 'sub') units = shuffle(unitsFor((u) => u.sub === arg));
     else { const miss = new Set(missedIds()); units = unitsFor((u) => u.ids.some((id) => miss.has(id))); }
     const ids = units.flatMap((u) => u.ids);
     if (!ids.length) return;
-    const label = kind === 'short' ? 'Short session' : kind === 'sub' ? SUB.get(arg) : 'Review';
+    const label = kind === 'short' ? 'Short session' : kind === 'all' ? 'All questions' : kind === 'sub' ? SUB.get(arg) : 'Review';
     st.session = { kind, arg: arg || null, label, ids, i: 0, pick: {}, result: {} }; save();
     showQuestion();
   }
@@ -122,6 +126,7 @@ export function createStudy({ root, onEnv, onLayout }) {
         ${resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : ''}
         <button type="button" class="mode guided" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>
         <button type="button" class="mode" data-act="short" ${none ? 'disabled' : ''}><b>Short session</b><span>${Math.min(SHORT, P.length)} questions, new ones first</span></button>
+        <button type="button" class="mode" data-act="all" ${none ? 'disabled' : ''}><b>All questions</b><span>All ${P.length}, new ones first. Stop any time and continue later.</span></button>
         <button type="button" class="mode" data-act="subs" ${none ? 'disabled' : ''}><b>Practice one topic</b><span>Choose from ${SUBTOPICS.filter((t) => P.some((q) => q.sub === t.id)).length} topics</span></button>
         <button type="button" class="mode" data-act="missed" ${miss ? '' : 'disabled'}><b>Review what you missed</b><span>${miss ? `${miss} question${miss > 1 ? 's' : ''}` : 'Nothing to review yet'}</span></button>
       </div>
@@ -135,6 +140,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     body.querySelector('[data-act=resume]')?.addEventListener('click', () => showQuestion());
     body.querySelector('[data-act=guided]').addEventListener('click', () => start('guided'));
     body.querySelector('[data-act=short]').addEventListener('click', () => start('short'));
+    body.querySelector('[data-act=all]').addEventListener('click', () => start('all'));
     body.querySelector('[data-act=subs]').addEventListener('click', showTopics);
     body.querySelector('[data-act=missed]').addEventListener('click', () => start('missed'));
     body.querySelector('[data-act=reset]').addEventListener('click', (e) => {

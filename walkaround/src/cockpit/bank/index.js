@@ -14,6 +14,7 @@ import a from './original-a.js';
 import b from './original-b.js';
 import c from './original-c.js';
 import d from './original-d.js';
+import { NOTES, FEEDBACK, LESSONS, GUIDED, LINKS } from './guided.js';
 
 const KEYS = ['A', 'B', 'C'];
 const CH = { PHAK: PHAK_CH, RMH: RMH_CH, AFH: AFH_CH, GFH: GFH_CH };
@@ -35,6 +36,9 @@ function normalize(q, source, sub) {
     scenario: q.scenario || null, envWhy: q.envWhy || null, stem: q.stem, figure: q.figure || null,
     choices, answer: KEYS[q.ans], refs: q.refs.map(resolveRef), raw: q.refs,
   };
+  if (NOTES[q.id]) out.note = NOTES[q.id];
+  if (FEEDBACK[q.id]) out.feedback = Object.fromEntries(KEYS.map((k, i) => [k, FEEDBACK[q.id][i]]));
+  const lesson = LESSONS.find((l) => l.practice.includes(q.id)); if (lesson) out.lesson = lesson.id;
   if (source === 'official') {
     const D = DOCS[q.doc];
     out.origin = { doc: q.doc, title: D.title, url: D.url, note: D.note, q: q.q, page: q.page, code: q.code, key: q.key };
@@ -47,7 +51,7 @@ for (const part of [a, b, c, d]) for (const [sub, list] of Object.entries(part))
 
 export const QUESTIONS = [...official.map((q) => normalize(q, 'official')), ...originals];
 export const PUBLISHED_COUNT = QUESTIONS.filter((q) => q.source === 'published').length;
-export { SUBTOPICS, OBJECTIVES, OUT_OF_SCOPE, DOCS };
+export { SUBTOPICS, OBJECTIVES, OUT_OF_SCOPE, DOCS, LESSONS, GUIDED, LINKS };
 export { BOOKS } from './sources.js';
 
 export const PHASES = { preflight: 'Before the flight', departure: 'Departure', enroute: 'En route', arrival: 'Arrival', general: 'Any phase' };

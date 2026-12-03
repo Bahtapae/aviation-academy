@@ -7,7 +7,7 @@
 // storm rules (storm only when tagged, only in flight, a reason given, one weather per scenario, scenarios kept
 // together), and that nothing claims a question appeared on an actual exam.
 import fs from 'node:fs';
-import { QUESTIONS, OBJECTIVES, OUT_OF_SCOPE, SUBTOPICS, PHASES, SOURCE_LABELS, BOOKS, PUBLISHED_COUNT } from './src/cockpit/bank/index.js';
+import { QUESTIONS, OBJECTIVES, OUT_OF_SCOPE, SUBTOPICS, PHASES, SOURCE_LABELS, BOOKS, PUBLISHED_COUNT, LESSONS, GUIDED, LINKS } from './src/cockpit/bank/index.js';
 import { DOCS, AIM_PARAS, CFR_SECTIONS, PHAK_CH, RMH_CH, AFH_CH, GFH_CH, SECTIONS } from './src/cockpit/bank/sources.js';
 
 const errors = [], warnings = [], E = (m) => errors.push(m), W = (m) => warnings.push(m);
@@ -52,6 +52,32 @@ for (const q of QUESTIONS) {
   if (/appeared on|actual (knowledge )?test|real exam|on the (FAA )?exam/i.test(text)) E(`${at}: wording suggests the question appeared on an actual exam`);
 }
 if (PUBLISHED_COUNT !== 0) E('published study-book questions present, but no licence is recorded');
+
+// ---- guided start: lessons, study notes, feedback ----
+const linkUrls = new Set(Object.values(LINKS).map((l) => l.url));
+for (const id of GUIDED.ids) {
+  const q = QUESTIONS.find((x) => x.id === id);
+  if (!q) { E(`guided: ${id} is not in the bank`); continue; }
+  const n = q.note;
+  if (!n || !n.rule || !n.here || !n.remember || !n.sources?.length) E(`${id}: study note needs a rule, why it applies here, something to remember and a source`);
+  else {
+    for (const r of n.sources) if (!linkUrls.has(r.url)) E(`${id}: study-note link is not on the checked link list`);
+    const words = [n.rule, n.here, n.remember].join(' ').split(/\s+/).length;
+    if (words > 95) E(`${id}: study note is ${words} words; keep it to about 15 seconds of reading`);
+  }
+  if (!q.feedback || ['A', 'B', 'C'].some((k) => !q.feedback[k])) E(`${id}: needs feedback for each choice`);
+  if (!q.lesson) E(`${id}: no lesson teaches its concept`);
+}
+GUIDED.ids.forEach((id, i) => {
+  const l = LESSONS.find((x) => x.practice.includes(id)); if (!l) return;
+  const first = GUIDED.ids.indexOf(l.before);
+  if (first < 0 || first > i) E(`${id}: its lesson "${l.title}" comes after it`);
+});
+for (const l of LESSONS) {
+  if (!l.example?.q || !l.example?.steps?.length || !l.example?.a) E(`lesson ${l.id}: needs one worked example`);
+  if (!l.sources?.length || l.sources.some((r) => !linkUrls.has(r.url))) E(`lesson ${l.id}: needs a checked source link`);
+  if (LESSONS.filter((x) => x.practice.some((p) => l.practice.includes(p))).length > 1) E(`lesson ${l.id}: a question is taught by two lessons`);
+}
 
 // ---- duplicates: same stem words, or same question with the same best answer ----
 const words = (s) => new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3));
@@ -101,6 +127,7 @@ console.log(`phases: ${Object.keys(PHASES).map((p) => `${p} ${QUESTIONS.filter((
 console.log(`subtopics: ${SUBTOPICS.map((s) => `${s.id} ${QUESTIONS.filter((q) => q.sub === s.id).length}`).join(', ')}`);
 for (const w of warnings) console.log('warning: ' + w);
 for (const e of errors) console.log('ERROR: ' + e);
+console.log(`guided start: ${GUIDED.ids.length} questions, ${LESSONS.length} lessons, ${QUESTIONS.filter((q) => q.note).length} study notes, ${Object.keys(LINKS).length} checked links`);
 console.log(errors.length ? `${errors.length} error(s)` : 'bank OK');
 
 // ---- report ----

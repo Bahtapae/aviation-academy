@@ -235,6 +235,66 @@ async function answer(p, bank, pickWrong) {
     }
   }
 
+  // ---------------- guided start: lessons, study notes, choice feedback ----------------
+  if (only === 'all' || only === 'guided') {
+    const p = await b.newPage({ viewport: { width: 1100, height: 760 } }); const errs = []; watchErrors(p, errs);
+    await openCockpit(p, { fresh: true });
+    await p.evaluate(() => { __cockpit.renderEvery = 30; });
+    const bankArr = await p.evaluate(() => __cockpit.study.bank), bank = new Map(bankArr.map((q) => [q.id, q]));
+    const expectLessons = { 'FAA-PAR-08': 'Who is in charge', 'FAA-PAR-10': 'Getting a weather briefing', 'FAA-PAR-11': 'Frost on the wings', 'FAA-PAR-13': 'How a thunderstorm grows', 'FAA-PAR-34': 'Density altitude', 'FAA-PAR-37': 'When the engine quits', 'FAA-PAR-45': 'Being seen', 'FAA-PAR-47': 'Hyperventilation' };
+    await p.click('[data-act=guided]');
+    const seenOrder = [], lessonBefore = {}, links = new Set(), problems = [];
+    for (let i = 0; i < 10; i++) {
+      // a lesson, if this question starts a new concept
+      if (await p.locator('#lh').count()) {
+        const title = await p.locator('#lh').textContent();
+        const worked = await p.locator('.worked ol li').count(), ans = await p.locator('.worked .ans').count();
+        const lsrc = await p.$$eval('.lsrc a', (as) => as.map((a) => a.href));
+        if (!worked || !ans || !lsrc.length) problems.push('lesson ' + title + ' incomplete');
+        lsrc.forEach((h) => links.add(h));
+        const next = await p.locator('#lesson-go').textContent();
+        if (!next.includes(`Start question ${i + 1}`)) problems.push(`lesson ${title} button says “${next}”`);
+        await p.click('#lesson-go');
+        lessonBefore[i] = title;
+      }
+      const id = await p.locator('#stem').getAttribute('data-qid'); seenOrder.push(id); const q = bank.get(id);
+      // study note: closed by default, opens before answering
+      const nb = p.locator('#note-btn');
+      if (!(await nb.count())) { problems.push(id + ' has no Study note button'); continue; }
+      const closed = (await nb.getAttribute('aria-expanded')) === 'false' && !(await p.locator('#study-note').isVisible());
+      await nb.click();
+      const opened = await p.locator('#study-note').isVisible();
+      const note = await p.locator('#study-note').textContent();
+      const hrefs = await p.$$eval('#study-note .nsrc a', (as) => as.map((a) => a.href)); hrefs.forEach((h) => links.add(h));
+      if (!closed || !opened || !/Here:/.test(note) || !/Remember:/.test(note) || !hrefs.length) problems.push(id + ' study note');
+      await nb.click();
+      // answer: right on even questions, wrong on odd ones; feedback must match the choice
+      const key = i % 2 ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
+      await p.click(`.choice[data-key="${key}"]`); await p.click('#check');
+      const res = await p.locator('#result').textContent();
+      const fb = await p.evaluate(([qid, k]) => __cockpit.study.feedbackFor(qid, k), [id, key]);
+      if (!fb || !res.includes(fb)) problems.push(id + ' feedback for ' + key);
+      // the note still opens after answering
+      await nb.click(); if (!(await p.locator('#study-note').isVisible())) problems.push(id + ' note after answering');
+      if (i === 4) {   // review the lesson from the note, then come back to the same answered question
+        await p.click('#note-lesson'); const t = await p.locator('#lh').textContent(); await p.click('#lesson-go');
+        const back = await p.locator('#stem').getAttribute('data-qid'), still = await p.locator('.choice.is-answer').count();
+        if (!t.includes('Who is in charge') || back !== id || !still) problems.push('review lesson from ' + id);
+      }
+      await p.click('#next');
+    }
+    ok(JSON.stringify(seenOrder) === JSON.stringify(['FAA-PAR-08', 'FAA-PAR-10', 'FAA-PAR-11', 'FAA-PAR-13', 'FAA-PAR-22', 'FAA-PAR-34', 'FAA-PAR-37', 'FAA-PAR-41', 'FAA-PAR-45', 'FAA-PAR-47']), `guided start shows the first 10 questions in bank order (${seenOrder.join(', ')})`);
+    const want = Object.entries(expectLessons).map(([qid, t]) => [seenOrder.indexOf(qid), t]);
+    ok(want.every(([i, t]) => lessonBefore[i]?.includes(t)) && Object.keys(lessonBefore).length === 8, `a lesson comes before each new concept, and only then (before questions ${Object.keys(lessonBefore).map((i) => +i + 1).join(', ')})`);
+    ok(!lessonBefore[4] && !lessonBefore[7], 'questions 5 and 8 practice an earlier lesson instead of repeating it');
+    ok(!problems.length, `all 10 have a closed-by-default study note with the rule, “Here”, “Remember” and a source, and feedback for the chosen answer${problems.length ? ': ' + problems.join('; ') : ''}`);
+    ok(await p.locator('h2', { hasText: 'Session complete' }).isVisible(), 'the guided start ends with the results screen');
+    fs.writeFileSync(path.join(OUT, 'guided-links.txt'), [...links].sort().join('\n') + '\n');
+    ok(links.size >= 10, `${links.size} distinct source links collected (written to test-output/guided-links.txt)`);
+    ok(errs.length === 0, 'guided start: no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+    await p.close();
+  }
+
   // ---------------- Section 2 page ----------------
   if (only === 'all' || only === 'page') {
     const p = await b.newPage({ viewport: { width: 1000, height: 760 } }); const errs = []; watchErrors(p, errs);

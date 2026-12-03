@@ -37,7 +37,7 @@ export default [
     stem: 'The mature stage of a thunderstorm begins with',
     ch: ['formation of the anvil top.', 'the start of precipitation.', 'continuous downdrafts.'], ans: 1,
     key: 'PHAK Ch. 12 (Thunderstorms): the mature stage begins when drops of rain or ice become too heavy for the cloud to support and start to fall.',
-    why: ['The anvil usually forms during the mature stage; it does not mark its start.', 'Precipitation starting to fall marks the mature stage. The falling rain drags air down beside the updrafts.', 'Downdrafts that dominate the whole cell mark the dissipating stage.'],
+    why: ['The PHAK describes the top spreading into an anvil as the updrafts weaken, later in the storm; it doesn’t mark the start of the mature stage.', 'Precipitation starting to fall marks the mature stage. The falling rain drags air down beside the updrafts.', 'Downdrafts that dominate the whole cell mark the dissipating stage.'],
     refs: [['PHAK', 12, 'Thunderstorms']],
   },
   {

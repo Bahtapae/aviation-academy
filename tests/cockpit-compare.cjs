@@ -4,6 +4,7 @@
 //   close.png       an instrument close-up: looking at the six-pack with the view narrowed 3x (zoom, or the same field of
 //                   view set directly on a build without zoom)
 //   side-a/b.png    the left side window, 4 s of scene time apart (motion)
+//   side-c/d.png    the same, looking a little further forward
 // Run: node tests/cockpit-compare.cjs <outDir> [baseUrl] [width] [height]
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
@@ -44,6 +45,10 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.screenshot({ path: path.join(OUT, 'side-a.png') });
   const t1 = await p.evaluate(() => __cockpit.t); await at(t1 + 4);
   await p.screenshot({ path: path.join(OUT, 'side-b.png') });
+  // the same side window, looking a little further forward (more window, less door post)
+  await p.evaluate(() => __cockpit.setLook(-64 * Math.PI / 180, -10 * Math.PI / 180));
+  { const t = await p.evaluate(() => __cockpit.t); await at(t + 1.5); } await p.screenshot({ path: path.join(OUT, 'side-c.png') });
+  { const t = await p.evaluate(() => __cockpit.t); await at(t + 4); } await p.screenshot({ path: path.join(OUT, 'side-d.png') });
   fs.writeFileSync(path.join(OUT, 'info.json'), JSON.stringify({ W, H, box, errs }, null, 1));
   console.log('captured', OUT, JSON.stringify(box), errs.length ? 'errors: ' + errs.join(' | ') : 'no errors');
   await b.close();

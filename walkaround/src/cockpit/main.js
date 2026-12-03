@@ -6,6 +6,7 @@ import { buildPlane, applyState } from '../plane.js';
 import { deg, clamp } from '../util.js';
 import { buildSky, HAZE, SUN_DIR } from './sky.js';
 import { buildGround } from './ground.js';
+import { buildScenery } from './scenery.js';
 import { buildClouds } from './clouds.js';
 import { Drone } from './drone.js';
 import { buildStorm, StormSound } from './storm.js';
@@ -40,7 +41,10 @@ farCam.rotation.order = nearCam.rotation.order = 'YXZ';
 
 // sky, haze, land, clouds
 const sky = buildSky(); outside.add(sky);
-const ground = buildGround(AGL); outside.add(ground.mesh);
+// The land starts where the flight path passes a creek, crosses a railroad after about a minute, flies past a small
+// town off the left side at about two minutes and crosses a divided highway soon after.
+const ground = buildGround(AGL, [-2395, 1792]); outside.add(ground.mesh);
+const scenery = buildScenery(AGL); outside.add(scenery.group);
 const clouds = buildClouds(AGL, SPEED); outside.add(clouds.group);
 // the storm for storm-tagged questions: built now, hidden until a question asks for it
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,7 +53,7 @@ outside.add(new THREE.HemisphereLight('#CFE3FF', '#7C8A5A', 0.9));
 const sunOut = new THREE.DirectionalLight('#FFF1DC', 2.4); sunOut.position.copy(SUN_DIR).multiplyScalar(1000); outside.add(sunOut);
 
 // reflections for the airplane's paint and glass come from the same sky
-const envScene = new THREE.Scene(); envScene.add(buildSky());
+const envScene = new THREE.Scene(); envScene.add(buildSky({ cirrus: false }));
 const envGround = new THREE.Mesh(new THREE.CircleGeometry(3000, 32), new THREE.MeshBasicMaterial({ color: '#86826F' })); envGround.rotation.x = -Math.PI / 2; envGround.position.y = -60; envScene.add(envGround);
 const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromScene(envScene, 0.02).texture; pm.dispose();
 inside.environment = env;
@@ -153,7 +157,7 @@ addEventListener('keydown', (e) => {
 // smaller labels; the seat stays put.
 const zoom = { v: 1, t: 1, min: 1, max: 4.5 };
 const setZoom = (z) => { zoom.t = clamp(z, zoom.min, zoom.max); };
-const VIEWS = { left: { yaw: -80 * deg, pitch: -2 * deg, zoom: 1 }, ahead: { ...HOME, zoom: 1 }, right: { yaw: 78 * deg, pitch: -4 * deg, zoom: 1 }, panel: { yaw: -2.6 * deg, pitch: -25.5 * deg } };
+const VIEWS = { left: { yaw: -64 * deg, pitch: -10 * deg, zoom: 1 }, ahead: { ...HOME, zoom: 1 }, right: { yaw: 78 * deg, pitch: -4 * deg, zoom: 1 }, panel: { yaw: -2.6 * deg, pitch: -25.5 * deg } };
 function panelZoom() {
   // fit the six-pack and the tachometer: about 24 degrees tall and 30 degrees wide in the part of the window you can see
   const vfov = 2 * Math.atan(Math.tan((farCam.fov * deg) / 2) * zoom.v * (Math.max(180, innerHeight - view.b) / (innerHeight + view.b)));
@@ -235,7 +239,8 @@ function frame() {
   attQ.setFromEuler(attE.set(flight.bank * deg, 0, flight.pitch * deg, 'YZX')); farCam.quaternion.premultiply(attQ);
   // the world slides backward under and around the airplane
   ground.uniforms.uOff.value.x += SPEED * dt;
-  clouds.step(dt, ground.uniforms.uSh.value);
+  scenery.step(ground.uniforms.uOff.value, EYE);
+  clouds.step(dt, ground.uniforms.uSh.value, EYE);
   storm.step(dt);
   sky.position.copy(EYE);
   disc.rotation.z = (disc.rotation.z - dt * 1.3) % (Math.PI * 2);   // slow stroboscopic sweep, not the true 40 rev/s
@@ -247,4 +252,4 @@ renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
 frame();
 
 // test and debug hooks
-window.__cockpit = { look, VIEWS, zoom, flight, setZoom, plane, clouds, ground, storm, study, sky, eye: EYE, farCam, nearCam, speed: SPEED, get t() { return t; }, get view() { return { ...view }; }, set renderEvery(n) { renderEvery = Math.max(1, n | 0); }, setLook: (yaw, pitch) => { look.yaw = look.yawT = yaw; look.pitch = look.pitchT = pitch; } };
+window.__cockpit = { look, VIEWS, zoom, flight, setZoom, scenery, plane, clouds, ground, storm, study, sky, eye: EYE, farCam, nearCam, speed: SPEED, get t() { return t; }, get view() { return { ...view }; }, set renderEvery(n) { renderEvery = Math.max(1, n | 0); }, setLook: (yaw, pitch) => { look.yaw = look.yawT = yaw; look.pitch = look.pitchT = pitch; } };

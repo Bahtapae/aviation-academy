@@ -1,22 +1,39 @@
-// Daylight sky for the cruise scene: a gradient dome whose horizon colour is exactly the haze (fog) colour,
-// so distant fields and clouds melt into the horizon with no visible edge. uStorm (0–1) darkens the sector
-// toward uStormDir when a storm-tagged question is showing.
+// Daylight sky for the cruise scene: a gradient dome from a deep blue overhead to a pale horizon whose colour is
+// exactly the haze (fog) colour, so distant fields and clouds melt into the horizon with no visible edge. A faint
+// layer of high cirrus is painted on the dome: it sits "at infinity", so the cumulus around the airplane slide past
+// in front of it. uStorm (0-1) darkens the sector toward uStormDir when a storm-tagged question is showing.
 import * as THREE from 'three';
 
 export const HAZE = new THREE.Color('#C7D6E2');
-export const ZENITH = new THREE.Color('#3F78BF');
+export const ZENITH = new THREE.Color('#2C65B4');
+export const MID = new THREE.Color('#7FA9D8');
 export const SUN_DIR = new THREE.Vector3(0.42, 0.72, -0.55).normalize(); // high afternoon sun, ahead and to the left
 
-export function buildSky() {
+export function buildSky({ cirrus = true } = {}) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uHaze: { value: HAZE }, uZen: { value: ZENITH }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uHaze: { value: HAZE }, uMid: { value: MID }, uZen: { value: ZENITH }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) }, uCirrus: { value: cirrus ? 1 : 0 } },
     vertexShader: `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix * vec4(position, 1.0)).xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }`,
-    fragmentShader: `uniform vec3 uHaze, uZen, uSun, uStormDir; uniform float uStorm; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uHaze, uMid, uZen, uSun, uStormDir; uniform float uStorm, uCirrus; varying vec3 vDir;
+      float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
       void main(){
         vec3 d = normalize(vDir); float y = max(d.y, 0.0);
-        vec3 c = mix(uHaze, uZen, pow(y, 0.42));
+        // pale haze at the horizon, a soft sky blue a little higher, deep blue overhead
+        vec3 c = mix(uHaze, uMid, smoothstep(0.0, 0.2, y));
+        c = mix(c, uZen, pow(smoothstep(0.06, 0.95, y), 0.75));
         float s = max(dot(d, uSun), 0.0);
+        c = mix(c, uHaze * 1.06, pow(s, 6.0) * 0.35 * (1.0 - y * 0.5));             // the sky pales toward the sun
+        // high cirrus: thin streaks on a layer far above, brighter near the sun
+        if (uCirrus > 0.0 && d.y > 0.02) {
+          vec2 q = d.xz / (d.y + 0.08);
+          vec2 r = vec2(q.x * 0.82 - q.y * 0.57, q.x * 0.57 + q.y * 0.82);
+          float n = vn(vec2(r.x * 1.1, r.y * 7.0)) * 0.6 + vn(vec2(r.x * 2.6, r.y * 15.0)) * 0.3 + vn(vec2(r.x * 6.0, r.y * 30.0)) * 0.1;
+          float band = smoothstep(0.35, 0.75, vn(r * 0.35 + 3.0));
+          float ci = smoothstep(0.52, 0.8, n) * band * smoothstep(0.02, 0.25, d.y) * (1.0 - smoothstep(0.75, 1.0, d.y));
+          c = mix(c, vec3(0.97, 0.98, 1.0) * (1.0 + 0.25 * pow(s, 8.0)), ci * 0.5);
+        }
         c += vec3(1.0, 0.92, 0.78) * (pow(s, 900.0) * 6.0 + pow(s, 24.0) * 0.12);   // sun disc and a soft halo
         // a storm ahead darkens the sky in its sector, most near the horizon; the sky behind stays clear
         if (uStorm > 0.0) {

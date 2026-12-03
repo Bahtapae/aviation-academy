@@ -47,7 +47,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   ok(samples.every(s => Math.hypot(s.cam[0] - a.cam[0], s.cam[1] - a.cam[1], s.cam[2] - a.cam[2]) < 1e-6 && Math.abs(s.rot[0] - a.rot[0]) < 1e-6 && Math.abs(s.rot[1] - a.rot[1]) < 1e-6), 'the viewpoint stays anchored to the seat: no drift, no shake');
   ok(samples.every(s => Math.hypot(s.wing[0] - a.wing[0], s.wing[1] - a.wing[1]) < 0.5), `the wing stays at the same spot on screen (${a.wing.map(n => n.toFixed(0)).slice(0, 2).join(', ')} px)`);
   const moved = z.off - a.off;
-  ok(moved > 0.9 * 57 * secs && moved < 1.1 * 57 * secs, `the ground slid back ${moved.toFixed(0)} m beneath the wing (110 kt ≈ 57 m/s)`);
+  const spd = await p.evaluate(() => __cockpit.speed);
+  ok(moved > 0.97 * spd * secs && moved < 1.03 * spd * secs, `the ground slid back ${moved.toFixed(0)} m beneath the wing (${(spd / 0.514444).toFixed(0)} kt true airspeed ≈ ${spd.toFixed(0)} m/s)`);
   // a cloud on the left that was visible on screen at the start has travelled across the view
   const vis = (s) => s[2] < 1 && s[0] > 0 && s[0] < 900 && s[1] > 0 && s[1] < 560;
   const passing = a.cl.map((c, i) => ({ c, d: z.cl[i] })).filter(({ c }) => c.z < 0 && vis(c.s));

@@ -548,4 +548,6 @@
     .then(data => { D = data; window.__AA__ = { D, get S() { return S; } }; if (early !== null && /^#\/course|^#?\/?$/.test(location.hash) && (location.hash === early || /^#\/course/.test(location.hash))) updateBadge(); else render(); })
     .catch(() => { if (early !== null) return; $main.innerHTML = '<section class="page"><h1>The lessons didn\'t load</h1><p>Check your connection and reload the page.</p></section>'; });
   window.addEventListener('hashchange', () => { render(); });
+  // coming back with the browser's Back button from the cockpit: drop the fade left over from leaving
+  window.addEventListener('pageshow', () => document.querySelectorAll('.page-fade').forEach(n => n.remove()));
 })();

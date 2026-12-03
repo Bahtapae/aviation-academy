@@ -24,7 +24,16 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `#/course/1` (`/1`–`/4` for each part) | Section 1, fully interactive. Content and sources live in `assets/course.js` |
 | Course outline button | Opens the 11-section outline from any page |
 | `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
-| `walkaround/` | The 3D Cessna simulator |
+| `walkaround/` | The 3D Cessna simulator (Explore the Cessna) |
+| `#/course/2` → `cockpit/` | Section 2's setting: Enter cockpit fades straight into the left seat in cruise |
+
+### The Section 2 cockpit (`cockpit/`)
+
+- Built by `cd walkaround && node build-cockpit.mjs` from `walkaround/src/cockpit/` and `walkaround/cockpit.html` into one self-contained page, `cockpit/index.html`.
+- It imports the same airplane model code as the walkaround (`plane.js` and what it uses), so the aircraft, cockpit, windows, wings, materials and textures are identical.
+- Its renderer, camera, look controls, sky, ground, clouds and sound are its own. Building or changing it never rewrites `walkaround/index.html`.
+- The airplane never moves. The farmland (procedural, `ground.js`) and the clouds (`clouds.js`) slide backward at 110 knots, about 2,000 ft below and around it.
+- **Test:** `node tests/cockpit.cjs` enters from Section 2, looks left at the wing for 30 s of scene time, checks that the seat and the wing stay put on screen while the ground and clouds move, then exits back to Section 2.
 
 ### What the 3D simulator depends on (don't break these)
 

@@ -96,9 +96,9 @@ await page.locator('.word details').first().locator('summary').click();
 ok(/Fly an airplane for fun/.test(await text(page.locator('.word details').first())), 'a model answer is there to compare against');
 await page.screenshot({ path: path.join(OUT, '10-section1-done.png'), fullPage: true });
 await page.goto(BASE + '#/'); await page.waitForTimeout(300);
-ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open'))), 'home marks Section 1 complete');
+ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open').first())), 'home marks Section 1 complete');
 ok(/Review section 1/.test(await text(page.locator('.start-card'))), 'home now offers to review section 1');
-await page.goto(BASE + '#/course/2'); await page.waitForTimeout(200);
+await page.goto(BASE + '#/course/3'); await page.waitForTimeout(200);
 ok(/coming next/.test(await text(page.locator('main'))), 'later sections say they are coming next');
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 

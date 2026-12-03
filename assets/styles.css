@@ -594,3 +594,20 @@ span.dot { cursor: default; }
   .nav a, .nav-btn { padding: 6px 8px; font-size: .9rem; }
 }
 @media (max-width: 360px) { .nav .nav-cessna { border: 0; } }
+
+/* ---------- section 2: the cockpit setting ---------- */
+.s2 { max-width: 880px; margin: 0 auto; }
+.cockpit-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0; border-radius: 16px; overflow: hidden; background: var(--hero-bg); color: var(--hero-ink); margin-top: 8px; }
+@media (max-width: 760px) { .cockpit-card { grid-template-columns: 1fr; } }
+.ck-view { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.ck-clouds { animation: ckdrift 18s linear infinite alternate; }
+@keyframes ckdrift { from { transform: translateX(0); } to { transform: translateX(-26px); } }
+.ck-body { padding: 26px 26px 24px; display: grid; gap: 12px; align-content: start; }
+.ck-body h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.ck-body p { margin: 0; font-family: var(--read); line-height: 1.55; opacity: .92; }
+.enter-btn { justify-self: start; background: var(--magenta); border-color: var(--magenta); color: #fff; font-size: 1.05rem; padding: 14px 20px; }
+.enter-btn:hover { filter: brightness(1.1); }
+.ck-notes { margin: 4px 0 0; padding-left: 1.1em; font-size: .88rem; color: var(--hero-muted); }
+.ck-notes li { margin: .25em 0; }
+.page-fade { position: fixed; inset: 0; background: #0E161C; opacity: 0; transition: opacity .5s ease; z-index: 100; pointer-events: none; }
+.page-fade.on { opacity: 1; }

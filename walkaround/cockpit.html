@@ -1,0 +1,44 @@
+<title>In the cockpit: Pilot judgment and risk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* The cockpit for Section 2. The scene fills the window; a few quiet placards sit around it.
+   Same voice and palette as the walkaround: paper placards, ink text, magenta for the one action. */
+:root{color-scheme:light;--paper:#F4F7F2;--ink:#18232B;--mag:#A8236E;--blue:#1D5FA8;--glass:rgba(244,247,242,.86)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#0E161C;color:var(--ink);font:15px/1.45 "B612",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#stage canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.placard{position:fixed;background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(24,35,43,.12);border-radius:10px;box-shadow:0 8px 24px -14px rgba(10,25,40,.5)}
+#title{top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));padding:9px 13px 10px;max-width:min(330px,calc(100vw - 170px))}
+#title h1{margin:0;font-size:16px;line-height:1.2}
+#title p{margin:2px 0 0;font-size:12.5px;color:#46525B}
+#tools{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(24,35,43,.16);border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer;box-shadow:0 6px 18px -12px rgba(10,25,40,.6)}
+button:hover{background:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.primary{background:var(--mag);color:#fff;border-color:var(--mag)}
+button.primary:hover{background:#8F1D5D}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#views{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px}
+#hint{left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 15px;font-size:13.5px;max-width:min(520px,calc(100vw - 32px));text-align:center;transition:opacity .8s,transform .8s}
+#hint.gone{opacity:0;transform:translate(-50%,8px);pointer-events:none}
+#fade{position:fixed;inset:0;background:#0E161C;display:grid;place-items:center;color:#C9D3D9;font-size:14px;opacity:1;transition:opacity 1.2s ease;z-index:10;pointer-events:none}
+#fade.out{opacity:0}
+#fade.in{opacity:1;transition-duration:.6s}
+#fade span{transition:opacity .3s}
+#fade.out span{opacity:0}
+#views button{white-space:nowrap}
+@media (max-width:560px){#title{max-width:calc(100vw - 236px);padding:8px 10px}#title h1{font-size:14px}#title p{display:none}#tools button{padding:8px 10px}#views button{padding:8px 11px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){#fade,#hint{transition:none}}
+</style>
+<div id="stage"></div>
+<div class="placard" id="title"><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p></div>
+<div id="tools"><button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="exit" class="primary">Exit cockpit</button></div>
+<div class="placard" id="hint">Drag, or use the arrow keys, to look around. Your seat stays put.</div>
+<div id="views" role="group" aria-label="Look"><button type="button" data-view="left">Look left</button><button type="button" data-view="ahead">Ahead</button><button type="button" data-view="right">Look right</button></div>
+<div id="fade" aria-hidden="true"><span>Taking your seat…</span></div>
+<script>/*BUNDLE*/</script>

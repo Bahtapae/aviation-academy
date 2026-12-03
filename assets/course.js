@@ -49,10 +49,10 @@ window.AACourse = (() => {
   function outlineHTML({ compact = false } = {}) {
     const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
-      const open = s.n === 1;
-      const status = open ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? 'Next' : 'Later';
+      const open = s.n <= 2;
+      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? 'Cockpit preview' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
-      return `<li class="${open ? 'open' : 'later'}${open && pr.done ? ' done' : ''}">${open ? `<a href="#/course/1">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      return `<li class="${open ? 'open' : 'later'}${s.n === 1 && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
 
@@ -82,6 +82,43 @@ window.AACourse = (() => {
         <span><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span>
       </a>
     </div>`;
+  }
+
+  // ---------- SECTION 2: the setting (the cockpit in cruise). Lessons come in a later update. ----------
+  function renderSection2($main) {
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 2</div><h1>Pilot judgment and risk</h1></header>
+      <section class="cockpit-card" aria-labelledby="ck-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C83C6"/><stop offset="1" stop-color="#C7D6E2"/></linearGradient>
+          <linearGradient id="ck-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FAF8A"/><stop offset="1" stop-color="#5E7A3E"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#ck-sky)"/>
+          <g class="ck-clouds"><ellipse cx="470" cy="112" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="452" cy="104" rx="26" ry="14" fill="#fff"/><ellipse cx="150" cy="96" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="300" cy="120" rx="18" ry="6" fill="#fff" opacity=".8"/></g>
+          <path d="M0 150 H640 V300 H0 Z" fill="url(#ck-gnd)"/>
+          <g class="ck-fields" stroke="#86906C" stroke-width="1.2" opacity=".7"><path d="M-40 300 L250 150 M140 300 L300 150 M330 300 L340 150 M520 300 L390 150 M700 300 L440 150 M0 190 H640 M0 228 H640"/></g>
+          <path d="M0 0 H640 V60 C 520 40, 120 40, 0 60 Z" fill="#E6E3DA"/>
+          <path d="M0 60 C 120 40, 520 40, 640 60 L640 70 C 520 52, 120 52, 0 70 Z" fill="#CFCBC0"/>
+          <path d="M0 0 L60 0 L120 210 L96 230 Z M640 0 L580 0 L520 210 L544 230 Z" fill="#D9D5CB"/>
+          <path d="M60 226 C 200 196, 440 196, 580 226 L640 238 V300 H0 V238 Z" fill="#1E2328"/>
+          <g fill="#0E1114" stroke="#59626B" stroke-width="2"><circle cx="210" cy="266" r="20"/><circle cx="258" cy="266" r="20"/><circle cx="306" cy="266" r="20"/></g>
+          <rect x="230" y="258" width="56" height="9" rx="2" fill="#5A9BD6"/><rect x="230" y="266" width="56" height="9" rx="2" fill="#8A5B34"/>
+        </svg>
+        <div class="ck-body">
+          <h2 id="ck-h">The setting: you’re in the left seat, in cruise</h2>
+          <p>Every scenario in this section starts from the same place: a Cessna 172 at about 3,500 feet on a clear afternoon. For now, just take your seat and look around. There’s nothing to fly yet.</p>
+          <a class="btn enter-btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+          <ul class="ck-notes"><li>Drag, or use the arrow keys, to look around. Your seat stays put.</li><li><b>Exit cockpit</b> brings you back here.</li><li>Decisions and scenarios arrive in the next update.</li></ul>
+        </div>
+      </section>
+    </div>`;
+    document.getElementById('enter-cockpit').addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || reduced()) return;
+      e.preventDefault();
+      const f = document.createElement('div'); f.className = 'page-fade'; document.body.appendChild(f);
+      requestAnimationFrame(() => f.classList.add('on'));
+      setTimeout(() => { location.href = 'cockpit/'; }, 520);
+    });
+    window.scrollTo(0, 0);
   }
 
   // ---------- illustrations (drawn from simple shapes so they follow the light and dark themes) ----------
@@ -283,6 +320,7 @@ window.AACourse = (() => {
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, n, sub) {
+    if (n === 2) return renderSection2($main);
     if (n !== 1) {
       const s = SECTIONS.find(x => x.n === n);
       $main.innerHTML = `<section class="page"><h1>${s ? esc(s.title) : 'Not found'}</h1><p>${s ? 'This section is coming next. We’re building the course one section at a time.' : 'There’s no section with that number.'}</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`;

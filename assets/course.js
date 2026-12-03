@@ -1,0 +1,607 @@
+/* Aviation Academy — the self-paced course: outline, home page, and Section 1.
+   Facts here were checked against FAA sources on 2026-12-02 (see SOURCES at the bottom of SECTION 1).
+   Progress lives in this browser only. */
+window.AACourse = (() => {
+  'use strict';
+  const KEY = 'aviation-academy-course-v1';
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animations only run on attached elements; a view still being built animates on the next frame.
+  const animate = (el, frames, opts) => {
+    if (!el || reduced() || !el.animate) return;
+    const run = () => el.isConnected && el.animate(frames, { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)', ...opts });
+    if (el.isConnected) run(); else requestAnimationFrame(run);
+  };
+
+  // ---------- progress ----------
+  let P = {};
+  try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; }
+  const s1 = () => (P.s1 ||= { part: 0, scen: {}, scenAt: 0, seen: [], tf: {}, sorted: {}, check: {}, words: {}, done: false });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+  // ---------- the course outline ----------
+  const SECTIONS = [
+    { n: 1, title: 'Becoming a private pilot', about: 'What the certificate lets you do, and the path from first lesson to checkride.' },
+    { n: 2, title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.' },
+    { n: 3, title: 'Airplane basics', about: 'The parts of the airplane and what each control moves.' },
+    { n: 4, title: 'How airplanes fly', about: 'Lift, drag, stalls, and turning flight.' },
+    { n: 5, title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.' },
+    { n: 6, title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.' },
+    { n: 7, title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
+    { n: 8, title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
+    { n: 9, title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
+    { n: 10, title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
+    { n: 11, title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
+  ];
+
+  function s1Progress() {
+    const st = s1();
+    const parts = [
+      SCENARIOS.every(x => st.scen[x.id]),
+      st.seen.length >= 3 && TF.every(x => st.tf[x.id] != null),
+      CARDS.every(c => st.sorted[c.id]),
+      CHECK.every(q => st.check[q.id]),
+    ];
+    return { parts, count: parts.filter(Boolean).length, done: st.done, started: !!(Object.keys(st.scen).length || st.part) };
+  }
+
+  function outlineHTML({ compact = false } = {}) {
+    const pr = s1Progress();
+    return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
+      const open = s.n === 1;
+      const status = open ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? 'Next' : 'Later';
+      const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
+      return `<li class="${open ? 'open' : 'later'}${open && pr.done ? ' done' : ''}">${open ? `<a href="#/course/1">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+    }).join('')}</ol>`;
+  }
+
+  // ---------- home ----------
+  function renderHome($main, extras = '') {
+    const pr = s1Progress();
+    const label = pr.done ? 'Review section 1' : pr.started ? 'Continue section 1' : 'Start section 1';
+    const pips = ['What could I do?', 'How do people become pilots?', 'Written test or checkride?', 'Quick check'];
+    $main.innerHTML = `${extras}<div class="home2">
+      <section class="hero" aria-labelledby="hero-h">
+        <p class="hero-kicker">Ground school for the FAA Private Pilot Airplane knowledge test, starting from zero</p>
+        <a class="start-card" href="#/course/1" aria-describedby="start-desc">
+          <span class="start-tag">Start here</span>
+          <h1 id="hero-h">Becoming a private pilot</h1>
+          <span class="start-desc" id="start-desc">Three questions, about 15 minutes. By the end you can say what a private pilot can do, what you’ll study here, and what you’ll learn at flight school.</span>
+          <span class="start-qs">${pips.map((p, i) => `<span class="pip${pr.parts[i] ? ' on' : ''}"><i aria-hidden="true">${i + 1}</i>${esc(p)}</span>`).join('')}</span>
+          <span class="btn start-btn">${label}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+      </section>
+      <section class="path-ahead" aria-labelledby="ahead-h">
+        <div class="ahead-head"><h2 id="ahead-h">The path ahead</h2><span>11 sections, in order</span></div>
+        ${outlineHTML({ compact: true })}
+        <p class="ahead-note">We’re building one section at a time and checking each against FAA sources before opening the next.</p>
+      </section>
+      <a class="cessna-card" href="walkaround/">
+        <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true">${planeSVG(8, 6, 1)}</svg>
+        <span><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span>
+      </a>
+    </div>`;
+  }
+
+  // ---------- illustrations (drawn from simple shapes so they follow the light and dark themes) ----------
+  function planeSVG(x, y, s = 1) {
+    // side view of a high-wing trainer, nose to the right
+    return `<g transform="translate(${x} ${y}) scale(${s})" class="ill-plane">
+      <path d="M6 22 C 10 18, 22 17, 40 17 L 76 17 C 84 17, 92 19, 96 23 C 92 27, 84 28, 74 28 L 30 28 C 20 28, 12 27, 6 22 Z" class="f-body"/>
+      <path d="M2 22 L 10 8 L 16 8 L 16 20 Z" class="f-body"/>
+      <rect x="30" y="12" width="44" height="4" rx="2" class="f-wing"/>
+      <path d="M56 17 L 66 17 L 70 22 L 56 22 Z" class="f-glass"/>
+      <path d="M46 28 L 50 36 M 72 28 L 70 36" class="f-line"/>
+      <circle cx="50" cy="38" r="3" class="f-wheel"/><circle cx="70" cy="38" r="3" class="f-wheel"/><circle cx="90" cy="37" r="2.4" class="f-wheel"/>
+      <path d="M97 15 L 97 31" class="f-prop"/>
+      <path d="M8 22 L 92 22" class="f-stripe"/>
+    </g>`;
+  }
+  const person = (x, y, c = 'p1') => `<g class="ill-person ${c}" transform="translate(${x} ${y})"><circle cx="0" cy="-22" r="5.5"/><path d="M-7 -14 Q0 -17 7 -14 L 8 4 L -8 4 Z"/><path d="M-5 4 L -5 16 M5 4 L5 16" class="leg"/></g>`;
+  const SCENES = {
+    lunch: `${planeSVG(14, 54, 1.05)}${person(150, 104, 'p1')}${person(170, 104, 'p2')}
+      <g class="ill-tag" transform="translate(196 34)"><rect width="94" height="44" rx="6"/><text x="47" y="18">Fuel + rental</text><text x="47" y="35" class="big">$120 + $120</text></g>
+      <g class="ill-sign" transform="translate(240 92)"><rect x="-26" y="-10" width="52" height="18" rx="3"/><text x="0" y="3">LUNCH</text><path d="M0 8 L0 24"/></g>`,
+    job: `${planeSVG(14, 54, 1.05)}${person(142, 104, 'p1')}${person(160, 104, 'p2')}${person(178, 104, 'p3')}
+      <g class="ill-tag" transform="translate(200 30)"><rect width="96" height="48" rx="6"/><text x="48" y="19">Tour job offer</text><text x="48" y="38" class="big">$300 / day</text></g>`,
+    clouds: `<g class="ill-cloud"><ellipse cx="236" cy="66" rx="60" ry="22"/><ellipse cx="204" cy="54" rx="34" ry="20"/><ellipse cx="262" cy="50" rx="30" ry="18"/><rect x="176" y="66" width="120" height="44"/></g>
+      ${planeSVG(14, 46, 1.0)}<path d="M120 66 C 140 64, 160 62, 178 62" class="ill-arrow"/><path d="M172 57 L 180 62 L 172 67" class="ill-arrow"/>
+      <text x="236" y="98" class="ill-cap">destination</text>`,
+    business: `${planeSVG(14, 54, 1.05)}${person(160, 104, 'p1')}
+      <g class="ill-case" transform="translate(176 92)"><rect width="22" height="15" rx="2"/><path d="M7 0 V-4 H15 V0"/></g>
+      <g class="ill-tag" transform="translate(206 30)"><rect width="90" height="48" rx="6"/><text x="45" y="19">Client meeting</text><text x="45" y="38" class="big">Flying alone</text></g>`,
+  };
+  const scene = (k, label) => `<svg class="scene" viewBox="0 0 310 130" role="img" aria-label="${esc(label)}"><rect class="ill-sky" width="310" height="130" rx="10"/><path class="ill-ground" d="M0 120 H310"/>${SCENES[k]}</svg>`;
+
+  // ---------- SECTION 1 content ----------
+  const SRC = {
+    '61.113': ['14 CFR 61.113 — Private pilot privileges and limitations', 'https://www.law.cornell.edu/cfr/text/14/61.113'],
+    '61.3': ['14 CFR 61.3(e) — Instrument rating requirement', 'https://www.law.cornell.edu/cfr/text/14/61.3'],
+    '61.89': ['14 CFR 61.89 — Student pilot limitations', 'https://www.law.cornell.edu/cfr/text/14/61.89'],
+    '61.105': ['14 CFR 61.105 — Private pilot aeronautical knowledge', 'https://www.ecfr.gov/current/title-14/part-61/section-61.105'],
+    '61.35': ['14 CFR 61.35 — Knowledge test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.35'],
+    '61.39': ['14 CFR 61.39 — Practical test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.39'],
+    '61.23': ['14 CFR 61.23 — Medical certificates', 'https://www.law.cornell.edu/cfr/text/14/61.23'],
+    '61.83': ['14 CFR 61.83 — Student pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.83'],
+    '61.87': ['14 CFR 61.87 — Solo requirements for student pilots', 'https://www.law.cornell.edu/cfr/text/14/61.87'],
+    '61.93': ['14 CFR 61.93 — Solo cross-country requirements', 'https://www.law.cornell.edu/cfr/text/14/61.93'],
+    '61.103': ['14 CFR 61.103 — Private pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.103'],
+    '61.109': ['14 CFR 61.109 — Aeronautical experience', 'https://www.law.cornell.edu/cfr/text/14/61.109'],
+    'matrix': ['FAA Airman Knowledge Testing Matrix (PAR: 60 questions, 2.0 hours, 70%, age 15)', 'https://www.faa.gov/training_testing/testing/testing_matrix'],
+    'acs': ['Private Pilot Airplane ACS, FAA-S-ACS-6C (effective May 31, 2024), Appendix 1', 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf'],
+    'phak1': ['Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Ch. 1, pp. 1-16 to 1-24', 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak'],
+  };
+  const cite = (...ids) => ids.map(id => `<a href="${SRC[id][1]}" rel="noopener" target="_blank">${esc(id.match(/^\d/) ? '14 CFR ' + id : SRC[id][0].split(' (')[0].split(',')[0])}</a>`).join(' · ');
+
+  const SCENARIOS = [
+    { id: 'lunch', scene: 'lunch', title: 'Lunch two towns over', label: 'A small airplane, two friends, and a receipt split in half',
+      text: 'On a clear Saturday you fly a friend 60 miles for lunch. Fuel and the plane rental cost $240, and you each pay $120.',
+      answer: 'yes', short: 'Fly friends and split costs evenly',
+      why: 'Private pilots can carry passengers and share the flight’s costs, as long as the pilot pays at least an equal share.',
+      more: 'The shareable costs are only fuel, oil, airport fees, and rental fees. With two people aboard, the pilot pays at least half. FAA legal interpretations also expect the pilot to have their own reason for the trip, so you can’t offer rides to strangers and split the bill.',
+      src: ['61.113'] },
+    { id: 'job', scene: 'job', title: 'A paid tour job', label: 'A small airplane, three tourists, and a job offer of 300 dollars a day',
+      text: 'A sightseeing company offers you $300 a day to fly tourists along the coast.',
+      answer: 'no', short: 'Get paid to carry passengers',
+      why: 'A private pilot can’t be paid to carry passengers or cargo. That takes at least a commercial pilot certificate.',
+      more: 'The rule bans acting as pilot in command of an aircraft carrying passengers or property for compensation or hire, and acting as pilot in command for pay in general, apart from a few narrow exceptions.',
+      src: ['61.113'] },
+    { id: 'clouds', scene: 'clouds', title: 'Straight through the clouds', label: 'A small airplane heading into a bank of cloud that covers the destination',
+      text: 'Low clouds cover your destination. You plan to fly into them and steer using the instruments.',
+      answer: 'no', short: 'Fly into clouds',
+      why: 'Flying in clouds needs an instrument rating. A private pilot certificate on its own is for flying while you can see outside.',
+      more: 'To act as pilot in command under instrument flight rules, or in weather below the visual flight minimums, a pilot must hold an instrument rating. Many pilots add one after the private certificate.',
+      src: ['61.3'] },
+    { id: 'business', scene: 'business', title: 'Flying yourself to a meeting', label: 'A small airplane and one person with a briefcase',
+      text: 'You’re an architect. You fly yourself, alone, to meet a client in another city. Your employer pays your normal salary.',
+      answer: 'yes', short: 'Fly yourself for your own job',
+      why: 'The flight is only incidental to your job, and you aren’t carrying paying passengers or cargo.',
+      more: 'The FAA reads “incidental” narrowly. If flying is the job itself, such as flying the boss around or delivering the company’s goods, it isn’t incidental.',
+      src: ['61.113'] },
+  ];
+
+  // The two tracks. "need" = must come first (rule). "after" = usually comes after (typical order, not a rule).
+  const MILESTONES = [
+    { id: 'gs', lane: 'g', row: 1, title: 'Start ground school', short: 'Ground school',
+      what: 'Study what the FAA lists for private pilots: rules, weather, airspace, navigation, how the airplane works, and more.',
+      why: 'You use this knowledge on every flight, and it’s what the knowledge test checks.',
+      where: 'An online or home-study course, a classroom, or lessons with an instructor.',
+      helps: 'yes', helpText: 'This website is a ground school. Its 11 sections cover this.',
+      note: 'Start before your first flight, alongside flying, or after. Many students do both at once.', src: ['61.105'] },
+    { id: 'end', lane: 'g', row: 3, title: 'Get a test endorsement', short: 'Test endorsement', need: ['gs'],
+      what: 'An authorized instructor signs that you’ve completed the ground training or home-study course and are ready for the test.',
+      why: 'You can’t take the knowledge test without it.',
+      where: 'From an instructor who checks your study.',
+      helps: 'part', helpText: 'This website prepares you, but it can’t sign the endorsement. An instructor does.', src: ['61.35'] },
+    { id: 'kt', lane: 'g', row: 4, title: 'Pass the knowledge test', short: 'Knowledge test', need: ['end'],
+      what: '60 multiple-choice questions on a computer, 2 hours, 70% to pass. You must be at least 15.',
+      why: 'You must pass it before the practical test. The pass counts for 24 calendar months.',
+      where: 'An FAA-authorized testing center.',
+      helps: 'yes', helpText: 'This is the test this website prepares you for.',
+      note: 'Take it whenever you’re ready, before or after solo, as long as it’s before the checkride.', src: ['matrix', '61.39'] },
+    { id: 'disc', lane: 'f', row: 1, title: 'Discovery flight (optional)', short: 'Discovery flight',
+      what: 'A first flight with an instructor. You’ll usually get to handle the controls.',
+      why: 'A low-cost way to find out if you enjoy it and to meet a school.',
+      where: 'A flight school at a local airport.',
+      helps: 'part', helpText: 'Explore the Cessna lets you sit in a 3D cockpit beforehand.', src: ['phak1'] },
+    { id: 'lessons', lane: 'f', row: 2, title: 'Flight lessons with an instructor', short: 'Flight lessons', after: ['disc'],
+      what: 'You fly with a certificated flight instructor, who teaches each maneuver and logs your training.',
+      why: 'The certificate needs at least 40 hours of flight time, including 20 hours with an instructor. Most people need more than the minimum.',
+      where: 'A flight school or an independent instructor at an airport.',
+      helps: 'no', helpText: 'Flying skills are learned in the airplane. This website helps you arrive prepared.', src: ['61.109', 'phak1'] },
+    { id: 'med', lane: 'f', row: 3, title: 'Medical and student pilot certificate', short: 'Medical + student certificate',
+      what: 'An exam by an FAA Aviation Medical Examiner, and a student pilot certificate you apply for online with your instructor.',
+      why: 'You need both before you fly solo: at least a third-class medical, and a student certificate (age 16 for airplanes).',
+      where: 'An Aviation Medical Examiner’s office; the certificate application goes through the FAA’s IACRA website.',
+      helps: 'no', helpText: 'This happens outside ground school.',
+      note: 'Tip: many students get the medical early, so a problem doesn’t surprise them after hours of training.', src: ['61.23', '61.83', 'phak1'] },
+    { id: 'solo', lane: 'f', row: 4, title: 'First solo', short: 'First solo', need: ['lessons', 'med'],
+      what: 'You fly the airplane alone for the first time, usually a few laps around the airport while your instructor watches.',
+      why: 'It shows you can handle the airplane yourself. The certificate needs 10 hours of solo flight.',
+      where: 'Your training airport, after your instructor signs a solo endorsement.',
+      helps: 'part', helpText: 'Before solo, your instructor tests you on the rules, local airspace, and your airplane’s limits. Those topics are taught here.',
+      notNeeded: 'The FAA knowledge test isn’t required before solo. Your instructor gives you a separate pre-solo written test.', src: ['61.87'] },
+    { id: 'xc', lane: 'f', row: 5, title: 'Cross-country and night training', short: 'Cross-country + night', after: ['solo'],
+      what: 'Flights to other airports, flights after dark, and practice flying by instruments alone.',
+      why: 'Required: 3 hours of cross-country training, 3 hours at night, 3 hours by instruments, and 5 hours of solo cross-country, including one 150-nautical-mile trip.',
+      where: 'With your instructor; solo cross-countries need extra endorsements.',
+      helps: 'part', helpText: 'The weather, navigation, and flight-planning sections prepare you to plan these trips.', src: ['61.109', '61.93'] },
+    { id: 'prep', lane: 'f', row: 6, title: 'Checkride preparation', short: 'Checkride prep', after: ['xc'],
+      what: 'Practice flights to the checkride standard.',
+      why: 'You need 3 hours of training for the test within the 2 calendar months before it.',
+      where: 'With your instructor.',
+      helps: 'no', helpText: 'This is flying practice.', src: ['61.109'] },
+    { id: 'pt', lane: 'both', row: 7, title: 'Practical test (the checkride)', short: 'Practical test', need: ['kt', 'prep'],
+      what: 'An FAA examiner tests you in two parts: a discussion on the ground, then a flight in the airplane.',
+      why: 'Passing it earns the private pilot certificate.',
+      where: 'With a designated pilot examiner or FAA inspector, at an airport, in the airplane you trained in.',
+      helps: 'part', helpText: 'The ground discussion uses the same knowledge you study here. The flight is up to you and your instructor.',
+      also: 'Also required first: at least 40 hours with all the required training, instructor endorsements, and age 17.', src: ['61.39', '61.103', 'acs'] },
+    { id: 'cert', lane: 'both', row: 8, title: 'Private pilot certificate', short: 'Certificate', need: ['pt'],
+      what: 'The examiner issues a temporary certificate when you pass. The permanent card comes by mail.',
+      why: 'You can now fly with passengers within private pilot privileges.',
+      where: 'Right after the checkride.',
+      helps: 'no', helpText: 'That one’s all yours.', src: ['61.113'] },
+  ];
+  const M = Object.fromEntries(MILESTONES.map(m => [m.id, m]));
+  const TF = [
+    { id: 'tf1', text: 'You must pass the FAA knowledge test before you can fly solo.', answer: false, show: 'solo',
+      why: 'False. Before solo you pass your instructor’s pre-solo test. The FAA knowledge test only has to come before the checkride.' },
+    { id: 'tf2', text: 'You can study ground school and take flight lessons at the same time.', answer: true, show: 'gs',
+      why: 'True. The two tracks run side by side. They only have to meet at the practical test.' },
+    { id: 'tf3', text: 'You can take the checkride before passing the knowledge test.', answer: false, show: 'pt',
+      why: 'False. The knowledge test must be passed first, within the 24 calendar months before the checkride.' },
+  ];
+
+  const CARDS = [
+    { id: 'c1', text: 'Pick the right answer to a multiple-choice question about a weather report.', answer: 'kt', why: 'Multiple-choice questions on a computer are the knowledge test.' },
+    { id: 'c2', text: 'Explain to the examiner why you’d delay a flight because of the forecast.', answer: 'ground', why: 'Explaining your decisions to an examiner is the ground part of the practical test.' },
+    { id: 'c3', text: 'Fly a steep turn while holding your altitude.', answer: 'air', why: 'Maneuvers are flown with the examiner in the airplane: the flight part of the practical test.' },
+    { id: 'c4', text: 'Use a chart printed in the FAA’s test booklet to choose the right airspace altitude.', answer: 'kt', why: 'The knowledge test hands you figures from the FAA’s testing supplement and asks about them.' },
+    { id: 'c5', text: 'Show the examiner the airplane’s paperwork and explain whether it’s legal to fly.', answer: 'ground', why: 'The examiner checks that you can apply the rules to a real airplane, on the ground, before the flight.' },
+    { id: 'c6', text: 'Land on a short runway, touching down near a spot you picked.', answer: 'air', why: 'Takeoffs and landings are demonstrated in the airplane during the practical test.' },
+  ];
+  const BIN = { kt: 'Knowledge test', ground: 'Practical test · on the ground', air: 'Practical test · in the airplane' };
+
+  const CHECK = [
+    { id: 'k1', prompt: 'A friend offers to pay for all of the fuel if you fly them to the beach. Can you accept as a private pilot?',
+      choices: { a: 'Yes. Fuel is a cost, not pay.', b: 'No. The pilot must pay at least an equal share of the costs.', c: 'Yes, as long as the friend is also a pilot.' },
+      answer: 'b', why: { a: 'Having your share paid is still compensation. The pilot has to pay at least an equal (pro rata) share.', b: 'Right. Costs can be shared, but the pilot can’t pay less than their equal share.', c: 'Being a pilot doesn’t change who pays. The pilot in command still pays at least an equal share.' },
+      revisit: { part: 0, item: 'lunch', label: 'the lunch scenario' } },
+    { id: 'k2', prompt: 'A bakery wants to pay you to fly its cakes to customers in nearby towns. Can you take the job with a private pilot certificate?',
+      choices: { a: 'Yes. Cakes aren’t passengers.', b: 'Yes, if you only fly in daylight.', c: 'No. Being paid to carry property needs at least a commercial certificate.' },
+      answer: 'c', why: { a: 'The rule covers property too: a private pilot can’t carry passengers or property for pay.', b: 'Daylight has nothing to do with it. Being paid to carry cargo is the problem.', c: 'Right. Carrying passengers or property for pay isn’t a private pilot privilege.' },
+      revisit: { part: 0, item: 'job', label: 'the paid tour job' } },
+    { id: 'k3', prompt: 'Before your first solo, which test must you pass?',
+      choices: { a: 'The FAA knowledge test at a testing center', b: 'Your instructor’s pre-solo written test', c: 'The practical test with an examiner' },
+      answer: 'b', why: { a: 'The FAA knowledge test only has to come before the checkride. Many students take it after solo.', b: 'Right. Your instructor tests you on the rules, local airspace, and your airplane before signing you off to solo.', c: 'The practical test comes at the very end, after solo and much more training.' },
+      revisit: { part: 1, item: 'solo', label: 'First solo on the path' } },
+    { id: 'k4', prompt: 'Where do you take the FAA knowledge test?',
+      choices: { a: 'At an FAA-authorized testing center, on a computer', b: 'In the airplane, with an examiner', c: 'Online at home, whenever you like' },
+      answer: 'a', why: { a: 'Right. You go to a testing center with your endorsement and ID.', b: 'That’s the practical test. The knowledge test is multiple choice on a computer.', c: 'Practice tests can be taken at home, but the real one is taken at an authorized testing center.' },
+      revisit: { part: 1, item: 'kt', label: 'the knowledge test on the path' } },
+    { id: 'k5', prompt: 'On checkride day the examiner asks how you’d handle a rough-running engine. Later, in the air, you fly a simulated engine failure. Which is true?',
+      choices: { a: 'The question is part of the knowledge test; the flying is the practical test.', b: 'Both are part of the practical test: one on the ground, one in the air.', c: 'Only the flying counts; the questions are informal.' },
+      answer: 'b', why: { a: 'The knowledge test is a separate computer test taken earlier. Everything on checkride day is the practical test.', b: 'Right. The checkride is a ground discussion plus a flight, and both count.', c: 'The discussion is graded too. The examiner must test knowledge and risk management, not just flying.' },
+      revisit: { part: 2, item: null, label: 'the sorting activity' } },
+  ];
+
+  const WORDS = [
+    { id: 'w1', prompt: 'Here’s what a private pilot can do…', model: 'Fly an airplane for fun, travel, or their own business, take friends or family along, and split the costs evenly. They can’t be paid to carry people or things, and they need an instrument rating to fly in clouds.' },
+    { id: 'w2', prompt: 'Here’s what I’m studying for on this website…', model: 'The ground-school knowledge (rules, weather, airspace, navigation, how the airplane works) for the FAA knowledge test, a 60-question computer test I must pass before the checkride. The same knowledge comes up in the checkride discussion.' },
+    { id: 'w3', prompt: 'Here’s what I’ll learn at flight school…', model: 'How to fly the airplane with an instructor: maneuvers, takeoffs and landings, my first solo, cross-country and night flights, and preparing for the checkride flight with an examiner.' },
+  ];
+
+  const PARTS = [
+    { q: 'What could I do as a private pilot?', short: 'What could I do?' },
+    { q: 'How does someone become a pilot?', short: 'How do people become pilots?' },
+    { q: 'What’s the difference between the written exam and the checkride?', short: 'Written test or checkride?' },
+    { q: 'Quick check', short: 'Quick check' },
+  ];
+
+  // ---------- SECTION 1 view ----------
+  let $root = null, revisitFrom = null;
+  function renderSection($main, n, sub) {
+    if (n !== 1) {
+      const s = SECTIONS.find(x => x.n === n);
+      $main.innerHTML = `<section class="page"><h1>${s ? esc(s.title) : 'Not found'}</h1><p>${s ? 'This section is coming next. We’re building the course one section at a time.' : 'There’s no section with that number.'}</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`;
+      return;
+    }
+    const st = s1();
+    if (sub != null && !isNaN(sub)) st.part = Math.max(0, Math.min(3, sub - 1));
+    $main.innerHTML = `<div class="s1">
+      <header class="s1-head">
+        <div class="crumbs"><a href="#/">Course</a> / Section 1</div>
+        <h1>Becoming a private pilot</h1>
+        <nav class="parts" aria-label="Parts of this section"><ol id="parts"></ol></nav>
+      </header>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <details class="sources-panel"><summary>Sources</summary>
+        <p>Checked against FAA sources on December 2, 2026. Rules change; your instructor and the FAA’s own publications have the final word.</p>
+        <ul>${Object.values(SRC).map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul>
+      </details>
+    </div>`;
+    $root = $main;
+    drawParts(); showPart(st.part, { initial: true });
+  }
+
+  function drawParts() {
+    const st = s1(), pr = s1Progress();
+    document.getElementById('parts').innerHTML = PARTS.map((p, i) => `<li><button type="button" data-part="${i}" ${i === st.part ? 'aria-current="step"' : ''} class="${pr.parts[i] ? 'done' : ''}"><i aria-hidden="true">${pr.parts[i] ? '✓' : i + 1}</i><span>${esc(p.short)}</span></button></li>`).join('');
+    document.querySelectorAll('#parts [data-part]').forEach(b => b.addEventListener('click', () => { revisitFrom = null; showPart(Number(b.dataset.part)); }));
+  }
+
+  function showPart(i, { initial = false, focusItem = null } = {}) {
+    const st = s1(), dir = i >= st.part ? 1 : -1;
+    st.part = i; save();
+    if (!initial && location.hash !== `#/course/1/${i + 1}`) history.replaceState(null, '', `#/course/1/${i + 1}`);
+    drawParts();
+    const stage = document.getElementById('stage');
+    stage.innerHTML = '';
+    const view = [partScenarios, partPath, partSort, partCheck][i](focusItem);
+    stage.appendChild(view);
+    if (revisitFrom && i !== 3) {
+      stage.prepend(h(`<div class="back-bar">You’re revisiting this for ${esc(revisitFrom.label)}. <button class="btn small" type="button" id="back-check">Back to the quick check</button></div>`));
+      document.getElementById('back-check').addEventListener('click', () => { const k = revisitFrom.q; revisitFrom = null; showPart(3, { focusItem: k }); });
+    }
+    animate(stage, [{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }]);
+    if (!initial) { stage.querySelector('h2')?.setAttribute('tabindex', '-1'); stage.querySelector('h2')?.focus({ preventScroll: true }); document.querySelector('.s1-head').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
+  }
+  const nextPartBtn = (i, text) => `<div class="part-next"><button class="btn" type="button" data-go="${i}">${esc(text)}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div>`;
+  const wireNext = (el) => el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showPart(Number(b.dataset.go))));
+  const srcLine = (ids) => `<p class="src-line">Rule: ${cite(...ids)}</p>`;
+
+  // ----- Part 1: scenarios, one decision at a time -----
+  function partScenarios(focusItem) {
+    const st = s1();
+    const el = h(`<section class="part p1"><h2>${esc(PARTS[0].q)}</h2><p class="part-sub">Predict whether each situation fits a private pilot certificate.</p><div id="scen"></div><div id="scen-sum"></div></section>`);
+    const box = el.querySelector('#scen');
+    let idx = focusItem ? SCENARIOS.findIndex(s => s.id === focusItem) : st.scenAt;
+    if (idx < 0 || idx >= SCENARIOS.length) idx = SCENARIOS.findIndex(s => !st.scen[s.id]);
+    function draw(k, animateIn) {
+      const s = SCENARIOS[k], pick = st.scen[s.id];
+      st.scenAt = k; save();
+      const dots = SCENARIOS.map((x, j) => `<button type="button" class="dot ${st.scen[x.id] ? (st.scen[x.id] === x.answer ? 'right' : 'wrong') : ''} ${j === k ? 'cur' : ''}" data-k="${j}" aria-label="Situation ${j + 1}: ${esc(x.title)}${st.scen[x.id] ? ' (answered)' : ''}"></button>`).join('');
+      const card = h(`<div class="scard">
+        <div class="scard-top"><span class="count">Situation ${k + 1} of ${SCENARIOS.length}</span><span class="dots">${dots}</span></div>
+        ${scene(s.scene, s.label)}
+        <h3>${esc(s.title)}</h3><p class="stext">${esc(s.text)}</p>
+        <p class="ask">Can a private pilot do this?</p>
+        <div class="choice2" role="group" aria-label="Your prediction">
+          <button type="button" class="pick" data-v="yes" ${pick ? 'disabled' : ''}>Yes, allowed</button>
+          <button type="button" class="pick" data-v="no" ${pick ? 'disabled' : ''}>No, not allowed</button>
+        </div>
+        <div class="reveal" id="reveal"></div>
+      </div>`);
+      box.innerHTML = ''; box.appendChild(card);
+      card.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => draw(Number(d.dataset.k), true)));
+      card.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => { st.scen[s.id] = b.dataset.v; save(); showReveal(card, s, true); drawParts(); summary(); }));
+      if (pick) showReveal(card, s, false);
+      if (animateIn) animate(card, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }]);
+    }
+    function showReveal(card, s, fresh) {
+      const pick = st.scen[s.id], right = pick === s.answer;
+      card.querySelectorAll('.pick').forEach(b => { b.disabled = true; b.classList.toggle('chosen', b.dataset.v === pick); b.classList.toggle('correct', b.dataset.v === s.answer); });
+      const k = SCENARIOS.indexOf(s), nextK = SCENARIOS.findIndex(x => !st.scen[x.id]);
+      const r = card.querySelector('#reveal');
+      r.innerHTML = `<div class="verdict-box ${right ? 'ok' : 'no'}">
+        <p class="v"><span class="badge-ans ${s.answer}">${s.answer === 'yes' ? 'Allowed' : 'Not allowed'}</span>${right ? 'Your prediction was right.' : 'Your prediction was off. Worth remembering.'}</p>
+        <p class="why">${esc(s.why)}</p>
+        <details><summary>More detail</summary><p>${esc(s.more)}</p>${srcLine(s.src)}</details>
+      </div>
+      ${nextK >= 0 ? `<button class="btn small" type="button" id="next-s">Next situation</button>` : ''}`;
+      if (fresh) animate(r, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }]);
+      r.querySelector('#next-s')?.addEventListener('click', () => draw(nextK, true));
+      if (fresh) r.querySelector('.verdict-box').setAttribute('tabindex', '-1'), r.querySelector('.verdict-box').focus({ preventScroll: true });
+    }
+    function summary() {
+      const sum = el.querySelector('#scen-sum');
+      if (!SCENARIOS.every(s => st.scen[s.id])) { sum.innerHTML = ''; return; }
+      const col = (ans) => SCENARIOS.filter(s => s.answer === ans).map(s => `<li>${esc(s.short)}</li>`).join('');
+      sum.innerHTML = `<div class="sum">
+        <h3>What you found</h3>
+        <div class="sum-cols"><div class="can"><b>A private pilot can</b><ul>${col('yes')}<li>Fly at night after the required night training</li></ul></div>
+        <div class="cant"><b>Needs more than a private certificate</b><ul>${col('no')}</ul></div></div>
+        <p class="key">In one line: <strong>fly for yourself and your friends, share costs fairly, never for pay, and stay out of the clouds until you add an instrument rating.</strong></p>
+        <details><summary>And before the certificate?</summary><p>As a student pilot you can fly solo once your instructor signs you off, but you can’t carry any passengers.</p>${srcLine(['61.89'])}</details>
+      </div>${nextPartBtn(1, 'Next: How does someone become a pilot?')}`;
+      wireNext(sum);
+      animate(sum.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    }
+    draw(idx, false); summary();
+    return el;
+  }
+
+  // ----- Part 2: the two-track path -----
+  function partPath(focusItem) {
+    const st = s1();
+    const el = h(`<section class="part p2"><h2>${esc(PARTS[1].q)}</h2>
+      <p class="part-sub">Two tracks run side by side and meet at the checkride. Select any milestone.</p>
+      <div class="legend"><span class="lg g">Ground study</span><span class="lg f">Flight training</span><span class="lg web">This website helps</span></div>
+      <div class="path-wrap">
+        <div class="lanes" role="group" aria-label="Milestones">
+          <div class="lane-label g" aria-hidden="true">Ground study</div><div class="lane-label f" aria-hidden="true">Flight training</div>
+          <div class="lane-rail g" aria-hidden="true"></div><div class="lane-rail f" aria-hidden="true"></div>
+          <p class="lane-note">Study at your own pace. Take the test whenever you’re ready, as long as it’s before the checkride.</p>
+          ${MILESTONES.map(m => `<button type="button" class="ms ${m.lane} help-${m.helps}" data-id="${m.id}" style="grid-row:${m.row + 1};grid-column:${m.lane === 'g' ? '1' : m.lane === 'f' ? '2' : '1 / span 2'}" aria-pressed="false">
+            <span class="ms-dot" aria-hidden="true"></span><span class="ms-t">${esc(m.short)}</span>${m.helps === 'yes' ? '<span class="ms-web">This website</span>' : ''}</button>`).join('')}
+        </div>
+        <aside class="ms-panel" id="ms-panel" aria-live="polite"><p class="ms-empty">Select a milestone to see what happens, why it matters, and where it happens.</p></aside>
+      </div>
+      <div id="tf"></div></section>`);
+    const panel = el.querySelector('#ms-panel');
+    function select(id, scroll) {
+      const m = M[id];
+      if (!st.seen.includes(id)) { st.seen.push(id); save(); }
+      const needs = m.need || [], after = m.after || [];
+      const unlocks = MILESTONES.filter(x => (x.need || []).includes(id)).map(x => x.id);
+      el.querySelectorAll('.ms').forEach(b => {
+        const i = b.dataset.id;
+        b.setAttribute('aria-pressed', i === id ? 'true' : 'false');
+        b.classList.toggle('is-need', needs.includes(i)); b.classList.toggle('is-after', after.includes(i)); b.classList.toggle('is-unlock', unlocks.includes(i));
+        b.classList.toggle('seen', st.seen.includes(i));
+      });
+      const chips = (ids, cls) => ids.map(i => `<button type="button" class="chip ${cls}" data-jump="${i}">${esc(M[i].short)}</button>`).join(' ');
+      panel.innerHTML = `<button type="button" class="panel-close" aria-label="Close details">×</button>
+        <h3>${esc(m.title)}</h3>
+        <dl>
+          <dt>What happens</dt><dd>${esc(m.what)}</dd>
+          <dt>Why it matters</dt><dd>${esc(m.why)}</dd>
+          <dt>Where</dt><dd>${esc(m.where)}</dd>
+        </dl>
+        <p class="web-line help-${m.helps}"><b>${m.helps === 'yes' ? 'This website helps' : m.helps === 'part' ? 'This website helps partly' : 'Outside this website'}</b> ${esc(m.helpText)}</p>
+        ${needs.length ? `<p class="rel"><span class="rel-k need">Must come first</span> ${chips(needs, 'need')}</p>` : ''}
+        ${after.length ? `<p class="rel"><span class="rel-k after">Usually comes after</span> ${chips(after, 'after')}</p>` : ''}
+        ${m.notNeeded ? `<p class="rel not"><span class="rel-k">Not needed first</span> ${esc(m.notNeeded)}</p>` : ''}
+        ${m.also ? `<p class="rel">${esc(m.also)}</p>` : ''}
+        ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
+        ${srcLine(m.src)}`;
+      panel.classList.add('has');
+      panel.querySelector('.panel-close').addEventListener('click', () => { panel.classList.remove('has'); el.querySelector('.path-wrap').style.paddingBottom = ''; el.querySelector(`.ms[data-id="${id}"]`).focus(); });
+      panel.querySelectorAll('[data-jump]').forEach(c => c.addEventListener('click', () => { select(c.dataset.jump, false); el.querySelector(`.ms[data-id="${c.dataset.jump}"]`).focus({ preventScroll: true }); }));
+      animate(panel, [{ opacity: .3, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220 });
+      // On a phone the details slide up as a bottom sheet: leave room under the path and keep the chosen milestone above the sheet.
+      if (matchMedia('(max-width: 760px)').matches) {
+        const ph = panel.offsetHeight, wrap = el.querySelector('.path-wrap'), b = el.querySelector(`.ms[data-id="${id}"]`);
+        wrap.style.paddingBottom = ph + 'px';
+        const r = b.getBoundingClientRect(), limit = innerHeight - ph - 12;
+        if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit, behavior: reduced() ? 'auto' : 'smooth' });
+      }
+      drawTF(); drawParts();
+    }
+    el.querySelectorAll('.ms').forEach(b => { b.classList.toggle('seen', st.seen.includes(b.dataset.id)); b.addEventListener('click', () => select(b.dataset.id, true)); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('has') && matchMedia('(max-width: 760px)').matches) panel.querySelector('.panel-close').click(); });
+
+    function drawTF() {
+      const box = el.querySelector('#tf');
+      if (st.seen.length < 3) { box.innerHTML = `<p class="gate">Explore at least 3 milestones, then test your picture of the path. <span>${st.seen.length} of 3</span></p>`; return; }
+      if (box.dataset.ready) return refreshTF(box);
+      box.dataset.ready = '1';
+      box.innerHTML = `<div class="tfs"><h3>Test your picture</h3>${TF.map(t => `<div class="tf" data-id="${t.id}"><p>${esc(t.text)}</p>
+        <div class="choice2 small" role="group" aria-label="True or false"><button type="button" class="pick" data-v="true">True</button><button type="button" class="pick" data-v="false">False</button></div><div class="tf-fb"></div></div>`).join('')}</div><div id="p2next"></div>`;
+      box.querySelectorAll('.tf').forEach(div => div.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+        st.tf[div.dataset.id] = b.dataset.v === 'true'; save(); refreshTF(box, div.dataset.id); drawParts();
+      })));
+      refreshTF(box);
+      animate(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    }
+    function refreshTF(box, fresh) {
+      TF.forEach(t => {
+        const div = box.querySelector(`.tf[data-id="${t.id}"]`), v = st.tf[t.id];
+        if (v == null) return;
+        div.querySelectorAll('.pick').forEach(b => { b.disabled = true; b.classList.toggle('chosen', (b.dataset.v === 'true') === v); b.classList.toggle('correct', (b.dataset.v === 'true') === t.answer); });
+        const fb = div.querySelector('.tf-fb');
+        if (!fb.innerHTML) {
+          fb.innerHTML = `<p class="${v === t.answer ? 'ok' : 'no'}">${esc(t.why)} <button type="button" class="link-btn" data-show="${t.show}">Show on the path</button></p>`;
+          fb.querySelector('[data-show]').addEventListener('click', () => { select(t.show, false); const b = el.querySelector(`.ms[data-id="${t.show}"]`); b.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); });
+          if (fresh === t.id) animate(fb, [{ opacity: 0 }, { opacity: 1 }]);
+        }
+      });
+      const nx = box.querySelector('#p2next');
+      if (TF.every(t => st.tf[t.id] != null) && !nx.innerHTML) { nx.innerHTML = nextPartBtn(2, 'Next: Written exam or checkride?'); wireNext(nx); }
+    }
+    if (focusItem) setTimeout(() => select(focusItem, false)); else drawTF();
+    return el;
+  }
+
+  // ----- Part 3: sort examples into the two tests -----
+  function partSort() {
+    const st = s1();
+    const el = h(`<section class="part p3"><h2>${esc(PARTS[2].q)}</h2>
+      <p class="part-sub">Where does each example happen? Choose a test for each card.</p>
+      <div class="sort">
+        <div class="deck" id="deck" aria-live="polite"></div>
+        <div class="bins">
+          <div class="bin kt"><button type="button" class="bin-btn" data-bin="kt"><b>Knowledge test</b><small>Computer · testing center · multiple choice</small></button><ul class="bin-list" data-list="kt" aria-label="Sorted into the knowledge test"></ul></div>
+          <div class="bin pt"><button type="button" class="bin-btn" data-bin="pt"><b>Practical test</b><small>The checkride, with an examiner</small></button>
+            <div class="halves"><div class="half"><em>On the ground (discussion)</em><ul class="bin-list" data-list="ground" aria-label="Practical test, on the ground"></ul></div><div class="half"><em>In the airplane (flying)</em><ul class="bin-list" data-list="air" aria-label="Practical test, in the airplane"></ul></div></div></div>
+        </div>
+        <div class="sort-fb" id="sort-fb" aria-live="polite"></div>
+      </div><div id="p3sum"></div></section>`);
+    const deck = el.querySelector('#deck'), fb = el.querySelector('#sort-fb');
+    const placed = () => CARDS.filter(c => st.sorted[c.id]);
+    function fillBins() {
+      ['kt', 'ground', 'air'].forEach(k => {
+        el.querySelector(`[data-list="${k}"]`).innerHTML = placed().filter(c => c.answer === k).map(c => `<li class="${(st.sorted[c.id] === 'kt') === (c.answer === 'kt') ? 'ok' : 'moved'}">${esc(c.text)}</li>`).join('');
+      });
+    }
+    function current() { return CARDS.find(c => !st.sorted[c.id]); }
+    function drawCard() {
+      const c = current();
+      el.querySelectorAll('.bin-btn').forEach(b => { b.disabled = !c; });
+      if (!c) { deck.innerHTML = `<p class="deck-done">All ${CARDS.length} sorted.</p>`; summary(); return; }
+      deck.innerHTML = `<div class="sortcard" id="sortcard"><span class="count">Card ${placed().length + 1} of ${CARDS.length}</span><p>${esc(c.text)}</p></div>`;
+      animate(deck.firstElementChild, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 220 });
+    }
+    el.querySelectorAll('.bin-btn').forEach(b => b.addEventListener('click', () => {
+      const c = current(); if (!c) return;
+      const pick = b.dataset.bin, right = (pick === 'kt') === (c.answer === 'kt');
+      st.sorted[c.id] = pick; save();
+      // fly the card into the list where it belongs, so the student sees where it landed
+      const from = deck.firstElementChild?.getBoundingClientRect();
+      fillBins();
+      const li = Array.from(el.querySelectorAll(`[data-list="${c.answer}"] li`)).pop();
+      if (from && li && !reduced()) { const to = li.getBoundingClientRect(); li.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(1.1)`, opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+      fb.innerHTML = `<p class="${right ? 'ok' : 'no'}"><b>${right ? 'Right.' : `Not quite: it’s the ${c.answer === 'kt' ? 'knowledge test' : 'practical test'}.`}</b> ${esc(c.why)} <span class="where">→ ${esc(BIN[c.answer])}</span></p>`;
+      drawCard(); drawParts();
+      el.querySelector(current() ? '.bin-btn[data-bin="kt"]' : '#p3sum h3')?.focus?.({ preventScroll: true });
+    }));
+    function summary() {
+      const box = el.querySelector('#p3sum');
+      if (box.innerHTML) return;
+      box.innerHTML = `<div class="sum compare">
+        <h3 tabindex="-1">Two different tests</h3>
+        <div class="cmp">
+          <div><b>Knowledge test</b><span>“the written”</span><ul><li>60 multiple-choice questions on a computer</li><li>2 hours · 70% to pass · age 15+</li><li>At an FAA-authorized testing center</li><li>Needs an instructor’s endorsement</li></ul></div>
+          <div><b>Practical test</b><span>“the checkride”</span><ul><li><strong>Talk:</strong> a discussion with the examiner on the ground</li><li><strong>Fly:</strong> maneuvers, takeoffs, and landings in the airplane</li><li>Graded against the FAA’s Airman Certification Standards</li><li>Knowledge test passed first</li></ul></div>
+        </div>
+        <p class="key">The checkride isn’t only flying. <strong>It always includes both a discussion and a flight.</strong></p>
+        ${srcLine(['matrix', 'acs'])}
+      </div>${nextPartBtn(3, 'Next: Quick check')}`;
+      wireNext(box);
+      animate(box.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    }
+    fillBins(); drawCard();
+    if (!current()) summary();
+    return el;
+  }
+
+  // ----- Part 4: quick check with fresh examples, then "say it in your own words" -----
+  function partCheck(focusItem) {
+    const st = s1();
+    const el = h(`<section class="part p4"><h2>Quick check</h2><p class="part-sub">Five new examples. A missed question links straight back to the idea it tests.</p><div id="qbox"></div><div id="words"></div></section>`);
+    const qbox = el.querySelector('#qbox');
+    let at = CHECK.findIndex(q => !st.check[q.id]);
+    function draw(k) {
+      if (k < 0) return finish();
+      const q = CHECK[k], pick = st.check[q.id];
+      const card = h(`<div class="qcard"><div class="scard-top"><span class="count">Question ${k + 1} of ${CHECK.length}</span><span class="dots">${CHECK.map((x, j) => `<span class="dot ${st.check[x.id] ? (st.check[x.id] === x.answer ? 'right' : 'wrong') : ''} ${j === k ? 'cur' : ''}"></span>`).join('')}</span></div>
+        <fieldset><legend>${esc(q.prompt)}</legend>
+        <div class="qopts">${Object.entries(q.choices).map(([L, t]) => `<button type="button" class="qopt" data-v="${L}" ${pick ? 'disabled' : ''}><span class="letter">${L.toUpperCase()}</span><span>${esc(t)}</span></button>`).join('')}</div></fieldset>
+        <div class="qfb"></div></div>`);
+      qbox.innerHTML = ''; qbox.appendChild(card);
+      card.querySelectorAll('.qopt').forEach(b => b.addEventListener('click', () => { st.check[q.id] = b.dataset.v; save(); result(card, q, true); drawParts(); }));
+      if (pick) result(card, q, false);
+      animate(card, [{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }]);
+    }
+    function result(card, q, fresh) {
+      const pick = st.check[q.id], right = pick === q.answer, k = CHECK.indexOf(q);
+      card.querySelectorAll('.qopt').forEach(b => { b.disabled = true; b.classList.toggle('chosen', b.dataset.v === pick); b.classList.toggle('correct', b.dataset.v === q.answer); });
+      const nextK = CHECK.findIndex(x => !st.check[x.id]);
+      const f = card.querySelector('.qfb');
+      f.innerHTML = `<div class="verdict-box ${right ? 'ok' : 'no'}"><p class="v">${right ? 'Correct.' : 'Not quite.'}</p><p>${esc(right ? q.why[pick].replace(/^Right\.\s*/, '') : q.why[pick])}</p>${right ? '' : `<p><b>The answer is ${q.answer.toUpperCase()}.</b> ${esc(q.why[q.answer].replace(/^Right\.\s*/, ''))}</p>`}
+        <div class="btn-row">${right ? '' : `<button class="btn small ghost" type="button" data-revisit>Revisit ${esc(q.revisit.label)}</button>`}
+        ${nextK >= 0 ? `<button class="btn small" type="button" data-next>Next question</button>` : `<button class="btn small" type="button" data-finish>See your results</button>`}</div></div>`;
+      f.querySelector('[data-revisit]')?.addEventListener('click', () => { revisitFrom = { label: 'question ' + (k + 1), q: k }; showPart(q.revisit.part, { focusItem: q.revisit.item }); });
+      f.querySelector('[data-next]')?.addEventListener('click', () => draw(nextK));
+      f.querySelector('[data-finish]')?.addEventListener('click', finish);
+      if (fresh) { animate(f, [{ opacity: 0 }, { opacity: 1 }]); f.querySelector('.verdict-box').setAttribute('tabindex', '-1'); f.querySelector('.verdict-box').focus({ preventScroll: true }); }
+    }
+    function finish() {
+      const score = CHECK.filter(q => st.check[q.id] === q.answer).length;
+      const missed = CHECK.filter(q => st.check[q.id] !== q.answer);
+      qbox.innerHTML = `<div class="results"><p class="score"><b>${score} of ${CHECK.length}</b> on the first try.</p>
+        ${missed.length ? `<p>Worth another look:</p><ul class="missed">${missed.map(q => `<li><button type="button" class="link-btn" data-q="${q.id}">${esc(q.revisit.label)}</button></li>`).join('')}</ul>` : '<p>Every one right. Nicely done.</p>'}
+        <button type="button" class="link-btn" id="retake">Try the check again</button></div>`;
+      qbox.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { const q = CHECK.find(x => x.id === b.dataset.q); revisitFrom = { label: 'your results', q: 'results' }; showPart(q.revisit.part, { focusItem: q.revisit.item }); }));
+      qbox.querySelector('#retake').addEventListener('click', () => { st.check = {}; save(); drawParts(); el.querySelector('#words').innerHTML = ''; draw(0); });
+      words();
+    }
+    function words() {
+      const box = el.querySelector('#words');
+      box.innerHTML = `<div class="words"><h3>Say it in your own words</h3><p class="part-sub">Type or just say each one out loud, then compare.</p>
+        ${WORDS.map(w => `<div class="word"><label for="${w.id}">${esc(w.prompt)}</label><textarea id="${w.id}" rows="2">${esc(st.words[w.id] || '')}</textarea>
+          <details><summary>Compare with ours</summary><p>${esc(w.model)}</p></details></div>`).join('')}
+        <div class="done-panel"><h3>Section 1 complete</h3><p>Next up is <b>Pilot judgment and risk</b>. It opens once it’s been built and checked.</p>
+        <div class="btn-row"><a class="btn" href="#/">Back to the course</a><a class="btn ghost" href="walkaround/">Explore the Cessna</a></div></div></div>`;
+      box.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { st.words[t.id] = t.value; save(); }));
+      if (!st.done) { st.done = true; save(); drawParts(); }
+      animate(box.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    }
+    if (focusItem === 'results' || (focusItem == null && at < 0)) finish(); else draw(focusItem != null ? focusItem : at);
+    return el;
+  }
+
+  return { SECTIONS, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
+})();

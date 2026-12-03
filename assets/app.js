@@ -198,6 +198,12 @@
 
   function viewHome() {
     setNav('home');
+    window.AACourse.renderHome($main, storageNotice());
+    window.scrollTo(0, 0);
+  }
+
+  // The earlier lesson drafts (built from the vault) keep working, with their resume button and progress.
+  function draftsIntro() {
     const order = D.lessonOrder;
     const studied = order.filter(isStudied).length;
     const allConcepts = Object.keys(D.concepts);
@@ -205,40 +211,18 @@
     const due = dueConcepts().length;
     const last = S.last && D.lessons[S.last.lesson] && !isStudied(S.last.lesson) ? S.last : null;
     const nextId = order.find(id => !isStudied(id));
-    let primary;
-    if (last) {
-      const L = D.lessons[last.lesson];
-      primary = `<a class="btn" href="#/lesson/${last.lesson}">Resume ${esc(last.lesson)}: ${esc(L.title)}</a>`;
-    } else if (nextId) {
-      primary = `<a class="btn" href="#/lesson/${nextId}">${studied ? 'Start' : 'Start with'} ${nextId}: ${esc(D.lessons[nextId].title)}</a>`;
-    } else {
-      primary = `<a class="btn" href="#/review">Go to review</a>`;
-    }
+    let primary = '';
+    if (last) primary = `<a class="btn" href="#/lesson/${last.lesson}">Resume ${esc(last.lesson)}: ${esc(D.lessons[last.lesson].title)}</a>`;
+    else if (nextId) primary = `<a class="btn ghost" href="#/lesson/${nextId}">Open ${nextId}: ${esc(D.lessons[nextId].title)}</a>`;
     const reviewBtn = due ? `<a class="btn ghost" href="#/review">Review ${due} concept${due > 1 ? 's' : ''} due now</a>` : '';
-    $main.innerHTML = `${storageNotice()}<div class="home">
-      <section class="home-intro">
-        <h1>Private pilot ground school, built to stick.</h1>
-        <p class="lede">Short lessons built around real cockpit decisions. Every fact is checked against FAA sources, every question explains the trap, and reviews are timed so you still know it on checkride day.</p>
-        <div class="btn-row">${primary}${reviewBtn}<a class="btn ghost" href="walkaround/">Explore the plane in 3D</a></div>
-        <div class="stats">
-          <div class="stat"><b>${studied} of ${order.length}</b><span>lessons studied</span></div>
-          <div class="stat"><b>${demo} of ${allConcepts.length}</b><span>concepts demonstrated</span></div>
-          <div class="stat"><b>${due}</b><span>due for review</span></div>
-        </div>
-        <p class="stat-note"><strong>Studied</strong> means you finished the lesson. <strong>Demonstrated</strong> means you answered that concept correctly, and confidently, on a review at least a day later. Only the second one means you know it. <a href="#/method">Why it works this way</a></p>
-      </section>
-      <section aria-labelledby="route-h">
-        <div class="route-head"><h2 id="route-h">Phase 1 route: physics and performance</h2><a href="#/map">All 40 lessons</a></div>
-        ${routeList(order)}
-        <p class="route-phase">Phases 2–4 add 30 more lessons: systems, regulations, airspace, weather, navigation, and the checkride.</p>
-      </section>
-    </div>
-    <div class="reset"><button class="link-btn" type="button" id="reset">Erase my progress in this browser</button></div>`;
-    const r = document.getElementById('reset');
-    r.addEventListener('click', () => {
-      if (r.dataset.armed) { S = blank(); save(); render(); return; }
-      r.dataset.armed = '1'; r.textContent = 'Click again to erase everything. This can\'t be undone.';
-    });
+    return `<div class="drafts-intro">
+      <p class="notice drafts">These are the site’s first lessons, written before the new course layout. They’ll be reworked into the new sections (mostly <b>How airplanes fly</b> and <b>Weight, balance, and performance</b>). They still work, and your progress in them is kept. <a href="#/">Go to the new course</a></p>
+      <div class="btn-row">${primary}${reviewBtn}</div>
+      <div class="stats">
+        <div class="stat"><b>${studied} of ${order.length}</b><span>lessons studied</span></div>
+        <div class="stat"><b>${demo} of ${allConcepts.length}</b><span>concepts demonstrated</span></div>
+        <div class="stat"><b>${due}</b><span>due for review</span></div>
+      </div></div>`;
   }
 
   function viewLesson(id, targetSlug) {
@@ -458,11 +442,17 @@
     setNav('map');
     const phases = [1, 2, 3, 4].map(p => ({ p, ids: D.curriculum.filter(c => c.phase === p).map(c => c.id) }));
     const names = { 1: 'Physics and performance', 2: 'The airplane and the rules', 3: 'Airspace, airports, weather', 4: 'Navigation and the checkride' };
-    $main.innerHTML = `<section><h1>All lessons</h1>
-      <p class="prose" style="max-width:68ch">The full curriculum for the Private Pilot Airplane certificate: 40 lessons in four phases. Phase 1 is open now. Each later phase opens once the one before it has been tested and checked.</p>
+    $main.innerHTML = `${storageNotice()}<section><h1>Earlier lesson drafts</h1>${draftsIntro()}
+      <div class="reset"><button class="link-btn" type="button" id="reset">Erase my progress in this browser</button></div>
+      <h2>The original 40-lesson plan</h2>
       <div class="phases">${phases.map(({ p, ids }) => `<div class="phase ${p > 1 ? 'later' : ''}"><h2>Phase ${p}: ${names[p]}</h2><p>${p === 1 ? 'Open now' : 'Planned'} · lessons ${(p - 1) * 10 + 1}–${p * 10}</p>${routeList(ids, { showMeta: false })}</div>`).join('')}</div>
       <details class="page"><summary><strong>Full table: prerequisites and ACS codes</strong></summary><div class="prose">${D.pages.map}</div></details>
     </section>`;
+    const r = document.getElementById('reset');
+    r.addEventListener('click', () => {
+      if (r.dataset.armed) { S = blank(); save(); window.AACourse.reset(); render(); return; }
+      r.dataset.armed = '1'; r.textContent = 'Click again to erase everything, including the new course. This can\'t be undone.';
+    });
     window.scrollTo(0, 0);
   }
 
@@ -501,10 +491,11 @@
     updateBadge();
     switch (parts[0]) {
       case undefined: case '': return viewHome();
+      case 'course': setNav('home'); closeOutline(); return window.AACourse.renderSection($main, Number(parts[1]) || 1, parts[2] != null ? Number(parts[2]) : null);
       case 'lesson': return viewLesson(parts[1], parts[2]);
       case 'concept': return viewConcept(parts[1], query);
       case 'review': return viewReview();
-      case 'map': return viewMap();
+      case 'map': case 'drafts': return viewMap();
       case 'method': return viewPage('method', 'How it works');
       case 'milestones': return viewPage('milestones', 'Milestones');
       case 'sources': return viewSources(parts[1]);
@@ -513,6 +504,17 @@
         return viewMissing('That page doesn\'t exist.');
     }
   }
+
+  // ---------- course outline drawer ----------
+  const dlg = document.getElementById('outline-dlg');
+  function openOutline() {
+    document.getElementById('outline-body').innerHTML = window.AACourse.outlineHTML();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.outline a, .dlg-close')?.focus();
+  }
+  function closeOutline() { if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
+  document.getElementById('outline-btn').addEventListener('click', openOutline);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('.dlg-close') || e.target.closest('a')) closeOutline(); });
 
   // ---------- theme ----------
   function initTheme() {
@@ -536,8 +538,14 @@
 
   // ---------- boot ----------
   load(); initTheme();
+  // The course doesn't need the lesson data, so it renders right away (and still works if that data fails to load).
+  let early = null;
+  if (!location.hash.replace(/^#\/?/, '') || /^#\/course/.test(location.hash)) {
+    early = location.hash; const p = location.hash.split('/');
+    if (p[1] === 'course') window.AACourse.renderSection($main, Number(p[2]) || 1, p[3] != null ? Number(p[3]) : null); else window.AACourse.renderHome($main);
+  }
   fetch('data/curriculum.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => { D = data; window.__AA__ = { D, get S() { return S; } }; render(); })
-    .catch(() => { $main.innerHTML = '<section class="page"><h1>The lessons didn\'t load</h1><p>Check your connection and reload the page.</p></section>'; });
+    .then(data => { D = data; window.__AA__ = { D, get S() { return S; } }; if (early !== null && /^#\/course|^#?\/?$/.test(location.hash) && (location.hash === early || /^#\/course/.test(location.hash))) updateBadge(); else render(); })
+    .catch(() => { if (early !== null) return; $main.innerHTML = '<section class="page"><h1>The lessons didn\'t load</h1><p>Check your connection and reload the page.</p></section>'; });
   window.addEventListener('hashchange', () => { render(); });
 })();

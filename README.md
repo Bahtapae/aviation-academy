@@ -16,6 +16,24 @@ index.html + assets/     ← the static web app (GitHub Pages serves this folder
 
 The same `Ground School` folder lives in the Obsidian vault on the author's computer. Edit it there, copy it into `vault/`, then rebuild.
 
+## Site layout (December 2026 redesign)
+
+| Route | What it is |
+|---|---|
+| `#/` | Home: **Start here — Becoming a private pilot**, the 11-section path ahead, and Explore the Cessna |
+| `#/course/1` (`/1`–`/4` for each part) | Section 1, fully interactive. Content and sources live in `assets/course.js` |
+| Course outline button | Opens the 11-section outline from any page |
+| `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
+| `walkaround/` | The 3D Cessna simulator |
+
+### What the 3D simulator depends on (don't break these)
+
+- **`walkaround/index.html`**: one self-contained page (three.js and all simulator code bundled in). It's built from `walkaround/src/` by `walkaround/build.mjs --site .` and uses `walkaround/template.html`.
+- **Google Fonts (B612)**: the simulator's only outside request.
+- **Two links**: the site links to `walkaround/` from the top bar and home page, and the simulator links back to `../`.
+- **Nothing else is shared.** The simulator reads nothing from `assets/`, `data/` or the course code, and the course code never touches `walkaround/`.
+- **Regression test:** `node tests/simulator.cjs` checks free flight, the Fly-to moves, the door, getting in, slow motion, replay, getting out and the back link, starting from the home page link.
+
 ## Commands
 
 | Command | What it does |
@@ -25,6 +43,7 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `node scripts/build.mjs` | Validates, then writes `data/curriculum.json` |
 | `node scripts/verify-numbers.mjs` | Recomputes every number in worked examples and answer keys (density altitude, load factor, chart interpolation, margins) and checks the notes state them |
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
+| `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |
 
 ## Progress and privacy

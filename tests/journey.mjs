@@ -59,8 +59,10 @@ console.log('Journey 1: first lesson → wrong answer → concept → retry → 
 const page = await newPage();
 await page.goto(BASE + '#/');
 await page.evaluate(() => localStorage.clear()); await page.reload();
-const start = page.getByRole('link', { name: /Start with GS-01/ });
-ok(await start.isVisible(), 'home shows a clear start: "Start with GS-01"');
+ok(await page.getByRole('link', { name: /Start here.*Becoming a private pilot/s }).isVisible(), 'home leads with "Start here — Becoming a private pilot"');
+await page.goto(BASE + '#/drafts');
+const start = page.getByRole('link', { name: /Open GS-01/ });
+ok(await start.isVisible(), 'the earlier lesson drafts page still offers GS-01');
 await start.click();
 await page.waitForURL(/#\/lesson\/GS-01/);
 ok(await seen(page.locator('h1', { hasText: 'The path to your certificate' })), 'first lesson opens');
@@ -113,9 +115,9 @@ console.log('Journey 2: resume');
 await page.getByRole('link', { name: /Next lesson: ATM-01/ }).click();
 await page.locator('#continue button').click();
 await page.locator('#continue button').click();
-await page.goto(BASE + '#/');
+await page.goto(BASE + '#/drafts');
 const resume = page.getByRole('link', { name: /Resume ATM-01/ });
-ok(await seen(resume), 'home offers "Resume ATM-01" after leaving mid-lesson');
+ok(await seen(resume), 'the drafts page offers "Resume ATM-01" after leaving mid-lesson');
 await resume.click();
 ok(await seen(page.locator('.sec[data-kind="predict"]')), 'resume returns to the furthest section reached');
 
@@ -139,14 +141,14 @@ for (let guard = 0; guard < 12; guard++) {
 ok(sawReturn, 'a concept missed during review comes back later in the same session');
 ok(await page.locator('.review .prose').textContent().then(t => /relearned/.test(t)), 'session summary reports relearned concepts');
 await page.screenshot({ path: path.join(OUT, '05-review-done.png'), fullPage: false });
-await page.goto(BASE + '#/');
+await page.goto(BASE + '#/drafts');
 const demoTxt = await page.locator('.stat').nth(1).locator('b').textContent();
 ok(/^2 of 25$/.test(demoTxt.trim()), `confident correct answers a day later count as Demonstrated, the missed one does not (${demoTxt})`);
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 
 console.log('Journey 4: phone layout');
 const phone = await newPage({ width: 390, height: 844 });
-for (const route of ['#/', '#/lesson/PERF-01', '#/concept/density-altitude', '#/review', '#/map', '#/sources/PHAK-11', '#/method']) {
+for (const route of ['#/', '#/course/1', '#/course/1/2', '#/course/1/3', '#/course/1/4', '#/drafts', '#/lesson/PERF-01', '#/concept/density-altitude', '#/review', '#/map', '#/sources/PHAK-11', '#/method']) {
   await phone.goto(BASE + route); await phone.waitForTimeout(400);
   if (route.includes('lesson')) for (let i = 0; i < 4; i++) { const c = phone.locator('#continue button'); if (await c.isEnabled().catch(() => false)) await c.click(); }
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

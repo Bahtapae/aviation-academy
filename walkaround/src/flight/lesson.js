@@ -36,7 +36,7 @@ export function createLesson({ flight, lesson, el, figures = {}, onPause = () =>
     const q = c.q, last = c.t < 0 ? 'Continue' : 'Continue flight';
     el.innerHTML = `
       <p class="eyebrow">${PHASE_NAMES[c.phase]} checkpoint<span>The flight is paused</span></p>
-      <p class="cue">${esc(c.cue)}</p>${c.figure && figures[c.figure] ? `<div class="figure">${figures[c.figure]}</div>` : ''}
+      <p class="cue">${esc(c.cue)}</p>${c.figure && figures[c.figure] ? `<div class="figure">${figures[c.figure]}</div>` : ''}${q.figure ? `<div class="report"><b>${esc(q.figure.title)}</b><pre>${q.figure.lines.map(esc).join('\n')}</pre>${q.figure.note ? `<small>${esc(q.figure.note)}</small>` : ''}</div>` : ''}
       <h2 tabindex="-1" id="fq">${esc(q.stem)}</h2>
       <div class="choices" role="radiogroup" aria-labelledby="fq">${q.choices.map((ch) => `<label class="choice"><input type="radio" name="fpick" value="${ch.key}"><b>${ch.key}</b><span>${esc(ch.text)}</span></label>`).join('')}</div>
       <div class="result" id="fresult" role="status" hidden></div>

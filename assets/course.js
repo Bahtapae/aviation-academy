@@ -113,7 +113,7 @@ window.AACourse = (() => {
           <p class="ck-count" id="ck-count">${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far. Your progress is saved in this browser.` : 'Your progress is saved in this browser.'}</p>
           <a class="btn enter-btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
           <ul class="ck-notes"><li>Short sessions of 10, practice by topic, or review what you missed.</li><li>Drag, or use the arrow keys, to look around. Your seat stays put.</li><li><b>Exit cockpit</b> brings you back here.</li></ul>
-          <div class="ck-flight"><h3>Guided flight</h3><p>Fly one complete flight, from the walkaround on the ramp to the landing. The airplane flies itself. Your job is to watch, and to make one decision in each phase: preflight, taxi, takeoff, in flight, approach and landing. It takes about ten minutes.</p>
+          <div class="ck-flight"><h3>Guided flight</h3><p>Fly one complete flight, from the walkaround on the ramp to the landing. The airplane flies itself. Your job is to watch, and to answer the section’s 204 questions at the moments a pilot would face them: preflight, taxi, takeoff, in flight, approach and landing.</p>
           <a class="btn" href="flight/" id="start-flight">Start the guided flight</a></div>
         </div>
       </section>

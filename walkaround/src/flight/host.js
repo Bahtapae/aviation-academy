@@ -127,7 +127,10 @@ export function createHost({ flight, lesson, figures = {} }) {
   }
   function resumed(c) {
     document.body.classList.remove('held'); F.look = null; mark();
-    if (c.phase === 'preflight') { document.body.classList.remove('need-preflight'); app.refreshUI(); }
+    if (c.phase === 'preflight') {
+      if (runner.trigger(c.at)) return;   // more questions wait at this same spot: ask the next one
+      document.body.classList.remove('need-preflight'); app.refreshUI();
+    }
     refresh();
   }
   function finished(summary) {

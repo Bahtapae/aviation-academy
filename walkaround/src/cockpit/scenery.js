@@ -51,7 +51,8 @@ function fading(range, o = {}) {
   return m;
 }
 
-export function buildScenery(heightAGL) {
+// clearings: [x, y, radius] circles in land coordinates where nothing is built (airfields)
+export function buildScenery(heightAGL, { clearings = [] } = {}) {
   const group = new THREE.Group(); group.rotation.y = ROT; group.position.y = -heightAGL;
   const box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
   const cyl = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true).translate(0, 0.5, 0);
@@ -178,7 +179,8 @@ export function buildScenery(heightAGL) {
     if (last && Math.hypot(c[0] - last[0], c[1] - last[1]) < 300) return false; last = c.slice();
     for (const im of Object.values(mesh)) im.count = 0;
     const csx = Math.floor(c[0] / S), csy = Math.floor(c[1] / S), reach = Math.ceil(LIM.mark / S) + 1, keep = new Set();
-    const within = (it, lim) => Math.hypot(it[1] - c[0], it[2] - c[1]) <= lim;
+    const clear = (it) => { for (const k of clearings) if (Math.hypot(it[1] - k[0], it[2] - k[1]) < k[2]) return false; return true; };
+    const within = (it, lim) => Math.hypot(it[1] - c[0], it[2] - c[1]) <= lim && clear(it);
     for (let dx = -reach; dx <= reach; dx++) for (let dy = -reach; dy <= reach; dy++) {
       const sx = csx + dx, sy = csy + dy;
       const nx = Math.max(0, Math.abs(c[0] - (sx + 0.5) * S) - S / 2), ny = Math.max(0, Math.abs(c[1] - (sy + 0.5) * S) - S / 2), dn = Math.hypot(nx, ny);

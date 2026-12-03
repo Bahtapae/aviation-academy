@@ -18,14 +18,15 @@ const rect4 = (r) => `${v2(r[0], r[1])}, ${v2(r[2], r[3])}`;
 const sw = [-SUN_DIR.x / SUN_DIR.y, -SUN_DIR.z / SUN_DIR.y];
 export const SHADOW_DIR = [COS * sw[0] - SIN * sw[1], SIN * sw[0] + COS * sw[1]];
 
-export function buildGround(heightAGL, startOffset = [0, 0]) {
-  const uniforms = { uOff: { value: new THREE.Vector2(...startOffset) }, uSh: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) } };
+// clearings: up to four [x, z, radius] circles (world metres) kept as plain mown grass, for airfields
+export function buildGround(heightAGL, startOffset = [0, 0], { clearings = [] } = {}) {
+  const uniforms = { uClear: { value: Array.from({ length: 4 }, (_, i) => new THREE.Vector3(...(clearings[i] || [0, 0, 0]))) }, uOff: { value: new THREE.Vector2(...startOffset) }, uSh: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) } };
   const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vW; uniform vec2 uOff; uniform vec4 uSh[24]; uniform float uStorm; uniform vec3 uStormDir;
+      varying vec3 vW; uniform vec2 uOff; uniform vec3 uClear[4]; uniform vec4 uSh[24]; uniform float uStorm; uniform vec3 uStormDir;
       const vec2 SH = ${v2(...SHADOW_DIR.map((n) => +n.toFixed(4)))};
       float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -218,6 +219,11 @@ export function buildGround(heightAGL, startOffset = [0, 0]) {
         col = mix(col, vec3(0.78, 0.66, 0.24), line(gs.x, 0.1, fw) * hx * pavedX * (1.0 - hwy) * nearDetail);
         col = mix(col, vec3(0.78, 0.66, 0.24), line(gs.y, 0.1, fw) * hz * pavedZ * nearDetail);
 
+        // airfields: mown grass, with a soft, slightly ragged edge where the farmland begins
+        for (int i = 0; i < 4; i++) { vec3 c = uClear[i]; if (c.z <= 0.0) continue;
+          float m = 1.0 - smoothstep(c.z * 0.82, c.z, length(vW.xz - c.xy) + (vn(vW.xz / 90.0) - 0.5) * 120.0);
+          vec3 grass = vec3(0.37, 0.47, 0.25) * (0.86 + 0.16 * vn(vW.xz / 17.0) + 0.1 * vn(vW.xz / 3.1) + 0.14 * (vn(vW.xz / 0.55) - 0.5) * (1.0 - smoothstep(0.05, 0.6, fw)));
+          col = mix(col, grass, m); }
         // broad brightness variation so the far landscape doesn't look tiled; fine detail averages out with distance
         col *= 0.86 + 0.28 * vn(p / 4200.0);
         col = mix(col, vec3(0.47, 0.51, 0.32), smoothstep(30.0, 160.0, fw));
@@ -236,7 +242,7 @@ export function buildGround(heightAGL, startOffset = [0, 0]) {
         gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(fogColor, vec3(0.10, 0.12, 0.155), face * 0.95), fogFactor);
       #endif`);
   };
-  mat.customProgramCacheKey = () => 'land-v2';
+  mat.customProgramCacheKey = () => 'land-v3';
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(140000, 140000), mat);
   ground.rotation.x = -Math.PI / 2; ground.position.y = -heightAGL; ground.frustumCulled = false;
   return { mesh: ground, uniforms };

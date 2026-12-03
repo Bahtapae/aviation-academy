@@ -30,7 +30,11 @@ ui.stage.appendChild(renderer.domElement);
 const el = renderer.domElement; el.tabIndex = 0;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.02, 6000); camera.rotation.order = 'YXZ';
-const world = buildWorld(scene, renderer);
+// A page that embeds the walkaround (the guided flight) sets window.__WALK_HOST before this script runs. It can supply
+// its own surroundings, add render passes, hear when the student is seated, and drive the airplane's state.
+// Without a host, nothing below changes.
+const HOST = window.__WALK_HOST || null;
+const world = HOST?.world ? HOST.world(scene, renderer) : buildWorld(scene, renderer);
 const plane = buildPlane(scene.environment); scene.add(plane.group);
 const sounds = new Sounds();
 
@@ -44,7 +48,7 @@ sim.defineMode({ id: 'aerodynamics', systems: ['controls', 'electrical', 'aero']
 sim.setMode('explore');
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(2, 2, { samples: 4, type: THREE.HalfFloatType }));
-composer.addPass(new RenderPass(scene, camera));
+const renderPass = new RenderPass(scene, camera); HOST?.passes?.(composer, renderPass); composer.addPass(renderPass);
 const outline = new OutlinePass(new THREE.Vector2(2, 2), scene, camera);
 Object.assign(outline, { edgeStrength: 5, edgeGlow: 0.6, edgeThickness: 1.6, pulsePeriod: 0 }); outline.visibleEdgeColor.set('#FFB21E'); outline.hiddenEdgeColor.set('#000000');
 composer.addPass(outline); composer.addPass(new OutputPass());
@@ -125,7 +129,7 @@ function getIn() {
   const near = rig.pos.distanceTo(DOOR_OUT.pos) < 0.25;
   const keys = near ? [{ pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed: 0.55 }] : routeTo({ ...DOOR_OUT }, COCKPIT, 2.2);
   keys[keys.length - 1].speed = 0.55;
-  playPath([...keys, ...IN_KEYS], { kind: 'enter', onEnd: () => { rig.mode = 'seated'; rig.settle = 0; sounds.seat(); refreshUI(); toast('You are in the left seat at pilot eye height. Drag to look around, scroll to lean in.', 4800); } });
+  playPath([...keys, ...IN_KEYS], { kind: 'enter', onEnd: () => { rig.mode = 'seated'; rig.settle = 0; sounds.seat(); refreshUI(); if (HOST?.onSeated) HOST.onSeated(); else toast('You are in the left seat at pilot eye height. Drag to look around, scroll to lean in.', 4800); } });
 }
 function getOut(then) {
   if (move || !seated()) return;
@@ -436,7 +440,8 @@ function frame() {
   if (Math.abs(camera.fov - fovGoal) > 0.01) { camera.fov = lerp(camera.fov, fovGoal, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
   if (rig.land !== undefined && rig.land < 1) { rig.land = Math.min(1, rig.land + dt / 0.45); settle += Math.sin(Math.PI * rig.land) * -0.006 * (1 - rig.land); }
   applyCamera(settle);
-  sim.step(dt); applyState(plane, dt);
+  if (!HOST?.drive?.(S, dt, t)) sim.step(dt);
+  applyState(plane, dt);
   sounds.motor(S.flapsMoving);
   for (const it of items) { const o = it.obj; if (o.userData.bump > 0) { o.userData.bump = Math.max(0, o.userData.bump - dt * 6); o.scale.setScalar(1 + Math.sin(o.userData.bump * Math.PI) * 0.06); } }
   plane.beacon.material.emissiveIntensity = S.master ? (Math.sin(t * 6.3) > 0.8 ? 6 : 0.3) : 0.3;
@@ -444,6 +449,7 @@ function frame() {
   stepMarker(t); placeGetIn();
   if (pointer.dirty && !down) { hover(move ? null : pick(pointer.dirty.x, pointer.dirty.y)); pointer.dirty = null; }
   if (dragging || hovered) updateTip();
+  HOST?.beforeRender?.(dt, t);
   composer.render();
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
@@ -465,4 +471,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { THREE, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { THREE, scene, composer, sounds, toast, refreshUI, setHint, exploring, seated, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

@@ -1,0 +1,57 @@
+/* Guided flight: the walkaround page, plus a flight strip (phase and caption), the question card and the end card.
+   Same placard voice as the walkaround; magenta stays reserved for the one action. */
+#hint,#out,#replay,#slow,#ahead{display:none!important}
+body.need-preflight #getin,body.need-preflight #getin2{display:none!important}
+body.aboard #reset,body.aboard #spots,body.aboard #seatbar{display:none!important}
+#title{padding:10px 14px 10px;max-width:min(520px,calc(100vw - 32px))}
+#title h1{font-size:18px}
+#fsteps{list-style:none;display:flex;gap:4px;margin:8px 0 0;padding:0;flex-wrap:wrap}
+#fsteps li{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(24,35,43,.07);color:#5A666E}
+#fsteps li.now{background:var(--ink);color:var(--paper)}
+#fsteps li.past{background:rgba(29,95,168,.14);color:var(--blue)}
+#fbrief{left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 16px 11px;width:max-content;max-width:min(680px,calc(100vw - 32px));text-align:center;z-index:3}
+#fbrief b#fphase{display:block;font-size:12px;color:var(--blue);margin-bottom:1px}
+#fbrief #fcaption{font-size:14.5px;line-height:1.4}
+#fbrief #fcaption b{color:var(--mag)}
+#fbrief #fcaption:empty{display:none}
+body.aboard #fbrief{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body.held #fbrief,body.done #fbrief,body.done #flook{display:none}
+#flook{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;width:max-content;max-width:calc(100vw - 32px)}
+#fsample{position:fixed;left:0;top:0;z-index:4;font-size:14px;padding:9px 15px;border-radius:999px;background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 10px 24px -8px rgba(10,40,90,.7)}
+#fsample:hover{background:#174C87}
+#fsample::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#fsample.docked{left:50%;top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
+#fsample.docked::before{display:none}
+#fcard,#fend{position:fixed;z-index:7;right:max(16px,env(safe-area-inset-right,0px));top:calc(70px + env(safe-area-inset-top,0px));width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;padding:16px 18px 18px;background:rgba(246,248,244,.96)}
+#fcard .eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--blue);display:flex;justify-content:space-between;gap:10px}
+#fcard .eyebrow span{color:#5A666E;font-weight:400}
+#fcard .cue{margin:0 0 10px;padding:9px 11px;border-radius:8px;background:rgba(29,95,168,.09);font-size:13.5px;line-height:1.45}
+#fcard .figure{margin:0 0 10px;display:grid;place-items:center;background:#fff;border-radius:8px;border:1px solid rgba(24,35,43,.1)}
+#fcard .figure svg{width:200px;height:auto;font-family:inherit}
+#fcard h2,#fend h2{margin:0 0 10px;font-size:16.5px;line-height:1.35;outline:none}
+.choices{display:grid;gap:7px}
+.choice{display:grid;grid-template-columns:auto auto 1fr;gap:9px;align-items:start;padding:10px 11px;border:1px solid rgba(24,35,43,.2);border-radius:9px;background:#fff;font-size:14px;line-height:1.4;cursor:pointer}
+.choice:hover{border-color:var(--ink)}
+.choice input{margin:3px 0 0;accent-color:var(--blue)}
+.choice:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.choice.right{border-color:#1B7A43;background:#EDF7F0}
+.choice.wrong{border-color:#B3261E;background:#FBEEEC}
+.result{margin-top:12px;font-size:13.5px;line-height:1.5}
+.result p{margin:0 0 7px}
+.result .verdict{font-weight:700;font-size:14.5px}
+.result .verdict.ok{color:#1B7A43}.result .verdict.no{color:#B3261E}
+.result .refs{font-size:12.5px;color:#46525B}
+.result a{color:var(--blue)}
+.actions{margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.actions button,.actions .btn{font-size:14.5px;padding:11px 18px}
+button:disabled{opacity:.5;cursor:default}
+.src{margin:10px 0 0;font-size:11.5px;color:#6A757C}
+#fend .lede{margin:0 0 10px;font-size:14px}
+#fend ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#fend li{display:flex;justify-content:space-between;padding:8px 11px;border-radius:8px;background:#fff;border:1px solid rgba(24,35,43,.12);font-size:13.5px}
+#fend li.ok span{color:#1B7A43;font-weight:700}#fend li.no span{color:#B3261E;font-weight:700}
+.btn{display:inline-flex;align-items:center;font-weight:700;color:var(--ink);background:#fff;border:1px solid rgba(24,35,43,.2);border-radius:8px;text-decoration:none;min-height:40px}
+@media (max-width:760px){#quality,#fullscreen{display:none}#title h1{padding-right:96px}#fsteps{margin-top:10px}body:not(.aboard) #fbrief{bottom:calc(120px + env(safe-area-inset-bottom,0px))}#fsample.docked{bottom:calc(236px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:899px) and (orientation:portrait){#fcard,#fend{top:auto;right:0;left:0;bottom:0;width:auto;max-height:64vh;border-radius:14px 14px 0 0;padding:13px 15px calc(15px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:899px) and (orientation:landscape){#fcard,#fend{top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));width:min(380px,46vw);max-height:calc(100vh - 16px);padding:12px 14px 14px}body.held #tools,body.done #tools{display:none}}
+@media (max-width:899px){#fcard h2{font-size:15.5px;margin-bottom:8px}#fcard .cue{font-size:13px;padding:7px 10px;margin-bottom:8px}.choice{padding:8px 10px;font-size:13.5px}.choices{gap:6px}.actions{margin-top:9px}.actions button,.actions .btn{padding:9px 16px}.src{margin-top:7px}#flook button{padding:8px 9px;font-size:12px}#fsteps li{font-size:10.5px;padding:2px 6px}}

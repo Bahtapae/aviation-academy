@@ -9,12 +9,13 @@ export const ZENITH = new THREE.Color('#2C65B4');
 export const MID = new THREE.Color('#7FA9D8');
 export const SUN_DIR = new THREE.Vector3(0.42, 0.72, -0.55).normalize(); // high afternoon sun, ahead and to the left
 
-export function buildSky({ cirrus = true } = {}) {
+// gain brightens the whole sky, for pages that tone-map the finished picture (the sky is authored for display as is)
+export function buildSky({ cirrus = true, gain = 1 } = {}) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uHaze: { value: HAZE }, uMid: { value: MID }, uZen: { value: ZENITH }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) }, uCirrus: { value: cirrus ? 1 : 0 } },
+    uniforms: { uHaze: { value: HAZE }, uMid: { value: MID }, uZen: { value: ZENITH }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) }, uCirrus: { value: cirrus ? 1 : 0 }, uGain: { value: gain } },
     vertexShader: `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix * vec4(position, 1.0)).xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }`,
-    fragmentShader: `uniform vec3 uHaze, uMid, uZen, uSun, uStormDir; uniform float uStorm, uCirrus; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uHaze, uMid, uZen, uSun, uStormDir; uniform float uStorm, uCirrus, uGain; varying vec3 vDir;
       float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -41,7 +42,7 @@ export function buildSky({ cirrus = true } = {}) {
           float low = 1.0 - smoothstep(0.02, 0.6, y);
           c = mix(c, mix(vec3(0.10, 0.12, 0.155), vec3(0.20, 0.25, 0.33), smoothstep(0.0, 0.45, y)), uStorm * face * (0.35 + 0.6 * low));
         }
-        gl_FragColor = vec4(c, 1.0);
+        gl_FragColor = vec4(c * uGain, 1.0);
         #include <colorspace_fragment>
       }`,
   });

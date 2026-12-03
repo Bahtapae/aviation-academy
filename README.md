@@ -25,7 +25,7 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | Course outline button | Opens the 11-section outline from any page |
 | `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
 | `walkaround/` | The 3D Cessna simulator (Explore the Cessna) |
-| `#/course/2` → `cockpit/` | Section 2's setting: Enter cockpit fades straight into the left seat in cruise |
+| `#/course/2` → `cockpit/` | Section 2, Pilot judgment and risk: Enter cockpit fades into the left seat in cruise, with the question bank in a side panel (bottom sheet on phones) |
 
 ### The Section 2 cockpit (`cockpit/`)
 
@@ -34,6 +34,15 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 - Its renderer, camera, look controls, sky, ground, clouds and sound are its own. Building or changing it never rewrites `walkaround/index.html`.
 - The airplane never moves. The farmland (procedural, `ground.js`) and the clouds (`clouds.js`) slide backward at 110 knots, about 2,000 ft below and around it.
 - **Test:** `node tests/cockpit.cjs` enters from Section 2, looks left at the wing for 30 s of scene time, checks that the seat and the wing stay put on screen while the ground and clouds move, then exits back to Section 2.
+
+### The Pilot Judgment and Risk question bank
+
+- **Data:** `walkaround/src/cockpit/bank/`. `official.js` holds the FAA sample questions word for word, with test, question number, page, printed code and how the answer was settled (the FAA publishes them without keys). `original-a.js` to `original-d.js` hold the original practice questions. `objectives.js` lists the FAA-S-ACS-6C objectives in scope (and the ones left out, with reasons). `sources.js` lists every document, AIM paragraph, CFR section and handbook heading a question may cite.
+- **Every question** has an ID, a source label, an exact reference, an ACS objective, three choices, one best answer, an explanation for each choice, a phase and a weather setting (`clear` or `storm`). Questions sharing a `scenario` are shown back to back and share the weather.
+- **Storm only when tagged:** `storm` is used only when the question puts you in flight with a thunderstorm in view and the decision is about it. A storm that is only mentioned (a forecast, a report, a fact) stays `clear`.
+- **Check:** `cd walkaround && node validate-bank.mjs` checks shape, unique IDs, near-duplicates, objective codes and coverage, citations against the verified lists, official-question sourcing, the storm rules, and that nothing claims a question appeared on a real exam. `--report` also writes `docs/pilot-judgment-bank.md` (coverage table, official samples, storm list, books needed).
+- **Panel and storm code:** `study.js` (sessions, saved progress in `localStorage` key `aviation-academy-judgment-v1`) and `storm.js` (cumulonimbus, rain shaft, lightning, darkened sky and haze ahead, optional sound). `build-cockpit.mjs` also writes `cockpit/bank-summary.json` for the Section 2 page.
+- **Test:** `node tests/judgment.cjs` answers every question through the live panel (topic by topic), checks marking, explanations and sources, filters, missed review, saved progress and keyboard use, then runs clear → storm → clear on a desktop window and a phone, including restart and exit.
 
 ### What the 3D simulator depends on (don't break these)
 
@@ -54,6 +63,8 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
 | `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |
+| `node walkaround/validate-bank.mjs [--report]` | Validates the Pilot Judgment and Risk question bank (run from `walkaround/`) |
+| `node tests/judgment.cjs [url] [bank\|weather\|page]` | The question bank in the live cockpit: every question reachable, answering, progress, and clear → storm → clear on desktop and phone |
 
 ## Progress and privacy
 

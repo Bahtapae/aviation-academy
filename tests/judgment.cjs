@@ -1,0 +1,254 @@
+// Pilot Judgment and Risk study experience. Drives the live cockpit page with Playwright (software WebGL):
+//  1. every question in the bank is reachable through the interface (topic practice), and checking an answer marks
+//     the best answer, explains every choice and shows the source;
+//  2. source filters, missed-question review, saved progress and keyboard use work;
+//  3. weather follows the questions: clear → storm → clear, storm held across a scenario, cleared on restart and on
+//     exit, on a desktop window and on a phone.
+// Run: node tests/judgment.cjs [baseUrl]
+const { chromium, devices } = require('playwright');
+const path = require('path'), fs = require('fs');
+const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirname, '..', 'test-output');
+const only = process.argv[3] || 'all';
+fs.mkdirSync(OUT, { recursive: true });
+const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); console.log((c ? 'PASS ' : 'FAIL ') + m); };
+
+async function openCockpit(p, { fresh = false } = {}) {
+  await p.goto(BASE + 'cockpit/');
+  if (fresh) { await p.evaluate(() => localStorage.clear()); await p.reload(); }
+  await p.waitForFunction(() => window.__cockpit && document.querySelector('#fade').classList.contains('out'), null, { timeout: 120000 });
+}
+const scene = (p) => p.evaluate(() => ({ level: __cockpit.storm.level, target: __cockpit.storm.target, visible: __cockpit.storm.group.visible, sky: __cockpit.sky.material.uniforms.uStorm.value, ground: __cockpit.ground.uniforms.uStorm.value, t: __cockpit.t }));
+const waitLevel = (p, cond, ms = 180000) => p.waitForFunction(cond, null, { timeout: ms, polling: 100 });
+const watchErrors = (p, errs) => { p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|Failed to load resource/.test(m.text())) errs.push(m.text().slice(0, 200)); }); };
+
+// answer the question on screen through the UI; returns what was shown
+async function answer(p, bank, pickWrong) {
+  const id = await p.locator('#stem').getAttribute('data-qid'), q = bank.get(id);
+  const key = pickWrong ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
+  await p.click(`.choice[data-key="${key}"]`);
+  const checkedOk = await p.locator(`.choice[data-key="${key}"]`).getAttribute('aria-checked') === 'true';
+  await p.click('#check');
+  const after = await p.evaluate(() => ({
+    best: [...document.querySelectorAll('.choice.is-answer')].map((b) => b.dataset.key),
+    whys: [...document.querySelectorAll('.why')].filter((w) => !w.hidden && w.textContent.trim().length > 8).length,
+    src: document.querySelector('#source')?.hidden === false ? document.querySelector('#source').textContent : '',
+    stillThere: !!document.querySelector('#stem'),
+  }));
+  return { id, q, key, checkedOk, after };
+}
+
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+
+  // ---------------- 1 + 2: reachability, answering, filters, review, progress (desktop) ----------------
+  if (only === 'all' || only === 'bank') {
+    const p = await b.newPage({ viewport: { width: 860, height: 640 } }); const errs = []; watchErrors(p, errs);
+    await openCockpit(p, { fresh: true });
+    // This pass clicks through every question. The software renderer used here draws the 3D view at about one frame a
+    // second, so it is asked to redraw the view only every 30th frame; the panel, the answers and the weather
+    // switching all run exactly as normal. (The weather pass below runs at full rendering.)
+    await p.evaluate(() => { __cockpit.renderEvery = 30; });
+    const bankArr = await p.evaluate(() => __cockpit.study.bank), bank = new Map(bankArr.map((q) => [q.id, q]));
+    const n = (s) => bankArr.filter((q) => s === 'all' || q.source === s).length;
+    ok(bankArr.length > 0 && bank.size === bankArr.length, `the bank loads with ${bankArr.length} unique IDs`);
+    const s0 = await scene(p);
+    ok(s0.level === 0 && s0.target === 0 && !s0.visible && s0.sky === 0, 'the cockpit starts in clear-weather cruise');
+    const segs = await p.locator('#filter label').allTextContents();
+    ok(segs.join('|').replace(/\s+/g, ' ').includes(`All ${n('all')}`) && segs.join('|').includes(`FAA samples ${n('official')}`) && segs.join('|').includes(`Study books ${n('published')}`) && segs.join('|').includes(`Original ${n('original')}`), `the source filter shows All ${n('all')}, FAA samples ${n('official')}, Study books ${n('published')}, Original ${n('original')}`);
+
+    // every question, topic by topic, through the interface
+    await p.click('[data-act=subs]');
+    const subs = await p.$$eval('[data-sub]', (bs) => bs.map((x) => x.dataset.sub));
+    await p.click('[data-act=back]');
+    const seen = [], problems = [], envBad = [], order = [];
+    let k = 0;
+    for (const sub of subs) {
+      await p.click('[data-act=subs]'); await p.click(`[data-sub="${sub}"]`);
+      while (await p.locator('#stem').count()) {
+        const shownEnv = await p.evaluate(() => __cockpit.storm.target);
+        const r = await answer(p, bank, k++ % 2 === 1);
+        seen.push(r.id); order.push(r.id);
+        if ((r.q.env === 'storm') !== (shownEnv === 1)) envBad.push(r.id);
+        if (!r.checkedOk || r.after.best.length !== 1 || r.after.best[0] !== r.q.answer || r.after.whys !== 3 || !r.after.src.includes(`Question ID ${r.id}`) || !r.after.stillThere) problems.push(r.id);
+        if (r.q.source === 'official' && !r.after.src.includes('The FAA published no answer key')) problems.push(r.id + ' (answer-key note)');
+        await p.click('#next');
+      }
+      ok(await p.locator('h2', { hasText: 'Session complete' }).isVisible(), `topic ${sub}: finished all its questions`);
+      await p.click('[data-act=menu]');
+    }
+    const uniq = new Set(seen);
+    ok(uniq.size === seen.length, `no question was shown twice across the topics (${seen.length} shown)`);
+    const missing = bankArr.filter((q) => !uniq.has(q.id)).map((q) => q.id);
+    ok(uniq.size === bankArr.length && !missing.length, `every question in the bank was reached in the live interface: ${uniq.size} of ${bankArr.length}${missing.length ? ' missing ' + missing.join(', ') : ''}`);
+    ok(!problems.length, `each check kept the question in place, marked the best answer, explained all three choices and showed the source${problems.length ? ': ' + problems.slice(0, 8).join(', ') : ''}`);
+    ok(!envBad.length, `each question showed the weather it is tagged for${envBad.length ? ': ' + envBad.join(', ') : ''}`);
+    const scenarios = {}; order.forEach((id, i) => { const sc = bank.get(id).scenario; if (sc) (scenarios[sc] ||= []).push(i); });
+    ok(Object.values(scenarios).every((ix) => ix.every((v, j) => !j || v === ix[j - 1] + 1)), `scenario questions stayed together and in order (${Object.keys(scenarios).join(', ')})`);
+
+    // saved progress and missed review
+    const wrong = new Set(order.filter((_, i) => i % 2 === 1));
+    await p.reload(); await p.waitForFunction(() => window.__cockpit && document.querySelector('#tally'), null, { timeout: 120000 });
+    await p.evaluate(() => { __cockpit.renderEvery = 30; });
+    const tally = await p.locator('#tally').textContent();
+    ok(tally.includes(`answered ${bankArr.length} of ${bankArr.length}`) && tally.includes(`${wrong.size} to review`), `progress survives a reload: “${tally.trim()}”`);
+    await p.click('[data-act=missed]');
+    const reviewIds = await p.evaluate(() => __cockpit.study.session.ids);
+    ok([...wrong].every((id) => reviewIds.includes(id)), `“Review what you missed” brings back all ${wrong.size} missed questions (with their scenario partners: ${reviewIds.length} in all)`);
+    await p.click('[data-act=end]');
+
+    // source filters
+    await p.click('#filter input[value=official]', { force: true });
+    await p.click('[data-act=short]');
+    const offIds = await p.evaluate(() => __cockpit.study.session.ids);
+    ok(offIds.length > 0 && offIds.every((id) => id.startsWith('FAA-')), `“FAA samples” filter gives only official questions (${offIds.length} in a short session)`);
+    await p.click('[data-act=end]');
+    await p.click('#filter input[value=published]', { force: true });
+    ok(await p.locator('#pub-note').isVisible() && await p.locator('[data-act=short]').isDisabled(), '“Study books” filter explains there are none and which permission is needed');
+    await p.click('#filter input[value=original]', { force: true });
+    await p.click('[data-act=short]');
+    const origIds = await p.evaluate(() => __cockpit.study.session.ids);
+    ok(origIds.length >= 10 && origIds.every((id) => id.startsWith('PJR-')), `“Original” filter gives only original questions (${origIds.length} in a short session)`);
+
+    // keyboard: arrows and letters choose, Enter on Check reveals; focus is visible
+    await p.locator('.choice[data-key=A]').focus(); await p.keyboard.press('ArrowDown');
+    const afterArrow = await p.evaluate(() => document.activeElement?.dataset.key + ':' + document.activeElement?.getAttribute('aria-checked'));
+    await p.keyboard.press('c');
+    const afterLetter = await p.locator('.choice[data-key=C]').getAttribute('aria-checked');
+    await p.locator('#check').focus(); await p.keyboard.press('Enter');
+    const revealed = await p.locator('#source').isVisible();
+    await p.keyboard.press('Tab');
+    const outline = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth);
+    ok(afterArrow === 'B:true' && afterLetter === 'true' && revealed, `keyboard: arrow keys and letters choose, Enter checks (${afterArrow}, C ${afterLetter})`);
+    ok(!/^none/.test(outline), `keyboard focus is visible (${outline})`);
+    // the choice can change before checking
+    await p.click('#next');
+    await p.click('.choice[data-key=A]'); await p.click('.choice[data-key=B]');
+    const sel = await p.$$eval('.choice', (bs) => bs.map((x) => x.getAttribute('aria-checked')).join(','));
+    ok(sel === 'false,true,false', 'a choice can be changed until “Check answer”');
+    // resume
+    await p.reload(); await p.waitForFunction(() => window.__cockpit && document.querySelector('[data-act=resume]'), null, { timeout: 120000 });
+    await p.evaluate(() => { __cockpit.renderEvery = 1; }); await p.waitForTimeout(1500);
+    ok((await p.locator('[data-act=resume]').textContent()).includes('question 2 of'), 'an unfinished session is offered as “Continue” after a reload');
+    await p.screenshot({ path: path.join(OUT, '30-judgment-menu.png') });
+    ok(errs.length === 0, 'no page errors in the bank run' + (errs.length ? ': ' + errs.join(' | ') : ''));
+    await p.close();
+  }
+
+  // ---------------- 3: weather follows the questions (desktop and phone) ----------------
+  if (only === 'all' || only === 'weather') {
+    const devicesToRun = process.argv[4] ? process.argv[4].split(',') : ['desktop', 'phone'];
+    for (const [name, opts] of [['desktop', { viewport: { width: 1100, height: 700 } }], ['phone', (({ defaultBrowserType, ...d }) => ({ ...d, deviceScaleFactor: 1 }))(devices['iPhone 13'])]]) {
+      if (!devicesToRun.includes(name)) continue;
+      const ctx = await b.newContext(opts), p = await ctx.newPage(); const errs = []; watchErrors(p, errs);
+      await openCockpit(p, { fresh: true });
+      const ids = ['PJR-WX-10', 'PJR-WX-11', 'PJR-WX-12', 'PJR-WX-13', 'PJR-WX-14', 'PJR-FUEL-01'];
+      // start that exact sequence, then move through it with the interface's own buttons
+      await p.evaluate((x) => __cockpit.study.startWith(x, 'Weather test'), ids);
+      await p.waitForTimeout(1500);
+      let s = await scene(p);
+      ok(s.level === 0 && s.target === 0 && !s.visible, `${name}: a clear-weather question keeps clear weather (${ids[0]})`);
+      // screen positions of points inside the storm's core, and of a far point in clear sky well to the right
+      const proj = () => p.evaluate(() => {
+        const C = __cockpit, inset = C.study.inset(), out = [];
+        for (const h of [1800, 2600, 3400]) for (const dz of [-1200, 0, 1200]) {
+          const v = C.storm.center.clone(); v.y = h; v.z += dz; const q = v.project(C.farCam);
+          const x = (q.x + 1) / 2 * innerWidth, y = (1 - q.y) / 2 * innerHeight;
+          out.push({ x, y, inView: q.z < 1 && x > 0 && x < innerWidth - inset.right && y > 0 && y < innerHeight - inset.bottom });
+        }
+        return out;
+      });
+      const sideProj = () => p.evaluate(() => {
+        const C = __cockpit, a = 80 * Math.PI / 180, e = 4 * Math.PI / 180, v = C.eye.clone().add(new C.eye.constructor(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)).multiplyScalar(60000));
+        const q = v.project(C.farCam); return { x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight };
+      });
+      const shot = async (f) => { const file = path.join(OUT, f); await p.screenshot({ path: file }); return file; };
+      const before = await shot(`31-${name}-clear.png`), posClear = await proj();
+      await p.click('.choice[data-key=A]'); await p.click('#check'); await p.click('#next');
+      s = await scene(p);
+      ok(s.target === 1 && s.visible, `${name}: the storm-tagged question loads the storm (${ids[1]})`);
+      await waitLevel(p, () => __cockpit.storm.level >= 0.999);
+      s = await scene(p);
+      ok(s.sky > 0.99 && s.ground > 0.99, `${name}: storm fully in: the sky and the haze ahead darken`);
+      const pos = await proj();
+      ok(pos.every((q) => q.inView), `${name}: the storm is ahead, in the part of the windshield the panel leaves visible (core at ${pos[4].x.toFixed(0)}, ${pos[4].y.toFixed(0)})`);
+      const during = await shot(`32-${name}-storm.png`);
+      // look right, away from the storm: that sky stays clear. Then look back.
+      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await p.waitForTimeout(1500);
+      const sidePt = await sideProj();
+      const sideStorm = await shot(`33-${name}-storm-right.png`);
+      await p.evaluate(() => __cockpit.setLook(0, -9 * Math.PI / 180)); await p.waitForTimeout(500);
+      // hold the storm through the rest of the scenario
+      let minLevel = 1, targets = new Set();
+      for (let i = 2; i <= 4; i++) {
+        await p.click('.choice[data-key=B]'); await p.click('#check'); await p.click('#next');
+        for (let j = 0; j < 5; j++) { const x = await scene(p); minLevel = Math.min(minLevel, x.level); targets.add(x.target); await p.waitForTimeout(150); }
+        const id = await p.locator('#stem').getAttribute('data-qid'); if (id !== ids[i]) ok(false, `${name}: expected ${ids[i]}, got ${id}`);
+      }
+      ok(minLevel >= 0.999 && targets.size === 1 && targets.has(1), `${name}: consecutive questions in the same scenario share the storm (lowest level ${minLevel.toFixed(3)})`);
+      await p.click('.choice[data-key=C]'); await p.click('#check'); await p.click('#next');
+      s = await scene(p);
+      ok(s.target === 0, `${name}: the next clear-weather question calls for clear weather (${ids[5]})`);
+      await waitLevel(p, () => __cockpit.storm.level === 0 && !__cockpit.storm.group.visible);
+      s = await scene(p);
+      ok(s.sky === 0 && s.ground === 0 && !s.visible, `${name}: the storm fades out completely`);
+      const after = await shot(`34-${name}-clear-again.png`);
+      // pixels: the storm darkens the storm sector; the sky to the right barely changes; afterwards it is clear again
+      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await p.waitForTimeout(1500);
+      const sideClear = await shot(`35-${name}-clear-right.png`);
+      await p.evaluate(() => __cockpit.setLook(0, -9 * Math.PI / 180));
+      const b64 = (f) => fs.readFileSync(f).toString('base64');
+      const lum = await p.evaluate(async ([files, pts, side]) => {
+        const load = (d) => new Promise((r) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); r({ g, sx: im.width / innerWidth }); }; im.src = 'data:image/png;base64,' + d; });
+        const imgs = await Promise.all(files.map(load));
+        const L = ({ g, sx }, x, y, r = 8) => { const d = g.getImageData(Math.round(x * sx) - r, Math.round(y * sx) - r, 2 * r + 1, 2 * r + 1).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return s / (d.length / 4); };
+        const med = (img) => { const v = pts.map((q) => L(img, q.x, q.y, 5)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+        return { before: med(imgs[0]), during: med(imgs[1]), after: med(imgs[2]), sideStorm: L(imgs[3], side.x, side.y, 6), sideClear: L(imgs[4], side.x, side.y, 6) };
+      }, [[before, during, after, sideStorm, sideClear].map(b64), posClear, sidePt]);
+      ok(lum.during < lum.before - 25 && Math.abs(lum.after - lum.before) < 8, `${name}: ahead, the view darkens with the storm and returns to clear (brightness ${lum.before.toFixed(0)} → ${lum.during.toFixed(0)} → ${lum.after.toFixed(0)})`);
+      ok(lum.sideClear > 140 && Math.abs(lum.sideStorm - lum.sideClear) < 12, `${name}: looking away from the storm, the sky stays clear (brightness ${lum.sideClear.toFixed(0)} clear, ${lum.sideStorm.toFixed(0)} with the storm ahead)`);
+
+      // restart: storm and its sound clear
+      await p.click('#sound');
+      await p.evaluate(() => __cockpit.study.startWith(['PJR-WX-15', 'PJR-WX-16'], 'Restart test'));
+      await waitLevel(p, () => __cockpit.storm.level >= 0.999);
+      await waitLevel(p, () => __cockpit.storm.flash > 0.5 || __cockpit.t > 1e9, 120000).catch(() => {});
+      const hadSound = await p.evaluate(() => !!__cockpit.storm.audio.out);
+      // on a phone the End session button sits beside Check answer; on a desktop it sits beside the question number
+      await p.locator('[data-act=end], [data-act=end2]').locator('visible=true').first().click();
+      const t0 = (await scene(p)).t;
+      await waitLevel(p, () => __cockpit.storm.level === 0 && !__cockpit.storm.group.visible);
+      const t1 = (await scene(p)).t;
+      await p.waitForTimeout(800);
+      const gain = await p.evaluate(() => (__cockpit.storm.audio.out ? __cockpit.storm.audio.out.gain.value : 0));
+      ok(t1 - t0 < 2, `${name}: ending the session clears the storm quickly (${(t1 - t0).toFixed(1)} s of scene time)`);
+      ok(gain < 0.05, `${name}: ending the session silences the storm sound (${hadSound ? 'thunder was playing' : 'no strike yet'}; gain ${gain.toFixed(3)})`);
+      await p.click('#sound');
+      // exit: storm cleared at once
+      await p.evaluate(() => __cockpit.study.startWith(['PJR-WX-18'], 'Exit test'));
+      await waitLevel(p, () => __cockpit.storm.level >= 0.999);
+      const atExit = await p.evaluate(() => { document.querySelector('#exit').click(); return { level: __cockpit.storm.level, visible: __cockpit.storm.group.visible, sky: __cockpit.sky.material.uniforms.uStorm.value }; });
+      ok(atExit.level === 0 && !atExit.visible && atExit.sky === 0, `${name}: Exit cockpit clears the storm immediately`);
+      await p.waitForURL(/#\/course\/2/, { timeout: 20000 });
+      ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), `${name}: Exit returns to Section 2`);
+      ok(errs.length === 0, `${name}: no page errors` + (errs.length ? ': ' + errs.join(' | ') : ''));
+      await ctx.close();
+    }
+  }
+
+  // ---------------- Section 2 page ----------------
+  if (only === 'all' || only === 'page') {
+    const p = await b.newPage({ viewport: { width: 1000, height: 760 } }); const errs = []; watchErrors(p, errs);
+    await p.goto(BASE + '#/course/2'); await p.waitForTimeout(800);
+    const txt = await p.locator('#ck-bank').textContent();
+    const sum = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'cockpit', 'bank-summary.json'), 'utf8'));
+    ok(txt.includes(`${sum.total} questions`) && txt.includes(`${sum.official} official`) && txt.includes(`${sum.original} original`), `Section 2 states the bank’s size and sources: “${txt.trim().slice(0, 120)}…”`);
+    ok(await p.getByRole('link', { name: /Enter cockpit/ }).isVisible(), 'Section 2 still has its “Enter cockpit” button');
+    await p.screenshot({ path: path.join(OUT, '36-section2.png'), fullPage: true });
+    ok(errs.length === 0, 'Section 2: no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+    await p.close();
+  }
+
+  await b.close();
+  console.log(`\n${res.filter((r) => r.startsWith('PASS')).length} passed, ${res.filter((r) => r.startsWith('FAIL')).length} failed`);
+  if (res.some((r) => r.startsWith('FAIL'))) process.exit(1);
+})();

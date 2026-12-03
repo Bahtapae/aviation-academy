@@ -9,6 +9,8 @@ import { buildSky, HAZE, SUN_DIR } from './sky.js';
 import { buildGround } from './ground.js';
 import { buildClouds } from './clouds.js';
 import { Drone } from './drone.js';
+import { buildStorm, StormSound } from './storm.js';
+import { createStudy } from './study.js';
 
 const KT = 0.514444, CRUISE_KT = 110, SPEED = CRUISE_KT * KT;   // about 57 m/s through the air
 const AGL = 610;                                                  // about 2,000 ft above the farmland
@@ -38,6 +40,9 @@ farCam.rotation.order = nearCam.rotation.order = 'YXZ';
 const sky = buildSky(); outside.add(sky);
 const ground = buildGround(AGL); outside.add(ground.mesh);
 const clouds = buildClouds(AGL, SPEED); outside.add(clouds.group);
+// the storm for storm-tagged questions: built now, hidden until a question asks for it
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const storm = buildStorm({ skyUniforms: sky.material.uniforms, groundUniforms: ground.uniforms, reducedMotion }); outside.add(storm.group);
 outside.add(new THREE.HemisphereLight('#CFE3FF', '#7C8A5A', 0.9));
 const sunOut = new THREE.DirectionalLight('#FFF1DC', 2.4); sunOut.position.copy(SUN_DIR).multiplyScalar(1000); outside.add(sunOut);
 
@@ -97,7 +102,7 @@ canvas.addEventListener('pointermove', (e) => {
 const endDrag = () => (drag = null); canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
 addEventListener('keydown', (e) => {
   const step = 12 * deg;
-  if (e.target.closest && e.target.closest('button')) return;
+  if (e.target.closest && e.target.closest('button, #study, input, a')) return;
   if (e.key === 'ArrowLeft') look.yawT = clamp(look.yawT - step, -LIM.yaw, LIM.yaw);
   else if (e.key === 'ArrowRight') look.yawT = clamp(look.yawT + step, -LIM.yaw, LIM.yaw);
   else if (e.key === 'ArrowUp') look.pitchT = clamp(look.pitchT + step * 0.6, LIM.down, LIM.up);
@@ -112,43 +117,74 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 const hint = $('#hint'); let hintT = null;
 function hideHint() { if (hint && !hint.classList.contains('gone')) { hint.classList.add('gone'); } }
 const drone = new Drone(), soundBtn = $('#sound');
-soundBtn.addEventListener('click', () => { if (drone.on) drone.stop(); else drone.start(); soundBtn.setAttribute('aria-pressed', String(drone.on)); soundBtn.textContent = drone.on ? 'Sound on' : 'Sound off'; });
+storm.audio = new StormSound(drone);
+soundBtn.addEventListener('click', () => { if (drone.on) { drone.stop(); storm.audio.hush(); } else drone.start(); soundBtn.setAttribute('aria-pressed', String(drone.on)); soundBtn.textContent = drone.on ? 'Sound on' : 'Sound off'; });
 const fade = $('#fade');
 $('#exit').addEventListener('click', () => {
-  drone.stop(); fade.classList.remove('out'); fade.classList.add('in');
+  storm.clear(); drone.stop(); fade.classList.remove('out'); fade.classList.add('in');
   setTimeout(() => { location.href = '../#/course/2'; }, 650);
+});
+addEventListener('pagehide', () => { storm.clear(); drone.stop(); });
+
+// ---------- the study panel; each question says which weather it needs ----------
+const study = createStudy({
+  root: $('#study'),
+  // q is the question being shown, or null on the menu and results screens (a restart clears the storm quickly)
+  onEnv: (env, q) => {
+    const on = env === 'storm';
+    if (on && storm.target !== 1 && Math.abs(look.yawT) > 25 * deg) { look.yawT = HOME.yaw; look.pitchT = HOME.pitch; }   // face the storm
+    storm.setTarget(on, { fast: !on && !q });
+  },
+  onLayout: () => {},
 });
 
 // ---------- size ----------
-function resize() {
-  const w = innerWidth, h = innerHeight, aspect = w / h;
-  renderer.setSize(w, h, false);
-  // keep at least ~84 degrees across, so a phone held upright still sees the panel, the nose and the sky
-  const fov = clamp(2 * Math.atan(Math.tan((84 * deg) / 2) / aspect) / deg, 62, 98);
-  for (const c of [farCam, nearCam]) { c.aspect = aspect; c.fov = fov; c.updateProjectionMatrix(); }
+// The question panel covers part of the window (the right side, or the bottom on a phone). The camera keeps its
+// seat but shifts its centre of view into the part you can still see, so the windshield stays centred there.
+const view = { r: 0, b: 0, w: 0, h: 0 };
+function applyView(inR, inB) {
+  const W = innerWidth, H = innerHeight, vw = Math.max(240, W - inR), vh = Math.max(180, H - inB);
+  // keep at least ~84 degrees across the visible part, so a phone held upright still sees the panel, the nose and the sky
+  const vfov = clamp(2 * Math.atan(Math.tan((84 * deg) / 2) / (vw / vh)) / deg, 62, 98) * deg;
+  const f = (vh / 2) / Math.tan(vfov / 2), Wf = W + inR, Hf = H + inB, fov = (2 * Math.atan((Hf / 2) / f)) / deg;
+  for (const c of [farCam, nearCam]) {
+    c.aspect = Wf / Hf; c.fov = fov;
+    if (inR || inB) c.setViewOffset(Wf, Hf, inR, inB, W, H); else c.clearViewOffset();
+    c.updateProjectionMatrix();
+  }
+  Object.assign(view, { r: inR, b: inB, w: W, h: H });
 }
+function resize() { renderer.setSize(innerWidth, innerHeight, false); const i = study.inset(); applyView(i.right, i.bottom); }
 addEventListener('resize', resize); resize();
 
 // ---------- loop ----------
-const clock = new THREE.Clock(); let t = 0, frames = 0;
+const clock = new THREE.Clock(); let t = 0, frames = 0, renderEvery = 1;   // tests on a software renderer may draw less often
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.25); t += dt;
+  // follow the question panel as it opens, closes or changes height
+  const want = study.inset(), kv = 1 - Math.exp(-dt * 9);
+  const nr = Math.abs(want.right - view.r) < 0.5 ? want.right : view.r + (want.right - view.r) * kv;
+  const nb = Math.abs(want.bottom - view.b) < 0.5 ? want.bottom : view.b + (want.bottom - view.b) * kv;
+  if (nr !== view.r || nb !== view.b || view.w !== innerWidth || view.h !== innerHeight) applyView(nr, nb);
   // smooth, damped looking (the seat itself never moves)
   const k = 1 - Math.exp(-dt * 10);
   look.yaw += (look.yawT - look.yaw) * k; look.pitch += (look.pitchT - look.pitch) * k;
-  for (const c of [farCam, nearCam]) { c.position.copy(EYE); c.rotation.set(look.pitch, -look.yaw - Math.PI / 2, 0); }
+  // when the question sheet covers the bottom of a phone screen, tilt the view up a little so the windshield fills what is left
+  const tilt = clamp(view.b / innerHeight, 0, 0.7) * 16 * deg;
+  for (const c of [farCam, nearCam]) { c.position.copy(EYE); c.rotation.set(look.pitch + tilt, -look.yaw - Math.PI / 2, 0); }
   // the world slides backward under and around the airplane
   ground.uniforms.uOff.value.x += SPEED * dt;
   clouds.step(dt, ground.uniforms.uSh.value);
+  storm.step(dt);
   sky.position.copy(EYE);
   disc.rotation.z = (disc.rotation.z - dt * 1.3) % (Math.PI * 2);   // slow stroboscopic sweep, not the true 40 rev/s
   applyState(plane, dt); setInstruments();
-  renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam);
+  if (frames % renderEvery === 0) { renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam); }
   if (++frames === 3) { fade.classList.add('out'); setTimeout(() => (hintT = setTimeout(hideHint, 9000)), 0); }
 }
 renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
 frame();
 
 // test and debug hooks
-window.__cockpit = { look, VIEWS, plane, clouds, ground, eye: EYE, farCam, nearCam, speed: SPEED, get t() { return t; }, setLook: (yaw, pitch) => { look.yaw = look.yawT = yaw; look.pitch = look.pitchT = pitch; } };
+window.__cockpit = { look, VIEWS, plane, clouds, ground, storm, study, sky, eye: EYE, farCam, nearCam, speed: SPEED, get t() { return t; }, get view() { return { ...view }; }, set renderEvery(n) { renderEvery = Math.max(1, n | 0); }, setLook: (yaw, pitch) => { look.yaw = look.yawT = yaw; look.pitch = look.pitchT = pitch; } };

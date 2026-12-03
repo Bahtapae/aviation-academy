@@ -1,0 +1,267 @@
+// The study panel for Pilot Judgment and Risk: a side panel on wide screens, a bottom sheet on phones.
+// One question at a time. The choice can change until "Check answer"; then the question stays put, the best answer is
+// marked, every choice gets its explanation, and the source sits right below. The student moves on when ready.
+// Progress (answers, the current session, the source filter) is saved in this browser's localStorage.
+import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, BOOKS, OBJECTIVES } from './bank/index.js';
+
+const KEY = 'aviation-academy-judgment-v1', SHORT = 10;
+const BY = new Map(QUESTIONS.map((q) => [q.id, q]));
+const OBJ = new Map(OBJECTIVES.map((o) => [o.code, o.text]));
+const SUB = new Map(SUBTOPICS.map((s) => [s.id, s.name]));
+const FILTERS = [['all', 'All'], ['official', 'FAA samples'], ['published', 'Study books'], ['original', 'Original']];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Scenario questions travel together, in order; every other question is a unit of one.
+const UNITS = [];
+for (const q of QUESTIONS) {
+  const last = UNITS[UNITS.length - 1];
+  if (q.scenario && last && last.sc === q.scenario) last.ids.push(q.id);
+  else UNITS.push({ sc: q.scenario, sub: q.sub, ids: [q.id] });
+}
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && s.answers) return { ui: {}, ...s }; } catch { /* storage unavailable */ }
+  return { v: 1, answers: {}, filter: 'all', session: null, ui: {} };
+}
+
+export function createStudy({ root, onEnv, onLayout }) {
+  const st = load();
+  if (st.session && !st.session.ids.every((id) => BY.has(id))) st.session = null;   // bank changed since last visit
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* private window: progress lasts this visit only */ } };
+  let screen = 'menu', checked = false;
+
+  root.innerHTML = `
+    <button type="button" class="sheet-handle" id="sheet-handle" aria-expanded="true" aria-controls="study-body">
+      <span class="grip" aria-hidden="true"></span><span class="hl" id="sheet-label">Questions</span><span class="hs" id="sheet-action">Hide</span>
+    </button>
+    <div class="study-body" id="study-body"></div>`;
+  const body = root.querySelector('#study-body'), handle = root.querySelector('#sheet-handle');
+
+  // ---------- layout: side panel or bottom sheet, open or tucked away ----------
+  const isSheet = () => innerWidth < 760;
+  function setOpen(open, { focus = false } = {}) {
+    st.ui.open = open; save();
+    root.dataset.open = String(open); handle.setAttribute('aria-expanded', String(open));
+    root.querySelector('#sheet-action').textContent = open ? 'Hide' : 'Show';
+    if (open && focus) body.querySelector('h2,[tabindex="-1"]')?.focus({ preventScroll: true });
+    layout();
+  }
+  // the handle names the question only where the question heading itself may be out of view (sheet, or tucked away)
+  function label() {
+    const q = screen === 'q' && st.session && (isSheet() || st.ui.open === false);
+    root.querySelector('#sheet-label').textContent = q ? `Question ${st.session.i + 1} of ${st.session.ids.length}` : 'Questions';
+  }
+  function layout() {
+    root.dataset.mode = isSheet() ? 'sheet' : 'side'; label();
+    const open = st.ui.open !== false, de = document.documentElement;
+    de.style.setProperty('--panel-w', !isSheet() && open ? root.offsetWidth + 24 + 'px' : '0px');
+    de.dataset.sheet = isSheet() ? (open ? 'open' : 'closed') : 'none';
+    onLayout?.();
+  }
+  handle.addEventListener('click', () => setOpen(!(st.ui.open !== false), { focus: true }));
+  addEventListener('resize', layout);
+  // what the panel covers, so the camera can keep the windshield centred in the part you can see
+  function inset() {
+    const r = root.getBoundingClientRect();
+    if (isSheet()) return { right: 0, bottom: Math.max(0, innerHeight - r.top) };
+    return { right: st.ui.open !== false ? Math.max(0, innerWidth - r.left) : 0, bottom: 0 };
+  }
+
+  // ---------- progress ----------
+  const pass = (id) => st.filter === 'all' || BY.get(id).source === st.filter;
+  const pool = () => QUESTIONS.filter((q) => pass(q.id));
+  const missedIds = () => pool().filter((q) => st.answers[q.id] && !st.answers[q.id].ok).map((q) => q.id);
+  const unitsFor = (keep) => UNITS.map((u) => ({ ...u, ids: u.ids.filter(pass) })).filter((u) => u.ids.length && keep(u));
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function start(kind, arg) {
+    let units;
+    if (kind === 'short') {
+      const rank = (u) => { const a = u.ids.map((id) => st.answers[id]); return a.some((x) => !x) ? 0 : a.some((x) => !x.ok) ? 1 : 2 + Math.min(...a.map((x) => x.t)) / 1e14; };
+      const all = shuffle(unitsFor(() => true)).sort((x, y) => Math.floor(rank(x)) - Math.floor(rank(y)) || (rank(x) - rank(y)));
+      units = []; let n = 0;
+      for (const u of all) { if (n >= SHORT) break; if (n + u.ids.length > SHORT + 3) continue; units.push(u); n += u.ids.length; }
+    } else if (kind === 'sub') units = shuffle(unitsFor((u) => u.sub === arg));
+    else { const miss = new Set(missedIds()); units = unitsFor((u) => u.ids.some((id) => miss.has(id))); }
+    const ids = units.flatMap((u) => u.ids);
+    if (!ids.length) return;
+    const label = kind === 'short' ? 'Short session' : kind === 'sub' ? SUB.get(arg) : 'Review';
+    st.session = { kind, arg: arg || null, label, ids, i: 0, pick: {}, result: {} }; save();
+    showQuestion();
+  }
+
+  // ---------- screens ----------
+  function render(html, { focus = 'h2' } = {}) {
+    body.innerHTML = html; body.scrollTop = 0;
+    label();
+    if (focus && st.ui.open !== false) body.querySelector(focus)?.focus({ preventScroll: true });
+    layout();
+  }
+
+  function showMenu() {
+    screen = 'menu'; checked = false; onEnv('clear', null);
+    const P = pool(), answered = P.filter((q) => st.answers[q.id]).length, right = P.filter((q) => st.answers[q.id]?.ok).length, miss = missedIds().length;
+    const count = (f) => QUESTIONS.filter((q) => f === 'all' || q.source === f).length;
+    const s = st.session, resumable = s && s.i < s.ids.length;
+    const none = !P.length;
+    render(`
+      <h2 tabindex="-1">Pilot judgment and risk</h2>
+      <p class="lede">Decisions a private pilot makes before, during and at the end of a flight, one question at a time. The view outside changes only when a question puts you near a storm.</p>
+      <p class="tally" id="tally">${answered ? `You’ve answered <b>${answered}</b> of ${P.length}: <b>${right}</b> right on your last try${miss ? `, <b>${miss}</b> to review` : ''}.` : `${P.length} questions. Nothing answered yet.`}</p>
+      <fieldset class="seg" id="filter"><legend>Questions from</legend>
+        ${FILTERS.map(([v, l]) => `<label><input type="radio" name="src" value="${v}" ${st.filter === v ? 'checked' : ''}><span>${l} <i>${count(v)}</i></span></label>`).join('')}
+      </fieldset>
+      ${st.filter === 'published' ? `<p class="note" id="pub-note">No study-book questions are included. Their publishers’ permission is needed to reproduce them here: ${BOOKS.map((b) => `<b>${esc(b.title)}</b> (${esc(b.edition)})`).join(' and ')}.</p>` : ''}
+      <div class="modes">
+        ${resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : ''}
+        <button type="button" class="mode" data-act="short" ${none ? 'disabled' : ''}><b>Short session</b><span>${Math.min(SHORT, P.length)} questions, new ones first</span></button>
+        <button type="button" class="mode" data-act="subs" ${none ? 'disabled' : ''}><b>Practice one topic</b><span>Choose from ${SUBTOPICS.filter((t) => P.some((q) => q.sub === t.id)).length} topics</span></button>
+        <button type="button" class="mode" data-act="missed" ${miss ? '' : 'disabled'}><b>Review what you missed</b><span>${miss ? `${miss} question${miss > 1 ? 's' : ''}` : 'Nothing to review yet'}</span></button>
+      </div>
+      <details class="about"><summary>Where the questions come from</summary>
+        <p><b>Official FAA samples</b> are copied word for word from the FAA’s published sample tests (Private, Sport, Commercial and Instrument), dated 8/10/2021. The FAA publishes them without answers, so each answer here is worked out from the FAA reference shown with it. The FAA doesn’t say whether any sample was on a real test, and neither do we.</p>
+        <p><b>Study-book questions</b>: none yet. ${BOOKS.map((b) => `${esc(b.title)}, ${esc(b.edition)}: ${esc(b.permission)}`).join(' ')}</p>
+        <p><b>Original practice questions</b> are written for this course. Each cites the FAA handbook, AIM paragraph or regulation that supports its answer, and maps to an objective in the Private Pilot ACS (FAA-S-ACS-6C).</p>
+      </details>
+      <div class="foot"><button type="button" class="linkish" data-act="reset">Reset my progress</button></div>`);
+    body.querySelectorAll('input[name=src]').forEach((r) => r.addEventListener('change', () => { st.filter = r.value; save(); showMenu(); body.querySelector(`input[value="${r.value}"]`)?.focus(); }));
+    body.querySelector('[data-act=resume]')?.addEventListener('click', () => showQuestion());
+    body.querySelector('[data-act=short]').addEventListener('click', () => start('short'));
+    body.querySelector('[data-act=subs]').addEventListener('click', showTopics);
+    body.querySelector('[data-act=missed]').addEventListener('click', () => start('missed'));
+    body.querySelector('[data-act=reset]').addEventListener('click', (e) => {
+      const b = e.currentTarget;
+      if (b.dataset.confirm) { st.answers = {}; st.session = null; save(); showMenu(); return; }
+      b.dataset.confirm = '1'; b.textContent = 'Erase all answers? Click again to confirm';
+    });
+  }
+
+  function showTopics() {
+    screen = 'subs'; onEnv('clear', null);
+    const P = pool();
+    render(`
+      <button type="button" class="back" data-act="back">Back</button>
+      <h2 tabindex="-1">Practice one topic</h2>
+      <ul class="topics">${SUBTOPICS.map((t) => {
+        const qs = P.filter((q) => q.sub === t.id); if (!qs.length) return '';
+        const done = qs.filter((q) => st.answers[q.id]).length;
+        return `<li><button type="button" class="topic" data-sub="${t.id}"><b>${esc(t.name)}</b><span>${qs.length} questions${done ? `, ${done} answered` : ''}</span><i class="bar" aria-hidden="true"><i style="width:${(100 * done / qs.length).toFixed(0)}%"></i></i></button></li>`;
+      }).join('')}</ul>`);
+    body.querySelector('[data-act=back]').addEventListener('click', showMenu);
+    body.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => start('sub', b.dataset.sub)));
+  }
+
+  function refsHtml(q) {
+    const o = q.origin;
+    const head = q.source === 'official'
+      ? `<p><b>${esc(SOURCE_LABELS.official)}.</b> <a href="${o.url}" target="_blank" rel="noopener">${esc(o.title)}</a>, question ${o.q}, page ${o.page} (printed code ${esc(o.code)}; ${esc(o.note)}). Question and choices are the FAA’s wording.</p>
+         <p class="key"><b>Answer key.</b> The FAA published no answer key. ${esc(o.key)}</p>`
+      : `<p><b>${esc(SOURCE_LABELS[q.source])}.</b> Wording written for this course, based on:</p>`;
+    const refs = `<ul>${q.refs.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}</ul>`;
+    const acs = `<p class="acs"><b>ACS objective</b> ${esc(q.obj)}: ${esc(OBJ.get(q.obj))}${q.also.length ? ` <span>Also: ${q.also.map(esc).join(', ')}</span>` : ''}</p>`;
+    return `${head}${q.source === 'official' ? '<p class="small">References:</p>' : ''}${refs}${acs}<p class="qid">Question ID ${esc(q.id)}</p>`;
+  }
+
+  function showQuestion() {
+    const s = st.session; if (!s) return showMenu();
+    if (s.i >= s.ids.length) return showEnd();
+    screen = 'q'; const q = BY.get(s.ids[s.i]), pick = s.pick[q.id]; checked = q.id in s.result;
+    onEnv(q.env, q);
+    const fig = q.figure ? `<figure class="report"><figcaption>${esc(q.figure.title)}</figcaption><pre>${q.figure.lines.map(esc).join('\n')}</pre>${q.figure.note ? `<small>${esc(q.figure.note)}</small>` : ''}</figure>` : '';
+    render(`
+      <div class="qtop"><h2 tabindex="-1" id="qh">Question ${s.i + 1} of ${s.ids.length}</h2><button type="button" class="linkish" data-act="end">End session</button></div>
+      <div class="prog" aria-hidden="true"><i style="width:${(100 * s.i / s.ids.length).toFixed(1)}%"></i></div>
+      <p class="chips"><span class="chip">${esc(PHASES[q.phase])}</span><span class="chip src-${q.source}">${esc(SOURCE_LABELS[q.source])}</span>${q.env === 'storm' ? '<span class="chip wx">Storm ahead</span>' : ''}<span class="chip sub">${esc(SUB.get(q.sub))}</span></p>
+      ${fig}
+      <p class="stem" id="stem" data-qid="${esc(q.id)}">${esc(q.stem)}</p>
+      <div class="choices" role="radiogroup" aria-labelledby="stem" id="choices">
+        ${q.choices.map((c) => `<div class="choice-wrap"><button type="button" role="radio" class="choice" data-key="${c.key}" aria-checked="${pick === c.key}" tabindex="${(pick ? pick === c.key : c.key === 'A') ? 0 : -1}"><span class="letter" aria-hidden="true">${c.key}</span><span class="ctext">${esc(c.text)}</span><span class="verdict"></span></button><p class="why" hidden></p></div>`).join('')}
+      </div>
+      <p class="result" id="result" role="status" tabindex="-1"></p>
+      <div class="actions"><button type="button" class="linkish end-alt" data-act="end2">End session</button><button type="button" class="primary" id="check" ${pick ? '' : 'disabled'}>Check answer</button></div>
+      <section class="source" id="source" hidden aria-label="Source"></section>`, { focus: '#qh' });
+    const choices = [...body.querySelectorAll('.choice')];
+    const select = (key, focus) => {
+      if (checked) return;
+      s.pick[q.id] = key; save();
+      choices.forEach((b) => { const on = b.dataset.key === key; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+      body.querySelector('#check').disabled = false;
+    };
+    choices.forEach((b, i) => {
+      b.addEventListener('click', () => select(b.dataset.key, true));
+      b.addEventListener('keydown', (e) => {
+        if (checked) return;
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); select(choices[(i + d + 3) % 3].dataset.key, true); }
+      });
+    });
+    body.querySelector('#check').addEventListener('click', () => reveal(true));
+    body.querySelectorAll('[data-act=end],[data-act=end2]').forEach((b) => b.addEventListener('click', () => { st.session = null; save(); showMenu(); }));
+    if (checked) reveal(false);
+  }
+
+  function reveal(fresh) {
+    const s = st.session, q = BY.get(s.ids[s.i]), pick = s.pick[q.id], ok = pick === q.answer;
+    checked = true;
+    if (fresh) {
+      s.result[q.id] = ok;
+      const prev = st.answers[q.id]; st.answers[q.id] = { last: pick, ok, n: (prev?.n || 0) + 1, t: Date.now() }; save();
+    }
+    const right = q.choices.find((c) => c.key === q.answer);
+    body.querySelectorAll('.choice').forEach((b) => {
+      const c = q.choices.find((x) => x.key === b.dataset.key), isAns = c.key === q.answer, isPick = c.key === pick;
+      b.disabled = true; b.classList.add(isAns ? 'is-answer' : isPick ? 'is-wrong' : 'is-other');
+      b.querySelector('.verdict').textContent = isAns ? 'Best answer' : isPick ? 'Your choice' : '';
+      const why = b.parentElement.querySelector('.why'); why.textContent = c.why; why.hidden = false; if (fresh && !reduced()) why.classList.add('in');
+    });
+    const res = body.querySelector('#result');
+    res.innerHTML = s.result[q.id] ? '<b>Correct.</b> Read the reasons for the other two as well.' : `<b>Not this time.</b> The best answer is ${q.answer}: ${esc(right.text)}`;
+    res.className = 'result ' + (s.result[q.id] ? 'ok' : 'no');
+    const src = body.querySelector('#source'); src.innerHTML = `<h3>Source</h3>${refsHtml(q)}`; src.hidden = false;
+    const last = s.i === s.ids.length - 1;
+    body.querySelector('.actions').innerHTML = `<button type="button" class="linkish end-alt" data-act="end2">End session</button><button type="button" class="primary" id="next">${last ? 'See results' : 'Next question'}</button>`;
+    body.querySelector('#next').addEventListener('click', () => { s.i++; save(); showQuestion(); });
+    body.querySelector('[data-act=end2]').addEventListener('click', () => { st.session = null; save(); showMenu(); });
+    if (fresh) res.focus({ preventScroll: true });
+    if (fresh && !reduced()) res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function showEnd() {
+    screen = 'end'; onEnv('clear', null);
+    const s = st.session, total = s.ids.length, right = s.ids.filter((id) => s.result[id]).length, missed = s.ids.filter((id) => s.result[id] === false);
+    render(`
+      <h2 tabindex="-1">Session complete</h2>
+      <p class="score"><b>${right}</b> of ${total} right.</p>
+      ${missed.length ? `<p>To look at again:</p><ul class="missed">${missed.map((id) => `<li><span>${esc(BY.get(id).stem.slice(0, 110))}${BY.get(id).stem.length > 110 ? '…' : ''}</span><i>${esc(id)}</i></li>`).join('')}</ul>` : '<p>Nothing missed. Well flown.</p>'}
+      <div class="modes">
+        ${missed.length ? '<button type="button" class="mode primary" data-act="again"><b>Review the ones you missed</b><span>Straight away, while they’re fresh</span></button>' : ''}
+        <button type="button" class="mode" data-act="menu"><b>Back to the menu</b><span>Start another session or pick a topic</span></button>
+      </div>`);
+    body.querySelector('[data-act=again]')?.addEventListener('click', () => start('missed'));
+    body.querySelector('[data-act=menu]').addEventListener('click', () => { st.session = null; save(); showMenu(); });
+  }
+
+  // letters choose, Enter checks: only while focus is inside the panel
+  root.addEventListener('keydown', (e) => {
+    if (screen !== 'q' || checked || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toUpperCase();
+    if (['A', 'B', 'C'].includes(k) && !e.target.closest('input')) { e.preventDefault(); body.querySelector(`.choice[data-key="${k}"]`)?.click(); }
+  });
+
+  // start
+  root.dataset.open = String(st.ui.open !== false);
+  setOpen(st.ui.open !== false);
+  showMenu();   // an unfinished session is offered as "Continue" on the menu
+
+  return {
+    inset, layout, setOpen,
+    // test hooks
+    get screen() { return screen; }, get session() { return st.session; }, get state() { return st; },
+    current: () => (screen === 'q' && st.session ? BY.get(st.session.ids[st.session.i]) : null),
+    end: () => { st.session = null; save(); showMenu(); },
+    bank: QUESTIONS.map((q) => ({ id: q.id, source: q.source, env: q.env, sub: q.sub, scenario: q.scenario, answer: q.answer })),
+    // tests: start a session with exactly these question IDs
+    startWith: (ids, label = 'Test') => { st.session = { kind: 'test', arg: null, label, ids: ids.filter((id) => BY.has(id)), i: 0, pick: {}, result: {} }; save(); showQuestion(); },
+  };
+}

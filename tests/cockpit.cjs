@@ -22,6 +22,10 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   ok(Math.hypot(c0.cam[0] - c0.eye[0], c0.cam[1] - c0.eye[1], c0.cam[2] - c0.eye[2]) < 1e-6, 'the camera starts at the left-seat eye point');
   await p.screenshot({ path: path.join(OUT, '20-cockpit-ahead.png') });
 
+  // the question panel starts open in clear weather; tuck it away so the whole view can be checked
+  const s0 = await p.evaluate(() => ({ open: document.querySelector('#study').dataset.open, storm: __cockpit.storm.level }));
+  ok(s0.open === 'true' && s0.storm === 0, 'the question panel is open and the weather is clear on arrival');
+  await p.click('#sheet-handle'); await p.waitForTimeout(1500);
   // look left at the wing
   await p.click('[data-view="left"]'); await p.waitForTimeout(2500);
   const sample = () => p.evaluate(() => {

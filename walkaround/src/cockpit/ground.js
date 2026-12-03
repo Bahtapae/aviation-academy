@@ -4,13 +4,13 @@
 import * as THREE from 'three';
 
 export function buildGround(heightAGL) {
-  const uniforms = { uOff: { value: new THREE.Vector2() }, uSh: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) } };
+  const uniforms = { uOff: { value: new THREE.Vector2() }, uSh: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) } };
   const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vW; uniform vec2 uOff; uniform vec4 uSh[24];
+      varying vec3 vW; uniform vec2 uOff; uniform vec4 uSh[24]; uniform float uStorm; uniform vec3 uStormDir;
       float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -77,7 +77,14 @@ export function buildGround(heightAGL) {
         for (int i = 0; i < 24; i++) { vec4 c = uSh[i]; if (c.w <= 0.0) continue; float d = length((vW.xz - c.xy) / vec2(1.0, 0.8)); sh = max(sh, c.w * (1.0 - smoothstep(c.z * 0.45, c.z, d))); }
         col *= 1.0 - 0.42 * sh;
         diffuseColor.rgb = col;
-      }`);
+      }`).replace('#include <fog_fragment>', `
+      #ifdef USE_FOG
+        float fogFactor = 1.0 - exp(- fogDensity * fogDensity * vFogDepth * vFogDepth);
+        // toward a storm the haze is rain-darkened, matching the sky there; elsewhere it is the normal haze
+        vec3 fdir = normalize(vec3(vW.x - cameraPosition.x, 0.0, vW.z - cameraPosition.z) + 1e-5);
+        float face = uStorm * smoothstep(0.2, 0.96, dot(fdir, uStormDir));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(fogColor, vec3(0.10, 0.12, 0.155), face * 0.95), fogFactor);
+      #endif`);
   };
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(140000, 140000), mat);
   ground.rotation.x = -Math.PI / 2; ground.position.y = -heightAGL; ground.frustumCulled = false;

@@ -50,7 +50,8 @@ window.AACourse = (() => {
     const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.n <= 2;
-      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? 'Cockpit preview' : 'Later';
+      const jd = s.n === 2 ? judgmentAnswered() : 0;
+      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.n === 1 && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -85,6 +86,9 @@ window.AACourse = (() => {
   }
 
   // ---------- SECTION 2: the setting (the cockpit in cruise). Lessons come in a later update. ----------
+  function judgmentAnswered() {
+    try { const j = JSON.parse(localStorage.getItem('aviation-academy-judgment-v1')); return j && j.answers ? Object.keys(j.answers).length : 0; } catch { return 0; }
+  }
   function renderSection2($main) {
     $main.innerHTML = `<div class="s2">
       <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 2</div><h1>Pilot judgment and risk</h1></header>
@@ -104,13 +108,27 @@ window.AACourse = (() => {
           <rect x="230" y="258" width="56" height="9" rx="2" fill="#5A9BD6"/><rect x="230" y="266" width="56" height="9" rx="2" fill="#8A5B34"/>
         </svg>
         <div class="ck-body">
-          <h2 id="ck-h">The setting: you’re in the left seat, in cruise</h2>
-          <p>Every scenario in this section starts from the same place: a Cessna 172 at about 3,500 feet on a clear afternoon. For now, just take your seat and look around. There’s nothing to fly yet.</p>
+          <h2 id="ck-h">Decisions, practiced from the left seat</h2>
+          <p>Questions about the calls a private pilot makes: whether to go, when to turn back or divert, and how to handle pressure, fatigue, weather, fuel and emergencies. You answer them sitting in a Cessna 172 in cruise. The view turns stormy only when a question is about a storm in front of you.</p>
+          <p class="ck-count" id="ck-count">${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far. Your progress is saved in this browser.` : 'Your progress is saved in this browser.'}</p>
           <a class="btn enter-btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
-          <ul class="ck-notes"><li>Drag, or use the arrow keys, to look around. Your seat stays put.</li><li><b>Exit cockpit</b> brings you back here.</li><li>Decisions and scenarios arrive in the next update.</li></ul>
+          <ul class="ck-notes"><li>Short sessions of 10, practice by topic, or review what you missed.</li><li>Drag, or use the arrow keys, to look around. Your seat stays put.</li><li><b>Exit cockpit</b> brings you back here.</li></ul>
         </div>
       </section>
+      <section class="ck-sources" aria-labelledby="ck-src-h">
+        <h2 id="ck-src-h">Where the questions come from</h2>
+        <p id="ck-bank">Every question is labelled with its source.</p>
+        <ul>
+          <li><b>Official FAA samples</b> are copied word for word from the FAA’s published sample tests, dated 8/10/2021. The FAA publishes them without answers, so each answer is worked out from the FAA reference shown with it. The FAA doesn’t say whether any sample appeared on a real test, and neither do we.</li>
+          <li><b>Study-book questions</b>: none. Reproducing questions from ASA’s <i>Private Pilot Test Prep 2027–2028</i> or Gleim’s <i>Private Pilot FAA Knowledge Test Prep</i> (2026) needs the publisher’s written permission.</li>
+          <li><b>Original practice questions</b> are written for this course. Each cites the FAA handbook, AIM paragraph or regulation behind its answer and maps to an objective in the Private Pilot ACS (FAA-S-ACS-6C).</li>
+        </ul>
+      </section>
     </div>`;
+    fetch('cockpit/bank-summary.json').then((r) => (r.ok ? r.json() : null)).then((b) => {
+      const el = document.getElementById('ck-bank'); if (!b || !el) return;
+      el.textContent = `The bank has ${b.total} questions: ${b.official} official FAA samples, ${b.published} study-book questions and ${b.original} original practice questions, covering ${b.objectives} objectives from the Private Pilot ACS. ${b.storm} of them show the storm.`;
+    }).catch(() => {});
     document.getElementById('enter-cockpit').addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || reduced()) return;
       e.preventDefault();

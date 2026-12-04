@@ -14,7 +14,7 @@ const BC = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0,
 export const npWorld = (s, h, r) => new THREE.Vector3(-s, h, NP_POS.z + r);
 
 // how fast each property follows its target, in its own units per second (doors take a little over a second)
-const RATE = { door_L: 0.85, door_R: 0.85, window_L: 1.1, window_R: 1.1, baggage_door: 0.85, oil_door: 1.4, cowl_lift: 0.55, glovebox: 1.4, fuel_cap_L: 1.1, fuel_cap_R: 1.1,
+const RATE = { door_L: 0.85, door_R: 0.85, window_L: 1.1, window_R: 1.1, baggage_door: 0.85, oil_door: 1.4, cowl_lift: 0.42, glovebox: 1.4, fuel_cap_L: 1.1, fuel_cap_R: 1.1,
   dipstick: 0.9, sun_visor_L: 1.4, sun_visor_R: 1.4, vent_L: 2, vent_R: 2, seatback_pilot: 0.9, seatback_copilot: 0.9, seat_pilot: 0.45, seat_copilot: 0.45, parking_brake: 3, fuel_shutoff: 3,
   master: 9, avionics: 9, fuel_pump: 9, beacon: 9, landing_light: 9, taxi_light: 9, nav_lights: 9, strobe: 9, pitot_heat: 9, yoke_pitch: 3.5, yoke_roll: 3.5, rudder: 3.5, trim: 2.5,
   throttle: 2.5, mixture: 2.5, flaps: 4.5, airspeed: 70, altitude: 2500, vspeed: 2500, heading: 120, bank: 40, pitch: 20, turn_rate: 2, slip: 2, cdi1: 2, gs1: 2, cdi2: 2, obs1: 120, obs2: 120,
@@ -70,6 +70,7 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
     const fix = (m) => {
       if (m.userData.fixed) return m; m.userData.fixed = true;
       if (/Glass|^Light_/.test(m.name)) { m.transparent = true; m.depthWrite = false; o.castShadow = false; if (m.name === 'Glass') { m.side = THREE.DoubleSide; m.envMapIntensity = 1.4; } }
+      else if (m.name === 'Skin_Decals') { m.transparent = true; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; if (m.map) m.map.anisotropy = 8; o.castShadow = false; }
       else if (/^TX_/.test(m.name) && !/^TX_scr/.test(m.name)) { m.transparent = false; m.alphaTest = 0.5; }
       return m;
     };
@@ -83,29 +84,58 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
     if (/^Livery_/.test(o.name) || /^Livery_/.test(o.parent?.name || '')) { o.material = o.material.clone(); Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); }
   });
 
+  // ---- placement ----
+  const group = new THREE.Group(); group.name = 'Aviationary_C172S'; group.position.copy(NP_POS); group.rotation.y = Math.PI / 2; group.add(root);
+  group.updateMatrixWorld(true);
   // ---- one draw call per material for everything that never moves ----
   for (const d of driven) d.node.traverse((o) => keepSet.add(o));
   for (const n of [...Object.keys(LIGHTS), ...SCREENS, ...keep]) byName(n)?.traverse((o) => keepSet.add(o));
-  const groups = new Map(), drop = [];
+  const groups = new Map(), drop = [], toRoot = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  // a part's name is its Blender object name; an object with several materials arrives as a group of meshes
+  const partName = (o) => (o.parent && o.parent.type === 'Group' && o.parent !== root ? o.parent.name : o.name);
+  root.traverse((o) => { if (o.isMesh) o.userData.part = partName(o); });
   root.traverse((o) => {
     if (!o.isMesh || keepSet.has(o) || Array.isArray(o.material)) return;
     const g = o.geometry, key = o.material.uuid + '|' + Object.keys(g.attributes).sort().join(',') + '|' + !!g.index;
-    const geo = g.clone().applyMatrix4(o.matrixWorld); for (const k of Object.keys(geo.morphAttributes)) delete geo.morphAttributes[k];
-    if (!groups.has(key)) groups.set(key, { m: o.material, geos: [] }); groups.get(key).geos.push(geo); drop.push(o);
+    const geo = g.clone().applyMatrix4(_M.multiplyMatrices(toRoot, o.matrixWorld)); for (const k of Object.keys(geo.morphAttributes)) delete geo.morphAttributes[k];
+    if (!groups.has(key)) groups.set(key, { m: o.material, geos: [], names: [] }); groups.get(key).geos.push(geo); groups.get(key).names.push(o.userData.part); drop.push(o);
   });
   for (const o of drop) {
     if (o.children.length) { const e = new THREE.Object3D(); e.name = o.name; e.position.copy(o.position); e.quaternion.copy(o.quaternion); e.scale.copy(o.scale); o.parent.add(e); while (o.children.length) e.add(o.children[0]); }
     o.parent.remove(o); o.geometry.dispose();
   }
   const merged = new THREE.Group(); merged.name = 'static'; root.add(merged);
-  for (const { m, geos } of groups.values()) {
+  for (const { m, geos, names } of groups.values()) {
+    const parts = []; let at = 0; for (let i = 0; i < geos.length; i++) { const n = (geos[i].index ? geos[i].index.count : geos[i].attributes.position.count) / 3; parts.push({ start: at, count: n, name: names[i] }); at += n; }
     const geo = geos.length > 1 ? mergeGeometries(geos, false) : geos[0]; if (!geo) continue; geo.computeBoundingSphere();
-    const mesh = new THREE.Mesh(geo, m); mesh.castShadow = !m.transparent; mesh.receiveShadow = true; merged.add(mesh);
+    const mesh = new THREE.Mesh(geo, m); mesh.castShadow = !m.transparent; mesh.receiveShadow = true; mesh.userData.parts = parts; merged.add(mesh);
+  }
+  // Which part is under a ray: the first solid, visible surface. Returns its name and a mesh that covers just that part (for the highlight).
+  const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); let lastPart = null;
+  const shown = (o) => { for (let q = o; q && q !== group; q = q.parent) if (!q.visible) return false; return true; };
+  function partAt(ray, far = 14) {
+    for (const h of ray.intersectObject(group, true)) {
+      if (h.distance > far) break; const o = h.object, mt = o.material;
+      if (!o.isMesh || !mt || mt.transparent || mt.visible === false || mt === ghost || !shown(o)) continue;
+      if (!o.userData.parts) return { name: o.userData.part, obj: o, distance: h.distance };
+      const ps = o.userData.parts; let lo = 0, hi = ps.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ps[mid].start <= h.faceIndex) lo = mid; else hi = mid - 1; }
+      const pt = ps[lo];
+      if (!lastPart || lastPart.src !== o || lastPart.pt !== pt) {
+        if (lastPart) { lastPart.mesh.parent.remove(lastPart.mesh); lastPart.mesh.geometry.dispose(); }
+        const g2 = new THREE.BufferGeometry(); g2.setIndex(o.geometry.index); for (const k in o.geometry.attributes) g2.setAttribute(k, o.geometry.attributes[k]); g2.setDrawRange(pt.start * 3, pt.count * 3); g2.boundingSphere = o.geometry.boundingSphere;
+        const mesh = new THREE.Mesh(g2, ghost); mesh.raycast = () => {}; o.parent.add(mesh); lastPart = { src: o, pt, mesh };
+      }
+      return { name: pt.name, obj: lastPart.mesh, distance: h.distance };
+    }
+    return null;
+  }
+  // A generous, invisible grab volume round a small control, on a layer only the picking ray sees.
+  const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
+  function addProxy(node, pad = 0.03) {
+    node.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(node); if (b.isEmpty()) return; b.expandByScalar(pad);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z), proxyMat); b.getCenter(m.position); m.layers.set(1); m.userData.proxy = true; m.updateMatrixWorld(true); node.attach(m); // the box was sized in world space; attach keeps it there
   }
 
-  // ---- placement ----
-  const group = new THREE.Group(); group.name = 'Aviationary_C172S'; group.position.copy(NP_POS); group.rotation.y = Math.PI / 2; group.add(root);
-  group.updateMatrixWorld(true);
   // glow halos on the lights; the landing and taxi lights share the lens in the left wing's leading edge
   const halos = {};
   const addHalo = (key, nodeName, color, size, dx = 0) => { const n = byName(nodeName); if (!n) return; const h = halo(color); const c = new THREE.Box3().setFromObject(n).getCenter(new THREE.Vector3()); c.x += dx; h.position.copy(group.worldToLocal(c)); h.scale.setScalar(size); group.add(h); h.userData.node = n; h.userData.offset = h.position.clone().sub(group.worldToLocal(n.getWorldPosition(new THREE.Vector3()))); halos[key] = h; };
@@ -155,5 +185,5 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
   }
   const set = (k, v) => { const m = meta[k]; if (!m) return; T[k] = Math.min(m.max, Math.max(m.min, v)); if (k === 'ignition' && T[k] === 4) eng.starter = 0; };
 
-  return { group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, wake: () => { dirty = true; } };
+  return { group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, partAt, addProxy, wake: () => { dirty = true; } };
 }

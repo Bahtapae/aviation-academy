@@ -106,7 +106,7 @@ function stepMove(dt) {
 // a route from where the camera is to a target pose, going around the airplane when needed, always looking at `look`
 function routeTo(target, look, speed = 2.4) {
   const start = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, speed };
-  const via = col.route(rig.pos, target.pos).map((p) => ({ ...pose(p, look), speed }));
+  const via = (avi ? avi.route : col.route)(rig.pos, target.pos).map((p) => ({ ...pose(p, look), speed }));
   return [start, ...via, { ...target, speed }];
 }
 function toExplore() { rig.mode = 'explore'; rig.vel.set(0, 0, 0); rig.fovTarget = 62; refreshUI(); }
@@ -274,14 +274,17 @@ function flapDrag(dx, dy, st) { if (st) { dragStartFlap = S.flapsSet; return; } 
 function yokeDrag(dx, dy) { S.yoke[0] = clamp(S.yoke[0] - dy * 0.0055, -1, 1); S.yoke[1] = clamp(S.yoke[1] + dx * 0.005, -1, 1); }
 
 // ---------- picking ----------
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), extraBlockers = [];
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), extraBlockers = []; ray.layers.enable(1);
 let hovered = null, pointer = { x: 0, y: 0, inside: false };
 const solidHit = (h) => h.object.material && !h.object.material.transparent && h.object.visible && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone()), h.object.material.userData.clipJS));
 function pick(x, y) {
   const r = el.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  return pickItem() || (avi ? avi.partAt(ray) : null);
+}
+function pickItem() {
   const active = items.filter((i) => i.when()); if (!active.length) return null;
-  const hits = ray.intersectObjects(active.map((i) => i.obj), true).filter((h) => h.object.visible);
+  const hits = ray.intersectObjects(active.map((i) => i.obj), true).filter((h) => h.object.visible && h.object.userData.item && h.object.userData.item.when());
   if (!hits.length || hits[0].distance > (seated() ? 1.4 : 12)) return null;
   const blockers = ray.intersectObjects([plane.group, ...extraBlockers], true).filter(solidHit);
   if (blockers.length && blockers[0].distance < hits[0].distance - 0.01 && !blockers[0].object.userData.item) return null;
@@ -290,14 +293,14 @@ function pick(x, y) {
 const seenHover = new Set();
 function hover(it) {
   if (hovered === it) return; glow(hovered, false); hovered = it; glow(it, true);
-  outline.selectedObjects = it ? [it.obj] : [];
-  el.style.cursor = it ? (it.drag ? 'grab' : 'pointer') : 'default';
+  outline.selectedObjects = it ? [it.obj] : []; outline.edgeStrength = it && it.soft ? (it.passive ? 2 : 3) : 5;
+  el.style.cursor = it && !it.passive ? (it.drag ? 'grab' : 'pointer') : 'default';
   if (it) seenHover.add(it.id); updateTip();
 }
 function updateTip() {
   const it = dragging?.item || hovered;
   if (!it || !pointer.inside) { ui.tip.hidden = true; return; }
-  ui.tip.hidden = false; ui.tip.querySelector('b').textContent = it.name; ui.tip.querySelector('span').textContent = it.info ? it.info() : '';
+  ui.tip.hidden = false; ui.tip.classList.toggle('wide', !!it.passive); ui.tip.querySelector('b').textContent = it.name; ui.tip.querySelector('span').textContent = it.info ? it.info() : '';
   ui.tip.style.transform = `translate(${pointer.x + 16}px, ${pointer.y + 14}px)`;
 }
 
@@ -319,7 +322,7 @@ el.addEventListener('pointermove', (e) => {
       const k = 0.0034 * (camera.fov / 62);
       rig.yawT += dx * k; rig.pitchT = clamp(rig.pitchT - dy * k, -1.45, 1.45);
       if (seated()) { rig.yawT = clamp(rig.yawT, -115 * deg, 115 * deg); rig.pitchT = clamp(rig.pitchT, -60 * deg, 38 * deg); }
-    }
+    } else if (!dragging && rig.mode === 'inspect') avi.orbit(dx, dy);
   } else pointer.dirty = { x: e.clientX, y: e.clientY };
   updateTip();
 });
@@ -337,6 +340,7 @@ el.addEventListener('wheel', (e) => {
   e.preventDefault();
   if (seated()) rig.fovTarget = clamp(rig.fovTarget + e.deltaY * 0.03, 26, 66);
   else if (exploring()) rig.vel.addScaledVector(lookDir(), clamp(-e.deltaY * 0.006, -1.5, 1.5));
+  else if (rig.mode === 'inspect') avi.zoom(e.deltaY);
 }, { passive: false });
 
 // ---------- free flight ----------
@@ -362,7 +366,7 @@ function stepFly(dt) {
   rig.vel.lerp(target, 1 - Math.exp(-dt * (has ? 3.2 : 5.5)));
   if (!has && rig.vel.lengthSq() < 1e-5) rig.vel.set(0, 0, 0);
   const before = rig.pos.clone(); rig.pos.addScaledVector(rig.vel, dt);
-  if (col.resolve(rig.pos, 0.08)) { const pushed = rig.pos.clone().sub(before).sub(rig.vel.clone().multiplyScalar(dt)); if (pushed.lengthSq() > 0) { const n = pushed.normalize(), vn = rig.vel.dot(n); if (vn < 0) rig.vel.addScaledVector(n, -vn); } }
+  if (col.resolve(rig.pos, 0.08) | (avi ? avi.resolve(rig.pos, 0.08) : 0)) { const pushed = rig.pos.clone().sub(before).sub(rig.vel.clone().multiplyScalar(dt)); if (pushed.lengthSq() > 0) { const n = pushed.normalize(), vn = rig.vel.dot(n); if (vn < 0) rig.vel.addScaledVector(n, -vn); } }
 }
 
 // ---------- UI ----------
@@ -374,6 +378,7 @@ function refreshUI() {
   if (cowl.state !== 'off') ui.parts.hidden = true;
   if (exploring()) setHint(door.state === 'open' ? 'The door is open. <b>Click Get in</b> when you are ready to climb aboard.' : '<b>Click the door handle</b> to open the door. Fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Space</kbd> up, <kbd>C</kbd> or <kbd>Ctrl</kbd> down, <kbd>Shift</kbd> faster. Drag to look.');
   else setHint('');
+  avi?.refreshUI();
 }
 let toastT = 0; function toast(msg, ms = 3200) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (ui.toast.hidden = true), ms); }
 function nudge() { plane.doorL.handle.userData.bump = 1.6; toast('Open the door first. The handle is on the back edge of the door, below the window.'); }
@@ -383,7 +388,7 @@ ui.parts.querySelector('ol').innerHTML = plane.engine.parts.map((p, i) => `<li><
 ui.parts.querySelectorAll('button[data-i]').forEach((b) => b.addEventListener('click', () => focusPart(plane.engine.parts[+b.dataset.i])));
 ui.card.querySelector('.close').addEventListener('click', () => study(null));
 ui.getin.addEventListener('click', getIn); ui.getin2.addEventListener('click', getIn);
-$('#out').addEventListener('click', () => getOut()); $('#replay').addEventListener('click', replay);
+$('#out').addEventListener('click', () => (avi?.seatedHere ? avi.getOut() : getOut())); $('#replay').addEventListener('click', () => (avi?.seatedHere ? avi.replay() : replay()));
 $('#ahead').addEventListener('click', () => { if (!seated()) return; rig.yawT = 0; rig.pitchT = -14 * deg; rig.fovTarget = 62; });
 ui.slow.addEventListener('click', () => { slow = !slow; ui.slow.setAttribute('aria-pressed', slow); ui.slow.textContent = slow ? 'Normal speed' : 'Slow motion'; });
 ui.sound.addEventListener('click', () => { sounds.setOn(!sounds.on); ui.sound.setAttribute('aria-pressed', !sounds.on); ui.sound.textContent = sounds.on ? 'Sound on' : 'Sound off'; });
@@ -400,7 +405,7 @@ const SPOTS = {
 };
 function goTo(s) { if (!exploring() || move) return; playPath(routeTo(s, s.target, 4.5), { onEnd: toExplore }); }
 document.querySelectorAll('#spots [data-spot]').forEach((b) => b.addEventListener('click', () => goTo(SPOTS[b.dataset.spot])));
-$('#reset').addEventListener('click', () => { if (move) return; if (seated()) getOut(() => { toExplore(); goTo(SPOTS.door); }); else goTo(SPOTS.door); });
+$('#reset').addEventListener('click', () => { if (move) return; if (avi?.active) { avi.fly('door'); return; } if (seated()) getOut(() => { toExplore(); goTo(SPOTS.door); }); else goTo(SPOTS.door); });
 function setLevel(i, manual) { level = i; pixelRatio = LEVELS[i].pr; renderer.setPixelRatio(pixelRatio); resize(); ui.quality.textContent = 'Quality: ' + LEVELS[i].name; if (manual) { levelLocked = true; try { localStorage.setItem('c172-quality', String(i)); } catch {} } }
 ui.quality.addEventListener('click', () => setLevel((level + 1) % LEVELS.length, true));
 const fsBtn = $('#fullscreen');
@@ -458,7 +463,7 @@ function frame() {
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }
 // the Aviationary 172S from Blender, parked beside this airplane (the walkaround page only; the guided flight has its own host)
-const avi = HOST ? null : initAviationary({ scene, world, rig, items, prepItem, pose, playPath, routeTo, toExplore, exploring, seated, getOut, sounds, toast, refreshUI, blockers: extraBlockers, moving: () => !!move, goHome: () => goTo(SPOTS.door) });
+const avi = HOST ? null : initAviationary({ scene, world, rig, camera, col, items, prepItem, pose, playPath, routeTo, toExplore, exploring, seated, sounds, toast, setHint, refreshUI, blockers: extraBlockers, moving: () => !!move, goHome: () => goTo(SPOTS.door) });
 resize(); refreshUI(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });
@@ -476,4 +481,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { avi, THREE, scene, composer, sounds, toast, refreshUI, setHint, exploring, seated, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { avi, pick, THREE, scene, composer, sounds, toast, refreshUI, setHint, exploring, seated, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

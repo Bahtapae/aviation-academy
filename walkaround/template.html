@@ -67,7 +67,7 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 #np-switch button{min-height:34px;padding:6px 11px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #np-switch button:hover{background:#fff}
 #np-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#np-panel{left:max(16px,env(safe-area-inset-left,0px));top:calc(142px + env(safe-area-inset-top,0px));width:min(332px,calc(100vw - 32px));max-height:calc(100vh - 160px);overflow:auto;padding:12px 12px 14px;z-index:5;overscroll-behavior:contain}
+#np-panel{left:max(16px,env(safe-area-inset-left,0px));top:calc(142px + env(safe-area-inset-top,0px));width:min(332px,calc(100vw - 32px));max-height:calc(100vh - 290px);overflow:auto;padding:12px 12px 14px;z-index:5;overscroll-behavior:contain}
 #np-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #np-panel h2{margin:0;font-size:16px}
 #np-hide{min-height:32px;padding:5px 10px;font-size:12px}
@@ -93,18 +93,27 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 .np-note{margin:0;font-size:12px;color:#46525B}
 .np-eng{margin:0;padding:7px 9px;border-radius:7px;background:rgba(24,35,43,.07);font-weight:700;font-size:13px}
 .np-btn{min-height:34px;font-size:12px;box-shadow:none}
-body.np-on #spots,body.np-on #hint,body.np-on #getin,body.np-on #parts,body.np-on #card{display:none!important}
-@media (max-width:760px){#np-switch{top:calc(112px + env(safe-area-inset-top,0px))}#np-panel{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:46vh}}
+#np-bar,#np-ibar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px);z-index:4}
+#np-bar span,#np-ibar span{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--glass);border-radius:8px;padding:10px 10px;backdrop-filter:blur(10px)}
+#np-getin{position:fixed;left:0;top:0;z-index:4;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(120,10,70,.7)}
+#np-getin::after{content:'';position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--mag);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#tip.wide{white-space:normal;max-width:300px}
+#tip.wide span{display:block;margin-top:2px;line-height:1.4}
+@media (max-width:760px){#np-bar span,#np-ibar span{display:none}#np-bar button,#np-ibar button{padding:8px 9px;font-size:12px}}
+body.np-on #spots,body.np-on #getin,body.np-on #parts,body.np-on #card{display:none!important}
+@media (max-width:760px){#np-switch{top:calc(112px + env(safe-area-inset-top,0px))}#np-panel{top:calc(162px + env(safe-area-inset-top,0px));left:8px;right:auto;width:min(332px,calc(100vw - 16px));max-height:42vh}}
 @media (max-width:600px){#np-switch button{font-size:12px;padding:6px 8px}}
 </style>
 <div id="stage" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>
 <div id="np-switch" class="placard" role="group" aria-label="Which airplane"><button data-np="0" aria-pressed="true">Current model</button><button data-np="1" aria-pressed="false">New model</button></div>
+<div id="np-bar" hidden role="group" aria-label="New model"><button id="np-getin2" class="primary" hidden>Get in</button><button id="np-inspect">Inspect engine</button><span>Fly to</span><button data-npspot="door">Door</button><button data-npspot="nose">Nose</button><button data-npspot="wing">Wing</button><button data-npspot="baggage">Baggage door</button><button data-npspot="tail">Tail</button><button data-npspot="whole">Whole plane</button></div>
+<div id="np-ibar" hidden role="group" aria-label="Engine inspection"><span>Engine</span><button data-view="front">Front</button><button data-view="left">Left side</button><button data-view="right">Right side</button><button data-view="top">Top</button><button id="np-lower" aria-pressed="false">Hide lower cowling</button><button id="np-done" class="primary">Done inspecting</button></div>
+<button id="np-getin" class="primary" hidden>Get in</button>
 <aside id="np-panel" class="placard" hidden aria-label="Aviationary 172S controls">
-<header><h2>Aviationary 172S</h2><button id="np-hide" aria-expanded="true">Hide controls</button></header>
-<p class="np-lede">The new model, built in Blender and parked beside the current one. Every door, control surface and switch moves: click parts on the airplane, or use the controls below.</p>
+<header><h2>Aviationary 172S</h2><button id="np-hide" aria-expanded="false">Show controls</button></header>
+<p class="np-lede">Click parts on the airplane itself, or use these controls.</p>
 <p id="np-status" hidden></p>
-<div class="np-go" role="group" aria-label="Go to"><button data-npspot="walk">Pilot door</button><button data-npspot="cockpit">Cockpit</button><button data-npspot="engine">Engine</button><button data-npspot="wing">Wing</button><button data-npspot="baggage">Baggage door</button><button data-npspot="tail">Tail</button><button data-npspot="whole">Whole plane</button></div>
 <div class="np-all"><button id="np-open">Open everything</button><button id="np-close">Close everything</button><button id="np-reset">Reset</button></div>
 <div id="np-body"></div>
 </aside>

@@ -61,9 +61,54 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 @media (max-width:760px){#spots span{display:none}#spots button{padding:8px 9px;font-size:12px}#hint{bottom:calc(118px + env(safe-area-inset-bottom,0px))}#tools{flex-wrap:wrap;justify-content:flex-end;max-width:60vw}}
 @media (max-width:600px){#title p{display:none}#title h1{font-size:17px}#tools button{padding:8px 10px}#hint{font-size:13px}}
 @media (prefers-reduced-motion:reduce){#fade,#loading{transition:none}}
+
+/* the second airplane: the Aviationary 172S from Blender, with its own control panel */
+#np-switch{top:calc(88px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));display:flex;gap:4px;padding:4px}
+#np-switch button{min-height:34px;padding:6px 11px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#np-switch button:hover{background:#fff}
+#np-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#np-panel{left:max(16px,env(safe-area-inset-left,0px));top:calc(142px + env(safe-area-inset-top,0px));width:min(332px,calc(100vw - 32px));max-height:calc(100vh - 160px);overflow:auto;padding:12px 12px 14px;z-index:5;overscroll-behavior:contain}
+#np-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#np-panel h2{margin:0;font-size:16px}
+#np-hide{min-height:32px;padding:5px 10px;font-size:12px}
+#np-panel.collapsed>:not(header){display:none}
+.np-lede{margin:6px 0 10px;font-size:12.5px;color:#46525B;line-height:1.45}
+#np-status{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(29,95,168,.09);color:var(--blue);font-size:13px}
+.np-go,.np-all{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.np-go button,.np-all button{min-height:32px;padding:5px 9px;font-size:12px}
+.np-all button{font-weight:400}
+#np-panel details{border-top:1px solid rgba(24,35,43,.12);padding:2px 0}
+#np-panel summary{cursor:pointer;font-weight:700;font-size:14px;padding:9px 2px;list-style-position:inside}
+#np-panel summary:focus-visible{outline:3px solid var(--blue);outline-offset:1px;border-radius:6px}
+.np-rows{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0 0 10px}
+.np-tog{min-height:36px;padding:6px 8px;font-size:12px;text-align:left;box-shadow:none}
+.np-tog[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.np-sl,.np-seg,.np-note,.np-eng,.np-btn{grid-column:1/-1}
+.np-sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px;padding:2px 0}
+.np-sl output{font-weight:700;font-size:12px;color:var(--blue)}
+.np-sl input{grid-column:1/-1;width:100%;accent-color:var(--blue);height:24px;margin:0}
+.np-seg{font-size:12.5px}
+.np-seg div{display:flex;gap:3px;margin-top:3px}
+.np-seg button{flex:1;min-height:32px;padding:4px 2px;font-size:11.5px;box-shadow:none}
+.np-note{margin:0;font-size:12px;color:#46525B}
+.np-eng{margin:0;padding:7px 9px;border-radius:7px;background:rgba(24,35,43,.07);font-weight:700;font-size:13px}
+.np-btn{min-height:34px;font-size:12px;box-shadow:none}
+body.np-on #spots,body.np-on #hint,body.np-on #getin,body.np-on #parts,body.np-on #card{display:none!important}
+@media (max-width:760px){#np-switch{top:calc(112px + env(safe-area-inset-top,0px))}#np-panel{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:46vh}}
+@media (max-width:600px){#np-switch button{font-size:12px;padding:6px 8px}}
 </style>
 <div id="stage" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>
+<div id="np-switch" class="placard" role="group" aria-label="Which airplane"><button data-np="0" aria-pressed="true">Current model</button><button data-np="1" aria-pressed="false">New model</button></div>
+<aside id="np-panel" class="placard" hidden aria-label="Aviationary 172S controls">
+<header><h2>Aviationary 172S</h2><button id="np-hide" aria-expanded="true">Hide controls</button></header>
+<p class="np-lede">The new model, built in Blender and parked beside the current one. Every door, control surface and switch moves: click parts on the airplane, or use the controls below.</p>
+<p id="np-status" hidden></p>
+<div class="np-go" role="group" aria-label="Go to"><button data-npspot="walk">Pilot door</button><button data-npspot="cockpit">Cockpit</button><button data-npspot="engine">Engine</button><button data-npspot="wing">Wing</button><button data-npspot="baggage">Baggage door</button><button data-npspot="tail">Tail</button><button data-npspot="whole">Whole plane</button></div>
+<div class="np-all"><button id="np-open">Open everything</button><button id="np-close">Close everything</button><button id="np-reset">Reset</button></div>
+<div id="np-body"></div>
+</aside>
+
 <div id="tools"><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Back to the door</button></div>
 <div id="hint" class="placard" role="status"></div>
 <div id="spots" role="group" aria-label="Fly to a spot"><button id="getin2" class="primary" hidden>Get in</button><button id="cowlbtn">Open the cowling</button><button id="partsbtn" hidden>Engine parts</button><span>Fly to</span><button data-spot="door">Door</button><button data-spot="nose">Nose</button><button data-spot="nosegear">Nose gear</button><button data-spot="wheel">Main wheel</button><button data-spot="wing">Wing</button><button data-spot="tail">Tail</button><button data-spot="engine">Engine</button><button data-spot="whole">Whole plane</button></div>

@@ -10,6 +10,7 @@ import { Sim } from './sim/core.js';
 import { controls as ctlSys, electrical, engine, aero } from './sim/systems.js';
 import { makeCollider } from './collide.js';
 import { ease, clamp, lerp, deg, inCut } from './util.js';
+import { initAviationary } from './aviationary.js';
 
 const $ = (s) => document.querySelector(s);
 const ui = { card: $('#card'), parts: $('#parts'), cowlBtn: $('#cowlbtn'), partsBtn: $('#partsbtn'), stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow'), getin: $('#getin'), getin2: $('#getin2') };
@@ -263,7 +264,8 @@ const items = [
 // every engine part is clickable once you can see it
 for (const part of plane.engine.parts) if (part.id !== 'dipstick') items.push({ id: 'p-' + part.id, obj: part.obj, name: part.name, noBump: true, when: () => exploring() && cowl.state === 'off', click: () => focusPart(part), info: () => 'Click to look closer' });
 items.push({ id: 'p-dipstick-filler', obj: plane.engine.oilFiller.children[0], name: 'Oil filler neck', noBump: true, when: () => exploring() && engineOpen(), click: () => focusPart(plane.engine.parts.find((p) => p.id === 'dipstick')), info: () => 'Click to look closer' });
-for (const it of items) it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive && !o.userData.glowable) { const m0 = o.material, m = m0.clone(); m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; m.userData = m0.userData; o.material = m; o.userData.glowable = true; o.userData.baseEmissive = m.emissive.clone(); } });
+function prepItem(it) { it.obj.traverse((o) => { o.userData.item = it; if (o.isMesh && o.material && o.material.emissive && !o.userData.glowable) { const m0 = o.material, m = m0.clone(); m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; m.userData = m0.userData; o.material = m; o.userData.glowable = true; o.userData.baseEmissive = m.emissive.clone(); } }); }
+for (const it of items) prepItem(it);
 function glow(it, on) { if (!it) return; it.obj.traverse((o) => { if (o.userData.glowable) { if (on) o.material.emissive.set('#5A3A00'); else o.material.emissive.copy(o.userData.baseEmissive); } }); }
 const flapName = (v) => (v === 30 ? 'FULL' : v + '°');
 function flapNote() {}
@@ -272,7 +274,7 @@ function flapDrag(dx, dy, st) { if (st) { dragStartFlap = S.flapsSet; return; } 
 function yokeDrag(dx, dy) { S.yoke[0] = clamp(S.yoke[0] - dy * 0.0055, -1, 1); S.yoke[1] = clamp(S.yoke[1] + dx * 0.005, -1, 1); }
 
 // ---------- picking ----------
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), extraBlockers = [];
 let hovered = null, pointer = { x: 0, y: 0, inside: false };
 const solidHit = (h) => h.object.material && !h.object.material.transparent && h.object.visible && !(h.object.material.userData.shapes && inCut(h.object.material.userData.shapes, h.object.worldToLocal(h.point.clone()), h.object.material.userData.clipJS));
 function pick(x, y) {
@@ -281,7 +283,7 @@ function pick(x, y) {
   const active = items.filter((i) => i.when()); if (!active.length) return null;
   const hits = ray.intersectObjects(active.map((i) => i.obj), true).filter((h) => h.object.visible);
   if (!hits.length || hits[0].distance > (seated() ? 1.4 : 12)) return null;
-  const blockers = ray.intersectObjects([plane.group], true).filter(solidHit);
+  const blockers = ray.intersectObjects([plane.group, ...extraBlockers], true).filter(solidHit);
   if (blockers.length && blockers[0].distance < hits[0].distance - 0.01 && !blockers[0].object.userData.item) return null;
   return hits[0].object.userData.item;
 }
@@ -326,7 +328,7 @@ const endPointer = (e) => {
   if (!down) return;
   const wasClick = down.moved < 7;
   if (dragging?.press) dragging.item.press(false);
-  if (wasClick && down.it && down.it.click && !dragging?.press) { down.it.click(); if (!down.it.drag) down.it.obj.userData.bump = 1; }
+  if (wasClick && down.it && down.it.click && !dragging?.press) { down.it.click(); if (!down.it.drag && !down.it.np) down.it.obj.userData.bump = 1; }
   dragging = null; down = null; pointer.dirty = { x: e.clientX, y: e.clientY };
 };
 el.addEventListener('pointerup', endPointer); el.addEventListener('pointercancel', endPointer);
@@ -449,11 +451,14 @@ function frame() {
   stepMarker(t); placeGetIn();
   if (pointer.dirty && !down) { hover(move ? null : pick(pointer.dirty.x, pointer.dirty.y)); pointer.dirty = null; }
   if (dragging || hovered) updateTip();
+  avi?.step(dt, t);
   HOST?.beforeRender?.(dt, t);
   composer.render();
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }
+// the Aviationary 172S from Blender, parked beside this airplane (the walkaround page only; the guided flight has its own host)
+const avi = HOST ? null : initAviationary({ scene, world, rig, items, prepItem, pose, playPath, routeTo, toExplore, exploring, seated, getOut, sounds, toast, refreshUI, blockers: extraBlockers, moving: () => !!move, goHome: () => goTo(SPOTS.door) });
 resize(); refreshUI(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });
@@ -471,4 +476,4 @@ function checkPath(n = 160) {
   for (let i = 0; i <= n; i++) { const u = i / n, p = move.curve.getPointAt(u), c = clearanceAt(p); if (c.d < worst.d) worst = { ...c, u, p: p.toArray().map((v) => +v.toFixed(3)) }; }
   return worst;
 }
-window.__c172 = { THREE, scene, composer, sounds, toast, refreshUI, setHint, exploring, seated, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };
+window.__c172 = { avi, THREE, scene, composer, sounds, toast, refreshUI, setHint, exploring, seated, cowl, toggleCowl, openCowl, focusPart, study, oil, dip, plane, rig, camera, door, toggleDoor, getIn, getOut, replay, goTo, SPOTS, items, sim, col, setLevel, checkPath, clearanceAt, keys, get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, renderer };

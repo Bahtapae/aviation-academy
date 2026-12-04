@@ -6,10 +6,10 @@
 //
 // A checkpoint is either a question from the bank (question: id) or a card the scenario draws itself (render).
 // It is attached to a named moment of the flight (see the flight plan) or to a time within a phase, for example
-// { phase: 'taxi', time: 22 } or { moment: 'approach.base', after: 5 }. topic is the Study topic it belongs to, so
-// the card can carry the same name as the lesson and open it. observe hides the choices until the student has looked.
+// { phase: 'taxi', time: 22 } or { moment: 'approach.base', after: 5 }. topic is the card of Study for This Flight
+// that prepares it (cards.js): the card names it, and a missed decision opens it. observe hides the choices until the
+// student has looked.
 import { QUESTIONS, OBJECTIVES } from '../../cockpit/bank/index.js';
-import { TOPIC_OF_SUB } from '../../judgment/content.js';
 import { SCENARIO_CHECKPOINTS, bindScenario, debriefHtml, resetScenario, S } from '../../judgment/scenario.js';
 
 const [BRIEFING, UPDATE, LATE, ARRIVAL] = SCENARIO_CHECKPOINTS;
@@ -17,7 +17,6 @@ const [BRIEFING, UPDATE, LATE, ARRIVAL] = SCENARIO_CHECKPOINTS;
 export default {
   id: 'pilot-judgment', title: 'Pilot judgment and risk', back: '../#/course/2', bank: QUESTIONS, objectives: OBJECTIVES,
   phases: ['preflight', 'taxi', 'takeoff', 'enroute', 'approach', 'landing'],
-  topicOf: (q) => TOPIC_OF_SUB[q.sub] || null,
   scenario: { bind: bindScenario, debrief: debriefHtml, reset: resetScenario, state: S },
   scene: {
     // an airplane lands on Runway 27 while you hold short
@@ -29,22 +28,22 @@ export default {
   },
   checkpoints: [
     BRIEFING,
-    { id: 'fuel-sample', phase: 'preflight', at: 'preflight.fuelSample', question: 'PJR-ACFT-09',
+    { id: 'fuel-sample', phase: 'preflight', at: 'preflight.fuelSample', question: 'PJR-ACFT-09', topic: 'fuel',
       cue: 'You drained a fuel sample from the left wing. Look at the cup before you decide.', figure: 'fuel-sample',
       observe: 'In the cup, find where the blue fuel ends. What is underneath it?' },
-    { id: 'passenger-brief', phase: 'taxi', at: 'taxi.engineStart', question: 'PJR-WORK-02', look: { yaw: 0, pitch: -6 },
+    { id: 'passenger-brief', phase: 'taxi', at: 'taxi.engineStart', question: 'PJR-WORK-02', topic: 'passenger', look: { yaw: 0, pitch: -6 },
       cue: 'Engine running on the ramp. Sam is in the right seat, excited, and has not stopped talking since the door closed.' },
-    { id: 'hold-short', phase: 'taxi', at: 'taxi.holdShort', question: 'PJR-WORK-03', look: { target: 'traffic', fov: 46 },
+    { id: 'hold-short', phase: 'taxi', at: 'taxi.holdShort', question: 'PJR-WORK-03', topic: 'radio', look: { target: 'traffic', fov: 46 },
       cue: 'You are stopped at the hold-short line for Runway 27, with the run-up done.',
       observe: 'Look at the runway in front of you. Find the airplane that has just landed before you read on.' },
-    { id: 'climb-300', phase: 'takeoff', at: 'takeoff.300agl', question: 'PJR-EMER-06', topic: 'ahead', look: { yaw: 0, pitch: -13 },
+    { id: 'climb-300', phase: 'takeoff', at: 'takeoff.300agl', question: 'PJR-EMER-06', topic: 'takeoff', look: { yaw: 0, pitch: -13 },
       cue: 'The altimeter is passing 1,100 feet: you are 300 feet above the runway you just left. The engine is running normally. A pilot who is ahead of the airplane has already decided what to do if it stops here.',
       observe: 'Look over the nose. Where could you land from here?' },
     UPDATE, LATE, ARRIVAL,
-    { id: 'narrow-runway', phase: 'approach', at: { moment: 'approach.finalEstablished', after: 12 }, question: 'PJR-FIT-18', look: { yaw: 0, pitch: -4, cuePitch: 0.5, fov: 27 },
+    { id: 'narrow-runway', phase: 'approach', at: { moment: 'approach.finalEstablished', after: 12 }, question: 'PJR-FIT-18', topic: 'final', look: { yaw: 0, pitch: -4, cuePitch: 0.5, fov: 27 },
       cue: 'Cedar Flats, Runway 9, is straight ahead, about a mile away. It is 60 feet wide; the runway you took off from is 150.',
       observe: 'Look at the runway. Does it look the way the runway at home looks from a mile out?' },
-    { id: 'short-final', phase: 'landing', at: 'landing.shortFinal', question: 'FAA-SPA-32', topic: 'reassess', look: { yaw: 0, pitch: -6, cuePitch: -0.5, fov: 34 },
+    { id: 'short-final', phase: 'landing', at: 'landing.shortFinal', question: 'FAA-SPA-32', topic: 'shortfinal', look: { yaw: 0, pitch: -6, cuePitch: -0.5, fov: 34 },
       cue: 'Short final, 200 feet up: 65 knots, lined up with the centre line, two red and two white lights beside the runway. This approach is stable. The decision to go around is one you make before you need it.' },
   ],
   // where the view turns by itself at a few moments, so the student is looking at what matters (yaw and pitch in

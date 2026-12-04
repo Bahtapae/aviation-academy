@@ -3,7 +3,7 @@
 One continuous, automatically flown Cessna 172 flight, from the walkaround to the runway exit. The airplane's motion
 is guided; the student makes the pilot's decisions. Page: `flight/index.html` (built by `walkaround/build-flight.mjs`).
 
-The page opens on a start screen with two ways in, side by side: **Study** (nine short lessons, `../judgment/`) and
+The page opens on a start screen with two ways in, side by side: **Study for This Flight** (a briefing built from this flight, `../judgment/`) and
 **Start Guided Flight**. `flight/?start=study` and `flight/?start=fly` go straight to one of them. The flight stops
 at checkpoints. A checkpoint is either a question from the section's bank or a card the lesson draws itself, which is
 how the scenario shows a briefing, a pilot's personal minimums and a passenger's message, and lets the choice change
@@ -20,8 +20,10 @@ The flight and the lesson are separate:
 | `lessons/index.js` | The list of lessons. `flight/?lesson=<id>` opens one; the first is the default. |
 | `lesson.js` | Runs checkpoints: holds the flight clock, shows the card, resumes. Scenario cards may `skip` a later checkpoint, `jump` the clock, or `rewind` to replay a decision. |
 | `host.js` | Joins the flight to the walkaround page (same airplane, door and Get in), and owns the start screen, the Study overlay and the debriefs. |
-| `../judgment/content.js` | The nine Study lessons, the glossary and the topic names shared with the flight's cards. |
-| `../judgment/study.js`, `visuals.js` | The Study overlay: lesson list, pictures, definitions in place, each lesson's decision, the application question, saved progress (`localStorage` key `aviation-academy-pjr-v2`). |
+| `../judgment/cards.js` | Study for This Flight: 16 cards in flight order. Each names where it is used (`uses`: checkpoint ids), teaches its words around one picture, has a practice task that is not the flight's own question, and keeps the wider FAA reading one click deeper. |
+| `../judgment/terms.js` | The glossary (full name, short definition, an example from this flight, the FAA source, the card that teaches it), `markTerms` (underlines the words in any text) and the definitions that open beside a tapped word, in Study and in the flight. |
+| `../judgment/cardvisuals.js` | The cards' pictures: the route map, an annotated briefing, Sam-style messages, cockpit photos from our Cessna with cues to reveal or find, PAPI lights. Photos are in `flight/img/study-*.jpg`. |
+| `../judgment/study.js` | The Study overlay: the list, each card, its practice, saved progress (`localStorage` key `aviation-academy-pjr-v3`), cards marked for review after a missed decision, and the older topic lessons one click deeper (`content.js`, `visuals.js`), which never show the flight's own questions. |
 | `../judgment/scenario.js` | The flight's scenario, “the lunch flight”: its cards, branches and debrief. |
 
 ## Add a checkpoint
@@ -36,8 +38,10 @@ Edit the lesson file, add one line to `checkpoints`, rebuild. The flight does no
 - `question` is an id from the lesson's bank. Wording, choices, answer and explanations are read from the bank.
 - `observe` (optional) is one sentence telling the student what to look at. The choices stay hidden until they press
   "I have looked. Show the question".
-- `topic` (optional) names the Study topic; by default it comes from the question's subtopic. The card shows the
-  topic's name and, after the answer, a "Study card" button that opens that lesson and returns to the same moment.
+- `topic` names the study card that prepares this moment (an id from `../judgment/cards.js`). The card shows its
+  name and, after the answer, a "Study card" button ("Review this concept" after a miss) that opens that card and
+  returns to the same moment. Run `node check-study.mjs` after any change: it traces every word in the flight back
+  to the card that teaches it and fails if a word is used before Study teaches it.
 - Instead of `question`, a checkpoint may give `render(api)` and draw its own card (see `../judgment/scenario.js`).
   `api.done(result)` closes it and resumes the flight.
 - `at` is a named moment (`'approach.base'`), a moment with an offset in seconds (`{ moment, after }`), or a time
@@ -74,7 +78,9 @@ set `title` and `back`, and add it to `lessons/index.js`.
 
 ```
 cd walkaround && node build-flight.mjs        # writes ../flight/index.html
-node tests/study.cjs                          # the Study path: lesson, definition, decision, question, citation, resume
+node check-study.mjs                          # every word in the flight traced to the Study card that teaches it
+node tests/study-flight.cjs                   # Study for This Flight, then that flight: definitions, Review this concept
+node tests/study.cjs                          # the Study cards: list, definitions, practice, sources, resume, phone
 node tests/guided-delay.cjs                   # the flight's ground branch: briefing, cues, delay, debrief, replay
 node tests/guided-flight.cjs                  # the whole flight twice: divert early, then replay and press on
 ```

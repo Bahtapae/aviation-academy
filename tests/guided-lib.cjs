@@ -16,6 +16,10 @@ exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, tou
   const shot = async (name, wait = 500) => { await p.waitForTimeout(wait); await p.screenshot({ path: path.join(OUT, name + '.png') }); };
   const ready = () => p.waitForFunction(() => window.__flight && __flight.runner, null, { timeout: 400000 });
   const card = (sel) => p.locator('#fcard ' + sel);
+  // choose a control the way a student does who wants the control, not a word in it: underlined words inside a
+  // choice open their definition, so press the control near its bottom-right corner, in its padding
+  const pick = async (target) => { const l = typeof target === 'string' ? p.locator(target).first() : target; await l.scrollIntoViewIfNeeded(); const r = await l.boundingBox(), drawn = await l.evaluate((e) => e instanceof SVGElement);
+    await (drawn ? p.mouse.click(r.x + r.width / 2, r.y + r.height / 2) : p.mouse.click(r.x + r.width - 5, r.y + r.height - 4)); };
   // read the three tabs of a scenario card, then press its "I have read" button
   const readTabs = async () => { for (const t of await p.locator('#fcard [role=tab]').all()) await t.click(); await p.click('#fcard #snext'); };
   // answer a bank question on the card (after pressing the "I have looked" button if there is one)
@@ -34,6 +38,6 @@ exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, tou
     await p.waitForFunction(() => __flight.F.mode === 'flying', null, { timeout: 300000, polling: 200 });
   };
   const state = () => p.evaluate(() => { const f = __flight; return { t: f.t, mode: f.F.mode, paused: f.runner.st.paused, active: f.runner.st.active && f.runner.st.active.id, alt: f.F.s.alt, storm: f.world.stormLevel, near: f.world.storms.near, gloom: f.world.gloom, hdg: f.F.s.hdg, leg: f.F.s.leg, sc: { ...f.lesson.scenario.state }, fired: f.runner.cps.filter((c) => c.fired && !c.skipped).map((c) => c.id) }; });
-  return { b, ctx, p, errs, shot, ready, card, readTabs, answer, fly, board, state };
+  return { b, ctx, p, errs, shot, ready, card, pick, readTabs, answer, fly, board, state };
 };
 exports.report = (res, errs) => { const fail = res.filter((r) => r.startsWith('FAIL')).length; console.log(res.join('\n')); if (errs.length) console.log('page errors:\n' + errs.slice(0, 8).join('\n')); console.log(`\n${res.length - fail} passed, ${fail} failed`); return fail; };

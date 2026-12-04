@@ -6,22 +6,22 @@
 const { open, report } = require('./guided-lib.cjs');
 (async () => {
   const fonts = process.env.PJR_FONTS ? require(process.env.PJR_FONTS) : null;
-  const { b, p, errs, shot, ready, readTabs, answer, fly, board, state } = await open({ fonts }); const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); console.log((c ? 'PASS ' : 'FAIL ') + m); };
+  const { b, p, errs, shot, ready, pick, readTabs, answer, fly, board, state } = await open({ fonts }); const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); console.log((c ? 'PASS ' : 'FAIL ') + m); };
   const M = (name) => p.evaluate((n) => __flight.flight.moments[n], name);
   const held = async (what) => { const a = await state(); await p.waitForTimeout(1500); const z = await state(); ok(a.paused && z.t === a.t, `${what}: the flight is held while the card is open (${a.t.toFixed(1)} s)`); return z; };
   const go = () => p.click('#fcard #fgo');
   await ready(); await p.click('#jgo-fly'); await p.waitForSelector('#fcard:not([hidden]) [role=tab]');
 
   // ---------- before departure ----------
-  await readTabs(); await p.locator('#sp-wx .jhot').nth(2).click(); await p.click('#snext'); await p.locator('#sp-msg .jhot').nth(1).click(); await p.click('#snext');
-  await p.click('[data-plan=revised]'); ok(/alternate/.test(await p.locator('#sfb').textContent()), 'plan “Go, with a way out” is explained before it is flown'); await p.click('#sgo');
+  await readTabs(); await pick(p.locator('#sp-wx .jhot').nth(2)); await p.click('#snext'); await pick(p.locator('#sp-msg .jhot').nth(1)); await p.click('#snext');
+  await pick('[data-plan=revised]'); ok(/alternate/.test(await p.locator('#sfb').textContent()), 'plan “Go, with a way out” is explained before it is flown'); await p.click('#sgo');
   let s = await state(); ok(!s.paused && s.mode === 'preflight' && s.sc.plan === 'revised', 'the plan leads to the airplane: preflight continues');
   ok(await p.evaluate(() => document.body.classList.contains('need-preflight')), 'boarding waits for the fuel sample');
   await p.click('#fsample', { timeout: 120000 }); await p.waitForFunction(() => { const c = __c172; if (c.move) c.setT(1); return __flight.runner.st.paused; }, null, { timeout: 240000, polling: 200 });
   ok(await p.locator('#fcard #fseen').isVisible() && !(await p.locator('#fcard .choices').isVisible()), 'fuel sample: the cup is shown first; the choices wait'); await shot('pjr-10-fuel-sample');
-  await answer(); ok(/Correct/.test(await p.locator('#fresult .verdict').textContent()) && /Study card: Checking the airplane/.test(await p.locator('#fstudy').textContent()), 'the explanation offers the Study card with the same topic name');
+  await answer(); ok(/Correct/.test(await p.locator('#fresult .verdict').textContent()) && /Study card: The fuel sample/.test(await p.locator('#fstudy').textContent()), 'the explanation offers the study card by name');
   // Study from a flight explanation, and back to the same moment
-  await p.click('#fstudy'); await p.waitForSelector('#jstudy .jlesson'); ok((await p.locator('#jret').textContent()) === 'Back to the flight', 'Study opens over the flight with a way back'); await p.click('#jret');
+  await p.click('#fstudy'); await p.waitForSelector('#jstudy .jcard[data-card=fuel]'); ok((await p.locator('#jret').textContent()) === 'Back to the flight', 'Study opens over the flight with a way back'); await p.click('#jret');
   ok(await p.locator('#fcard #fgo').isVisible() && (await state()).active === 'fuel-sample', 'returning from Study lands on the same card'); await go();
   await board(); ok((await state()).mode === 'flying', 'aboard through Get in; the flight starts');
 
@@ -39,13 +39,13 @@ const { open, report } = require('./guided-lib.cjs');
   await p.locator('#st-plan').click(); ok(/Alternate: Cedar Flats/.test(await p.locator('#sp-plan').textContent()), 'the original plan can be reopened, and it is the plan chosen on the ground');
   await p.locator('#st-alt').click(); ok(/2,950 feet/.test(await p.locator('#sp-alt').textContent()), 'the alternate can be inspected');
   await p.locator('#st-upd').click(); await p.click('#snext'); await shot('pjr-13-decision-evidence', 2500);
-  await p.locator('#sp-upd .jhot').nth(3).click(); await p.locator('#sp-upd .jhot').nth(0).click(); await p.click('#snext');
-  await p.click('[data-go=divert]'); await p.click('#sgo'); await p.waitForFunction(() => !__flight.runner.st.paused, null, { timeout: 30000 });
+  await pick(p.locator('#sp-upd .jhot').nth(3)); await pick(p.locator('#sp-upd .jhot').nth(0)); await p.click('#snext');
+  await pick('[data-go=divert]'); await p.click('#sgo'); await p.waitForFunction(() => !__flight.runner.st.paused, null, { timeout: 30000 });
   s = await state(); const tTurn = await M('enroute.turnAway');
   ok(s.t >= tTurn - 1.6 && s.t < tTurn + 3 && !s.fired.includes('storm-late') && s.near === 0, `diverting changes the route now: the clock is at the turn (${s.t.toFixed(1)} s), and the later storm card is gone`);
   const h0 = s.hdg; ok((await fly()) === 'arrival-check', 'after the turn: what to check before the descent'); s = await held('arrival check');
   ok(Math.abs(s.hdg - h0) > 90, `the airplane has turned away from the line (${h0.toFixed(0)}° to ${s.hdg.toFixed(0)}°)`);
-  for (const i of [0, 1, 2]) await p.locator('.schecks .jopt').nth(i).click(); await p.click('#scheck'); ok(/those three/.test(await p.locator('#sfb').textContent()), 'runway, wind and fuel are the three worth checking'); await shot('pjr-14-arrival-check'); await p.click('#sgo');
+  for (const i of [0, 1, 2]) await pick(p.locator('.schecks .jopt').nth(i)); await p.click('#scheck'); ok(/those three/.test(await p.locator('#sfb').textContent()), 'runway, wind and fuel are the three worth checking'); await shot('pjr-14-arrival-check'); await p.click('#sgo');
 
   // ---------- arrival ----------
   ok((await fly()) === 'narrow-runway', 'final: the narrow runway'); await held('final'); await shot('pjr-15-final', 2500); await answer(); await go();
@@ -55,18 +55,18 @@ const { open, report } = require('./guided-lib.cjs');
   ok(/Diverted at the decision point/.test(deb) && /Go, with a way out/.test(deb) && /in clear air, with fuel to spare/.test(deb), 'the debrief describes the flight that was flown: way out planned, diverted at the decision point');
   ok(await p.locator('#fend .fsum li').count() === 9 && /5 of 6/.test(deb), 'it lists every decision of the flight and the score');
   await shot('pjr-16-debrief');
-  await p.locator('#fend .fsum [data-study=reassess]').first().click(); await p.waitForSelector('#jstudy .jlesson');
-  ok((await p.locator('#jstudy h1').textContent()) === 'Delay, divert or stop', 'a debrief row opens the Study lesson of the same name'); await p.click('#jret'); ok(await p.locator('#fend').isVisible(), 'and Study returns to the debrief');
+  await p.locator('#fend .fsum [data-study=reassess]').first().click(); await p.waitForSelector('#jstudy .jcard[data-card=reassess]');
+  ok((await p.locator('#jstudy h1').textContent()) === 'Reassessing in flight', 'a debrief row opens the study card of the same name'); await p.click('#jret'); ok(await p.locator('#fend').isVisible(), 'and Study returns to the debrief');
 
   // ---------- replay the en-route decision: press on ----------
   await p.click('#fredo'); await p.waitForFunction(() => __flight.F.mode === 'flying' && !__flight.runner.st.paused, null, { timeout: 30000 });
   s = await state(); ok(s.t < (await M('enroute.decision')) && s.sc.enroute === null && s.sc.plan === 'revised', 'Replay puts the airplane back before the decision point, with the ground plan kept');
-  ok((await fly(4)) === 'storm-update', 'the update arrives again'); await readTabs(); await p.locator('#sp-upd .jhot').nth(0).click(); await p.click('#snext');
-  await p.click('[data-go=cont]'); await p.click('#sgo');
+  ok((await fly(4)) === 'storm-update', 'the update arrives again'); await readTabs(); await pick(p.locator('#sp-upd .jhot').nth(0)); await p.click('#snext');
+  await pick('[data-go=cont]'); await p.click('#sgo');
   ok((await fly(4)) === 'storm-late', 'pressing on leads to a second, later decision'); s = await held('late decision');
   ok(s.near > 0.95 && s.storm > 1.8 && s.gloom > 0.9, `the line has closed in, the light has gone and the air is rougher (near ${s.near.toFixed(2)}, level ${s.storm.toFixed(2)})`); await shot('pjr-17-late-decision', 2500);
-  await p.click('[data-l=push]'); ok(/takes the decision out of your hands/.test(await p.locator('#sfb').textContent()), 'pressing on again: the flight says plainly that it turns for you'); await p.click('#sgo');
-  ok((await fly()) === 'arrival-check', 'the late turn reaches the same arrival check'); for (const i of [0, 1, 3]) await p.locator('.schecks .jopt').nth(i).click(); await p.click('#scheck'); ok(/Close/.test(await p.locator('#sfb').textContent()), 'a wrong pick is explained against the three'); await p.click('#sgo');
+  await pick('[data-l=push]'); ok(/takes the decision out of your hands/.test(await p.locator('#sfb').textContent()), 'pressing on again: the flight says plainly that it turns for you'); await p.click('#sgo');
+  ok((await fly()) === 'arrival-check', 'the late turn reaches the same arrival check'); for (const i of [0, 1, 3]) await pick(p.locator('.schecks .jopt').nth(i)); await p.click('#scheck'); ok(/Close/.test(await p.locator('#sfb').textContent()), 'a wrong pick is explained against the three'); await p.click('#sgo');
   await fly(); await answer(); await go(); await fly(); await answer(); await go(); await fly(); await p.waitForSelector('#fend:not([hidden])');
   deb = await p.locator('#fend').textContent();
   ok(/Continued/.test(deb) && /pressed on until the flight turned for you/.test(deb) && /less margin than it needed/.test(deb), 'the second debrief describes the second flight: continued, then turned late');

@@ -51,7 +51,7 @@ function compare(v, task) {
     <div><h4>This morning’s briefing</h4><ul>${task.brief.map(([k, val], i) => `<li><button type="button" class="jhot" data-pick="${i}"><span>${esc(k)}</span><b>${esc(val)}</b></button></li>`).join('')}</ul></div></div>`;
 }
 function message(v, task) {
-  return `<div class="jphone"><p class="who">Sam <span>9:12 AM</span></p><p class="bubble">${task.parts.map((p, i) => (p.text.trim() && (p.ok || p.why) ? `<button type="button" class="jhot inline" data-pick="${i}">${esc(p.text)}</button>` : esc(p.text))).join('')}</p></div>`;
+  return `<div class="jphone"><p class="who">${esc(v.who || 'Priya')} <span>${esc(v.time || '8:05 AM')}</span></p><p class="bubble">${task.parts.map((p, i) => (p.text.trim() && (p.ok || p.why) ? `<button type="button" class="jhot inline" data-pick="${i}">${esc(p.text)}</button>` : esc(p.text))).join('')}</p></div>`;
 }
 function workload(v, task) {
   const x0 = 30, w = 82, base = 150, cap = [44, 50, 58, 70], need = [112, 62, 122, 58];

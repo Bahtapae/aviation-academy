@@ -45,12 +45,12 @@ const START = `<div id="jstart" role="dialog" aria-modal="true" aria-labelledby=
 <p class="jkick">Private pilot ground school, Section 2</p>
 <h1 id="jstart-h" tabindex="-1">Pilot judgment and risk</h1>
 <div class="jways">
-<section class="jway" aria-labelledby="jw-study">${ART_STUDY}<h2 id="jw-study">Study</h2><p>Nine short lessons with pictures. Start here if words like “personal minimums” are new to you.</p>
-<div class="jacts"><button type="button" class="jbtn primary" id="jgo-study">Study</button><button type="button" class="jbtn" id="jresume" hidden></button><small id="jstudy-note" hidden></small></div></section>
+<section class="jway" aria-labelledby="jw-study">${ART_STUDY}<h2 id="jw-study">Study for This Flight</h2><p>A briefing built from the flight: every word and idea you will meet, in the order you will meet them.</p>
+<div class="jacts"><button type="button" class="jbtn primary" id="jgo-study">Study for This Flight</button><button type="button" class="jbtn" id="jresume" hidden></button><small id="jstudy-note" hidden></small></div></section>
 <section class="jway" aria-labelledby="jw-fly">${ART_FLY}<h2 id="jw-fly">Guided flight</h2><p>One flight in the Cessna 172. The airplane flies itself; you read the briefing and make the pilot’s decisions.</p>
 <div class="jacts"><button type="button" class="jbtn primary" id="jgo-fly">Start Guided Flight</button><button type="button" class="jbtn" id="jrestart" hidden>Restart the flight</button><small id="jfly-note" hidden></small></div></section>
 </div>
-<p class="jfoot">The same topic names appear in both, so what you study is what you meet in the air. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/2">Back to the course</a></p>
+<p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/2">Back to the course</a></p>
 </div></div>
 <div id="jstudy" hidden></div>`;
 tpl = swap(tpl, '<div id="loading">', START + '\n<div id="loading">');

@@ -109,12 +109,12 @@ window.AACourse = (() => {
         </svg>
         <div class="ck-body">
           <h2 id="ck-h">Learn the idea, then make the call from the left seat</h2>
-          <p>How a private pilot decides whether to go, when to turn back or divert, and what to do about pressure, fatigue and weather. Study it in short lessons, then fly one guided flight in the Cessna 172 where the same ideas come up and the decisions are yours.</p>
+          <p>How a private pilot decides whether to go, when to turn back or divert, and what to do about pressure, fatigue and weather. Study a briefing built from the flight, then fly that guided flight in the Cessna 172, where the decisions are yours.</p>
           <div class="ck-ways">
-            <div><a class="btn enter-btn" href="flight/?start=study" id="start-study">Study</a><small>Nine short lessons with pictures. Start here if the words are new to you.</small></div>
+            <div><a class="btn enter-btn" href="flight/?start=study" id="start-study">Study for This Flight</a><small>16 short cards, in the order the flight reaches them: every word and idea you will meet. Start here if the words are new to you.</small></div>
             <div><a class="btn enter-btn" href="flight/?start=fly" id="start-flight">Start Guided Flight</a><small>The airplane flies itself. You read the briefing and make the pilot’s decisions.</small></div>
           </div>
-          <p class="ck-count"><a href="flight/">Resume a lesson or restart the flight</a>. Progress is saved in this browser.</p>
+          <p class="ck-count"><a href="flight/">Resume a study card or restart the flight</a>. Progress is saved in this browser.</p>
           <div class="ck-flight"><h3>Practice the full question bank</h3><p id="ck-practice">Every question in the section, answered from the left seat in cruise: short sessions of 10, by topic, or the ones you missed. ${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far.` : ''}</p>
           <a class="btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a></div>
         </div>

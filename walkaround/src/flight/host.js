@@ -10,8 +10,9 @@ import { Drone } from '../cockpit/drone.js';
 import { StormSound } from '../cockpit/storm.js';
 import { buildFlightWorld } from './world.js';
 import { createLesson, PHASE_NAMES } from './lesson.js';
-import { createStudy, loadProgress, topicName } from '../judgment/study.js';
-import { LESSONS as STUDY_LESSONS } from '../judgment/content.js';
+import { createStudy, loadProgress, markReview } from '../judgment/study.js';
+import { CARDS, cardTitle } from '../judgment/cards.js';
+import { createDefs, markTerms } from '../judgment/terms.js';
 
 const D = Math.PI / 180, $ = (s) => document.querySelector(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const GEAR = new THREE.Vector3(-3.0, 0, 0);          // the main wheels: the airplane pitches and turns about this point
@@ -27,14 +28,19 @@ export function createHost({ flight, lesson, figures = {} }) {
   const pose = { pos: new THREE.Vector3(), quat: new THREE.Quaternion(), inv: new THREE.Quaternion() };
   const F = { mode: 'preflight', rate: Math.max(0.25, Math.min(20, +new URLSearchParams(location.search).get('rate') || 1)), s: flight.sample(0), dtFlight: 0, look: null };
   let lastManual = -1e9;
-  let study = null, started = false, wantStart = false, menuOpen = true, drawn = 0;
+  let study = null, started = false, wantStart = false, menuOpen = true, drawn = 0, defOpen = false;
+  // definitions beside the word, on every card, caption and debrief; reading one holds the flight clock
+  const backLabel = () => (document.body.classList.contains('done') ? 'Back to the debrief' : 'Back to the flight');
+  const defs = createDefs({ cardTitle, onStudy: (card) => openStudy(card, backLabel()), onOpen: () => { defOpen = true; }, onClose: () => { defOpen = false; } });
   const FKEY = 'aviation-academy-pjr-flight', flightLog = () => { try { return JSON.parse(localStorage.getItem(FKEY) || '{}'); } catch { return {}; } }, logFlight = (o) => { try { localStorage.setItem(FKEY, JSON.stringify({ ...flightLog(), ...o })); } catch { /* not kept */ } };
   let world, runner, app, sun, catcher, disc, blades = [], chocks = [], drainPos = null, drone = null, propAngle = 0, flapsNow = 0;
   // the page's own text comes from the lesson: its name, the way back to its section, and the phases it uses
   const back = lesson.back || '../';
   { const p = $('#title p'); if (p) { p.textContent = lesson.title + ' · '; const a = document.createElement('a'); a.href = back; a.textContent = 'Back to the course'; p.append(a); }
     document.title = 'Guided flight: ' + lesson.title; for (const li of document.querySelectorAll('#fsteps li')) li.hidden = !lesson.phases.includes(li.dataset.phase); }
-  const ui = { start: $('#jstart'), study: $('#jstudy'), fade: $('#fade'), brief: $('#fbrief'), phase: $('#fphase'), cap: $('#fcaption'), card: $('#fcard'), sample: $('#fsample'), look: $('#flook'), end: $('#fend'), steps: [...document.querySelectorAll('#fsteps li')] };
+  const ui = { defs, start: $('#jstart'), study: $('#jstudy'), fade: $('#fade'), brief: $('#fbrief'), phase: $('#fphase'), cap: $('#fcaption'), card: $('#fcard'), sample: $('#fsample'), look: $('#flook'), end: $('#fend'), steps: [...document.querySelectorAll('#fsteps li')] };
+
+  ui.card.dataset.defhost = ''; ui.end.dataset.defhost = ''; ui.brief.dataset.defhost = 'up';
 
   // ---------- hooks called by the walkaround ----------
   const HOST = {
@@ -55,7 +61,7 @@ export function createHost({ flight, lesson, figures = {} }) {
     // while the flight is under way, the flight plan sets the airplane's state (return true: the walkaround's own systems stand down)
     drive(S, dt) {
       if (!runner || F.mode === 'preflight' || F.mode === 'boarding') { F.dtFlight = 0; return false; }
-      const tPrev = runner.t; F.dtFlight = runner.advance(menuOpen || (study && study.isOpen) ? 0 : Math.min(dt, 0.1) * F.rate);
+      const tPrev = runner.t; F.dtFlight = runner.advance(menuOpen || defOpen || (study && study.isOpen) ? 0 : Math.min(dt, 0.1) * F.rate);
       // a view the lesson suggests at this moment, unless the student has just been looking around on their own
       const v = runner.viewBetween(tPrev, runner.t); if (v && !runner.st.paused && performance.now() - lastManual > 5000) F.look = { yaw: v.yaw * D, pitch: v.pitch * D, fov: v.fov };
       const s = F.s = state(runner.t);
@@ -95,9 +101,9 @@ export function createHost({ flight, lesson, figures = {} }) {
     plane.group.traverse((o) => { if (o.isMesh && o.material === plane.M.chock) chocks.push(o); if (o.isMesh && o.material === plane.M.prop) blades.push(o); if (o.name === 'Fuel drain') { const p = o.getWorldPosition(new THREE.Vector3()); if (p.z < 0 && (!drainPos || p.z < drainPos.z)) drainPos = p; } });
     disc = new THREE.Mesh(new THREE.CircleGeometry(0.965, 64), new THREE.MeshBasicMaterial({ map: discTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
     disc.rotation.y = Math.PI / 2; disc.position.copy(plane.prop.position).add(new THREE.Vector3(0.005, 0, 0)); disc.visible = false; plane.group.add(disc);
-    runner = createLesson({ flight, lesson, el: ui.card, figures, topicName, onStudy: (topic) => openStudy(topic, 'Back to the flight'), onPause: paused, onResume: resumed, onDone: finished });
+    runner = createLesson({ flight, lesson, el: ui.card, figures, topicName: cardTitle, onStudy: (card) => openStudy(card, 'Back to the flight'), onMiss: (card) => markReview(card), onPause: paused, onResume: resumed, onDone: finished });
     lesson.scenario?.bind({
-      debrief: grounded, skip: (id) => runner.skip(id), approach: (on) => { if (world.storms.approach) world.storms.approach.on = on; },
+      debrief: grounded, skip: (id) => runner.skip(id), study: (card) => openStudy(card, 'Back to the flight'), miss: (card) => markReview(card), approach: (on) => { if (world.storms.approach) world.storms.approach.on = on; },
       // move the flight clock to a named moment behind a short fade, then carry on
       jumpTo(moment, after, then) { const t = flight.moments[moment] + (after || 0); fade(() => { runner.jump(t); F.s = state(runner.t); then(); }); },
     });
@@ -157,7 +163,7 @@ export function createHost({ flight, lesson, figures = {} }) {
   function grounded(kind, flyAnyway) {
     runner.hide(); document.body.classList.add('grounded'); logFlight({ flights: (flightLog().flights || 0) + 1, last: 'You delayed, and the airplane stayed on the ground.' });
     showEnd(`<p class="eyebrow">Debrief<span>On the ground</span></p><h2 tabindex="-1">The flight that waited</h2>${lesson.scenario.debrief(kind)}
-      <div class="actions"><button type="button" id="fredo">Replay this decision</button><button type="button" data-study="pressure">Study card: ${esc(topicName('pressure'))}</button><button type="button" data-study="environment">Study card: ${esc(topicName('environment'))}</button><button type="button" id="ffly">Fly it anyway, for practice</button><button type="button" class="primary" id="fhome">Done</button></div>`, (el) => {
+      <div class="actions"><button type="button" id="fredo">Replay this decision</button><button type="button" id="ffly">Fly it anyway, for practice</button><button type="button" class="primary" id="fhome">Done</button></div>`, (el) => {
       el.querySelector('#fredo').addEventListener('click', () => { hideEnd(); lesson.scenario.reset(); runner.reshow(); });
       el.querySelector('#ffly').addEventListener('click', () => { hideEnd(); flyAnyway(); });
     });
@@ -168,8 +174,8 @@ export function createHost({ flight, lesson, figures = {} }) {
     logFlight({ flights: (flightLog().flights || 0) + 1, last: st ? (st.enroute === 'divert' ? 'You diverted at the decision point.' : 'You pressed on, then turned late.') : '' });
     showEnd(`<p class="eyebrow">Debrief<span>Parked at Cedar Flats</span></p><h2 tabindex="-1">Flight complete</h2>${sc ? sc.debrief('flight') : ''}
       <h3>Every decision on this flight</h3>
-      <ol class="fsum">${summary.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><span><b>${esc(PHASE_NAMES[r.phase])}</b>${esc(r.custom ? r.title : r.title.length > 74 ? r.title.slice(0, 72) + '…' : r.title)}</span><em>${r.custom ? (r.ok ? 'Sound' : 'Review') : r.ok ? 'Correct' : 'Missed'}</em>${r.topic ? `<button type="button" data-study="${r.topic}" aria-label="Study card: ${esc(topicName(r.topic))}">${esc(topicName(r.topic))}</button>` : ''}</li>`).join('')}</ol>
-      <p class="lede">You answered <b>${right} of ${asked.length}</b> practice questions correctly. Each topic name opens its Study card.</p>
+      <ol class="fsum">${summary.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><span><b>${esc(PHASE_NAMES[r.phase])}</b>${esc(r.custom ? r.title : r.title.length > 74 ? r.title.slice(0, 72) + '…' : r.title)}</span><em>${r.custom ? (r.ok ? 'Sound' : 'Review') : r.ok ? 'Correct' : 'Missed'}</em>${r.topic ? `<button type="button" data-study="${r.topic}" class="${r.ok ? '' : 'review'}">${r.ok ? 'Study card' : 'Review this concept'}: ${esc(cardTitle(r.topic))}</button>` : ''}</li>`).join('')}</ol>
+      <p class="lede">You answered <b>${right} of ${asked.length}</b> practice questions correctly. Each link opens the study card that prepared that decision.</p>
       <div class="actions"><button type="button" id="fredo">Replay the en-route decision</button><button type="button" id="fagain">Restart the flight</button><a class="btn" href="${back}">Back to the course</a><button type="button" class="primary" id="fhome">Done</button></div>`, (el) => {
       el.querySelector('#fagain').addEventListener('click', restart);
       el.querySelector('#fredo').addEventListener('click', () => fade(() => {
@@ -181,15 +187,15 @@ export function createHost({ flight, lesson, figures = {} }) {
   function fade(fn) { if (reducedMotion) return fn(); ui.fade.classList.add('on'); setTimeout(() => { fn(); setTimeout(() => ui.fade.classList.remove('on'), 220); }, 300); }
 
   // ---------- the two ways in: Study, and the guided flight ----------
-  function openStudy(topic, label) {
-    study = study || createStudy({ root: ui.study, bank: lesson.bank, objectives: lesson.objectives || [], onClose: (r) => { if (r && r.fly) startFlight(); else if (menuOpen) paintStart(); } });
-    if (topic) study.openLesson(topic, label ? { label } : null); else study.home();
+  function openStudy(card, label) {
+    study = study || createStudy({ root: ui.study, bank: lesson.bank, objectives: lesson.objectives || [], defs, onClose: (r) => { if (r && r.fly) startFlight(); else if (menuOpen) paintStart(); } });
+    if (card) study.openCard(card, label ? { label } : null); else study.home();
   }
   function paintStart() {
-    const P = loadProgress(), last = STUDY_LESSONS.find((l) => l.id === P.last), n = STUDY_LESSONS.filter((l) => P.lessons[l.id]?.done).length, log = flightLog();
+    const P = loadProgress(), last = CARDS.find((c) => c.id === P.last), n = CARDS.filter((c) => P.cards[c.id]?.done).length, rev = CARDS.filter((c) => P.cards[c.id]?.review).length, log = flightLog();
     const res = $('#jresume'), note = $('#jstudy-note'), go = $('#jgo-fly'), re = $('#jrestart'), fnote = $('#jfly-note');
-    res.hidden = !last; if (last) { res.textContent = `Resume lesson ${STUDY_LESSONS.indexOf(last) + 1}: ${last.title}`; res.dataset.id = last.id; }
-    note.hidden = !n; note.textContent = n ? `${n} of ${STUDY_LESSONS.length} lessons finished.` : '';
+    res.hidden = !last; if (last) { res.textContent = `Resume at card ${CARDS.indexOf(last) + 1}: ${last.title}`; res.dataset.id = last.id; }
+    note.hidden = !n && !rev; note.textContent = `${n ? `${n} of ${CARDS.length} cards done.` : ''}${rev ? ` ${rev} marked to review after your last flight.` : ''}`.trim();
     go.textContent = !started ? 'Start Guided Flight' : document.body.classList.contains('done') ? 'Back to the debrief' : 'Continue the flight'; re.hidden = !started;
     fnote.hidden = started || !log.flights; fnote.textContent = log.flights ? `Last time: ${log.last} The flight starts again from the briefing.` : '';
   }
@@ -210,13 +216,19 @@ export function createHost({ flight, lesson, figures = {} }) {
     paintStart(); if (auto || q === 'fly') startFlight(); else if (q === 'study') openStudy(); }
 
   // ---------- the page around the scene ----------
-  function brief(phase, text, radio) { ui.phase.textContent = phase; ui.cap.innerHTML = (radio ? `<b>${radio}:</b> ` : '') + text; }
+  let briefKey = '';
+  function brief(phase, text, radio, html) {
+    const key = phase + '|' + text + '|' + (radio || ''); if (key === briefKey) return;
+    if (defOpen && ui.brief.querySelector('.jdef')) return;   // the student is reading a word from this caption
+    briefKey = key; ui.phase.textContent = phase; const sn = new Set();
+    ui.cap.innerHTML = (radio ? `<b>${markTerms(radio, sn)}:</b> ` : '') + (html ? text : markTerms(text, sn));
+  }
   function mark() { const cur = F.mode === 'preflight' || F.mode === 'boarding' ? 'preflight' : flight.phaseOf(runner.t); ui.steps.forEach((li) => { const id = li.dataset.phase, i = lesson.phases.indexOf(id), k = lesson.phases.indexOf(cur); li.className = F.mode === 'done' || i < k ? 'past' : i === k ? 'now' : ''; }); }
   function refresh() {
     mark();
     if (F.mode === 'preflight') {
       const need = runner.pendingEvent('preflight.fuelSample'); document.body.classList.toggle('need-preflight', need);
-      brief('Preflight', need ? 'Walk around the airplane. Before you board, <b>sample the fuel</b> at the marker under the left wing.' : app.door.state === 'open' ? 'Preflight complete. <b>Click Get in</b> to climb aboard.' : 'Preflight complete. <b>Click the door handle</b> to open the door, then get in.');
+      brief('Preflight', need ? 'Walk around the airplane. Before you board, <b>sample the fuel</b> at the marker under the left wing.' : app.door.state === 'open' ? 'Preflight complete. <b>Click Get in</b> to climb aboard.' : 'Preflight complete. <b>Click the door handle</b> to open the door, then get in.', '', true);
     }
   }
 

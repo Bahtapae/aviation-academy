@@ -4,11 +4,11 @@
 const { open, report } = require('./guided-lib.cjs');
 (async () => {
   const fonts = process.env.PJR_FONTS ? require(process.env.PJR_FONTS) : null;
-  const { b, p, errs, shot, ready, readTabs, state } = await open({ fonts }); const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); if (!c) console.log('FAIL', m); };
+  const { b, p, errs, shot, ready, pick, readTabs, state } = await open({ fonts }); const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); if (!c) console.log('FAIL', m); };
   // the start screen is usable before the 3D scene has loaded
   await p.waitForSelector('#jgo-fly');
   const start = await p.evaluate(() => { const a = document.querySelector('#jgo-study').getBoundingClientRect(), f = document.querySelector('#jgo-fly').getBoundingClientRect(); return { sameRow: Math.abs(a.top - f.top) < 4, studyLeft: a.left < f.left, study: document.querySelector('#jgo-study').textContent, fly: document.querySelector('#jgo-fly').textContent, lines: [...document.querySelectorAll('.jway > p')].map((e) => e.textContent.length), resume: document.querySelector('#jresume').hidden, restart: document.querySelector('#jrestart').hidden }; });
-  ok(start.sameRow && start.studyLeft && start.study === 'Study' && start.fly === 'Start Guided Flight', 'Study sits directly beside Start Guided Flight');
+  ok(start.sameRow && start.studyLeft && start.study === 'Study for This Flight' && start.fly === 'Start Guided Flight', 'Study for This Flight sits directly beside Start Guided Flight');
   ok(start.lines.length === 2 && start.lines.every((n) => n > 30 && n < 130), 'each has one short line to help choose');
   ok(start.resume && start.restart, 'a first-time student sees no resume or restart');
   await ready(); await shot('pjr-01-start');
@@ -23,14 +23,14 @@ const { open, report } = require('./guided-lib.cjs');
   await shot('pjr-02-briefing');
   await readTabs();
   // find the concern: a wrong line first, then the right one
-  await p.locator('#sp-wx .jhot').nth(0).click(); ok(/Not this one/.test(await p.locator('#sfb').textContent()), 'a line inside the limits is explained, not accepted');
-  await p.locator('#sp-wx .jhot').nth(2).click(); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the thunderstorm line is the concern');
+  await pick(p.locator('#sp-wx .jhot').nth(0)); ok(/Not this one/.test(await p.locator('#sfb').textContent()) && /Review this concept: Personal minimums/.test(await p.locator('#fcard .sreview').textContent()), 'a line inside the limits is explained, not accepted, and Review this concept is offered');
+  await pick(p.locator('#sp-wx .jhot').nth(2)); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the thunderstorm line is the concern');
   await p.locator('#st-min').click(); ok(await p.locator('#sp-min [data-min=ts].hit').count() === 1, 'the matching personal minimum is highlighted beside it'); await shot('pjr-03-minimum-highlighted');
   await p.click('#snext');
-  await p.locator('#sp-msg .jhot').nth(1).click(); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the deadline in the passenger message is the pressure'); await shot('pjr-04-message');
+  await pick(p.locator('#sp-msg .jhot').nth(1)); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the deadline in the passenger message is the pressure'); await shot('pjr-04-message');
   await p.click('#snext');
   ok(await p.locator('[data-plan]').count() === 3, 'three plans to choose from');
-  await p.click('[data-plan=delay]'); await p.click('#sgo');
+  await pick('[data-plan=delay]'); await p.click('#sgo');
   await p.waitForSelector('#fend:not([hidden])');
   s = await state();
   ok(s.mode === 'preflight' && s.t === 0 && s.alt === 0 && s.sc.plan === 'delay', 'choosing to delay keeps the airplane on the ground');
@@ -39,8 +39,8 @@ const { open, report } = require('./guided-lib.cjs');
   ok(deb.links.length === 3 && deb.links.every((u) => /faa\.gov/.test(u)), 'the debrief names the FAA concept with links to the sources');
   await shot('pjr-05-ground-debrief');
   // Study from the debrief, and back to the same place
-  await p.click('#fend [data-study=pressure]'); await p.waitForSelector('#jstudy .jlesson');
-  ok((await p.locator('#jstudy h1').textContent()) === 'External pressure' && /External pressure/.test(await p.locator('#fend [data-study=pressure]').textContent()), 'the debrief opens the Study lesson with the same topic name');
+  await p.click('#fend [data-study=pressure]'); await p.waitForSelector('#jstudy .jcard[data-card=pressure]');
+  ok((await p.locator('#jstudy h1').textContent()) === 'External pressure' && /External pressure/.test(await p.locator('#fend [data-study=pressure]').first().textContent()) && (await p.locator('#jret').textContent()) === 'Back to the debrief', 'the debrief opens the study card with the same name');
   await p.click('#jret'); ok(await p.locator('#fend').isVisible() && !(await p.locator('#jstudy').isVisible()), 'and returns to the debrief');
   // replay the decision
   await p.click('#fredo'); await p.waitForSelector('#fcard:not([hidden]) [role=tab]');

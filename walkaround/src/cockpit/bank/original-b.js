@@ -528,16 +528,6 @@ export default {
       refs: [['PHAK', 2, 'Managing Aircraft Automation']],
     },
     {
-      id: 'PJR-AUTO-04', obj: 'PA.I.C.R2a', also: ['PA.I.D.R7'], phase: 'general', env: 'clear',
-      stem: 'Your cockpit display shows radar weather marked as 4 minutes old. What does the PHAK say about how old the weather may really be?',
-      ch: [
-        ['Exactly 4 minutes; the time stamp is precise.', 'The time stamp marks when the picture was assembled, not when the weather was observed.'],
-        ['It is real time once you are within 20 miles.', 'Datalink weather is never real time.'],
-        ['The actual weather can be 15 to 20 minutes older than the age shown, so use it for the big picture, not to pick a path between cells.', 'The PHAK says to assume datalink weather is always at least 7 to 8 minutes older than its time stamp.'],
-      ], ans: 2,
-      refs: [['PHAK', 13], ['AIM', '7-1-9']],
-    },
-    {
       id: 'PJR-AUTO-05', obj: 'PA.I.D.R7', also: ['PA.I.G.R2', 'PA.VI.D.K1'], phase: 'enroute', env: 'clear',
       stem: 'On a hot day your tablet overheats and shuts down halfway through a cross-country. You were using it to navigate. What would have made this a non-event?',
       ch: [

@@ -458,7 +458,7 @@ function frame() {
   if (dragging || hovered) updateTip();
   avi?.step(dt, t);
   HOST?.beforeRender?.(dt, t);
-  composer.render();
+  if (!HOST?.covered?.()) composer.render();   // a host may cover the whole scene (a menu or a lesson): nothing to draw then
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }

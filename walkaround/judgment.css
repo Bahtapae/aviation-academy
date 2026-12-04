@@ -1,0 +1,201 @@
+/* Pilot Judgment and Risk: the start screen, Study, the scenario cards and the debrief.
+   One set of controls everywhere: white option buttons with a blue selected state, a blue primary action,
+   dotted underlines for glossary words, green and red only for a checked answer (always with a tick or a cross).
+   Reading text is Literata; labels and controls are B612, as on the rest of the site. */
+:root{--blue:#1D5FA8;--blue-d:#174C87;--tint:#E8F0FA;--tint-2:#F3F7FC;--line:rgba(24,35,43,.16);--mute:#4A5761;--ok:#1B7A43;--ok-bg:#EAF6EE;--no:#B3261E;--no-bg:#FBEEEC;--mid:#7A5200;--mid-bg:#FFF4D9;--read:Literata,Georgia,"Times New Roman",serif}
+#np-switch,#np-panel,#np-bar,#np-ibar,#np-getin{display:none!important}
+button.primary,.jbtn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.primary:hover,.jbtn.primary:hover{background:var(--blue-d)}
+button:active:not(:disabled){transform:translateY(1px)}
+#getin::after{background:var(--blue)}#getin{box-shadow:0 10px 24px -8px rgba(10,40,90,.7)}
+#fbrief #fcaption b{color:var(--blue)}
+body.menu #title,body.menu #tools,body.menu #fbrief,body.menu #flook,body.menu #spots,body.menu #fsample,body.menu #getin,body.menu #fcard,body.menu #fend,body.menu #toast,body.menu #seatbar{visibility:hidden}
+#fmenu{margin-top:8px;min-height:34px;padding:6px 12px;font-size:12.5px}
+
+/* ---------- start screen: two ways to begin ---------- */
+#jstart{position:fixed;inset:0;z-index:20;overflow:auto;background:linear-gradient(180deg,#8FC0EE 0%,#BFDDF5 38%,#EAF3F8 70%,#F4F7F2 100%);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px 28px}
+.jstart-in{width:min(920px,100%)}
+.jstart-in>p.jkick{margin:0 0 6px;font-size:14px;font-weight:700;color:#12406F}
+#jstart h1{margin:0 0 22px;font-size:clamp(26px,4.2vw,40px);line-height:1.12;letter-spacing:-.015em;max-width:20ch;outline:none}
+.jways{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.jway{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;background:#fff;border:1px solid rgba(24,35,43,.1);border-radius:16px;padding:0 0 20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(15,50,95,.55)}
+.jway svg{display:block;width:100%;height:auto;aspect-ratio:16/8;background:#DCEBF7}
+.jway h2{margin:8px 22px 0;font-size:22px;line-height:1.2}
+.jway p{margin:0 22px;font:400 16.5px/1.5 var(--read);color:#2B3740}
+.jway .jacts{margin:6px 22px 0;display:grid;gap:8px;justify-items:start}
+.jway .jacts .jbtn.primary{font-size:16.5px;padding:14px 22px;min-height:50px}
+.jway small{font-size:13px;color:var(--mute);line-height:1.4}
+#jstart .jfoot{margin:18px 2px 0;font-size:14px;color:#2B3740}
+#jstart a{color:#12406F;font-weight:700}
+.jbtn{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;border:1px solid rgba(24,35,43,.22);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.jbtn:hover{border-color:var(--blue);background:var(--tint-2)}
+.jbtn:active{background:var(--tint)}
+.jbtn.ghost{background:transparent;border-color:transparent;color:var(--blue);padding-left:6px}
+.jbtn.ghost:hover{background:var(--tint)}
+
+/* ---------- Study ---------- */
+#jstudy{position:fixed;inset:0;z-index:30;overflow:auto;background:#F7F9F6;-webkit-overflow-scrolling:touch}
+body.studying #stage{visibility:hidden}
+.jwrap{width:min(760px,100%);margin:0 auto;padding:0 20px calc(56px + env(safe-area-inset-bottom,0px))}
+.jbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;margin:0 0 8px;background:linear-gradient(#F7F9F6 78%,rgba(247,249,246,0));font-size:13px;color:var(--mute)}
+.jhome h1,.jlesson h1{margin:14px 0 10px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-.015em;outline:none}
+.jlede,.jlesson>p,.jdeep p{font:400 17.5px/1.65 var(--read);margin:0 0 16px;max-width:66ch}
+.jnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.jnext .jbtn{font-size:16px;padding:13px 20px}
+.jnext span{font-size:14px;font-weight:700;color:var(--mid);background:var(--mid-bg);padding:5px 10px;border-radius:999px}
+.jlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jlist button{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:none;backdrop-filter:none;min-height:64px}
+.jlist button:hover{border-color:var(--blue);background:var(--tint-2)}
+.jlist i{font-style:normal;font-weight:700;font-size:15px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--blue)}
+.jlist .done i{background:var(--blue);color:#fff}
+.jlist b{display:block;font-size:16px;line-height:1.3}
+.jlist small{display:block;font:400 14.5px/1.4 var(--read);color:var(--mute);margin-top:2px}
+.jlist em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.jlist .done em{color:var(--ok)}.jlist .review em{color:var(--mid);background:var(--mid-bg);padding:3px 8px;border-radius:999px}
+.jfoot{margin:22px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:66ch}
+#jstudy a{color:var(--blue);font-weight:700}
+.jlesson>p.jeye{margin:10px 0 0;font:700 13.5px/1.4 "B612",system-ui,sans-serif;color:var(--blue)}
+.jidea{font:400 21px/1.45 var(--read)!important;color:#22303A;margin-bottom:20px!important}
+.jfig{margin:22px 0 24px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.jfig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;font-family:"B612",system-ui,sans-serif}
+.jfig figcaption{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.jtask,.jq{margin:26px 0;padding:18px 18px 20px;border-radius:14px;background:var(--tint);border:1px solid rgba(29,95,168,.18)}
+.jq{background:#fff;border-color:var(--line)}
+.jtask h2,.jq h2,.jrem h2{margin:0 0 8px;font-size:14px;color:var(--blue)}
+.jprompt,.jstem{margin:0 0 12px;font-size:17px;line-height:1.45;font-weight:700}
+.jhint{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.jopts,.splans,.schecks{display:grid;gap:8px}
+.jopts.row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.jopt{display:block;width:100%;text-align:left;font:inherit;font-weight:400;font-size:15.5px;line-height:1.45;padding:12px 14px;min-height:48px;background:#fff;color:var(--ink);border:1px solid rgba(24,35,43,.24);border-radius:10px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer}
+.jopt b{font-weight:700;margin-right:4px}
+.jopt:hover:not(:disabled){border-color:var(--blue);background:var(--tint-2)}
+.jopt:active:not(:disabled){background:var(--tint)}
+.jopt.sel,.jopt[aria-pressed=true],.jopt[aria-checked=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);background:var(--tint);color:var(--ink)}
+.jopt:disabled{opacity:1;cursor:default}
+.jopt.dim{opacity:.62}
+.jopt.right,.jhot.right{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok);background:var(--ok-bg)}
+.jopt.wrong,.jhot.wrong{border-color:var(--no);box-shadow:inset 0 0 0 1.5px var(--no);background:var(--no-bg)}
+.jopt.right::before,.jhot.right::before{content:'✓ ';font-weight:700;color:var(--ok)}
+.jopt.wrong::before,.jhot.wrong::before{content:'✕ ';font-weight:700;color:var(--no)}
+.jopt small{display:block;margin-top:5px;font-size:13.5px;line-height:1.45;color:#2B3740}
+.jnotes,.slines{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.jhot{display:block;width:100%;text-align:left;font:inherit;font-weight:400;font-size:15px;line-height:1.45;padding:10px 12px;min-height:44px;background:#fff;color:var(--ink);border:1px dashed rgba(29,95,168,.55);border-radius:9px;box-shadow:none;backdrop-filter:none;cursor:pointer}
+.jhot:hover:not(:disabled){border-style:solid;border-color:var(--blue);background:var(--tint-2)}
+.jhot[aria-pressed=true],.jopt[aria-pressed=true]{color:var(--ink)}
+.jhot:disabled{cursor:default;opacity:1}
+.jhot.inline{display:inline;width:auto;min-height:0;padding:2px 3px;border-width:0 0 2px 0;border-radius:3px;background:rgba(29,95,168,.08);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.jhot.inline.right,.jhot.inline.wrong{box-shadow:none;border-style:solid}.jhot.inline.right{background:var(--ok-bg)}.jhot.inline.wrong{background:var(--no-bg)}
+.jfb{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55;border-left:4px solid var(--blue);background:#fff}
+.jfb.ok{border-color:var(--ok);background:var(--ok-bg)}.jfb.no{border-color:var(--no);background:var(--no-bg)}.jfb.mid{border-color:#B98200;background:var(--mid-bg)}
+.jcite{display:block;margin-top:10px;padding-top:9px;border-top:1px solid rgba(24,35,43,.14);font-size:13px;line-height:1.55;color:#2B3740}
+.jcite a,.jfb a{color:var(--blue);font-weight:700}
+.jagain{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700;color:var(--mid)}
+.jrem{margin:26px 0 14px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue)}
+.jrem ul{margin:0;padding-left:1.15em;font:400 16.5px/1.55 var(--read)}
+.jrem li{margin:5px 0}
+.jsrc{display:grid;gap:4px;margin:0 0 18px;font-size:14px;line-height:1.45;color:var(--mute)}
+.jsrc a:first-child{font-size:16px}
+.jsrc a:first-child::after{content:' ↗';font-weight:400}
+.jsrc a.also{font-weight:400}
+.jdeep{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px}
+.jdeep summary{cursor:pointer;font-weight:700;font-size:15px;padding:13px 0;list-style-position:inside}
+.jdeep summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.jdeep p{font-size:16px}
+.jreport,#fcard .report{margin:0 0 12px;padding:10px 12px;background:#F5F7F4;border-radius:8px;border:1px solid var(--line);font-size:13.5px}.jreport pre{margin:4px 0 0;white-space:pre-wrap;font:inherit;font-size:13px}
+.jnav{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.jnav .jbtn.primary{font-size:16px;padding:13px 20px}
+/* glossary words: one dotted underline everywhere; the definition opens in place */
+.jterm{display:inline;font:inherit;color:inherit;background:none;border:0;border-radius:3px;padding:0 1px;margin:0;min-height:0;box-shadow:none;backdrop-filter:none;cursor:help;text-decoration:underline dotted rgba(29,95,168,.9);text-decoration-thickness:2px;text-underline-offset:4px}
+.jterm:hover,.jterm[aria-expanded=true]{background:var(--tint);color:var(--ink)}
+.jhasdef{position:relative}
+.jdef{display:block;position:absolute;z-index:3;margin:0;padding:11px 14px 11px 14px;border-radius:10px;background:#fff;border:1px solid rgba(29,95,168,.35);box-shadow:0 10px 24px -18px rgba(15,50,95,.7);font:400 15px/1.5 "B612",system-ui,sans-serif;color:var(--ink)}
+.jdef::before{content:'';position:absolute;left:var(--tip,22px);top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid rgba(29,95,168,.35);border-top:1px solid rgba(29,95,168,.35);transform:rotate(45deg)}
+.jdef>b{display:block;font-size:12.5px;color:var(--blue);margin-bottom:2px}
+.jdef .jx{float:right;margin:-4px -6px 0 10px;min-height:30px;padding:4px 9px;font-size:12px;background:var(--tint);border-color:transparent;box-shadow:none}
+/* figures */
+.jatt{display:grid;gap:6px}
+.jatt>div{display:grid;grid-template-columns:130px 1fr 1.25fr;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;background:#F3F5F2;font-size:14px;line-height:1.35}
+.jatt i{color:#7A2A20;font-style:normal}.jatt span{color:#14532D;font-weight:700}.jatt span::before{content:'→ ';font-weight:400;color:var(--mute)}
+.jphoto{position:relative;border-radius:10px;overflow:hidden;background:#BFD9EE}
+.jphoto img{display:block;width:100%;height:auto}
+.jpin{position:absolute;width:0;height:0}
+.jpin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;font:700 11.5px/18px "B612",system-ui,sans-serif;text-align:center;font-style:normal}
+.jpinlist{display:none;margin:10px 0 0;padding-left:1.5em;font-size:14px;line-height:1.5}
+.jpin b{position:absolute;top:-13px;white-space:nowrap;font-size:12.5px;line-height:1;padding:7px 9px;border-radius:7px;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.jpin b.r{left:17px}.jpin b.l{right:17px}.jpin b.u{left:50%;transform:translateX(-50%);top:-44px}.jpin b.d{left:50%;transform:translateX(-62%);top:17px}
+.jcmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jcmp h4,.sdocs h4{margin:0 0 8px;font-size:13.5px;color:var(--blue)}
+.jcmp ul,.smins{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.jcmp li[data-row],.smins li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:9px;background:#F3F5F2;font-size:14.5px;line-height:1.35;border:1px solid transparent}
+.jcmp li[data-row] b,.smins b{text-align:right}
+.jcmp .jhot{display:flex;justify-content:space-between;gap:10px}.jcmp .jhot span{flex:1}.jcmp .jhot::before{flex:0 0 auto}
+.jcmp li[data-row].hit,.smins li.hit{background:var(--mid-bg);border-color:#B98200;box-shadow:inset 0 0 0 1px #B98200}
+.jphone{max-width:380px;margin:0 auto;padding:14px 14px 16px;border-radius:18px;background:#EEF1F4;border:1px solid var(--line)}
+.jphone .who{margin:0 0 8px;font-size:13px;font-weight:700}.jphone .who span{font-weight:400;color:var(--mute);margin-left:6px}
+.jphone .bubble{margin:0;padding:12px 14px;border-radius:16px 16px 16px 4px;background:#fff;font-size:15.5px;line-height:1.7;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.jzone{cursor:pointer;outline:none}
+.jzone:hover{stroke:var(--blue);fill-opacity:.25}rect.jzone:hover,rect.jzone.sel{fill:#1D5FA8;fill-opacity:.1;stroke:var(--blue);stroke-width:2}
+.jzone:focus-visible{stroke:var(--blue);stroke-width:3}g.jzone:focus-visible circle:first-child,g.jzone:hover circle:first-child,g.jzone.sel circle:first-child{fill:#1D5FA8;fill-opacity:.2}
+
+/* ---------- flight cards: observe first, scenario documents, debrief ---------- */
+#fcard,#fend{font-size:14.5px;line-height:1.5}
+#fcard.wide,#fend{width:min(540px,calc(100vw - 32px))}
+#fcard .eyebrow,#fend .eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--blue);display:flex;justify-content:space-between;gap:10px}
+#fend .eyebrow span{color:var(--mute);font-weight:400}
+#fcard h2,#fend h2{font-size:19px;line-height:1.25}
+#fcard .cue{font-size:14.5px;line-height:1.5;padding:10px 12px}
+.observe{margin:0 0 4px;padding:12px 13px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.observe p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.observe button{width:100%}
+.choice{font-size:15px;padding:11px 12px;min-height:48px}
+.choice:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.choice:active{background:var(--tint-2)}
+.choice.right b::after{content:' ✓';color:var(--ok)}.choice.wrong b::after{content:' ✕';color:var(--no)}
+.actions{justify-content:flex-start}
+.sdocs{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.stabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:#EEF2F0}
+.stabs button{flex:1;min-height:44px;padding:9px 8px;font-size:13px;line-height:1.2;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;color:var(--mute);border-bottom:3px solid transparent}
+.stabs button:hover{background:#fff;color:var(--ink)}
+.stabs button[aria-selected=true]{background:#fff;color:var(--ink);border-bottom-color:var(--blue)}
+.stabs button.seen::after{content:' ✓';color:var(--blue);font-weight:700}
+.stabs button:focus-visible{outline-offset:-3px}
+.spane{padding:12px}
+.spane .slines li{font-size:14.5px;line-height:1.45;padding:8px 10px;border-radius:8px;background:#F5F7F4}
+.spane .slines li:has(.jhot){padding:0;background:none}
+.snote{margin:0 0 8px;font-size:13px;color:var(--mute)}.slines+.snote{margin:10px 0 0}
+.sprompt{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.splans .jopt b{display:block;margin:0 0 2px}
+#fend .lede{font:400 16px/1.55 var(--read);margin:0 0 12px}
+.sdebrief{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;margin:0 0 12px}
+.sdebrief th,.sdebrief td{text-align:left;vertical-align:top;padding:9px 8px;border-top:1px solid var(--line)}
+.sdebrief thead th{border-top:0;font-size:12px;color:var(--mute);padding-top:0}
+.sdebrief tbody th{font-weight:700;width:31%}
+.sdebrief .yes{color:var(--ok);font-weight:700}.sdebrief .miss{color:var(--no);font-weight:700}.sdebrief .na{color:var(--mute)}
+.sdebrief .yes::before{content:'✓ '}.sdebrief .miss::before{content:'✕ '}
+.sconcept{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--tint);font-size:14px;line-height:1.55}
+.sconcept p{margin:5px 0 0}.sconcept .refs{font-size:12.5px}.sconcept a{color:var(--blue);font-weight:700}
+#fend h3{margin:16px 0 8px;font-size:14px;color:var(--blue)}
+#fend ol.fsum{gap:6px}
+#fend .fsum li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 11px;font-size:13.5px}
+#fend .fsum li span{display:block}#fend .fsum li span b{display:block;font-size:12px;color:var(--mute)}
+#fend .fsum li em{font-style:normal;font-weight:700}#fend .fsum li.ok em{color:var(--ok)}#fend .fsum li.no em{color:var(--mid)}
+#fend .fsum li button{grid-column:1/-1;justify-self:start;min-height:32px;padding:5px 10px;font-size:12.5px;color:var(--blue);background:var(--tint);border-color:transparent;box-shadow:none}
+#fend .fsum li button:hover{background:#fff;border-color:var(--blue)}
+#fend .actions{gap:7px}#fend .actions button,#fend .actions .btn{font-size:13.5px;padding:9px 13px;min-height:40px}
+body.held #spots,body.done #spots,body.held #hint{visibility:hidden}
+body.grounded #fbrief{display:none}
+
+@media (max-width:760px){
+  /* the walkaround's shortcut bar becomes one row that scrolls sideways, so it never climbs over the status line or Get in */
+  #spots{left:12px;right:12px;transform:none;width:auto;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}#spots::-webkit-scrollbar{display:none}#spots>*{flex:0 0 auto}
+  body:not(.aboard) #fbrief{bottom:calc(74px + env(safe-area-inset-bottom,0px))}#fsample.docked{bottom:calc(176px + env(safe-area-inset-bottom,0px))}#title p{margin-top:18px}
+  .jways{grid-template-columns:1fr}.jway svg{aspect-ratio:16/6.4}#jstart{place-items:start center}#jstart h1{margin-bottom:16px}
+  .jwrap{padding-left:16px;padding-right:16px}.jcmp{grid-template-columns:1fr}.jatt>div{grid-template-columns:1fr;gap:2px}
+  .jlede,.jlesson>p,.jdeep p{font-size:17px}.jidea{font-size:19px!important}.jpin b{display:none}.jpinlist{display:block}
+  .sdebrief thead{display:none}.sdebrief tr{display:block;padding:8px 0;border-top:1px solid var(--line)}.sdebrief th,.sdebrief td{display:block;border:0;padding:2px 0;width:auto!important}
+}
+@media (max-width:899px) and (orientation:portrait){#fcard.wide,#fend{width:auto;max-height:72vh}
+  /* while a card is open on an upright phone, the strip of scene above it belongs to the view: the card already names the phase */
+  body.held #title,body.held #tools,body.done #title,body.done #tools{display:none}}
+@media (max-width:899px) and (orientation:landscape){#fcard.wide,#fend{width:min(460px,56vw)}}
+@media (prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}

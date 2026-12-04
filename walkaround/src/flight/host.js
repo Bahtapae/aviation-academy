@@ -10,6 +10,8 @@ import { Drone } from '../cockpit/drone.js';
 import { StormSound } from '../cockpit/storm.js';
 import { buildFlightWorld } from './world.js';
 import { createLesson, PHASE_NAMES } from './lesson.js';
+import { createStudy, loadProgress, topicName } from '../judgment/study.js';
+import { LESSONS as STUDY_LESSONS } from '../judgment/content.js';
 
 const D = Math.PI / 180, $ = (s) => document.querySelector(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const GEAR = new THREE.Vector3(-3.0, 0, 0);          // the main wheels: the airplane pitches and turns about this point
@@ -25,12 +27,14 @@ export function createHost({ flight, lesson, figures = {} }) {
   const pose = { pos: new THREE.Vector3(), quat: new THREE.Quaternion(), inv: new THREE.Quaternion() };
   const F = { mode: 'preflight', rate: Math.max(0.25, Math.min(20, +new URLSearchParams(location.search).get('rate') || 1)), s: flight.sample(0), dtFlight: 0, look: null };
   let lastManual = -1e9;
+  let study = null, started = false, wantStart = false, menuOpen = true, drawn = 0;
+  const FKEY = 'aviation-academy-pjr-flight', flightLog = () => { try { return JSON.parse(localStorage.getItem(FKEY) || '{}'); } catch { return {}; } }, logFlight = (o) => { try { localStorage.setItem(FKEY, JSON.stringify({ ...flightLog(), ...o })); } catch { /* not kept */ } };
   let world, runner, app, sun, catcher, disc, blades = [], chocks = [], drainPos = null, drone = null, propAngle = 0, flapsNow = 0;
   // the page's own text comes from the lesson: its name, the way back to its section, and the phases it uses
   const back = lesson.back || '../';
   { const p = $('#title p'); if (p) { p.textContent = lesson.title + ' · '; const a = document.createElement('a'); a.href = back; a.textContent = 'Back to the course'; p.append(a); }
     document.title = 'Guided flight: ' + lesson.title; for (const li of document.querySelectorAll('#fsteps li')) li.hidden = !lesson.phases.includes(li.dataset.phase); }
-  const ui = { brief: $('#fbrief'), phase: $('#fphase'), cap: $('#fcaption'), card: $('#fcard'), sample: $('#fsample'), look: $('#flook'), end: $('#fend'), steps: [...document.querySelectorAll('#fsteps li')] };
+  const ui = { start: $('#jstart'), study: $('#jstudy'), fade: $('#fade'), brief: $('#fbrief'), phase: $('#fphase'), cap: $('#fcaption'), card: $('#fcard'), sample: $('#fsample'), look: $('#flook'), end: $('#fend'), steps: [...document.querySelectorAll('#fsteps li')] };
 
   // ---------- hooks called by the walkaround ----------
   const HOST = {
@@ -51,7 +55,7 @@ export function createHost({ flight, lesson, figures = {} }) {
     // while the flight is under way, the flight plan sets the airplane's state (return true: the walkaround's own systems stand down)
     drive(S, dt) {
       if (!runner || F.mode === 'preflight' || F.mode === 'boarding') { F.dtFlight = 0; return false; }
-      const tPrev = runner.t; F.dtFlight = runner.advance(Math.min(dt, 0.1) * F.rate);
+      const tPrev = runner.t; F.dtFlight = runner.advance(menuOpen || (study && study.isOpen) ? 0 : Math.min(dt, 0.1) * F.rate);
       // a view the lesson suggests at this moment, unless the student has just been looking around on their own
       const v = runner.viewBetween(tPrev, runner.t); if (v && !runner.st.paused && performance.now() - lastManual > 5000) F.look = { yaw: v.yaw * D, pitch: v.pitch * D, fov: v.fov };
       const s = F.s = state(runner.t);
@@ -67,12 +71,14 @@ export function createHost({ flight, lesson, figures = {} }) {
       return true;
     },
     beforeRender(dt, t) { if (app) frame(dt, t); },
+    // the start screen and Study cover the scene completely: skip drawing it (after the first frames, which warm it up)
+    covered() { return ++drawn > 8 && (menuOpen || !!(study && study.isOpen)); },
   };
 
   // the airplane's state at flight time t: the plan, plus the small movements of real air once it is flying
   const wave = (t, parts) => parts.reduce((a, [amp, w, ph]) => a + amp * Math.sin(w * t + ph), 0);
   function state(t) {
-    const s = flight.sample(t), air = reducedMotion ? 0 : clamp(s.alt / 45, 0, 1) * (1 + (world.stormLevel || 0) * 1.2) * (s.alt < 120 ? 0.6 : 1);
+    const s = flight.sample(t), air = reducedMotion ? 0 : clamp(s.alt / 45, 0, 1) * (1 + (world.stormLevel || 0) * 1.1) * (s.alt < 120 ? 0.6 : 1);
     s.bank += air * wave(t, [[0.8, 0.23, 0.4], [0.4, 0.61, 2.1], [0.18, 1.7, 0.7]]); s.pitch += air * wave(t, [[0.3, 0.17, 1.3], [0.14, 0.73, 0.2]]);
     return s;
   }
@@ -85,11 +91,16 @@ export function createHost({ flight, lesson, figures = {} }) {
   // ---------- after the walkaround has loaded ----------
   function attach(c172) {
     app = c172; const plane = app.plane;
-    applyCabinLight(app.renderer, plane);
+    applyCabinLight(app.renderer, plane); app.renderer.toneMappingExposure = 1.05;   // a touch more light: the morning outside and the panel both read
     plane.group.traverse((o) => { if (o.isMesh && o.material === plane.M.chock) chocks.push(o); if (o.isMesh && o.material === plane.M.prop) blades.push(o); if (o.name === 'Fuel drain') { const p = o.getWorldPosition(new THREE.Vector3()); if (p.z < 0 && (!drainPos || p.z < drainPos.z)) drainPos = p; } });
     disc = new THREE.Mesh(new THREE.CircleGeometry(0.965, 64), new THREE.MeshBasicMaterial({ map: discTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
     disc.rotation.y = Math.PI / 2; disc.position.copy(plane.prop.position).add(new THREE.Vector3(0.005, 0, 0)); disc.visible = false; plane.group.add(disc);
-    runner = createLesson({ flight, lesson, el: ui.card, figures, onPause: paused, onResume: resumed, onDone: finished });
+    runner = createLesson({ flight, lesson, el: ui.card, figures, topicName, onStudy: (topic) => openStudy(topic, 'Back to the flight'), onPause: paused, onResume: resumed, onDone: finished });
+    lesson.scenario?.bind({
+      debrief: grounded, skip: (id) => runner.skip(id), approach: (on) => { if (world.storms.approach) world.storms.approach.on = on; },
+      // move the flight clock to a named moment behind a short fade, then carry on
+      jumpTo(moment, after, then) { const t = flight.moments[moment] + (after || 0); fade(() => { runner.jump(t); F.s = state(runner.t); then(); }); },
+    });
     setPose(F.s);
     // preflight: the fuel sample marker under the left wing
     ui.sample.addEventListener('click', () => {
@@ -103,8 +114,8 @@ export function createHost({ flight, lesson, figures = {} }) {
     app.renderer.domElement.addEventListener('pointerdown', () => { lastManual = performance.now(); if (!runner.st.paused) F.look = null; });
     app.renderer.domElement.addEventListener('wheel', () => { lastManual = performance.now(); if (!runner.st.paused) F.look = null; }, { passive: true });
     addEventListener('pagehide', () => drone && drone.stop());
-    refresh();
-    window.__flight = { F, flight, lesson, world, pose, farCam, get runner() { return runner; }, get t() { return runner.t; }, set t(v) { runner.t = v; }, state: () => F.s, app };
+    refresh(); if (wantStart) startFlight();
+    window.__flight = { F, flight, lesson, world, pose, farCam, get study() { return study; }, startFlight, restart, get runner() { return runner; }, get t() { return runner.t; }, set t(v) { runner.t = v; }, state: () => F.s, app };
   }
   function syncSound() {
     const want = app.sounds.on && F.s.rpm > 150 && F.mode !== 'done';
@@ -120,7 +131,7 @@ export function createHost({ flight, lesson, figures = {} }) {
       let { yaw = 0, pitch = 0, fov = 62 } = c.look;
       if (c.look.target === 'traffic' && world.traffic[0]) { const p = world.traffic[0].update(runner.t); if (p) { const v = p.clone().sub(farCam.position).applyQuaternion(pose.inv); yaw = Math.atan2(v.z, v.x) / D; pitch = Math.atan2(v.y, Math.hypot(v.x, v.z)) / D; } }
       // the card sits at the side on a desktop and on a phone held sideways, and is a bottom sheet on an upright phone
-      const side = innerWidth >= 900 ? Math.min(430, innerWidth * 0.4) : innerWidth > innerHeight ? Math.min(396, innerWidth * 0.46 + 8) : 0, wide = side > 0;
+      const side = innerWidth >= 900 ? Math.min(c.wide ? 560 : 430, innerWidth * (c.wide ? 0.46 : 0.4)) : innerWidth > innerHeight ? Math.min(396, innerWidth * 0.46 + 8) : 0, wide = side > 0;
       const vf = Math.tan((fov * D) / 2), hfov = 2 * Math.atan(vf * (innerWidth / innerHeight)) / D;
       F.look = { yaw: (yaw + (0.5 * side / innerWidth) * hfov) * D, pitch: (wide ? pitch : (c.look.cuePitch ?? pitch) - 0.27 * fov) * D, fov };
     }
@@ -129,18 +140,74 @@ export function createHost({ flight, lesson, figures = {} }) {
     document.body.classList.remove('held'); F.look = null; mark();
     if (c.phase === 'preflight') {
       if (runner.trigger(c.at)) return;   // more questions wait at this same spot: ask the next one
-      document.body.classList.remove('need-preflight'); app.refreshUI();
+      refresh(); app.refreshUI(); return;
     }
     refresh();
   }
-  function finished(summary) {
-    F.mode = 'done'; syncSound(); document.body.classList.add('done');
-    const right = summary.filter((r) => r.ok).length;
-    ui.end.innerHTML = `<h2 tabindex="-1">Flight complete</h2><p class="lede">Parked and clear of the runway. You answered <b>${right} of ${summary.length}</b> checkpoints correctly.</p>
-      <ol>${summary.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><b>${PHASE_NAMES[r.phase]}</b><span>${r.ok ? 'Correct' : 'Missed'}</span></li>`).join('')}</ol>
-      <div class="actions"><a class="btn" href="${back}">Back to the course</a><button type="button" class="primary" id="fagain">Fly it again</button></div>`;
-    ui.end.hidden = false; ui.end.querySelector('#fagain').addEventListener('click', () => location.reload()); ui.end.querySelector('h2').focus({ preventScroll: true });
+  // ---------- debriefs ----------
+  const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  function showEnd(html, wire) {
+    document.body.classList.add('done'); ui.end.innerHTML = html; ui.end.hidden = false; ui.end.scrollTop = 0; wire(ui.end);
+    ui.end.querySelectorAll('[data-study]').forEach((b) => b.addEventListener('click', () => openStudy(b.dataset.study, 'Back to the debrief')));
+    ui.end.querySelector('#fhome')?.addEventListener('click', () => openMenu());
+    ui.end.querySelector('h2').focus({ preventScroll: true });
   }
+  const hideEnd = () => { ui.end.hidden = true; ui.end.innerHTML = ''; document.body.classList.remove('done', 'grounded'); };
+  // the student chose to delay: the airplane stays on the ramp and the reasoning opens
+  function grounded(kind, flyAnyway) {
+    runner.hide(); document.body.classList.add('grounded'); logFlight({ flights: (flightLog().flights || 0) + 1, last: 'You delayed, and the airplane stayed on the ground.' });
+    showEnd(`<p class="eyebrow">Debrief<span>On the ground</span></p><h2 tabindex="-1">The flight that waited</h2>${lesson.scenario.debrief(kind)}
+      <div class="actions"><button type="button" id="fredo">Replay this decision</button><button type="button" data-study="pressure">Study card: ${esc(topicName('pressure'))}</button><button type="button" data-study="environment">Study card: ${esc(topicName('environment'))}</button><button type="button" id="ffly">Fly it anyway, for practice</button><button type="button" class="primary" id="fhome">Done</button></div>`, (el) => {
+      el.querySelector('#fredo').addEventListener('click', () => { hideEnd(); lesson.scenario.reset(); runner.reshow(); });
+      el.querySelector('#ffly').addEventListener('click', () => { hideEnd(); flyAnyway(); });
+    });
+  }
+  function finished(summary) {
+    F.mode = 'done'; syncSound();
+    const asked = summary.filter((r) => !r.custom), right = asked.filter((r) => r.ok).length, sc = lesson.scenario, st = sc?.state;
+    logFlight({ flights: (flightLog().flights || 0) + 1, last: st ? (st.enroute === 'divert' ? 'You diverted at the decision point.' : 'You pressed on, then turned late.') : '' });
+    showEnd(`<p class="eyebrow">Debrief<span>Parked at Cedar Flats</span></p><h2 tabindex="-1">Flight complete</h2>${sc ? sc.debrief('flight') : ''}
+      <h3>Every decision on this flight</h3>
+      <ol class="fsum">${summary.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><span><b>${esc(PHASE_NAMES[r.phase])}</b>${esc(r.custom ? r.title : r.title.length > 74 ? r.title.slice(0, 72) + '…' : r.title)}</span><em>${r.custom ? (r.ok ? 'Sound' : 'Review') : r.ok ? 'Correct' : 'Missed'}</em>${r.topic ? `<button type="button" data-study="${r.topic}" aria-label="Study card: ${esc(topicName(r.topic))}">${esc(topicName(r.topic))}</button>` : ''}</li>`).join('')}</ol>
+      <p class="lede">You answered <b>${right} of ${asked.length}</b> practice questions correctly. Each topic name opens its Study card.</p>
+      <div class="actions"><button type="button" id="fredo">Replay the en-route decision</button><button type="button" id="fagain">Restart the flight</button><a class="btn" href="${back}">Back to the course</a><button type="button" class="primary" id="fhome">Done</button></div>`, (el) => {
+      el.querySelector('#fagain').addEventListener('click', restart);
+      el.querySelector('#fredo').addEventListener('click', () => fade(() => {
+        hideEnd(); sc?.reset('enroute'); if (world.storms.approach) world.storms.approach.on = false;
+        runner.rewind(flight.moments['enroute.decision'] - 8); F.mode = 'flying'; F.s = state(runner.t); F.look = { yaw: 0, pitch: -1 * D, fov: 56 };
+      }));
+    });
+  }
+  function fade(fn) { if (reducedMotion) return fn(); ui.fade.classList.add('on'); setTimeout(() => { fn(); setTimeout(() => ui.fade.classList.remove('on'), 220); }, 300); }
+
+  // ---------- the two ways in: Study, and the guided flight ----------
+  function openStudy(topic, label) {
+    study = study || createStudy({ root: ui.study, bank: lesson.bank, objectives: lesson.objectives || [], onClose: (r) => { if (r && r.fly) startFlight(); else if (menuOpen) paintStart(); } });
+    if (topic) study.openLesson(topic, label ? { label } : null); else study.home();
+  }
+  function paintStart() {
+    const P = loadProgress(), last = STUDY_LESSONS.find((l) => l.id === P.last), n = STUDY_LESSONS.filter((l) => P.lessons[l.id]?.done).length, log = flightLog();
+    const res = $('#jresume'), note = $('#jstudy-note'), go = $('#jgo-fly'), re = $('#jrestart'), fnote = $('#jfly-note');
+    res.hidden = !last; if (last) { res.textContent = `Resume lesson ${STUDY_LESSONS.indexOf(last) + 1}: ${last.title}`; res.dataset.id = last.id; }
+    note.hidden = !n; note.textContent = n ? `${n} of ${STUDY_LESSONS.length} lessons finished.` : '';
+    go.textContent = !started ? 'Start Guided Flight' : document.body.classList.contains('done') ? 'Back to the debrief' : 'Continue the flight'; re.hidden = !started;
+    fnote.hidden = started || !log.flights; fnote.textContent = log.flights ? `Last time: ${log.last} The flight starts again from the briefing.` : '';
+  }
+  function openMenu() { menuOpen = true; paintStart(); ui.start.hidden = false; document.body.classList.add('menu'); $('#jstart-h').focus({ preventScroll: true }); }
+  function closeMenu() { menuOpen = false; ui.start.hidden = true; document.body.classList.remove('menu'); }
+  function startFlight() {
+    closeMenu(); if (started) return; if (!runner) { wantStart = true; return; }
+    started = true; wantStart = false; runner.trigger('preflight.briefing') || refresh();
+  }
+  function restart() { try { sessionStorage.setItem('pjr-autostart', '1'); } catch { /* starts at the menu instead */ } location.reload(); }
+  $('#jgo-study').addEventListener('click', () => openStudy());
+  $('#jresume').addEventListener('click', (e) => openStudy(e.currentTarget.dataset.id));
+  $('#jgo-fly').addEventListener('click', startFlight);
+  $('#jrestart').addEventListener('click', restart);
+  $('#fmenu').addEventListener('click', openMenu);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && started && menuOpen && !(study && study.isOpen)) closeMenu(); });
+  { const q = new URLSearchParams(location.search).get('start'); let auto = false; try { auto = sessionStorage.getItem('pjr-autostart') === '1'; sessionStorage.removeItem('pjr-autostart'); } catch { /* no session storage */ }
+    paintStart(); if (auto || q === 'fly') startFlight(); else if (q === 'study') openStudy(); }
 
   // ---------- the page around the scene ----------
   function brief(phase, text, radio) { ui.phase.textContent = phase; ui.cap.innerHTML = (radio ? `<b>${radio}:</b> ` : '') + text; }
@@ -154,7 +221,8 @@ export function createHost({ flight, lesson, figures = {} }) {
   }
 
   // ---------- every frame ----------
-  const camQ = new THREE.Quaternion(), tmp = new THREE.Vector3(); let doorSeen = '', boardT = 0;
+  const camQ = new THREE.Quaternion(), tmp = new THREE.Vector3(); let doorSeen = '', boardT = 0, seat0 = null, seatK = 0;
+  const SEAT_FWD = new THREE.Vector3(0.15, -0.03, 0);   // for the flight the seat is slid forward a little: more windshield, the panel still in view
   function frame(dt, t) {
     const cam = app.camera, s = F.s;
     if (F.mode === 'preflight') { if (app.door.state !== doorSeen) { doorSeen = app.door.state; refresh(); } placeSample(cam); }
@@ -166,6 +234,7 @@ export function createHost({ flight, lesson, figures = {} }) {
       if (app.door.state === 'closed' && app.cowl.state === 'on') { boardT += dt; if (boardT > 0.8) { chocks.forEach((o) => (o.visible = false)); F.mode = 'flying'; document.body.classList.add('flying'); runner.start(); } }
     }
     if (F.mode === 'flying' || F.mode === 'done') {
+      if (seatK < 1 && app.seated()) { seat0 = seat0 || app.rig.pos.clone(); seatK = reducedMotion ? 1 : Math.min(1, seatK + dt / 1.4); const e = seatK * seatK * (3 - 2 * seatK); app.rig.pos.copy(seat0).addScaledVector(SEAT_FWD, e); }
       setPose(s);
       // propeller: blades you can see while it turns over, a faint disc once it is running
       const fast = s.rpm > 380; blades.forEach((b) => (b.visible = !fast)); disc.visible = fast;
@@ -179,7 +248,7 @@ export function createHost({ flight, lesson, figures = {} }) {
     farCam.position.copy(cam.getWorldPosition(tmp)).applyQuaternion(pose.quat).add(pose.pos);
     farCam.fov = cam.fov; farCam.aspect = cam.aspect; farCam.near = clamp(farCam.position.y * 0.3, 0.05, 1.5); farCam.updateProjectionMatrix(); farCam.updateMatrixWorld();
     // sunlight on the airplane comes from the same sun, whichever way the airplane points
-    tmp.copy(SUN_DIR).applyQuaternion(pose.inv); sun.position.copy(tmp).multiplyScalar(30).add(sun.target.position);
+    tmp.copy(SUN_DIR).applyQuaternion(pose.inv); sun.position.copy(tmp).multiplyScalar(30).add(sun.target.position); sun.intensity = 3.1 * (1 - 0.5 * world.gloom);
     catcher.visible = s.alt < 0.6 && Math.abs(s.pitch) < 1.5;
     world.update(runner.t, F.dtFlight, farCam.position);
     ui.look.hidden = !(app.seated() && F.mode !== 'done');

@@ -10,10 +10,11 @@ export const MID = new THREE.Color('#7FA9D8');
 export const SUN_DIR = new THREE.Vector3(0.42, 0.72, -0.55).normalize(); // high afternoon sun, ahead and to the left
 
 // gain brightens the whole sky, for pages that tone-map the finished picture (the sky is authored for display as is)
-export function buildSky({ cirrus = true, gain = 1 } = {}) {
+// haze, mid and zen recolour the dome for a page with its own time of day; cirrus may be a strength from 0 to 1
+export function buildSky({ cirrus = true, gain = 1, haze = HAZE, mid = MID, zen = ZENITH } = {}) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uHaze: { value: HAZE }, uMid: { value: MID }, uZen: { value: ZENITH }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) }, uCirrus: { value: cirrus ? 1 : 0 }, uGain: { value: gain } },
+    uniforms: { uHaze: { value: new THREE.Color(haze) }, uMid: { value: new THREE.Color(mid) }, uZen: { value: new THREE.Color(zen) }, uSun: { value: SUN_DIR }, uStorm: { value: 0 }, uStormDir: { value: new THREE.Vector3(1, 0, 0) }, uCirrus: { value: cirrus === true ? 1 : +cirrus || 0 }, uGain: { value: gain } },
     vertexShader: `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix * vec4(position, 1.0)).xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }`,
     fragmentShader: `uniform vec3 uHaze, uMid, uZen, uSun, uStormDir; uniform float uStorm, uCirrus, uGain; varying vec3 vDir;
       float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -33,7 +34,7 @@ export function buildSky({ cirrus = true, gain = 1 } = {}) {
           float n = vn(vec2(r.x * 1.1, r.y * 7.0)) * 0.6 + vn(vec2(r.x * 2.6, r.y * 15.0)) * 0.3 + vn(vec2(r.x * 6.0, r.y * 30.0)) * 0.1;
           float band = smoothstep(0.35, 0.75, vn(r * 0.35 + 3.0));
           float ci = smoothstep(0.52, 0.8, n) * band * smoothstep(0.02, 0.25, d.y) * (1.0 - smoothstep(0.75, 1.0, d.y));
-          c = mix(c, vec3(0.97, 0.98, 1.0) * (1.0 + 0.25 * pow(s, 8.0)), ci * 0.5);
+          c = mix(c, vec3(0.97, 0.98, 1.0) * (1.0 + 0.25 * pow(s, 8.0)), ci * 0.5 * uCirrus);
         }
         c += vec3(1.0, 0.92, 0.78) * (pow(s, 900.0) * 6.0 + pow(s, 24.0) * 0.12);   // sun disc and a soft halo
         // a storm ahead darkens the sky in its sector, most near the horizon; the sky behind stays clear

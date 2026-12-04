@@ -94,8 +94,8 @@ window.AACourse = (() => {
       <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 2</div><h1>Pilot judgment and risk</h1></header>
       <section class="cockpit-card" aria-labelledby="ck-h">
         <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C83C6"/><stop offset="1" stop-color="#C7D6E2"/></linearGradient>
-          <linearGradient id="ck-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FAF8A"/><stop offset="1" stop-color="#5E7A3E"/></linearGradient></defs>
+          <defs><linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient>
+          <linearGradient id="ck-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CC9A"/><stop offset="1" stop-color="#6E9448"/></linearGradient></defs>
           <rect width="640" height="300" fill="url(#ck-sky)"/>
           <g class="ck-clouds"><ellipse cx="470" cy="112" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="452" cy="104" rx="26" ry="14" fill="#fff"/><ellipse cx="150" cy="96" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="300" cy="120" rx="18" ry="6" fill="#fff" opacity=".8"/></g>
           <path d="M0 150 H640 V300 H0 Z" fill="url(#ck-gnd)"/>
@@ -108,13 +108,15 @@ window.AACourse = (() => {
           <rect x="230" y="258" width="56" height="9" rx="2" fill="#5A9BD6"/><rect x="230" y="266" width="56" height="9" rx="2" fill="#8A5B34"/>
         </svg>
         <div class="ck-body">
-          <h2 id="ck-h">Decisions, practiced from the left seat</h2>
-          <p>Questions about the calls a private pilot makes: whether to go, when to turn back or divert, and how to handle pressure, fatigue, weather, fuel and emergencies. You answer them sitting in a Cessna 172 in cruise. The view turns stormy only when a question is about a storm in front of you.</p>
-          <p class="ck-count" id="ck-count">${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far. Your progress is saved in this browser.` : 'Your progress is saved in this browser.'}</p>
-          <a class="btn enter-btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
-          <ul class="ck-notes"><li>Short sessions of 10, practice by topic, or review what you missed.</li><li>Drag, or use the arrow keys, to look around. Your seat stays put.</li><li><b>Exit cockpit</b> brings you back here.</li></ul>
-          <div class="ck-flight"><h3>Guided flight</h3><p>Fly one complete flight, from the walkaround on the ramp to the landing. The airplane flies itself. Your job is to watch, and to answer the section’s 204 questions at the moments a pilot would face them: preflight, taxi, takeoff, in flight, approach and landing.</p>
-          <a class="btn" href="flight/" id="start-flight">Start the guided flight</a></div>
+          <h2 id="ck-h">Learn the idea, then make the call from the left seat</h2>
+          <p>How a private pilot decides whether to go, when to turn back or divert, and what to do about pressure, fatigue and weather. Study it in short lessons, then fly one guided flight in the Cessna 172 where the same ideas come up and the decisions are yours.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="flight/?start=study" id="start-study">Study</a><small>Nine short lessons with pictures. Start here if the words are new to you.</small></div>
+            <div><a class="btn enter-btn" href="flight/?start=fly" id="start-flight">Start Guided Flight</a><small>The airplane flies itself. You read the briefing and make the pilot’s decisions.</small></div>
+          </div>
+          <p class="ck-count"><a href="flight/">Resume a lesson or restart the flight</a>. Progress is saved in this browser.</p>
+          <div class="ck-flight"><h3>Practice the full question bank</h3><p id="ck-practice">Every question in the section, answered from the left seat in cruise: short sessions of 10, by topic, or the ones you missed. ${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far.` : ''}</p>
+          <a class="btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a></div>
         </div>
       </section>
       <section class="ck-sources" aria-labelledby="ck-src-h">
@@ -124,6 +126,7 @@ window.AACourse = (() => {
           <li><b>Official FAA samples</b> are copied word for word from the FAA’s published sample tests, dated 8/10/2021. The FAA publishes them without answers, so each answer is worked out from the FAA reference shown with it. The FAA doesn’t say whether any sample appeared on a real test, and neither do we.</li>
           <li><b>Study-book questions</b>: none. Reproducing questions from ASA’s <i>Private Pilot Test Prep 2027–2028</i> or Gleim’s <i>Private Pilot FAA Knowledge Test Prep</i> (2026) needs the publisher’s written permission.</li>
           <li><b>Original practice questions</b> are written for this course. Each cites the FAA handbook, AIM paragraph or regulation behind its answer and maps to an objective in the Private Pilot ACS (FAA-S-ACS-6C).</li>
+          <li>This is <b>FAA-aligned practice</b>. The FAA does not publish its live test questions, so no bank can claim to contain them. <a href="https://github.com/Bahtapae/aviation-academy/blob/main/docs/pilot-judgment-bank.md">See which objectives the bank covers, question by question</a>.</li>
         </ul>
       </section>
     </div>`;

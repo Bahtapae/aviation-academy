@@ -4,17 +4,17 @@
 // Each list was checked against the FAA or eCFR page on 2 December 2026.
 
 export const DOCS = {
-  ACS: { short: 'ACS', title: 'Private Pilot for Airplane Category Airman Certification Standards', id: 'FAA-S-ACS-6C', note: 'effective May 31, 2024', url: 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf' },
+  ACS: { short: 'ACS', title: 'Private Pilot for Airplane Category Airman Certification Standards', id: 'FAA-S-ACS-6C', note: 'dated November 2023, effective May 31, 2024', url: 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf' },
   PAR: { short: 'FAA sample test PAR', title: 'Airman Knowledge Test sample questions, Private Pilot Airplane (PAR)', note: 'dated 8/10/2021; published without an answer key', url: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf' },
   SPA: { short: 'FAA sample test SPA', title: 'Airman Knowledge Test sample questions, Sport Pilot Airplane (SPA)', note: 'dated 8/10/2021; published without an answer key', url: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/spa_questions.pdf' },
   CAX: { short: 'FAA sample test CAX', title: 'Airman Knowledge Test sample questions, Commercial Pilot Airplane (CAX)', note: 'dated 8/10/2021; published without an answer key', url: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/cax_questions.pdf' },
   IRA: { short: 'FAA sample test IRA', title: 'Airman Knowledge Test sample questions, Instrument Rating Airplane (IRA)', note: 'dated 8/10/2021; published without an answer key', url: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/ira_questions.pdf' },
   PHAK: { short: 'PHAK', title: "Pilot's Handbook of Aeronautical Knowledge", id: 'FAA-H-8083-25C', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak' },
-  RMH: { short: 'Risk Management Handbook', title: 'Risk Management Handbook', id: 'FAA-H-8083-2A', url: 'https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf' },
+  RMH: { short: 'Risk Management Handbook', title: 'Risk Management Handbook', id: 'FAA-H-8083-2A', note: '2022', url: 'https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf' },
   AFH: { short: 'Airplane Flying Handbook', title: 'Airplane Flying Handbook', id: 'FAA-H-8083-3C', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook' },
   GFH: { short: 'Glider Flying Handbook', title: 'Glider Flying Handbook', id: 'FAA-H-8083-13', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_5.pdf' },
-  AIM: { short: 'AIM', title: 'Aeronautical Information Manual', url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/' },
-  CFR14: { short: '14 CFR', title: 'Title 14 of the Code of Federal Regulations (eCFR)', url: 'https://www.ecfr.gov/current/title-14' },
+  AIM: { short: 'AIM', title: 'Aeronautical Information Manual', note: 'online edition as read on December 4, 2026', url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/' },
+  CFR14: { short: '14 CFR', title: 'Title 14 of the Code of Federal Regulations (eCFR)', note: 'eCFR text as read on December 4, 2026 (the eCFR page showed “up to date as of” August 2026)', url: 'https://www.ecfr.gov/current/title-14' },
   CFR49: { short: '49 CFR', title: 'Title 49 of the Code of Federal Regulations, Part 830 (eCFR)', url: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830' },
   AC9192: { short: 'AC 91-92', title: "Advisory Circular 91-92, Pilot's Guide to a Preflight Briefing", note: 'March 15, 2021', url: 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-92.pdf' },
   JO: { short: 'FAA Order JO 7110.10EE', title: 'FAA Order JO 7110.10EE, Flight Services', url: 'https://www.faa.gov/air_traffic/publications/atpubs/fs_html/chap5_section_2.html' },
@@ -76,4 +76,11 @@ export const SECTIONS = {
     9: ['Stabilized Approach Concept', 'Go-Arounds (Rejected Landings)', 'Crosswind Approach and Landing', 'Maximum Safe Crosswind Velocities', 'Turbulent Air Approach and Landing', 'Emergency Approaches and Landings (Simulated)', 'Bouncing During Touchdown'],
     18: ['Psychological Hazards', 'Terrain Selection', 'Engine Failure After Takeoff (Single-Engine)', 'Emergency Descents', 'In-Flight Fire', 'Flight Control Malfunction/Failure', 'System Malfunctions', 'Door Opening In-Flight', 'Inadvertent VFR Flight Into IMC'],
   },
+};
+
+// Chapter files on faa.gov, where a chapter has its own PDF that we have opened and read. A reference to one of these
+// chapters links straight to the chapter instead of the handbook's landing page. Read on December 4, 2026.
+export const CHAPTER_URL = {
+  PHAK: { 2: 'https://www.faa.gov/sites/faa.gov/files/04_phak_ch2.pdf' },
+  AFH: { 9: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf' },
 };

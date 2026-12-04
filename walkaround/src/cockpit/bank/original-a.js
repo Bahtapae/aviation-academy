@@ -226,7 +226,7 @@ export default {
       ch: [
         ['You can accept as long as you make no profit.', 'The rule is about shares of the cost, not about profit.'],
         ['You can accept if you don’t log the flight.', 'Logging has nothing to do with it.'],
-        ['You may not pay less than your pro rata share of the operating expenses, so she can’t pay it all. The deal would also add pressure to go.', '14 CFR 61.113(c) allows sharing fuel, oil, airport costs or rental fees only in equal shares.'],
+        ['You may not pay less than your pro rata share of the operating expenses, so she can’t pay it all. The deal would also add pressure to go.', '14 CFR 61.113(c) limits the shared costs to fuel, oil, airport expenses and rental fees, and requires the pilot to pay at least a pro rata share.'],
       ], ans: 2,
       refs: [['CFR', '61.113(c)']],
     },
@@ -299,7 +299,7 @@ export default {
       ch: [
         ['Fly; you feel fine and it isn’t a prescription drug.', 'Over-the-counter drugs can degrade performance as much as prescribed ones.'],
         ['Fly, but drink extra coffee to counter the drowsiness.', 'Masking one drug with another doesn’t restore your judgment.'],
-        ['Don’t fly while it can still affect you. The AIM’s safest rule is no medicine before or while flying unless your aviation medical examiner approves it.', '91.17(a) also bars flying on any drug that affects your faculties contrary to safety.'],
+        ['Don’t fly while it can still affect you. The AIM’s safest rule is not to fly while taking any medication unless the FAA has approved it; an aviation medical examiner can tell you.', '91.17(a) also bars flying on any drug that affects your faculties contrary to safety.'],
       ], ans: 2,
       refs: [['AIM', '8-1-1'], ['CFR', '91.17(a)']],
     },

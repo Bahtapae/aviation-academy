@@ -597,9 +597,10 @@ span.dot { cursor: default; }
 
 /* ---------- section 2: the cockpit setting ---------- */
 .s2 { max-width: 880px; margin: 0 auto; }
-.cockpit-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0; border-radius: 16px; overflow: hidden; background: var(--hero-bg); color: var(--hero-ink); margin-top: 8px; }
-@media (max-width: 760px) { .cockpit-card { grid-template-columns: 1fr; } }
-.ck-view { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.cockpit-card { display: grid; grid-template-columns: 1fr; gap: 0; border-radius: 16px; overflow: hidden; background: var(--blue-bg); color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
+.ck-view { display: block; width: 100%; height: clamp(170px, 30vw, 270px); }
+.ck-body > p { max-width: 62ch; }
+.ck-ways { max-width: 560px; }
 .ck-clouds { animation: ckdrift 18s linear infinite alternate; }
 @keyframes ckdrift { from { transform: translateX(0); } to { transform: translateX(-26px); } }
 .ck-body { padding: 26px 26px 24px; display: grid; gap: 12px; align-content: start; }
@@ -607,11 +608,17 @@ span.dot { cursor: default; }
 .ck-body p { margin: 0; font-family: var(--read); line-height: 1.55; opacity: .92; }
 .enter-btn { justify-self: start; background: var(--magenta); border-color: var(--magenta); color: #fff; font-size: 1.05rem; padding: 14px 20px; }
 .enter-btn:hover { filter: brightness(1.1); }
+.ck-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.ck-ways > div { display: grid; gap: 8px; }
+.ck-ways .enter-btn { justify-self: stretch; justify-content: center; text-align: center; background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.ck-ways small { font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.ck-count a { color: inherit; font-weight: 700; }
+@media (max-width: 420px) { .ck-ways { grid-template-columns: 1fr; } }
 .ck-flight { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line, rgba(24,35,43,.14)); display: grid; gap: 8px; }
 .ck-flight h3 { margin: 0; font-size: 1.05rem; }
 .ck-flight p { margin: 0; }
 .ck-flight .btn { justify-self: start; }
-.ck-notes { margin: 4px 0 0; padding-left: 1.1em; font-size: .88rem; color: var(--hero-muted); }
+.ck-notes { margin: 4px 0 0; padding-left: 1.1em; font-size: .88rem; color: var(--muted); }
 .ck-notes li { margin: .25em 0; }
 .ck-count { font-size: .92rem; }
 .ck-sources { margin: 28px 0 8px; max-width: 68ch; }

@@ -44,10 +44,11 @@ function decal(u0, w0, u1, w1, px, draw, order = -2) {
 export function buildAirport(spec) {
   const A = new THREE.Group(); A.name = 'airport ' + (spec.name || '');
   const rw = spec.runway, hw = rw.width / 2;
-  const asphalt = flat({ map: asphaltTex('#4E5052', 5) }), taxiMat = flat({ map: asphaltTex('#5C5E5F', 9) }), white = flat({ color: '#E9E9E4' }), yellow = flat({ color: '#E8B622' });
+  const asphalt = flat({ map: asphaltTex('#55585A', 5) }), taxiMat = flat({ map: asphaltTex('#66696A', 9) }), apronMat = flat({ map: asphaltTex('#A3A49E', 13) }),   // aprons are pale concrete, as at most fields
+    white = flat({ color: '#E9E9E4' }), yellow = flat({ color: '#E8B622' });
   // pavement
   for (const t of spec.taxiways || []) A.add(strip(t.pts, t.width, taxiMat, -4));
-  for (const a of spec.aprons || []) { const r = rectPts(...a); A.add(strip(r.pts, r.width, taxiMat, -4)); }
+  for (const a of spec.aprons || []) { const r = rectPts(...a); A.add(strip(r.pts, r.width, apronMat, -4)); }
   A.add(strip([[0, 0], [rw.length, 0]], rw.width, asphalt, -3.5));
   // runway paint: edge lines, centre line stripes, aiming points, and a threshold block with the number at each end
   for (const s of [-1, 1]) A.add(strip([[0, s * (hw - 0.6)], [rw.length, s * (hw - 0.6)]], 0.45, white, -3));

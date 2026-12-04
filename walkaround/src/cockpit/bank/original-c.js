@@ -394,7 +394,7 @@ export default {
       stem: 'You will cross a long stretch of uninhabited hills. Which preparation most improves your chances if you are forced down?',
       ch: [
         ['None; modern airplanes rarely have engine failures.', 'Rare is not never, and help is far away here.'],
-        ['File a VFR flight plan and carry survival equipment suited to the terrain and climate, enough for 48 to 72 hours.', 'The AIM recommends both; without a flight plan, a search may not begin until 30 minutes after your estimated arrival.'],
+        ['File a VFR flight plan and carry survival equipment suited to the terrain and climate, enough for 48 to 72 hours.', 'The AIM recommends both. With a VFR flight plan, a search starts if you have not closed it within 30 minutes of your estimated arrival; without one, nobody may know you are missing.'],
         ['Fly lower so you can be seen from the roads.', 'There are no roads, and lower means fewer landing options.'],
       ], ans: 1,
       refs: [['AIM', '6-2-6'], ['ACS', 'PA.IX.D.R1']],

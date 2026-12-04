@@ -18,7 +18,7 @@ export const LEGS = [
   { id: 'taxi-alpha', phase: 'taxi', ground: true, dist: 70, v: 12, moments: { 'taxi.onTaxiway': 2 } },
   { id: 'taxi-turn-2', phase: 'taxi', ground: true, turn: 90, radius: 20, v: 8, moments: { 'taxi.turnToRunway': 0 } },
   { id: 'taxi-to-hold', phase: 'taxi', ground: true, dist: 7, v: 0, rpm: 1000 },
-  { id: 'hold-short', phase: 'taxi', ground: true, dur: 20, moments: { 'taxi.trafficTouchdown': 1, 'taxi.holdShort': 6.5 } },
+  { id: 'hold-short', phase: 'taxi', ground: true, dur: 20, moments: { 'taxi.trafficTouchdown': 1, 'taxi.holdShort': 7.9 } },   // 6.9 s after touchdown the landing traffic is rolling past, straight ahead
   // ---- takeoff ----
   { id: 'line-up', phase: 'takeoff', ground: true, dist: 38, v: 8, rpm: 1200, moments: { 'takeoff.lineUp': 0 } },
   { id: 'line-up-turn', phase: 'takeoff', ground: true, turn: 90, radius: 20, v: 6 },
@@ -32,7 +32,7 @@ export const LEGS = [
   { id: 'turn-on-course', phase: 'enroute', dur: 10, turn: 30, alt: 625, moments: { 'enroute.onCourse': 'end' } },
   { id: 'climb', phase: 'enroute', dur: 42, alt: 1150, v: 78, moments: { 'enroute.climbing': 5 } },
   { id: 'level-off', phase: 'enroute', dur: 8, alt: 1200, altEase: 'out', v: 95, rpm: 2400, moments: { 'enroute.levelOff': 0 } },
-  { id: 'cruise', phase: 'enroute', dur: 38, v: 105, rpm: 2350, moments: { 'enroute.cruise': 0, 'enroute.decision': 26 } },
+  { id: 'cruise', phase: 'enroute', dur: 66, v: 105, rpm: 2350, moments: { 'enroute.cruise': 0, 'enroute.decision': 22, 'enroute.lateDecision': 52 } },
   { id: 'turn-away', phase: 'enroute', dur: 40, turn: -120, v: 100, moments: { 'enroute.turnAway': 0, 'enroute.turnedAway': 'end' } },
   // ---- approach ----
   { id: 'descent-start', phase: 'approach', dur: 8, alt: 1160, altEase: 'in', v: 95, rpm: 2000, moments: { 'approach.descending': 0 } },

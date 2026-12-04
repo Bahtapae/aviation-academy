@@ -7,24 +7,27 @@
 //   origin: { doc, q, page, code, key }   (official only: where the question came from and how the answer was settled)
 //   refs: [{ label, url }]                 (supporting FAA material, resolved to readable labels and links)
 // }
-import { DOCS, AIM_PARAS, aimUrl, cfrUrl, PHAK_CH, RMH_CH, AFH_CH, GFH_CH } from './sources.js';
+import { DOCS, AIM_PARAS, aimUrl, cfrUrl, PHAK_CH, RMH_CH, AFH_CH, GFH_CH, CHAPTER_URL } from './sources.js';
 import { SUBTOPICS, OBJECTIVES, OUT_OF_SCOPE } from './objectives.js';
 import official from './official.js';
 import a from './original-a.js';
 import b from './original-b.js';
 import c from './original-c.js';
 import d from './original-d.js';
+import e from './original-e.js';
 import { NOTES, FEEDBACK, LESSONS, GUIDED, LINKS } from './guided.js';
 
 const KEYS = ['A', 'B', 'C'];
 const CH = { PHAK: PHAK_CH, RMH: RMH_CH, AFH: AFH_CH, GFH: GFH_CH };
+const CHECKED = 'December 2026';
 
 export function resolveRef(r) {
-  const [doc, where, section] = r, D = DOCS[doc === 'CFR' ? (String(where).startsWith('830.') ? 'CFR49' : 'CFR14') : doc];
+  const [doc, where, section, page] = r, D = DOCS[doc === 'CFR' ? (String(where).startsWith('830.') ? 'CFR49' : 'CFR14') : doc];
   if (!D) throw new Error('unknown document ' + doc);
-  if (doc === 'AIM') return { label: `AIM ${where}, ${AIM_PARAS[where] || '?'}`, url: aimUrl(where), doc, where };
-  if (doc === 'CFR') { const sec = String(where).replace(/\(.*$/, ''); return { label: `${sec.startsWith('830.') ? '49' : '14'} CFR ${where}`, url: cfrUrl(sec), doc, where: sec }; }
-  if (CH[doc]) return { label: `${D.short} (${D.id}), Ch. ${where}, ${CH[doc][where] || '?'}${section ? ' — ' + section : ''}`, url: D.url, doc, where, section };
+  // the AIM and the eCFR are living documents with no edition letter, so the label says when the text was checked
+  if (doc === 'AIM') return { label: `AIM ${where}, ${AIM_PARAS[where] || '?'} (online edition, checked ${CHECKED})`, url: aimUrl(where), doc, where };
+  if (doc === 'CFR') { const sec = String(where).replace(/\(.*$/, ''); return { label: `${sec.startsWith('830.') ? '49' : '14'} CFR ${where} (eCFR, checked ${CHECKED})`, url: cfrUrl(sec), doc, where: sec }; }
+  if (CH[doc]) return { label: `${D.short} (${D.id}), Ch. ${where}, ${CH[doc][where] || '?'}${section ? ' — ' + section : ''}${page ? ', p. ' + page : ''}`, url: (CHAPTER_URL[doc] || {})[where] || D.url, doc, where, section, page };
   if (doc === 'ACS') return { label: `ACS (${D.id}) ${where}`, url: D.url, doc, where };
   return { label: `${D.short} ${where}`, url: D.url, doc, where };
 }
@@ -47,7 +50,7 @@ function normalize(q, source, sub) {
 }
 
 const originals = [];
-for (const part of [a, b, c, d]) for (const [sub, list] of Object.entries(part)) for (const q of list) originals.push(normalize(q, 'original', sub));
+for (const part of [a, b, c, d, e]) for (const [sub, list] of Object.entries(part)) for (const q of list) originals.push(normalize(q, 'original', sub));
 
 export const QUESTIONS = [...official.map((q) => normalize(q, 'official')), ...originals];
 export const PUBLISHED_COUNT = QUESTIONS.filter((q) => q.source === 'published').length;

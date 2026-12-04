@@ -25,7 +25,8 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | Course outline button | Opens the 11-section outline from any page |
 | `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
 | `walkaround/` | The 3D Cessna simulator (Explore the Cessna) |
-| `#/course/2` → `cockpit/` | Section 2, Pilot judgment and risk: Enter cockpit fades into the left seat in cruise, with the question bank in a side panel (bottom sheet on phones) |
+| `#/course/2` → `flight/` | Section 2, Pilot judgment and risk. Two ways in, side by side: **Study** (nine short illustrated lessons) and **Start Guided Flight** (one flight in the Cessna 172 where the student makes the pilot's decisions). See `walkaround/src/flight/README.md` |
+| `#/course/2` → `cockpit/` | Section 2 practice: Enter cockpit fades into the left seat in cruise, with the full question bank in a side panel (bottom sheet on phones) |
 
 ### The Section 2 cockpit (`cockpit/`)
 
@@ -37,7 +38,7 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 
 ### The Pilot Judgment and Risk question bank
 
-- **Data:** `walkaround/src/cockpit/bank/`. `official.js` holds the FAA sample questions word for word, with test, question number, page, printed code and how the answer was settled (the FAA publishes them without keys). `original-a.js` to `original-d.js` hold the original practice questions. `objectives.js` lists the FAA-S-ACS-6C objectives in scope (and the ones left out, with reasons). `sources.js` lists every document, AIM paragraph, CFR section and handbook heading a question may cite.
+- **Data:** `walkaround/src/cockpit/bank/`. `official.js` holds the FAA sample questions word for word, with test, question number, page, printed code and how the answer was settled (the FAA publishes them without keys). `original-a.js` to `original-e.js` hold the original practice questions. `objectives.js` lists the FAA-S-ACS-6C objectives in scope (and the ones left out, with reasons). `sources.js` lists every document, AIM paragraph, CFR section and handbook heading a question may cite.
 - **Every question** has an ID, a source label, an exact reference, an ACS objective, three choices, one best answer, an explanation for each choice, a phase and a weather setting (`clear` or `storm`). Questions sharing a `scenario` are shown back to back and share the weather.
 - **Storm only when tagged:** `storm` is used only when the question puts you in flight with a thunderstorm in view and the decision is about it. A storm that is only mentioned (a forecast, a report, a fact) stays `clear`.
 - **Check:** `cd walkaround && node validate-bank.mjs` checks shape, unique IDs, near-duplicates, objective codes and coverage, citations against the verified lists, official-question sourcing, the storm rules, and that nothing claims a question appeared on a real exam. `--report` also writes `docs/pilot-judgment-bank.md` (coverage table, official samples, storm list, books needed).
@@ -64,6 +65,7 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |
 | `node walkaround/validate-bank.mjs [--report]` | Validates the Pilot Judgment and Risk question bank (run from `walkaround/`) |
+| `node tests/study.cjs`, `node tests/guided-delay.cjs`, `node tests/guided-flight.cjs` | Section 2 as a student uses it: the Study lessons (definitions, decisions, questions, citations, resume, keyboard, phone, reduced motion) and the guided flight's branches (delay on the ground, divert early, press on and turn late), with the debriefs |
 | `node tests/judgment.cjs [url] [bank\|weather\|page]` | The question bank in the live cockpit: every question reachable, answering, progress, and clear → storm → clear on desktop and phone |
 
 ## Progress and privacy

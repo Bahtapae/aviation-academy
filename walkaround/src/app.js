@@ -10,7 +10,6 @@ import { Sim } from './sim/core.js';
 import { controls as ctlSys, electrical, engine, aero } from './sim/systems.js';
 import { makeCollider } from './collide.js';
 import { ease, clamp, lerp, deg, inCut } from './util.js';
-import { initAviationary } from './aviationary.js';
 
 const $ = (s) => document.querySelector(s);
 const ui = { card: $('#card'), parts: $('#parts'), cowlBtn: $('#cowlbtn'), partsBtn: $('#partsbtn'), stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), seatBar: $('#seatbar'), spots: $('#spots'), quality: $('#quality'), toast: $('#toast'), loading: $('#loading'), sound: $('#sound'), slow: $('#slow'), getin: $('#getin'), getin2: $('#getin2') };
@@ -462,8 +461,8 @@ function frame() {
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 6) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. Use the Quality button to change it.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
 }
-// the Aviationary 172S from Blender, parked beside this airplane (the walkaround page only; the guided flight has its own host)
-const avi = HOST ? null : initAviationary({ scene, world, rig, camera, col, items, prepItem, pose, playPath, routeTo, toExplore, exploring, seated, sounds, toast, setHint, refreshUI, blockers: extraBlockers, moving: () => !!move, goHome: () => goTo(SPOTS.door) });
+// The walkaround page now runs src/walk/main.js on the Blender model; this file drives the procedural airplane inside the guided flight.
+const avi = null;
 resize(); refreshUI(); ui.quality.textContent = 'Quality: ' + LEVELS[level].name;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });

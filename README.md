@@ -24,7 +24,8 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `#/course/1` (`/1`–`/4` for each part) | Section 1, fully interactive. Content and sources live in `assets/course.js` |
 | Course outline button | Opens the 11-section outline from any page |
 | `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
-| `walkaround/` | The 3D Cessna simulator (Explore the Cessna) |
+| `walkaround/` | Explore the Cessna: the 3D Cessna 172S from Blender. Click any part to read about it, climb into the pilot seat, look at the engine |
+| `#/course/3` → `basics/` | Section 3, Airplane basics: Study and Test on the same 3D Cessna, 55 parts in a new order every time |
 | `#/course/2` → `flight/` | Section 2, Pilot judgment and risk. Two ways in, side by side: **Study for This Flight** (16 cards built from the flight, in flight order) and **Start Guided Flight** (one flight in the Cessna 172 where the student makes the pilot's decisions). See `walkaround/src/flight/README.md` |
 | `#/course/2` → `cockpit/` | Section 2 practice: Enter cockpit fades into the left seat in cruise, with the full question bank in a side panel (bottom sheet on phones) |
 
@@ -47,11 +48,12 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 
 ### What the 3D simulator depends on (don't break these)
 
-- **`walkaround/index.html`**: one self-contained page (three.js and all simulator code bundled in). It's built from `walkaround/src/` by `walkaround/build.mjs --site .` and uses `walkaround/template.html`.
-- **Google Fonts (B612)**: the simulator's only outside request.
-- **Two links**: the site links to `walkaround/` from the top bar and home page, and the simulator links back to `../`.
-- **Nothing else is shared.** The simulator reads nothing from `assets/`, `data/` or the course code, and the course code never touches `walkaround/`.
-- **Regression test:** `node tests/simulator.cjs` checks free flight, the Fly-to moves, the door, getting in, slow motion, replay, getting out and the back link, starting from the home page link.
+- **`walkaround/index.html` and `basics/index.html`**: two self-contained pages built by `cd walkaround && node build.mjs` from `walkaround/src/walk/` (scene, camera, airplane, one part panel) and `walkaround/src/basics/` (Section 3), with `walkaround/walk.html` as the page. Both load the model from `walkaround/models/` (`c172s.glb`, `c172s-rig.json`, `draco/`).
+- **The guided flight** (`flight/`) still uses the procedural airplane (`walkaround/src/app.js`, `plane.js`, `template.html`); it does not use the Blender model.
+- **Google Fonts (B612)**: the pages' only outside request.
+- **Links**: the site links to `walkaround/` from the top bar and home page and to `basics/` from Section 3; the pages link back to `../`.
+- **Nothing else is shared.** The pages read nothing from `assets/`, `data/` or the course code, except that the course page reads Section 3's saved progress (`aviation-academy-basics-v1`) to show it.
+- **Regression tests:** `node tests/walkaround.cjs` (Explore the Cessna) and `node tests/basics.cjs` (Section 3).
 
 ## Commands
 
@@ -65,6 +67,9 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |
 | `node walkaround/validate-bank.mjs [--report]` | Validates the Pilot Judgment and Risk question bank (run from `walkaround/`) |
+| `node walkaround/check-basics.mjs [--doc]` | Checks Section 3's 55 parts (views, Study text, sources, a Test question that never names its part, and that every model part they use exists); `--doc` writes `docs/airplane-basics.md` |
+| `node tests/walkaround.cjs` | Explore the Cessna as a student uses it: one airplane, no replay, the name under the pointer, one panel per part, Look closer, door, Get in and out, the engine, phone |
+| `node tests/basics.cjs` | Section 3: two choices beside the airplane, a new order on every start, every part once before repeats, every camera view measured on its part, labels hidden in Test until the answer, phone |
 | `node walkaround/check-study.mjs [--text out.txt]` | Traces every word and decision in the guided flight back to the Study card that teaches it (cards, words and their FAA sources: `docs/study-for-this-flight.md`), and fails if the flight uses a word before Study teaches it or if Study gives away a flight answer (run from `walkaround/`) |
 | `node tests/study-flight.cjs` | Study for This Flight, then the flight it prepares, in one sitting: every card and its practice, Start Guided Flight, words opened mid-decision, Review this concept after misses, and every underlined word in the flight traced to its card |
 | `node tests/study.cjs`, `node tests/guided-delay.cjs`, `node tests/guided-flight.cjs` | Section 2 as a student uses it: the Study cards (definitions, practice, sources, resume, keyboard, phone, reduced motion) and the guided flight's branches (delay on the ground, divert early, press on and turn late), with the debriefs |

@@ -6,8 +6,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-// Parked on the second tie-down, nose east like the other airplane, main wheels on the painted marks.
-export const NP_POS = new THREE.Vector3(0, 0, 13);
+// Parked on the tie-down, nose east, main wheels on the painted marks. (It used to sit on the second tie-down beside the
+// procedural airplane; it now replaces it, so it stands where that one stood and the same collision volumes fit it.)
+export const NP_POS = new THREE.Vector3(0, 0, 0);
 // Blender is Z-up; the glTF exporter turns every transform by this basis change (x, y, z) -> (x, z, -y).
 const BC = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1), BCi = BC.clone().transpose();
 // Blender build coordinates (s aft of the spinner, h above the ground, r toward the pilot's right) to the page's world.
@@ -89,7 +90,10 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
   group.updateMatrixWorld(true);
   // ---- one draw call per material for everything that never moves ----
   for (const d of driven) d.node.traverse((o) => keepSet.add(o));
-  for (const n of [...Object.keys(LIGHTS), ...SCREENS, ...keep]) byName(n)?.traverse((o) => keepSet.add(o));
+  // keep: names or patterns of parts that must stay separate objects (to hide or show them, like the printed labels)
+  const keepRe = keep.filter((k) => k instanceof RegExp), keepNames = keep.filter((k) => typeof k === 'string');
+  for (const n of [...Object.keys(LIGHTS), ...SCREENS, ...keepNames]) byName(n)?.traverse((o) => keepSet.add(o));
+  if (keepRe.length) root.traverse((o) => { if (o.name && keepRe.some((re) => re.test(o.name))) o.traverse((q) => keepSet.add(q)); });
   const groups = new Map(), drop = [], toRoot = new THREE.Matrix4().copy(root.matrixWorld).invert();
   // a part's name is its Blender object name; an object with several materials arrives as a group of meshes
   const partName = (o) => (o.parent && o.parent.type === 'Group' && o.parent !== root ? o.parent.name : o.name);
@@ -185,5 +189,35 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
   }
   const set = (k, v) => { const m = meta[k]; if (!m) return; T[k] = Math.min(m.max, Math.max(m.min, v)); if (k === 'ignition' && T[k] === 4) eng.starter = 0; };
 
-  return { group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, partAt, addProxy, wake: () => { dirty = true; } };
+  // ---- any part by its Blender name, wherever it ended up: its box in the world, and meshes that cover only its shape ----
+  const _v = new THREE.Vector3();
+  function partRanges(name) { const out = []; for (const mesh of merged.children) for (const pt of mesh.userData.parts || []) if (pt.name === name) out.push({ mesh, pt }); return out; }
+  function partBox(names) {
+    const box = new THREE.Box3(); group.updateMatrixWorld(true);
+    for (const name of [].concat(names)) {
+      for (const { mesh, pt } of partRanges(name)) {
+        const pos = mesh.geometry.attributes.position, idx = mesh.geometry.index;
+        for (let i = pt.start * 3; i < (pt.start + pt.count) * 3; i++) { box.expandByPoint(_v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(mesh.matrixWorld)); }
+      }
+      const node = byName(name); if (node) node.traverse((o) => { if (o.isMesh && o.material !== proxyMat && !o.userData.proxy) box.union(new THREE.Box3().setFromObject(o, true)); });
+    }
+    return box;
+  }
+  function partShapes(names) {
+    const out = [];
+    for (const name of [].concat(names)) {
+      for (const { mesh, pt } of partRanges(name)) {
+        const g2 = new THREE.BufferGeometry(); g2.setIndex(mesh.geometry.index); for (const k in mesh.geometry.attributes) g2.setAttribute(k, mesh.geometry.attributes[k]);
+        g2.setDrawRange(pt.start * 3, pt.count * 3); g2.boundingSphere = mesh.geometry.boundingSphere;
+        const m = new THREE.Mesh(g2, ghost); m.raycast = () => {}; m.userData.shapeOf = name; mesh.parent.add(m); out.push(m);
+      }
+      const node = byName(name); if (node && node.getObjectsByProperty('isMesh', true).some((o) => !o.userData.proxy)) out.push(node);
+    }
+    return out;
+  }
+  const dropShapes = (list) => { for (const m of list) if (m.userData.shapeOf) { m.parent.remove(m); m.geometry.dispose(); } };
+  // every name a part can be picked by (for checks)
+  const allParts = () => { const s = new Set(); for (const mesh of merged.children) for (const pt of mesh.userData.parts || []) s.add(pt.name); root.traverse((o) => { if (o.isMesh) s.add(o.userData.part); }); return s; };
+
+  return { group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, partAt, addProxy, partBox, partShapes, dropShapes, allParts, wake: () => { dirty = true; } };
 }

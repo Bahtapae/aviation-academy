@@ -52,9 +52,9 @@ window.AACourse = (() => {
   function outlineHTML({ compact = false } = {}) {
     const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
-      const open = s.n <= 2 || isDev();
+      const open = s.n <= 3 || isDev();
       const jd = s.n === 2 ? judgmentAnswered() : 0;
-      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : isDev() ? 'Not built yet' : 'Later';
+      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : s.n === 3 ? basicsStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.n === 1 && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -91,6 +91,40 @@ window.AACourse = (() => {
   // ---------- SECTION 2: the setting (the cockpit in cruise). Lessons come in a later update. ----------
   function judgmentAnswered() {
     try { const j = JSON.parse(localStorage.getItem('aviation-academy-judgment-v1')); return j && j.answers ? Object.keys(j.answers).length : 0; } catch { return 0; }
+  }
+  // ---------- SECTION 3: Airplane basics, studied and tested on the 3D Cessna (basics/) ----------
+  const BASICS_PARTS = 55;
+  function basicsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-basics-v1')) || {}; } catch { return {}; } }
+  function basicsStatus() { const b = basicsProgress(); return b.best ? `Best test ${b.best.right} of ${b.best.of}` : b.studied && b.studied.length ? `${b.studied.length} of ${BASICS_PARTS} studied` : 'Study and test'; }
+  function renderSection3($main) {
+    const b = basicsProgress();
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 3</div><h1>Airplane basics</h1></header>
+      <section class="cockpit-card" aria-labelledby="ab-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="ab-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#ab-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/><path d="M0 250 L640 236" stroke="#E8C547" stroke-width="5"/>
+          <g transform="translate(120 70) scale(3.3)">${planeSVG(0, 0, 1)}</g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="ab-h">Learn the airplane on the airplane</h2>
+          <p>The ${BASICS_PARTS} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. You start beside the airplane and choose Study or Test. For each part, the camera takes you to it and outlines it, in a new order every time.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="basics/" id="start-basics">Open Airplane Basics</a><small>Study first if the parts are new to you, then Test. Study shows how each part works on the model; Test hides every label until you answer.</small></div>
+          </div>
+          <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="ab-src-h">
+        <h2 id="ab-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): airworthiness and required equipment, the airplane's systems, and the preflight inspection.</li>
+          <li><b>Explanations</b> come from the FAA's <i>Pilot's Handbook of Aeronautical Knowledge</i> (chapters 3, 6, 7 and 8) and <i>Airplane Flying Handbook</i> (chapter 2).</li>
+          <li><b>Numbers for this airplane</b> (speeds, fuel, oil, tire pressures, checklist items) come from the Cessna Model 172S Information Manual, revision 5 (2004), the round-gauge 172S the model shows. Your own airplane's POH is the one that counts.</li>
+          <li><b>Rules</b> are quoted where they explain a part: 14 CFR 91.205 (required instruments and equipment) and 91.209 (lights). Each part's panel names its sources.</li>
+        </ul>
+      </section>
+    </div>`;
   }
   function renderSection2($main) {
     $main.innerHTML = `<div class="s2">
@@ -347,6 +381,7 @@ window.AACourse = (() => {
   let $root = null, revisitFrom = null;
   function renderSection($main, n, sub) {
     if (n === 2) return renderSection2($main);
+    if (n === 3) return renderSection3($main);
     if (n !== 1) {
       const s = SECTIONS.find(x => x.n === n);
       $main.innerHTML = `<section class="page"><h1>${s ? esc(s.title) : 'Not found'}</h1><p>${s ? 'This section is coming next. We’re building the course one section at a time.' : 'There’s no section with that number.'}</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`;
@@ -657,7 +692,7 @@ window.AACourse = (() => {
       box.innerHTML = `<div class="words"><h3>Say it in your own words</h3><p class="part-sub">Type or just say each one out loud, then compare.</p>
         ${WORDS.map(w => `<div class="word"><label for="${w.id}">${esc(w.prompt)}</label><textarea id="${w.id}" rows="2">${esc(st.words[w.id] || '')}</textarea>
           <details><summary>Compare with ours</summary><p>${esc(w.model)}</p></details></div>`).join('')}
-        <div class="done-panel"><h3>Section 1 complete</h3><p>Next up is <b>Pilot judgment and risk</b>. It opens once it’s been built and checked.</p>
+        <div class="done-panel"><h3>Section 1 complete</h3><p>Next up is <b>Pilot judgment and risk</b>.</p>
         <div class="btn-row"><a class="btn" href="#/">Back to the course</a><a class="btn ghost" href="walkaround/">Explore the Cessna</a></div></div></div>`;
       box.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { st.words[t.id] = t.value; save(); }));
       if (!st.done) { st.done = true; save(); drawParts(); }

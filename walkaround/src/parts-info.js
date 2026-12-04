@@ -1,10 +1,14 @@
 // Names and one-line explanations for the parts of the Aviationary 172S. Part ids are the Blender object names.
-// Figures are from the Cessna 172S Pilot's Operating Handbook (Lycoming IO-360-L2A, 1998 and later airframes).
+// Figures are from the Cessna 172S Information Manual (POH), Rev. 5, 2004 (Lycoming IO-360-L2A). Parts that are in
+// Airplane Basics (src/basics/parts.js) show that card's fuller text instead; these lines cover everything else.
 const SIDE = { L: 'left', R: 'right', Left: 'left', Right: 'right' };
 const NAMES = [
   [/^Rivets_and_Seams/, 'Rivet rows and skin seams'], [/^Screws_and_Plates/, 'Screws and inspection plates'], [/^Hinge_Hardware_on_(Fuselage|Door|Baggage)/, 'Door hinge'], [/^Hinge_Hardware_on_(Cowl|Oil)/, 'Oil door hinge'],
   [/^Hinge_Hardware/, 'Control surface hinge'], [/^Livery_(Name|Registration)/, 'Paint scheme'], [/^Livery_/, 'Paint stripe'], [/^Door_Seal|^Baggage_Door_Seal/, 'Door seal'],
   [/^Cowl_Upper/, 'Upper cowling'], [/^Cowl_Lower/, 'Lower cowling'], [/^Fuselage$/, 'Fuselage'], [/^Oil_Filler_Dipstick/, 'Oil filler tube'], [/^Propeller_Assembly|^Propeller$/, 'Propeller'],
+  [/^Door_Handle_(Outer|Inner)_L$/, 'Pilot door handle'], [/^Door_Handle_(Outer|Inner)_R$/, 'Passenger door handle'], [/^Door_L$/, 'Pilot door'], [/^Door_R$/, 'Passenger door'],
+  [/^Door_Window_L$/, 'Pilot door window'], [/^Door_Window_R$/, 'Passenger door window'], [/^Placard_No_Step/, 'NO STEP placard'], [/^Placard_No_Push/, 'NO PUSH placard'],
+  [/^Aileron_Cable_/, 'Aileron cable'], [/^Fuel_Line_Left_Tank/, 'Fuel line from the left tank'], [/^Fuel_Line_Right_Tank/, 'Fuel line from the right tank'], [/^Brake_Line_Cabin/, 'Brake line'], [/^Seat_Belt_Rear/, 'Rear seat belt'],
   [/^Cabin_Liner/, 'Cabin side panel'], [/^Starter_Ring_Gear/, 'Starter ring gear and alternator pulley'], [/^Switch_Bezels/, 'Switches and circuit breakers'],
 ];
 export function partName(id) {
@@ -22,7 +26,7 @@ const INFO = [
   [/^Fuel_Vent/, 'Lets air into the tanks as fuel is used. A blocked vent can starve the engine of fuel.'],
   [/^Stall_Warning/, 'Air drawn through this opening sounds the stall horn a few knots before the wing stalls.'],
   [/^Fuel_Cap/, 'Filler cap for the wing tank. Check that it is secure and that the fuel level agrees with the gauges.'],
-  [/^Fuel_Quick_Drain/, 'Fuel sump drain. Take a sample here before flight to check for water, dirt and the right fuel grade. The 172S has 13 in all.'],
+  [/^Fuel_Quick_Drain/, 'Fuel sump drain. Take a sample here before flight to check for water, dirt and the right fuel grade.'],
   [/^Fuel_Strainer/, 'The lowest point in the fuel system. Water and dirt collect here and are drained before flight.'],
   [/^Oil_Dipstick|^Oil_Filler/, 'Oil level check and filler. The engine holds 8 quarts; do not fly with less than 5.'],
   [/^Oil_Door/, 'Access door for the oil dipstick and filler, so the oil can be checked without removing the cowling.'],
@@ -94,9 +98,9 @@ const INFO = [
   [/^Turn_Coordinator/, 'Shows rate of turn; the ball shows whether the turn is coordinated. Electric.'],
   [/^Heading_Indicator/, 'Gyro compass card. Set it to the magnetic compass and recheck about every 15 minutes.'],
   [/^Vertical_Speed/, 'Shows rate of climb or descent in feet per minute.'],
-  [/^Tachometer/, 'Shows engine speed. Green arc: 2,100 to 2,700 rpm. Red line: 2,700 rpm.'],
+  [/^Tachometer/, 'Shows engine speed. Green arc: 2,100 to 2,500 rpm at sea level. Red line: 2,700 rpm.'],
   [/^Magnetic_Compass/, 'The only direction instrument that needs no power.'], [/^Nav_Indicator/, 'Course deviation indicator for VOR and ILS navigation.'],
-  [/^Fuel_Quantity/, 'Shows the fuel in each wing tank. Always confirm by looking in the tanks.'], [/^Oil_Temp/, 'Oil temperature and pressure. Pressure should rise within 30 seconds of start.'],
+  [/^Fuel_Quantity/, 'Shows the fuel in each wing tank. Always confirm by looking in the tanks.'], [/^Oil_Temp/, 'Oil temperature and pressure. Pressure should rise into the green soon after start.'],
   [/^EGT/, 'Exhaust gas temperature and fuel flow, used for leaning the mixture.'], [/^Vacuum_Ammeter/, 'Vacuum for the gyros, and battery charge or discharge.'],
   [/^Annunciator/, 'Warning lights for oil pressure, fuel, vacuum and volts.'], [/^Audio_Panel/, 'Selects which radios you hear and transmit on.'],
   [/^NavCom/, 'Communication and navigation radio.'], [/^GPS_Receiver/, 'GPS navigator.'], [/^Transponder/, 'Replies to radar with your code and altitude.'],

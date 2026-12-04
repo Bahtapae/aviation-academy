@@ -1,0 +1,146 @@
+// Section 3, Airplane Basics: Study and Test on the Cessna itself. Both use the same parts (./parts.js). Each time a
+// student starts either mode, the parts are shuffled into a new order, and every part comes up once before any repeats.
+// For each part the camera moves to a clear view of it and outlines only its shape; the panel sits beside it.
+//   Study: what it is, how to recognize it, what it does, what a pilot needs to know, with a demonstration where
+//          movement explains it (a small outside view shows what moves while you work a control inside).
+//   Test:  one question per part. Every printed label on the airplane is hidden and the part is not named until the
+//          student answers; then the answer, a short explanation and the part's name appear, with one Next button.
+import { PARTS, CATEGORIES, SRC } from './parts.js';
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const KEY = 'aviation-academy-basics-v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+
+export function sourcesHTML(card) {
+  const parts = card.src.map(({ key, where }) => { const [label, url] = SRC[key]; return url ? `<a href="${url}" target="_blank" rel="noopener">${esc(label)}</a>, ${esc(where)}` : `${esc(label)}, ${esc(where)}`; });
+  return `<p class="src">Sources: ${parts.join('; ')}. ACS ${esc(card.acs)}.</p>`;
+}
+export function studyHTML(card) {
+  const rule = card.rule ? `<div class="rule"><h3>The rule</h3><p>${esc(card.rule.text)} <a href="${SRC[card.rule.key][1]}" target="_blank" rel="noopener">${esc(SRC[card.rule.key][0].split(',')[0])}${esc(card.rule.where)}</a></p></div>` : '';
+  return `<h3>How to recognize it</h3><p>${esc(card.recognize)}</p><h3>What it does</h3><p>${esc(card.does)}</p>
+    <div class="know"><h3>What a pilot needs to know</h3><p>${esc(card.know)}</p></div>${rule}${sourcesHTML(card)}`;
+}
+// a new random order; with `notFirst`, that part is kept off the front so a new round never repeats the last part
+export function shuffled(list, notFirst = null) {
+  const a = list.slice();
+  for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+  if (notFirst && a.length > 1 && a[0] === notFirst) { const j = 1 + Math.floor(Math.random() * (a.length - 1)); [a[0], a[j]] = [a[j], a[0]]; }
+  return a;
+}
+
+export function createBasics(ctx) {
+  const { np, goView, highlight, setLabels, showPanel, closePanel, setPip, home } = ctx;
+  const N = PARTS.length;
+  let mode = null, deck = [], i = 0, round = 0, wrapped = false, score = { right: 0, asked: 0, missed: [] }, answer = null, order = [], seq = 0, arrivedAt = -1;
+  const touched = new Map(), hidden = [];
+  const store = load(); store.studied ||= [];
+
+  // ---- the two choices, beside the airplane ----
+  const startEl = document.createElement('section');
+  startEl.id = 'bstart'; startEl.className = 'placard'; startEl.setAttribute('aria-labelledby', 'bs-h');
+  startEl.innerHTML = `<h2 id="bs-h">Airplane Basics</h2>
+    <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
+    <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>One question per part</small></button></div>
+    <p class="best" ${store.best ? '' : 'hidden'}>Best test so far: ${store.best ? `${store.best.right} of ${store.best.of}` : ''}</p>`;
+  document.body.appendChild(startEl);
+  startEl.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode)));
+
+  // model state a card changes (a demonstration, an open door, the cowling off) is put back when the card is left
+  function touch(props) { for (const k of Object.keys(props)) if (!touched.has(k)) touched.set(k, np.T[k]); for (const [k, v] of Object.entries(props)) np.set(k, v); }
+  function restore() { for (const [k, v] of touched) np.set(k, v); touched.clear(); for (const n of hidden) n.visible = true; hidden.length = 0; setPip(null); }
+
+  function start(m) {
+    restore(); mode = m; deck = shuffled(PARTS); i = 0; round = 0; wrapped = false; score = { right: 0, asked: 0, missed: [] };
+    startEl.hidden = true; show();
+  }
+  function show() {
+    restore();
+    const card = deck[i]; answer = null; arrivedAt = -1;
+    if (card.setup) touch(card.setup);
+    for (const name of [...(card.hideNodes || []), ...(mode === 'test' ? card.hideTest || [] : [])]) { const o = np.byName(name); if (o) { o.visible = false; hidden.push(o); } }
+    setLabels(mode !== 'test');
+    highlight(card.nodes, !!card.xray);
+    const my = ++seq;
+    goView(card.view, () => { if (my !== seq) return; arrivedAt = i; if (mode === 'study' && card.pip) setPip(card.pip); });
+    if (mode === 'test') order = shuffled([0, 1, 2, 3]);
+    if (mode === 'study' && !store.studied.includes(card.id)) { store.studied.push(card.id); save(store); }
+    render(true);
+  }
+  function head(card) {
+    const other = mode === 'study' ? 'test' : 'study';
+    return `<div class="bhead"><span class="bprog">${mode === 'study' ? 'Study' : 'Test'} · ${i + 1} of ${N}${mode === 'test' ? ` · ${score.right} right` : ''}</span><span class="bbtns"><button type="button" data-sw="${other}">Switch to ${other === 'test' ? 'Test' : 'Study'}</button><button type="button" data-exit>Exit</button></span></div>
+      <div class="meter" aria-hidden="true"><i style="width:${((i + 1) / N) * 100}%"></i></div>
+      ${wrapped && i === 0 ? `<p class="wrap-note">You have been through all ${N} parts. Here they are again, in a new order.</p>` : ''}`;
+  }
+  function render(focus) {
+    const card = deck[i];
+    let html = head(card);
+    if (mode === 'study') {
+      const demo = card.demo ? `<div class="demo"><p>${card.pip ? 'Try it. The small window shows what moves outside.' : 'Try it on the airplane:'}</p>${card.demo.map(([label], k) => `<button type="button" data-demo="${k}">${esc(label)}</button>`).join('')}</div>` : '';
+      html += `<header class="phead"><div><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><h2 id="ptitle" tabindex="-1">${esc(card.name)}</h2></div></header>${studyHTML(card)}${demo}
+        <div class="bnext"><button type="button" data-prev ${i === 0 ? 'disabled' : ''}>Previous</button><button type="button" class="primary" data-next>Next part</button></div>`;
+    } else {
+      const q = card.q, done = answer !== null, L = 'ABCD';
+      const choices = order.map((c, k) => `<button type="button" data-c="${c}" ${done ? 'disabled' : ''} class="${done && c === q.answer ? 'right' : done && c === answer ? 'wrong' : ''}"><b>${L[k]}</b><span>${esc(q.choices[c])}</span></button>`).join('');
+      const result = done ? `<p class="verdict ${answer === q.answer ? 'ok' : 'no'}">${answer === q.answer ? 'Right.' : `Not quite. The answer is ${L[order.indexOf(q.answer)]}.`}</p>
+        <div class="reveal"><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><b>${esc(card.name)}</b></div><p class="lede">${esc(q.why)}</p>${sourcesHTML(card)}` : '';
+      html += `<p class="eyebrow">Question ${i + 1}</p><h2 id="ptitle" class="qtext" tabindex="-1">${esc(q.text)}</h2>
+        ${done ? '' : '<p class="qhint">Look at the highlighted part. Drag to look around it.</p>'}
+        <div class="choices-q" role="group" aria-label="Answers">${choices}</div><div id="bres" aria-live="polite">${result}</div>
+        <div class="bnext" ${done ? '' : 'hidden'}><button type="button" class="primary" data-next>${i + 1 === N ? 'See your result' : 'Next'}</button></div>`;
+    }
+    const p = showPanel(html, 'basics');
+    p.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => { touch(card.demo[+b.dataset.demo][1]); ctx.sounds.detent(); }));
+    p.querySelector('[data-next]')?.addEventListener('click', next);
+    p.querySelector('[data-prev]')?.addEventListener('click', prev);
+    p.querySelector('[data-exit]').addEventListener('click', exit);
+    p.querySelector('[data-sw]').addEventListener('click', (e) => start(e.currentTarget.dataset.sw));
+    p.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.c)));
+    if (focus === true) p.querySelector('#ptitle')?.focus({ preventScroll: true });
+    if (focus === 'next') p.querySelector('[data-next]')?.focus({ preventScroll: true });
+  }
+  function choose(c) {
+    if (mode !== 'test' || answer !== null) return;
+    const card = deck[i]; answer = c; score.asked++;
+    if (c === card.q.answer) score.right++; else score.missed.push(card.id);
+    for (const o of hidden) if ((card.hideTest || []).includes(o.name)) o.visible = true;
+    setLabels(true);
+    render('next');
+  }
+  function next() {
+    if (mode === 'test' && i + 1 === N && !wrapped) return results();
+    if (i + 1 >= N) { const last = deck[N - 1]; deck = shuffled(PARTS, last); i = 0; round++; wrapped = true; if (mode === 'test') score = { right: 0, asked: 0, missed: [] }; }
+    else i++;
+    show();
+  }
+  function prev() { if (mode === 'study' && i > 0) { i--; show(); } }
+  function results() {
+    restore(); highlight(null); setLabels(true); seq++;
+    const best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; store.best = best; save(store);
+    const missed = score.missed.map((id) => PARTS.find((p) => p.id === id));
+    const p = showPanel(`<div class="bhead"><span class="bprog">Test complete</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
+      <h2 id="ptitle" tabindex="-1">${score.right} of ${N} right</h2>
+      <p class="lede">${score.right === N ? 'Every part, right first time.' : `Parts to go over again: ${missed.map((m) => esc(m.name)).join(', ')}.`}</p>
+      <div class="bnext"><button type="button" data-sw="study">Study</button><button type="button" class="primary" data-sw="test">Test again, new order</button></div>`, 'basics');
+    p.querySelector('[data-exit]').addEventListener('click', exit);
+    p.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => start(b.dataset.sw)));
+    p.querySelector('#ptitle').focus({ preventScroll: true });
+    wrapped = true;
+  }
+  function exit() {
+    restore(); seq++; mode = null; setLabels(true); highlight(null); closePanel(); startEl.hidden = false; home();
+    const b = startEl.querySelector('.best'); if (store.best) { b.hidden = false; b.textContent = `Best test so far: ${store.best.right} of ${store.best.of}`; }
+    startEl.querySelector('[data-mode=study]').focus({ preventScroll: true });
+  }
+
+  return {
+    locked: () => true,          // the airplane is not clickable here: the panel leads
+    hideNames: () => true,       // and nothing names a part under the pointer
+    active: () => mode !== null,
+    step() {},
+    // for the automated checks
+    get state() { const card = deck[i]; return { mode, i, round, ids: deck.map((d) => d.id), card: card?.id, answer, score: { ...score }, arrived: arrivedAt === i, settled: !card || [...touched.keys()].every((k) => Math.abs(np.P[k] - np.T[k]) < 0.02) }; },
+    start, next, prev, choose, exit,
+  };
+}

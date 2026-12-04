@@ -22,11 +22,25 @@
     <a href="walkaround/" class="nav-cessna">Explore the Cessna</a>
   </nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">Dark</button>
+  <button class="theme-toggle settings-btn" id="settings-btn" type="button" aria-haspopup="dialog">Settings</button>
 </header>
 <dialog class="outline-dlg" id="outline-dlg" aria-labelledby="outline-title">
   <div class="dlg-head"><h2 id="outline-title">Course outline</h2><button class="dlg-close" type="button" aria-label="Close the course outline">×</button></div>
   <p class="dlg-sub">Ground school for the FAA Private Pilot Airplane knowledge test, in 11 sections. Section 1 is open; the rest open one at a time.</p>
   <div id="outline-body"></div>
+</dialog>
+<dialog class="outline-dlg settings-dlg" id="settings-dlg" aria-labelledby="settings-title">
+  <div class="dlg-head"><h2 id="settings-title">Settings</h2><button class="dlg-close" type="button" aria-label="Close settings">×</button></div>
+  <section class="dev" aria-labelledby="dev-h">
+    <h3 id="dev-h">Developer mode</h3>
+    <p class="dlg-sub" id="dev-state">Opens every section without finishing the ones before it.</p>
+    <form id="dev-form" autocomplete="off">
+      <label for="dev-pass">Password</label>
+      <div class="dev-row"><input id="dev-pass" type="password" inputmode="numeric" autocomplete="off"><button class="btn" type="submit">Unlock</button></div>
+      <p class="dev-msg" id="dev-msg" role="status"></p>
+    </form>
+    <p id="dev-on" hidden><button class="btn" type="button" id="dev-off">Turn off developer mode</button></p>
+  </section>
 </dialog>
 <main id="main" tabindex="-1"><p class="loading">Loading ground school…</p></main>
 <footer class="foot">

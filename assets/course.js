@@ -46,12 +46,15 @@ window.AACourse = (() => {
     return { parts, count: parts.filter(Boolean).length, done: st.done, started: !!(Object.keys(st.scen).length || st.part) };
   }
 
+  // developer mode (Settings): every section opens, built or not, without finishing the ones before it
+  const isDev = () => { try { return localStorage.getItem('aa-dev') === '1'; } catch { return false; } };
+
   function outlineHTML({ compact = false } = {}) {
     const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
-      const open = s.n <= 2;
+      const open = s.n <= 2 || isDev();
       const jd = s.n === 2 ? judgmentAnswered() : 0;
-      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : 'Later';
+      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.n === 1 && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -664,5 +667,5 @@ window.AACourse = (() => {
     return el;
   }
 
-  return { SECTIONS, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
+  return { SECTIONS, isDev, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
 })();

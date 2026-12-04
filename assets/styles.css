@@ -628,3 +628,13 @@ span.dot { cursor: default; }
 .ck-sources li { margin: .45em 0; }
 .page-fade { position: fixed; inset: 0; background: #0E161C; opacity: 0; transition: opacity .5s ease; z-index: 100; pointer-events: none; }
 .page-fade.on { opacity: 1; }
+
+/* settings: developer mode */
+.settings-btn { margin-left: 8px; }
+.settings-dlg .dev h3 { margin: 4px 0 2px; font-size: 1rem; }
+.settings-dlg label { display: block; font-weight: 600; margin: 10px 0 4px; }
+.dev-row { display: flex; gap: 8px; }
+.dev-row input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg, #fff); color: var(--ink); }
+.dev-msg { min-height: 1.3em; margin: 6px 0 0; color: #B3261E; font-size: .9rem; }
+html.dev-mode .settings-btn::after { content: " · Dev"; font-weight: 700; }
+.settings-dlg .dev { padding: 8px 20px 20px; } .settings-dlg .dev .dlg-sub { padding: 0; margin: 0 0 4px; }

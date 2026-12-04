@@ -516,6 +516,30 @@
   document.getElementById('outline-btn').addEventListener('click', openOutline);
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('.dlg-close') || e.target.closest('a')) closeOutline(); });
 
+  // ---------- settings: developer mode ----------
+  // A convenience lock, not security: the site is static, so anyone reading its code can find the password.
+  const sdlg = document.getElementById('settings-dlg');
+  function paintDev() {
+    const on = window.AACourse.isDev();
+    document.getElementById('dev-form').hidden = on; document.getElementById('dev-on').hidden = !on;
+    document.getElementById('dev-state').textContent = on ? 'Developer mode is on: every section is open.' : 'Opens every section without finishing the ones before it.';
+    document.documentElement.classList.toggle('dev-mode', on);
+  }
+  function setDev(on) { try { on ? localStorage.setItem('aa-dev', '1') : localStorage.removeItem('aa-dev'); } catch (e) {} paintDev(); if (/^#\/course|^#?\/?$/.test(location.hash)) render(); }
+  document.getElementById('settings-btn').addEventListener('click', () => {
+    paintDev(); document.getElementById('dev-msg').textContent = ''; document.getElementById('dev-pass').value = '';
+    if (sdlg.showModal) sdlg.showModal(); else sdlg.setAttribute('open', '');
+    (window.AACourse.isDev() ? document.getElementById('dev-off') : document.getElementById('dev-pass')).focus();
+  });
+  sdlg.addEventListener('click', (e) => { if (e.target === sdlg || e.target.closest('.dlg-close')) sdlg.close ? sdlg.close() : sdlg.removeAttribute('open'); });
+  document.getElementById('dev-form').addEventListener('submit', (e) => {
+    e.preventDefault(); const f = document.getElementById('dev-pass');
+    if (f.value === '111') { setDev(true); document.getElementById('dev-off').focus(); }
+    else { document.getElementById('dev-msg').textContent = 'That password is not right.'; f.select(); }
+  });
+  document.getElementById('dev-off').addEventListener('click', () => { setDev(false); document.getElementById('dev-pass').focus(); });
+  paintDev();
+
   // ---------- theme ----------
   function initTheme() {
     const btn = document.getElementById('theme-toggle');

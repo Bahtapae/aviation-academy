@@ -1,4 +1,4 @@
-// Section 2 cockpit: the student sits in the left seat of the same Cessna 172S model used by "Explore the Cessna",
+// Section 10 (Pilot judgment and risk) cockpit: the student sits in the left seat of the same Cessna 172S model used by "Explore the Cessna",
 // cruising in daylight. The airplane never moves; the land, clouds and haze slide past it.
 // This file has its own renderer, camera, controls and environment, so nothing here changes the walkaround.
 import * as THREE from 'three';
@@ -181,7 +181,7 @@ soundBtn.addEventListener('click', () => { if (drone.on) { drone.stop(); storm.a
 const fade = $('#fade');
 $('#exit').addEventListener('click', () => {
   storm.clear(); drone.stop(); fade.classList.remove('out'); fade.classList.add('in');
-  setTimeout(() => { location.href = '../#/course/2'; }, 650);
+  setTimeout(() => { location.href = '../#/course/judgment'; }, 650);
 });
 addEventListener('pagehide', () => { storm.clear(); drone.stop(); });
 

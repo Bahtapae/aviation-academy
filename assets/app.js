@@ -491,7 +491,7 @@
     updateBadge();
     switch (parts[0]) {
       case undefined: case '': return viewHome();
-      case 'course': setNav('home'); closeOutline(); return window.AACourse.renderSection($main, Number(parts[1]) || 1, parts[2] != null ? Number(parts[2]) : null);
+      case 'course': setNav('home'); closeOutline(); return window.AACourse.renderSection($main, parts[1] || 1, parts[2] != null ? Number(parts[2]) : null);
       case 'lesson': return viewLesson(parts[1], parts[2]);
       case 'concept': return viewConcept(parts[1], query);
       case 'review': return viewReview();
@@ -566,7 +566,7 @@
   let early = null;
   if (!location.hash.replace(/^#\/?/, '') || /^#\/course/.test(location.hash)) {
     early = location.hash; const p = location.hash.split('/');
-    if (p[1] === 'course') window.AACourse.renderSection($main, Number(p[2]) || 1, p[3] != null ? Number(p[3]) : null); else window.AACourse.renderHome($main);
+    if (p[1] === 'course') window.AACourse.renderSection($main, p[2] || 1, p[3] != null ? Number(p[3]) : null); else window.AACourse.renderHome($main);
   }
   fetch('data/curriculum.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => { D = data; window.__AA__ = { D, get S() { return S; } }; if (early !== null && /^#\/course|^#?\/?$/.test(location.hash) && (location.hash === early || /^#\/course/.test(location.hash))) updateBadge(); else render(); })

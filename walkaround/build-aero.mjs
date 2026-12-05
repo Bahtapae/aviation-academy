@@ -1,0 +1,14 @@
+import * as esbuild from 'esbuild';
+import fs from 'node:fs';
+// Builds Section 3, How Airplanes Fly (src/aero/, aero.html) into ../aero/index.html: one file with three.js bundled in.
+// The Cessna 172S model is loaded from walkaround/models/. DEBUG=1 node build-aero.mjs keeps the code readable.
+const r = await esbuild.build({ entryPoints: ['src/aero/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none' });
+const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+const tpl = fs.readFileSync('aero.html', 'utf8');
+const desc = 'Section 3 of the ground school: how the Cessna 172S flies. The four forces, controls and coordination, angle of attack, drag, turns and load factor, stalls, flaps, ground effect and wake turbulence, studied and tested on the airplane.';
+let html = tpl.replace('<script>/*BUNDLE*/</script>', () => `<script>window.__AA_MODELS='../walkaround/models/';</script>\n<script>${js}</script>`);
+const cut = html.indexOf('</style>') + '</style>'.length;
+html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="${desc}">\n${html.slice(0, cut)}\n</head>\n<body>\n${html.slice(cut)}\n</body>\n</html>\n`;
+fs.mkdirSync('../aero', { recursive: true });
+fs.writeFileSync('../aero/index.html', html);
+console.log('built aero/index.html,', (js.length / 1024).toFixed(0) + ' KB of script');

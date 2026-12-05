@@ -98,8 +98,8 @@ await page.screenshot({ path: path.join(OUT, '10-section1-done.png'), fullPage: 
 await page.goto(BASE + '#/'); await page.waitForTimeout(300);
 ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open').first())), 'home marks Section 1 complete');
 ok(/Review section 1/.test(await text(page.locator('.start-card'))), 'home now offers to review section 1');
-await page.goto(BASE + '#/course/3'); await page.waitForTimeout(200);
-ok(/coming next/.test(await text(page.locator('main'))), 'later sections say they are coming next');
+await page.goto(BASE + '#/course/4'); await page.waitForTimeout(200);
+ok(/coming later/.test(await text(page.locator('main'))), 'later sections say they are coming next');
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 
 console.log('Phone: the whole section works at 390 px, including the bottom-sheet details');

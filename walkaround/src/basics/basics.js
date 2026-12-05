@@ -1,4 +1,4 @@
-// Section 3, Airplane Basics: Study and Test on the Cessna itself. Both use the same parts (./parts.js). Each time a
+// Section 2, Airplane Basics: Study and Test on the Cessna itself. Both use the same parts (./parts.js). Each time a
 // student starts either mode, the parts are shuffled into a new order, and every part comes up once before any repeats.
 // For each part the camera moves to a clear view of it and outlines only its shape; the panel sits beside it.
 //   Study: what it is, how to recognize it, what it does, what a pilot needs to know, with a demonstration where

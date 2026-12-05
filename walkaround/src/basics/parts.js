@@ -1,4 +1,4 @@
-// Section 3, Airplane Basics: the parts of the Cessna 172S a private pilot needs to know, each with
+// Section 2, Airplane Basics: the parts of the Cessna 172S a private pilot needs to know, each with
 //   nodes      the Blender objects that make up the part (outlined when it comes up)
 //   view       where the camera goes: out(from, at, fov) outside, in build coordinates (s metres aft of the spinner,
 //              h up from the ramp, r toward the right wing), or seat(at, fov, lean) from the pilot seat, leaning by [ds, dh, dr]

@@ -21,19 +21,25 @@ window.AACourse = (() => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 
   // ---------- the course outline ----------
+  // Each section keeps a stable id, so its saved progress and its links follow it whenever the order changes. The number a
+  // student sees is only its place in this list (December 5, 2026 order).
   const SECTIONS = [
-    { n: 1, title: 'Becoming a private pilot', about: 'What the certificate lets you do, and the path from first lesson to checkride.' },
-    { n: 2, title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.' },
-    { n: 3, title: 'Airplane basics', about: 'The parts of the airplane and what each control moves.' },
-    { n: 4, title: 'How airplanes fly', about: 'Lift, drag, stalls, and turning flight.' },
-    { n: 5, title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.' },
-    { n: 6, title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.' },
-    { n: 7, title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
-    { n: 8, title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
-    { n: 9, title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
-    { n: 10, title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
-    { n: 11, title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
-  ];
+    { id: 'becoming', title: 'Becoming a private pilot', about: 'What the certificate lets you do, and the path from first lesson to checkride.', built: true },
+    { id: 'basics', title: 'Airplane basics', about: 'The parts of the airplane and what each control moves.', built: true },
+    { id: 'flight', title: 'How airplanes fly', about: 'The four forces, the controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.', built: true },
+    { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.' },
+    { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.' },
+    { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
+    { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
+    { id: 'airspace', title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
+    { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
+    { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
+    { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
+  ].map((s, i) => ({ ...s, n: i + 1 }));
+  const byId = (id) => SECTIONS.find((s) => s.id === id);
+  const num = (id) => byId(id).n;
+  // "#/course/3" or "#/course/flight": the number is the place in today's order, the id never changes
+  const resolve = (key) => (/^\d+$/.test(String(key)) ? SECTIONS.find((s) => s.n === Number(key)) : byId(String(key))) || null;
 
   function s1Progress() {
     const st = s1();
@@ -52,11 +58,11 @@ window.AACourse = (() => {
   function outlineHTML({ compact = false } = {}) {
     const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
-      const open = s.n <= 3 || isDev();
-      const jd = s.n === 2 ? judgmentAnswered() : 0;
-      const status = s.n === 1 ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.n === 2 ? (jd ? `${jd} answered` : 'Question bank') : s.n === 3 ? basicsStatus() : isDev() ? 'Not built yet' : 'Later';
+      const open = s.built || isDev();
+      const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
-      return `<li class="${open ? 'open' : 'later'}${s.n === 1 && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      return `<li class="${open ? 'open' : 'later'}${s.id === 'becoming' && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
 
@@ -88,18 +94,18 @@ window.AACourse = (() => {
     </div>`;
   }
 
-  // ---------- SECTION 2: the setting (the cockpit in cruise). Lessons come in a later update. ----------
+  // ---------- SECTION 10: Pilot judgment and risk (flight/ and cockpit/) ----------
   function judgmentAnswered() {
     try { const j = JSON.parse(localStorage.getItem('aviation-academy-judgment-v1')); return j && j.answers ? Object.keys(j.answers).length : 0; } catch { return 0; }
   }
-  // ---------- SECTION 3: Airplane basics, studied and tested on the 3D Cessna (basics/) ----------
+  // ---------- SECTION 2: Airplane basics, studied and tested on the 3D Cessna (basics/) ----------
   const BASICS_PARTS = 55;
   function basicsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-basics-v1')) || {}; } catch { return {}; } }
   function basicsStatus() { const b = basicsProgress(); return b.best ? `Best test ${b.best.right} of ${b.best.of}` : b.studied && b.studied.length ? `${b.studied.length} of ${BASICS_PARTS} studied` : 'Study and test'; }
   function renderSection3($main) {
     const b = basicsProgress();
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 3</div><h1>Airplane basics</h1></header>
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('basics')}</div><h1>Airplane basics</h1></header>
       <section class="cockpit-card" aria-labelledby="ab-h">
         <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs><linearGradient id="ab-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
@@ -124,11 +130,53 @@ window.AACourse = (() => {
           <li><b>Rules</b> are quoted where they explain a part: 14 CFR 91.205 (required instruments and equipment) and 91.209 (lights). Each part's panel names its sources.</li>
         </ul>
       </section>
+      ${sectionNav('basics')}
     </div>`;
+  }
+  // ---------- SECTION 3: How airplanes fly, on the same 3D Cessna in flight (aero/) ----------
+  function flightProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-flight-v1')) || {}; } catch { return {}; } }
+  const FLIGHT_LESSONS = 9;
+  function flightStatus() { const f = flightProgress(), d = Object.keys(f.studied || {}).length; return f.best ? `Best test ${f.best.right} of ${f.best.of}` : d ? `${d} of ${FLIGHT_LESSONS} lessons studied` : 'Study and test'; }
+  function renderFlight($main) {
+    const f = flightProgress(), d = Object.keys(f.studied || {}).length;
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('flight')}</div><h1>How airplanes fly</h1></header>
+      <section class="cockpit-card" aria-labelledby="hf-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="hf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#hf-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#9DB27F"/>
+          <g transform="translate(200 92) scale(2.4)">${planeSVG(0, 0, 1)}</g>
+          <g stroke-width="5" stroke-linecap="round" fill="none"><path d="M318 96 V44" stroke="#1D5FA8"/><path d="M318 156 V206" stroke="#46525B"/><path d="M448 134 H520" stroke="#A8236E"/><path d="M190 134 H130" stroke="#C26A12"/></g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="hf-h">See what the airplane does, predict it, explain why</h2>
+          <p>Nine short lessons on the Cessna 172S in flight: the four forces, the controls and coordination (with trim, stability and the left-turning tendencies), angle of attack, drag, turns and load factor, slow flight and stalls, flaps, ground effect and wake turbulence. Each one gives you a prediction, one control to try and the result on the airplane, then a plain-English explanation.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="aero/" id="start-flight-aero">Open How Airplanes Fly</a><small>Study teaches the ideas in order. Test gives you fresh situations in a shuffled order and hides the evidence until you answer.</small></div>
+          </div>
+          <p class="ck-count" id="hf-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have studied ${d} of ${FLIGHT_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="hf-src-h">
+        <h2 id="hf-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): aerodynamics (PA.I.F.K3), steep-turn aerodynamics (PA.V.A.K2), slow flight, stalls and spin awareness (Area VII), ground effect and left-turning tendencies (PA.IV.C.K4, K6) and wake turbulence (the takeoff and landing risk elements).</li>
+          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 4, 5 and 6), the <i>Airplane Flying Handbook</i> (chapters 5, 6 and 9) and the <i>Aeronautical Information Manual</i> section 7-4 on wake turbulence. Every explanation links its source.</li>
+          <li><b>Numbers for this airplane</b> (flap limits, approach speeds, stall speeds at the arcs) come from the Cessna Model 172S Information Manual, revision 5 (2004). Curves and arrows that only show a shape are labelled as illustrations.</li>
+        </ul>
+      </section>
+      ${sectionNav('flight')}
+    </div>`;
+  }
+  // previous and next section, always in today's order
+  function sectionNav(id) {
+    const s = byId(id), prev = SECTIONS[s.n - 2], next = SECTIONS[s.n];
+    const link = (x, dir) => !x ? '<span></span>' : (x.built || isDev()) ? `<a class="sec-nav-${dir}" href="#/course/${x.n}"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b></a>` : `<span class="sec-nav-${dir} later"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b><i>Coming later</i></span>`;
+    return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
   }
   function renderSection2($main) {
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section 2</div><h1>Pilot judgment and risk</h1></header>
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('judgment')}</div><h1>Pilot judgment and risk</h1></header>
       <section class="cockpit-card" aria-labelledby="ck-h">
         <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs><linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient>
@@ -166,6 +214,7 @@ window.AACourse = (() => {
           <li>This is <b>FAA-aligned practice</b>. The FAA does not publish its live test questions, so no bank can claim to contain them. <a href="https://github.com/Bahtapae/aviation-academy/blob/main/docs/pilot-judgment-bank.md">See which objectives the bank covers, question by question</a>.</li>
         </ul>
       </section>
+      ${sectionNav('judgment')}
     </div>`;
     fetch('cockpit/bank-summary.json').then((r) => (r.ok ? r.json() : null)).then((b) => {
       const el = document.getElementById('ck-bank'); if (!b || !el) return;
@@ -379,12 +428,14 @@ window.AACourse = (() => {
 
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
-  function renderSection($main, n, sub) {
-    if (n === 2) return renderSection2($main);
-    if (n === 3) return renderSection3($main);
-    if (n !== 1) {
-      const s = SECTIONS.find(x => x.n === n);
-      $main.innerHTML = `<section class="page"><h1>${s ? esc(s.title) : 'Not found'}</h1><p>${s ? 'This section is coming next. We’re building the course one section at a time.' : 'There’s no section with that number.'}</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`;
+  function renderSection($main, key, sub) {
+    const sec = resolve(key ?? 1);
+    if (!sec) { $main.innerHTML = `<section class="page"><h1>Not found</h1><p>There’s no section called that.</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`; return; }
+    if (sec.id === 'judgment') return renderSection2($main);
+    if (sec.id === 'basics') return renderSection3($main);
+    if (sec.id === 'flight') { renderFlight($main); window.scrollTo(0, 0); return; }
+    if (sec.id !== 'becoming') {
+      $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
       return;
     }
     const st = s1();
@@ -400,6 +451,7 @@ window.AACourse = (() => {
         <p>Checked against FAA sources on December 2, 2026. Rules change; your instructor and the FAA’s own publications have the final word.</p>
         <ul>${Object.values(SRC).map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul>
       </details>
+      ${sectionNav('becoming')}
     </div>`;
     $root = $main;
     drawParts(); showPart(st.part, { initial: true });
@@ -702,5 +754,5 @@ window.AACourse = (() => {
     return el;
   }
 
-  return { SECTIONS, isDev, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
+  return { SECTIONS, resolve, isDev, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
 })();

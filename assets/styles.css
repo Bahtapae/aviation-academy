@@ -638,3 +638,14 @@ span.dot { cursor: default; }
 .dev-msg { min-height: 1.3em; margin: 6px 0 0; color: #B3261E; font-size: .9rem; }
 html.dev-mode .settings-btn::after { content: " · Dev"; font-weight: 700; }
 .settings-dlg .dev { padding: 8px 20px 20px; } .settings-dlg .dev .dlg-sub { padding: 0; margin: 0 0 4px; }
+
+/* previous / next section, in the course order (Dec 5, 2026) */
+.sec-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 32px 0 8px; }
+.sec-nav > a, .sec-nav > span { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.sec-nav > a:hover { border-color: var(--blue); }
+.sec-nav small { color: var(--muted); font-size: .8rem; }
+.sec-nav b { font-size: 1rem; }
+.sec-nav i { font-style: normal; color: var(--muted); font-size: .8rem; }
+.sec-nav .sec-nav-next { text-align: right; grid-column: 2; }
+.sec-nav .later { opacity: .7; }
+@media (max-width: 560px) { .sec-nav { grid-template-columns: 1fr; } .sec-nav .sec-nav-next { grid-column: 1; } }

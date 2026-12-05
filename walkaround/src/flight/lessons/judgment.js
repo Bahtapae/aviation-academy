@@ -15,7 +15,7 @@ import { SCENARIO_CHECKPOINTS, bindScenario, debriefHtml, resetScenario, S } fro
 const [BRIEFING, UPDATE, LATE, ARRIVAL] = SCENARIO_CHECKPOINTS;
 
 export default {
-  id: 'pilot-judgment', title: 'Pilot judgment and risk', back: '../#/course/2', bank: QUESTIONS, objectives: OBJECTIVES,
+  id: 'pilot-judgment', title: 'Pilot judgment and risk', back: '../#/course/judgment', bank: QUESTIONS, objectives: OBJECTIVES,
   phases: ['preflight', 'taxi', 'takeoff', 'enroute', 'approach', 'landing'],
   scenario: { bind: bindScenario, debrief: debriefHtml, reset: resetScenario, state: S },
   scene: {

@@ -298,7 +298,7 @@ async function answer(p, bank, pickWrong) {
   // ---------------- Section 2 page ----------------
   if (only === 'all' || only === 'page') {
     const p = await b.newPage({ viewport: { width: 1000, height: 760 } }); const errs = []; watchErrors(p, errs);
-    await p.goto(BASE + '#/course/2'); await p.waitForTimeout(800);
+    await p.goto(BASE + '#/course/10'); await p.waitForTimeout(800);
     const txt = await p.locator('#ck-bank').textContent();
     const sum = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'cockpit', 'bank-summary.json'), 'utf8'));
     ok(txt.includes(`${sum.total} questions`) && txt.includes(`${sum.official} official`) && txt.includes(`${sum.original} original`), `Section 2 states the bank’s size and sources: “${txt.trim().slice(0, 120)}…”`);

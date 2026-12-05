@@ -1,6 +1,6 @@
 // Explore the Cessna (walkaround/) and Airplane Basics (basics/): the Cessna 172S modelled in Blender, parked on the
 // ramp. Click any part to read about it in one panel; open the doors and hatches, climb into the pilot's seat, or take
-// the upper cowling off to look at the engine. Airplane Basics (Section 3) runs Study and Test on the same scene.
+// the upper cowling off to look at the engine. Airplane Basics (Section 2) runs Study and Test on the same scene.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -115,6 +115,9 @@ function playPath(keys, { onEnd } = {}) {
     const turn = Math.abs(ori.getPoint(t).x - ori.getPoint(curve.getUtoTmapping((i - 1) / N)).x) + Math.abs(ori.getPoint(t).y - ori.getPoint(curve.getUtoTmapping((i - 1) / N)).y) * 0.7;
     tt += (L / N) / Math.max(0.05, v) + turn * 0.22; table.push(tt);
   }
+  // Dec 5, 2026: every camera move 30% quicker than before (the timing table and the total scale together)
+  for (let i = 0; i < table.length; i++) table[i] *= 0.7;
+  tt *= 0.7;
   if (reduced) tt = Math.min(tt, 0.6);
   move = { curve, ori, table, T: tt, t: 0, onEnd, pts };
   rig.mode = 'moving'; rig.vel.set(0, 0, 0); hover(null); refreshUI();

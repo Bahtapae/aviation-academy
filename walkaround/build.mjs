@@ -2,7 +2,7 @@ import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 // Builds the two pages that share the Cessna 172S from Blender (src/walk/main.js, walk.html):
 //   walkaround/index.html  Explore the Cessna: walk round, click any part, climb in, look at the engine
-//   ../basics/index.html   Section 3, Airplane Basics: Study and Test on the same scene (src/basics/)
+//   ../basics/index.html   Section 2, Airplane Basics: Study and Test on the same scene (src/basics/)
 // Both are single files with three.js bundled in; the model is loaded from walkaround/models/.
 // DEBUG=1 node build.mjs keeps the code readable. (The guided flight still uses template.html and src/app.js.)
 const r = await esbuild.build({ entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none' });
@@ -16,5 +16,5 @@ function page({ title, desc, h1, sub, flags = '' }) {
 }
 fs.writeFileSync('index.html', page({ title: 'Explore the Cessna 172S', desc: 'Walk around a Cessna 172S Skyhawk, click any part to learn what it is, open the doors and climb into the pilot seat.', h1: 'Cessna 172S Skyhawk', sub: 'Click any part to learn about it, or climb in. <a href="../">Back to the course</a>' }));
 fs.mkdirSync('../basics', { recursive: true });
-fs.writeFileSync('../basics/index.html', page({ title: 'Airplane Basics | Section 3', desc: 'Section 3 of the ground school: the parts of the Cessna 172S, studied and tested on the airplane itself.', h1: 'Airplane Basics', sub: 'Section 3 · <a href="../#/course/3">Back to the course</a>', flags: "window.__AA_PAGE='basics';window.__AA_MODELS='../walkaround/models/';" }));
+fs.writeFileSync('../basics/index.html', page({ title: 'Airplane Basics | Section 2', desc: 'Section 2 of the ground school: the parts of the Cessna 172S, studied and tested on the airplane itself.', h1: 'Airplane Basics', sub: 'Section 2 · <a href="../#/course/basics">Back to the course</a>', flags: "window.__AA_PAGE='basics';window.__AA_MODELS='../walkaround/models/';" }));
 console.log('built walkaround/index.html and basics/index.html,', (js.length / 1024).toFixed(0) + ' KB of script');

@@ -107,7 +107,7 @@ ACS: PA.I.F.K2c, PA.VII.A.K1
 | Step | Prediction | Control | Remember | Source |
 |---|---|---|---|---|
 | Lower the flaps | As the flaps come down at a steady angle of attack, what do they change? | Flap lever | Flaps add lift and drag. 172S: flaps beyond 10° only below 85 KIAS. | Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Ch. 6, Flight Controls, "Flaps"; Airplane Flying Handbook (FAA-H-8083-3C), Ch. 9, Approaches and Landings, "Use of Flaps"; Cessna Model 172S Information Manual (POH), Revision 5, 2004, "Section 2, Airspeed Limitations and Indicator Markings" |
-| Two approaches, one difference | Approach B uses full flaps (30°). Same airplane, weight, airspeed (65 knots) and power as A. Compared with A, B’s descent path is… | Fly the approach | Same speed and power, more flap → steeper path and a lower nose. | Airplane Flying Handbook (FAA-H-8083-3C), Ch. 9, Approaches and Landings, "Use of Flaps"; Airplane Flying Handbook (FAA-H-8083-3C), Ch. 9, Approaches and Landings, "Round Out (Flare)"; Cessna Model 172S Information Manual (POH), Revision 5, 2004, "Section 4, Airspeeds for Normal Operation" |
+| Two approaches, one difference | Approach B uses full flaps (30°). Same airplane, weight, airspeed (65 knots) and power as A. Compared with A, B’s descent path is… | Draw both paths to the runway | Same speed and power, more flap → steeper path and a lower nose. | Airplane Flying Handbook (FAA-H-8083-3C), Ch. 9, Approaches and Landings, "Use of Flaps"; Airplane Flying Handbook (FAA-H-8083-3C), Ch. 9, Approaches and Landings, "Round Out (Flare)"; Cessna Model 172S Information Manual (POH), Revision 5, 2004, "Section 4, Airspeeds for Normal Operation" |
 
 Oral prompts:
 - What do flaps do, and what is their effect on an approach?

@@ -5,7 +5,7 @@
 // different situations, so a missed concept can come back in a new form. In every question the right answer is choice 0
 // here; the page shuffles the choices.
 import * as THREE from 'three';
-import { forces, wingLines, axisRod, turnScene, dragScene, setDragSpeed, wakeScene, aoaLevel, Tn, Dn, CRIT, VS1, SPAN_FT, WING_FT } from './lessons.js';
+import { forces, wingLines, axisRod, turnScene, dragScene, setDragSpeed, wakeScene, pairScene, groundRuler, aoaLevel, Tn, Dn, CRIT, VS1, SPAN_FT, WING_FT } from './lessons.js';
 import { tailSketch, wingSection, twoPlanes, dragGraph, airflow, liftCurve, bankLift, approaches, geReduction, groundEffectGraph, wakeTop, COLORS as C } from './insets.js';
 import { s } from './sources.js';
 
@@ -160,9 +160,9 @@ export const BANK = [
     choices: ['3°', '12°', '21°'],
     why: ['Right. The relative wind comes from 9° above the horizon, so the chord line meets it at 12° − 9° = 3°.', '12° is the pitch attitude.', 'The two angles subtract here, because the airplane is going up nearly as steeply as it points.'],
     reveal(A) { wingLines(A, { chord: true, rw: true, path: true }); }, src: [s('PHAK5', 'Lift')] },
-  { id: 'ap-1', concept: 'aoa-vs-pitch', kind: 'visual', view: 'side', cond: ['Two airplanes at the same moment'],
-    setup(A) { A.set({ ias: 70, pitch: 0, path: -10, thr: 0.1 }); },
-    inset: (A, qs) => ({ svg: twoPlanes({ a: { pitch: 10, path: 8, label: 'A' }, b: { pitch: 0, path: -10, label: 'B' }, reveal: qs.revealed }), cap: 'The dots show where each airplane came from.' }),
+  { id: 'ap-1', concept: 'aoa-vs-pitch', kind: 'visual', view: 'pair', cond: ['Two airplanes at the same moment'],
+    setup(A, qs) { A.set({ ias: 70, pitch: 0, path: 0, thr: 0.1 }); pairScene(A, qs, { a: { pitch: 10, path: 8 }, b: { pitch: 0, path: -10 }, reveal: () => qs.revealed }); },
+    pick: [1, 0], pickHint: 'Click airplane A or B in the picture, or choose below.', reveal(A, qs) { qs.pairMark(); },
     q: 'A’s nose is 10° up; B’s nose is level. Which wing has the larger angle of attack?',
     choices: ['B', 'A', 'They are the same'],
     why: ['Right. B is descending at 10°, so its relative wind comes from 10° below: angle of attack 10°. A is climbing at 8°, so its angle of attack is only 2°.', 'A’s nose is higher, but it is climbing almost as steeply, so the relative wind meets the wing at only 2°.', 'Pitch attitudes alone can’t tell you; the flight paths are different.'],
@@ -279,9 +279,9 @@ export const BANK = [
     choices: ['the same', 'larger', 'smaller'],
     why: ['Right. A given wing stalls at the same angle of attack whatever the weight. A heavier airplane reaches it at a higher airspeed.', 'Weight changes the stall speed, not the critical angle.', 'Weight changes the stall speed, not the critical angle.'],
     src: [s('PHAK5', 'Stalls')] },
-  { id: 'sa-1', concept: 'stall-attitude', kind: 'visual', view: 'side', cond: ['Two moments frozen in time', 'Critical angle of attack about 16° (illustration)'],
-    setup(A) { A.set({ ias: 65, pitch: -2, path: -16, thr: 0.1 }); },
-    inset: (A, qs) => ({ svg: twoPlanes({ a: { pitch: -2, path: -16, label: 'A' }, b: { pitch: 14, path: 12, label: 'B' }, reveal: qs.revealed, crit: CRIT }), cap: 'The dots show where each airplane came from.' }),
+  { id: 'sa-1', concept: 'stall-attitude', kind: 'visual', view: 'pair', cond: ['Two moments frozen in time', 'Critical angle of attack about 16° (illustration)'],
+    setup(A, qs) { A.set({ ias: 65, pitch: 0, path: 0, thr: 0.1 }); pairScene(A, qs, { a: { pitch: -2, path: -16 }, b: { pitch: 14, path: 12 }, reveal: () => qs.revealed }); },
+    pick: [0, 1], pickHint: 'Click airplane A or B in the picture, or choose below.', reveal(A, qs) { qs.pairMark(); },
     q: 'Which airplane is closer to a stall?',
     choices: ['A, with its nose below the horizon', 'B, with its nose 14° up', 'Neither can stall: both are flying'],
     why: ['Right. A is sinking steeply, so its relative wind comes from 16° below: angle of attack 14°, close to critical. B’s angle of attack is only 2°.', 'B is climbing at 12°, so its wing meets the air at just 2°.', 'Any wing can stall if it passes the critical angle of attack, whatever it looks like.'],
@@ -333,7 +333,7 @@ export const BANK = [
     q: 'Compared with a no-flap approach at the same airspeed, how does the full-flap approach look from the cockpit?',
     choices: ['The nose is lower, so you see more of the runway', 'The nose is higher', 'The nose attitude is exactly the same'],
     why: ['Right. With full flaps the wing makes the lift it needs at a smaller angle of attack, and the path is steeper, so the nose sits lower. The FAA lists better forward visibility as a benefit.', 'A high nose is the no-flap picture.', 'The extra lift and drag change both the angle of attack and the path.'],
-    reveal(A) { A.set({ flaps: 30, pitch: -2.5, path: -6.5 }); A.arrow('path', { color: C.path, label: 'Flight path', from: () => A.onPlane(-0.5, 1.2, 0), dir: () => A.pathDir(), len: () => 6, w: 0.05 }); A.rod('hor', { color: C.hor, a: () => V(-9, 0, 0), b: () => V(8, 0, 0), dashed: true, w: 0.03, label: 'Horizon', at: () => V(-8, 0.4, 0) }); },
+    reveal(A) { A.compare({ a: { flaps: 0, pitch: 3.5, path: -3.5 }, b: { flaps: 30, pitch: -2.5, path: -6.5 }, labels: ['Flaps 0°', 'Flaps 30°'] }); A.arrow('path', { color: C.path, label: 'Flight path', from: () => A.onPlane(-0.5, 1.2, 0), dir: () => A.pathDir(), len: () => 6, w: 0.05 }); A.rod('hor', { color: C.hor, a: () => V(-9, 0, 0), b: () => V(8, 0, 0), dashed: true, w: 0.03, label: 'Horizon', at: () => V(-8, 0.4, 0) }); },
     src: [s('AFH9', 'Use of Flaps'), s('AFH9', 'Round Out (Flare)')] },
   { id: 'fa-2', concept: 'flap-approach', kind: 'written', view: 'side',
     setup(A) { A.set({ ias: 65, flaps: 30, pitch: -2.5, path: -6.5, thr: 0.25 }); },

@@ -54,8 +54,8 @@ export function createUI(A) {
     if (!o) { inset.hidden = true; lastInset = ''; return; }
     const html = o.svg + (o.cap ? `<p class="cap">${o.cap}</p>` : '');
     if (html === lastInset && !force) return;
-    const wasHidden = inset.hidden; inset.hidden = false; inset.innerHTML = html; lastInset = html;
-    if (wasHidden) layout();
+    const wasHidden = inset.hidden, wasSmall = inset.classList.contains('small'); inset.hidden = false; inset.innerHTML = html; lastInset = html; inset.classList.toggle('small', !!o.small);
+    if (wasHidden || wasSmall !== !!o.small) layout();
   }
   function drawGauges() {
     const f = cur ? cur.x.s.gauges : test?.q?.gauges;
@@ -70,7 +70,7 @@ export function createUI(A) {
   }
   const condIn = (list) => (list && list.length ? `<p class="pred cond-in"><b>Held the same:</b> ${list.map(esc).join(' · ')}</p>` : '');
   function say(text, ms = 3200) { toast.textContent = text; toast.hidden = false; toastT = ms / 1000; }
-  function clearScene() { inset.classList.remove('big'); A.reset(); setCond(null); inset.hidden = true; inset.innerHTML = ''; lastInset = ''; gauges.hidden = true; lastGauges = ''; }
+  function clearScene() { inset.classList.remove('big'); panel.classList.remove('qmode', 'arriving'); panel.style.height = ''; document.body.classList.remove('qm'); A.hold(false); A.reset(); setCond(null); inset.hidden = true; inset.innerHTML = ''; lastInset = ''; gauges.hidden = true; lastGauges = ''; }
 
   // ---------- the start card ----------
   function showStart() {
@@ -222,7 +222,7 @@ export function createUI(A) {
   }
 
   // ---------- Test ----------
-  function startTest() {
+  function startTest(only) {
     mode = 'test'; cur = null; backToResults = null; start.hidden = true; panel.hidden = false;
     const p = load(), recent = new Set(p.recent || []);
     // one question per concept, preferring ones not seen in the last test; the rest stay in reserve for follow-ups
@@ -236,6 +236,8 @@ export function createUI(A) {
     // mix the kinds so two written questions in a row are rare
     const queue = [], rest = shuffle(pick);
     while (rest.length) { const prev = queue[queue.length - 1]; let k = rest.findIndex((q) => !prev || q.kind !== prev.kind || rest.every((r) => r.kind === prev.kind)); if (k < 0) k = 0; queue.push(rest.splice(k, 1)[0]); }
+    // (the automated checks can ask for particular questions by id)
+    if (Array.isArray(only)) { queue.length = 0; used.clear(); for (const id of only) { const q = BANK.find((b) => b.id === id); if (q) { queue.push(q); used.add(id); } } }
     test = { queue, used, i: -1, right: 0, results: [], followed: new Set() };
     nextQuestion();
   }
@@ -245,36 +247,51 @@ export function createUI(A) {
     const q = test.queue[test.i]; test.q = q; test.qs = { revealed: false }; test.order = shuffle(q.choices.map((_, i) => i)); test.picked = null; test.checked = false;
     clearScene(); if (q.env) A.env(q.env); A.view(q.view || 'side');
     q.setup?.(A, test.qs);
+    // the picture first: the question appears once the camera has framed what it asks about
+    test.arriving = 1.7;
     setCond(q.cond); renderTest(); drawInset(true); drawGauges(); layout();
+    // an identification question can be answered on the picture itself: each half of a comparison is one choice
+    const c = A.comparing; if (c && q.pick) c.onPick = (i) => { if (!test.checked && !test.arriving) choose(q.pick[i]); };
     history.replaceState(null, '', '#test');
   }
-  const KIND = { visual: 'Look at the airplane', predict: 'Predict', written: 'Written exam style' };
+  const trueText = (t) => { const x = t.replace(/^Right[.:,]?\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
   function renderTest() {
-    const { q, order, picked, checked } = test, n = test.queue.length;
-    let body = `<span class="stage-tag${q.kind === 'written' ? ' why' : q.kind === 'predict' ? ' try' : ''}">${KIND[q.kind]}</span><p class="qtext">${esc(q.q)}</p>
-      <div class="choices-q" role="group" aria-label="Answer choices">${order.map((i, k) => `<button data-choice="${i}" ${checked ? 'disabled' : ''} aria-pressed="${picked === i}" class="${!checked ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : ''}"><b>${LETTERS[k]}</b><span>${esc(q.choices[i])}</span></button>`).join('')}</div>`;
-    if (checked) {
-      const ok = picked === q.answer;
-      body += `<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct.' : `Not quite. The answer is ${LETTERS[order.indexOf(q.answer)]}.`}</p>`;
-      if (!ok) body += `<p>${esc(q.why[picked])}</p>`;
-      body += `<p>${esc(q.why[q.answer])}</p>${q.explain ? q.explain : ''}`;
+    const { q, order, picked, checked } = test, n = test.queue.length, ok = picked === q.answer, last = test.i === n - 1;
+    const dots = n <= 20 ? `<span class="dots" aria-hidden="true">${test.queue.map((_, k) => `<i class="${k < test.results.length ? (test.results[k].ok ? 'ok' : 'no') : k === test.i ? 'now' : ''}"></i>`).join('')}</span>`
+      : `<span class="dots" aria-hidden="true"><span class="meter"><i style="width:${((test.i + (checked ? 1 : 0)) / n) * 100}%"></i></span></span>`;
+    const choices = `<div class="choices-q" role="group" aria-labelledby="qtext">${order.map((i, k) => `<button data-choice="${i}" ${checked ? 'disabled' : ''} aria-pressed="${picked === i}" class="${!checked ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim'}"><b>${q.pick ? k + 1 : LETTERS[k]}</b><span>${esc(q.choices[i])}</span>${checked && i === q.answer ? '<em>Correct answer</em>' : checked && i === picked ? '<em>Your answer</em>' : ''}</button>`).join('')}</div>`;
+    let body = `<p class="qtext" id="qtext">${esc(q.q)}</p>`;
+    if (!checked) body += `${q.pick ? `<p class="qhint">${esc(q.pickHint || 'Click the picture, or choose below.')}</p>` : ''}${choices}`;
+    else {
+      // the verdict comes first, so it is in view without scrolling on a phone; the marked choices follow it
+      body += `<div class="qresult" role="status"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct.' : `Not quite. The answer is ${q.pick ? esc(q.choices[q.answer].split(',')[0]) : LETTERS[order.indexOf(q.answer)]}.`}</p>`;
+      // a wrong answer gets the exact distinction that was missed, then what is true
+      if (!ok) body += `<p class="missed"><b>Your answer:</b> ${esc(q.why[picked])}</p><p><b>What is true:</b> ${esc(trueText(q.why[q.answer]))}</p>`; else body += `<p>${esc(q.why[q.answer])}</p>`;
+      body += q.explain ? q.explain : '';
       if (q.revealNote) body += `<p class="watch">${esc(q.revealNote)}</p>`;
       if (!ok && test.followNote) body += `<p class="pred">${esc(test.followNote)}</p>`;
-      body += `<p class="src">Source: ${srcHTML(q.src || [])}</p>`;
+      body += `</div>${choices}<p class="src">Source: ${srcHTML(q.src || [])}</p>`;
     }
-    const last = test.i === test.queue.length - 1;
-    panel.innerHTML = `<div class="phead"><p class="eyebrow">Test · Question ${test.i + 1} of ${n}</p><div class="pbtns"><button data-act="quit">End test</button></div></div>
-      <div class="meter" aria-hidden="true"><i style="width:${((test.i + (checked ? 1 : 0)) / n) * 100}%"></i></div>${condIn(q.cond)}${body}
-      <div class="foot">${checked ? `<button class="primary" data-act="nextq">${last ? 'See results' : 'Next question'}</button>` : `<button class="primary" data-act="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}</div>`;
+    panel.classList.add('qmode'); panel.classList.toggle('arriving', test.arriving > 0); document.body.classList.add('qm');
+    panel.innerHTML = `<div class="qhead"><p class="eyebrow">Question ${test.i + 1}<span> of ${n}</span></p>${dots}<button class="quit" data-act="quit">End test</button></div>${condIn(q.cond)}
+      <div class="qbody">${body}</div>${checked ? `<div class="foot"><button class="primary" data-act="nextq">${last ? 'Continue to results' : 'Continue'}</button></div>` : ''}`;
     panel.scrollTop = 0;
-    panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => { test.picked = +b.dataset.choice; renderTest(); panel.querySelector('[data-act=check]')?.focus({ preventScroll: true }); }));
+    panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => choose(+b.dataset.choice)));
     panel.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => {
       const a = b.dataset.act;
-      if (a === 'check') return checkAnswer();
       if (a === 'nextq') return nextQuestion();
       if (a === 'quit') return test.results.length ? showResults() : showStart();
     }));
   }
+  // one action answers the question: a tap on a choice, a tap on the picture, or the letter on the keyboard
+  function choose(i) { if (!test || test.checked || test.arriving > 0) return; test.picked = i; checkAnswer(); }
+  addEventListener('keydown', (e) => {
+    if (mode !== 'test' || !test?.q || test.checked || e.altKey || e.ctrlKey || e.metaKey || /^(input|textarea|select)$/i.test(document.activeElement?.tagName || '')) return;
+    const k = e.key.toLowerCase(); if (k.length !== 1) return;
+    if (test.q.pick && 'ab'.includes(k)) { e.preventDefault(); return choose(test.q.pick['ab'.indexOf(k)]); }       // the airplanes are lettered A and B
+    const n = !test.q.pick && 'abcd'.includes(k) ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
+    if (n >= 0 && n < test.order.length) { e.preventDefault(); choose(test.order[n]); }
+  });
   function checkAnswer() {
     const { q } = test, ok = test.picked === q.answer;
     test.checked = true; test.followNote = null;
@@ -285,9 +302,16 @@ export function createUI(A) {
       const alt = shuffle(BANK.filter((b) => b.concept === q.concept && !test.used.has(b.id)))[0];
       if (alt) { test.followed.add(q.concept); test.used.add(alt.id); test.queue.splice(Math.min(test.queue.length, test.i + 3), 0, alt); test.followNote = 'This idea comes back later in the test, in a different situation.'; }
     }
+    // the result appears in the same panel and the picture keeps its framing: the panel keeps its size on a phone,
+    // and the camera's frame is held until the next question
+    A.hold(true); if (innerWidth <= 760) panel.style.height = Math.round(panel.getBoundingClientRect().height) + 'px';
+    const before = new Set(A.keys());
     test.qs.revealed = true;
     q.reveal?.(A, test.qs);
+    // the evidence that has just been drawn is the clue: it pulses for a moment
+    for (const k of new Set([...A.keys().filter((k) => !before.has(k)), ...(q.clue || (q.pick ? ['aoa', 'chord', 'rw'] : []))])) A.emph(k, 2.8);
     renderTest(); drawInset(true); drawGauges();
+    panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true });
   }
   function showResults() {
     mode = 'results'; cur = null;
@@ -343,6 +367,7 @@ export function createUI(A) {
   // ---------- every frame ----------
   function frame(dt) {
     if (toastT > 0) { toastT -= dt; if (toastT <= 0) toast.hidden = true; }
+    if (mode === 'test' && test?.arriving > 0) { test.arriving -= dt; if (test.arriving <= 0 || (!A.moving && test.arriving < 1.5)) { test.arriving = 0; panel.classList.remove('arriving'); } }
     if (cur) { cur.x.s.tick?.(A, cur.st, dt); if (cur.phase === 'try') updateTry(); }
     acc += dt; if (acc < 0.12) return; acc = 0;
     if (cur || mode === 'test') { drawInset(); drawGauges(); }

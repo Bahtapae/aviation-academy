@@ -121,15 +121,15 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   for (let k = 0; k < 30; k++) {
     const s = await st(); if (s.mode !== 'test') break;
     await settle();
-    const before = await p.evaluate(() => ({ things: __aero.things.size, vort: !!__aero.vtx.cfg, inset: document.querySelector('#inset').hidden ? '' : document.querySelector('#inset').innerHTML, labels: [...__aero.labels.keys()].length, gauges: document.querySelector('#gauges').textContent, verdict: !!document.querySelector('#panel .verdict'), revealed: __aero.ui.test.qs.revealed }));
-    if (!before.verdict && !before.revealed) hiddenOK++; else hiddenBad.push(s.q);
+    const before = await p.evaluate(() => ({ things: __aero.things.size, vort: !!__aero.vtx.cfg, inset: document.querySelector('#inset').hidden ? '' : document.querySelector('#inset').innerHTML, labels: [...__aero.labels.keys()].length, gauges: document.querySelector('#gauges').textContent, verdict: !!document.querySelector('#panel .verdict'), revealed: __aero.ui.test.qs.revealed, mark: __aero.cmp ? __aero.cmp.mark : null, nextq: !!document.querySelector('[data-act=nextq]') }));
+    if (!before.verdict && !before.revealed && !before.nextq) hiddenOK++; else hiddenBad.push(s.q);
     if (k === 0) await p.screenshot({ path: path.join(OUT, 'aero-test-before.png') });
     ids.push(s.q); concepts.push(await p.evaluate(() => __aero.ui.test.q.concept));
     const wrong = k === 0;
     const pick = wrong ? (s.answer === 0 ? 1 : 0) : s.answer;
-    await p.click(`[data-choice="${pick}"]`); await p.click('[data-act=check]');
-    const after = await p.evaluate(() => ({ things: __aero.things.size, vort: !!__aero.vtx.cfg, inset: document.querySelector('#inset').hidden ? '' : document.querySelector('#inset').innerHTML, labels: [...__aero.labels.keys()].length, gauges: document.querySelector('#gauges').textContent, hasReveal: !!__aero.ui.test.q.reveal || /revealed/.test(String(__aero.ui.test.q.inset)) || /revealed/.test(String(__aero.ui.test.q.gauges)) }));
-    if (after.hasReveal && (after.things > before.things || after.vort !== before.vort || after.inset !== before.inset || after.labels > before.labels || after.gauges !== before.gauges)) revealOK++;
+    await p.click(`[data-choice="${pick}"]`);      // one tap answers: there is no separate Check button any more
+    const after = await p.evaluate(() => ({ things: __aero.things.size, vort: !!__aero.vtx.cfg, inset: document.querySelector('#inset').hidden ? '' : document.querySelector('#inset').innerHTML, labels: [...__aero.labels.keys()].length, gauges: document.querySelector('#gauges').textContent, mark: __aero.cmp ? __aero.cmp.mark : null, hasReveal: !!__aero.ui.test.q.reveal || /revealed/.test(String(__aero.ui.test.q.inset)) || /revealed/.test(String(__aero.ui.test.q.gauges)) }));
+    if (after.hasReveal && (after.things > before.things || after.vort !== before.vort || after.inset !== before.inset || after.labels > before.labels || after.gauges !== before.gauges || after.mark !== before.mark)) revealOK++;
     else if (after.hasReveal) await p.waitForTimeout(1500).then(async () => { const g = await p.evaluate(() => document.querySelector('#gauges').textContent + document.querySelector('#inset').innerHTML); if (g !== before.gauges + before.inset) revealOK++; else hiddenBad.push(s.q + ' (no visible reveal)'); });
     if (wrong) {
       ok(/Not quite/.test(await p.textContent('.verdict')) && /comes back later/.test(await p.textContent('#panel')), `a wrong answer (${s.q}) is explained and says the idea will come back`);
@@ -170,6 +170,89 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   const r3 = await p.$$eval('.outline li', (ls) => ls[2].querySelector('.os').textContent);
   ok(/Best test/.test(r3), `course list shows Section 3 progress (“${r3}”)`);
   await b.close();
+
+  // ---------- 3b. the polish: one landscape, the low pass, the turn, the wing close-up, the cockpit, and questions on the picture ----------
+  {
+    const { b, p, errs } = await open({ url: 'aero/', w: 1280, h: 800 });
+    await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
+    const settle = async (n = 6) => { await p.waitForFunction(() => !__aero.A.moving, null, { timeout: 120000, polling: 100 }); const f = await p.evaluate(() => __aero.frames); await p.waitForFunction((k) => __aero.frames >= k, f + n, { timeout: 240000, polling: 100 }); };
+    const step = async (id, v) => { await p.evaluate((id) => __aero.ui.openStep(id, { phase: 'try' }), id); if (v != null) await p.locator('#ctl-range').fill(String(v)); await settle(); };
+    const simFor = async (secs) => { const t0 = await p.evaluate(() => __aero.time); await p.waitForFunction((t) => __aero.time >= t, t0 + secs, { timeout: 600000, polling: 100 }); };
+    const camUp = () => p.evaluate(() => { const c = __aero.farCam, e = c.matrixWorld.elements; return { rightY: e[1], y: c.position.y, floor: -__aero.sim.h }; });
+    // every cloud is above every place a lesson's camera can be
+    const w = await p.evaluate(() => ({ base: __aero.world.clouds.minBase, top: Math.max(...Object.values(__aero.PLACES).map((p) => p.h || 0), 900) }));
+    ok(w.base >= w.top + 800, `the lowest cloud base (${w.base} m) is well above the highest scene (${w.top} m), so no cloud can come between a camera and the ground`);
+    // the low pass down the runway
+    await step('ground-height', 0); await simFor(1.5);
+    const a0 = await p.evaluate(() => ({ x: __aero.sim.x, t: __aero.time, h: __aero.sim.h, place: __aero.sim.place, ias: __aero.sim.ias, sh: __aero.world.uniforms.uShOn.value.x })); await simFor(2);
+    const a1 = await p.evaluate(() => ({ x: __aero.sim.x, t: __aero.time })), spd = (a1.x - a0.x) / (a1.t - a0.t), want = a0.ias * 0.514444, cu = await camUp();
+    ok(a0.place === 'runway' && Math.abs(a0.h - 1.45) < 0.1, `low pass: the wheels come down to the runway (airplane reference ${a0.h.toFixed(2)} m above it)`);
+    ok(Math.abs(spd - want) / want < 0.08, `low pass: the runway goes by at the airplane's speed (${spd.toFixed(1)} m/s for ${Math.round(a0.ias)} kt)`);
+    ok(cu.y > cu.floor + 0.5 && Math.abs(cu.rightY) < 0.01 && a0.sh > 0.5, `low pass: the camera stays above the grass (${(cu.y - cu.floor).toFixed(1)} m), level, and the airplane casts its shadow on the runway`);
+    ok(await p.evaluate(() => __aero.things.has('gap') && /ft/.test(__aero.labels.get('gap').el.textContent)), 'low pass: a ruler under the wingtip shows the wing height in feet');
+    await p.screenshot({ path: path.join(OUT, 'aero-low-pass.png') });
+    // from the cockpit and back, on the same low pass
+    const f0 = await p.evaluate(() => { document.querySelector('#seatbtn').click(); return __aero.fade; }); await settle(4);
+    const seat = await p.evaluate(() => { const s = __aero.A.onPlane(2.72, 1.76, -0.27); return { d: __aero.nearCam.position.distanceTo(s), view: __aero.cam.view, ov: __aero.craft.parent.children.find((o) => o.renderOrder === 20).visible, fade: __aero.fade }; });
+    ok(f0 > 0.5 && seat.fade === 0 && seat.view === 'cockpit' && seat.d < 0.01 && !seat.ov, 'cockpit view: a short dissolve puts the camera at the pilot’s eyes, and the arrows are hidden there');
+    await p.screenshot({ path: path.join(OUT, 'aero-cockpit-runway.png') });
+    await p.click('#seatbtn'); await settle(4);
+    ok((await p.evaluate(() => __aero.cam.view)) === 'runway' && (await p.evaluate(() => __aero.fade)) === 0, 'cockpit to exterior: the outside view comes back to the same low side view');
+    // a banked turn: the land turns, the horizon stays level, the lift arrow tilts
+    await step('turns-level', 45); await simFor(1);
+    const h0 = await p.evaluate(() => ({ hdg: __aero.sim.hdg, t: __aero.time })); await simFor(3);
+    const h1 = await p.evaluate(() => ({ hdg: __aero.sim.hdg, t: __aero.time, bank: __aero.sim.bank, ias: __aero.sim.ias, up: __aero.A.axes().up.toArray() })), rate = (h1.hdg - h0.hdg) / (h1.t - h0.t), wantR = 9.81 * Math.tan(h1.bank * Math.PI / 180) / (h1.ias * 0.514444), cu2 = await camUp();
+    ok(Math.abs(h1.bank - 45) < 1 && Math.abs(rate - wantR) / wantR < 0.08, `banked turn: at ${Math.round(h1.bank)}° of bank the heading changes ${(rate * 57.3).toFixed(1)}°/s (g·tan(bank)/speed gives ${(wantR * 57.3).toFixed(1)})`);
+    ok(Math.abs(cu2.rightY) < 0.01 && h1.up[2] > 0.6, 'banked turn: the camera stays level with the horizon while the airplane and its lift arrow tilt');
+    ok(await p.evaluate(() => { const v = __aero.things.get('vert'); return v && v.obj.g.visible; }), 'banked turn: the vertical part of lift is drawn once the step is tried');
+    await p.screenshot({ path: path.join(OUT, 'aero-turn.png') });
+    await p.click('#seatbtn'); await settle(4); await p.screenshot({ path: path.join(OUT, 'aero-turn-cockpit.png') }); await p.click('#seatbtn'); await settle(4);
+    // the wing close-up
+    await step('stalls-cues', 17);
+    ok(await p.evaluate(() => ['chord', 'rw', 'hor', 'aoa', 'flow'].every((k) => __aero.things.has(k)) && /Angle of attack 17/.test(__aero.labels.get('aoa').el.textContent)), 'wing close-up: chord line, relative wind, horizon, the shaded angle (labelled 17°) and the airflow are drawn at the wingtip');
+    await p.screenshot({ path: path.join(OUT, 'aero-wing.png') });
+    // a control and the surface it moves, together
+    await step('controls-pitch', 0.6);
+    ok(await p.evaluate(() => !!__aero.pip && !document.querySelector('#pip').hidden && /Control wheel/.test(document.querySelector('#pip').textContent)), 'controls: a small cockpit picture shows the control wheel beside the elevator it moves');
+    await p.screenshot({ path: path.join(OUT, 'aero-controls-pip.png') });
+    // power: thrust first, then the airspeed
+    await step('forces-power'); await p.locator('#ctl-range').fill('1'); await simFor(0.4);
+    const pw = await p.evaluate(() => ({ ias: __aero.sim.ias, thr: __aero.sim.thr })); await simFor(4);
+    ok(pw.thr === 1 && Math.abs(pw.ias - 100) < 0.01 && (await p.evaluate(() => __aero.sim.ias)) > 103, 'adding power: the thrust arrow grows at once and the airspeed starts to answer a moment later');
+    // a question answered on the picture: two airplanes, same camera angle
+    await p.evaluate(() => __aero.ui.startTest(['ap-1', 'fb-1'])); await settle();
+    const q0 = await p.evaluate(() => ({ cmp: !!__aero.cmp, pick: !!(__aero.cmp && __aero.cmp.onPick), keys: [...__aero.things.keys()], chordShown: __aero.things.get('chord').obj.g.visible, rs: __aero.paneRects(), free: { ...__aero.free }, n: document.querySelectorAll('#panel [data-choice]').length, check: !!document.querySelector('[data-act=check]'), cam: __aero.nearCam.position.toArray() }));
+    ok(q0.cmp && q0.pick && q0.keys.includes('path') && !q0.chordShown && !q0.check, 'two-airplane question: both airplanes and their flight paths are in view, nothing that gives the answer away is drawn, and there is no separate Check button');
+    await p.screenshot({ path: path.join(OUT, 'aero-question-before.png') });
+    const rb = q0.rs[1]; await p.mouse.click(rb.x + rb.w / 2, rb.y + rb.h * 0.75);
+    await p.waitForSelector('#panel .verdict', { timeout: 60000 }); await settle(4);
+    const q1 = await p.evaluate(() => ({ s: { ...__aero.ui.state(), picked: __aero.ui.test.picked }, mark: __aero.cmp.mark, chordShown: __aero.things.get('chord').obj.g.visible, free: { ...__aero.free }, verdict: document.querySelector('#panel .verdict').textContent, btns: [...document.querySelectorAll('#panel .foot button')].map((b) => b.textContent), cam: __aero.nearCam.position.toArray() }));
+    ok(q1.s.checked && q1.s.picked === q1.s.answer && /Correct/.test(q1.verdict), 'two-airplane question: clicking airplane B in the picture answers it, and the result shows in the same panel');
+    ok(q1.chordShown && q1.mark === 1, 'after answering: the chord line and relative wind are drawn on both wings and the larger angle (B) is marked');
+    ok(JSON.stringify(q1.free) === JSON.stringify(q0.free) && q1.cam.every((v, i) => Math.abs(v - q0.cam[i]) < 0.02), 'after answering: the picture keeps its framing (the camera does not move)');
+    ok(q1.btns.length === 1 && /Continue/.test(q1.btns[0]), `after answering: one button, “${q1.btns[0]}”`);
+    await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, 'aero-question-after.png') });
+    // the keyboard answers too
+    await p.click('[data-act=nextq]'); await settle(); await p.keyboard.press('a');
+    ok((await p.evaluate(() => __aero.ui.state().checked)) === true, 'a question can be answered from the keyboard with the letter of a choice');
+    errsAll.push(...errs); await b.close();
+  }
+  {
+    // the same question on a narrow screen
+    const { b, p, errs } = await open({ url: 'aero/', w: 390, h: 844, touch: true });
+    await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
+    await p.evaluate(() => __aero.ui.startTest(['sa-1', 'fb-1']));
+    await p.waitForFunction(() => !__aero.A.moving && !document.querySelector('#panel').classList.contains('arriving'), null, { timeout: 120000, polling: 100 }); await p.waitForTimeout(1500);
+    const m0 = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), free: { ...__aero.free }, rs: __aero.paneRects(), H: innerHeight, fits: [...document.querySelectorAll('#panel [data-choice]')].every((b) => b.getBoundingClientRect().bottom <= innerHeight) }));
+    ok(m0.pan.top >= m0.H * 0.5 && m0.free.h >= 280 && m0.free.y + m0.free.h <= m0.pan.top, `narrow screen: the question is a bottom panel (${Math.round(m0.pan.height)} px) and the picture keeps ${Math.round(m0.free.w)}×${Math.round(m0.free.h)} px above it`);
+    ok(m0.rs[1].y > m0.rs[0].y + 50 && m0.fits, 'narrow screen: the two airplanes are stacked one above the other, and every choice is on screen without scrolling');
+    await p.screenshot({ path: path.join(OUT, 'aero-phone-question.png') });
+    await p.locator('#panel [data-choice]').first().tap(); await p.waitForSelector('#panel .verdict');
+    const m1 = await p.evaluate(() => { const pr = document.querySelector('#panel').getBoundingClientRect(), v = document.querySelector('#panel .verdict').getBoundingClientRect(), c = document.querySelector('[data-act=nextq]').getBoundingClientRect(); return { h: pr.height, vIn: v.top >= pr.top && v.bottom <= pr.bottom, cIn: c.bottom <= innerHeight + 1, free: { ...__aero.free } }; });
+    ok(Math.abs(m1.h - m0.pan.height) < 2 && m1.vIn && m1.cIn && JSON.stringify(m1.free) === JSON.stringify(m0.free), 'narrow screen: after answering, the panel keeps its size, the verdict and Continue are in view, and the picture does not shift');
+    await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'aero-phone-question-after.png') });
+    errsAll.push(...errs); await b.close();
+  }
 
   // ---------- 4. phone and reduced motion ----------
   {

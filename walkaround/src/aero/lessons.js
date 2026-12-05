@@ -48,6 +48,29 @@ function wingLines(A, show) {
   A.arrow('path', show.path ? { color: C.path, label: 'Flight path', from: () => LE().add(V(0, 1.3, 0)), dir: () => A.pathDir(), len: () => 2.4, w: 0.04 } : {});
   A.arrow('rw', show.rw ? { color: C.rw, label: 'Relative wind', from: () => LE().addScaledVector(A.pathDir(), 3.2).add(V(0, -0.5, 0)), dir: () => A.pathDir().negate(), len: () => 2.4, w: 0.04, dy: 16 } : {});
   A.rod('hor', show.hor ? { color: C.hor, a: () => LE().add(V(-5, 0, 0)), b: () => LE().add(V(4, 0, 0)), dashed: true, w: 0.025, label: 'Horizon', at: () => LE().add(V(-4.6, 0.35, 0)) } : {});
+  // the angle of attack itself, shaded between the chord line and the direction the relative wind comes from
+  const on = () => (typeof show.angle === 'function' ? !!show.angle() : !!show.angle);
+  A.wedge('aoa', show.angle ? { color: C.rw, at: LE, a: () => A.axes().fwd.clone(), b: () => A.pathDir(), r: () => (on() ? 1.5 : 0), label: () => `Angle of attack ${Math.round(A.sim.pitch - A.sim.path)}°`, dx: -30, dy: -30 } : {});
+  // air moving past the wingtip section (an illustration): attached at small angles, letting go near the critical angle
+  if (show.flow) { const L2 = () => A.onPlane(2.25, 2.02, 5.6), T2 = () => A.onPlane(3.85, 2.0, 5.6); A.airflow('flow', { le: L2, chord: () => T2().sub(L2()).normalize(), wind: () => A.pathDir().negate(), up: () => A.axes().up.clone(), c: 1.6, aoa: () => A.sim.pitch - A.sim.path, crit: CRIT }); } else A.airflow('flow', null);
+}
+// Two airplanes side by side from the same camera angle. What is given is always drawn (each flight path and the
+// horizon). The chord line, the relative wind and the shaded angle of attack appear on both when reveal() is true,
+// and the picture with the larger angle is marked. a, b: { pitch, path } in degrees.
+function pairScene(A, st, { a, b, labels = ['A', 'B'], reveal = () => true, onPick } = {}) {
+  A.compare({ a: { ...a }, b: { ...b }, labels, onPick });
+  const LE = () => A.onPlane(2.25, 2.02, 5.35), fwd = () => A.axes().fwd.clone(), on = () => !!reveal();
+  A.rod('hor', { color: C.hor, a: () => LE().add(V(-6.2, 0, 0)), b: () => LE().add(V(5.6, 0, 0)), dashed: true, w: 0.028, label: 'Horizon', at: () => LE().add(V(-5.2, 0, 0)), dy: 15 });
+  A.arrow('path', { color: C.path, label: 'Flight path', from: () => LE().addScaledVector(A.pathDir(), -5.4), dir: () => A.pathDir(), len: () => 3.6, w: 0.055, at: () => LE().addScaledVector(A.pathDir(), -4.6), dy: -16 });
+  A.rod('chord', { color: C.chord, a: () => (on() ? LE().addScaledVector(fwd(), -3.6) : LE()), b: () => (on() ? LE().addScaledVector(fwd(), 4.2) : LE()), dashed: true, w: 0.032, label: 'Chord line', at: () => (on() ? LE().addScaledVector(fwd(), -3.0) : null), dy: 16 });
+  A.arrow('rw', { color: C.rw, label: 'Relative wind', from: () => LE().addScaledVector(A.pathDir(), 5.0), dir: () => A.pathDir().negate(), len: () => (on() ? 2.4 : 0), w: 0.055, at: () => LE().addScaledVector(A.pathDir(), 4.0), dy: 17 });
+  A.wedge('aoa', { color: C.rw, at: LE, a: fwd, b: () => A.pathDir(), r: () => (on() ? 2.7 : 0), label: () => `Angle of attack ${Math.round(A.sim.pitch - A.sim.path)}°`, dy: -20 });
+  st.pairMark = () => { const x = A.comparing; if (x) x.mark = x.b.pitch - x.b.path > x.a.pitch - x.a.path ? 1 : 0; };
+}
+// how high the wing is above the runway, drawn as a ruler under the right wingtip
+function groundRuler(A) {
+  const tip = () => A.onPlane(3.0, 2.0, 5.3), foot = () => { const p = tip(); p.y = A.groundY(); return p; };
+  A.rod('gap', { color: C.path, a: tip, b: foot, w: 0.05, label: 'Wing height', sub: () => `${Math.max(0, (tip().y - A.groundY()) / 0.3048).toFixed(0)} ft`, at: () => tip().lerp(foot(), 0.5), dx: 58 });
 }
 const ball = (b) => ({ l: 'Ball', ball: clamp(b, -1, 1) });
 
@@ -86,7 +109,14 @@ export const LESSONS = [
         setup(A, st) {
           A.set({ ias: 100, thr: 0.6, pitch: aoaLevel(100), path: 0 }); st.bal = 0;
           forces(A, { mag: () => ({ lift: 1, weight: 1, thrust: Tn(A.sim.thr, A.sim.ias) / 1.312, drag: Dn(A.sim.ias) / 1.312 }) });
-          A.tick((dt, m) => { const d = Tn(m.thr, m.ias) - Dn(m.ias); m.ias = clamp(m.ias + d * 6 * dt, 50, 130); m.pitch = aoaLevel(m.ias); m.aoa = m.pitch; st.diff = d; });
+          A.tick((dt, m) => {
+            const d = Tn(m.thr, m.ias) - Dn(m.ias); st.diff = d;
+            // the order things happen in: the thrust arrow changes at once; the airspeed answers a moment later; drag follows the airspeed
+            if (st.thr0 != null && Math.abs(m.thr - st.thr0) > 0.004) { st.lag = 0.9; st.told = false; A.emph('thrust', 1.6); } st.thr0 = m.thr;
+            if (st.lag > 0) { st.lag -= dt; return; }
+            if (!st.told && Math.abs(d) > 0.04) { st.told = true; A.emph('drag', 2.4); }
+            m.ias = clamp(m.ias + d * 6 * dt, 50, 130); m.pitch = aoaLevel(m.ias); m.aoa = m.pitch;
+          });
         },
         gauges: (m, st) => [{ l: 'Airspeed', v: r0(m.ias), u: 'kt' }, { l: 'Thrust vs drag', v: Math.abs(st.diff || 0) < 0.03 ? 'Equal' : st.diff > 0 ? 'Thrust > drag' : 'Drag > thrust', alert: Math.abs(st.diff || 0) >= 0.03 }, { l: 'Altitude', v: r0(m.alt), u: 'ft' }, { l: 'Angle of attack', v: m.aoa.toFixed(1), u: '°' }],
         predict: { q: 'The airplane is in steady, level flight. You push the throttle forward. Which force changes first?', choices: ['Thrust', 'Drag', 'Lift', 'Weight'], answer: 0,
@@ -102,7 +132,14 @@ export const LESSONS = [
         setup(A, st) {
           A.set({ ias: 100, thr: 0.6, pitch: aoaLevel(100), path: 0 });
           forces(A, { mag: () => ({ lift: 1, weight: 1, thrust: Tn(A.sim.thr, A.sim.ias) / 1.312, drag: Dn(A.sim.ias) / 1.312 }) });
-          A.tick((dt, m) => { const d = Tn(m.thr, m.ias) - Dn(m.ias); m.ias = clamp(m.ias + d * 6 * dt, 50, 130); m.pitch = aoaLevel(m.ias); m.aoa = m.pitch; st.diff = d; });
+          A.tick((dt, m) => {
+            const d = Tn(m.thr, m.ias) - Dn(m.ias); st.diff = d;
+            // the order things happen in: the thrust arrow changes at once; the airspeed answers a moment later; drag follows the airspeed
+            if (st.thr0 != null && Math.abs(m.thr - st.thr0) > 0.004) { st.lag = 0.9; st.told = false; A.emph('thrust', 1.6); } st.thr0 = m.thr;
+            if (st.lag > 0) { st.lag -= dt; return; }
+            if (!st.told && Math.abs(d) > 0.04) { st.told = true; A.emph('drag', 2.4); }
+            m.ias = clamp(m.ias + d * 6 * dt, 50, 130); m.pitch = aoaLevel(m.ias); m.aoa = m.pitch;
+          });
         },
         gauges: (m, st) => [{ l: 'Airspeed', v: r0(m.ias), u: 'kt' }, { l: 'Thrust vs drag', v: Math.abs(st.diff || 0) < 0.03 ? 'Equal' : st.diff > 0 ? 'Thrust > drag' : 'Drag > thrust', alert: Math.abs(st.diff || 0) >= 0.03 }, { l: 'Altitude', v: r0(m.alt), u: 'ft' }, { l: 'Angle of attack', v: m.aoa.toFixed(1), u: '°' }],
         predict: { q: 'Now reduce power and keep the altitude the same. What happens next?', choices: ['The airplane slows until drag again equals the smaller thrust', 'Nothing changes: the forces stay balanced', 'The airplane keeps slowing down until it stalls, no matter what'], answer: 0,
@@ -126,7 +163,7 @@ export const LESSONS = [
     steps: [
       {
         id: 'controls-pitch', title: 'Elevator: pitch about the lateral axis', view: 'tail', cond: ['Speed held'],
-        setup(A, st) { A.set({ ias: 100, pitch: 2, path: 0 }); st.p0 = 2; axisRod(A, 'lat'); A.label('elev', { text: 'Elevator', color: C.thrust, at: () => A.box.elevator ? A.box.elevator.clone().applyQuaternion(A.attitude()).add(V(0, 0.5, 0)) : null });
+        setup(A, st) { A.pip({ from: [2.68, 1.6, 0.0], at: [2.0, 1.3, -0.29], fov: 46, label: 'Control wheel' }); A.set({ ias: 100, pitch: 2, path: 0 }); st.p0 = 2; axisRod(A, 'lat'); A.label('elev', { text: 'Elevator', color: C.thrust, at: () => A.box.elevator ? A.box.elevator.clone().applyQuaternion(A.attitude()).add(V(0, 0.5, 0)) : null });
           A.tick((dt, m) => { const e = A.np ? A.np.P.yoke_pitch : m.yoke; m.pitch = clamp(m.pitch + e * 9 * dt, -10, 16); m.path += ((m.pitch - 2) - m.path) * dt * 0.8; }); },
         gauges: (m) => [{ l: 'Pitch attitude', v: m.pitch.toFixed(0), u: '°' }, { l: 'Control wheel', v: m.yoke > 0.05 ? 'Pulled' : m.yoke < -0.05 ? 'Pushed' : 'Centred' }],
         predict: { q: 'You pull the control wheel back. Which way does the elevator’s back edge (trailing edge) move?', choices: ['Up', 'Down', 'It doesn’t move; the whole tail tilts'], answer: 0,
@@ -154,7 +191,7 @@ export const LESSONS = [
       },
       {
         id: 'controls-roll', title: 'Ailerons: roll about the longitudinal axis', view: 'rear', cond: ['Speed held'],
-        setup(A, st) { A.set({ ias: 100, pitch: 2.5, path: 0, bank: 0 }); axisRod(A, 'lon');
+        setup(A, st) { A.pip({ from: [2.68, 1.6, 0.0], at: [2.0, 1.3, -0.29], fov: 46, label: 'Control wheel' }); A.set({ ias: 100, pitch: 2.5, path: 0, bank: 0 }); axisRod(A, 'lon');
           const ail = (k, side) => A.label(k, { text: side < 0 ? 'Left aileron' : 'Right aileron', color: C.thrust, at: () => A.onPlane(3.9, 2.25, side * 4.6).add(V(0, 0.8, 0)) });
           ail('ailL', -1); ail('ailR', 1);
           A.tick((dt, m) => { const e = A.np ? A.np.P.yoke_roll : m.roll; m.bank = clamp(m.bank + e * 26 * dt, -45, 45); }); },
@@ -208,7 +245,7 @@ export const LESSONS = [
       },
       {
         id: 'controls-left', title: 'The left-turning tendencies', view: 'top', cond: ['Full power', 'Slow, nose high climb (about 70 knots)', 'Wings level'],
-        setup(A, st) { A.set({ ias: 70, thr: 1, pitch: 11, path: 6, bank: 0, yaw: 0, rud: 0 }); st.ok = 0;
+        setup(A, st) { A.pip({ from: [2.68, 1.6, 0.0], at: [2.0, 1.3, -0.29], fov: 46, label: 'Control wheel' }); A.set({ ias: 70, thr: 1, pitch: 11, path: 6, bank: 0, yaw: 0, rud: 0 }); st.ok = 0;
           A.rod('nose', { color: C.path, a: () => A.onPlane(-0.2, 1.45, 0), b: () => A.onPlane(-0.2, 1.45, 0).addScaledVector(A.axes().fwd, 9), w: 0.045, label: 'Nose', dy: -14 });
           A.rod('straight', { color: '#6A757C', a: () => V(0.3, 0.25, 0), b: () => V(9.3, 0.25, 0), w: 0.03, dashed: true, label: 'Straight ahead', dy: 14 });
           A.tick((dt, m) => { const pedal = A.np ? A.np.P.rudder : m.rud; const rate = -2.6 * (1 - pedal / 0.36); m.yaw = clamp(m.yaw + rate * dt, -25, 25); m.ball = clamp((pedal - 0.36) * 1.6, -1, 1); st.rate = rate; if (Math.abs(rate) < 0.35) m.yaw *= Math.exp(-dt * 0.6); st.ok = Math.abs(rate) < 0.35 ? st.ok + dt : 0; }); },
@@ -262,7 +299,7 @@ export const LESSONS = [
       },
       {
         id: 'aoa-pick', title: 'Which two lines form the angle of attack?', view: 'wing', cond: ['Same climb: nose 8° up, flight path 3° up'],
-        setup(A, st) { A.set({ ias: 85, pitch: 8, path: 3 }); st.pick = []; st.mark = null; wingLines(A, { chord: true, path: true, rw: true, hor: true }); },
+        setup(A, st) { A.set({ ias: 85, pitch: 8, path: 3 }); st.pick = []; st.mark = null; wingLines(A, { chord: true, path: true, rw: true, hor: true, angle: () => !!st.mark && st.right }); },
         inset: (A, st) => ({ svg: wingSection({ pitch: 8, path: 3, show: { chord: true, path: true, rw: true, hor: true, aoa: !!st.mark && st.right }, pickable: !st.mark, pick: st.pick, mark: st.mark }), cap: 'Click or tap two lines on this card.' }),
         insetPick(A, st, key) { if (st.mark) return; const i = st.pick.indexOf(key); if (i >= 0) st.pick.splice(i, 1); else { st.pick.push(key); if (st.pick.length > 2) st.pick.shift(); } },
         control: { kind: 'check', label: 'Check my two lines', ready: (A, st) => st.pick.length === 2,
@@ -275,13 +312,12 @@ export const LESSONS = [
         src: [s('PHAK5', 'Lift')],
       },
       {
-        id: 'aoa-compare', title: 'Same nose attitude, different flight paths', view: 'side', cond: ['Both noses 6° up', 'Only the flight path differs'],
-        setup(A, st) { st.bPath = -6; st.reveal = false; A.set({ ias: 70, pitch: 6, path: -6, thr: 0.25 }); },
-        inset: (A, st) => ({ svg: twoPlanes({ a: { pitch: 6, path: 0, label: 'A: level' }, b: { pitch: 6, path: st.bPath, label: `B: ${st.bPath < 0 ? 'descending' : st.bPath > 0 ? 'climbing' : 'level'}` }, reveal: st.reveal, crit: null }), cap: 'Both airplanes have the same pitch attitude. The dots show where each one came from.' }),
+        id: 'aoa-compare', title: 'Same nose attitude, different flight paths', view: 'pair', cond: ['Both noses 6° up', 'Only the flight path differs', 'Same camera angle for both'],
+        setup(A, st) { st.bPath = -6; st.reveal = false; A.set({ ias: 70, pitch: 6, path: 0, thr: 0.25 }); pairScene(A, st, { a: { pitch: 6, path: 0 }, b: { pitch: 6, path: -6 }, labels: ['A: level', 'B: descending'], reveal: () => st.reveal }); },
         predict: { q: 'Both noses are 6° above the horizon. A flies level; B is descending. Which wing has the larger angle of attack?', choices: ['B, the one descending', 'A, the one flying level', 'They are the same, because the noses are the same'], answer: 0,
           why: ['Right. B’s relative wind comes up from below, opposite its descending path, so the angle between its chord line and the relative wind is larger: 12° instead of 6°.', 'A’s relative wind comes straight from ahead, so its angle of attack equals its 6° pitch attitude. B’s is larger.', 'Pitch attitude is measured from the horizon. Angle of attack is measured from the relative wind, which depends on the flight path.'] },
-        onTry(A, st) { st.reveal = true; },
-        control: { kind: 'slider', label: 'Airplane B’s flight path', min: -10, max: 4, step: 1, value: -6, fmt: (v) => (v < 0 ? -v + '° down' : v > 0 ? v + '° up' : 'level'), ends: ['Descending', 'Climbing'], input(A, st, v) { st.bPath = v; st.moved = true; A.set({ path: v }); }, done: (A, st) => !!st.moved },
+        onTry(A, st) { st.reveal = true; st.pairMark(); },
+        control: { kind: 'slider', label: 'Airplane B’s flight path', min: -10, max: 4, step: 1, value: -6, fmt: (v) => (v < 0 ? -v + '° down' : v > 0 ? v + '° up' : 'level'), ends: ['Descending', 'Climbing'], input(A, st, v) { st.bPath = v; st.moved = true; const x = A.comparing; if (x) { x.b.path = v; x.labels[1] = 'B: ' + (v < 0 ? 'descending' : v > 0 ? 'climbing' : 'level'); st.pairMark(); } }, done: (A, st) => !!st.moved },
         watch: 'The angles are now drawn on both airplanes. Move B’s flight path and watch its angle of attack change while its nose stays put.',
         why: '<p>With the nose fixed at 6°, B’s angle of attack is 6° minus its flight path angle: 12° when descending at 6°, 6° in level flight, 2° when climbing at 4°. The nose attitude alone can’t tell you the angle of attack; you also need to know where the airplane is going.</p>',
         remember: 'Same pitch attitude does not mean same angle of attack. Look at the flight path.',
@@ -351,8 +387,9 @@ export const LESSONS = [
     steps: [
       {
         id: 'turns-tilt', title: 'Bank without adding lift', view: 'rear', cond: ['Total lift held the same (same angle of attack and airspeed)', 'Coordinated'], liveInset: true,
-        setup(A, st) { A.set({ ias: 95, pitch: 3, path: 0, bank: 0 }); turnScene(A, st, () => 1);
+        setup(A, st) { A.set({ ias: 95, pitch: 3, path: 0, bank: 0 }); turnScene(A, st, () => 1, () => st.parts); st.parts = false;
           A.tick((dt, m) => { const n = 1; m.vsi = -(1 - Math.cos(m.bank * D2R)) * 3000; m.path = (m.vsi / 60) / (m.ias * 1.689) / D2R; m.pitch = 3 + m.path; m.alt += (m.vsi / 60) * dt * 3; m.g = n; }); },
+        onTry(A, st) { st.parts = true; A.emph('vert', 2.4); },
         inset: (A) => ({ svg: bankLift({ bank: A.sim.bank, lift: 1, level: false }) }),
         gauges: (m) => [{ l: 'Bank', v: r0(m.bank), u: '°' }, { l: 'Vertical speed', v: r0(m.vsi / 10) * 10, u: 'fpm', alert: m.vsi < -50 }, { l: 'Altitude', v: r0(m.alt / 10) * 10, u: 'ft' }],
         predict: { q: 'You bank to 30° but keep exactly the same total lift. What happens to your altitude?', choices: ['It starts to decrease', 'It stays the same', 'It increases'], answer: 0,
@@ -365,8 +402,9 @@ export const LESSONS = [
       },
       {
         id: 'turns-level', title: 'A level, coordinated turn', view: 'rear', cond: ['Altitude held', 'Coordinated (ball centred)', 'Airspeed held with power'], liveInset: true,
-        setup(A, st) { A.set({ ias: 95, pitch: 3, path: 0, bank: 0, vsi: 0, alt: 3500 }); turnScene(A, st, () => 1 / Math.cos(A.sim.bank * D2R));
+        setup(A, st) { A.set({ ias: 95, pitch: 3, path: 0, bank: 0, vsi: 0, alt: 3500 }); turnScene(A, st, () => 1 / Math.cos(A.sim.bank * D2R), () => st.parts); st.parts = false;
           A.tick((dt, m) => { m.g = 1 / Math.cos(m.bank * D2R); m.vsi = 0; m.pitch = 3 + (m.g - 1) * 2.5; }); },
+        onTry(A, st) { st.parts = true; A.emph('vert', 2.4); },
         inset: (A) => ({ svg: bankLift({ bank: A.sim.bank, lift: 1 / Math.cos(A.sim.bank * D2R) }) }),
         gauges: (m) => [{ l: 'Bank', v: r0(m.bank), u: '°' }, { l: 'Load factor', v: m.g.toFixed(2), u: 'G' }, { l: 'Vertical speed', v: 0, u: 'fpm' }],
         predict: { q: 'To hold altitude in a coordinated 60° bank, how much lift must the wings make compared with level flight?', choices: ['Twice as much', 'The same', 'About 1.2 times as much'], answer: 0,
@@ -404,10 +442,10 @@ export const LESSONS = [
       {
         id: 'stalls-cues', title: 'Raise the angle of attack to a stall', view: 'wing', cond: ['Power at idle', 'Holding altitude as long as the wing can', 'Airflow and lift curve are illustrations; this wing’s critical angle is drawn at 16°'], liveInset: true,
         setup(A, st) { A.set({ ias: 90, thr: 0.15, pitch: aoaLevel(90), path: 0 }); st.aoa = 3;
-          wingLines(A, { chord: true, rw: true });
+          wingLines(A, { chord: true, rw: true, hor: true, angle: true, flow: true });
           A.vortex(null);
           A.tick((dt, m) => { const a = st.aoa; const stalled = a > CRIT; m.aoa = a; m.ias = clamp(100 * Math.sqrt(2.5 / Math.min(a, CRIT)), 45, 110); m.path = stalled ? -((a - CRIT) * 3) : 0; m.pitch = a + m.path; m.shake = a > CRIT - 1.5 ? (stalled ? 1 : 0.5) : 0; m.vsi = stalled ? -(a - CRIT) * 300 : 0; }); },
-        inset: (A, st) => ({ svg: airflow({ aoa: st.aoa, crit: CRIT }) + liftCurve({ aoa: st.aoa, crit: CRIT }) }),
+        inset: (A, st) => ({ svg: liftCurve({ aoa: st.aoa, crit: CRIT }), cap: 'Lift against angle of attack (shape only).', small: true }),
         gauges: (m, st) => [{ l: 'Angle of attack', v: m.aoa.toFixed(0), u: '°', alert: m.aoa > CRIT }, { l: 'Airspeed', v: r0(m.ias), u: 'kt' }, { l: 'Stall warning', v: m.aoa >= CRIT - 3 ? 'SOUNDING' : 'quiet', alert: m.aoa >= CRIT - 3 }, { l: 'Vertical speed', v: r0(m.vsi / 10) * 10, u: 'fpm', alert: m.vsi < -50 }],
         predict: { q: 'You keep raising the angle of attack until it passes the critical angle. What happens to lift?', choices: ['It drops sharply as the airflow separates from the top of the wing', 'It keeps increasing as long as you pull', 'It stays the same, but drag goes away'], answer: 0,
           why: ['Right. Past the critical angle the air can no longer follow the upper surface, and lift falls off: the wing has stalled.', 'Lift only grows with angle of attack up to the critical angle.', 'Drag increases sharply in a stall.'] },
@@ -418,13 +456,12 @@ export const LESSONS = [
         src: [s('PHAK5', 'Stalls'), s('AFH5', 'Slow Flight'), s('AFH5', 'Stall Recognition')],
       },
       {
-        id: 'stalls-frozen', title: 'Which one is closer to a stall?', view: 'side', cond: ['Two moments frozen in time', 'Critical angle of attack about 16° (illustration)'],
-        setup(A, st) { st.reveal = false; A.set({ ias: 62, pitch: 3, path: -11, thr: 0.1 }); },
-        inset: (A, st) => ({ svg: twoPlanes({ a: { pitch: 18, path: 14, label: 'A' }, b: { pitch: 3, path: -11, label: 'B' }, reveal: st.reveal, crit: CRIT }), cap: 'A is climbing steeply. B is gliding down. The dots show where each came from.' }),
+        id: 'stalls-frozen', title: 'Which one is closer to a stall?', view: 'pair', cond: ['Two moments frozen in time', 'Critical angle of attack about 16° (illustration)'],
+        setup(A, st) { st.reveal = false; A.set({ ias: 62, pitch: 3, path: 0, thr: 0.1 }); pairScene(A, st, { a: { pitch: 18, path: 14 }, b: { pitch: 3, path: -11 }, labels: ['A: climbing steeply', 'B: gliding down'], reveal: () => st.reveal }); },
         predict: { q: 'Which airplane’s wing is closer to its critical angle of attack?', choices: ['B, the one with the nose only 3° up', 'A, the one with the nose 18° up', 'Neither: you can’t tell without the airspeed'], answer: 0,
           why: ['Right. B’s relative wind comes from 11° below the horizon, so its angle of attack is 3° − (−11°) = 14°, close to 16°. A is climbing at 14°, so its angle of attack is only 4°.', 'A’s nose is high, but it is climbing almost as steeply, so its relative wind comes from high up too: its angle of attack is only 18° − 14° = 4°.', 'The angle of attack comes from the chord line and the relative wind, and both are visible here.'] },
         onTry(A, st) {},
-        control: { kind: 'steps', labels: ['Draw the chord line and relative wind on both'], run(A, st) { st.reveal = true; }, done: (A, st) => st.reveal },
+        control: { kind: 'steps', labels: ['Draw the chord line and relative wind on both'], run(A, st) { st.reveal = true; st.pairMark(); }, done: (A, st) => st.reveal },
         watch: 'Reveal the geometry on both airplanes.',
         why: '<p>The highest nose is not the one closest to a stall. Angle of attack is measured from the relative wind, which comes from the flight path. A’s nose is high but so is its path; B’s nose is nearly level but it is sinking, so its relative wind comes up from below and meets the wing at a large angle.</p><p>That is how stalls catch pilots in a gliding turn to final or a low, slow approach: the nose looks normal while the angle of attack is high.</p>',
         remember: 'You can stall in any attitude. Judge angle of attack by the flight path, not by the nose.',
@@ -432,9 +469,9 @@ export const LESSONS = [
       },
       {
         id: 'stalls-recover', title: 'Recover: reduce the angle of attack', view: 'wing', cond: ['Wing stalled', 'Airflow is an illustration'], liveInset: true,
-        setup(A, st) { st.aoa = 18.5; st.push = 0; A.set({ ias: 50, thr: 0.15, pitch: 9, path: -9.5 }); wingLines(A, { chord: true, rw: true });
+        setup(A, st) { st.aoa = 18.5; st.push = 0; A.set({ ias: 50, thr: 0.15, pitch: 9, path: -9.5 }); wingLines(A, { chord: true, rw: true, hor: true, angle: true, flow: true });
           A.tick((dt, m) => { st.aoa = clamp(18.5 - st.push * 15, 3, 18.5); const a = st.aoa, stalled = a > CRIT; m.aoa = a; m.path = stalled ? -((a - CRIT) * 3 + 2) : -4; m.pitch = a + m.path; m.shake = a > CRIT - 1.5 ? (stalled ? 1 : 0.5) : 0; m.ias = clamp(m.ias + (stalled ? 0 : 6) * dt, 45, 80); }); },
-        inset: (A, st) => ({ svg: airflow({ aoa: st.aoa, crit: CRIT }) + liftCurve({ aoa: st.aoa, crit: CRIT }) }),
+        inset: (A, st) => ({ svg: liftCurve({ aoa: st.aoa, crit: CRIT }), cap: 'Lift against angle of attack (shape only).', small: true }),
         gauges: (m) => [{ l: 'Angle of attack', v: m.aoa.toFixed(0), u: '°', alert: m.aoa > CRIT }, { l: 'Airspeed', v: r0(m.ias), u: 'kt' }, { l: 'Stall warning', v: m.aoa >= CRIT - 3 ? 'SOUNDING' : 'quiet', alert: m.aoa >= CRIT - 3 }],
         predict: { q: 'The wing is stalled. What is the first thing to do?', choices: ['Lower the nose to reduce the angle of attack', 'Add full power and keep the nose up', 'Roll the wings level with the ailerons, then think about pitch'], answer: 0,
           why: ['Right. The FAA calls reducing the angle of attack the most important action in any stall recovery.', 'Power helps afterward, but with the angle of attack still past critical the wing stays stalled.', 'Rolling level comes next. Using a lot of aileron while still stalled can make things worse.'] },
@@ -469,14 +506,17 @@ export const LESSONS = [
       },
       {
         id: 'flaps-approach', title: 'Two approaches, one difference', view: 'side', cond: ['Same: 172S, 2,550 lb, 65 KIAS, same power, no wind', 'Different: flaps 0° (A) or 30° (B)', 'Path angles are illustrations'], liveInset: true,
-        setup(A, st) { st.seen = {}; st.which = null; A.set({ ias: 65, flaps: 0, pitch: 3.5, path: -3.5, thr: 0.25 }); },
-        inset: (A, st) => ({ svg: approaches({ a: { flaps: 0, angle: 3.5, aoa: 7 }, b: { flaps: 30, angle: 6.5, aoa: 4 }, reveal: !!(st.seen.a && st.seen.b) }), cap: 'Side view of two approaches to the same runway.' }),
+        setup(A, st) { st.seen = {}; st.which = null; A.place('approach'); A.set({ ias: 65, flaps: 0, pitch: 3.5, path: -3.5, thr: 0.25 }); },
+        inset: (A, st) => (st.seen.a && st.seen.b ? { small: true, svg: approaches({ a: { flaps: 0, angle: 3.5, aoa: 7 }, b: { flaps: 30, angle: 6.5, aoa: 4 }, reveal: true }), cap: 'Side view of two approaches to the same runway.' } : null),
         predict: { q: 'Approach B uses full flaps (30°). Same airplane, weight, airspeed (65 knots) and power as A. Compared with A, B’s descent path is…', choices: ['Steeper', 'Shallower', 'The same; only the speed would change'], answer: 0,
           why: ['Right. More drag at the same airspeed and power means a steeper descent. The FAA lists “greater drag, permitting a steeper descent angle” as a reason to use flaps.', 'Flaps add drag, which steepens the path for the same speed and power.', 'The speed is held the same here, so the extra drag shows up as a steeper path.'] },
-        control: { kind: 'seg', label: 'Fly the approach', options: [{ v: 'a', label: 'A: flaps 0°' }, { v: 'b', label: 'B: flaps 30°' }], value: null,
-          input(A, st, v) { st.seen[v] = true; if (v === 'a') A.set({ flaps: 0, pitch: 3.5, path: -3.5 }); else A.set({ flaps: 30, pitch: -2.5, path: -6.5 }); A.arrow('path', { color: C.path, label: 'Flight path', from: () => A.onPlane(-0.5, 1.2, 0), dir: () => A.pathDir(), len: () => 6, w: 0.05 }); A.rod('hor', { color: C.hor, a: () => V(-9, 0, 0), b: () => V(8, 0, 0), dashed: true, w: 0.03, label: 'Horizon', at: () => V(-8, 0.4, 0) }); },
-          done: (A, st) => st.seen.a && st.seen.b },
-        watch: 'Fly approach A, then approach B. Watch the airplane’s nose and its flight path arrow, then compare the two paths on the card.',
+        onTry(A, st) {
+          A.compare({ a: { flaps: 0, pitch: 3.5, path: -3.5 }, b: { flaps: 30, pitch: -2.5, path: -6.5 }, labels: ['A: flaps 0°', 'B: flaps 30°'] });
+          A.arrow('path', { color: C.path, label: 'Flight path', from: () => A.onPlane(-0.5, 1.2, 0), dir: () => A.pathDir(), len: () => 6, w: 0.06 });
+          A.rod('hor', { color: C.hor, a: () => V(-9, 0, 0), b: () => V(9, 0, 0), dashed: true, w: 0.03, label: 'Horizon', at: () => V(-8, 0.45, 0) });
+        },
+        control: { kind: 'steps', labels: ['Draw both paths to the runway'], run(A, st) { st.seen = { a: true, b: true }; A.emph('path', 2.4); }, done: (A, st) => st.seen.a && st.seen.b },
+        watch: 'Both approaches fly side by side, seen from the same angle. Compare the nose attitudes and the flight path arrows, then draw both paths on the card.',
         why: '<p>With full flaps at the same 65 knots and power, B came down a steeper path, and its nose sat lower: the extra lift lets the wing fly at a smaller angle of attack. The FAA lists four benefits of flaps on approach: more lift (lower approach and landing speeds), more drag (a steeper descent angle), better forward visibility from the lower pitch attitude, and a shorter landing roll.</p><p>The 172S POH gives normal approach speeds of 65–75 KIAS with flaps up and 60–70 KIAS with flaps down.</p>',
         remember: 'Same speed and power, more flap → steeper path and a lower nose.',
         src: [s('AFH9', 'Use of Flaps'), s('AFH9', 'Round Out (Flare)'), s('POH', 'Section 4, Airspeeds for Normal Operation')],
@@ -492,7 +532,7 @@ export const LESSONS = [
     steps: [
       {
         id: 'ground-height', title: 'Fly lower: what happens to induced drag?', view: 'runway', env: 'runway', cond: ['Same airspeed (60 knots) and angle of attack at every height', 'Vortices drawn as an illustration'], liveInset: true,
-        setup(A, st) { A.env('runway'); st.h = 40; st.low = false; A.set({ ias: 60, pitch: 5, path: 0, wheels: 40 * 0.3048 });
+        setup(A, st) { A.env('runway'); groundRuler(A); st.h = 40; st.low = false; A.set({ ias: 60, pitch: 5, path: 0, wheels: 40 * 0.3048 });
           A.vortex({ tips: () => A.tipsCessna(), back: 60, sink: 0, radius: 0.9, spin: 5, speed: 0.35, size: 0.35 });
           A.tick((dt, m) => { m.wheels += (st.h * 0.3048 - m.wheels) * Math.min(1, dt * 4); const hb = (m.wheels / 0.3048 + WING_FT) / SPAN_FT, red = geReduction(hb); m.ge = red; m.hb = hb; if (st.h <= 4) st.low = true;
             const v = A.sim; if (A.sim) { const cfg = { tips: () => A.tipsCessna(), back: 60, sink: 0, radius: 0.9 * (1 - red / 70), spin: 5, speed: 0.35, size: 0.35, opacity: 0.85 * (1 - red / 80) }; A.vortex(cfg); } }); },
@@ -508,7 +548,7 @@ export const LESSONS = [
       },
       {
         id: 'ground-takeoff', title: 'Lifting off is not the same as climbing', view: 'runway', env: 'runway', cond: ['Full power', 'Lift-off speed below the normal climb speed (illustration)', 'Time sped up'],
-        setup(A, st) { A.env('runway'); st.run = null; st.seen = 0; A.set({ ias: 52, thr: 1, pitch: 6, path: 0, wheels: 0.9 });
+        setup(A, st) { A.env('runway'); groundRuler(A); st.run = null; st.seen = 0; A.set({ ias: 52, thr: 1, pitch: 6, path: 0, wheels: 0.9 });
           A.vortex({ tips: () => A.tipsCessna(), back: 60, sink: 0, radius: 0.5, spin: 5, speed: 0.35, size: 0.35, opacity: 0.5 });
           A.tick((dt, m) => {
             const r = st.run; if (!r) return; r.t += dt; const t = r.t;
@@ -553,11 +593,12 @@ export const LESSONS = [
       {
         id: 'wake-wind', title: 'Wind moves the wake', view: 'wakeRear', env: 'wake', cond: ['Near the ground after the airliner landed', 'Each vortex moves outward at about 2–3 knots over the ground (AIM)', 'Seen from above'], liveInset: true,
         setup(A, st) { A.env('wake'); st.wind = 0; st.moved = false; wakeScene(A, st, { climb: 0, y: 6, reveal: () => true, drift: () => st.wind });
+          A.arrow('wind', { color: '#3A444B', label: 'Wind', sub: () => (st.wind ? st.wind + ' kt from the right' : 'calm'), from: () => V(96, 9, 44), dir: () => V(0, 0, -1), len: () => st.wind * 1.7, w: 0.35 });
           A.set({ ias: 95, pitch: 3, path: 0 }); },
         inset: (A, st) => ({ svg: wakeTop({ wind: -st.wind, secs: 60 }), cap: 'Where each vortex is over the next minute.' }),
         predict: { q: 'After an airliner lands, a light crosswind of about 3 knots blows from the right. Which vortex can stay over the runway?', choices: ['The one on the upwind (right) side', 'The one on the downwind (left) side', 'Neither: any wind blows both away'], answer: 0,
           why: ['Right. The right vortex moves outward to the right at about the same speed as the wind pushes it left, so it can sit over the runway.', 'The wind adds to the left one’s outward drift and carries it away faster.', 'A light crosswind can hold the upwind vortex in place. A stronger wind would move both.'] },
-        control: { kind: 'slider', label: 'Crosswind from the right', min: 0, max: 10, step: 0.5, value: 0, fmt: (v) => v + ' kt', ends: ['Calm', '10 kt'], input(A, st, v) { st.wind = v; st.moved = st.moved || (v >= 2 && v <= 4); }, done: (A, st) => st.moved },
+        control: { kind: 'slider', label: 'Crosswind from the right', min: 0, max: 10, step: 0.5, value: 0, fmt: (v) => v + ' kt', ends: ['Calm', '10 kt'], input(A, st, v) { st.wind = v; A.wind(Math.PI / 2, v); st.moved = st.moved || (v >= 2 && v <= 4); }, done: (A, st) => st.moved },
         watch: 'Set a light crosswind of 2 to 4 knots and see which vortex stays over the runway.',
         why: '<p>Near the ground, each vortex spreads outward at about 2 to 3 knots. A crosswind slows the upwind vortex and speeds up the downwind one, so a light crosswind of about 1 to 5 knots can leave the upwind vortex in the touchdown zone. The AIM also warns that a light quartering tailwind can move vortices forward into the touchdown zone, and calls for maximum caution then.</p>',
         remember: 'Light crosswind: the upwind vortex can linger on the runway. Light quartering tailwind: maximum caution.',
@@ -590,15 +631,15 @@ function dragScene(A, st) {
 }
 function setDragSpeed(A, st, v) { v = clamp(Math.round(v), 50, 130); A.set({ ias: v, pitch: aoaLevel(v), path: 0, aoa: aoaLevel(v), thr: clamp(0.3 + (Dn(v) - 1) * 0.5, 0.2, 1) }); if (st.vcfg) A.vortex(st.vcfg()); st.ctlValue = v; }
 function dragGauges(m) { return [{ l: 'Airspeed', v: r0(m.ias), u: 'kt' }, { l: 'Parasite', v: DRAG.par(m.ias).toFixed(2) }, { l: 'Induced', v: DRAG.ind(m.ias).toFixed(2) }, { l: 'Total', v: Dn(m.ias).toFixed(2) }]; }
-function turnScene(A, st, liftN) {
+function turnScene(A, st, liftN, parts = () => true) {
   A.arrow('lift', { color: C.lift, label: 'Lift', from: () => A.onPlane(2.9, 2.4, 0), dir: () => A.axes().up.clone(), len: () => 3.0 * liftN(), w: 0.07 });
-  A.arrow('vert', { color: C.lift, label: 'Vertical part', from: () => A.onPlane(2.9, 2.4, 0), dir: () => V(0, 1, 0), len: () => 3.0 * liftN() * Math.cos(A.sim.bank * D2R), w: 0.04, dx: -60 });
-  A.arrow('horiz', { color: C.thrust, label: 'Horizontal part', from: () => A.onPlane(2.9, 2.4, 0), dir: () => { const u = A.axes().up.clone(); u.y = 0; return u.lengthSq() < 1e-6 ? V(0, 0, 1) : u.normalize(); }, len: () => 3.0 * liftN() * Math.sin(Math.abs(A.sim.bank) * D2R), w: 0.04, dy: 16 });
+  A.arrow('vert', { color: C.lift, label: 'Vertical part', from: () => A.onPlane(2.9, 2.4, 0), dir: () => V(0, 1, 0), len: () => (parts() ? 3.0 * liftN() * Math.cos(A.sim.bank * D2R) : 0), w: 0.045, dx: -60 });
+  A.arrow('horiz', { color: C.thrust, label: 'Horizontal part', from: () => A.onPlane(2.9, 2.4, 0), dir: () => { const u = A.axes().up.clone(); u.y = 0; return u.lengthSq() < 1e-6 ? V(0, 0, 1) : u.normalize(); }, len: () => (parts() ? 3.0 * liftN() * Math.sin(Math.abs(A.sim.bank) * D2R) : 0), w: 0.045, dy: 16 });
   A.arrow('weight', { color: C.weight, label: 'Weight', from: () => A.onPlane(2.75, 0.75, 0), dir: () => V(0, -1, 0), len: () => 3.0, w: 0.07 });
 }
 // the airliner ahead with its flight path and vortices. climb: its path angle (deg); y: its height above us (m)
 function wakeScene(A, st, { climb = 0, y = 10, reveal = () => true, drift = () => 0 }) {
-  const jet = A.jet, X = 150; A.sim.extra.jetY = y;
+  const jet = A.jet, X = 150; A.sim.extra.jetY = y; A.place(climb > 0 ? 'departure' : climb < 0 ? 'final' : 'landed');
   jet.position.set(X, y, 0); jet.rotation.set(0, 0, climb * D2R);
   const tips = () => { jet.updateMatrixWorld(); return jet.userData.tips.map((p) => p.clone().applyMatrix4(jet.matrixWorld)); };
   const g = Math.tan(climb * D2R);
@@ -610,6 +651,7 @@ function wakeScene(A, st, { climb = 0, y = 10, reveal = () => true, drift = () =
     if (m.extra.cessY != null) { A.P.craft.position.y += (m.extra.cessY - A.P.craft.position.y) * Math.min(1, dt * 3); A.P.craft.position.x = -40; }
   });
   A.label('jet', { text: 'Larger airplane', color: '#3A444B', at: () => V(X + 4, y + 8, 0) });
+  A.label('you', { text: 'You', color: '#1F5FA8', at: () => (A.viewName === 'wakeSide' ? A.P.craft.position.clone().add(V(0, 9, 0)) : null) });
   A.label('vort', { text: 'Its wake (illustration)', color: '#0E7C86', at: () => (reveal() ? V(X - 200, y - 200 * g - 22, 0) : null) });
 }
 
@@ -640,4 +682,4 @@ export const CONCEPTS = {
   'wake-wind': { title: 'Wind and wake turbulence', step: 'wake-wind' },
   'wake-avoid': { title: 'Avoiding wake turbulence', step: 'wake-avoid' },
 };
-export { liftDir, wingLines, axisRod, wakeScene, turnScene, dragScene, setDragSpeed };
+export { liftDir, wingLines, axisRod, wakeScene, turnScene, dragScene, setDragSpeed, pairScene, groundRuler };

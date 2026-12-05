@@ -27,7 +27,7 @@ window.AACourse = (() => {
     { id: 'becoming', title: 'Becoming a private pilot', about: 'What the certificate lets you do, and the path from first lesson to checkride.', built: true },
     { id: 'basics', title: 'Airplane basics', about: 'The parts of the airplane and what each control moves.', built: true },
     { id: 'flight', title: 'How airplanes fly', about: 'The four forces, the controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.', built: true },
-    { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.' },
+    { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.', built: true },
     { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.' },
     { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
     { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
@@ -60,7 +60,7 @@ window.AACourse = (() => {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : isDev() ? 'Not built yet' : 'Later';
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.id === 'becoming' && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -166,6 +166,43 @@ window.AACourse = (() => {
         </ul>
       </section>
       ${sectionNav('flight')}
+    </div>`;
+  }
+  // ---------- SECTION 4: Aircraft systems and manuals, in the parked Cessna's cockpit (systems/) ----------
+  function systemsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-systems-v1')) || {}; } catch { return {}; } }
+  const SYSTEMS_LESSONS = 10; // the final challenge is not counted as a lesson
+  const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
+  function systemsStatus() { const f = systemsProgress(), d = systemsDone(f); return f.best ? `Best test ${f.best.right} of ${f.best.of}` : d ? `${d} of ${SYSTEMS_LESSONS} lessons done` : 'Study and test'; }
+  function renderSystems($main) {
+    const f = systemsProgress(), d = systemsDone(f);
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('systems')}</div><h1>Aircraft systems and manuals</h1></header>
+      <section class="cockpit-card" aria-labelledby="sy-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sy-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#sy-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/>
+          <g transform="translate(150 70) scale(3.0)">${planeSVG(0, 0, 1)}</g>
+          <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M250 152 C 300 170, 360 170, 420 150" stroke="#D9480F"/><path d="M262 172 C 320 190, 380 192, 440 176" stroke="#C98A00" stroke-dasharray="1 0"/><path d="M276 132 C 330 120, 400 118, 470 130" stroke="#1D5FA8" stroke-dasharray="9 6"/></g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="sy-h">Switch it on, follow it behind the panel, check it in the handbook</h2>
+          <p>Ten lessons in the pilot’s seat of the parked Cessna 172S: electrical power, the engine, fuel, starting and ignition, oil and cooling, the pitot-static instruments, the gyro instruments and avionics, flaps, trim and brakes, cabin heat and carbon monoxide, and how to use the manuals; then a final challenge on a frozen panel. You work the real controls, watch what responds, trace the path on a diagram, and look it up in the handbook drawer.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="systems/" id="start-systems">Open Aircraft Systems and Manuals</a><small>Study takes each system in six moments: find it, its job, normal, one change, the evidence, a fresh case. Test gives you new situations, shuffled, and hides the answer until you commit.</small></div>
+          </div>
+          <p class="ck-count" id="sy-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have done ${d} of ${SYSTEMS_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="sy-src-h">
+        <h2 id="sy-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task G (operation of systems), with engine starting (PA.II.C) and carbon monoxide (PA.I.H).</li>
+          <li><b>This airplane</b> is the round-gauge Cessna 172S: Lycoming IO-360-L2A, 180 hp, fixed-pitch propeller, fuel injection, two vacuum pumps. Limits, checklists and markings are from the Cessna Model 172S Information Manual, revision 5 (2004), and the round-gauge Section 7 pages filed in an NTSB public docket. Where a system page could only be read in the later G1000 version, the lesson says so.</li>
+          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 7, 8 and 9) and the <i>Aeronautical Information Manual</i> 8-1-4 on carbon monoxide. Every passage in the handbook drawer names its document and page.</li>
+          <li><b>The diagrams are simplified</b> and say so. The electrical card shows one bus; the real airplane has more buses and breakers. Three knobs missing from the 3D model (cabin heat, cabin air, alternate static) were added at their handbook positions.</li>
+        </ul>
+      </section>
+      ${sectionNav('systems')}
     </div>`;
   }
   // previous and next section, always in today's order
@@ -434,6 +471,7 @@ window.AACourse = (() => {
     if (sec.id === 'judgment') return renderSection2($main);
     if (sec.id === 'basics') return renderSection3($main);
     if (sec.id === 'flight') { renderFlight($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'systems') { renderSystems($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
       return;

@@ -219,5 +219,9 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
   // every name a part can be picked by (for checks)
   const allParts = () => { const s = new Set(); for (const mesh of merged.children) for (const pt of mesh.userData.parts || []) s.add(pt.name); root.traverse((o) => { if (o.isMesh) s.add(o.userData.part); }); return s; };
 
-  return { group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, partAt, addProxy, partBox, partShapes, dropShapes, allParts, wake: () => { dirty = true; } };
+  // a page can drive a part from its own state instead of the rig's expression (Section 4 drives the gauges and the
+  // two halves of the master switch from its systems model): list = [{ path: 'rotation_euler' | 'location', i, f(p) }]
+  function override(name, list) { const d = driven.find((x) => x.node.name === name); if (!d) return false; d.fns = list.map((o) => ({ path: o.path || 'rotation_euler', i: o.i, f: o.f })); dirty = true; return true; }
+  const driverOf = (name) => driven.find((x) => x.node.name === name)?.fns.map((f) => ({ path: f.path, i: f.i, f: f.f })) || null;
+  return { override, driverOf, group, root, byName, P, T, meta, set, step, eng, rigError, partCount: driven.length, merged, partAt, addProxy, partBox, partShapes, dropShapes, allParts, wake: () => { dirty = true; } };
 }

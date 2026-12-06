@@ -26,7 +26,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     ok(/Section 4/.test(await p.textContent('.crumbs')), 'Section 4 page is numbered 4');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/3', 'Section 4 “Previous” goes to Section 3');
     const nx = await p.textContent('.sec-nav-next');
-    ok(/Section 5/.test(nx) && /Weight, balance/.test(nx) && /Coming later/.test(nx), `Section 4 “Next” names Section 5 (not built yet): “${nx.replace(/\s+/g, ' ')}”`);
+    ok(/Section 5/.test(nx) && /Weight, balance/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === '#/course/5', `Section 4 “Next” opens Section 5, now built: “${nx.replace(/\s+/g, ' ')}”`);
     await shot(p, 'course');
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForTimeout(500);
     ok((await p.getAttribute('.sec-nav-next', 'href')) === '#/course/4', 'Section 3 “Next” now opens Section 4');

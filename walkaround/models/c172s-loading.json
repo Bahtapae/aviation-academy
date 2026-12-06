@@ -1,0 +1,837 @@
+{
+ "file": "c172s-loading.glb",
+ "made": "2026-12-05",
+ "blend": "Cessna172S_Stage5_Loading.blend",
+ "loads_with": "c172s.glb (the airplane). This file holds only the Section 5 loading layer.",
+ "frames": {
+  "blender": "+X pilot left, +Y aft, +Z up, metres, ground at 0",
+  "gltf": "x = Blender x, y = Blender z, z = -Blender y",
+  "station_in": "station = (Blender y - 1.552) / 0.0254 = (-gltf z - 1.552) / 0.0254",
+  "datum_blender_y": 1.552
+ },
+ "rule": "Weight and balance arms come from the published loading data (Stage 2), never from these node positions. model_station_in is where the model puts the load, for drawing only.",
+ "rig_for_seated_people": {
+  "seat_pilot": 1,
+  "seat_copilot": 1,
+  "why": "front seats full aft so the knees clear the control wheel"
+ },
+ "parenting": "Each anchor has attach_to. On the page: parent it to that node of c172s.glb and set local_position and local_quaternion (do not keep the exported world position: the seats slide). Loads stay children of their anchor; move a load by re-parenting it with an identity local transform.",
+ "anchors": [
+  {
+   "node": "WB_Datum",
+   "id": "datum",
+   "group": "datum",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    0.8,
+    -1.552
+   ],
+   "local_quaternion": [
+    -0.707107,
+    -0.0,
+    0.0,
+    0.707107
+   ],
+   "world_position_export": [
+    0.0,
+    0.8,
+    -1.552
+   ],
+   "model_station_in": 0.0,
+   "published_arm_in": null,
+   "arm_status": null,
+   "source": "Lower portion of front face of firewall (172S Information Manual, Section 2)",
+   "note": "Station 0. Every arm is measured aft of this vertical plane.",
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Ramp_Spot_1",
+   "id": "ramp_1",
+   "group": "ramp",
+   "attach_to": "C172S",
+   "local_position": [
+    1.3,
+    0.005,
+    -4.092
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    1.3,
+    0.005,
+    -4.092
+   ],
+   "model_station_in": 100.0,
+   "published_arm_in": null,
+   "arm_status": null,
+   "source": null,
+   "note": "Not a loading station: a place on the ramp for a bag that is not loaded yet.",
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Ramp_Spot_2",
+   "id": "ramp_2",
+   "group": "ramp",
+   "attach_to": "C172S",
+   "local_position": [
+    1.3,
+    0.005,
+    -4.727
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    1.3,
+    0.005,
+    -4.727
+   ],
+   "model_station_in": 125.0,
+   "published_arm_in": null,
+   "arm_status": null,
+   "source": null,
+   "note": "Not a loading station: a place on the ramp for a bag that is not loaded yet.",
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Ramp_Spot_3",
+   "id": "ramp_3",
+   "group": "ramp",
+   "attach_to": "C172S",
+   "local_position": [
+    1.3,
+    0.005,
+    -5.362
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    1.3,
+    0.005,
+    -5.362
+   ],
+   "model_station_in": 150.0,
+   "published_arm_in": null,
+   "arm_status": null,
+   "source": null,
+   "note": "Not a loading station: a place on the ramp for a bag that is not loaded yet.",
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Slot_Baggage_2_Aft",
+   "id": "baggage_2_slot_aft",
+   "group": "baggage_2",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    0.9939,
+    -4.8794
+   ],
+   "local_quaternion": [
+    0.042646,
+    0.0,
+    -0.0,
+    0.99909
+   ],
+   "world_position_export": [
+    0.0,
+    0.9939,
+    -4.8794
+   ],
+   "model_station_in": 131.0,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Baggage Area 2, station 108 to 142, 50 lb max; areas 1 and 2 together 120 lb max (172S Section 6, p. 6-12)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Slot_Baggage_2_Fwd",
+   "id": "baggage_2_slot_fwd",
+   "group": "baggage_2",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    0.95876,
+    -4.4984
+   ],
+   "local_quaternion": [
+    0.049322,
+    0.0,
+    -0.0,
+    0.998783
+   ],
+   "world_position_export": [
+    0.0,
+    0.95876,
+    -4.4984
+   ],
+   "model_station_in": 116.0,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Baggage Area 2, station 108 to 142, 50 lb max; areas 1 and 2 together 120 lb max (172S Section 6, p. 6-12)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Baggage_1",
+   "id": "baggage_1",
+   "group": "baggage_1",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    0.90724,
+    -4.0158
+   ],
+   "local_quaternion": [
+    0.06006,
+    0.0,
+    -0.0,
+    0.998195
+   ],
+   "world_position_export": [
+    0.0,
+    0.90724,
+    -4.0158
+   ],
+   "model_station_in": 97.0,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Baggage Area 1, station 82 to 108, 120 lb max (172S Section 6, p. 6-12)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Baggage_2",
+   "id": "baggage_2",
+   "group": "baggage_2",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    0.97582,
+    -4.6762
+   ],
+   "local_quaternion": [
+    0.046238,
+    0.0,
+    -0.0,
+    0.99893
+   ],
+   "world_position_export": [
+    0.0,
+    0.97582,
+    -4.6762
+   ],
+   "model_station_in": 123.0,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Baggage Area 2, station 108 to 142, 50 lb max; areas 1 and 2 together 120 lb max (172S Section 6, p. 6-12)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Front_Passenger",
+   "id": "front_passenger",
+   "group": "front_seats",
+   "attach_to": "Seat_Copilot",
+   "local_position": [
+    0.0,
+    0.25,
+    -0.13246
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    -0.258,
+    1.05,
+    -2.69246
+   ],
+   "model_station_in": 44.9,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Pilot and front passenger, station 34 to 46 (172S Section 6, Figure 6-5 sample loading)",
+   "note": null,
+   "pose_requires": {
+    "seat_copilot": 1
+   }
+  },
+  {
+   "node": "WB_Station_Fuel",
+   "id": "fuel",
+   "group": "fuel",
+   "attach_to": "C172S",
+   "local_position": [
+    0.0,
+    2.07,
+    -2.7712
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    0.0,
+    2.07,
+    -2.7712
+   ],
+   "model_station_in": 48.0,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "56 gal total, 53 gal usable (172S Information Manual, Section 1)",
+   "note": "Both tanks together: the single fuel line of the loading worksheet.",
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Fuel_L",
+   "id": "fuel_left",
+   "group": "fuel",
+   "attach_to": "C172S",
+   "local_position": [
+    1.15029,
+    2.0737,
+    -2.77667
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    1.15029,
+    2.0737,
+    -2.77667
+   ],
+   "model_station_in": 48.2,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "56 gal total, 53 gal usable, 26.5 gal usable per tank (172S Information Manual, Section 1)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Fuel_R",
+   "id": "fuel_right",
+   "group": "fuel",
+   "attach_to": "C172S",
+   "local_position": [
+    -1.15029,
+    2.0737,
+    -2.77668
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    -1.15029,
+    2.0737,
+    -2.77668
+   ],
+   "model_station_in": 48.2,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "56 gal total, 53 gal usable, 26.5 gal usable per tank (172S Information Manual, Section 1)",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Pilot",
+   "id": "pilot",
+   "group": "front_seats",
+   "attach_to": "Seat_Pilot",
+   "local_position": [
+    -0.0,
+    0.25,
+    -0.13246
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    0.258,
+    1.05,
+    -2.69246
+   ],
+   "model_station_in": 44.9,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Pilot and front passenger, station 34 to 46 (172S Section 6, Figure 6-5 sample loading)",
+   "note": null,
+   "pose_requires": {
+    "seat_pilot": 1
+   }
+  },
+  {
+   "node": "WB_Station_Rear_Left",
+   "id": "rear_left",
+   "group": "rear_seats",
+   "attach_to": "C172S",
+   "local_position": [
+    0.215,
+    1.04,
+    -3.50272
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    0.215,
+    1.04,
+    -3.50272
+   ],
+   "model_station_in": 76.8,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Rear seats: arm to be read from the Loading Arrangements figure in Stage 2",
+   "note": null,
+   "pose_requires": null
+  },
+  {
+   "node": "WB_Station_Rear_Right",
+   "id": "rear_right",
+   "group": "rear_seats",
+   "attach_to": "C172S",
+   "local_position": [
+    -0.215,
+    1.04,
+    -3.50272
+   ],
+   "local_quaternion": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "world_position_export": [
+    -0.215,
+    1.04,
+    -3.50272
+   ],
+   "model_station_in": 76.8,
+   "published_arm_in": null,
+   "arm_status": "verify in Stage 2",
+   "source": "Rear seats: arm to be read from the Loading Arrangements figure in Stage 2",
+   "note": null,
+   "pose_requires": null
+  }
+ ],
+ "fuel": [
+  {
+   "node": "WB_Fuel_Tank_L",
+   "type": "MESH",
+   "id": "fuel_tank_left",
+   "world_position": [
+    1.15029,
+    2.0737,
+    -2.77667
+   ],
+   "model_station_in": null,
+   "arm_status": null,
+   "note": "Teaching volume inside the wing, sized to one 28 gal tank (26.5 gal usable) and centred near the fuel station; the real tank outline is not modelled from Cessna drawings."
+  },
+  {
+   "node": "WB_Fuel_Tank_R",
+   "type": "MESH",
+   "id": "fuel_tank_right",
+   "world_position": [
+    -1.15029,
+    2.0737,
+    -2.77668
+   ],
+   "model_station_in": null,
+   "arm_status": null,
+   "note": "Teaching volume inside the wing, sized to one 28 gal tank (26.5 gal usable) and centred near the fuel station; the real tank outline is not modelled from Cessna drawings."
+  }
+ ],
+ "loads": [
+  {
+   "node": "WB_Load_Bag_Backpack",
+   "kind": "bag",
+   "id": "bag_backpack",
+   "default_anchor": "WB_Ramp_Spot_3",
+   "fits": [
+    "WB_Station_Baggage_1",
+    "WB_Station_Baggage_2",
+    "WB_Slot_Baggage_2_Fwd",
+    "WB_Slot_Baggage_2_Aft",
+    "WB_Ramp_Spot_1",
+    "WB_Ramp_Spot_2",
+    "WB_Ramp_Spot_3"
+   ],
+   "size_cm": "36 x 26 x 22",
+   "weight_lb": null,
+   "note": "Weight comes from the scenario, not from the model.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Bag_Carryon",
+   "kind": "bag",
+   "id": "bag_carryon",
+   "default_anchor": "WB_Ramp_Spot_2",
+   "fits": [
+    "WB_Station_Baggage_1",
+    "WB_Station_Baggage_2",
+    "WB_Ramp_Spot_1",
+    "WB_Ramp_Spot_2",
+    "WB_Ramp_Spot_3"
+   ],
+   "size_cm": "50 x 34 x 20",
+   "weight_lb": null,
+   "note": "Weight comes from the scenario, not from the model.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Bag_Duffel",
+   "kind": "bag",
+   "id": "bag_duffel",
+   "default_anchor": "WB_Ramp_Spot_1",
+   "fits": [
+    "WB_Station_Baggage_1",
+    "WB_Station_Baggage_2",
+    "WB_Ramp_Spot_1",
+    "WB_Ramp_Spot_2",
+    "WB_Ramp_Spot_3"
+   ],
+   "size_cm": "48 x 27 x 25",
+   "weight_lb": null,
+   "note": "Weight comes from the scenario, not from the model.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Front_Passenger",
+   "kind": "person",
+   "id": "front_passenger",
+   "default_anchor": "WB_Station_Front_Passenger",
+   "fits": [
+    "WB_Station_Front_Passenger"
+   ],
+   "size_cm": null,
+   "weight_lb": null,
+   "note": "Mannequin sized to fit this model cabin (about 5 ft 6 in); its weight comes from the scenario, never from its size.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Pilot",
+   "kind": "person",
+   "id": "pilot",
+   "default_anchor": "WB_Station_Pilot",
+   "fits": [
+    "WB_Station_Pilot"
+   ],
+   "size_cm": null,
+   "weight_lb": null,
+   "note": "Mannequin sized to fit this model cabin (about 5 ft 6 in); its weight comes from the scenario, never from its size.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Rear_Passenger_L",
+   "kind": "person",
+   "id": "rear_passenger_l",
+   "default_anchor": "WB_Station_Rear_Left",
+   "fits": [
+    "WB_Station_Rear_Left"
+   ],
+   "size_cm": null,
+   "weight_lb": null,
+   "note": "Mannequin sized to fit this model cabin (about 5 ft 6 in); its weight comes from the scenario, never from its size.",
+   "children": []
+  },
+  {
+   "node": "WB_Load_Rear_Passenger_R",
+   "kind": "person",
+   "id": "rear_passenger_r",
+   "default_anchor": "WB_Station_Rear_Right",
+   "fits": [
+    "WB_Station_Rear_Right"
+   ],
+   "size_cm": null,
+   "weight_lb": null,
+   "note": "Mannequin sized to fit this model cabin (about 5 ft 6 in); its weight comes from the scenario, never from its size.",
+   "children": []
+  }
+ ],
+ "zones": [
+  {
+   "node": "WB_Boundary_Station_108",
+   "group": "baggage_2",
+   "attach_to": null,
+   "note": "Station 108: Baggage Area 2 starts here (baggage door latch line on the placard).",
+   "local_matrix_identity": false
+  },
+  {
+   "node": "WB_Zone_Baggage_1_Floor",
+   "group": "baggage_1",
+   "attach_to": null,
+   "note": null,
+   "local_matrix_identity": false
+  },
+  {
+   "node": "WB_Zone_Baggage_1_Wall",
+   "group": "baggage_1",
+   "attach_to": "Cabin_Liner_R",
+   "note": null,
+   "local_matrix_identity": false
+  },
+  {
+   "node": "WB_Zone_Baggage_2_Floor",
+   "group": "baggage_2",
+   "attach_to": null,
+   "note": null,
+   "local_matrix_identity": false
+  },
+  {
+   "node": "WB_Zone_Baggage_2_Wall",
+   "group": "baggage_2",
+   "attach_to": "Cabin_Liner_R",
+   "note": null,
+   "local_matrix_identity": false
+  },
+  {
+   "node": "WB_Zone_Front_Passenger_Seat",
+   "group": "front_seats",
+   "attach_to": "Seat_Copilot",
+   "note": null,
+   "local_matrix_identity": true
+  },
+  {
+   "node": "WB_Zone_Front_Passenger_Seat_Back",
+   "group": "front_seats",
+   "attach_to": "Seat_Copilot_Back",
+   "note": null,
+   "local_matrix_identity": true
+  },
+  {
+   "node": "WB_Zone_Pilot_Seat",
+   "group": "front_seats",
+   "attach_to": "Seat_Pilot",
+   "note": null,
+   "local_matrix_identity": true
+  },
+  {
+   "node": "WB_Zone_Pilot_Seat_Back",
+   "group": "front_seats",
+   "attach_to": "Seat_Pilot_Back",
+   "note": null,
+   "local_matrix_identity": true
+  },
+  {
+   "node": "WB_Zone_Rear_Seat",
+   "group": "rear_seats",
+   "attach_to": "Seat_Rear_Bench",
+   "note": null,
+   "local_matrix_identity": true
+  },
+  {
+   "node": "WB_Zone_Rear_Seat_Back",
+   "group": "rear_seats",
+   "attach_to": "Seat_Rear_Bench_Back",
+   "note": null,
+   "local_matrix_identity": true
+  }
+ ],
+ "cutaway": {
+  "show_nodes": [
+   {
+    "node": "WB_Cut_Cabin_Liner_L",
+    "replaces": "Cabin_Liner_L"
+   },
+   {
+    "node": "WB_Cut_Fuselage",
+    "replaces": "Fuselage"
+   },
+   {
+    "node": "WB_Cut_Livery_Pinstripe_L_on_Fuselage",
+    "replaces": "Livery_Pinstripe_L_on_Fuselage"
+   },
+   {
+    "node": "WB_Cut_Livery_Stripe_Blue_L_on_Fuselage",
+    "replaces": "Livery_Stripe_Blue_L_on_Fuselage"
+   },
+   {
+    "node": "WB_Cut_Livery_Stripe_Navy_L_on_Fuselage",
+    "replaces": "Livery_Stripe_Navy_L_on_Fuselage"
+   }
+  ],
+  "hide_nodes": [
+   "Aileron_Bellcrank_L",
+   "Aileron_Cable_L_A",
+   "Aileron_Cable_L_B",
+   "Aileron_L",
+   "Aileron_Push_Rod_L",
+   "Baggage_Door",
+   "Baggage_Door_Handle",
+   "Baggage_Door_Trim",
+   "Cabin_Air_Inlet_L",
+   "Cabin_Liner_L",
+   "Cabin_Window_L",
+   "Door_Armrest_L",
+   "Door_Handle_Inner_L",
+   "Door_Handle_Outer_L",
+   "Door_L",
+   "Door_Trim_L",
+   "Door_Window_L",
+   "Flap_L",
+   "Flap_Push_Rod_L",
+   "Fuel_Cap_L",
+   "Fuel_Quick_Drain_L_1",
+   "Fuel_Quick_Drain_L_2",
+   "Fuel_Quick_Drain_L_3",
+   "Fuel_Vent",
+   "Fuselage",
+   "Landing_Light_Lens",
+   "Livery_Name_L_on_Fuselage",
+   "Livery_Pinstripe_L_on_Baggage_Door",
+   "Livery_Pinstripe_L_on_Door_L",
+   "Livery_Pinstripe_L_on_Fuselage",
+   "Livery_Stripe_Blue_L_on_Baggage_Door",
+   "Livery_Stripe_Blue_L_on_Door_L",
+   "Livery_Stripe_Blue_L_on_Fuselage",
+   "Livery_Stripe_Navy_L_on_Baggage_Door",
+   "Livery_Stripe_Navy_L_on_Door_L",
+   "Livery_Stripe_Navy_L_on_Fuselage",
+   "Nav_Light_L",
+   "Pitot_Line",
+   "Pitot_Tube",
+   "Placard_Baggage",
+   "Placard_Fuel_L",
+   "Placard_No_Step_Flap_L",
+   "Placard_Static_Port",
+   "Stall_Warning_Inlet",
+   "Static_Port",
+   "Strobe_Light_L",
+   "Wing_L",
+   "Wing_Strut_L",
+   "Wing_Tiedown_Ring_L"
+  ],
+  "hide_nodes_only_in_published_model": [
+   "Door_Seal_L",
+   "Baggage_Door_Seal",
+   "Hinge_Hardware_on_Door_L",
+   "Rivets_and_Seams_on_Door_L",
+   "Screws_and_Plates_on_Door_L",
+   "Hinge_Hardware_on_Baggage_Door",
+   "Rivets_and_Seams_on_Baggage_Door",
+   "Screws_and_Plates_on_Baggage_Door",
+   "Rivets_and_Seams_on_Fuselage",
+   "Screws_and_Plates_on_Fuselage",
+   "Hinge_Hardware_on_Fuselage",
+   "Rivets_and_Seams_on_Wing_L",
+   "Screws_and_Plates_on_Wing_L",
+   "Hinge_Hardware_on_Wing_L",
+   "Rivets_and_Seams_on_Aileron_L",
+   "Rivets_and_Seams_on_Flap_L"
+  ]
+ },
+ "views": [
+  {
+   "node": "WB_View_Exterior_Loading",
+   "type": "PERSP",
+   "position": [
+    3.3,
+    1.75,
+    -5.9
+   ],
+   "target": [
+    0.15,
+    1.12,
+    -3.25
+   ],
+   "fov_vertical_deg": 45.75,
+   "ortho_width_m": null,
+   "cutaway": false,
+   "show_fuel": true,
+   "rig_props": {
+    "door_L": 1,
+    "baggage_door": 1
+   },
+   "note": "Standing outside, aft of the left wing strut, at eye height: left door and baggage door open."
+  },
+  {
+   "node": "WB_View_Baggage",
+   "type": "PERSP",
+   "position": [
+    1.55,
+    1.72,
+    -3.95
+   ],
+   "target": [
+    -0.1,
+    0.98,
+    -4.5
+   ],
+   "fov_vertical_deg": 49.43,
+   "ortho_width_m": null,
+   "cutaway": true,
+   "show_fuel": false,
+   "rig_props": {},
+   "note": "Close look at the two baggage areas through the side cutaway: Area 1 (82 to 108), the station 108 line, Area 2 (108 to 142)."
+  },
+  {
+   "node": "WB_View_Cabin",
+   "type": "PERSP",
+   "position": [
+    2.35,
+    1.95,
+    -3.0
+   ],
+   "target": [
+    -0.1,
+    0.98,
+    -3.45
+   ],
+   "fov_vertical_deg": 49.43,
+   "ortho_width_m": null,
+   "cutaway": true,
+   "show_fuel": false,
+   "rig_props": {},
+   "note": "Looking down into the cabin through the side cutaway: front seats, rear seats, both baggage areas."
+  },
+  {
+   "node": "WB_View_Side_Cutaway",
+   "type": "ORTHO",
+   "position": [
+    9.0,
+    1.5,
+    -3.3
+   ],
+   "target": [
+    0.0,
+    1.5,
+    -3.3
+   ],
+   "fov_vertical_deg": null,
+   "ortho_width_m": 4.699999809265137,
+   "cutaway": true,
+   "show_fuel": true,
+   "rig_props": {},
+   "note": "Straight from the left, orthographic, so distances aft of the datum are true to scale. A tilt was tried and dropped: it shows the right wing as a big slab over the cabin."
+  }
+ ]
+}

@@ -28,7 +28,7 @@ window.AACourse = (() => {
     { id: 'basics', title: 'Airplane basics', about: 'The parts of the airplane and what each control moves.', built: true },
     { id: 'flight', title: 'How airplanes fly', about: 'The four forces, the controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.', built: true },
     { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.', built: true },
-    { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.' },
+    { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.', built: true },
     { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
     { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
     { id: 'airspace', title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
@@ -60,7 +60,7 @@ window.AACourse = (() => {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : isDev() ? 'Not built yet' : 'Later';
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.id === 'becoming' && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -203,6 +203,45 @@ window.AACourse = (() => {
         </ul>
       </section>
       ${sectionNav('systems')}
+    </div>`;
+  }
+  // ---------- SECTION 5: Weight, balance and performance, beside the parked Cessna (performance/) ----------
+  function performanceProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-performance-v1')) || {}; } catch { return {}; } }
+  const PERFORMANCE_STEPS = 53; // Study steps across the 8 skills (performance/ counts the same)
+  const performanceDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
+  const performanceBest = (f) => (f.best && f.best.full != null ? Math.round(f.best.full * 100) : null);
+  function performanceStatus() { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return b != null ? `Best test ${b}%` : d ? `${d} of ${PERFORMANCE_STEPS} steps done` : 'Study and test'; }
+  function renderPerformance($main) {
+    const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f);
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('performance')}</div><h1>Weight, balance, and performance</h1></header>
+      <section class="cockpit-card" aria-labelledby="wb-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#wb-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/>
+          <g transform="translate(40 70) scale(3.0)">${planeSVG(0, 0, 1)}</g>
+          <g transform="translate(430 40)"><rect width="180" height="150" rx="6" fill="#fff" opacity=".92"/><path d="M30 130 L30 70 L70 30 L150 30 L150 130 Z" fill="#E3EEF8" stroke="#1D5FA8" stroke-width="2"/><circle cx="160" cy="44" r="6" fill="#fff" stroke="#C92A2A" stroke-width="3"/><circle cx="138" cy="44" r="6" fill="#1D5FA8"/><path d="M152 44 H146" stroke="#1D5FA8" stroke-width="2.5" stroke-linecap="round"/></g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="wb-h">Load the airplane, check the balance, then check the runway</h2>
+          <p>Eight skills beside the parked Cessna 172S: datum, arm and moment; the loading worksheet and the CG envelope; moving a load without changing the weight; pressure and density altitude; takeoff and landing distance from the handbook tables; climb and cruise; and a complete departure decision. You load people, bags and fuel on the model or type exact values, and the worksheet, the envelope, the handbook table and the runway all follow the same numbers.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="performance/" id="start-performance">Open Weight, Balance and Performance</a><small>Study gives each skill a worked example, a guided attempt with clues and an attempt of your own with fresh values. Test has 50 scored questions, shuffled, with the computed points hidden until you answer.</small></div>
+          </div>
+          <p class="ck-count" id="wb-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${PERFORMANCE_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="wb-src-h">
+        <h2 id="wb-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task F (performance and limitations).</li>
+          <li><b>Limits</b> (maximum weight, CG range, seat and baggage limits, fuel) are from the FAA Type Certificate Data Sheet 3A12 and the Cessna Model 172S Information Manual. The handbook sample loading is from the 172S Section 6 pages filed in an NTSB public docket.</li>
+          <li><b>Not yet checked against a Cessna page:</b> the baggage-area arms (95 and 123 in, from flight-school worksheets) and the takeoff, landing and climb tables (a third-party transcription that matches the Information Manual’s summary figures). Every screen that uses them says so.</li>
+          <li><b>The empty weight</b> of the course airplane (1,705.0 lb at 40.00 in) is made up for practice. Always use your own airplane’s current weight and balance record and its own handbook.</li>
+          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 10 and 11), and the fuel rule from 14 CFR 91.151. The 50% runway margin is a course rule of thumb, not a regulation.</li>
+        </ul>
+      </section>
+      ${sectionNav('performance')}
     </div>`;
   }
   // previous and next section, always in today's order
@@ -472,6 +511,7 @@ window.AACourse = (() => {
     if (sec.id === 'basics') return renderSection3($main);
     if (sec.id === 'flight') { renderFlight($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'systems') { renderSystems($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'performance') { renderPerformance($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
       return;

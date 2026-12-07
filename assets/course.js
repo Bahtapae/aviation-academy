@@ -29,7 +29,7 @@ window.AACourse = (() => {
     { id: 'flight', title: 'How airplanes fly', about: 'The four forces, the controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.', built: true },
     { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.', built: true },
     { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.', built: true },
-    { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.' },
+    { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.', built: true },
     { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
     { id: 'airspace', title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
@@ -60,7 +60,7 @@ window.AACourse = (() => {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : isDev() ? 'Not built yet' : 'Later';
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       return `<li class="${open ? 'open' : 'later'}${s.id === 'becoming' && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
@@ -502,6 +502,49 @@ window.AACourse = (() => {
     { q: 'Quick check', short: 'Quick check' },
   ];
 
+  // ---------- SECTION 6: Weather and weather reports, from the seat of the Cessna (weather/) ----------
+  function weatherProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-weather-v1')) || {}; } catch { return {}; } }
+  const WEATHER_STEPS = 68; // Study steps across the 12 lessons (weather/ counts the same)
+  const weatherDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
+  const weatherBest = (f) => (f.best != null ? Math.round(f.best * 100) : null);
+  function weatherStatus() { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return b != null ? `Best test ${b}%` : d ? `${d} of ${WEATHER_STEPS} steps done` : 'Study and test'; }
+  function renderWeather($main) {
+    const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f);
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('weather')}</div><h1>Weather and weather reports</h1></header>
+      <section class="cockpit-card" aria-labelledby="wx-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB6C8"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#wx-sky)"/><path d="M0 236 H640 V300 H0 Z" fill="#7F8C74"/><path d="M250 236 L300 300 H380 L330 236 Z" fill="#6E7479"/>
+          <g fill="#F4F6F8" stroke="#8796A3" stroke-width="1.2"><path d="M60 92 q18 -16 40 -6 q20 -14 44 -2 q26 -8 40 8 q30 -6 44 10 H60 Z"/><path d="M270 92 q22 -18 48 -6 q24 -12 46 2 q28 -8 44 8 q26 -4 40 8 H270 Z"/><path d="M470 92 q20 -14 42 -4 q22 -10 40 4 q24 -4 34 10 H470 Z"/></g>
+          <g fill="#E6EBEF" stroke="#8796A3" stroke-width="1.2"><path d="M110 168 q16 -14 36 -5 q20 -10 38 3 q20 -4 30 8 H110 Z"/><path d="M420 168 q18 -14 38 -5 q22 -10 40 4 q18 -4 28 8 H420 Z"/></g>
+          <path d="M560 236 V102" stroke="#17222B" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M554 110 L560 100 L566 110 M554 228 L560 238 L566 228" fill="none" stroke="#17222B" stroke-width="1.6"/>
+          <g font-family="B612 Mono, monospace" font-size="15"><rect x="36" y="252" width="388" height="30" rx="6" fill="#fff" opacity=".95"/><text x="48" y="272" fill="#17222B">KXYZ 141753Z 16006KT 8SM SCT012 <tspan fill="#A8236E" font-weight="700">BKN025</tspan></text></g>
+          <g font-family="B612, sans-serif" font-size="13" font-weight="700"><rect x="446" y="150" width="104" height="24" rx="5" fill="#A8236E"/><text x="456" y="167" fill="#fff">ceiling 2,500</text></g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="wx-h">See it through the windshield, then read it in the report</h2>
+          <p>Twelve lessons at one fictional airport, built on the FAA Aviation Weather Handbook. Each puts three things side by side: what the pilot sees from the Cessna 172S, what the atmosphere is doing, and what the report, forecast or chart says for the same moment. You select the group that sets the ceiling and its layer lights up; you move your arrival along a forecast and the group that applies follows; you finish with a flight briefing over a ridge, then change the departure time and brief it again.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="weather/#study" id="start-weather">Study</a><small>Each lesson has a worked example, a guided attempt and a fresh case in the same workspace.</small></div>
+            <div><a class="btn enter-btn" href="weather/#test" id="test-weather">Test</a><small>50 scored questions, reshuffled each time. The raw report stays visible; the evidence is marked after you answer.</small></div>
+          </div>
+          <p class="ck-count" id="wx-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${WEATHER_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="wx-src-h">
+        <h2 id="wx-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task C (weather information).</li>
+          <li><b>How weather works and how each product is read</b> come from the FAA <i>Aviation Weather Handbook</i> (FAA-H-8083-28B): chapters 3, 11 to 13, 16, 18 to 20, 22 and 24 to 28. Every lesson and every question names the section it rests on.</li>
+          <li><b>The 50 questions:</b> 6 are FAA sample questions for the Private Pilot Airplane test, used word for word. The FAA publishes no answer key, so each answer is checked against the handbook. 1 is adapted from an FAA sample question with this course’s own forecast. 43 are written for this course.</li>
+          <li><b>Everything else is simulated.</b> Aviationary Field (KXYZ), Cedar Flats (KXYW), the ridge between them and all their reports, forecasts, advisories and charts are made up for practice. The pictures are drawn from those reports. Never use this section to plan a real flight.</li>
+          <li><b>Rules of thumb</b> are labelled where they appear: treating an airport report older than about two hours as stale is this course’s own rule, not an FAA one.</li>
+        </ul>
+      </section>
+      ${sectionNav('weather')}
+    </div>`;
+  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
@@ -512,6 +555,7 @@ window.AACourse = (() => {
     if (sec.id === 'flight') { renderFlight($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'systems') { renderSystems($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'performance') { renderPerformance($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
       return;

@@ -14,7 +14,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tx = (s) => String(s).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g, (m, k, t) => { if (!TERMS[k]) throw new Error('no term ' + k); return `<button class="term" data-term="${k}" aria-expanded="false">${t || TERMS[k][0].toLowerCase()}</button>`; });
 const paras = (t, f = tx) => [].concat(t || []).map((x) => `<p>${f(x)}</p>`).join('');
-const KIND = { see: 'Watch', worked: 'Worked example', guided: 'Guided attempt', fresh: 'Fresh case', try: 'Try it' };
+const KIND = { see: 'Look', worked: 'Example', guided: 'Your turn', fresh: 'On your own', try: 'Experiment' };
 const STEPS_TOTAL = LESSONS.reduce((n, l) => n + l.steps.length, 0);
 
 export function tokKey(t, all) { if (t.kind === 'sky' || t.kind === 'wx' || t.kind === 'rvr' || t.kind === 'other') return t.kind + all.filter((x) => x.kind === t.kind && x.i < t.i && x.gi === t.gi).length; return t.kind; }
@@ -81,7 +81,7 @@ export function createUI() {
     else body = toks.map((x) => `<button class="tk" data-id="${x.id}">${esc(x.t.raw)}</button>`).join('');
     return `<div class="rep ${V.newReps.has(id) ? 'new' : ''}" data-id="${id}"><div class="rlab">${badge(r.kind === 'taf' ? 'fcst' : 'obs')}<b class="nm">${repName(r)}</b><span>${when}</span>${V.newReps.has(id) ? '<b style="color:var(--mag)">new</b>' : ''}</div><div class="raw">${body}</div></div>`;
   }
-  const DECODE0 = '<i>Select any group to read it in plain words.</i>';
+  const DECODE0 = '<i>Tip: click any part of a report to see what it means.</i>';
   const env = () => ({ hgrid: S && S.hgrid });
   function drawPane() { const el = $('#pane', $dock); if (!el) return; const p = V.panes[V.tab]; el.innerHTML = p ? pane(p[0], p[1], env()) : ''; for (const b of $$('.tabs button', $dock)) b.setAttribute('aria-selected', String(+b.dataset.tab === V.tab)); paint(); tabEv(); sizeDock(true); }
   function tabEv() { const ev = [...V.cls.entries()].filter(([, s]) => s.has('ev')).map(([id]) => id); for (const b of $$('.tabs button', $dock)) { const p = V.panes[+b.dataset.tab]; let has = false; if (p && ev.length) { const html = pane(p[0], p[1], env()); has = ev.some((id) => html.includes(`data-id="${id}"`)); } b.classList.toggle('has-ev', has); if (has) b.title = 'Evidence is marked on this figure'; else b.removeAttribute('title'); } }
@@ -119,24 +119,26 @@ export function createUI() {
 
   // ---------------------------------------------------------------- questions (Study tasks and Test items share this)
   const ASK = { token: 'Select the group in the report.', group: 'Select the forecast group.', cell: 'Select the entry in the winds aloft table.', pick: 'Select it on the desk below.' };
+  const howOf = (q) => q.ask ? `${q.ask} Then press the button at the bottom.` : HOW[q.type] || HOW.choice;
+  const HOW = { choice: 'Choose one answer, then press the button at the bottom.', token: 'Click the group in the report below, then press the button at the bottom.', group: 'Click the forecast line in the TAF below, then press the button at the bottom.', cell: 'Click the entry in the winds aloft table below, then press the button at the bottom.', pick: 'Click your answer on the desk below, then press the button at the bottom.' };
   function mountQ(q, o) {
     V.q = q; V.qo = o; V.opts = new Set(optsOf(q)); V.sel = null; V.locked = false; V.say = !!o.study; for (const k of ['sel', 'right', 'wrong', 'ev']) setCls(k, []);
     const box = $('#act'); let h = '';
     if (q.type === 'choice') { const order = o.order || q.c.map((_, i) => i); h += `<div class="choices" role="group" aria-label="Answers">${order.map((ci, n) => `<button data-opt="c${ci}"><span class="k">${q.fixed ? 'ABCD'[ci] : n + 1}</span><span>${o.study ? tx(q.c[ci].t) : esc(q.c[ci].t)}</span></button>`).join('')}</div>`; }
-    else h += `<p class="picked" id="picked">${q.ask || ASK[q.type]} <span id="pickv"></span></p>`;
-    if (o.study && q.hint) h += `<p class="note" id="hint"><b>Clue.</b> ${tx(q.hint)}</p>`;
+    else h += `<p class="picked" id="picked">Your selection: <span id="pickv"><i>none yet</i></span></p>`;
+    if (o.study && q.hint) h += `<p class="cluebox" id="hint"><button class="link" id="clue">Stuck? Show a clue</button><span hidden><b>Clue.</b> ${tx(q.hint)}</span></p>`;
     h += '<div id="fb"></div>'; box.innerHTML = h; paint(); foot();
   }
   function pick(id) {
     if (V.tap) return tapped(id); if (!V.q || V.locked || !V.opts.has(id)) return;
-    V.sel = id; setCls('sel', [id]); const pv = $('#pickv'); if (pv) pv.innerHTML = `Selected: <b>${esc(labelOf(V.q, id))}</b>`; foot();
+    V.sel = id; setCls('sel', [id]); const pv = $('#pickv'); if (pv) pv.innerHTML = `<b>${esc(labelOf(V.q, id))}</b>`; foot();
   }
   function submit() {
     const q = V.q, o = V.qo, id = V.sel; if (!q || !id || V.locked) return; const ok = isOk(q, id), okId = [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0];
-    if (o.study && !ok) { o.tries = (o.tries || 0) + 1; addCls('wrong', id); setCls('sel', []); V.sel = null; $('#fb').innerHTML = `<p class="verdict no">Not this one.</p><div class="why bad"><b class="lab">Why not</b>${tx(whyOf(q, id))}</div><p class="src">Try again${o.tries > 1 ? ', or <button class="link" id="showme">show me</button>' : ''}.</p>`; const pv = $('#pickv'); if (pv) pv.textContent = ''; foot(); return; }
+    if (o.study && !ok) { o.tries = (o.tries || 0) + 1; addCls('wrong', id); setCls('sel', []); V.sel = null; $('#fb').innerHTML = `<p class="verdict no">Not this one.</p><div class="why bad"><b class="lab">Why not</b>${tx(whyOf(q, id))}</div><p class="src">Try again${o.tries > 1 ? ', or <button class="link" id="showme">show me</button>' : ''}.</p>`; const pv = $('#pickv'); if (pv) pv.innerHTML = '<i>none yet</i>'; foot(); return; }
     V.locked = true; V.say = true; setCls('sel', []); addCls(ok ? 'right' : 'wrong', id); if (!ok) addCls('right', okId);
     const rv = q.rv || {}; if (rv.rp) { V.reports = rv.rp; } if (rv.pn) { V.panes = rv.pn; V.tab = 0; } if (rv.rp || rv.pn) drawDock(); if (rv.tab != null) { V.tab = rv.tab; drawPane(); }
-    setCls('ev', (rv.ev || []).filter((e) => e !== id && e !== okId)); tabEv(); if (rv.sc) showScene(rv.sc); else if (!o.study && !q.sc) veil(true, '<b>No picture for this one</b>The answer rests on the text and the figure.');
+    setCls('ev', (rv.ev || []).filter((e) => e !== id && e !== okId)); tabEv(); if (rv.sc) showScene(rv.sc); else if (!o.study && !q.sc) veil(true, '<b>Answer from the text</b>Everything you need is in the question and the report below.');
     let h = `<p class="verdict ${ok ? 'ok' : 'no'}" id="verdict">${ok ? 'Correct.' : 'Not this time.'}</p>`;
     if (!ok) h += `<div class="why bad"><b class="lab">Your answer: ${esc(labelOf(q, id))}</b>${tx(whyOf(q, id))}</div><div class="why good"><b class="lab">The answer</b>${esc(labelOf(q, okId))}</div>`;
     h += `<div class="why ev"><b class="lab">The evidence</b>${tx(q.ex)}</div>`;
@@ -156,15 +158,22 @@ export function createUI() {
   let animTok = null;
   function finishStep() { const l = LESSONS[cur.li], s = l.steps[cur.si]; stepOk = true; markDone(l, cur.si); const el = $('#after'); if (el && s.ok) el.innerHTML = `<div class="why good"><b class="lab">What to take away</b>${tx(s.ok)}</div>`; for (const d of $$('.steps i', $panel)) if (+d.dataset.i === cur.si) d.classList.add('done'); foot(); }
   function tapped(id) { const t = V.tap; decode(id); const k = t.list.findIndex((x) => x[0] === id); if (k < 0) return; t.done.add(k); addCls('done', id); setCls('on', [id]); const item = t.list[k]; if (item[2]) fx(typeof item[2] === 'function' ? item[2](ctx) : item[2]);
-    for (const li of $$('#act .checks li')) li.classList.toggle('done', t.done.has(+li.dataset.k)); const say = $('#tapsay'); if (say && item[3] !== undefined) { say.innerHTML = item[3] ? tx(item[3]) : ''; say.hidden = !item[3]; } if (t.done.size === t.list.length && !stepOk) finishStep(); }
+    for (const li of $$('#act .checks li')) li.classList.toggle('done', t.done.has(+li.dataset.k)); const tn = $('#tapn'); if (tn) tn.textContent = `${t.done.size} of ${t.list.length} done.`; const say = $('#tapsay'); if (say && item[3] !== undefined) { say.innerHTML = item[3] ? tx(item[3]) : ''; say.hidden = !item[3]; } if (t.done.size === t.list.length && !stepOk) finishStep(); }
   function drawCtl(d) { const box = $('#act'); ctlState = {}; ctlSeen = {}; box.innerHTML = d.ctl.map((c) => { ctlState[c.id] = c.val; ctlSeen[c.id] = new Set([c.val]);
       if (c.type === 'range') return `<div class="ctl"><label for="ctl-${c.id}"><span>${c.label}</span><output id="out-${c.id}">${c.fmt ? c.fmt(c.val) : c.val}</output></label><input type="range" id="ctl-${c.id}" data-ctl="${c.id}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.val}"></div>`;
       if (c.type === 'seg') return `<div class="ctl"><label><span>${c.label}</span></label><div class="seg" role="group" aria-label="${esc(c.label)}">${c.opts.map((o) => `<button data-ctl="${c.id}" data-v="${o[0]}" aria-pressed="${o[0] === c.val}">${o[1]}</button>`).join('')}</div></div>`;
-      return `<div class="ctl"><button class="primary" data-ctl="${c.id}" data-v="1">${c.label}</button></div>`; }).join('') + `<div class="note" id="note" hidden></div>${d.goalText ? `<p class="src" id="goal">${d.goalText}</p>` : ''}`;
+      return `<div class="ctl"><button class="primary" data-ctl="${c.id}" data-v="1">${c.label}</button></div>`; }).join('') + `<div class="note" id="note" hidden></div>`;
     d.run(ctlState, ctx, null); }
   function ctlInput(el) { const l = LESSONS[cur.li], s = l.steps[cur.si], d = s.do, id = el.dataset.ctl, c = d.ctl.find((x) => x.id === id); if (!c) return; let v = c.type === 'range' ? +el.value : c.type === 'seg' ? (isNaN(+el.dataset.v) || el.dataset.v === '' ? el.dataset.v : +el.dataset.v) : (ctlState[id] || 0) + 1;
     ctlState[id] = v; ctlSeen[id].add(v); if (c.type === 'range') $('#out-' + id).textContent = c.fmt ? c.fmt(v) : v; if (c.type === 'seg') for (const b of $$(`[data-ctl="${id}"]`, $panel)) b.setAttribute('aria-pressed', String(b === el));
     d.run(ctlState, ctx, id); if (!stepOk && (!d.goal || d.goal(ctlState, ctlSeen))) finishStep(); }
+  function taskBox(d) {
+    let t = '';
+    if (d.ask) t = `<b>${tx(d.ask.stem)}</b><small>${howOf(d.ask)}</small>`;
+    else if (d.tap) t = `<b>Select each of the ${d.tap.length} parts below, one at a time.</b><small>You can also click them in the report. <span id="tapn">0 of ${d.tap.length} done.</span></small>`;
+    else if (d.ctl) { const c = d.ctl[0]; t = `<b>${d.goalText || (c.type === 'btn' || !c.type ? `Press \u201c${c.label}\u201d and watch what happens.` : `Use the ${c.label} control and watch what changes.`)}</b>`; }
+    return t ? `<div class="taskbox"><span class="tl">Your task</span>${t}</div>` : '';
+  }
   async function drawStep() {
     const l = LESSONS[cur.li], s = l.steps[cur.si], d = s.do || {}; mode = 'study'; document.body.dataset.mode = 'study'; save.lastStudy = { id: l.id, si: cur.si }; store();
     animTok = null; V.q = null; V.tap = null; V.opts = null; V.sel = null; V.locked = false; V.say = true; V.cls = new Map(); V.decode = ''; V.newReps = new Set(); stepOk = stepDone(l, cur.si) && !d.ask && !d.tap && !d.ctl; ctlState = null;
@@ -172,9 +181,9 @@ export function createUI() {
     $start.hidden = true; $panel.hidden = false;
     $panel.innerHTML = `<div class="phead"><p class="eyebrow">Lesson ${cur.li + 1} of ${LESSONS.length} · Handbook chapter${l.ch.length > 1 ? 's' : ''} ${l.ch.join(', ')}</p><div class="pbtns">${save.run ? '<button id="backtest">Back to the test</button>' : ''}<button id="tolist">All lessons</button></div></div>
       <h2>${esc(l.title)}</h2><div class="steps" aria-label="Step ${cur.si + 1} of ${l.steps.length}">${l.steps.map((_, i) => `<i data-i="${i}" class="${stepDone(l, i) ? 'done' : ''} ${i === cur.si ? 'cur' : ''}"></i>`).join('')}</div>
-      <span class="tag-k ${s.k}">${KIND[s.k]}</span><h3 style="margin-top:2px;color:var(--ink);font-size:15px">${esc(s.h)}</h3>${paras(s.t)}${d.ask ? `<p class="task">${tx(d.ask.stem)}</p>` : ''}
-      <div id="dockslot"></div><div id="act"></div><div id="after"></div><p class="src">${esc(s.src || l.src)}</p><div class="foot"><button id="prev">${cur.si ? 'Back' : 'Lessons'}</button><span class="grow"></span><button class="primary" id="next"></button></div>`;
-    $panel.scrollTop = 0; drawDock(); await showScene(s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>No picture for this one</b>The answer rests on the reports and the figures.');
+      <span class="tag-k ${s.k}">${KIND[s.k]}</span><h3 style="margin-top:2px;color:var(--ink);font-size:15px">${esc(s.h)}</h3>${paras(s.t)}${taskBox(d)}
+      <div id="dockslot"></div><div id="act"></div><div id="after"></div><details class="srcd"><summary>Source</summary>${esc(s.src || l.src)}</details><div class="foot"><button id="prev">${cur.si ? 'Back' : 'Lessons'}</button><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
+    $panel.scrollTop = 0; drawDock(); await showScene(s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>Work from the reports</b>Everything you need is in the reports and figures below.');
     if (d.tap) { V.tap = { list: d.tap, done: new Set() }; V.opts = new Set(d.tap.map((x) => x[0])); $('#act').innerHTML = `<ul class="checks">${d.tap.map((x, k) => `<li data-k="${k}"><button class="link" data-tapk="${k}">${x[1]}</button></li>`).join('')}</ul><p class="note" id="tapsay" hidden></p>`; paint(); }
     else if (d.ask) mountQ(d.ask, { study: true, done: () => finishStep() });
     else if (d.ctl) drawCtl(d);
@@ -184,15 +193,15 @@ export function createUI() {
   }
   function foot() {
     const nx = $('#next', $panel); if (!nx) return;
-    if (mode === 'study') { const l = LESSONS[cur.li], s = l.steps[cur.si], asking = V.q && !V.locked; nx.textContent = asking ? 'Check answer' : cur.si + 1 < l.steps.length ? 'Next' : cur.li + 1 < LESSONS.length ? 'Next lesson' : 'Finish Study'; nx.disabled = asking ? !V.sel : !stepOk; nx.dataset.do = asking ? 'submit' : 'next'; void s; }
-    else if (mode === 'test') { const asking = !V.locked; nx.textContent = asking ? 'Submit answer' : run.i + 1 < run.order.length ? 'Next question' : 'See the result'; nx.disabled = asking && !V.sel; nx.dataset.do = asking ? 'submit' : 'next'; }
+    if (mode === 'study') { const l = LESSONS[cur.li], s = l.steps[cur.si], asking = V.q && !V.locked; nx.textContent = asking ? 'Check answer' : cur.si + 1 < l.steps.length ? 'Next' : cur.li + 1 < LESSONS.length ? 'Next lesson' : 'Finish Study'; nx.disabled = asking ? !V.sel : !stepOk; nx.dataset.do = asking ? 'submit' : 'next'; const lk = $('#lock', $panel); if (lk) lk.textContent = !nx.disabled ? '' : asking ? (V.q.type === 'choice' ? 'Choose an answer first' : 'Make your selection first') : 'Do the task above to go on'; void s; }
+    else if (mode === 'test') { const asking = !V.locked; nx.textContent = asking ? 'Submit answer' : run.i + 1 < run.order.length ? 'Next question' : 'See the result'; nx.disabled = asking && !V.sel; nx.dataset.do = asking ? 'submit' : 'next'; const lk = $('#lock', $panel); if (lk) lk.textContent = nx.disabled ? (V.q && V.q.type === 'choice' ? 'Choose an answer first' : 'Make your selection first') : ''; }
   }
   function goStudy(lid, si = 0) { const li = typeof lid === 'number' ? lid : LESSONS.findIndex((l) => l.id === lid); cur = { li: Math.max(0, li), si: Math.max(0, Math.min(si, LESSONS[Math.max(0, li)].steps.length - 1)) }; history.replaceState(null, '', `#study/${LESSONS[cur.li].id}/${cur.si}`); return drawStep(); }
   function drawList() {
     mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; V.reports = []; V.panes = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0);
     $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Twelve lessons, one airport</h2>
-      <p>Each lesson has a worked example, a guided attempt and a fresh case, in the same workspace: what the pilot sees, what the atmosphere is doing, and what the report says.</p>
+      <p>Each lesson shows you an example first, then gives you one to try with a clue available, then one on your own. The yellow box always tells you what to do next.</p>
       <ul class="lessons">${LESSONS.map((l, i) => `<li class="${lessonDone(l) >= l.steps.length ? 'done' : ''}"><button data-lesson="${i}"><span class="n">${i + 1}</span><span><b>${esc(l.title)}</b><small>Handbook ch. ${l.ch.join(', ')} · ${esc(l.about)}</small></span><span class="pr">${lessonDone(l)}/${l.steps.length}</span></button></li>`).join('')}</ul>
       <div class="foot"><span class="grow"></span><button class="primary" id="gotest">Take the test</button></div>`;
     showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'FEW', base: 6000 }], wind: { dir: 240, kt: 6 }, sunEl: 40 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
@@ -205,8 +214,8 @@ export function createUI() {
     mode = 'test'; document.body.dataset.mode = 'test'; history.replaceState(null, '', '#test'); const q = BANK.find((x) => x.id === run.order[run.i]), prev = run.ans[q.id];
     V.q = null; V.tap = null; V.cls = new Map(); V.decode = ''; V.say = false; V.locked = false; V.newReps = new Set(); V.reports = q.rp || []; V.panes = q.pn || []; V.tab = 0; $start.hidden = true; $panel.hidden = false;
     $panel.innerHTML = `<div class="qhead"><p class="eyebrow">Test · Question ${run.i + 1} of ${run.order.length}</p><button id="stoptest">Stop</button></div><div class="dots">${run.order.map((id, i) => `<i class="${run.ans[id] ? (run.ans[id].ok ? 'ok' : 'no') : ''} ${i === run.i ? 'cur' : ''}"></i>`).join('')}</div>
-      <p class="qsrc">${esc(TOPICS[q.topic].name)}${q.kind === 'official' ? ' · FAA sample question' : ''}</p><p class="qtext">${esc(q.stem)}</p><div id="dockslot"></div><div id="act"></div><div class="foot"><span class="grow"></span><button class="primary" id="next"></button></div>`;
-    $panel.scrollTop = 0; drawDock(); await showScene(q.sc || null, q.rv && q.rv.sc ? '<b>No picture yet</b>Work from the text and the figures, as you would on the day. The view appears with the answer.' : '<b>No picture for this one</b>The answer rests on the text and the figures.');
+      <p class="qsrc">${esc(TOPICS[q.topic].name)}${q.kind === 'official' ? ' · FAA sample question' : ''}</p><p class="qtext">${esc(q.stem)}</p><p class="how">${howOf(q)}</p><div id="dockslot"></div><div id="act"></div><div class="foot"><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
+    $panel.scrollTop = 0; drawDock(); await showScene(q.sc || null, q.rv && q.rv.sc ? '<b>Answer from the report</b>A picture of this weather appears after you answer.' : '<b>Answer from the text</b>Everything you need is in the question and the report below.');
     mountQ(q, { order: run.perm[q.id], done: (ok, id) => { run.ans[q.id] = { ok, pick: id }; save.run = run; store(); for (const [i, d] of $$('.dots i', $panel).entries()) if (i === run.i) d.classList.add(ok ? 'ok' : 'no'); } });
     if (prev) { V.sel = prev.pick; submit(); }
   }
@@ -245,6 +254,7 @@ export function createUI() {
     if ((el = t.closest('[data-ctl]')) && el.tagName === 'BUTTON') return ctlInput(el);
     if ((el = t.closest('[data-lesson]'))) return goStudy(+el.dataset.lesson, 0);
     if ((el = t.closest('[data-study]'))) { const [lid, si] = el.dataset.study.split('/'); return goStudy(lid, +si); }
+    if (t.closest('#clue')) { const b = $('#clue'); b.nextElementSibling.hidden = false; b.remove(); return; }
     if (t.closest('#showme')) { V.sel = [].concat(V.q.type === 'choice' ? 'c' + V.q.ok : V.q.ok)[0]; return submit(); }
     if (t.closest('#gostudy')) { const ls = save.lastStudy; return ls && LESSONS.some((l) => l.id === ls.id) ? goStudy(ls.id, ls.si) : drawList(); }
     if (t.closest('#gotest')) { if (save.run && mode !== 'result') { run = save.run; return drawQ(); } return startTest(); }

@@ -51,7 +51,7 @@ export const LESSONS = [
         ok: 'Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter: always in that order. Wind direction is from true north. Cloud heights are above the airport, not above sea level. Two more things to know: AUTO after the time means no person checked the report, and an automated station sees cloud only up to 12,000 ft, so CLR means none was detected below that. And when the wind direction swings by 60° or more at over 6 knots, a group such as 180V250 follows the wind group.' },
       { k: 'guided', h: 'Why a special report?', rp: ['S1.m1753', 'S1.s1826'], sc: ap('S1.s1826', { mk: ['landmarks', ['layers', {}], 'ground'] }), src: 'FAA-H-8083-28B, Table 24-2 (SPECI criteria)',
         t: 'Thirty-three minutes later the station issued a [[speci]] instead of waiting for the next hourly report.',
-        do: { ask: { type: 'token', in: 'S1.s1826', rp: ['S1.m1753', 'S1.s1826'], stem: 'Select the group in the special report that crossed a value which requires a special.', ok: 'S1.s1826#sky0',
+        do: { ask: { type: 'token', in: 'S1.s1826', rp: ['S1.m1753', 'S1.s1826'], stem: 'Which group in the special report changed enough that the station had to send a special report?', ok: 'S1.s1826#sky0',
           hint: 'A special is required when the ceiling passes below 3,000, 1,500, 1,000 or 500 ft, or the visibility passes below 3, 2 or 1 mile.',
           why: { vis: 'Visibility fell from 5 to 3 miles, but a special is required when it falls below 3, 2 or 1 mile. 3 miles is not below 3.', wind: 'The wind swung only 10°. A wind-shift special needs 45° or more in under 15 minutes.', wx0: 'Rain getting heavier does not by itself require a special.', sky1: 'OVC030 is not the ceiling here: the lowest broken or overcast layer is.', _: 'Look for the group that passed below one of the listed values.' },
           ex: 'BKN012: the [[ceiling]] fell from 3,000 ft to 1,200 ft, passing below 3,000 and below 1,500. Either one requires a special report.',
@@ -83,16 +83,16 @@ export const LESSONS = [
           ex: 'OVC040: the first layer that covers more than half the sky. The ceiling is 4,000 ft above the airport, even though there is cloud as low as 900 ft.',
           rv: { sc: { place: 'airport', views: ['seat', 'side'], all: ['seat', 'side'], from: 'S2.m1853', wx: { hi: 2 }, mk: [['layers', { ceil: 2 }], 'ground'] } } } } },
       { k: 'try', h: 'Experiment 1: lower the ceiling, keep the visibility', sc: { place: 'airport', views: ['seat', 'hill'], all: ['seat', 'hill'], wx: { vis: 10, layers: [{ cover: 'OVC', base: 3000 }], wind: { dir: 160, kt: 5 }, sunEl: 30 }, mk: ['landmarks', 'hillSeat', ['layers', { ceil: 0, view: 'hill' }], ['hill', { view: 'hill' }]] },
-        t: 'Same runway, same seat. The visibility stays at 10 miles. Bring the overcast down and watch what you lose.',
+        t: ['Same runway, same seat. The visibility stays at 10 miles. Bring the overcast down and watch what you lose.', 'The box under the slider gives the flight category. [[vfr|VFR]] is good weather. [[mvfr|MVFR]] is marginal. [[ifr|IFR]] and [[lifr|LIFR]] mean the ceiling or the visibility is below the basic VFR minimums at a controlled airport.'],
         do: { ctl: [{ id: 'c', type: 'range', label: 'Ceiling', min: 300, max: 3000, step: 100, val: 3000, fmt: (v) => `${fmtInt(v)} ft` }],
           run: (s, x) => { x.S.setWx({ layers: [{ cover: 'OVC', base: s.c }] }, true); const c = category(s.c, 10); x.note(`The report would read <code>10SM OVC${String(s.c / 100).padStart(3, '0')}</code>: ${catB(c)} because of the ceiling. Every landmark out to 10 miles is still in sight.${s.c <= 1400 ? ' <b>Departure Hill (top 1,440 ft above the field) is in the cloud.</b>' : ''}`); },
-          goal: (s) => s.c < 1000, goalText: 'Bring the ceiling below 1,000 ft.' },
+          goal: (s) => s.c < 1000, goalText: 'Drag the Ceiling slider to the left until the ceiling is below 1,000 ft. Watch the side view and the flight category.' },
         ok: 'A low ceiling takes away height, not distance. You can see for miles underneath it, but the hill beside the departure path reaches into the cloud.' },
       { k: 'try', h: 'Experiment 2: lower the visibility, keep the cloud', sc: { place: 'airport', views: ['seat', 'hill'], all: ['seat', 'hill'], wx: { vis: 10, layers: [{ cover: 'OVC', base: 3000 }], wind: { dir: 160, kt: 5 }, sunEl: 30 }, mk: ['landmarks', 'hillSeat', ['layers', { ceil: 0, view: 'hill' }], ['hill', { view: 'hill' }]] },
         t: 'Now the overcast stays at 3,000 ft. Reduce the visibility instead.',
         do: { ctl: [{ id: 'v', type: 'range', label: 'Visibility', min: 0, max: 6, step: 1, val: 0, fmt: (i) => ['10 miles', '7 miles', '5 miles', '3 miles', '2 miles', '1 mile', '1/2 mile'][i] }],
           run: (s, x) => { const v = [10, 7, 5, 3, 2, 1, 0.5][s.v]; x.S.setWx({ vis: v }); const c = category(3000, v), seen = seenAt(v).filter((l) => l.seen), hid = seenAt(v).filter((l) => !l.seen); x.note(`The report would read <code>${['10SM', '7SM', '5SM', '3SM', '2SM', '1SM', '1/2SM'][s.v]}${v < 7 ? ' BR' : ''} OVC030</code>: ${catB(c)}${c.cat === 'VFR' ? '' : c.limit === 'both' ? '' : ' because of the visibility'}. In sight: ${seen.map((l) => l.name.toLowerCase()).join(', ') || 'nothing but the runway'}.${hid.length ? ' Gone: ' + hid.map((l) => l.name.toLowerCase()).join(', ') + '.' : ''}`); },
-          goal: (s) => s.v >= 4, goalText: 'Bring the visibility below 3 miles.' },
+          goal: (s) => s.v >= 4, goalText: 'Drag the Visibility slider to the left until it is below 3 miles. Watch which landmarks fade out.' },
         ok: 'Low visibility takes away distance at every height. The cloud never moved, yet the airport went from VFR to IFR. Two different limits: always find out which one you have. Both are in the rule for an airport with a surface area: to take off under VFR you need a ceiling of at least 1,000 ft and a ground visibility of at least 3 miles (14 CFR 91.155).' },
       { k: 'fresh', h: 'Which one limits you?', rp: ['S2.x3'], sc: { place: 'airport', views: ['seat'], from: 'S2.x3' }, src: 'FAA-H-8083-28B, 24.4.3.6 and 24.4.3.9; flight categories as used on the GFA (28.2)',
         t: 'A later report from the same day.',
@@ -123,13 +123,13 @@ export const LESSONS = [
   { id: 'fronts', title: 'Fronts, clouds and stability', ch: [11, 12, 13, 25], about: 'Why air rises, where cloud forms, and what a front brings.', src: 'FAA-H-8083-28B, 11.3 (fronts), 12.2 and 12.3 (rising air), 13.2 and 13.3 (stability)',
     steps: [
       { k: 'worked', h: 'Follow a parcel of rising air', sc: { place: 'cloud', views: ['atmos'], p: { grow: 0, parcel: 150, baseM: 610 }, mk: ['parcel'] },
-        pn: [['profile', { rows: P6, parcel: { t: 20, td: 15 }, top: 12000, freeze: false, title: 'An unstable afternoon' }]],
-        t: ['Air that is pushed upward expands and cools: about 3 °C for every 1,000 ft. At the surface it is 20 °C with a dewpoint of 15 °C.', 'Raise the parcel and compare it with the air around it at each height.'],
+        pn: [['profile', { rows: P6, parcel: { t: 20, td: 15 }, top: 12000, freeze: false, title: 'Today’s air from a weather balloon (heights above sea level; the ground is at 1,450 ft)' }]],
+        t: ['Picture a bubble of air pushed up from the ground: a parcel. At the ground it is 20 °C with a [[dewpoint]] of 15 °C, so the two are 5 °C apart.', 'As it rises it cools about 3 °C every 1,000 ft, while its dewpoint drops only about 0.5 °C. So the gap closes by about 2.5 °C every 1,000 ft. When the gap reaches zero, cloud forms.'],
         do: { ctl: [{ id: 'h', type: 'range', label: 'Parcel height above the ground', min: 0, max: 9000, step: 500, val: 0, fmt: (v) => `${fmtInt(v)} ft` }],
           run: (s, x) => { const h = s.h, pt = h <= 2000 ? 20 - 3 * (h / 1000) : 14 - 1.5 * ((h - 2000) / 1000), air = interp(P6, 1450 + h, 1); x.S.setP({ parcel: Math.max(150, h * FT), grow: h < 2000 ? 0 : Math.min(3, 0.6 + (h - 2000) / 2300) });
-            x.pane(0, 'profile', { rows: P6, parcel: { t: 20, td: 15, to: 1450 + Math.max(h, 500) }, top: 12000, freeze: false, title: 'An unstable afternoon', marks: [{ alt: 1450 + h, label: `parcel ${pt.toFixed(0)} °C, air ${air.toFixed(0)} °C` }] });
-            x.note(h < 2000 ? `${fmtInt(h)} ft up: the parcel has cooled to ${pt.toFixed(0)} °C. Its dewpoint is not reached yet: no cloud.` : h === 2000 ? '2,000 ft up: the parcel has cooled to its dewpoint. <b>Cloud begins here: the cloud base.</b>' : `${fmtInt(h)} ft up: parcel ${pt.toFixed(0)} °C, air around it ${air.toFixed(0)} °C. It is warmer than its surroundings, so it keeps rising and the cloud keeps building.`); },
-          goal: (s) => s.h >= 6000, goalText: 'Take the parcel up to 6,000 ft or more.' },
+            x.pane(0, 'profile', { rows: P6, parcel: { t: 20, td: 15, to: 1450 + Math.max(h, 500) }, top: 12000, freeze: false, title: 'Today’s air from a weather balloon (heights above sea level; the ground is at 1,450 ft)', marks: [{ alt: 1450 + h, label: `parcel ${pt.toFixed(0)} °C, air ${air.toFixed(0)} °C` }] });
+            x.note(h < 2000 ? `${fmtInt(h)} ft up: the parcel is ${pt.toFixed(1).replace('.0', '')} °C and its dewpoint ${(15 - 0.5 * h / 1000).toFixed(1).replace('.0', '')} °C. Still ${(5 - 2.5 * h / 1000).toFixed(1).replace('.0', '')} °C apart: no cloud yet.` : h === 2000 ? '2,000 ft up: the parcel has cooled to its dewpoint. <b>Cloud begins here: the cloud base.</b>' : `${fmtInt(h)} ft up: parcel ${pt.toFixed(0)} °C, air around it ${air.toFixed(0)} °C. It is warmer than its surroundings, so it keeps rising and the cloud keeps building.`); },
+          goal: (s) => s.h >= 6000, goalText: 'Drag the slider to 6,000 ft or more. Watch the moment the parcel cools to its dewpoint: that is where cloud forms.' },
         ok: 'The parcel reached its dewpoint 2,000 ft up: the [[lcl|cloud base]]. A 5 °C spread closes at about 2.5 °C per 1,000 ft. Above the base it stayed warmer than the air around it and kept rising: [[unstable|unstable air]], heaped cloud.' },
       { k: 'try', h: 'The same lift in stable air', sc: { place: 'cloud', views: ['atmos'], p: { grow: 3, parcel: 2400, baseM: 610 }, mk: ['parcel'] },
         pn: [['profile', { rows: P6, parcel: { t: 20, td: 15 }, top: 12000, freeze: false, title: 'Unstable air' }]],
@@ -138,7 +138,7 @@ export const LESSONS = [
           run: (s, x) => { const st = s.air === 's'; x.S.setP(st ? { stable: true, spread: 1, parcel: 330, baseM: 244, grow: 0 } : { stable: false, spread: 0, parcel: 2400, baseM: 610, grow: 3 });
             x.pane(0, 'profile', st ? { rows: P6S, parcel: { t: 12, td: 10, to: 3300 }, top: 12000, freeze: false, title: 'Stable air' } : { rows: P6, parcel: { t: 20, td: 15 }, top: 12000, freeze: false, title: 'Unstable air' });
             x.note(st ? '<b>Stable.</b> The lifted parcel is soon colder than the air around it and sinks back. Cloud spreads out flat under the inversion: layered cloud, steady rain or drizzle, smooth air, poor visibility.' : '<b>Unstable.</b> The lifted parcel stays warmer than the air around it and accelerates upward: cumulus, showers, bumps, good visibility between the showers.'); },
-          goal: (s, seen) => seen.air.size >= 2, goalText: 'Look at both days.' },
+          goal: (s, seen) => seen.air.size >= 2, goalText: 'Press each day in turn and compare how far the parcel rises.' },
         ok: 'Same lift, different result. In [[stable|stable air]] cloud forms in layers; in unstable air it builds upward. The temperature profile, not the cloud, is the cause. Moist, stable air pushed up a slope does the same: it cools into fog or a flat sheet of stratus, never into towers.' },
       { k: 'guided', h: 'Estimate a cumulus base', sc: { place: 'cloud', views: ['atmos'], p: { grow: 1.6, parcel: 1829, baseM: 1829 }, mk: ['parcel'] }, src: 'FAA-H-8083-28B, 12.2',
         t: 'On a day of rising air you can estimate the base of the cumulus from the surface report alone.',
@@ -155,7 +155,7 @@ export const LESSONS = [
           run: (s, x) => { const t = T('S5', [29, 18, 0]) + s.t * 60000, xf = -60 + 22 * 1.852 * (s.t / 60), r = s.t < 88 ? 'S5.m1753' : s.t < 200 ? 'S5.s1928' : 'S5.m2153';
             x.pane(0, 'map', { cid: 'S5', ext: 'region', layers: [['front', { t }]] }); x.fx({ mk: [['frontCold', { apt: Math.max(3000, Math.min(62000, 33000 - xf * 250)) }]] }); x.mark([r], 'ev');
             x.note(xf < -4 ? `${zHM(t)}: the front is ${Math.round(-xf / 1.852)} NM west. KXYZ is in the warm air: south wind, 24 °C, dewpoint 13.` : xf < 45 ? `${zHM(t)}: the front is passing. Wind 290° gusting 35, heavy showers, temperature down to 15 °C, pressure rising rapidly.` : `${zHM(t)}: the front is ${Math.round(xf / 1.852)} NM east. North-west wind, 13 °C, dewpoint 4: cooler, drier, clearing.`); },
-          goal: (s) => s.t >= 210, goalText: 'Run the clock until the front is well past the field.' },
+          goal: (s) => s.t >= 210, goalText: 'Drag the Time slider to the right until the front is well past KXYZ. Watch the map, the side view and the reports change together.' },
         ok: 'Cold air wedges under the warm air and throws it up steeply: a narrow band of towering cloud and showers, then a wind shift, cooler and drier air and a rising altimeter. Fast in, fast out.' },
       { k: 'guided', h: 'Find the front in the reports', rp: ['S5.m1753', 'S5.s1928', 'S5.m2153'], sc: { place: 'front', views: ['atmos'], p: { front: 'cold' }, mk: [['frontCold', { apt: 33000 }]] }, pn: [['map', { cid: 'S5', ext: 'region', layers: [['front', { t: [29, 19, 28] }]] }]],
         t: 'Three reports from the same afternoon, with no clock to help.',
@@ -170,11 +170,11 @@ export const LESSONS = [
           run: (s, x) => { const t = T('S6', [25, 18, 0]) + s.t * 60000, xf = -200 + 8 * 1.852 * (s.t / 60), r = s.t < 300 ? 'S6.m1753' : s.t < 660 ? 'S6.m2353' : 'S6.m0553';
             x.pane(0, 'map', { cid: 'S6', ext: 'region', layers: [['front', { t }]] }); x.fx({ mk: [['frontWarm', { apt: Math.min(62000, 14000 - xf * 240) }]] }); x.mark([r], 'ev');
             x.note(`${zHM(t)} (${local(t, caseOf('S6').tzo).text}): the front is ${Math.round(-xf / 1.852)} NM west. ${s.t < 300 ? 'High cloud only: broken at 15,000 ft.' : s.t < 660 ? 'Cloud has lowered to 3,500 ft and light rain has begun.' : 'Overcast at 900 ft, 2 miles in rain and mist: IFR, hours before the front itself.'}`); },
-          goal: (s) => s.t >= 690, goalText: 'Run the clock to the last report.' },
+          goal: (s) => s.t >= 690, goalText: 'Drag the Time slider all the way to the right, to the last report.' },
         ok: 'Warm air slides up a shallow slope: high cirrus first, then lower and thicker layers, then steady rain and low ceilings that last. The date changed at 0000Z, in the early evening local time.' },
       { k: 'fresh', h: 'Expect, then confirm', sc: { place: 'front', views: ['atmos'], p: { front: 'cold' }, mk: [['frontCold', { apt: 48000 }]] }, pn: [['map', { cid: 'S5', ext: 'region', layers: [['front', {}]] }]], src: 'FAA-H-8083-28B, 11.3.2 and 25.2',
         t: 'Back to the cold front, before it arrived.',
-        do: { ask: { type: 'choice', stem: 'The 1800Z analysis shows the cold front 32 NM west, moving east at 22 knots. You plan to leave KXYZ at 1900Z. What is the sound way to use that?', ok: 0, c: [
+        do: { ask: { type: 'choice', stem: 'The 1800Z analysis shows the cold front 32 NM west, moving east at 22 knots. You plan to leave KXYZ at 1900Z. How should you use that analysis for a 1900Z departure?', ok: 0, c: [
           { t: 'Expect the wind shift and showers at the field around 1930Z, and confirm the timing and what is on the front with newer reports and radar before deciding', w: '' },
           { t: 'The front arrives at 1928Z exactly, so a 1900Z take-off leaves 28 minutes to spare', w: 'The analysis is a snapshot of 1800Z, and fronts speed up, slow down and send gusts ahead of themselves. The arithmetic gives an expectation, not a schedule.' },
           { t: 'A front on the chart means thunderstorms are certain, so there is nothing more to check', w: 'Lifting is certain. Storms also need moisture and unstable air, and that part needs confirming with radar, reports and the forecast.' },
@@ -188,7 +188,7 @@ export const LESSONS = [
         t: 'A thunderstorm needs three things: moisture, unstable air, and something to lift it. One cell then lives through three stages.',
         do: { ctl: [{ id: 'st', type: 'seg', label: 'Stage', val: 0.5, opts: [[0.5, 'Developing'], [1.5, 'Mature'], [2.5, 'Dissipating']] }],
           run: (s, x) => { x.S.setP({ stage: s.st }); x.note(s.st < 1 ? '<b>Developing.</b> Updrafts only. The cloud grows upward faster than a Cessna can climb. No rain reaches the ground yet.' : s.st < 2 ? '<b>Mature.</b> Precipitation is falling: that marks the start of this stage. Updrafts and downdrafts side by side, lightning, hail, severe turbulence, and cold outflow spreading along the ground as a gust front.' : '<b>Dissipating.</b> Downdrafts have taken over and cut off the updraft. The rain eases, but lightning and strong gusts can continue.'); },
-          goal: (s, seen) => seen.st.size >= 3, goalText: 'Look at all three stages.' },
+          goal: (s, seen) => seen.st.size >= 3, goalText: 'Press each of the three stages in turn.' },
         ok: 'The mature stage begins when precipitation starts to fall. That is also when the downdraft and the gust front appear, and it is the most violent stage.' },
       { k: 'worked', h: 'From the cockpit, then from the side', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] },
         t: 'You are 20 NM south-south-east of a mature cell, at 5,500 ft. From the seat, the dark shaft under the cloud is rain, and the downdraft is inside it. The side view shows what you cannot see.',
@@ -207,8 +207,8 @@ export const LESSONS = [
         ok: 'You read the picture at 2152Z: 12 minutes old already, and a data-link mosaic can be 15 to 20 minutes older than its stamp. At 15 knots the cell is 3 to 8 NM east of where it is drawn.' },
       { k: 'guided', h: 'How old is the picture?', sc: { place: 'storm', views: ['side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] },
         pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }], ['timeline', { cid: 'S7', keys: ['m2153', 'radar'], span: [[24, 21, 0], [24, 22, 30]], marks: [{ t: [24, 21, 52], label: 'you look: 2152Z', cls: 'now' }] }]],
-        t: 'The legend and the time stamp are part of the picture.',
-        do: { ask: { type: 'choice', stem: 'The mosaic is stamped 2140Z and you read it at 2152Z. The cell moves east at 15 knots. Where is the heavy core now?', ok: 1, hint: 'Speed × time. And the scan is older than its stamp.', c: [
+        t: 'A radar picture is always a little old. Read its time stamp before you read its colours.',
+        do: { ask: { type: 'choice', stem: 'The mosaic is stamped 2140Z and you read it at 2152Z. The cell moves east at 15 knots. Where is the heavy core now?', ok: 1, hint: 'How far does a cell moving at 15 knots go in 12 minutes? And remember the picture was made from scans taken before the stamp.', c: [
           { t: 'Where it is drawn: the stamp is the time now', w: 'The stamp is when the mosaic was made, 12 minutes before you looked.' },
           { t: 'East of where it is drawn: at least 3 NM, perhaps 8 NM or more', w: '' },
           { t: 'West of where it is drawn', w: 'It moves from the west toward the east, so it is farther east now.' },
@@ -219,7 +219,7 @@ export const LESSONS = [
         ok: 'First a headwind and a jump in airspeed, then the downdraft, then a tailwind that takes away airspeed and climb close to the ground. The gain at the start is the warning.' },
       { k: 'fresh', h: 'Pick the plan', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 1.5 } }, pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }]], src: 'FAA-H-8083-28B, 22.8.2 (thunderstorm avoidance guidance)',
         t: 'You are 25 NM south-east of KXYZ at 5,500 ft, bound for an airport north of the storm.',
-        do: { ask: { type: 'choice', stem: 'Which plan is defensible?', ok: 3, c: [
+        do: { ask: { type: 'choice', stem: 'Which plan is the safe one?', ok: 3, c: [
           { t: 'Fly under the anvil, where there is no rain', w: 'Hail and severe turbulence can come out of the anvil miles from the rain.' },
           { t: 'Stay 5 miles from the rain shaft, in clear air', w: 'The gust front and severe turbulence reach well beyond the rain. For an intense echo the guide is 20 miles.' },
           { t: 'Climb over the top', w: 'The top is far above anything a Cessna 172 can reach, and still growing.' },
@@ -262,7 +262,7 @@ export const LESSONS = [
       { k: 'fresh', h: 'Is the pass open?', rp: ['S8.w1755'], sc: { place: 'mtn', views: ['seat'], p: { cap: 0, wave: false }, illus: 'Illustration of the ridge with no weather drawn' },
         pn: [['xsec', { route: 'pass', cruise: 6500 }], ['map', { cid: 'S8', routes: ['pass'], layers: [] }]],
         t: 'It is 1800Z and the only thing in front of you is the Cedar Flats report.',
-        do: { ask: { type: 'choice', stem: 'KXYW reports 10SM BKN035. What does that establish about Ridge Pass?', ok: 1, c: [
+        do: { ask: { type: 'choice', stem: 'KXYW reports 10SM BKN035. What does that tell you about Ridge Pass?', ok: 1, c: [
           { t: 'The pass is open: 10 miles and a 3,500 ft ceiling are VFR', w: 'VFR at the airport, measured above the airport. 3,500 ft above Cedar Flats is about 4,980 ft MSL, which is below the ridge tops.' },
           { t: 'Nothing certain: it gives the cloud base over Cedar Flats only. The pass needs evidence from the ridge itself', w: '' },
           { t: 'The pass is closed: the ceiling is below the pass', w: '3,500 ft above Cedar Flats is about 4,980 ft MSL, above the 4,100 ft pass. The report can no more close the pass than open it.' },
@@ -286,18 +286,18 @@ export const LESSONS = [
         ok: 'A temperature, a cloud base and an advisory say ice is possible. A pilot report says ice was met, and exactly where, when and how high. A sound decision uses both kinds and knows which is which.' },
       { k: 'try', h: 'What ice does to the wing', sc: { place: 'ice', views: ['wing'], all: ['wing', 'seat'], p: { ice: 0 }, wx: { inCloud: 500 }, mk: ['ice'] }, src: 'FAA-H-8083-28B, 20.3.1 and 20.3.10; Cessna 172S POH, Section 2 (flight into known icing prohibited)',
         t: ['The Cessna 172S has no ice protection and is not approved for flight into known icing. In cloud below freezing, [[supercooled|supercooled droplets]] freeze the moment they hit the airplane.', 'Frost is the same hazard without leaving the ground: on a clear, calm night below freezing it coats the wing with a thin, rough layer that spoils the airflow. All of it must come off before flight.', 'Let time pass in the cloud.'],
-        do: { ctl: [{ id: 'm', type: 'range', label: 'Minutes in cloud at -4 °C', min: 0, max: 10, step: 1, val: 0, fmt: (v) => `${v} min` }], run: (s, x) => { x.S.setP({ ice: s.m / 10 }); x.note(s.m < 2 ? 'A clean wing.' : s.m < 6 ? '[[rime|Rime]] starts on the thin edges first: the leading edge, the struts, the pitot tube.'.replace(/\[\[rime\|Rime\]\]/, 'Rime') : 'The rough ice spoils the airflow: less lift, more drag, more weight, and a higher stall speed. The airplane stalls sooner than the airspeed indicator suggests.'); }, goal: (s) => s.m >= 8, goalText: 'Stay in the cloud for 8 minutes or more.' },
+        do: { ctl: [{ id: 'm', type: 'range', label: 'Minutes in cloud at -4 °C', min: 0, max: 10, step: 1, val: 0, fmt: (v) => `${v} min` }], run: (s, x) => { x.S.setP({ ice: s.m / 10 }); x.note(s.m < 2 ? 'A clean wing.' : s.m < 6 ? '[[rime|Rime]] starts on the thin edges first: the leading edge, the struts, the pitot tube.'.replace(/\[\[rime\|Rime\]\]/, 'Rime') : 'The rough ice spoils the airflow: less lift, more drag, more weight, and a higher stall speed. The airplane stalls sooner than the airspeed indicator suggests.'); }, goal: (s) => s.m >= 8, goalText: 'Drag the slider to 8 minutes or more and watch the ice build on the wing.' },
         ok: 'The way out is to leave the cloud or precipitation, or to reach air above freezing. That is why you want to know the cloud base, the tops and the freezing level before you go.' },
       { k: 'guided', h: 'Which report matters to your flight?', rp: ['S9.ua', 'S9.ua2'], sc: { place: 'ice', views: ['seat'], all: ['wing', 'seat'], p: { ice: 0 } },
         pn: [['profile', { rows: P9, top: 10000, cloud: [4250, 6800], marks: [{ alt: 5500, label: 'your plan: 5,500 ft MSL' }, { id: 'S9.ua', alt: 5000, label: 'UA 1725Z light rime', cls: 'obs' }, { id: 'S9.ua2', alt: 8500, label: 'UA 1505Z no ice, on top', cls: 'obs' }] }], ['map', { cid: 'S9', layers: [['pirep', { ids: ['S9.ua', 'S9.ua2'] }]] }]],
         t: 'At 1800Z you plan to fly south from KXYZ at 5,500 ft MSL. Two pilot reports are on file.',
-        do: { ask: { type: 'pick', rp: ['S9.ua', 'S9.ua2'], ask: 'Select a report, or its line on the figure.', stem: 'Select the pilot report that bears on your flight.', ok: 'S9.ua', hint: 'Check four things in each: time, place, altitude and aircraft type.', opts: [
+        do: { ask: { type: 'pick', rp: ['S9.ua', 'S9.ua2'], ask: 'Select a report, or its line on the figure.', stem: 'Select the pilot report that matters for your flight.', ok: 'S9.ua', hint: 'Check four things in each: time, place, altitude and aircraft type.', opts: [
           ['S9.ua', 'UA 1725Z, 5,000 ft, PA-28: light rime', ''], ['S9.ua2', 'UA 1505Z, 8,500 ft, B737: no icing', 'It is three hours old, 30 NM north, 3,000 ft above your altitude, on top of the cloud, and from an airliner. It says very little about 5,500 ft inside the cloud now.']],
           ex: 'The 1725Z report is 35 minutes old, 15 NM south (the way you are going), at 5,000 ft inside the cloud layer, from an airplane like yours. Your planned altitude is inside the same cloud.', rv: { ev: ['S9.ua#tm', 'S9.ua#fl', 'S9.ua#ov'] } } } },
       { k: 'fresh', h: 'What does “no icing” establish?', rp: ['S9.ua2'], sc: { place: 'ice', views: ['seat'], p: { ice: 0 } },
         pn: [['profile', { rows: P9, top: 10000, cloud: [4250, 6800], marks: [{ id: 'S9.ua2', alt: 8500, label: 'UA 1505Z no ice, on top', cls: 'obs' }] }]],
         t: 'The other report reads IC NEG: no icing.',
-        do: { ask: { type: 'choice', stem: 'It was made on top of the cloud at 8,500 ft, at 1505Z. What does it establish for you?', ok: 0, c: [
+        do: { ask: { type: 'choice', stem: 'It was made on top of the cloud at 8,500 ft, at 1505Z. What does it tell you about your flight?', ok: 0, c: [
           { t: 'That at 1505Z there was no ice above the cloud tops, 30 NM north. Nothing about the cloud layer at your altitude', w: '' },
           { t: 'That the icing forecast was wrong', w: 'Zulu forecasts icing in cloud and precipitation between 2,000 and 10,000 ft. A report from clear air above the tops does not contradict it.' },
           { t: 'That 5,500 ft is free of ice', w: '5,500 ft is inside the cloud layer, which runs from 4,250 to 6,800 ft MSL. This report came from above it.' },
@@ -346,7 +346,7 @@ export const LESSONS = [
           ex: 'Radar detects precipitation. The mosaic shows echoes only around the cell north-north-west of the field: at 2140Z nothing was falling in between. Whether there is cloud there is a question for the satellite picture.', rv: { tab: 0, ev: ['map#radar'] } } } },
       { k: 'fresh', h: 'What does this report establish?', rp: ['S7.m2053'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 0.6 } }, src: 'FAA-H-8083-28B, 24.4.3.9 (sky condition group)',
         t: 'An hour before the storm matured, the KXYZ report carried a remark.',
-        do: { ask: { type: 'choice', stem: 'SCT055TCU, with the remark TCU NW. What does that establish?', ok: 3, c: [
+        do: { ask: { type: 'choice', stem: 'SCT055TCU, with the remark TCU NW. What does that tell you for certain?', ok: 3, c: [
           { t: 'A thunderstorm is over the airport', w: 'TCU is towering cumulus, the stage before a thunderstorm, and the remark puts it to the north-west. A storm at the field would be reported as TS.' },
           { t: 'The automated sensor measured the cloud tops', w: 'Automated sensors look straight up and report cloud bases only. TCU and CB come from a person looking at the sky.' },
           { t: 'The cloud bases are 5,500 ft MSL', w: 'METAR heights are above the airport: 5,500 ft above the field is 6,950 ft MSL.' },
@@ -374,7 +374,7 @@ export const LESSONS = [
           run: (s, x) => { const taf = rep('S11.taf'), t = T('S11', [4, 18, 0]) + s.eta * 60000, a = tafAt(taf, t), g = a.prevailing; x.pane(0, 'timeline', { cid: 'S11', keys: ['taf'], span: [[4, 17, 0], [5, 19, 0]], marks: [{ t, label: `arrive ${zHM(t)}` }] }); x.mark([`S11.taf#g${g.gi}`, ...a.extra.map((e) => `S11.taf#g${e.gi}`)]);
             if (x.S.st.wxG !== g.gi) { x.S.st.wxG = g.gi; x.S.setWx(wxOfGroup(g, t)); }
             x.note(`${zHM(t)} on day ${day(t)} is ${local(t, caseOf('S11').tzo).text}, ${local(t, caseOf('S11').tzo).day}. In force: <code>${g.raws.join(' ')}</code>${a.extra.length ? `, and at times <code>${a.extra[0].raws.join(' ')}</code>` : ''}.`); },
-          goal: (s, seen) => [...seen.eta].some((v) => v >= 480), goalText: 'Move the arrival past midnight UTC and into the FM050200 group.' },
+          goal: (s, seen) => [...seen.eta].some((v) => v >= 480), goalText: 'Drag the Arrival slider to the right, past midnight UTC, until the FM050200 group lights up.' },
         ok: 'Convert your arrival to UTC first, with its date. Then find the last FM at or before it, and check whether a TEMPO or PROB30 covers it.' },
       { k: 'guided', h: 'An 8:30 PM arrival', rp: ['S11.taf'], sc: null, pn: [['timeline', { cid: 'S11', keys: ['taf'], span: [[4, 17, 0], [5, 19, 0]], marks: [{ t: [5, 2, 30], label: 'arrive 0230Z' }] }]],
         t: 'You plan to arrive at 8:30 PM MDT on the 4th. In UTC that is 0230Z on the 5th.',
@@ -422,7 +422,7 @@ export const LESSONS = [
           run: (s, x) => { const t0 = T('S8', [22, 15, 0]) + s.dep * 60000, t1 = t0 + (s.rt === 'pass' ? 20 : 24) * 60000, ov = advOverlap('S8', s.rt, t0, t1, 6500);
             x.pane(0, 'map', { cid: 'S8', routes: ['pass', 'north'], on: s.rt, layers: [['adv', { t0, t1 }]] }); x.pane(1, 'timeline', { cid: 'S8', keys: ['adv:tango', 'adv:sierra'], span: [[22, 14, 0], [23, 1, 0]], marks: [{ t: t0, label: `depart ${zHM(t0)}` }, { t: t1, label: 'land' }] });
             x.note(ov.map((o) => `<b>${o.a.name.replace('G-AIRMET ', '')}</b>: ${o.hit ? 'on your route, at your altitude, during the flight' : !o.part ? 'not on this route' : 'on the route, but no snapshot covers this time'}.`).join('<br>')); },
-          goal: (s) => !advOverlap('S8', s.rt, T('S8', [22, 15, 0]) + s.dep * 60000, T('S8', [22, 15, 0]) + (s.dep + 20) * 60000, 6500).find((o) => o.a.id === 'sierra').hit, goalText: 'Find a departure time or a route that keeps the flight clear of Sierra.' },
+          goal: (s) => !advOverlap('S8', s.rt, T('S8', [22, 15, 0]) + s.dep * 60000, T('S8', [22, 15, 0]) + (s.dep + 20) * 60000, 6500).find((o) => o.a.id === 'sierra').hit, goalText: 'Change the departure time or the route until the flight stays clear of G-AIRMET Sierra.' },
         ok: 'The advisory did not change: the flight did. Going around the north end, or leaving outside Sierra’s snapshots, takes the obscuration out of the flight. Tango covers both routes all afternoon, so the turbulence stays in the plan either way.' },
       { k: 'guided', h: 'Which advisory is about seeing the terrain?', sc: null, pn: [['map', { cid: 'S8', routes: ['pass'], on: 'pass', layers: [['adv', { t0: [22, 19, 30], t1: [22, 19, 50] }]] }]],
         t: 'You plan the pass route at 1930Z, at 6,500 ft.',
@@ -462,10 +462,10 @@ export const LESSONS = [
           ex: 'The [[gfa|GFA]] fills the gaps between stations. At 1630Z it shows LIFR around the field and the lake shore, IFR over the lake and MVFR to the west. It is built from observations and a model, so check it against the nearest reports.',
           rv: { pn: [['map', { cid: 'S4', layers: [['gfa', {}]] }]], ev: ['map#gfa-LIFR'] } } } },
       { k: 'try', h: 'Observed now, forecast later', rp: ['S4.s1631'], sc: { place: 'airport', views: ['lake'], all: ['lake', 'seat'], from: 'S4.s1631', wx: { vis: 20, layers: [], bank: { top: 160, vis: 3200, front: -4500 } }, mk: ['fogAdv'], illus: 'Illustration: the low cloud and mist drawn as one bank, with clear air above it' }, pn: [['map', { cid: 'S4', layers: [['gfa', {}]] }]],
-        t: 'The GFA has an observation side and a forecast side. Step through the times and read the badge and the stamp before the colours.',
+        t: 'The GFA has an observation side and a forecast side. Step through the times and check whether each picture is observed or forecast, and its time, before you read the colours.',
         do: { ctl: [{ id: 'w', type: 'seg', label: 'Time', val: 0, opts: [[0, '1630Z now'], [1, '1800Z'], [2, '2100Z'], [3, '0000Z']] }],
           run: (s, x) => { x.pane(0, 'map', s.w === 0 ? { cid: 'S4', layers: [['gfa', {}]] } : { cid: 'S4', layers: [['gfa', { src: 'gfaF', step: s.w - 1 }]] }); x.note(s.w === 0 ? '<b>Observed.</b> What is there at 1630Z: LIFR at the field.' : s.w === 1 ? '<b>Forecast for 1800Z.</b> Expected to lift to IFR: an expectation, not a fact.' : s.w === 2 ? '<b>Forecast for 2100Z.</b> MVFR over the lake side only.' : '<b>Forecast for 0000Z.</b> VFR everywhere. Note the date: 0000Z is the 3rd in UTC, still the evening of the 2nd here.'); },
-          goal: (s, seen) => seen.w.size >= 3, goalText: 'Look at the observation and at least two forecast times.' },
+          goal: (s, seen) => seen.w.size >= 3, goalText: 'Press the observation, then at least two forecast times.' },
         ok: 'Same map, same colours, two kinds of information. An observation tells you what is; a forecast tells you what someone expects. When they disagree, compare their times.' },
       { k: 'see', h: 'Question: could storms form today?', rp: ['S7.m2053'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 0.5 } }, pn: [['map', { cid: 'S7', ext: 'region', layers: [['outlook']] }]], src: 'FAA-H-8083-28B, 27.17.1 (Convective Outlook)',
         t: ['Hours before the first cell appears, the convective outlook shows where thunderstorms may form that day. On the thunderstorm afternoon it was issued at 1630Z, and KXYZ lay inside the area marked TSTM.', 'TSTM means general thunderstorms that are not expected to be severe. SLGT, slight risk, and the categories above it mean severe storms are possible. Any thunderstorm is a hazard to a light airplane.', 'The outlook is a forecast for an area and a day. It does not say when or exactly where: by 2053Z the KXYZ report had towering cumulus to the north-west, and radar showed the cell an hour later.'],
@@ -497,7 +497,7 @@ export const LESSONS = [
       { k: 'guided', h: 'Which item is out of date?', rp: ['S14.m1853', 'S14.w1755', 'S14.taf', 'S14.ua'], sc: null,
         pn: [['timeline', { cid: 'S14', keys: ['m1853', 'w1755', 'ua', 'taf'], span: [[10, 16, 0], [10, 23, 0]], marks: [{ t: [10, 19, 15], label: 'now 1915Z', cls: 'now' }] }]],
         t: 'It is still 1915Z.',
-        do: { ask: { type: 'pick', rp: ['S14.m1853', 'S14.w1755', 'S14.taf', 'S14.ua'], ask: 'Select a report, or its row on the timeline.', stem: 'Select the product that a newer one has certainly replaced by now.', ok: 'S14.w1755', hint: 'Which products are issued on a fixed schedule?', opts: [
+        do: { ask: { type: 'pick', rp: ['S14.m1853', 'S14.w1755', 'S14.taf', 'S14.ua'], ask: 'Select a report, or its row on the timeline.', stem: 'Which product is already out of date at 1915Z, because a newer one has been issued since?', ok: 'S14.w1755', hint: 'Which products are issued on a fixed schedule?', opts: [
           ['S14.w1755', 'the Cedar Flats report, 1755Z', ''], ['S14.m1853', 'the KXYZ report, 1853Z', 'It is 22 minutes old and the next one is not due until about 1953Z.'], ['S14.taf', 'the Cedar Flats TAF', 'It is still inside its valid period. It may have been amended, but nothing here shows that yet.'], ['S14.ua', 'the pilot report, 1640Z', 'It is old, but pilot reports are not made on a schedule. There may be no newer one.']],
           ex: 'Routine reports are made every hour. At 1915Z the 1755Z Cedar Flats report has been replaced by the 1855Z one. That is the first thing to update.' } } },
       { k: 'try', h: 'Ask for an update, and see what changed', rp: ['S14.m1853', 'S14.w1755', 'S14.taf', 'S14.ua'], sc: { place: 'airport', views: ['seat'], from: 'S14.m1853' },
@@ -526,7 +526,7 @@ export const LESSONS = [
       { k: 'fresh', h: 'What is an old observation worth?', rp: ['S14.ua', 'S14.w1855', 'S14.tafA'], sc: null,
         pn: [['timeline', { cid: 'S14', keys: ['ua', 'w1855', 'tafA'], span: [[10, 16, 0], [10, 23, 0]], marks: [{ t: [10, 20, 0], label: 'now 2000Z', cls: 'now' }] }]],
         t: 'It is 2000Z and you are ready to go. The only word about the pass is still the pilot report from 1640Z.',
-        do: { ask: { type: 'choice', stem: 'The report says PASS OPEN. What is it worth now?', ok: 2, c: [
+        do: { ask: { type: 'choice', stem: 'The report says PASS OPEN. How much can you rely on it now?', ok: 2, c: [
           { t: 'It settles it: a pilot saw the pass open', w: 'Saw it open at 1640Z. Since then Cedar Flats has gone from broken at 4,500 ft to broken at 2,800 ft in rain.' },
           { t: 'Nothing: pilot reports are only opinions', w: 'A pilot report is an observation, often the only one at the place you care about. Its weakness here is its age, not its kind.' },
           { t: 'Little: it is 3 hours 20 minutes old, and the newer report and the amended forecast show the weather has moved in since', w: '' },
@@ -592,7 +592,7 @@ export const LESSONS = [
             x.mark([b.depTaf.prevailing && `J.taf#g${b.depTaf.prevailing.gi}`, b.arrTaf.prevailing && `J.taf2#g${b.arrTaf.prevailing.gi}`].filter(Boolean));
             if (b.depTaf.prevailing && x.S.st.wxG !== b.depTaf.prevailing.gi) { x.S.st.wxG = b.depTaf.prevailing.gi; x.S.setWx(wxOfGroup(b.depTaf.prevailing, dep)); }
             x.note(`<b>${zHM(dep)}: ${VERDICT[b.verdict]}.</b><br>${b.why.join('<br>')}`); void gs; },
-          goal: (s, seen) => [...seen.dep].some((v) => v <= 30) && [...seen.dep].some((v) => v >= 540), goalText: 'Try a departure before 1600Z and one after 0000Z.' },
+          goal: (s, seen) => [...seen.dep].some((v) => v <= 30) && [...seen.dep].some((v) => v >= 540), goalText: 'Drag the Departure slider to a time before 1600Z, then to one after 0000Z.' },
         ok: 'The products never changed. At 1500Z the same briefing supports going. At 1900Z it says wait. For an evening departure the forecasts are fine, but every observation is ten hours old and the winds aloft block has expired, so the first job is a specific update. A briefing answers a question about one flight time.' },
     ] },
 ];

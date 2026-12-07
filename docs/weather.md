@@ -186,7 +186,7 @@ Answer: Humid, unstable air with a cold front arriving
 Sufficient water vapour, unstable air and a lifting mechanism: a thunderstorm needs all three. Humid, unstable air supplies the first two and the front supplies the lift. This is the afternoon of 22 June at KXYZ: 31/14 ahead of a cold front.  
 Source: FAA-H-8083-28B, 22.2 Necessary Ingredients for Thunderstorm Cell Formation
 
-**WX-HAZ-04.** At 2105Z you are 40 NM east of KXYZ at 4,500 ft, flying west toward it. Which plan is defensible?  
+**WX-HAZ-04.** At 2105Z you are 40 NM east of KXYZ at 4,500 ft, flying west toward it. Which plan is the safe one?  
 Answer: Turn away, land at an airport well east of the line and at least 20 miles from the storms, and wait for it to pass  
 Convective SIGMET 31C: a line of thunderstorms 40 NM wide moving east at 25 knots, tops above FL400. Stay at least 20 miles from it, out from under the anvil, and let it go by. Cold fronts pass quickly: the 2353Z report behind this one is 10 miles with scattered cloud.  
 Source: FAA-H-8083-28B, 22.8.2 Thunderstorm Avoidance Guidance and 26.2.4.2 Convective SIGMET
@@ -226,12 +226,12 @@ Answer: 47 minutes
 131153Z: day 13, 1153 UTC. Subtract 6 hours for daylight time: 5:53 AM. At 6:40 AM the report is 47 minutes old. Fog can change a great deal in that time, so look for a newer report before you decide.  
 Source: FAA-H-8083-28B, 24.4.3.3 Date and Time of Report and 3.2.2 Product Latency
 
-**WX-MET-03.** Select the group in the special report (SPECI) that crossed a value which requires a special.  
+**WX-MET-03.** Which group in the special report (SPECI) changed enough that the station had to send a special report?  
 Answer: 2SM  
 2SM: the visibility rose from 1/4 mile to 2 miles, passing 1/2, 1 and 2 miles on the way. A special report is required when the visibility crosses 3, 2, 1, 1/2 or 1/4 mile in either direction: specials report improvement as well as deterioration.  
 Source: FAA-H-8083-28B, 24.4.2 SPECI and Table 24-2 (SPECI criteria)
 
-**WX-MET-04.** What does CLR establish in this report?  
+**WX-MET-04.** What does CLR tell you in this report?  
 Answer: No cloud was detected at or below 12,000 ft. Higher cloud would not be reported  
 AUTO means no person checked the sky. An automated station uses CLR when it detects no layers at or below 12,000 ft. An observer who sees no cloud at all reports SKC. Higher cloud, or cloud away from the sensor, can be there.  
 Source: FAA-H-8083-28B, 24.4.3.9 Sky Condition Group and 24.4.3.4 Report Modifier
@@ -271,7 +271,7 @@ Answer: Between 2000Z and 2300Z expect thunderstorms with rain at times, each sp
 TEMPO 2220/2223: at times between 2000Z and 2300Z on the 22nd, for less than an hour at a time and less than half the period in total. Your 2130Z arrival is inside it, so plan for a thunderstorm at the field. The report at 2137Z that day: +TSRA, 1 1/2 miles.  
 Source: FAA-H-8083-28B, 27.4.2.10.2 Temporary (TEMPO) Group
 
-**WX-TAF-04.** The KXYZ forecast is P6SM SCT150 all day. Your route crosses Ridge Pass, 14 NM west. What does this TAF establish about the pass?  
+**WX-TAF-04.** The KXYZ forecast is P6SM SCT150 all day. Your route crosses Ridge Pass, 14 NM west. What does this TAF tell you about the pass?  
 Answer: Nothing: a TAF covers the area within 5 statute miles of the airport. The pass needs other products, such as G-AIRMETs, the GFA and pilot reports  
 A TAF is a forecast for the airport: the area within 5 statute miles of the centre of its runways. On this day G-AIRMET Sierra forecasts the mountains obscured while the TAF, correctly, forecasts good weather at the field. Both can be true.  
 Source: FAA-H-8083-28B, 27.4 Terminal Aerodrome Forecast (TAF)

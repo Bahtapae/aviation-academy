@@ -33,7 +33,7 @@ export function shuffled(list, notFirst = null) {
 }
 
 export function createBasics(ctx) {
-  const { np, goView, highlight, setLabels, showPanel, closePanel, setPip, home } = ctx;
+  const { np, goView, highlight, setLabels, showPanel, closePanel, setPip, home, locate } = ctx;
   const N = PARTS.length;
   let mode = null, deck = [], i = 0, round = 0, wrapped = false, score = { right: 0, asked: 0, missed: [] }, answer = null, order = [], seq = 0, arrivedAt = -1;
   const touched = new Map(), hidden = [];
@@ -112,7 +112,9 @@ export function createBasics(ctx) {
     let html = head(card);
     if (mode === 'study') {
       const demo = card.demo ? `<div class="demo"><p>${card.pip ? 'Try it. The small window shows what moves outside.' : 'Try it on the airplane:'}</p>${card.demo.map(([label], k) => `<button type="button" data-demo="${k}">${esc(label)}</button>`).join('')}</div>` : '';
-      html += `<header class="phead"><div><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><h2 id="ptitle" tabindex="-1">${esc(card.name)}</h2></div></header>${studyHTML(card)}${demo}
+      // where it is on the airplane, seen from above, with where you stand (drawn by the scene: locate())
+      const where = locate ? `<figure class="locmap"><canvas role="img" aria-label="The airplane seen from above, nose up: ${esc(card.name.toLowerCase())} marked in magenta, where you are looking from in blue"></canvas><figcaption><b>Seen from above</b><span><i class="lk p"></i>this part</span><span><i class="lk y"></i>you</span></figcaption></figure>` : '';
+      html += `<header class="phead"><div><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><h2 id="ptitle" tabindex="-1">${esc(card.name)}</h2></div></header>${where}${studyHTML(card)}${demo}
         <div class="bnext"><button type="button" data-prev ${i === 0 ? 'disabled' : ''}>Previous</button><button type="button" class="primary" data-next>Next part</button></div>`;
     } else {
       const q = card.q, done = answer !== null, L = 'ABCD';
@@ -125,6 +127,7 @@ export function createBasics(ctx) {
         <div class="bnext" ${done ? '' : 'hidden'}><button type="button" class="primary" data-next>${i + 1 === N ? 'See your result' : 'Next'}</button></div>`;
     }
     const p = showPanel(html, 'basics');
+    locate?.(mode === 'study' ? p.querySelector('.locmap canvas') : null, card.nodes, card.mapAt);
     p.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => { touch(card.demo[+b.dataset.demo][1]); ctx.sounds.detent(); }));
     p.querySelector('[data-next]')?.addEventListener('click', next);
     p.querySelector('[data-prev]')?.addEventListener('click', prev);

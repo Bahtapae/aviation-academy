@@ -48,6 +48,14 @@ const path = require('path');
   await p.click('#bstart [data-mode=study]');
   const s0x = await st(), i0 = s0x.i, deck0 = s0x.ids;
   ok(i0 === before0.length && deck0.slice(0, i0).every((id) => before0.includes(id)) && !before0.includes(s0x.card) && /Study · \d+ of/.test(await p.locator('#panel .bprog').textContent()) && (await p.locator('#panel .bprog').textContent()).includes(`${i0 + 1} of ${N}`), `Study continues at part ${i0 + 1} of ${N}, the first one not studied yet`);
+  // "Seen from above": every Study card has a plan view of the airplane with the part marked and the student's place
+  const map0 = await p.evaluate(() => { const cv = document.querySelector('#panel .locmap canvas'); if (!cv) return null; const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let ink = 0, mag = 0, blue = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 200) ink++; if (d[i + 3] > 128 && d[i] > d[i + 1] + 60 && d[i + 2] > d[i + 1] + 25) mag++; if (d[i + 3] > 128 && d[i + 2] > d[i] + 80 && d[i + 2] > d[i + 1] + 40) blue++; } return { w: cv.clientWidth, ink, mag, blue, url: cv.toDataURL() }; });
+  ok(map0 && map0.w >= 120 && map0.ink > 2000 && map0.mag >= 20 && map0.blue >= 10, `Study shows a map of the airplane from above, with the part (magenta) and you (blue) on it (${map0 && JSON.stringify({ w: map0.w, ink: map0.ink, mag: map0.mag, blue: map0.blue })})`);
+  const marks = await p.evaluate(() => __c172.PARTS.map((c) => { const k = __c172.locCheck(c.nodes, c.mapAt); return { id: c.id, lit: k.lit, small: k.rings.filter((q) => q.small).length, inside: k.rings.every((q) => q.x > 2 && q.x < k.w - 2 && q.y > 2 && q.y < k.h - 2) }; }));
+  const unmarked = marks.filter((m) => !m.inside || (m.lit < 20 && !m.small));
+  ok(unmarked.length === 0, `on the map, all ${N} parts are marked on the airplane: drawn in magenta, with a ring where the part is too small to see` + (unmarked.length ? ': ' + unmarked.map((m) => m.id).join(' ') : ''));
+  await p.mouse.move(300, 400); await p.mouse.down(); await p.mouse.move(120, 380, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(900);
+  ok(await p.evaluate((u) => document.querySelector('#panel .locmap canvas').toDataURL() !== u, map0 && map0.url), 'the "you" mark follows the camera when the student drags the view');
   // every part once before any repeats, and a new round in a new order (Study)
   const seen = [s0x.card];
   let wrapNote = false;
@@ -130,7 +138,7 @@ const path = require('path');
       return { id: card.id, name: card.name, labels: c.labelNodes.filter((n) => n.visible).map((n) => n.name), extra: (card.hideTest || []).filter((n) => c.np.byName(n)?.visible), named: txt.toLowerCase().includes(card.name.toLowerCase()), next: !document.querySelector('#panel .bnext').hidden, tip: !document.querySelector('#tip').hidden, answer: card.q.answer };
     });
     if (before.labels.length || before.extra.length || before.named || before.next || before.tip) leaks.push(`${before.id}: ${[before.labels.length && 'labels ' + before.labels.join(' '), before.named && 'the panel names it', before.next && 'Next shown early', before.tip && 'a name under the pointer'].filter(Boolean).join(', ')}`);
-    if (k === 0) { await arrive(); await shot('ab-06-test-question', 600); }
+    if (k === 0) { await arrive(); await shot('ab-06-test-question', 600); ok(await p.locator('#panel .locmap').count() === 0, 'Test shows no map: it would give the part away'); }
     const choice = k % 4 === 1 ? (before.answer + 1) % 4 : before.answer; if (choice === before.answer) right++;
     await p.click(`#panel [data-c="${choice}"]`);
     const after = await p.evaluate((name) => ({ labels: __c172.labelNodes.every((n) => n.visible), named: document.querySelector('#panel .reveal').textContent.includes(name), why: document.querySelector('#panel .lede').textContent.length > 20, nexts: document.querySelectorAll('#panel [data-next]').length, nextShown: !document.querySelector('#panel .bnext').hidden, marked: document.querySelectorAll('#panel .choices-q .right').length === 1 }), before.name);

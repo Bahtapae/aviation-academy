@@ -514,6 +514,78 @@ function contactShadows() {
   m.rotation.x = -Math.PI / 2; m.position.set(-3, 0.003, 0); m.renderOrder = 1; scene.add(m);
 }
 
+// ---------- "Where it is" (Airplane Basics): the airplane seen from straight above, nose up, the part in magenta ----------
+// Drawn from the model itself with an orthographic camera: the airplane once (shaded grey), then each part on its own,
+// drawn through anything above it so a drain under the wing still shows. A part too small to see at this scale gets a
+// ring. A blue dot with a wedge shows where the student stands and which way they look, and follows the camera.
+const LOC = { x0: -8.6, x1: 0.7, z0: -5.95, z1: 5.95, w: 132, k: 3 };   // world metres shown (x = forward, z = right); CSS width; render scale
+LOC.h = Math.round(LOC.w * (LOC.x1 - LOC.x0) / (LOC.z1 - LOC.z0));
+const locPx = (x, z) => [((z - LOC.z0) / (LOC.z1 - LOC.z0)) * LOC.w, ((LOC.x1 - x) / (LOC.x1 - LOC.x0)) * LOC.h];
+let locBase = null, locOn = null, locLast = '', locT = 0; const locCache = new Map();
+function locRender(scn) {
+  const W = LOC.w * LOC.k, H = LOC.h * LOC.k, rt = new THREE.WebGLRenderTarget(W, H), cam = new THREE.OrthographicCamera(LOC.z0, LOC.z1, LOC.x1, LOC.x0, 0.1, 30);
+  cam.position.set(0, 15, 0); cam.up.set(1, 0, 0); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+  const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), was = renderer.getRenderTarget();
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scn, cam);
+  const px = new Uint8Array(W * H * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, H, px);
+  renderer.setRenderTarget(was); renderer.setClearColor(cc, ca); rt.dispose();
+  // the target holds linear colour, bottom row first: flip it and encode for the 2D canvas
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), img = g.createImageData(W, H), lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) { const c = i / 255; lut[i] = Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)); }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = ((H - 1 - y) * W + x) * 4, b = (y * W + x) * 4; img.data[b] = lut[px[a]]; img.data[b + 1] = lut[px[a + 1]]; img.data[b + 2] = lut[px[a + 2]]; img.data[b + 3] = px[a + 3]; }
+  g.putImageData(img, 0, 0); return cv;
+}
+function locBaseImage() {
+  if (locBase) return locBase;
+  const tmp = new THREE.Scene(), parent = np.group.parent;
+  tmp.overrideMaterial = new THREE.MeshLambertMaterial({ color: 0xaab6bf });
+  tmp.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(3, 10, -4); tmp.add(sun);
+  tmp.add(np.group); try { locBase = locRender(tmp); } finally { parent.add(np.group); tmp.overrideMaterial.dispose(); }
+  return locBase;
+}
+function locPartImage(nodes, at = null) {
+  const key = nodes.join() + (at ? '@' + at.join() : '');
+  if (locCache.has(key)) return locCache.get(key);
+  const tmp = new THREE.Scene(), mat = new THREE.MeshBasicMaterial({ color: 0xA8236E, depthTest: false, depthWrite: false, side: THREE.DoubleSide }), shapes = np.partShapes(nodes);
+  np.group.updateMatrixWorld(true);   // after partShapes: its new meshes need their world matrices too
+  for (const sh of shapes) sh.traverse((m) => { if (!m.isMesh || m.userData.proxy || !m.layers.isEnabled(0)) return; const k = new THREE.Mesh(m.geometry, mat); k.matrixAutoUpdate = false; k.matrix.copy(m.matrixWorld); k.matrixWorldNeedsUpdate = true; tmp.add(k); });
+  let cv; try { cv = locRender(tmp); } finally { np.dropShapes(shapes); mat.dispose(); }
+  // rings for parts too small to see at this scale (each node on its own: three drains get three rings)
+  // `at` (build coordinates) marks a part whose model box is not to be trusted (the control wheel has stray vertices)
+  const rings = at ? [(() => { const c = C(...at), [x, y] = locPx(c.x, c.z); return { x, y, small: true }; })()] : nodes.map((n) => np.partBox(n)).filter((b) => !b.isEmpty()).map((b) => { const c = b.getCenter(V(0, 0, 0)), [x, y] = locPx(c.x, c.z); return { x, y, small: Math.max((b.max.z - b.min.z) / (LOC.z1 - LOC.z0) * LOC.w, (b.max.x - b.min.x) / (LOC.x1 - LOC.x0) * LOC.h) < 7 }; });
+  // a part drawn as only a few pixels whose box is not small (a stray vertex can stretch it): ring where it was drawn
+  if (!rings.some((q) => q.small)) {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0, sx = 0, sy = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 128) { const j = (i - 3) / 4; n++; sx += j % cv.width; sy += Math.floor(j / cv.width); }
+    if (n && n / (LOC.k * LOC.k) < 20) rings.push({ x: sx / n / LOC.k, y: sy / n / LOC.k, small: true });
+  }
+  const out = { cv, rings }; locCache.set(key, out); return out;
+}
+function locDraw() {
+  if (!locOn) return; const { canvas, part } = locOn, g = canvas.getContext('2d'), r = canvas.width / LOC.w;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.imageSmoothingQuality = 'high';
+  g.drawImage(locBaseImage(), 0, 0, canvas.width, canvas.height); g.drawImage(part.cv, 0, 0, canvas.width, canvas.height);
+  g.setTransform(r, 0, 0, r, 0, 0);
+  for (const q of part.rings) if (q.small) { g.lineWidth = 3.4; g.strokeStyle = '#fff'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = '#A8236E'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.fillStyle = '#A8236E'; g.beginPath(); g.arc(q.x, q.y, 1.6, 0, 7); g.fill(); }
+  // you: where the camera is, and which way it looks (along the ground)
+  const d = camera.getWorldDirection(V(0, 0, 0)); let [x, y] = locPx(camera.position.x, camera.position.z); x = clamp(x, 5, LOC.w - 5); y = clamp(y, 5, LOC.h - 5);
+  const fl = Math.hypot(d.x, d.z);
+  if (fl > 0.2) { const a = Math.atan2(-d.x, d.z), half = Math.min(0.75, (camera.fov * deg * camera.aspect) / 2); g.fillStyle = 'rgba(29,95,168,.28)'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 22, a - half, a + half); g.closePath(); g.fill(); }
+  g.lineWidth = 2; g.strokeStyle = '#fff'; g.fillStyle = '#1D5FA8'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.stroke();
+}
+// show the map for these parts in this canvas (null to stop); kept up to date as the camera moves
+function locate(canvas, nodes, at = null) {
+  if (!canvas || !np) { locOn = null; return; }
+  const dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = LOC.w * dpr; canvas.height = LOC.h * dpr; canvas.style.width = LOC.w + 'px'; canvas.style.height = LOC.h + 'px';
+  locOn = { canvas, part: locPartImage(nodes, at) }; locLast = ''; locDraw();
+}
+function locTick(dt) {
+  if (!locOn) return; if (!locOn.canvas.isConnected) { locOn = null; return; }
+  locT += dt; if (locT < 0.1) return; locT = 0;
+  const d = camera.getWorldDirection(V(0, 0, 0)), k = [camera.position.x, camera.position.z, d.x, d.z].map((v) => v.toFixed(2)).join();
+  if (k !== locLast) { locLast = k; locDraw(); }
+}
+
 // ---------- loop ----------
 const clock = new THREE.Clock(); let frames = 0, ftAcc = 0, adaptT = 0, syncT = 0;
 function frame() {
@@ -536,7 +608,7 @@ function frame() {
   if (np && PAGE === 'explore' && exploring() && np.P.door_L > 0.85) { tmpV.copy(SEAT_LABEL).project(camera); const on = tmpV.z < 1 && Math.abs(tmpV.x) < 0.92 && Math.abs(tmpV.y) < 0.9 && rig.pos.distanceTo(SEAT_LABEL) < 14; ui.getin.hidden = !on; if (on) ui.getin.style.transform = `translate(${((tmpV.x + 1) / 2) * W}px, ${((1 - tmpV.y) / 2) * H}px) translate(-50%, -100%)`; }
   else if (!ui.getin.hidden) ui.getin.hidden = true;
   syncT += dt; if (syncT > 0.15 && panelOwner === 'controls') { syncT = 0; controls.sync(false); }
-  basics?.step(dt, t);
+  basics?.step(dt, t); locTick(dt);
   composer.render(); renderPip();
   frames++; ftAcc += dt; adaptT += dt;
   if (adaptT > 3) { const avg = ftAcc / frames; if (!levelLocked && avg > 0.03 && level < 1 && clock.elapsedTime > 8) { setLevel(level + 1, false); toast('Switched to Standard quality to keep things smooth. You can change it under Settings.', 4200); } frames = 0; ftAcc = 0; adaptT = 0; }
@@ -553,7 +625,7 @@ loadPlane2({ base: MODELS, keep: ['Cowl_Lower', ...PARTS.flatMap((p) => p.hideNo
   controls = createControls({ np, sounds, toast, onToggle: () => { if (panelOwner === 'part' && selected) { /* the action label may have changed */ } refreshUI(); } });
   addItems(); contactShadows();
   rig.mode = 'explore';
-  if (PAGE === 'basics') basics = createBasics({ np, C, V, rig, camera, scene, sounds, toast, goView, highlight, setLabels, showPanel, closePanel, setPip, panelEl: ui.panel, isMoving: () => !!move, seated: () => seatedHere, home: () => { if (seatedHere) getOut(() => fly('door')); else fly('door'); }, refreshUI, SPOTS, startOrbit });
+  if (PAGE === 'basics') basics = createBasics({ np, C, V, rig, camera, scene, sounds, toast, goView, highlight, setLabels, showPanel, closePanel, setPip, panelEl: ui.panel, isMoving: () => !!move, seated: () => seatedHere, home: () => { if (seatedHere) getOut(() => fly('door')); else fly('door'); }, refreshUI, SPOTS, startOrbit, locate }); if (PAGE === 'basics') setTimeout(() => locBaseImage(), 0);
   else { ui.hint.innerHTML = touchFirst ? 'Tap any part of the airplane to learn about it. Drag to look around.' : 'Click any part of the airplane to learn about it. Drag to look around; walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, rise and sink with <kbd>Space</kbd> and <kbd>C</kbd>.'; ui.hint.hidden = false; setTimeout(firstUse, 16000); }
   refreshUI();
   renderer.compile(scene, camera);
@@ -562,4 +634,4 @@ loadPlane2({ base: MODELS, keep: ['Cowl_Lower', ...PARTS.flatMap((p) => p.hideNo
 
 // ---------- for the automated checks ----------
 window.__c172 = { rayCtor: THREE.Raycaster, cardForNode, get np() { return np; }, get basics() { return basics; }, rig, camera, scene, renderer, outline, composer, items, pick, goView, getIn, getOut, inspectEngine, exitInspect, fly, SPOTS, selectPart, showControls, closePanel, highlight, setLabels, get labelNodes() { return labelNodes; },
-  get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, finishMove: () => { while (move) { move.t = move.T; stepMove(0); } }, get seatedHere() { return seatedHere; }, get panelOwner() { return panelOwner; }, get outlined() { return outline.selectedObjects; }, get vo() { return vo; }, col, PARTS };
+  get move() { return move; }, setT: (f) => { if (move) move.t = f * move.T; }, finishMove: () => { while (move) { move.t = move.T; stepMove(0); } }, get seatedHere() { return seatedHere; }, locCheck: (nodes, at) => { const { cv, rings } = locPartImage(nodes, at), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) lit++; return { lit: lit / (LOC.k * LOC.k), rings, w: LOC.w, h: LOC.h }; }, get panelOwner() { return panelOwner; }, get outlined() { return outline.selectedObjects; }, get vo() { return vo; }, col, PARTS };

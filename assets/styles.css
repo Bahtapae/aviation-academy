@@ -313,6 +313,11 @@ figure.diagram svg { display: block; width: 100%; height: auto; border: 1px soli
 .pip i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--hero-line); font-size: .78rem; font-weight: 700; color: var(--hero-ink); }
 .pip.on { color: var(--hero-ink); }
 .pip.on i { background: var(--magenta); border-color: var(--magenta); }
+.next-sec { font-size: .9rem; font-weight: 700; letter-spacing: .02em; color: var(--hero-muted); position: relative; z-index: 1; margin-bottom: -8px; }
+.next-prog { display: grid; gap: 6px; font-size: .95rem; color: var(--hero-ink); position: relative; z-index: 1; max-width: 46ch; }
+.next-bar { display: block; height: 8px; border-radius: 999px; background: var(--hero-line); overflow: hidden; }
+.next-bar i { display: block; height: 100%; min-width: 4px; border-radius: 999px; background: var(--magenta); }
+.next-done { font-size: .88rem; color: var(--hero-muted); position: relative; z-index: 1; }
 .start-btn { justify-self: start; background: var(--hero-ink); color: var(--hero-bg); border-color: var(--hero-ink); font-size: 1.05rem; padding: 14px 20px; transition: transform .2s; }
 
 .ahead-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 2px 0 12px; }

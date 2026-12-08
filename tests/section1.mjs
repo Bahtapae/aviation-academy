@@ -11,11 +11,14 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(process.env.NODE_PATH || '', 'playwright'))); }
 const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
 const OUT = path.join(ROOT, 'test-output'); fs.mkdirSync(OUT, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 let passed = 0; const fails = [];
 const ok = (c, m) => { if (c) { passed++; console.log('  ✓', m); } else { fails.push(m); console.log('  ✗', m); } };
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 async function newPage(viewport = { width: 1280, height: 900 }, extra = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: 'light', ...extra });
+  // BASE http://site.test/ serves the repo through Playwright's request routing (no web server needed)
+  if (BASE.startsWith('http://site.test/')) await ctx.route('http://site.test/**', (r) => { let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f.endsWith('/')) f += 'index.html'; const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return r.fulfill({ status: 404, body: 'not found' }); r.fulfill({ status: 200, body: fs.readFileSync(fp), contentType: TYPES[path.extname(fp)] || 'application/octet-stream' }); });
   const page = await ctx.newPage(); page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|ERR_TUNNEL|ERR_FAILED/.test(m.text())) page.errors.push(m.text()); });
@@ -97,8 +100,9 @@ ok(/Fly an airplane for fun/.test(await text(page.locator('.word details').first
 await page.screenshot({ path: path.join(OUT, '10-section1-done.png'), fullPage: true });
 await page.goto(BASE + '#/'); await page.waitForTimeout(300);
 ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open').first())), 'home marks Section 1 complete');
-ok(/Review section 1/.test(await text(page.locator('.start-card'))), 'home now offers to review section 1');
-await page.goto(BASE + '#/course/4'); await page.waitForTimeout(200);
+ok(/Your next section/.test(await text(page.locator('.start-card'))) && /Section 2 of 11/.test(await text(page.locator('.start-card'))) && /Start section 2/.test(await text(page.locator('.start-card'))), 'home now points to the next step: Section 2');
+ok(/Finished: Section 1/.test(await text(page.locator('.start-card'))), 'and says Section 1 is finished');
+await page.goto(BASE + '#/course/8'); await page.waitForTimeout(200);
 ok(/coming later/.test(await text(page.locator('main'))), 'later sections say they are coming next');
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 

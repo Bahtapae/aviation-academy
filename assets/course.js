@@ -62,25 +62,65 @@ window.AACourse = (() => {
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
       const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
-      return `<li class="${open ? 'open' : 'later'}${s.id === 'becoming' && pr.done ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      const fin = s.built && (s.id === 'becoming' ? pr.done : !!placeOf(s)?.done);
+      return `<li class="${open ? 'open' : 'later'}${fin ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
+  }
+
+  // ---------- where the student is ----------
+  // For each open section: started, finished (its test taken; Section 1: its four parts), how much of its Study is done
+  // (0..1), and one line in words. Every number comes from the section's own saved progress in this browser.
+  function placeOf(s) {
+    const of = (d, n, what) => `${d} of ${n} ${what}`;
+    switch (s.id) {
+      case 'becoming': { const p = s1Progress(); return { started: p.started, done: p.done, frac: p.count / 4, line: p.done ? 'Complete' : of(p.count, 4, 'parts done') }; }
+      case 'basics': { const b = basicsProgress(), d = (b.studied || []).length; return { started: d > 0 || !!b.best, done: !!b.best, frac: d / BASICS_PARTS, line: b.best ? `Best test ${b.best.right} of ${b.best.of}` : of(d, BASICS_PARTS, 'parts studied') }; }
+      case 'flight': { const f = flightProgress(), d = Object.keys(f.studied || {}).length; return { started: d > 0 || !!f.best, done: !!f.best, frac: d / FLIGHT_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, FLIGHT_LESSONS, 'lessons studied') }; }
+      case 'systems': { const f = systemsProgress(), d = systemsDone(f); return { started: d > 0 || !!f.best || !!Object.keys(f.lessons || {}).length, done: !!f.best, frac: d / SYSTEMS_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, SYSTEMS_LESSONS, 'lessons done') }; }
+      case 'performance': { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / PERFORMANCE_STEPS, line: b != null ? `Best test ${b}%` : of(d, PERFORMANCE_STEPS, 'Study steps done') }; }
+      case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
+      case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Question bank and a guided flight' }; }
+      default: return null;
+    }
+  }
+  // the next step: the first open section, in course order, that is not finished yet
+  function nextStep() {
+    const places = SECTIONS.filter((s) => s.built).map((s) => ({ s, p: placeOf(s) })).filter((x) => x.p);
+    return { any: places.some((x) => x.p.started), next: places.find((x) => !x.p.done) || null, done: places.filter((x) => x.p.done).map((x) => x.s) };
+  }
+  const ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+  function nextCardHTML(ns) {
+    const { s, p } = ns.next, pct = Math.round(Math.min(1, p.frac) * 100);
+    const hint = p.done ? '' : p.frac >= 1 ? ' · Study is done: the test is next' : '';
+    const nums = ns.done.map((x) => x.n), doneLine = nums.length ? `<span class="next-done">Finished: ${nums.length === 1 ? `Section ${nums[0]}` : `Sections ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`}</span>` : '';
+    return `<a class="start-card next-card" href="#/course/${s.n}" aria-describedby="start-desc">
+          <span class="start-tag">${p.started ? 'Continue where you are' : 'Your next section'}</span>
+          <span class="next-sec">Section ${s.n} of ${SECTIONS.length}</span>
+          <h1 id="hero-h">${esc(s.title)}</h1>
+          <span class="start-desc" id="start-desc">${esc(s.about)}</span>
+          <span class="next-prog"><span class="next-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span>${esc(p.line)}${hint}</span></span>
+          ${doneLine}
+          <span class="btn start-btn">${p.started ? 'Continue' : 'Start'} section ${s.n}${ARROW}</span>
+        </a>`;
   }
 
   // ---------- home ----------
   function renderHome($main, extras = '') {
     const pr = s1Progress();
     const label = pr.done ? 'Review section 1' : pr.started ? 'Continue section 1' : 'Start section 1';
+    // once Section 1 is finished, the hero shows the next step (the first section, in order, not finished); until then, Section 1's own card
+    const ns = nextStep(), resume = ns.any && ns.next && ns.next.s.id !== 'becoming';
     const pips = ['What could I do?', 'How do people become pilots?', 'Written test or checkride?', 'Quick check'];
     $main.innerHTML = `${extras}<div class="home2">
       <section class="hero" aria-labelledby="hero-h">
         <p class="hero-kicker">Ground school for the FAA Private Pilot Airplane knowledge test, starting from zero</p>
-        <a class="start-card" href="#/course/1" aria-describedby="start-desc">
-          <span class="start-tag">Start here</span>
+        ${resume ? nextCardHTML(ns) : `<a class="start-card" href="#/course/1" aria-describedby="start-desc">
+          <span class="start-tag">${pr.started ? 'Continue where you are' : 'Start here'}</span>
           <h1 id="hero-h">Becoming a private pilot</h1>
           <span class="start-desc" id="start-desc">Three questions, about 15 minutes. By the end you can say what a private pilot can do, what you’ll study here, and what you’ll learn at flight school.</span>
           <span class="start-qs">${pips.map((p, i) => `<span class="pip${pr.parts[i] ? ' on' : ''}"><i aria-hidden="true">${i + 1}</i>${esc(p)}</span>`).join('')}</span>
-          <span class="btn start-btn">${label}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
-        </a>
+          <span class="btn start-btn">${label}${ARROW}</span>
+        </a>`}
       </section>
       <section class="path-ahead" aria-labelledby="ahead-h">
         <div class="ahead-head"><h2 id="ahead-h">The path ahead</h2><span>11 sections, in order</span></div>

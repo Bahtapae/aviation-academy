@@ -40,13 +40,20 @@ const path = require('path');
   ok(distinct, 'four starts (Study twice, Test twice) gave four different orders');
   console.log('   first five of each:', Object.entries(runs).map(([k, v]) => `${k}: ${v.slice(0, 5).join(' ')}`).join(' | '));
 
-  // every part once before any repeats, and a new round in a new order (Study)
+  // Study picks up where the student left off: the parts already studied (by the starts above) sit at the front of the
+  // order and Study opens at the first part not studied yet
+  const before0 = await p.evaluate(() => [...new Set(JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).studied)]);
+  const studyPlac = await p.evaluate(() => document.querySelector('#bstart [data-mode=study] small').textContent + ' | ' + document.querySelector('#bstart .where').textContent);
+  ok(before0.length > 0 && studyPlac.includes(`Continue: ${N - before0.length} parts to go`) && studyPlac.includes(`studied ${before0.length} of ${N}`), `the start says how much is studied and that Study continues (${studyPlac})`);
   await p.click('#bstart [data-mode=study]');
-  const seen = [(await st()).card];
+  const s0x = await st(), i0 = s0x.i, deck0 = s0x.ids;
+  ok(i0 === before0.length && deck0.slice(0, i0).every((id) => before0.includes(id)) && !before0.includes(s0x.card) && /Study · \d+ of/.test(await p.locator('#panel .bprog').textContent()) && (await p.locator('#panel .bprog').textContent()).includes(`${i0 + 1} of ${N}`), `Study continues at part ${i0 + 1} of ${N}, the first one not studied yet`);
+  // every part once before any repeats, and a new round in a new order (Study)
+  const seen = [s0x.card];
   let wrapNote = false;
-  for (let k = 1; k < 2 * N; k++) { await p.evaluate(() => __c172.basics.next()); seen.push((await st()).card); if (k === N) wrapNote = await p.locator('#panel .wrap-note').count() === 1; }
-  const r1 = seen.slice(0, N), r2 = seen.slice(N);
-  ok(new Set(r1).size === N && new Set(r2).size === N && r1.join() !== r2.join() && seen[N] !== seen[N - 1], `Study: the first ${N} parts are all different, then a second round starts in a new order without repeating the last part`);
+  for (let k = 1; k < 2 * N - i0; k++) { await p.evaluate(() => __c172.basics.next()); seen.push((await st()).card); if (k === N - i0) wrapNote = await p.locator('#panel .wrap-note').count() === 1; }
+  const r1 = deck0.slice(0, i0).concat(seen.slice(0, N - i0)), r2 = seen.slice(N - i0);
+  ok(new Set(r1).size === N && new Set(r2).size === N && r1.join() !== r2.join() && r2[0] !== r1[N - 1], `Study: the first ${N} parts are all different, then a second round starts in a new order without repeating the last part`);
   ok(wrapNote, 'the second round tells the student it has started again in a new order');
   await p.evaluate(() => __c172.basics.exit()); await arrive();
 
@@ -95,6 +102,24 @@ const path = require('path');
     await p.evaluate(() => __c172.basics.exit()); await arrive();
   }
 
+  // ---------- Test: a test left part-way is kept and resumed ----------
+  await p.click('#bstart [data-mode=test]');
+  const tdeck = (await st()).ids; let tr = 0;
+  for (let k = 0; k < 3; k++) { const a = await p.evaluate(() => { const c = __c172; return c.PARTS.find((x) => x.id === c.basics.state.card).q.answer; }); const pick = k === 1 ? (a + 1) % 4 : a; if (pick === a) tr++; await p.click(`#panel [data-c="${pick}"]`); await p.click('#panel [data-next]'); }
+  ok((await p.locator('#panel [data-exit]').textContent()) === 'Pause', 'during a test, the leave button says Pause');
+  await p.click('#panel [data-exit]'); await arrive();
+  const pz = await p.evaluate(() => ({ small: document.querySelector('#bstart [data-mode=test] small').textContent, where: document.querySelector('#bstart .where').textContent, run: JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run }));
+  ok(pz.small === 'Resume at question 4' && pz.where.includes(`paused after 3 of ${N} questions (${tr} right so far)`) && pz.run && pz.run.done === 3 && pz.run.ids.join() === tdeck.join(), `after Pause, the start offers to resume at question 4 and the test is saved (${pz.small} | ${pz.where})`);
+  await p.click('#bstart [data-mode=test]');
+  const rz = await st();
+  ok(rz.i === 3 && rz.ids.join() === tdeck.join() && rz.score.asked === 3 && rz.score.right === tr && (await p.locator('#panel .bprog').textContent()).includes(`4 of ${N} · ${tr} right`), 'Resume opens question 4 of the same test, with the same score');
+  await p.click('#panel [data-exit]'); await arrive();
+  await p.click('#bstart [data-newtest]');
+  const nz = await st(), nrun = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run || null);
+  ok(nz.i === 0 && nz.score.asked === 0 && nz.ids.join() !== tdeck.join() && !nrun, '"Start a new test instead" starts question 1 of a new order and drops the paused one');
+  await p.evaluate(() => __c172.basics.exit()); await arrive();
+  ok(await p.evaluate(() => document.querySelector('#bstart [data-mode=test] small').textContent) === 'One question per part', 'a new test left before any answer leaves nothing to resume');
+
   // ---------- Test: labels hidden until the answer ----------
   await p.click('#bstart [data-mode=test]');
   let leaks = [], afterBad = [], right = 0;
@@ -119,6 +144,7 @@ const path = require('path');
   ok(result === `${right} of ${N} right`, `the round ends with the score: ${result}`);
   await shot('ab-08-test-result', 300);
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).best.right) === right, 'the best score is saved for the course page');
+  ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run), 'a finished test leaves nothing to resume');
   // a student clicking Next many times quickly: the camera must end where the last part wants it, and stay there once
   // the pilot door has finished moving (an older climb in or out must not take over)
   await p.evaluate(() => __c172.basics.start('study')); const race = [];

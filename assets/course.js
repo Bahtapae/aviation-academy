@@ -74,7 +74,7 @@ window.AACourse = (() => {
     const of = (d, n, what) => `${d} of ${n} ${what}`;
     switch (s.id) {
       case 'becoming': { const p = s1Progress(); return { started: p.started, done: p.done, frac: p.count / 4, line: p.done ? 'Complete' : of(p.count, 4, 'parts done') }; }
-      case 'basics': { const b = basicsProgress(), d = (b.studied || []).length; return { started: d > 0 || !!b.best, done: !!b.best, frac: d / BASICS_PARTS, line: b.best ? `Best test ${b.best.right} of ${b.best.of}` : of(d, BASICS_PARTS, 'parts studied') }; }
+      case 'basics': { const b = basicsProgress(), d = (b.studied || []).length; return { started: d > 0 || !!b.best || !!b.run, done: !!b.best, frac: d / BASICS_PARTS, line: (b.best ? `Best test ${b.best.right} of ${b.best.of}` : of(d, BASICS_PARTS, 'parts studied')) + (b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? ` · test paused after ${b.run.done} questions` : '') }; }
       case 'flight': { const f = flightProgress(), d = Object.keys(f.studied || {}).length; return { started: d > 0 || !!f.best, done: !!f.best, frac: d / FLIGHT_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, FLIGHT_LESSONS, 'lessons studied') }; }
       case 'systems': { const f = systemsProgress(), d = systemsDone(f); return { started: d > 0 || !!f.best || !!Object.keys(f.lessons || {}).length, done: !!f.best, frac: d / SYSTEMS_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, SYSTEMS_LESSONS, 'lessons done') }; }
       case 'performance': { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / PERFORMANCE_STEPS, line: b != null ? `Best test ${b}%` : of(d, PERFORMANCE_STEPS, 'Study steps done') }; }
@@ -158,7 +158,7 @@ window.AACourse = (() => {
           <div class="ck-ways">
             <div><a class="btn enter-btn" href="basics/" id="start-basics">Open Airplane Basics</a><small>Study first if the parts are new to you, then Test. Study shows how each part works on the model; Test hides every label until you answer.</small></div>
           </div>
-          <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}Progress is saved in this browser.</p>
+          <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}${b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? `Your test is paused after ${b.run.done} of ${BASICS_PARTS} questions. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
       <section class="ck-sources" aria-labelledby="ab-src-h">

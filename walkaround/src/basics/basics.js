@@ -5,6 +5,9 @@
 //          movement explains it (a small outside view shows what moves while you work a control inside).
 //   Test:  one question per part. Every printed label on the airplane is hidden and the part is not named until the
 //          student answers; then the answer, a short explanation and the part's name appear, with one Next button.
+// Both pick up where the student left off: Study continues with the parts not studied yet (the ones already studied
+// sit behind it, so Previous reaches them), and a Test left part-way is kept, in the same order, until it is finished
+// or the student starts a new one.
 import { PARTS, CATEGORIES, SRC } from './parts.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -35,6 +38,13 @@ export function createBasics(ctx) {
   let mode = null, deck = [], i = 0, round = 0, wrapped = false, score = { right: 0, asked: 0, missed: [] }, answer = null, order = [], seq = 0, arrivedAt = -1;
   const touched = new Map(), hidden = [];
   const store = load(); store.studied ||= [];
+  const byId = new Map(PARTS.map((p) => [p.id, p]));
+  const studiedSet = () => new Set(store.studied.filter((id) => byId.has(id)));
+  // a test left part-way: its order, how many questions were answered, and the score so far. Only kept while it still
+  // matches today's parts exactly.
+  const paused = () => { const r = store.run; return r && Array.isArray(r.ids) && r.ids.length === N && new Set(r.ids).size === N && r.ids.every((id) => byId.has(id)) && r.done > 0 && r.score ? r : null; };
+  const keepRun = () => { store.run = { ids: deck.map((d) => d.id), done: score.asked, score: { right: score.right, asked: score.asked, missed: [...score.missed] } }; save(store); };
+  const dropRun = () => { if (store.run) { delete store.run; save(store); } };
 
   // ---- the two choices, beside the airplane ----
   const startEl = document.createElement('section');
@@ -42,17 +52,41 @@ export function createBasics(ctx) {
   startEl.innerHTML = `<h2 id="bs-h">Airplane Basics</h2>
     <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
     <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>One question per part</small></button></div>
-    <p class="best" ${store.best ? '' : 'hidden'}>Best test so far: ${store.best ? `${store.best.right} of ${store.best.of}` : ''}</p>`;
+    <p class="where" hidden></p>
+    <p class="best" hidden></p>`;
   document.body.appendChild(startEl);
   startEl.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode)));
+  startEl.addEventListener('click', (e) => { if (e.target.closest('[data-newtest]')) start('test', true); });
+  // what the two choices do for this student: continue Study, resume a paused test, the best score so far
+  function placard() {
+    const k = studiedSet().size, r = paused();
+    startEl.querySelector('[data-mode=study] small').textContent = k > 0 && k < N ? `Continue: ${N - k} parts to go` : k >= N ? 'Go round again' : 'Learn each part';
+    startEl.querySelector('[data-mode=test] small').textContent = r ? (r.done >= N ? 'See your result' : `Resume at question ${r.done + 1}`) : 'One question per part';
+    const lines = [];
+    if (k) lines.push(k < N ? `You have studied ${k} of ${N} parts. Study continues with the ones you have not seen yet.` : `You have studied all ${N} parts. Study goes round again, in a new order.`);
+    if (r) lines.push(`Your test is paused after ${r.done} of ${N} questions (${r.score.right} right so far). <button type="button" class="link" data-newtest>Start a new test instead</button>`);
+    const w = startEl.querySelector('.where'); w.hidden = !lines.length; w.innerHTML = lines.join(' ');
+    const b = startEl.querySelector('.best'); b.hidden = !store.best; b.textContent = store.best ? `Best test so far: ${store.best.right} of ${store.best.of}` : '';
+  }
+  placard();
 
   // model state a card changes (a demonstration, an open door, the cowling off) is put back when the card is left
   function touch(props) { for (const k of Object.keys(props)) if (!touched.has(k)) touched.set(k, np.T[k]); for (const [k, v] of Object.entries(props)) np.set(k, v); }
   function restore() { for (const [k, v] of touched) np.set(k, v); touched.clear(); for (const n of hidden) n.visible = true; hidden.length = 0; setPip(null); }
 
-  function start(m) {
-    restore(); mode = m; deck = shuffled(PARTS); i = 0; round = 0; wrapped = false; score = { right: 0, asked: 0, missed: [] };
-    startEl.hidden = true; show();
+  function start(m, fresh = false) {
+    restore(); mode = m; round = 0; wrapped = false; score = { right: 0, asked: 0, missed: [] }; deck = shuffled(PARTS); i = 0;
+    const r = m === 'test' && !fresh ? paused() : null;
+    if (r) { deck = r.ids.map((id) => byId.get(id)); score = { right: r.score.right, asked: r.done, missed: [...(r.score.missed || [])] }; i = Math.min(r.done, N - 1); }
+    else if (m === 'test') dropRun();
+    else {
+      // Study: the parts already studied first (shuffled), then the rest (shuffled); start at the first one not studied
+      const seen = studiedSet();
+      if (seen.size > 0 && seen.size < N) { deck = [...shuffled(PARTS.filter((p) => seen.has(p.id))), ...shuffled(PARTS.filter((p) => !seen.has(p.id)))]; i = seen.size; }
+    }
+    startEl.hidden = true;
+    if (r && r.done >= N) { results(); return; }   // every question answered, but the student left before the result
+    show();
   }
   function show() {
     restore();
@@ -69,7 +103,7 @@ export function createBasics(ctx) {
   }
   function head(card) {
     const other = mode === 'study' ? 'test' : 'study';
-    return `<div class="bhead"><span class="bprog">${mode === 'study' ? 'Study' : 'Test'} · ${i + 1} of ${N}${mode === 'test' ? ` · ${score.right} right` : ''}</span><span class="bbtns"><button type="button" data-sw="${other}">Switch to ${other === 'test' ? 'Test' : 'Study'}</button><button type="button" data-exit>Exit</button></span></div>
+    return `<div class="bhead"><span class="bprog">${mode === 'study' ? 'Study' : 'Test'} · ${i + 1} of ${N}${mode === 'test' ? ` · ${score.right} right` : ''}</span><span class="bbtns"><button type="button" data-sw="${other}">Switch to ${other === 'test' ? 'Test' : 'Study'}</button><button type="button" data-exit>${mode === 'test' ? 'Pause' : 'Exit'}</button></span></div>
       <div class="meter" aria-hidden="true"><i style="width:${((i + 1) / N) * 100}%"></i></div>
       ${wrapped && i === 0 ? `<p class="wrap-note">You have been through all ${N} parts. Here they are again, in a new order.</p>` : ''}`;
   }
@@ -104,6 +138,7 @@ export function createBasics(ctx) {
     if (mode !== 'test' || answer !== null) return;
     const card = deck[i]; answer = c; score.asked++;
     if (c === card.q.answer) score.right++; else score.missed.push(card.id);
+    keepRun();
     for (const o of hidden) if ((card.hideTest || []).includes(o.name)) o.visible = true;
     setLabels(true);
     render('next');
@@ -117,7 +152,7 @@ export function createBasics(ctx) {
   function prev() { if (mode === 'study' && i > 0) { i--; show(); } }
   function results() {
     restore(); highlight(null); setLabels(true); seq++;
-    const best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; store.best = best; save(store);
+    const best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; store.best = best; delete store.run; save(store);
     const missed = score.missed.map((id) => PARTS.find((p) => p.id === id));
     const p = showPanel(`<div class="bhead"><span class="bprog">Test complete</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
       <h2 id="ptitle" tabindex="-1">${score.right} of ${N} right</h2>
@@ -130,7 +165,7 @@ export function createBasics(ctx) {
   }
   function exit() {
     restore(); seq++; mode = null; setLabels(true); highlight(null); closePanel(); startEl.hidden = false; home();
-    const b = startEl.querySelector('.best'); if (store.best) { b.hidden = false; b.textContent = `Best test so far: ${store.best.right} of ${store.best.of}`; }
+    placard();
     startEl.querySelector('[data-mode=study]').focus({ preventScroll: true });
   }
 

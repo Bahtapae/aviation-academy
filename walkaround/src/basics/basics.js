@@ -8,6 +8,8 @@
 // Both pick up where the student left off: Study continues with the parts not studied yet (the ones already studied
 // sit behind it, so Previous reaches them), and a Test left part-way is kept, in the same order, until it is finished
 // or the student starts a new one.
+// After a test, "Study the N you missed" goes over just those parts, then offers a short test on them (which never
+// changes the best score). The start remembers the parts the last test missed.
 import { PARTS, CATEGORIES, SRC } from './parts.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -36,6 +38,7 @@ export function createBasics(ctx) {
   const { np, goView, highlight, setLabels, showPanel, closePanel, setPip, home, locate } = ctx;
   const N = PARTS.length;
   let mode = null, deck = [], i = 0, round = 0, wrapped = false, score = { right: 0, asked: 0, missed: [] }, answer = null, order = [], seq = 0, arrivedAt = -1;
+  let only = null;   // a review: just these part ids (the ones a test missed)
   const touched = new Map(), hidden = [];
   const store = load(); store.studied ||= [];
   const byId = new Map(PARTS.map((p) => [p.id, p]));
@@ -56,7 +59,8 @@ export function createBasics(ctx) {
     <p class="best" hidden></p>`;
   document.body.appendChild(startEl);
   startEl.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode)));
-  startEl.addEventListener('click', (e) => { if (e.target.closest('[data-newtest]')) start('test', true); });
+  startEl.addEventListener('click', (e) => { if (e.target.closest('[data-newtest]')) start('test', true); else if (e.target.closest('[data-review]')) start('study', false, missedIds()); });
+  const missedIds = () => (Array.isArray(store.missed) ? store.missed.filter((id) => byId.has(id)) : []);
   // what the two choices do for this student: continue Study, resume a paused test, the best score so far
   function placard() {
     const k = studiedSet().size, r = paused();
@@ -65,6 +69,8 @@ export function createBasics(ctx) {
     const lines = [];
     if (k) lines.push(k < N ? `You have studied ${k} of ${N} parts. Study continues with the ones you have not seen yet.` : `You have studied all ${N} parts. Study goes round again, in a new order.`);
     if (r) lines.push(`Your test is paused after ${r.done} of ${N} questions (${r.score.right} right so far). <button type="button" class="link" data-newtest>Start a new test instead</button>`);
+    const miss = missedIds();
+    if (!r && miss.length) lines.push(`Your last test missed ${miss.length} part${miss.length === 1 ? '' : 's'}. <button type="button" class="link" data-review>Study just ${miss.length === 1 ? 'that one' : 'those'}</button>`);
     const w = startEl.querySelector('.where'); w.hidden = !lines.length; w.innerHTML = lines.join(' ');
     const b = startEl.querySelector('.best'); b.hidden = !store.best; b.textContent = store.best ? `Best test so far: ${store.best.right} of ${store.best.of}` : '';
   }
@@ -74,10 +80,12 @@ export function createBasics(ctx) {
   function touch(props) { for (const k of Object.keys(props)) if (!touched.has(k)) touched.set(k, np.T[k]); for (const [k, v] of Object.entries(props)) np.set(k, v); }
   function restore() { for (const [k, v] of touched) np.set(k, v); touched.clear(); for (const n of hidden) n.visible = true; hidden.length = 0; setPip(null); }
 
-  function start(m, fresh = false) {
+  function start(m, fresh = false, sub = null) {
     restore(); mode = m; round = 0; wrapped = false; score = { right: 0, asked: 0, missed: [] }; deck = shuffled(PARTS); i = 0;
-    const r = m === 'test' && !fresh ? paused() : null;
-    if (r) { deck = r.ids.map((id) => byId.get(id)); score = { right: r.score.right, asked: r.done, missed: [...(r.score.missed || [])] }; i = Math.min(r.done, N - 1); }
+    only = sub ? [...new Set(sub)].filter((id) => byId.has(id)) : null; if (only && !only.length) only = null;
+    const r = m === 'test' && !fresh && !only ? paused() : null;
+    if (only) deck = shuffled(only.map((id) => byId.get(id)));   // a review leaves the saved test and Study's place alone
+    else if (r) { deck = r.ids.map((id) => byId.get(id)); score = { right: r.score.right, asked: r.done, missed: [...(r.score.missed || [])] }; i = Math.min(r.done, N - 1); }
     else if (m === 'test') dropRun();
     else {
       // Study: the parts already studied first (shuffled), then the rest (shuffled); start at the first one not studied
@@ -96,15 +104,15 @@ export function createBasics(ctx) {
     setLabels(mode !== 'test');
     highlight(card.nodes, !!card.xray);
     const my = ++seq;
-    goView(card.view, () => { if (my !== seq) return; arrivedAt = i; if (mode === 'study' && card.pip) setPip(card.pip); });
+    goView({ ...card.view, shutDoor: true }, () => { if (my !== seq) return; arrivedAt = i; if (mode === 'study' && card.pip) setPip(card.pip); });
     if (mode === 'test') order = shuffled([0, 1, 2, 3]);
     if (mode === 'study' && !store.studied.includes(card.id)) { store.studied.push(card.id); save(store); }
     render(true);
   }
   function head(card) {
-    const other = mode === 'study' ? 'test' : 'study';
-    return `<div class="bhead"><span class="bprog">${mode === 'study' ? 'Study' : 'Test'} · ${i + 1} of ${N}${mode === 'test' ? ` · ${score.right} right` : ''}</span><span class="bbtns"><button type="button" data-sw="${other}">Switch to ${other === 'test' ? 'Test' : 'Study'}</button><button type="button" data-exit>${mode === 'test' ? 'Pause' : 'Exit'}</button></span></div>
-      <div class="meter" aria-hidden="true"><i style="width:${((i + 1) / N) * 100}%"></i></div>
+    const other = mode === 'study' ? 'test' : 'study', L = deck.length, what = only ? (mode === 'study' ? 'Review' : 'Review test') : mode === 'study' ? 'Study' : 'Test';
+    return `<div class="bhead"><span class="bprog">${what} · ${i + 1} of ${L}${mode === 'test' ? ` · ${score.right} right` : ''}</span><span class="bbtns"><button type="button" data-sw="${other}">Switch to ${other === 'test' ? 'Test' : 'Study'}</button><button type="button" data-exit>${mode === 'test' ? 'Pause' : 'Exit'}</button></span></div>
+      <div class="meter" aria-hidden="true"><i style="width:${((i + 1) / L) * 100}%"></i></div>
       ${wrapped && i === 0 ? `<p class="wrap-note">You have been through all ${N} parts. Here they are again, in a new order.</p>` : ''}`;
   }
   function render(focus) {
@@ -124,7 +132,7 @@ export function createBasics(ctx) {
       html += `<p class="eyebrow">Question ${i + 1}</p><h2 id="ptitle" class="qtext" tabindex="-1">${esc(q.text)}</h2>
         ${done ? '' : '<p class="qhint">Look at the highlighted part. Drag to look around it.</p>'}
         <div class="choices-q" role="group" aria-label="Answers">${choices}</div><div id="bres" aria-live="polite">${result}</div>
-        <div class="bnext" ${done ? '' : 'hidden'}><button type="button" class="primary" data-next>${i + 1 === N ? 'See your result' : 'Next'}</button></div>`;
+        <div class="bnext" ${done ? '' : 'hidden'}><button type="button" class="primary" data-next>${i + 1 === deck.length ? 'See your result' : 'Next'}</button></div>`;
     }
     const p = showPanel(html, 'basics');
     locate?.(mode === 'study' ? p.querySelector('.locmap canvas') : null, card.nodes, card.mapAt);
@@ -132,7 +140,7 @@ export function createBasics(ctx) {
     p.querySelector('[data-next]')?.addEventListener('click', next);
     p.querySelector('[data-prev]')?.addEventListener('click', prev);
     p.querySelector('[data-exit]').addEventListener('click', exit);
-    p.querySelector('[data-sw]').addEventListener('click', (e) => start(e.currentTarget.dataset.sw));
+    p.querySelector('[data-sw]').addEventListener('click', (e) => start(e.currentTarget.dataset.sw, false, only));
     p.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.c)));
     if (focus === true) p.querySelector('#ptitle')?.focus({ preventScroll: true });
     if (focus === 'next') p.querySelector('[data-next]')?.focus({ preventScroll: true });
@@ -141,13 +149,14 @@ export function createBasics(ctx) {
     if (mode !== 'test' || answer !== null) return;
     const card = deck[i]; answer = c; score.asked++;
     if (c === card.q.answer) score.right++; else score.missed.push(card.id);
-    keepRun();
+    if (!only) keepRun();
     for (const o of hidden) if ((card.hideTest || []).includes(o.name)) o.visible = true;
     setLabels(true);
     render('next');
   }
   function next() {
-    if (mode === 'test' && i + 1 === N && !wrapped) return results();
+    if (mode === 'test' && i + 1 === deck.length && !wrapped) return results();
+    if (only && i + 1 >= deck.length) return reviewDone();
     if (i + 1 >= N) { const last = deck[N - 1]; deck = shuffled(PARTS, last); i = 0; round++; wrapped = true; if (mode === 'test') score = { right: 0, asked: 0, missed: [] }; }
     else i++;
     show();
@@ -155,16 +164,33 @@ export function createBasics(ctx) {
   function prev() { if (mode === 'study' && i > 0) { i--; show(); } }
   function results() {
     restore(); highlight(null); setLabels(true); seq++;
-    const best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; store.best = best; delete store.run; save(store);
-    const missed = score.missed.map((id) => PARTS.find((p) => p.id === id));
-    const p = showPanel(`<div class="bhead"><span class="bprog">Test complete</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
-      <h2 id="ptitle" tabindex="-1">${score.right} of ${N} right</h2>
-      <p class="lede">${score.right === N ? 'Every part, right first time.' : `Parts to go over again: ${missed.map((m) => esc(m.name)).join(', ')}.`}</p>
-      <div class="bnext"><button type="button" data-sw="study">Study</button><button type="button" class="primary" data-sw="test">Test again, new order</button></div>`, 'basics');
+    const L = deck.length, full = !only, ids = [...score.missed];
+    if (full) { store.best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; delete store.run; }
+    store.missed = ids; save(store);   // the start offers these for review until the next test
+    const missed = ids.map((id) => byId.get(id)), n = missed.length;
+    const p = showPanel(`<div class="bhead"><span class="bprog">${full ? 'Test complete' : 'Review test complete'}</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
+      <h2 id="ptitle" tabindex="-1">${score.right} of ${L} right</h2>
+      <p class="lede">${!n ? (full ? 'Every part, right first time.' : `All ${L} right this time.`) : `Parts to go over again: ${missed.map((m) => esc(m.name)).join(', ')}.`}</p>
+      ${full ? '' : '<p class="src">A review test does not change your best score.</p>'}
+      <div class="bnext">${n ? `<button type="button" class="primary" data-review>Study the ${n === 1 ? 'one' : n} you missed</button><button type="button" data-sw="test">${full ? 'Test again, new order' : 'Take the full test'}</button>` : `<button type="button" data-sw="study">Study</button><button type="button" class="primary" data-sw="test">${full ? 'Test again, new order' : 'Take the full test'}</button>`}</div>`, 'basics');
     p.querySelector('[data-exit]').addEventListener('click', exit);
+    p.querySelector('[data-review]')?.addEventListener('click', () => start('study', false, ids));
     p.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => start(b.dataset.sw)));
     p.querySelector('#ptitle').focus({ preventScroll: true });
     wrapped = true;
+  }
+  // the end of a review: offer a short test on the same parts
+  function reviewDone() {
+    restore(); highlight(null); setLabels(true); seq++;
+    const ids = deck.map((d) => d.id), n = ids.length;
+    const p = showPanel(`<div class="bhead"><span class="bprog">Review done</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
+      <h2 id="ptitle" tabindex="-1">You have gone over ${n === 1 ? 'the part' : `all ${n} parts`} you missed</h2>
+      <p class="lede">Now test yourself on ${n === 1 ? 'it' : `just these ${n}, in a new order`}. A review test does not change your best score.</p>
+      <div class="bnext"><button type="button" data-sw="study">Study all parts</button><button type="button" class="primary" data-retest>Test ${n === 1 ? 'it' : `these ${n}`}</button></div>`, 'basics');
+    p.querySelector('[data-exit]').addEventListener('click', exit);
+    p.querySelector('[data-sw]').addEventListener('click', () => start('study'));
+    p.querySelector('[data-retest]').addEventListener('click', () => start('test', true, ids));
+    p.querySelector('#ptitle').focus({ preventScroll: true });
   }
   function exit() {
     restore(); seq++; mode = null; setLabels(true); highlight(null); closePanel(); startEl.hidden = false; home();

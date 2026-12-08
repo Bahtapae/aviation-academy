@@ -94,11 +94,12 @@ const path = require('path');
         let lit = 0; for (let i = 0; i < px.length; i += 4) if (px[i] < 128 && (card.xray || px[i + 1] < 128)) lit++;
         const nose = card.id === 'nosewheel' ? { y: cam.position.y, ahead: -cam.position.x < 1.37, side: Math.abs(cam.position.z) > 0.5 } : null;
         const flapWing = card.id === 'flap' ? (() => { const wb = np.partBox('Wing_L'), corners = [wb.min, wb.max].map((v) => v.clone().project(cam)); return Math.abs(corners[0].x - corners[1].x) * W / 2; })() : null;
-        return { id: card.id, kind: card.view.kind, mode: c.rig.mode, seated: c.seatedHere, framed: good / Math.max(1, pts.length), cx: good ? (sx / good - free.x0) / (free.x1 - free.x0) : -1, cy: good ? (sy / good - free.y0) / (free.y1 - free.y0) : -1, outlined: c.outlined.length, lit, nose, flapWing };
+        return { door: c.np.T.door_L, id: card.id, kind: card.view.kind, mode: c.rig.mode, seated: c.seatedHere, framed: good / Math.max(1, pts.length), cx: good ? (sx / good - free.x0) / (free.x1 - free.x0) : -1, cy: good ? (sy / good - free.y0) / (free.y1 - free.y0) : -1, outlined: c.outlined.length, lit, nose, flapWing };
       });
       if (process.env.ALLSHOTS) await p.screenshot({ path: path.join(process.env.ALLSHOTS, `${String(k + 1).padStart(2, '0')}-${m.id}.png`) });   // every view, for a person to look over
       const where = m.kind === 'seat' ? m.seated && m.mode === 'seated' : m.mode === 'orbit';
       const centered = m.cx > 0.12 && m.cx < 0.88 && m.cy > 0.12 && m.cy < 0.88;
+      if (m.kind !== 'seat' && m.door > 0.05) bad.push(`${m.id}: the pilot door is left open for a view outside`);
       if (!(m.framed >= 0.2 && centered && where && m.lit >= 40)) bad.push(`${m.id}: ${Math.round(m.framed * 100)}% of its surface in clear view, centre at ${Math.round(m.cx * 100)}%,${Math.round(m.cy * 100)}%, camera ${m.mode}, ${m.lit} outlined pixels`);
       if (m.id === 'yoke') { ok(m.seated && m.mode === 'seated', 'control wheel: the camera moves into the pilot seat and frames the yoke'); await shot('ab-02-study-yoke', 600); ok(await p.locator('#pip').isVisible(), 'its demonstration shows an outside view beside it'); await p.click('#panel [data-demo="0"]'); await p.waitForTimeout(1500); ok(await p.evaluate(() => __c172.np.P.yoke_roll < -0.6 && __c172.np.P.yoke_roll >= -1), 'pressing "Turn left" turns the wheel, and the surfaces move with it'); }
       if (m.id === 'nosewheel') { ok(m.mode === 'orbit' && m.nose.y < 0.8 && m.nose.ahead && m.nose.side, `nosewheel: the camera is outside, low (${m.nose.y.toFixed(2)} m) at a front quarter`); await shot('ab-03-study-nosewheel', 600); }
@@ -106,7 +107,7 @@ const path = require('path');
       if (m.id === 'aileron') await shot('ab-05-study-aileron', 600);
       if (k < N - 1) await p.evaluate(() => __c172.basics.next());
     }
-    ok(bad.length === 0, `every one of the ${N} views ends on its own part, with its outline drawn, in the clear area beside the panel` + (bad.length ? ':\n    ' + bad.join('\n    ') : ''));
+    ok(bad.length === 0, `every one of the ${N} views ends on its own part, with its outline drawn, in the clear area beside the panel, and the pilot door shut for views outside` + (bad.length ? ':\n    ' + bad.join('\n    ') : ''));
     await p.evaluate(() => __c172.basics.exit()); await arrive();
   }
 
@@ -153,6 +154,12 @@ const path = require('path');
   await shot('ab-08-test-result', 300);
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).best.right) === right, 'the best score is saved for the course page');
   ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run), 'a finished test leaves nothing to resume');
+  const missedN = N - right, missedSaved = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).missed);
+  ok(missedSaved.length === missedN && (await p.locator('#panel [data-review]').textContent()) === `Study the ${missedN} you missed`, `the result offers "Study the ${missedN} you missed" and remembers them`);
+  await p.click('#panel [data-review]'); const rv = await st();
+  ok(rv.mode === 'study' && rv.ids.length === missedN && rv.ids.slice().sort().join() === missedSaved.slice().sort().join() && (await p.locator('#panel .bprog').textContent()).startsWith(`Review · 1 of ${missedN}`), `it opens a review of exactly those ${missedN} parts`);
+  await p.evaluate(() => __c172.basics.exit()); await arrive();
+  ok((await p.locator('#bstart .where').textContent()).includes(`Your last test missed ${missedN} parts`), 'the start remembers the missed parts for later');
   // a student clicking Next many times quickly: the camera must end where the last part wants it, and stay there once
   // the pilot door has finished moving (an older climb in or out must not take over)
   await p.evaluate(() => __c172.basics.start('study')); const race = [];

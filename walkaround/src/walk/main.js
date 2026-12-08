@@ -261,7 +261,8 @@ function goViewNow(v, onArrive, current) {
     if (seatedHere) look(); else getIn(look, current);
     return;
   }
-  const go = () => { if (!current()) { toExplore(); return; } const from = C(...v.from), at = C(...v.at); rig.fovTarget = v.fov || 55; playPath(routeTo(pose(from, at), at, v.speed || 3.4), { onEnd: () => { startOrbit(at); onArrive?.(); } }); };
+  // shutDoor (Airplane Basics): close the pilot door behind you on the way to a view outside
+  const go = () => { if (!current()) { toExplore(); return; } if (v.shutDoor && np.T.door_L > 0.5) { np.set('door_L', 0); sounds.latch(); } const from = C(...v.from), at = C(...v.at); rig.fovTarget = v.fov || 55; playPath(routeTo(pose(from, at), at, v.speed || 3.4), { onEnd: () => { startOrbit(at); onArrive?.(); } }); };
   if (seatedHere) getOut(go, current); else go();
 }
 

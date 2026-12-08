@@ -215,6 +215,9 @@ export function createUI() {
     V.q = null; V.tap = null; V.cls = new Map(); V.decode = ''; V.say = false; V.locked = false; V.newReps = new Set(); V.reports = q.rp || []; V.panes = q.pn || []; V.tab = 0; $start.hidden = true; $panel.hidden = false;
     $panel.innerHTML = `<div class="qhead"><p class="eyebrow">Test · Question ${run.i + 1} of ${run.order.length}</p><button id="stoptest">Stop</button></div><div class="dots">${run.order.map((id, i) => `<i class="${run.ans[id] ? (run.ans[id].ok ? 'ok' : 'no') : ''} ${i === run.i ? 'cur' : ''}"></i>`).join('')}</div>
       <p class="qsrc">${esc(TOPICS[q.topic].name)}${q.kind === 'official' ? ' · FAA sample question' : ''}</p><p class="qtext">${esc(q.stem)}</p><p class="how">${howOf(q)}</p><div id="dockslot"></div><div id="act"></div><div class="foot"><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
+    // a question with no picture at all, before or after the answer, is read like a page: the question in a wide
+    // column in the middle, its report under it, instead of a narrow panel beside an empty view (wide screens only)
+    document.body.classList.toggle('reading', !q.sc && !(q.rv && q.rv.sc));
     $panel.scrollTop = 0; drawDock(); await showScene(q.sc || null, q.rv && q.rv.sc ? '<b>Answer from the report</b>A picture of this weather appears after you answer.' : '<b>Answer from the text</b>Everything you need is in the question and the report below.');
     mountQ(q, { order: run.perm[q.id], done: (ok, id) => { run.ans[q.id] = { ok, pick: id }; save.run = run; store(); for (const [i, d] of $$('.dots i', $panel).entries()) if (i === run.i) d.classList.add(ok ? 'ok' : 'no'); } });
     if (prev) { V.sel = prev.pick; submit(); }

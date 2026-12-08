@@ -44,8 +44,13 @@ function helpers(p) {
     const phone = matchMedia('(max-width:760px)').matches;
     if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways');
     if (vis(panel)) { const r = R(panel); if (r.right > W + 1 || r.left < -1) out.push('panel off screen'); if (panel.scrollWidth > panel.clientWidth + 2) out.push('panel content wider than the panel'); }
-    if (vis(dock) && !phone) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window'); if (r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); }
-    if (vis(stage) && vis(panel) && !phone) { if (R(stage).right > R(panel).left + 1) out.push('view under the panel'); }
+    // a Test question with no picture is read like a page: the question in a centred column, the reports under it, no view
+    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone;
+    if (vis(dock) && !phone) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
+      if (reading) { if (r.top < pr.bottom - 1) out.push('desk under the panel'); if (Math.abs((r.left + r.right) / 2 - W / 2) > 2 || Math.abs((pr.left + pr.right) / 2 - W / 2) > 2) out.push('reading column not centred'); }
+      else { if (r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }
+    if (vis(stage) && vis(panel) && !phone && !reading) { if (R(stage).right > R(panel).left + 1) out.push('view under the panel'); }
+    if (reading) { const v = document.querySelector('#veil'); if (!vis(v) || R(v).width < W - 2 || R(v).height < H - 2) out.push('the view shows behind a reading question'); }
     for (const s of document.querySelectorAll('#vlabs span')) { const r = R(s), g = R(stage); if (r.left < g.left - 1 || r.right > g.right + 1 || r.top < g.top - 1 || r.bottom > g.bottom + 1) out.push('view label outside the view: ' + s.textContent); }
     if (vis(dock)) { for (const e of document.querySelectorAll('#dock .raw')) if (e.scrollWidth > e.clientWidth + 2) out.push('a report runs off its box');
       if (__wx.V.panes.length && !((document.querySelector('#dock #pane') || {}).innerHTML || '').length) out.push('the figure is missing from the desk');

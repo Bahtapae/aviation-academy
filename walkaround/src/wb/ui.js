@@ -465,12 +465,15 @@ export function createUI() {
     h += `<div class="foot"><button type="button" data-act="prev" ${i === 0 && L.n === 1 ? 'disabled' : ''}>Back</button><button type="button" class="primary" data-act="next">${last ? (nextL ? `Next skill: ${esc(nextL.title)}` : 'Finish') : 'Next'}</button></div>`;
     setPanel(h);
   }
+  // the yellow "Your task" box, the same in Sections 4, 5 and 6: what to do (the question, in a <p>) and how to do it
+  const TB = (kind, main, how, label = 'Your task') => `<div class="taskbox"><span class="tl">${label}${kind ? ' · ' + kind : ''}</span><p class="tq">${main}</p>${how ? `<small>${how}</small>` : ''}</div>`;
   function kindHTML(s, st) {
     const x = X || ctx();
-    if (s.k === 'worked') return `<div class="calc" role="list">${s.calc.map((c, k) => `<button type="button" role="listitem" data-calc="${k}" class="${st.calc === k ? 'on' : ''} ${c.res ? 'res' : ''}"><span>${esc(c.t)}</span><b>${esc(c.v)}</b>${c.small ? `<small>${esc(c.small)}</small>` : ''}</button>`).join('')}</div><p class="hint">Tap a line to see where its number comes from: it lights up on the airplane, the worksheet, the graph or the table.</p>`;
+    if (s.k === 'worked') return `${TB('Worked example', 'Follow the example one line at a time.', 'Tap each line below to see where its number comes from: it lights up on the airplane, the worksheet, the graph or the table. Then press Next.')}<div class="calc" role="list">${s.calc.map((c, k) => `<button type="button" role="listitem" data-calc="${k}" class="${st.calc === k ? 'on' : ''} ${c.res ? 'res' : ''}"><span>${esc(c.t)}</span><b>${esc(c.v)}</b>${c.small ? `<small>${esc(c.small)}</small>` : ''}</button>`).join('')}</div>`;
     if (s.k === 'guided' || s.k === 'solo') {
       const g = s.k === 'solo' ? st.gen : s, ans = s.k === 'solo' ? g.ans : s.ans(x), sol = s.k === 'solo' ? g.sol : s.sol(x);
-      let h = `<div class="ask"><p>${terms(g.ask)}</p><div class="row"><input type="text" inputmode="decimal" id="ans" autocomplete="off" aria-label="Your answer, in ${esc(g.unit)}" value="${esc(st.typed || '')}" ${st.right ? 'disabled' : ''}><span class="unit">${esc(g.unit)}</span><button type="button" class="primary" data-act="check" ${st.right ? 'disabled' : ''}>Check</button></div>
+      const how = s.k === 'guided' ? `Work it out, type your answer in ${esc(g.unit)} and press Check. A wrong answer gives you a clue.` : `This time there are no clues. Type your answer in ${esc(g.unit)} and press Check; after two tries you can see the solution. “New values” gives you a fresh case.`;
+      let h = `<div class="ask">${TB(KIND[s.k], terms(g.ask), how)}<div class="row"><input type="text" inputmode="decimal" id="ans" autocomplete="off" aria-label="Your answer, in ${esc(g.unit)}" value="${esc(st.typed || '')}" ${st.right ? 'disabled' : ''}><span class="unit">${esc(g.unit)}</span><button type="button" class="primary" data-act="check" ${st.right ? 'disabled' : ''}>Check</button></div>
         <p class="hint">Accepted within ±${fmt(g.tol, g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0)} ${esc(g.unit)}.</p>`;
       if (st.msg) h += `<p class="verdict ${st.right ? 'ok' : 'no'}">${esc(st.msg)}</p>`;
       if (s.k === 'guided' && st.clues) h += `<ul class="clues">${s.clues.slice(0, st.clues).map((c) => `<li>${terms(c)}</li>`).join('')}</ul>`;
@@ -479,18 +482,17 @@ export function createUI() {
       return h;
     }
     if (s.k === 'predict') {
-      let h = `<div class="ask"><p>${terms(s.ask)}</p><div class="choices">${st.order.map((k, n) => { const c = s.choices[k], rev = st.done; return `<button type="button" data-pred="${k}" aria-pressed="${st.pred === k}" class="${rev && c.ok ? 'right' : rev && st.pred === k && !c.ok ? 'wrong' : ''}" ${st.pred != null ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}</span>${rev && st.pred === k ? '<em>Yours</em>' : ''}</button>`; }).join('')}</div></div>`;
-      if (st.pred == null) h += '<p class="hint">Choose your prediction first. Then you will try it on the airplane.</p>';
-      else h += taskHTML(s.task, st);
+      let h = `<div class="ask">${TB('Predict', terms(s.ask), st.pred == null ? 'Choose what you expect to happen. Then you will try it on the airplane and see.' : 'Your prediction is locked in. Now try it: the step below.')}<div class="choices">${st.order.map((k, n) => { const c = s.choices[k], rev = st.done; return `<button type="button" data-pred="${k}" aria-pressed="${st.pred === k}" class="${rev && c.ok ? 'right' : rev && st.pred === k && !c.ok ? 'wrong' : ''}" ${st.pred != null ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}</span>${rev && st.pred === k ? '<em>Yours</em>' : ''}</button>`; }).join('')}</div></div>`;
+      if (st.pred != null) h += taskHTML(s.task, st, 'Then');
       return h;
     }
-    if (s.k === 'judge') return `<div class="ask"><p>${terms(s.ask)}</p><div class="choices">${st.order.map((k, n) => { const c = s.choices[k], picked = st.picked.includes(k); return `<button type="button" data-judge="${k}" class="${picked ? (c.ok ? 'right' : 'wrong') : ''}" ${st.done || picked ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}${picked && c.why ? `<small class="why">${esc(c.why)}</small>` : ''}</span></button>`; }).join('')}</div>${st.done ? '' : '<p class="hint">Choose one. If it is not the best answer, you will see why and can choose again.</p>'}</div>`;
-    if (s.k === 'evidence') return `<div class="ask"><p>${terms(s.ask)}</p>${st.done ? `<div class="know"><b>Right.</b> ${esc(s.why)}</div>` : `<p class="hint">Click a row of the worksheet, or a point or a limit line on the graph. With a keyboard: Tab to it, then Enter.</p>${st.last ? `<p class="verdict no">${esc(st.last)}</p>` : ''}`}</div>`;
+    if (s.k === 'judge') return `<div class="ask">${TB('Decide', terms(s.ask), st.done ? '' : 'Choose one. If it is not the best answer, you will see why and can choose again.')}<div class="choices">${st.order.map((k, n) => { const c = s.choices[k], picked = st.picked.includes(k); return `<button type="button" data-judge="${k}" class="${picked ? (c.ok ? 'right' : 'wrong') : ''}" ${st.done || picked ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}${picked && c.why ? `<small class="why">${esc(c.why)}</small>` : ''}</span></button>`; }).join('')}</div></div>`;
+    if (s.k === 'evidence') return `<div class="ask">${TB('Find the evidence', terms(s.ask), st.done ? '' : 'Click the row of the worksheet, or the point or limit line on the graph, that shows it. With a keyboard: Tab to it, then Enter.')}${st.done ? `<div class="know"><b>Right.</b> ${esc(s.why)}</div>` : `${st.last ? `<p class="verdict no">${esc(st.last)}</p>` : ''}`}</div>`;
     if (s.k === 'see' && s.task) return taskHTML(s.task, st);
     return '';
   }
-  function taskHTML(T, st) {
-    return `<div class="ask task"><p>${esc(T.ask)}</p>${st.done ? `<div class="know"><b>Done.</b> ${esc(T.done)}</div>${cur.step.k === 'predict' ? predictVerdict() : ''}` : '<p class="hint">The panels follow every change. Undo goes back one step.</p>'}</div>`;
+  function taskHTML(T, st, label = 'Your task') {
+    return `<div class="ask task">${TB('Try it', esc(T.ask), st.done ? '' : `Do it on the airplane or in the worksheet${editorsOn() ? ', or with the boxes below' : ''}; every panel follows each change. Undo goes back one step.`, label)}${st.done ? `<div class="know"><b>Done.</b> ${esc(T.done)}</div>${cur.step.k === 'predict' ? predictVerdict() : ''}` : ''}</div>`;
   }
   function predictVerdict() { const s = cur.step, c = s.choices[cur.st.pred]; const right = s.choices.find((x) => x.ok); return c.ok ? '<p class="verdict ok">Your prediction was right.</p>' : `<p class="verdict no">Your prediction was “${esc(c.t.replace(/\.$/, ''))}”. What happened: ${esc(right.t)}</p>`; }
   function calcChoose(k) {

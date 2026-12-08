@@ -54,7 +54,8 @@ function helpers(p) {
     ok((await p.getAttribute('#start-performance', 'href')) === 'performance/', 'Section 5 page links to performance/');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/4', 'Section 5 “Previous” goes to Section 4');
     const nx = await p.textContent('.sec-nav-next');
-    ok(/Section 6/.test(nx) && /Coming later/.test(nx), `Section 5 “Next” names Section 6, not built yet: “${nx.replace(/\s+/g, ' ')}”`);
+    // Section 6 was built on Dec 7: "Next" now opens it
+    ok(/Section 6/.test(nx) && /Weather/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === '#/course/6', `Section 5 “Next” opens Section 6, now built: “${nx.replace(/\s+/g, ' ')}”`);
     ok(/3 of 53 Study steps/.test(await p.textContent('#wb-status')), 'Section 5 page repeats the saved progress');
     await shot(p, 'course');
     await p.click('#start-performance');

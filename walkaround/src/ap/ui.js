@@ -138,6 +138,8 @@ export async function start() {
   }
   const fb = (html, cls = '') => { const f = $('#fb', card); if (f) { f.className = 'fb ' + cls; f.innerHTML = html; } };
   const wait = () => new Promise((r) => { answer = (a) => { answer = null; r(a); }; });
+  // after a decision: keep the explanation on screen until the student presses Continue (Space or Enter)
+  async function cont() { const acts = $('#acts', card); if (!acts) return; acts.innerHTML = ''; const bt = document.createElement('button'); bt.className = 'primary'; bt.textContent = 'Continue'; bt.addEventListener('click', () => answer && answer({ button: 'cont' })); acts.appendChild(bt); bt.focus({ preventScroll: true }); await wait(); }
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea')) return;
     if (/^[1-9]$/.test(e.key)) { const b = $$('#acts .choice', card)[+e.key - 1]; if (b) { b.click(); e.preventDefault(); } }
@@ -268,7 +270,8 @@ export async function start() {
     else if (rt.join() !== GOOD.join()) why = 'Your route doesn\'t reach the hold-short point yet. Keep going north on Alpha until the bar before runway 9-27.';
     else if (st !== STOP) why = 'Your route is right. Now click the bar where you must stop: the holding position for runway 9-27 on Alpha (the one on your route, south of the runway).';
     fb(why + (st !== STOP && rt.join() === GOOD.join() ? '' : ' Listen again:'), 'no');
-    if (!(st !== STOP && rt.join() === GOOD.join())) { dg.highlight(-120, 962); await replay(clr, ['hold']); }
+    // the replay plays while the student fixes the route: awaiting it would drop a click on Check made during it
+    if (!(st !== STOP && rt.join() === GOOD.join())) { dg.highlight(-120, 962); replay(clr, ['hold']); }
   }
   onEdge = onHold = null; dg.mode(''); await sleep(1200);
 
@@ -282,7 +285,7 @@ export async function start() {
     if (!ids.has('hold27')) {
       await radio.transmit(LINES.gReadHold); dg.highlight(-120, 962); tab('diagram');
       show({ step: `Step ${sn} of ${steps} · The clearance`, title: 'Read back the hold-short instruction', html: `<p>The controller must hear you read back every hold-short instruction (AIM 4-3-18). Here is the sentence again; the hold-short point is pulsing on the diagram.</p>` + composer('readback', 'Read it back again.') });
-      await replay(clr, ['hold']); continue;
+      replay(clr, ['hold']); continue;   // not awaited: the new composer must take clicks while the sentence replays
     }
     if (!ids.has('cs')) { show({ step: `Step ${sn} of ${steps} · The clearance`, title: 'Add your call sign', html: composer('readback', 'End every readback with your call sign, so the controller knows who read it back. Try again.') }); continue; }
     if (!ids.has('rwy18')) { show({ step: `Step ${sn} of ${steps} · The clearance`, title: 'Add the runway', html: composer('readback', 'Read back the runway assignment too (AIM 4-3-18). Try again.') }); continue; }
@@ -295,7 +298,7 @@ export async function start() {
   show({ step: stepLabel('Taxi'), title: 'Taxiing…', html: '<p>Your airplane taxis on its own between decision points. Look around with the arrow keys or by dragging the view; <kbd>C</kbd> looks ahead again.</p>' });
   await taxiTo(D.exit);
   show({ step: `Step ${sn} of ${steps} · Taxi`, title: 'Which way on Alpha?', html: `<p>You are at the edge of the ramp. The yellow solid-and-dashed line in front of you is the <b>non-movement area boundary</b>: past it you are on the taxiways that Ground controls.</p><p class="quote">“${esc(writtenOf(clr))}”</p><p>Which way do you turn onto Alpha?</p>`, choices: [{ t: 'Left (north)' }, { t: 'Right (south)' }] });
-  { const a = await wait(); record('Turn onto Alpha', a.choice === 0); fb(a.choice === 0 ? 'Right. Runway 18 is used heading south, so its start is at the north end of the airport.' : 'No: south takes you to the runway 36 end. Runway 18 is used heading 180° (south), so you start from its north end: turn left. Continuing left.', a.choice === 0 ? 'ok' : 'no'); await sleep(2200); }
+  { const a = await wait(); record('Turn onto Alpha', a.choice === 0); fb(a.choice === 0 ? 'Right. Runway 18 is used heading south, so its start is at the north end of the airport.' : 'No: south takes you to the runway 36 end. Runway 18 is used heading 180° (south), so you start from its north end: turn left. Continuing left.', a.choice === 0 ? 'ok' : 'no'); await cont(); }
   show({ step: `Step ${sn} of ${steps} · Taxi`, title: 'Taxiing north on Alpha…', html: '<p>Watch the signs and the paint go by.</p>' });
   await taxiTo(D.ac);
 
@@ -303,7 +306,7 @@ export async function start() {
   S.look(-48, -4);
   show({ step: stepLabel('Taxi'), title: 'The intersection with Charlie', html: `<p>The other Cessna turned left here, onto Charlie. Your view is turned to the left, toward the sign array: <b>yellow</b> signs with arrows say which way other taxiways go; the <b>black</b> sign with a yellow letter says which taxiway you are on.</p><p>Where do you go?</p>`, choices: [{ t: 'Left onto Charlie, following the other Cessna' }, { t: 'Straight ahead, staying on Alpha' }, { t: 'Right onto A3' }] });
   { const a = await wait(); record('Stayed on your route at the intersection', a.choice === 1);
-    fb(a.choice === 1 ? 'Right. The black sign says you are on A, and your clearance is “taxi via Alpha”. The other airplane had a different route; never follow another airplane instead of your own clearance.' : a.choice === 0 ? 'No: Charlie was the other Cessna\'s route. Yours is “taxi via Alpha”. The black “A” sign says you are on Alpha, and you stay on it. Continuing straight.' : 'No: A3 leads onto runway 18-36, and you were not cleared onto it. Continuing straight on Alpha.', a.choice === 1 ? 'ok' : 'no'); await sleep(2600); }
+    fb(a.choice === 1 ? 'Right. The black sign says you are on A, and your clearance is “taxi via Alpha”. The other airplane had a different route; never follow another airplane instead of your own clearance.' : a.choice === 0 ? 'No: Charlie was the other Cessna\'s route. Yours is “taxi via Alpha”. The black “A” sign says you are on Alpha, and you stay on it. Continuing straight.' : 'No: A3 leads onto runway 18-36, and you were not cleared onto it. Continuing straight on Alpha.', a.choice === 1 ? 'ok' : 'no'); await cont(); }
   S.look(0, -4);
   show({ step: `Step ${sn} of ${steps} · Taxi`, title: 'Taxiing north on Alpha…', html: '<p>Runway 9-27 is ahead. Your clearance ends before it.</p>' });
   await taxiTo(D.creep);
@@ -343,7 +346,7 @@ export async function start() {
       fb('Good: when in doubt, hold your position and ask. AIM 4-2-4: “VERIFY CLEARANCE FOR (your complete call sign)”.', 'ok');
       const v = myLine(`Aviationary Ground, ${ME.cs}, verify clearance for ${ME.cs}`, radio.micFreq()); await radio.talk(v); addLog(v); await radio.transmit(LINES.gVerify);
     } else { record('Recognised a clearance for a similar call sign', true); fb('Right. The call sign was One <b>Two Seven</b> Alpha Victor, the Cessna holding at Charlie on your left. Yours is One <b>Seven Two</b>. You keep holding.', 'ok'); S.look(-88, -2); }
-    await sleep(1200); }
+    await cont(); }
   await radio.transmit(LINES.o3); othGo(DO.end, 6); await sleep(1500);
   show({ step: `Step ${sn} of ${steps} · Holding short`, title: 'Watch the other Cessna cross', html: '<p>On your left, at Charlie, Cessna 127AV crosses runway 9-27. You are still holding short.</p>' });
   await new Promise((r) => { const iv = setInterval(() => { if (oth >= DO.clear) { clearInterval(iv); r(); } }, 200); });

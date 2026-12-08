@@ -23,6 +23,8 @@ const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
   const setSby = async (com, f) => { await p.click('#tabs [data-tab=radio]'); await p.fill(`[data-com=${com}] .sby`, f); await p.press(`[data-com=${com}] .sby`, 'Enter'); await p.$eval(`[data-com=${com}] .sby`, (e) => e.dispatchEvent(new Event('change', { bubbles: true }))); };
   const flip = (com) => p.click(`[data-com=${com}] [data-flip]`);
   const fbText = () => p.locator('#fb').textContent();
+  // decisions leave their explanation up until Continue is pressed (Enter or Space)
+  const contin = async () => { await p.waitForSelector('#acts button.primary:has-text("Continue")', { timeout: 120000 }); await p.keyboard.press('Enter'); };
 
   await p.evaluate(() => __ap.setFast(6));
   await p.click('#go');
@@ -54,9 +56,10 @@ const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
   if (MIST) { await piece('rwy18'); await piece('viaA'); await piece('cs'); await tx(); await waitTitle(/Read back the hold-short/); ok(true, 'missing hold-short readback: Ground asks for it'); await shot('06-readhold', 400); }
   await piece('rwy18'); await piece('viaA'); await piece('hold27'); await piece('cs'); await tx();
   await waitTitle(/Which way on Alpha/, 180000); await shot('07-exit', 800);
-  await p.keyboard.press('1');
+  await p.keyboard.press('1'); ok(/north end/.test(await fbText()), 'turn onto Alpha explained'); await contin();
   await waitTitle(/intersection with Charlie/, 180000); await shot('08-intersection', 1200);
-  if (MIST) { await p.keyboard.press('1'); ok(/other Cessna/.test(await fbText()), 'following the other airplane is caught'); } else await p.keyboard.press('2');
+  if (MIST) { await p.keyboard.press('1'); await p.waitForFunction(() => ((document.querySelector('#fb') || {}).textContent || '').length > 0, null, { timeout: 5000 }).catch(() => {}); const t8 = await fbText(); ok(/other Cessna/.test(t8), 'following the other airplane is caught: ' + t8.slice(0, 70)); } else await p.keyboard.press('2');
+  await shot('08b-intersection-answer', 300); await contin();
   await waitTitle(/Stop at the hold-short/, 180000);
   await p.waitForFunction(() => __ap.OWN.at(__ap.pos().own).y > 950, null, { timeout: 120000, polling: 50 }); await shot('09-creep', 0);
   await p.waitForFunction(() => __ap.OWN.at(__ap.pos().own).y > 957, null, { timeout: 120000, polling: 30 });
@@ -65,6 +68,7 @@ const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
   await p.click('#task .acts button.primary');
   await waitTitle(/Who was that for/, 120000); await shot('11-similar', 300);
   if (MIST) { await p.keyboard.press('1'); ok(/Two Seven/.test(await fbText()), 'taking the other airplane\'s clearance is caught'); } else await p.keyboard.press('2');
+  await contin();
   await waitTitle(/Watch the other Cessna cross/, 120000); await shot('12-othercross', 2500);
   await waitTitle(/This one is yours/, 180000);
   await piece('crossA'); await piece('cs'); await tx();

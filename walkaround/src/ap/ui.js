@@ -71,8 +71,20 @@ export async function start() {
     if (ev === 'start') caption(d);
     if (ev === 'word') captionWord(d);
     if (ev === 'end') captionEnd(d);
-    if (ev === 'voices') $('#voices').textContent = `Voices on this device: Ground — ${d.gnd || 'none'}; other pilot — ${d.other || 'none'}; you — ${d.me || 'none'}; ATIS — ${d.atis || 'none'}.`;
+    if (ev === 'voices' || ev === 'state') drawVoices();
   });
+  // which voices you hear: recorded (open neural voices, the default) or this device's own
+  const VNAME = (v) => (v ? v.replace(/^[ab][fm]_/, '').replace(/^./, (c) => c.toUpperCase()) : 'none');
+  let vShown = '';
+  function drawVoices() {
+    const v = radio.voiceInfo(), d = v.device; let h;
+    if (v.mode === 'rec') h = `Recorded voices, computer-generated with an open neural voice model and filtered to sound like a radio: Ground — ${VNAME(v.rec.gnd)}; pilot of N127AV — ${VNAME(v.rec.other)}; ATIS — ${VNAME(v.rec.atis)}; you — ${VNAME(v.rec.me)}. What you type yourself is read by this device's voice (${esc(d.me || 'none found, so it is shown as text only')}).`;
+    else h = `This device's voices: Ground — ${esc(d.gnd || 'none')}; pilot of N127AV — ${esc(d.other || 'none')}; you — ${esc(d.me || 'none')}; ATIS — ${esc(d.atis || 'none')}.`;
+    h += ` <span class="vmode">Voices: <button data-vmode="rec" aria-pressed="${v.mode === 'rec'}">Recorded</button><button data-vmode="device" aria-pressed="${v.mode === 'device'}">This device</button></span>`;
+    if (h !== vShown) { $('#voices').innerHTML = h; vShown = h; }
+  }
+  $('#voices').addEventListener('click', (e) => { const b = e.target.closest('[data-vmode]'); if (b) { radio.unlock(); radio.setVoiceMode(b.dataset.vmode); } });
+  drawVoices();
   drawRadio();
 
   // ---------------- captions and transcript ----------------
@@ -111,7 +123,7 @@ export async function start() {
   const placeOwn = () => { const p = OWN.at(own); S.setPose(p); dg.setYou(p); if ($('#dgzoom').getAttribute('aria-pressed') === 'true') dg.zoom(p); };
   const placeOth = () => { const p = OTH.at(oth); S.setOther('n127av', { ...p, spin: true }); dg.setOther(p); };
   placeOwn(); placeOth();
-  window.__ap = { S, radio, dg, results, log, D, DO, OWN, OTH, pos: () => ({ own, oth }), setFast: (v) => { fast = v; }, done: false };
+  window.__ap = { S, radio, dg, results, log, D, DO, OWN, OTH, LINES, pos: () => ({ own, oth }), setFast: (v) => { fast = v; }, done: false };
   // parked airplanes on the ramp (spots 2, 3, 5, 8), nose east like yours
   for (const n of [2, 3, 5, 8]) S.setOther('p' + n, { x: -195, y: K.spots.y0 + (n - 1) * K.spots.dy, hdg: 90 });
   S.onFrame((dt) => {
@@ -176,11 +188,12 @@ export async function start() {
         radio.unlock(); const typed = $('#typed', card).value.trim(); const ids = typed ? piecesInText(kind, typed) : built.slice();
         const text = typed || built.map((id) => pcs[id]).join(', ');
         if (!text) { fb('Build or type a message first.', 'no'); return; }
-        comp = null; $('#ptt', card).disabled = true; resolve({ ids, text });
+        comp = null; $('#ptt', card).disabled = true; resolve({ ids, text, pieces: typed ? null : built.map((id) => pcs[id]) });
       });
     });
   }
-  const myLine = (text, freq) => ({ id: 'me' + Date.now(), who: 'me', freq, parts: [{ t: text.replace(/^./, (c) => c.toUpperCase()) + (/[.?!]$/.test(text) ? '' : '.') }] });
+  // your own transmission; `pieces` (the piece texts, in order) lets the radio play the recorded voice for each piece
+  const myLine = (text, freq, pieces) => ({ id: 'me' + Date.now(), who: 'me', freq, pieces: pieces || null, parts: [{ t: text.replace(/^./, (c) => c.toUpperCase()) + (/[.?!]$/.test(text) ? '' : '.') }] });
 
   // ---------------- waiting for the student to fix the radios, with hints ----------------
   async function untilHeard(khz, label) {
@@ -232,7 +245,7 @@ export async function start() {
   let callOk = false, missingAtis = false;
   for (let tries = 0; !callOk; tries++) {
     const msg = await bindComposer('call');
-    const f = radio.micFreq(); const r = await radio.talk(myLine(msg.text, f)); addLog(myLine(msg.text, f));
+    const f = radio.micFreq(); const ln = myLine(msg.text, f, msg.pieces); const r = await radio.talk(ln); addLog(ln);
     if (r.blocked) { show({ step: `Step ${sn} of ${steps} · Your first call`, title: 'Call Ground', html: composer('call', 'You talked over another transmission, so neither was heard. Listen until the frequency is quiet, then call again.') }); continue; }
     if (f !== KHZ.gnd) { show({ step: `Step ${sn} of ${steps} · Your first call`, title: 'Call Ground', html: composer('call', `Nobody answered. Your microphone is on ${radio.R.mic.toUpperCase()}, which is set to ${fmt(f)} (${STATION[f] || 'nothing here'}). Ground is 121.7: put it in the active window of the radio your MIC uses, or switch MIC to the radio that has Ground.`) }); continue; }
     const ids = new Set(msg.ids); const lacks = [];
@@ -278,7 +291,7 @@ export async function start() {
   // 6. readback
   show({ step: stepLabel('The clearance'), title: 'Read back the clearance', html: composer('readback', 'Read back the parts the controller needs to hear, and end with your call sign. AIM 4-3-18: always read back the runway assignment and any instruction to hold short of a runway.') });
   for (let tries = 0; ; tries++) {
-    const msg = await bindComposer('readback'); const f = radio.micFreq(); const ln = myLine(msg.text, f); const r = await radio.talk(ln); addLog(ln); void r;
+    const msg = await bindComposer('readback'); const f = radio.micFreq(); const ln = myLine(msg.text, f, msg.pieces); const r = await radio.talk(ln); addLog(ln); void r;
     if (f !== KHZ.gnd) { show({ step: `Step ${sn} of ${steps} · The clearance`, title: 'Read back the clearance', html: composer('readback', `Nobody heard that: your microphone is on ${fmt(f)}. Ground is 121.7.`) }); continue; }
     const ids = new Set(msg.ids);
     if (ids.has('cross27') || ids.has('viaC') || ids.has('csOther')) { await radio.transmit(LINES.gWrong); show({ step: `Step ${sn} of ${steps} · The clearance`, title: 'Ground corrected you', html: composer('readback', (ids.has('csOther') ? 'You read it back with the other Cessna\'s call sign. ' : '') + (ids.has('cross27') ? 'You were not cleared to cross runway 27; you were told to hold short of it. ' : '') + (ids.has('viaC') ? 'Charlie was the other airplane\'s route. ' : '') + 'Read it back again.') }); continue; }
@@ -356,7 +369,7 @@ export async function start() {
   await radio.transmit(LINES.g4);
   show({ step: stepLabel('Crossing'), title: 'This one is yours', html: `<p class="quote">“${esc(textOf(LINES.g4))}”</p>` + composer('cross', 'Read back the crossing clearance with your call sign (AIM 4-3-18 asks you to read back any clearance to enter a runway; crossing puts you on it).') });
   for (let tries = 0; ; tries++) {
-    const msg = await bindComposer('cross'); const f = radio.micFreq(); const ln = myLine(msg.text, f); await radio.talk(ln); addLog(ln); const ids = new Set(msg.ids);
+    const msg = await bindComposer('cross'); const f = radio.micFreq(); const ln = myLine(msg.text, f, msg.pieces); await radio.talk(ln); addLog(ln); const ids = new Set(msg.ids);
     if (f !== KHZ.gnd) { show({ step: `Step ${sn} of ${steps} · Crossing`, title: 'Read back the crossing', html: composer('cross', `Nobody heard that: your microphone is on ${fmt(f)}.`) }); continue; }
     if (ids.has('crossC') || ids.has('csOther') || !ids.has('crossA') || !ids.has('cs')) { show({ step: `Step ${sn} of ${steps} · Crossing`, title: 'Read back the crossing', html: composer('cross', (ids.has('crossC') ? 'You cross at Alpha (where you are), not Charlie. ' : '') + (ids.has('csOther') ? 'That is the other Cessna\'s call sign. ' : '') + (!ids.has('crossA') && !ids.has('crossC') ? 'Say the crossing: runway two seven at Alpha. ' : '') + (!ids.has('cs') && !ids.has('csOther') ? 'End with your call sign. ' : '') + 'Try again.') }); continue; }
     record('Read back the crossing clearance', tries === 0); break;

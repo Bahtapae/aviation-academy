@@ -67,7 +67,7 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
 .com input[type=range]{width:90px}
 .aud{background:#1b1f23;color:#e9e3d6;border-radius:10px;padding:10px}.aud .row{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.aud .row b{font:700 11.5px "B612 Mono",monospace;width:56px;color:#b8b0a0}
 .aud button{background:#2c3238;color:#eee;border-color:#454c53;min-height:34px;padding:4px 10px}.aud button[aria-pressed=true]{background:#5a4210;border-color:#ffa52b;color:#ffd28a}
-#voices{font-size:11.5px;color:var(--muted);margin-top:8px}
+#voices{font-size:11.5px;color:var(--muted);margin-top:8px}#voices .vmode{display:inline-flex;gap:4px;align-items:center;margin-left:4px;white-space:nowrap}#voices .vmode button{min-height:26px;padding:2px 8px;font-size:11.5px}#voices .vmode button[aria-pressed=true]{border-color:var(--mag);box-shadow:0 0 0 1px var(--mag) inset}
 /* diagram */
 #dgwrap{background:#fff;border:1px solid rgba(23,34,43,.2);border-radius:8px;overflow:hidden}
 .dg{display:block;width:100%;height:auto;max-height:70vh;font-family:"B612",sans-serif}
@@ -143,7 +143,7 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
   <h2>Taxi and radio, from the seat</h2>
   <p>A preview of Section 7 (Stage 1). You are in Cessna <b>N172AV</b> on the ramp at <b>Aviationary Field</b>, a fictional towered airport. You will:</p>
   <ul><li>get the airport information and call Ground on the radio,</li><li>trace your taxi route on the diagram and read back the clearance,</li><li>taxi (the airplane drives itself between decision points) and stop where you must,</li><li>decide whether a clearance you hear is yours.</li></ul>
-  <p class="small">Sound: this preview uses your device's own voices for now, so they may sound robotic or vary from device to device. Every word is also shown on screen and in the Transcript, so it works with the sound off. Keys: <kbd>1</kbd>–<kbd>4</kbd> answers, <kbd>Space</kbd> main button, <kbd>T</kbd> transmit, arrows look around, <kbd>D</kbd> <kbd>R</kbd> <kbd>X</kbd> <kbd>I</kbd> tabs, <kbd>N</kbd> night.</p>
+  <p class="small">Sound: the radio voices are computer-generated (an open neural voice model, not real controllers) and filtered to sound like a radio; turn your sound on. Every word is also shown on screen and in the Transcript, so it works with the sound off. Keys: <kbd>1</kbd>–<kbd>4</kbd> answers, <kbd>Space</kbd> main button, <kbd>T</kbd> transmit, arrows look around, <kbd>D</kbd> <kbd>R</kbd> <kbd>X</kbd> <kbd>I</kbd> tabs, <kbd>N</kbd> night.</p>
   <button class="primary" id="go">Start</button>
 </div></div>
 <script>/*BUNDLE*/</script>

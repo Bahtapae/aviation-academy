@@ -1,9 +1,16 @@
 // Section 7: the radios and what you hear. Two NAV/COM radios (active and standby frequency, a flip button, two tuning
 // knobs, volume) and an audio panel (which radio the microphone uses, which radios you listen to). A transmission is
 // heard only if a radio you are listening to has that frequency in its ACTIVE window and its volume is up.
-// Speech: recorded files when the page has them (window.__AP_AUDIO), otherwise this device's own voices (speechSynthesis).
+// Speech: recorded clips (open neural voices, voices.json + models/ap/audio/) for every fixed line and every piece of
+// your own calls; this device's own voices (speechSynthesis) for what you type, or when a clip cannot play.
 // Captions and the transcript are always shown, so nothing depends on sound.
 import { ATIS, ROLE, STATION, textOf, writtenOf } from './script.js';
+import VOICES from './voices.json';
+
+const CLIPS = VOICES.clips, BY_TEXT = {};
+for (const [id, c] of Object.entries(CLIPS)) BY_TEXT[c.t] = id;
+const AUDIO_BASE = () => (window.__AA_MODELS || '../walkaround/models/') + 'ap/audio/';
+const VKEY = 'aviation-academy-airports-voices';
 
 export const fmt = (khz) => (khz % 10 ? (khz / 1000).toFixed(3) : (khz / 1000).toFixed(2));
 export const parseFreq = (s) => { const v = parseFloat(String(s).replace(',', '.')); if (!isFinite(v)) return null; let k = Math.round(v * 1000 / 5) * 5; if (k < 118000 || k > 136975) return null; k = Math.round(k / 25) * 25; return k; };
@@ -12,9 +19,10 @@ export function createRadio() {
   const R = {
     com1: { act: 122800, sby: 118300, vol: 0.8 }, com2: { act: 121500, sby: 120850, vol: 0.8 },
     rx: { com1: true, com2: false }, mic: 'com1', tx: false, dirty: true,
+    voiceMode: (() => { try { return localStorage.getItem(VKEY) === 'device' ? 'device' : 'rec'; } catch { return 'rec'; } })(),
   };
   const subs = new Set(); const emit = (ev, d) => { for (const f of subs) f(ev, d); };
-  const changed = () => { R.dirty = true; emit('state', R); refreshAtis(); };
+  const changed = () => { R.dirty = true; emit('state', R); refreshAtis(); if (cur && cur.gain) cur.gain.gain.value = volNow(); };
   const heardOn = (khz) => ['com1', 'com2'].filter((k) => R.rx[k] && R[k].act === khz && R[k].vol > 0.02);
   const hears = (khz) => heardOn(khz).length > 0;
   function flip(k) { const r = R[k]; [r.act, r.sby] = [r.sby, r.act]; changed(); }
@@ -55,8 +63,79 @@ export function createRadio() {
     emit('voices', { gnd: VO.gnd.voice && VO.gnd.voice.name, other: VO.other.voice && VO.other.voice.name, me: VO.me.voice && VO.me.voice.name, atis: VO.atis.voice && VO.atis.voice.name });
   }
   if (window.speechSynthesis) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
-  const files = window.__AP_AUDIO || null;           // { lineId: url } recorded audio, when there is some
   const speed = () => (window.__AP_FAST ? 12 : 1);
+
+  // ---- recorded clips. A fixed line uses its clip only if the clip's text is exactly the line's text, so a line that is
+  // edited later falls back to the device voice until it is recorded again. Your own call built from the pieces plays
+  // one clip per piece, in order. In the fast test mode clips are skipped unless window.__AP_AUDIO_TEST is set.
+  // Clips are fetched once (about 0.9 MB in all, after your first click) and decoded when first needed, then played
+  // through the page's audio context: pieces follow each other with exact short gaps, and the captions follow the
+  // context's clock. If a clip cannot be fetched or decoded, the line is spoken by the device voice instead.
+  const raw = {}, bufs = {};
+  function fetchClip(id) {
+    if (!raw[id]) { raw[id] = fetch(AUDIO_BASE() + CLIPS[id].f).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }); raw[id].catch(() => { delete raw[id]; }); }
+    return raw[id];
+  }
+  function bufOf(id) {
+    if (!bufs[id]) { bufs[id] = fetchClip(id).then((ab) => audio().decodeAudioData(ab.slice(0))); bufs[id].catch(() => { delete bufs[id]; }); }
+    return bufs[id];
+  }
+  let fetched = false;
+  function prefetch() { if (fetched || R.voiceMode !== 'rec' || !window.fetch) return; fetched = true; for (const id of Object.keys(CLIPS)) fetchClip(id).catch(() => {}); }
+  function clipsFor(line, text) {
+    if (R.voiceMode !== 'rec' || (window.__AP_FAST && !window.__AP_AUDIO_TEST)) return null;
+    const c = CLIPS[line.id]; if (c && c.t === text) return [{ id: line.id, o: 0 }];
+    if (BY_TEXT[text]) return [{ id: BY_TEXT[text], o: 0 }];
+    if (line.pieces && line.pieces.length) {
+      const out = []; let o = 0;
+      for (const p of line.pieces) { const id = VOICES.pieces[p]; if (!id) return null; out.push({ id, o }); o += p.length + 2; }
+      return out;
+    }
+    return null;
+  }
+  // where the voice is in the text: the clip's anchors pin pauses to commas and full stops; linear in between
+  function charAt(c, t) {
+    const a = CLIPS[c.id].a; let k = 1; while (k < a.length - 1 && a[k][1] <= t) k++;
+    const [c0, t0] = a[k - 1], [c1, t1] = a[k]; const f = t1 > t0 ? Math.max(0, Math.min(1, (t - t0) / (t1 - t0))) : 1;
+    return c.o + Math.round(c0 + f * (c1 - c0));
+  }
+  async function playClips(list, line, text, me, finish) {
+    const a = audio(); const device = () => { if (!me.done) speakDevice(line, text, finish, me); };
+    if (!a) { device(); return; }
+    if (a.state === 'suspended') { try { await a.resume(); } catch { /* needs a click first */ } }
+    let bs; try { bs = await Promise.all(list.map((c) => bufOf(c.id))); } catch { device(); return; }
+    if (me.done) return;
+    if (a.state !== 'running') { device(); return; }
+    const g = a.createGain(); g.gain.value = volNow(); g.connect(a.destination); me.gain = g;
+    let t = a.currentTime + 0.06; const sched = [];
+    bs.forEach((buf, k) => { const s = a.createBufferSource(); s.buffer = buf; s.connect(g); s.start(t); sched.push({ c: list[k], t0: t, s }); t += buf.duration + (k < bs.length - 1 ? 0.12 : 0); });
+    me.srcs = sched.map((x) => x.s); R.lastVoice = 'recorded'; const tEnd = t; let last = -1;
+    const end = () => { if (me.done) return; emit('word', { line, i: text.length }); finish(true); };
+    const track = () => {
+      if (me.done) return; const now = a.currentTime;
+      if (now >= tEnd) { end(); return; }
+      let x = sched[0]; for (const y of sched) if (now >= y.t0) x = y;
+      const i = charAt(x.c, Math.max(0, now - x.t0)); if (i !== last) { last = i; emit('word', { line, i }); }
+      me.raf = requestAnimationFrame(track);
+    };
+    // animation frames stop in a hidden tab: a timer ends the line on time anyway
+    me.guard = setTimeout(end, (tEnd - a.currentTime) * 1000 + 250);
+    track();
+  }
+  function speakDevice(line, text, finish, me) {
+    const sp = window.speechSynthesis, v = VO[line.who] || VO.gnd;
+    if (sp && v.voice && !window.__AP_FAST && !R.mute) {
+      R.lastVoice = 'device'; const u = new SpeechSynthesisUtterance(text); u.voice = v.voice; u.pitch = v.pitch; u.rate = v.rate; u.volume = volNow();
+      u.onboundary = (e) => emit('word', { line, i: e.charIndex }); u.onend = () => finish(true); u.onerror = () => finish(true); me.utt = u;
+      sp.cancel(); sp.speak(u);
+      // some browsers never fire onend: a time-out guard
+      me.guard = setTimeout(() => finish(true), 1500 + text.length * 120);
+      return;
+    }
+    fakeTime(text, finish, me);
+  }
+  function setVoiceMode(m) { R.voiceMode = m === 'device' ? 'device' : 'rec'; try { localStorage.setItem(VKEY, R.voiceMode); } catch { /* private mode */ } if (R.voiceMode === 'rec') prefetch(); changed(); }
+  const voiceInfo = () => ({ mode: R.voiceMode, rec: VOICES.voices, model: VOICES.model, device: { gnd: VO.gnd.voice && VO.gnd.voice.name, other: VO.other.voice && VO.other.voice.name, me: VO.me.voice && VO.me.voice.name, atis: VO.atis.voice && VO.atis.voice.name } });
 
   // one transmission at a time on this page; returns a promise that settles when it ends (or is cut off)
   let cur = null;
@@ -67,30 +146,21 @@ export function createRadio() {
       if (!audible) { emit('missed', line); resolve({ heard: false }); return; }
       const me = { line, done: false, resolve }; if (cur) stop(); cur = me; curFreq = line.freq;
       emit('start', { line, who, role: ROLE[who], station: STATION[line.freq], text, written: writtenOf(line) }); squelch(0.1, 0.06);
-      const finish = (ok) => { if (me.done) return; me.done = true; if (cur === me) cur = null; squelch(0.08, 0.04); emit('end', { line, ok }); resolve({ heard: ok }); };
+      const finish = (ok) => { if (me.done) return; me.done = true; if (cur === me) cur = null; clearTimeout(me.guard); clearTimeout(me.timer); cancelAnimationFrame(me.raf); cut(me); squelch(0.08, 0.04); emit('end', { line, ok }); resolve({ heard: ok }); };
       me.finish = finish;
-      const sp = window.speechSynthesis, v = VO[who] || VO.gnd;
-      if (files && files[line.id]) {
-        const a = new Audio(files[line.id]); a.volume = volNow(); a.onended = () => finish(true); a.onerror = () => finish(true); me.audio = a; a.play().catch(() => fakeTime(text, finish, me)); return;
-      }
-      if (sp && v.voice && !window.__AP_FAST && !R.mute) {
-        const u = new SpeechSynthesisUtterance(text); u.voice = v.voice; u.pitch = v.pitch; u.rate = v.rate; u.volume = volNow();
-        u.onboundary = (e) => emit('word', { line, i: e.charIndex }); u.onend = () => finish(true); u.onerror = () => finish(true); me.utt = u;
-        sp.cancel(); sp.speak(u);
-        // some browsers never fire onend: a time-out guard
-        me.guard = setTimeout(() => finish(true), 1500 + text.length * 120);
-        return;
-      }
-      fakeTime(text, finish, me);
+      const list = clipsFor(line, text);
+      if (list) { playClips(list, line, text, me, finish); return; }
+      speakDevice(line, text, finish, me);
     });
   }
   function fakeTime(text, finish, me) {
     // no voice: show the words at speaking speed (about 2.7 words a second)
-    const words = text.split(/\s+/), per = 370 / speed(); let i = 0, ci = 0;
+    R.lastVoice = 'text'; const words = text.split(/\s+/), per = 370 / speed(); let i = 0, ci = 0;
     const tick = () => { if (me.done) return; if (i >= words.length) { finish(true); return; } emit('word', { line: me.line, i: ci }); ci += words[i].length + 1; i++; me.timer = setTimeout(tick, per); };
     tick();
   }
-  function stop() { const c = cur; if (!c) return; cur = null; if (c.audio) c.audio.pause(); if (c.utt && window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(c.timer); clearTimeout(c.guard); if (c.finish) c.finish(false); }
+  function cut(c) { if (c.srcs) { for (const x of c.srcs) { try { x.stop(); } catch { /* not started */ } } c.srcs = null; } if (c.gain) { c.gain.disconnect(); c.gain = null; } }
+  function stop() { const c = cur; if (!c) return; cur = null; cut(c); if (c.utt && window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(c.timer); clearTimeout(c.guard); cancelAnimationFrame(c.raf); if (c.finish) c.finish(false); }
   const busy = () => (cur ? cur.line : null);
 
   // ---- the ATIS: a recording that repeats while you listen to it
@@ -118,6 +188,6 @@ export function createRadio() {
     R.tx = true; changed(); const r = await say(line, { sidetone: true }); R.tx = false; atisPaused = false; changed();
     return { ...r, blocked, freq: micFreq() };
   }
-  function unlock() { const a = audio(); if (a && a.state === 'suspended') a.resume(); }
-  return { R, flip, tune, setSby, setVol, setRx, setMic, micFreq, hears, heardOn, transmit, talk, say, stop, busy, unlock, on: (f) => subs.add(f), atisRuns: () => atisRuns, atisLine, voices: () => voices, VO, refreshAtis };
+  function unlock() { const a = audio(); if (a && a.state === 'suspended') a.resume(); prefetch(); }
+  return { R, flip, tune, setSby, setVol, setRx, setMic, micFreq, hears, heardOn, transmit, talk, say, stop, busy, unlock, on: (f) => subs.add(f), atisRuns: () => atisRuns, atisLine, voices: () => voices, VO, refreshAtis, setVoiceMode, voiceInfo, clipsFor };
 }

@@ -1,0 +1,803 @@
+{
+ "note": "Section 7 airports. FICTIONAL, for training only. One source for the Blender model, the website diagram and the radio. Metres; x east, y north, z up from the field elevation; magnetic variation taken as 0 so headings are magnetic and true.",
+ "KXYZ": {
+  "id": "KXYZ",
+  "name": "Aviationary Field",
+  "city": "Aviationary",
+  "fictional": true,
+  "elev_ft": 1450,
+  "magvar": 0,
+  "tower": {
+   "hours": "6 AM to 10 PM local",
+   "open": "Class D airspace while the tower is open",
+   "closed": "Class E surface area when the tower is closed; use 118.3 as the CTAF and self-announce"
+  },
+  "freq": {
+   "ATIS": "125.65",
+   "GND": "121.70",
+   "TWR": "118.30",
+   "CTAF": "118.30",
+   "UNICOM": "122.95",
+   "PCL": "118.30"
+  },
+  "runways": [
+   {
+    "id": "18/36",
+    "width": 30.48,
+    "type": "visual",
+    "lights": "MIRL",
+    "surface": "asphalt",
+    "ends": [
+     {
+      "des": "36",
+      "x": 0,
+      "y": 0,
+      "hdg": 360
+     },
+     {
+      "des": "18",
+      "x": 0,
+      "y": 1524,
+      "hdg": 180,
+      "displaced": 182.88
+     }
+    ],
+    "marks": {
+     "threshold": 8,
+     "centerline": 0.457
+    }
+   },
+   {
+    "id": "9/27",
+    "width": 22.86,
+    "type": "visual",
+    "lights": "MIRL",
+    "surface": "asphalt",
+    "ends": [
+     {
+      "des": "9",
+      "x": -560,
+      "y": 1000,
+      "hdg": 90
+     },
+     {
+      "des": "27",
+      "x": 400,
+      "y": 1000,
+      "hdg": 270
+     }
+    ],
+    "marks": {
+     "threshold": 0,
+     "centerline": 0.305
+    }
+   }
+  ],
+  "taxiways": [
+   {
+    "id": "A",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      -20
+     ],
+     [
+      -120,
+      1540
+     ]
+    ]
+   },
+   {
+    "id": "A1",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      8
+     ],
+     [
+      -15,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "A2",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      330
+     ],
+     [
+      -15,
+      330
+     ]
+    ]
+   },
+   {
+    "id": "A3",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      640
+     ],
+     [
+      -15,
+      640
+     ]
+    ]
+   },
+   {
+    "id": "A4",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      1180
+     ],
+     [
+      -15,
+      1180
+     ]
+    ]
+   },
+   {
+    "id": "A5",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      1516
+     ],
+     [
+      -15,
+      1516
+     ]
+    ]
+   },
+   {
+    "id": "C",
+    "width": 10.67,
+    "pts": [
+     [
+      -120,
+      640
+     ],
+     [
+      -470,
+      640
+     ],
+     [
+      -470,
+      1215
+     ]
+    ]
+   }
+  ],
+  "ramps": [
+   {
+    "id": "MAIN RAMP",
+    "poly": [
+     [
+      -330,
+      150
+     ],
+     [
+      -150,
+      150
+     ],
+     [
+      -150,
+      560
+     ],
+     [
+      -330,
+      560
+     ]
+    ],
+    "kind": "ramp"
+   },
+   {
+    "id": "stub380",
+    "poly": [
+     [
+      -151,
+      372.5
+     ],
+     [
+      -125,
+      372.5
+     ],
+     [
+      -125,
+      387.5
+     ],
+     [
+      -151,
+      387.5
+     ]
+    ],
+    "kind": "ramp"
+   },
+   {
+    "id": "stub520",
+    "poly": [
+     [
+      -151,
+      512.5
+     ],
+     [
+      -125,
+      512.5
+     ],
+     [
+      -125,
+      527.5
+     ],
+     [
+      -151,
+      527.5
+     ]
+    ],
+    "kind": "ramp"
+   },
+   {
+    "id": "T-HANGARS",
+    "poly": [
+     [
+      -560,
+      1205
+     ],
+     [
+      -380,
+      1205
+     ],
+     [
+      -380,
+      1330
+     ],
+     [
+      -560,
+      1330
+     ]
+    ],
+    "kind": "ramp"
+   }
+  ],
+  "taxilanes": [
+   {
+    "id": "ramp",
+    "pts": [
+     [
+      -175,
+      190
+     ],
+     [
+      -175,
+      540
+     ]
+    ]
+   },
+   {
+    "id": "exit380",
+    "pts": [
+     [
+      -175,
+      340
+     ],
+     [
+      -175,
+      380
+     ],
+     [
+      -120,
+      380
+     ],
+     [
+      -120,
+      396
+     ]
+    ]
+   },
+   {
+    "id": "exit520",
+    "pts": [
+     [
+      -175,
+      480
+     ],
+     [
+      -175,
+      520
+     ],
+     [
+      -120,
+      520
+     ],
+     [
+      -120,
+      536
+     ]
+    ]
+   }
+  ],
+  "nmab": [
+   {
+    "x": -140,
+    "y0": 372.5,
+    "y1": 387.5,
+    "solid": "west"
+   },
+   {
+    "x": -140,
+    "y0": 512.5,
+    "y1": 527.5,
+    "solid": "west"
+   }
+  ],
+  "spots": {
+   "x": -200,
+   "y0": 240,
+   "dy": 15,
+   "n": 8,
+   "hdg": 90
+  },
+  "holds": [
+   {
+    "rwy": "9/27",
+    "twy": "A",
+    "x": -120,
+    "y": 962,
+    "hold": "S",
+    "sign": "9-27",
+    "loc": "A",
+    "painted": true
+   },
+   {
+    "rwy": "9/27",
+    "twy": "A",
+    "x": -120,
+    "y": 1038,
+    "hold": "N",
+    "sign": "27-9",
+    "loc": "A",
+    "painted": true
+   },
+   {
+    "rwy": "9/27",
+    "twy": "C",
+    "x": -470,
+    "y": 962,
+    "hold": "S",
+    "sign": "9-27",
+    "loc": "C",
+    "painted": true
+   },
+   {
+    "rwy": "9/27",
+    "twy": "C",
+    "x": -470,
+    "y": 1038,
+    "hold": "N",
+    "sign": "27-9",
+    "loc": "C",
+    "painted": true
+   },
+   {
+    "rwy": "18/36",
+    "twy": "A1",
+    "x": -38.1,
+    "y": 8,
+    "hold": "W",
+    "sign": "36",
+    "loc": "A1"
+   },
+   {
+    "rwy": "18/36",
+    "twy": "A2",
+    "x": -38.1,
+    "y": 330,
+    "hold": "W",
+    "sign": "18-36",
+    "loc": "A2"
+   },
+   {
+    "rwy": "18/36",
+    "twy": "A3",
+    "x": -38.1,
+    "y": 640,
+    "hold": "W",
+    "sign": "18-36",
+    "loc": "A3"
+   },
+   {
+    "rwy": "18/36",
+    "twy": "A4",
+    "x": -38.1,
+    "y": 1180,
+    "hold": "W",
+    "sign": "18-36",
+    "loc": "A4"
+   },
+   {
+    "rwy": "18/36",
+    "twy": "A5",
+    "x": -38.1,
+    "y": 1516,
+    "hold": "W",
+    "sign": "18",
+    "loc": "A5"
+   }
+  ],
+  "arrays": [
+   {
+    "id": "A-north-at-C",
+    "x": -120,
+    "y": 612,
+    "face": "S",
+    "side": "left",
+    "panels": [
+     [
+      "dir",
+      "C",
+      "L"
+     ],
+     [
+      "loc",
+      "A"
+     ],
+     [
+      "dir",
+      "A3",
+      "R"
+     ]
+    ]
+   },
+   {
+    "id": "A-south-at-C",
+    "x": -120,
+    "y": 668,
+    "face": "N",
+    "side": "left",
+    "panels": [
+     [
+      "dir",
+      "A3",
+      "L"
+     ],
+     [
+      "loc",
+      "A"
+     ],
+     [
+      "dir",
+      "C",
+      "R"
+     ]
+    ]
+   },
+   {
+    "id": "C-east-at-A",
+    "x": -152,
+    "y": 640,
+    "face": "W",
+    "side": "left",
+    "panels": [
+     [
+      "dir",
+      "A",
+      "L"
+     ],
+     [
+      "loc",
+      "C"
+     ],
+     [
+      "dir",
+      "A3",
+      "U"
+     ],
+     [
+      "dir",
+      "A",
+      "R"
+     ]
+    ]
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "HS 1",
+    "x": -120,
+    "y": 1000,
+    "r": 70,
+    "text": "Taxiway A crosses runway 9-27 between the main ramp and the runway 18 departure end. Pilots taxiing north on A have crossed 9-27 without a clearance. Read back every hold-short instruction."
+   }
+  ],
+  "buildings": [
+   {
+    "id": "tower",
+    "kind": "tower",
+    "x": -352,
+    "y": 470,
+    "w": 7,
+    "d": 7,
+    "h": 24
+   },
+   {
+    "id": "fbo",
+    "kind": "fbo",
+    "x": -355,
+    "y": 330,
+    "w": 30,
+    "d": 40,
+    "h": 6
+   },
+   {
+    "id": "hangar1",
+    "kind": "hangar",
+    "x": -365,
+    "y": 200,
+    "w": 40,
+    "d": 36,
+    "h": 10
+   },
+   {
+    "id": "hangar2",
+    "kind": "hangar",
+    "x": -365,
+    "y": 250,
+    "w": 40,
+    "d": 36,
+    "h": 10
+   },
+   {
+    "id": "th1",
+    "kind": "thangar",
+    "x": -470,
+    "y": 1255,
+    "w": 150,
+    "d": 14,
+    "h": 4.2
+   },
+   {
+    "id": "th2",
+    "kind": "thangar",
+    "x": -470,
+    "y": 1300,
+    "w": 150,
+    "d": 14,
+    "h": 4.2
+   },
+   {
+    "id": "fuel",
+    "kind": "fuel",
+    "x": -190,
+    "y": 520,
+    "w": 3,
+    "d": 6,
+    "h": 3.5
+   }
+  ],
+  "windsock": {
+   "x": 45,
+   "y": 760
+  },
+  "beacon": {
+   "x": -352,
+   "y": 470,
+   "z": 27
+  },
+  "papi": {
+   "rwy": "18",
+   "side": "left",
+   "y": 1097,
+   "x0": 30.5,
+   "boxes": 4,
+   "angles": [
+    3.5,
+    3.167,
+    2.833,
+    2.5
+   ],
+   "note": "angles listed from the unit nearest the runway outward (illustrative settings for a 3 degree path)"
+  },
+  "reil": {
+   "rwy": "18"
+  },
+  "chart": {
+   "title": "AVIATIONARY FIELD (KXYZ) \u2014 FICTIONAL, for this course only",
+   "lines": [
+    "Elev 1,450 ft. Tower 6 AM to 10 PM local; Class D when open, Class E surface area when closed.",
+    "RWY 18-36: 5,000 \u00d7 100 ft, asphalt, MIRL. RWY 18: displaced threshold 600 ft, PAPI (P4L), REIL. RWY 36: left traffic.",
+    "RWY 9-27: 3,150 \u00d7 75 ft, asphalt, MIRL. Left traffic both runways.",
+    "ATIS 125.65. Tower 118.3 (CTAF when the tower is closed). Ground 121.7. UNICOM 122.95.",
+    "Airport lights: when the tower is closed, key 118.3: 7 times high, 5 medium, 3 low.",
+    "Hot spot HS 1: Taxiway A and C at runway 9-27.",
+    "Rotating beacon on the tower: white and green."
+   ]
+  }
+ },
+ "KXYW": {
+  "id": "KXYW",
+  "name": "Cedar Flats",
+  "fictional": true,
+  "elev_ft": 1480,
+  "magvar": 0,
+  "tower": null,
+  "freq": {
+   "CTAF": "122.80",
+   "UNICOM": "122.80",
+   "AWOS": "119.025",
+   "PCL": "122.80"
+  },
+  "runways": [
+   {
+    "id": "15/33",
+    "width": 18.29,
+    "type": "visual",
+    "lights": "MIRL",
+    "surface": "asphalt",
+    "ends": [
+     {
+      "des": "15",
+      "x": -259.1,
+      "y": 448.8,
+      "hdg": 150
+     },
+     {
+      "des": "33",
+      "x": 259.1,
+      "y": -448.8,
+      "hdg": 330
+     }
+    ],
+    "marks": {
+     "threshold": 0,
+     "centerline": 0.305
+    }
+   }
+  ],
+  "taxiways": [
+   {
+    "id": "A",
+    "width": 10.67,
+    "pts": [
+     [
+      -345.7,
+      398.8
+     ],
+     [
+      172.5,
+      -498.8
+     ]
+    ]
+   },
+   {
+    "id": "A1",
+    "width": 10.67,
+    "pts": [
+     [
+      -345.7,
+      398.8
+     ],
+     [
+      -259.1,
+      448.8
+     ]
+    ]
+   },
+   {
+    "id": "A2",
+    "width": 10.67,
+    "pts": [
+     [
+      -86.6,
+      -50.0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "A3",
+    "width": 10.67,
+    "pts": [
+     [
+      172.5,
+      -498.8
+     ],
+     [
+      259.1,
+      -448.8
+     ]
+    ]
+   }
+  ],
+  "ramps": [
+   {
+    "id": "RAMP",
+    "poly": [
+     [
+      -121.19,
+      -0.69
+     ],
+     [
+      -61.19,
+      -104.61
+     ],
+     [
+      -125.88,
+      -141.96
+     ],
+     [
+      -185.88,
+      -38.04
+     ]
+    ],
+    "kind": "ramp"
+   }
+  ],
+  "pattern": {
+   "15": "left",
+   "33": "right",
+   "tpa_ft": 2480,
+   "why": "Both patterns are on the east side of the field (left traffic for 15, right traffic for 33), away from the town to the south-west."
+  },
+  "segmented_circle": {
+   "x": 120,
+   "y": 140,
+   "r": 22
+  },
+  "windsock": {
+   "x": 120,
+   "y": 140
+  },
+  "landmarks": [
+   {
+    "id": "grain elevator",
+    "x": 1500,
+    "y": 300,
+    "h": 40
+   },
+   {
+    "id": "reservoir",
+    "x": -400,
+    "y": 2600,
+    "r": 600
+   },
+   {
+    "id": "highway",
+    "pts": [
+     [
+      -1800,
+      -6000
+     ],
+     [
+      -1500,
+      6000
+     ]
+    ]
+   },
+   {
+    "id": "town",
+    "x": -2100,
+    "y": -700,
+    "r": 700
+   }
+  ],
+  "chart": {
+   "title": "CEDAR FLATS (KXYW) \u2014 FICTIONAL, for this course only",
+   "lines": [
+    "Elev 1,480 ft. No tower. CTAF and UNICOM 122.8. AWOS-3 119.025.",
+    "RWY 15-33: 3,400 \u00d7 60 ft, asphalt, MIRL. RWY 15 left traffic; RWY 33 right traffic. Traffic pattern altitude 2,480 ft MSL (1,000 ft above the airport).",
+    "Airport lights: key 122.8: 7 times high, 5 medium, 3 low."
+   ]
+  }
+ }
+}

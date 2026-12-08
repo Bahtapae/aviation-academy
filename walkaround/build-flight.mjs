@@ -42,7 +42,7 @@ const ART_FLY = `<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"
 <path d="M40 184 C 150 158, 330 158, 440 184 L480 194 V240 H0 V194Z" fill="#1E2328"/><g fill="#0E1114" stroke="#5C656E" stroke-width="2"><circle cx="150" cy="216" r="17"/><circle cx="192" cy="216" r="17"/><circle cx="234" cy="216" r="17"/></g>
 <path d="M176 212 h32 v4 h-32z" fill="#5A9BD6"/><path d="M176 216 h32 v5 h-32z" fill="#8A5B34"/></svg>`;
 const START = `<div id="jstart" role="dialog" aria-modal="true" aria-labelledby="jstart-h"><div class="jstart-in">
-<p class="jkick">Private pilot ground school, Section 2</p>
+<p class="jkick">Private pilot ground school, Section 10</p>
 <h1 id="jstart-h" tabindex="-1">Pilot judgment and risk</h1>
 <div class="jways">
 <section class="jway" aria-labelledby="jw-study">${ART_STUDY}<h2 id="jw-study">Study for This Flight</h2><p>A briefing built from the flight: every word and idea you will meet, in the order you will meet them.</p>

@@ -48,7 +48,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
   ok(ptext.includes('The engine is stopped. Which of these devices do you expect to turn on when you switch on the battery?'), 'the opening prediction is the one in the brief, word for word');
   ok(await p.evaluate(() => __sys.A.inSeat), 'the student starts in the pilot’s seat');
   await p.click('[data-pchoice="0"]'); await p.click('[data-pchoice="1"]');
-  ok(await p.isVisible('#panel [data-set="bat:1"]') && /click the control on the airplane/.test(await p.textContent('#panel')), 'the switch to try is offered beside the prediction, in the panel and on the airplane');
+  ok(await p.isVisible('#panel [data-set="bat:1"]') && /click it on the airplane/.test(await p.textContent('#panel')), 'the switch to try is offered beside the prediction, in the panel and on the airplane');
   // operate the actual switch in the cockpit: click the BAT half where it is drawn
   const at = await p.evaluate(() => { const S = __sys, V = S.nearCam.position.constructor, v = S.np.partBox('Master_Switch_BAT').getCenter(new V()).project(S.nearCam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; });
   await p.mouse.click(at[0], at[1]);

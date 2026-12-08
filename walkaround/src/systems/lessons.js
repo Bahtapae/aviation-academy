@@ -896,3 +896,5 @@ export const CONCEPTS = {
   'manuals': { title: 'Using the POH/AFM', at: ['manuals', 2] },
 };
 export const MOMENT_NAMES = { locate: 'Locate', job: 'Its job', normal: 'Normal', change: 'Change', evidence: 'Evidence', check: 'Check' };
+// one line under each moment's heading: what this part of the lesson is for
+export const MOMENT_HELP = { locate: 'Find it on the airplane and in the cockpit.', job: 'What it does, in plain words.', normal: 'Watch it work normally.', change: 'Change one thing, predict what follows, then watch.', evidence: 'What tells you: on the panel, and in the handbook.', check: 'A new case. Answer it on your own.' };

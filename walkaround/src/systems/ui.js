@@ -3,7 +3,7 @@
 //
 // One shared state (sys.js) holds the airplane; the camera, the diagram card and the handbook all read it. Opening the
 // handbook pauses that state and keeps the camera's framing, so closing it returns to the same moment, question and view.
-import { LESSONS, CHALLENGE, CONCEPTS, MOMENT_NAMES } from './lessons.js';
+import { LESSONS, CHALLENGE, CONCEPTS, MOMENT_NAMES, MOMENT_HELP } from './lessons.js';
 import { BANK } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbook.js';
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
@@ -201,10 +201,10 @@ export function createUI(A, S) {
   function renderLesson() {
     const { L, mi } = cur, M = L.moments[mi], n = L.moments.length;
     const isCh = L === CHALLENGE;
-    const strip = `<ol class="moments" aria-label="Moments of this lesson">${L.moments.map((m, i) => `<li><button type="button" data-moment="${i}" class="${i < mi || (i === mi && cur.finished) ? 'done' : i === mi ? 'now' : ''}" ${i <= mi || load().lessons?.[L.id]?.m > i ? '' : 'disabled'} aria-current="${i === mi ? 'step' : 'false'}">${esc(MOMENT_NAMES[m.k] || m.title)}</button></li>`).join('')}</ol>`;
+    const strip = `<ol class="moments" aria-label="Moments of this lesson">${L.moments.map((m, i) => `<li><button type="button" title="${esc(MOMENT_HELP[m.k] || '')}" data-moment="${i}" class="${i < mi || (i === mi && cur.finished) ? 'done' : i === mi ? 'now' : ''}" ${i <= mi || load().lessons?.[L.id]?.m > i ? '' : 'disabled'} aria-current="${i === mi ? 'step' : 'false'}">${esc(MOMENT_NAMES[m.k] || m.title)}</button></li>`).join('')}</ol>`;
     const vb = `<div class="viewbar" role="group" aria-label="Views"><button type="button" data-view="seat" class="${A.inSeat ? 'on' : ''}">Cockpit</button><button type="button" data-view="out" class="${!A.inSeat ? 'on' : ''}">Airplane</button><button type="button" data-act="book">Handbook</button><span class="sp"></span><button type="button" data-act="pause" aria-pressed="${S.frozen}">${S.frozen ? 'Resume' : 'Pause'}</button><button type="button" data-act="stepf" ${S.frozen ? '' : 'disabled'}>Step</button></div>`;
     const log = cur.log.length || cur.last ? `<ul class="log">${cur.log.map((x) => `<li><b>✓ ${esc(MOMENT_NAMES[x.k])}:</b> ${esc(x.sum)}</li>`).join('')}${cur.last ? `<li class="full"><b>${esc(MOMENT_NAMES[cur.last.k])}, what you saw:</b>${cur.last.html}</li>` : ''}</ul>` : '';
-    let mo = `<section class="mo" aria-labelledby="mo-h"><h3 class="mt" id="mo-h">${mi + 1}. ${esc(MOMENT_NAMES[M.k])}: ${esc(M.title)}</h3><ul class="conds" id="conds" aria-label="Conditions">${condsHTML()}</ul><div class="body">${termHTML(M.body)}</div>${cur.rec.join('')}`;
+    let mo = `<section class="mo" aria-labelledby="mo-h"><h3 class="mt" id="mo-h">${mi + 1}. ${esc(MOMENT_NAMES[M.k])}: ${esc(M.title)}</h3>${MOMENT_HELP[M.k] ? `<p class="mhelp">${esc(MOMENT_HELP[M.k])}</p>` : ''}<p class="condl">Right now</p><ul class="conds" id="conds" aria-label="Right now">${condsHTML()}</ul><div class="body">${termHTML(M.body)}</div>${cur.rec.join('')}`;
     if (!cur.finished) mo += taskHTML();
     mo += '</section>';
     let end = '';
@@ -218,45 +218,50 @@ export function createUI(A, S) {
     wireLesson();
     const target = panel.querySelector(cur.finished ? '.endbox' : '.task') || panel.querySelector('.mo');
     // keep the top of the panel (lesson, question, moments) in view unless the task would be cut off
-    if (target) { const need = target.offsetTop + Math.min(target.offsetHeight, panel.clientHeight * 0.75) - panel.clientHeight + 16; panel.scrollTop = Math.max(0, Math.min(target.offsetTop - 12, need)); }
+    // (the view bar stays pinned at the top of the panel, so the task is placed below it)
+    if (target) { const bar = panel.querySelector('.viewbar')?.offsetHeight || 0, need = target.offsetTop + Math.min(target.offsetHeight, panel.clientHeight * 0.75) - panel.clientHeight + 16; panel.scrollTop = Math.max(0, Math.min(target.offsetTop - 12 - bar, need)); }
   }
   function condsHTML() { const M = cur.L.moments[cur.mi]; let list = []; try { list = M.conds ? M.conds(S, cur.st) : []; } catch { list = []; } return list.map((c) => `<li>${esc(c)}</li>`).join(''); }
   const srcLink = (id) => { const p = passage(id); if (!p) return esc(id); const d = DOCS[p.doc], href = p.link ? LINKS[p.link] : d.link; const t = `${d.name} (${d.ver}), p. ${p.page}: ${p.title}`; return `<button type="button" class="linkish" data-src="${id}">${esc(t)}</button>${href ? ` <a href="${href}" target="_blank" rel="noopener">(open)</a>` : ''}`; };
 
+  // the yellow "Your task" box: what to do now (bold) and how to do it (small), the same on every task and in Section 6
+  const TB = (kind, main, how, { id = '', label = 'Your task' } = {}) => `<div class="taskbox"><span class="tl">${label}${kind ? ' · ' + kind : ''}</span><b${id ? ` id="${id}"` : ''}>${main}</b>${how ? `<small>${how}</small>` : ''}</div>`;
+  const onWhat = () => `on the airplane${dg ? ' or on the diagram' : ''}`;
   function taskHTML() {
     const T = curTask(); if (!T) return '';
     const tk = cur.tk;
     if (T.t === 'predict') {
       const sel = tk.sel || new Set();
-      return `<div class="task" role="group" aria-labelledby="tq"><span class="stage-tag">Predict</span><p class="ask" id="tq">${esc(T.q)}</p>${T.hint ? `<p class="hint">${esc(T.hint)}</p>` : ''}
-        <div class="choices-q">${T.choices.map((c, i) => `<button type="button" data-pchoice="${i}" aria-pressed="${sel.has(i)}"><b>${LETTERS[i]}</b><span>${esc(c)}</span></button>`).join('')}</div>${T.multi ? '' : '<p class="hint">Your choice locks in your prediction.</p>'}</div>${T.multi ? nextDoHTML() : ''}`;
+      const how = T.multi ? (nextDo() ? 'Choose every answer you expect (more than one can be right). Then do the step under the answers to see what really happens.' : 'Choose every answer you expect.') : 'Choose one answer. It locks in your prediction, and then you see what really happens.';
+      return `<div class="task" role="group" aria-labelledby="tq">${TB('Predict', esc(T.q), how, { id: 'tq' })}
+        <div class="choices-q">${T.choices.map((c, i) => `<button type="button" data-pchoice="${i}" aria-pressed="${sel.has(i)}"><b>${LETTERS[i]}</b><span>${esc(c)}</span></button>`).join('')}</div></div>${T.multi ? nextDoHTML() : ''}`;
     }
     if (T.t === 'do') return doHTML(T);
     if (T.t === 'pick') {
-      return `<div class="task"><p class="ask">${T.ask}</p><p class="pickhint">${T.show ? 'It is highlighted on the airplane. Choose it there, or here:' : 'Choose it on the airplane or the diagram, or here:'}</p>
+      return `<div class="task">${TB('Find it', T.ask, T.show ? 'It is highlighted on the airplane. Click it there, or choose it in the list below.' : `Click it ${onWhat()}, or choose it in the list below.`)}
         <div class="cands">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.wrong.has(id) ? 'wrong' : tk.picked.has(id) ? 'right' : ''}">${esc(c.label)}</button>`).join('')}</div><div id="tfb">${tk.fb || ''}</div></div>`;
     }
     if (T.t === 'explore') {
       const last = tk.last ? T.cands[tk.last] : null;
-      return `<div class="task"><p class="ask">${T.ask}</p><div class="cands">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.seen.has(id) ? 'done' : ''}">${esc(c.label)}</button>`).join('')}</div>
-        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>Information from: ${esc(last.info)}<br>Power: ${esc(last.power)}</div>` : ''}<p class="hint">${T.need.filter((x) => tk.seen.has(x)).length} of ${T.need.length} needed</p></div>`;
+      return `<div class="task">${TB('Explore', T.ask, `Choose each one in the list below or ${onWhat()}. ${T.need.filter((x) => tk.seen.has(x)).length} of the ${T.need.length} needed so far.`)}<div class="cands">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.seen.has(id) ? 'done' : ''}">${esc(c.label)}</button>`).join('')}</div>
+        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>Information from: ${esc(last.info)}<br>Power: ${esc(last.power)}</div>` : ''}</div>`;
     }
-    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task"><p class="ask">Choose each underlined word in the sentence above.</p><p class="hint">${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} seen</p></div>`; }
+    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task">${TB('Learn the words', 'Choose each underlined word in the text above.', `Each one is shown on the airplane${dg ? ' and on the diagram' : ''}. ${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} done.`)}</div>`; }
     if (T.t === 'trace') {
       const names = T.names || {}, ids = shuffle(Object.keys(names)), done = T.order.slice(0, tk.seq);
       tk.btnOrder = tk.btnOrder || ids;
-      return `<div class="task"><p class="ask">${esc(T.ask)}</p><p class="pickhint">On the diagram${T.parts ? ' or the airplane' : ''}, or here (${tk.seq} of ${T.order.length}):</p>
+      return `<div class="task">${TB('Follow the path', esc(T.ask), `Choose them one at a time, in order: on the diagram${T.parts ? ', on the airplane' : ''} or in the list below. ${tk.seq} of ${T.order.length} done.`)}
         <div class="cands">${tk.btnOrder.map((id) => `<button type="button" data-trace="${id}" class="${done.includes(id) ? 'done' : ''}" ${done.includes(id) ? 'disabled' : ''}>${esc(names[id])}</button>`).join('')}</div>${done.length ? `<p class="hint">So far: ${done.map((d) => esc(names[d])).join(', ')}</p>` : ''}</div>`;
     }
     if (T.t === 'choice') {
       const sel = tk.sel || new Set();
-      return `<div class="task" role="group" aria-labelledby="tq"><span class="stage-tag why">Check</span><p class="ask" id="tq">${esc(T.q)}</p>${T.multi ? '<p class="hint">Choose all that apply, then check.</p>' : ''}
+      return `<div class="task" role="group" aria-labelledby="tq">${TB('Check yourself', esc(T.q), T.multi ? 'Choose all that apply, then press Check.' : 'Choose one answer.' + (T.book ? ' The handbook is open to you.' : ''), { id: 'tq' })}
         <div class="choices-q">${T.choices.map((c, i) => `<button type="button" data-cchoice="${i}" aria-pressed="${sel.has(i)}"><b>${LETTERS[i]}</b><span>${esc(c)}</span></button>`).join('')}</div>
         ${T.multi ? '<div class="foot" style="position:static;margin:8px 0 0;padding:0;background:none"><button class="primary" data-act="checkmulti">Check</button></div>' : ''}${T.book ? '<p><button type="button" data-act="booktoc">Open the handbook</button></p>' : ''}</div>`;
     }
-    if (T.t === 'book') return `<div class="task"><span class="stage-tag">Handbook</span><p class="ask">${esc(T.ask)}</p><p><button type="button" class="primary" data-act="booktask">Open the handbook</button></p>${T.guided ? '<p class="hint">The first look-up is guided, one step at a time.</p>' : '<p class="hint">Use the contents or the search box.</p>'}</div>`;
+    if (T.t === 'book') return `<div class="task">${TB('Look it up', esc(T.ask), T.guided ? 'Press “Open the handbook”. This first look-up is guided, one step at a time.' : 'Press “Open the handbook”, then use its contents or the search box.')}<p><button type="button" class="primary" data-act="booktask">Open the handbook</button></p></div>`;
     if (T.t === 'match') {
-      return `<div class="task"><p class="ask">${esc(T.ask)}</p>${T.items.map(([q, a], i) => `<div class="cw"><span>${esc(q)}</span><div class="seg" role="group" aria-label="${esc(q)}">${T.options.map((o) => `<button type="button" data-match="${i}:${o}" aria-pressed="${tk.match?.[i] === o}" class="${tk.match?.[i] === o ? (o === a ? 'right' : 'wrong') : ''}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;
+      return `<div class="task">${TB('Match', esc(T.ask), 'For each line, choose the answer that goes with it.')}${T.items.map(([q, a], i) => `<div class="cw"><span>${esc(q)}</span><div class="seg" role="group" aria-label="${esc(q)}">${T.options.map((o) => `<button type="button" data-match="${i}:${o}" aria-pressed="${tk.match?.[i] === o}" class="${tk.match?.[i] === o ? (o === a ? 'right' : 'wrong') : ''}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;
     }
     return '';
   }
@@ -264,7 +269,8 @@ export function createUI(A, S) {
   function nextDoHTML() { const N = cur.L.moments[cur.mi].tasks[cur.ti + 1]; return N && N.t === 'do' ? doHTML(N, true) : ''; }
   function doHTML(T, early = false) {
     const steps = T.steps ? `<ol class="sub">${T.steps.map((s, i) => `<li class="${i < cur.tk.step ? 'ok' : i === cur.tk.step ? 'now' : ''}">${esc(s.ask)}</li>`).join('')}</ol>` : '';
-    return `<div class="task${early ? ' early' : ''}"><span class="stage-tag try">Try it</span><p class="ask">${T.ask}</p>${steps}<div class="ctls">${[].concat(T.ctl || []).map((id) => ctlHTML(id)).join('')}</div>${CTL_PARTS(T) ? '<p class="hint">You can also click the control on the airplane.</p>' : ''}</div>`;
+    const n = [].concat(T.ctl || []).length, how = `${T.steps ? 'Work through the steps in order. ' : ''}Use the ${n > 1 ? 'controls' : 'control'} below${CTL_PARTS(T) ? ', or click it on the airplane' : ''}. The lesson goes on by itself once it has happened.`;
+    return `<div class="task${early ? ' early' : ''}">${TB('Try it', T.ask, how, { label: early ? 'Then' : 'Your task' })}${steps}<div class="ctls">${[].concat(T.ctl || []).map((id) => ctlHTML(id)).join('')}</div></div>`;
   }
   const CTL_PARTS = (T) => [].concat(T.ctl || []).some((id) => CTL[id]?.parts);
   function ctlHTML(id) {

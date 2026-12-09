@@ -224,7 +224,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       }
       await act(st);
       if (SHOTS && /Trace your route|traffic picture/.test(st.title)) await shot(`flight-${String(++k).padStart(2, '0')}-checked`, 900);
-      if (Date.now() - t0 > 40 * 60000) throw new Error('the flight took more than 40 minutes');
+      if (Date.now() - t0 > (+E.FLT_MAX || 40) * 60000) throw new Error(`the flight took more than ${+E.FLT_MAX || 40} minutes`);
     }
     const fl = await p.evaluate(() => ({ deb: __ap.flight.deb, store: __ap.store.flight, ap: __ap.S.pose, rows: document.querySelectorAll('#task table.deb tr').length - 1, title: document.querySelector('#task h2').textContent }));
     ok(/Parked at Cedar Flats/.test(fl.title), `the flight ends parked at Cedar Flats (${cards} cards, ${((Date.now() - t0) / 60000).toFixed(1)} min)`);

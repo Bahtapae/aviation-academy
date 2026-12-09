@@ -309,8 +309,9 @@ export async function flight(c, env) {
   const placeAll = (d) => { me = d; L.pose(ARR.at(d)); const s = skyAt(d); S.setOther('sky', s); bd.setOther && bd.setOther(s); };
   placeAll(me); c.banner('IN FLIGHT · pattern altitude, on the 45 to the left downwind, runway 15', 'air'); S.look(0, -5);
   L.say('Listen…', '<p>Another pilot is talking on 122.8.</p>'); await L.hear(T.xSkyDw15, 300);
-  const fd = await L.find('Find the Skyhawk', `${quote(T.xSkyDw15)}<p>The Skyhawk is on the downwind leg you are about to join, beside the middle of the runway. The runway is ahead and to your left.</p><p class="do">Turn your head until the Skyhawk is in the ring, then press Traffic in sight.</p>`, () => S.others.sky.p, { tol: 5, button: 'Traffic in sight' });
-  c.setMarks([{ at: () => S.others.sky && S.others.sky.c.visible ? S.others.sky.p : null, text: 'Skyhawk 486LM: “midfield left downwind”' }]);
+  const fd = await L.find('Find the Skyhawk', `${quote(T.xSkyDw15)}<p>The Skyhawk is on the downwind leg you are about to join, beside the middle of the runway. The runway is ahead and to your left.</p><p class="do">Turn your head until the Skyhawk is in the ring, then press Traffic in sight.</p><p class="small">Far airplanes are small: <b>Zoom</b> (<kbd>Z</kbd>) makes them bigger.</p>`, () => S.others.sky.p, { tol: 5, button: 'Traffic in sight' });
+  c.setMarks([{ at: () => (S.others.sky && S.others.sky.c.visible ? { ...S.others.sky.p, z: (S.others.sky.p.z || 0) + 35 } : null), text: 'Skyhawk 486LM: “midfield left downwind”' }]);   // the label sits above the airplane, not on it
+  c.setZoom(true, 22);   // zoomed in on it while you decide: at this distance it is small
   rec('Finding the Skyhawk from the seat', fd.ok, fd.ok ? 'Found it in the ring first time.' : `Found it after ${fd.tries || 0} wrong tries${fd.tries ? '' : ' (with help)'}.`, say(T.xSkyDw15), '“midfield left downwind”: look ahead along the downwind leg, at the height of the pattern, a little right of your nose.');
   const fl = await choose('The Skyhawk ahead', '<p>The Skyhawk is on the downwind leg, ahead of where you will join it.</p><p class="do">What do you do?</p>', [
     ['Join the downwind behind it, follow it, and keep it in sight', 'It is ahead of you in the pattern: you are number two. Join behind it, with room, and keep watching it.'],
@@ -319,6 +320,7 @@ export async function flight(c, env) {
     ['Ask “any traffic in the area, please advise”', 'That phrase is not to be used. You have heard the Skyhawk and you can see it.'],
   ], 0);
   rec('Following the Skyhawk', fl.ok, fl.did, '', 'The airplane already in the pattern goes first. You follow it, keep it in sight, and leave room.');
+  c.setZoom(false);
   await L.move(ARR, me, DA.d45, V, (p, d) => placeAll(d)); me = DA.d45;
   const cdw = await call('Announce: entering downwind', 'Tell the pilots on 122.8 that you are joining the pattern: on the 45, entering the downwind for runway 15. Say which downwind (left or right), and the airport name first and last.', PCS.nt15b, ctafSelf('dwL', { dwR: 'Runway 15 has <b>left</b> traffic: you are entering the left downwind.', dw33: 'You land on runway 15, not 33.' }, 'Say where you are: on the 45, entering the left downwind, runway one five.'), { freq: 122800, freqName: 'The Cedar Flats CTAF' });
   c.setMarks([]);

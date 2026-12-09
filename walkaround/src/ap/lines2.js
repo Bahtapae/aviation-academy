@@ -50,6 +50,10 @@ export const T = {
   gAmend: mk('gAmend', 'gnd', F.gnd, [cs, ', Aviationary Ground, ', k('runway one eight at Alpha Four', 'rwy'), ', ', k('taxi via Alpha', 'route'), ', ', k('hold short of runway two seven', 'hold'), '.']),
   gAmendNeg: mk('gAmendNeg', 'gnd', F.gnd, [cs, ', negative. ', k('Runway one eight at Alpha Four', 'rwy'), ', ', k('taxi via Alpha', 'route'), ', ', k('hold short of runway two seven', 'hold'), '.']),
   gNoHold: mk('gNoHold', 'gnd', F.gnd, [cs, ', Aviationary Ground, ', k('runway one eight', 'rwy'), ', ', k('taxi via Alpha', 'route'), '.']),
+  // ---- Stage 3: Test questions AR-TWT-02 and AR-INT-01, and the flight's departure
+  gNoHoldC: mk('gNoHoldC', 'gnd', F.gnd, [cs, ', Aviationary Ground, ', k('runway one eight', 'rwy'), ', ', k('taxi via Charlie, Alpha', 'route'), '.']),
+  gInt: mk('gInt', 'gnd', F.gnd, [cs, ', Aviationary Ground, ', k('runway one eight at Alpha Four', 'rwy'), ', ', k('taxi via Charlie, Alpha', 'route'), ', ', k('cross runway two seven at Charlie', 'cross'), ', ', k('hold short of runway two seven at Alpha', 'hold'), '.']),
+  tFreqChg: mk('tFreqChg', 'twr', F.twr, [cs, ', ', k('frequency change approved', 'what'), '.']),
   gContactTwr: mk('gContactTwr', 'gnd', F.gnd, [cs, ', ', k('contact Tower, one one eight point three', 'what'), '.']),
   mReady: mk('mReady', 'me', F.twr, ['Aviationary Tower, ', cs, ', holding short of runway one eight at Alpha Five, ready for takeoff.']),
   tLuaw: mk('tLuaw', 'twr', F.twr, [cs, ', Aviationary Tower, ', k('runway one eight', 'rwy'), ', ', k('line up and wait', 'what'), '.']),

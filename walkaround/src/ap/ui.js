@@ -11,6 +11,8 @@ import { createBoard } from './pattern.js';
 import { LINES, PIECES, writtenOf, piecesInText } from './script.js';
 import { preview } from './preview.js';
 import { ACTS, PART_NAMES, makeLesson } from './study.js';
+import { createTest } from './test.js';
+import { flight } from './flight.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,8 +54,15 @@ export async function start() {
   }
 
   // ---------------- airport info (Chart Supplement style) ----------------
-  const entry = (K) => `<h3>${esc(K.chart.title)}</h3><pre>${K.chart.lines.map(esc).join('\n')}</pre>`;
-  $('#info').innerHTML = `<p class="fict">FICTIONAL airports, made for this course. Each diagram, its entry here, the 3D airport and the radio all come from one data file, so they agree with each other. They are not real airports and not for navigation.</p>${entry(AP.KXYZ)}${entry(AP.KXYW)}`;
+  // a Test answer can mark the words in the entries that decide it (infoMark); kill() takes the marks away
+  let infoMarks = [];
+  const markLine = (t) => { let h = esc(t); for (const m of infoMarks) { const e = esc(m); if (h.includes(e)) h = h.split(e).join(`<mark>${e}</mark>`); } return h; };
+  const entry = (K) => `<h3>${esc(K.chart.title)}</h3><pre>${K.chart.lines.map(markLine).join('\n')}</pre>`;
+  const drawInfo = () => { $('#info').innerHTML = `<p class="fict">FICTIONAL airports, made for this course. Each diagram, its entry here, the 3D airport and the radio all come from one data file, so they agree with each other. They are not real airports and not for navigation.</p>${entry(AP.KXYZ)}${entry(AP.KXYW)}`; };
+  drawInfo();
+  function infoMark(list) { infoMarks = (list || []).filter(Boolean); drawInfo(); }
+  // outline a control (the deciding evidence of a Test question); kill() takes it away
+  const evHi = (sel) => { for (const e of $$(sel)) e.classList.add('evhi'); };
 
   // ---------------- radio panel ----------------
   const rp = $('#radio');
@@ -175,7 +184,7 @@ export async function start() {
   async function cont(label = 'Continue') { const acts = $('#acts', card); if (!acts) return; const picked = (e) => e.classList.contains('choice'); for (const n of [...acts.children]) { if (n.id === 'fb') continue; if (picked(n)) { n.disabled = true; continue; } n.remove(); } const bt = document.createElement('button'); bt.className = 'primary'; bt.textContent = label; bt.addEventListener('click', () => answer && answer({ button: 'cont' })); acts.appendChild(bt); bt.focus({ preventScroll: true }); await wait(); }
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
-    if (!$('#home').hidden || !$('#start').hidden) return;
+    if (!$('#home').hidden || !$('#start').hidden || !$('#page').hidden) return;
     if (/^[1-9]$/.test(e.key)) { const b = $$('#acts .choice', card)[+e.key - 1]; if (b && !b.disabled) { b.click(); e.preventDefault(); } }
     if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('button,a,[role=button],summary')) return; const b = $('#acts button.primary', card); if (b && !b.disabled) { b.click(); e.preventDefault(); } }
     const ys = e.shiftKey ? 15 : 6, ps = e.shiftKey ? 10 : 4;
@@ -260,6 +269,7 @@ export async function start() {
     setMarks([]); setRing(0); S.gun(null); S.hideOthers(); $('#ff').hidden = true; fast = 1; $('#ff').setAttribute('aria-pressed', 'false');
     dg.mode(''); dg.clearRoute(); dg.highlight(null); dg.zoom(null); dg.setPlaces(null); dg.setGuess(null); dg.showYou(true); dg.setOther(null); dg.setStarts(null); $('#dgzoom').setAttribute('aria-pressed', 'false'); bd.reset();
     delete document.body.dataset.todlock; delete document.body.dataset.done; cap.hidden = true; setZoom(false); banner(null); S.setLevels(1, 1);
+    if (infoMarks.length) infoMark([]); for (const e of $$('.evhi')) e.classList.remove('evhi');
   }
   function newRun() {
     kill(); let reject; const dead = new Promise((_, rj) => { reject = rj; }); dead.catch(() => {});
@@ -269,7 +279,7 @@ export async function start() {
   function ctxFor(r) {
     const wrapF = (f, self) => (...a) => { if (!r.alive) throw ABORT; const v = f.apply(self, a); return v && typeof v.then === 'function' ? Promise.race([v, r.dead]) : v; };
     const P = (o) => new Proxy(o, { get(t, k) { const v = t[k]; return typeof v === 'function' ? wrapF(v, t) : v; } });
-    const api = { show, fb, wait, cont, tab, setTod, setView, replay, addLog, clearLog, composer, bindComposer, myLine, untilHeard, setMarks, setRing, setHud, useAp, spans, normText, setZoom, banner, lockTod, drop: () => { answer = null; },
+    const api = { show, fb, wait, cont, tab, setTod, setView, replay, addLog, clearLog, composer, bindComposer, myLine, untilHeard, setMarks, setRing, setHud, useAp, spans, normText, setZoom, banner, lockTod, infoMark, evHi, drop: () => { answer = null; },
       sleep: rawSleep, tick: (f) => { ticks.add(f); return () => ticks.delete(f); }, ff: (on) => { $('#ff').hidden = !on; },
       onEdge: (f) => { onEdge = f; }, onHold: (f) => { onHold = f; }, onSpot: (f) => { onSpot = f; }, onPlace: (f) => { onPlace = f; }, onSlot: (f) => { onSlot = f; }, onKey: (f) => { onKey = f; },
       setShots: (s) => { shots = s; }, zoomBtn: (on) => { $('#dgzoom').setAttribute('aria-pressed', String(!!on)); }, zoomOn: () => $('#dgzoom').getAttribute('aria-pressed') === 'true' };
@@ -289,6 +299,13 @@ export async function start() {
         <div class="chips">${a.parts.map((p, k) => `<a href="#study/${a.id}/${k + 1}" class="${d.includes(k) ? 'ok' : ''}">${d.includes(k) ? '✓ ' : ''}${PART_NAMES[p.k]}</a>`).join('')}<span class="where">${esc(a.where)}</span></div></div>
         <a class="btn ${all ? '' : 'primary'}" href="#study/${a.id}${all ? '/1' : '/' + (next + 1)}" data-act="${a.id}">${all ? 'Again' : d.length ? 'Continue' : 'Start'}</a></li>`;
     }).join('');
+    const ts = TST.status(), last = (store.testHist || []).slice(-1)[0], fl = store.flight || {};
+    $('#extlist').innerHTML = `<li class="${ts.done ? 'done' : ''}"><div class="n">T</div><div class="b"><h3>Test: 50 questions</h3><p>Real situations at both airports, one answer each. After each answer you see the evidence that decides it. At the end: a score for each topic, and a link to the Study part for each skill you missed.</p>
+        <div class="chips"><span class="where">${ts.done && last ? `Last result: ${last.ok} of ${last.n}. Best: ${store.testBest} of 50.` : ts.answered ? `${ts.answered} of 50 answered: you can resume` : 'Not started'}</span></div></div>
+        <a class="btn ${ts.answered && !ts.done ? 'primary' : ''}" href="#test">${ts.answered && !ts.done ? 'Resume' : ts.done ? 'New test' : 'Start'}</a></li>
+      <li class="${fl.done ? 'done' : ''}"><div class="n">F</div><div class="b"><h3>Flight: Aviationary Field to Cedar Flats</h3><p>One flight from the ramp at the towered airport to parking at the one without a tower. You do the radio and the decisions; the airplane moves itself. It ends with a debrief: what you heard, what you did, and the cue that mattered.</p>
+        <div class="chips"><span class="where">${fl.done ? `Flown ${fl.n || 1} time${(fl.n || 1) > 1 ? 's' : ''}. Last time: ${fl.ok} of ${fl.of} decisions right first time.` : 'About 25 minutes'}</span></div></div>
+        <a class="btn" href="#flight">${fl.done ? 'Fly it again' : 'Start'}</a></li>`;
   }
   home.addEventListener('click', (e) => { if (e.target.closest('a')) radio.unlock(); });
 
@@ -322,17 +339,33 @@ export async function start() {
     try { await preview(c); } catch (e) { if (e !== ABORT) throw e; }
   }
 
+  // ---------------- the Test and the flight ----------------
+  const pageEl = $('#page');
+  pageEl.addEventListener('click', (e) => { if (e.target.closest('a')) radio.unlock(); });
+  // a button pressed in the card may be the first touch of the page: let the radio's sound start then
+  card.addEventListener('click', () => radio.unlock());
+  const oops = (back) => (e) => { if (e === ABORT || (e && e.abort)) return; console.error(e); card.innerHTML = `<h2>Something went wrong</h2><p>${esc(e.message || e)}</p><p><a href="${back}">Go back</a></p>`; };
+  const TST = createTest({ store, save, $, esc, card, newRun, ctxFor, clearLog, setHud, kill,
+    showPage: (h) => { $('#pagebody').innerHTML = h; pageEl.hidden = false; pageEl.scrollTop = 0; const f = $('#pagebody a.primary'); if (f) f.focus({ preventScroll: true }); },
+    hidePage: () => { pageEl.hidden = true; } });
+  async function runFlight() {
+    const r = newRun(), c = ctxFor(r); clearLog(); setHud(true); tab('radio'); c.setShots({});
+    try { await flight(c, { store, save }); } catch (e) { oops('#study')(e); }
+  }
+
   // ---------------- routes: #study (the list), #study/<activity>/<part>, #preview (the Stage 1 warm-up) ----------------
   function route() {
-    const h = location.hash.replace(/^#\/?/, ''), m = /^study\/([a-z0-9]+)(?:\/(\d))?/.exec(h);
-    document.body.dataset.route = m ? 'act' : h === 'preview' ? 'preview' : 'home';
-    $('#start').hidden = true;
+    const h = location.hash.replace(/^#\/?/, ''), m = /^study\/([a-z0-9]+)(?:\/(\d))?/.exec(h), isTest = /^test(\/|$)/.test(h);
+    document.body.dataset.route = m ? 'act' : h === 'preview' ? 'preview' : isTest ? 'test' : h === 'flight' ? 'flight' : 'home';
+    $('#start').hidden = true; if (!isTest) pageEl.hidden = true;
     if (m) { const act = ACTS.find((a) => a.id === m[1]); if (act) { home.hidden = true; const d = doneParts(act.id); let pi = m[2] ? +m[2] - 1 : act.parts.findIndex((_, k) => !d.includes(k)); if (!(pi >= 0 && pi < act.parts.length)) pi = 0; runAct(act, pi); return; } }
     if (h === 'preview') { home.hidden = true; runPreview(); return; }
+    if (isTest) { home.hidden = true; Promise.resolve().then(() => TST.route(h)).catch(oops('#test')); return; }
+    if (h === 'flight') { home.hidden = true; runFlight(); return; }
     kill(); card.innerHTML = ''; drawHome(); home.hidden = false; const f = $('#actlist a.primary') || $('#actlist a.btn'); if (f) f.focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', route);
-  window.__ap = { S, radio, dg, bd, log, LINES, ACTS, PART_NAMES, store, normText, dev: { setMarks, setZoom, useAp, setTod, setView, banner }, setFast: (v) => { fast = v; }, route, done: false, kill, get run() { return cur; } };
+  window.__ap = { S, radio, dg, bd, log, LINES, ACTS, PART_NAMES, store, normText, dev: { setMarks, setZoom, useAp, setTod, setView, banner }, setFast: (v) => { fast = v; }, route, done: false, kill, test: TST, get run() { return cur; } };
   await useAp('KXYZ');
   route();
 }

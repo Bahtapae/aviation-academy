@@ -21,11 +21,11 @@ const RADIO0 = {
   KXYZ: { com1: { act: 121700, sby: 118300, vol: 0.8 }, com2: { act: 125650, sby: 121500, vol: 0.8 }, rx: { com1: true, com2: false }, mic: 'com1' },
   KXYW: { com1: { act: 122800, sby: 119025, vol: 0.8 }, com2: { act: 119025, sby: 121500, vol: 0.8 }, rx: { com1: true, com2: false }, mic: 'com1' },
 };
-export function makeLesson(c, act, i) {
+export function makeLesson(c, act, i, opt = {}) {
   const part = act.parts[i], n = ACTS.indexOf(act) + 1, { S, radio, dg, bd, esc, $, $$ } = c;
   const live = (p) => Promise.race([p, c.r.dead]);
   const tally = { n: 0, ok: 0 }; let sub = '';
-  const head = () => `<a class="back" href="#study">‹ All activities</a><span class="an">Activity ${n} of ${ACTS.length}: ${esc(act.title)}</span><b class="pk pk-${part.k}">${PART_NAMES[part.k]}</b>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}`;
+  const head = opt.head || (() => `<a class="back" href="#study">‹ All activities</a><span class="an">Activity ${n} of ${ACTS.length}: ${esc(act.title)}</span><b class="pk pk-${part.k}">${PART_NAMES[part.k]}</b>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}`);
   const speed = () => (window.__AP_FAST ? 40 : 1);
   // what the card is waiting for now, with its right answer: the browser test plays the page through this
   const Q = (o) => { const A = window.__ap; if (A) { o.seq = A.qn = (A.qn || 0) + 1; A.q = o; } };
@@ -180,6 +180,7 @@ export function makeLesson(c, act, i) {
           const pl = places.find((p) => p.id === want.id); dg.setGuess(null); dg.setPlaces(null); dg.showYou(true); c.onPlace(null);
           if (ok && tries === 1) tally.ok++;
           c.fb(ok ? yes(o.right || '') : no(`${why(pid, hdg)} <b>You are ${esc(pl.name.replace(/^./, (ch) => ch.toLowerCase()))}, facing ${compass(want.hdg)}.</b> The magenta arrow on the diagram shows it.`), ok ? 'ok' : 'no');
+          if (o.then) await o.then(ok);
           await L.next(); if (o.zoom) dg.zoom(null); return { ok: ok && tries === 1 };
         }
         c.fb(no(why(pid, hdg) + ' Change your choice and check again.'), 'no');
@@ -194,7 +195,7 @@ export function makeLesson(c, act, i) {
         const a = await c.wait(); if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const st = dg.stop(); if (!st) { c.fb('Press one of the red bars on the diagram first (the Diagram tab, below).', 'no'); continue; }
         const ok = st === want; tries++;
-        if (ok || L.own) { c.onHold(null); dg.mode(''); dg.setStop(want); const h = holdXY(want); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(o.right || '') : no(`${why(st)} <b>The bar that is pulsing now is the one.</b> ${clean(o.right)}`), ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
+        if (ok || L.own) { c.onHold(null); dg.mode(''); dg.setStop(want); const h = holdXY(want); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(o.right || '') : no(`${why(st)} <b>The bar that is pulsing now is the one.</b> ${clean(o.right)}`), ok ? 'ok' : 'no'); if (o.then) await o.then(ok); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
         c.fb(no(why(st) + ' Pick again.'), 'no');
       }
     },
@@ -208,7 +209,7 @@ export function makeLesson(c, act, i) {
         if (a.button === 'reset') { dg.clearRoute(); c.fb('', ''); continue; }
         if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const rt = dg.route(), st = dg.stop(), ok = spec.good.some((g) => g.join() === rt.join()) && st === spec.stop; tries++;
-        if (ok || L.own) { c.onEdge(null); c.onHold(null); dg.mode(''); dg.showRoute(spec.good[0], spec.stop); const h = holdXY(spec.stop); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(spec.right) : no(`${spec.why(rt, st)} <b>The diagram now shows the route and the stop.</b> ${clean(spec.right)}`), ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
+        if (ok || L.own) { c.onEdge(null); c.onHold(null); dg.mode(''); dg.showRoute(spec.good[0], spec.stop); const h = holdXY(spec.stop); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(spec.right) : no(`${spec.why(rt, st)} <b>The diagram now shows the route and the stop.</b> ${clean(spec.right)}`), ok ? 'ok' : 'no'); if (o.then) await o.then(ok); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
         c.fb(no(spec.why(rt, st)), 'no'); if (o.onWrong) o.onWrong(rt, st);
       }
     },
@@ -217,7 +218,7 @@ export function makeLesson(c, act, i) {
     // tokens: [{ id, label, cls }], slots: [{ id, x, y, hdg, name }], want: { tokenId: slotId }, why(tok, slot) explains
     async board(title, html, tokens, slots, want, why, o = {}) {
       c.tab('diagram'); bd.setSlots(slots); bd.setTokens(tokens); tally.n++; const one = tokens.length === 1; let sel = one ? tokens[0].id : null, tries = 0; if (one) bd.select(sel);
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">${one ? 'On the map, press the circle where your airplane goes. Then press Check.' : 'Press an airplane below, then press the circle on the map where it is. Do that for each airplane, then press Check.'}</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">${one ? (tokens[0].id === 'you' ? 'On the map, press the circle where your airplane goes. Then press Check.' : `On the map, press the circle where ${esc(tokens[0].label)} is. Then press Check.`) : 'Press an airplane below, then press the circle on the map where it is. Do that for each airplane, then press Check.'}</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
       const draw = () => { const pl = bd.placed(); for (const b of $$('.tokrow button', c.card)) { b.setAttribute('aria-pressed', String(b.dataset.tok === sel)); b.classList.toggle('placed', !!pl[b.dataset.tok]); } const s = $('#toksel', c.card); if (s) s.textContent = tokens.map((t) => `${t.label}: ${pl[t.id] ? (slots.find((x) => x.id === pl[t.id]) || {}).name : 'not placed'}`).join(' · '); };
       $('.tokrow', c.card).addEventListener('click', (e) => { const b = e.target.closest('[data-tok]'); if (b) { sel = b.dataset.tok; bd.select(sel); draw(); c.fb('', ''); } });
       c.onSlot((id) => { if (!sel) { const pl = bd.placed(), t = Object.keys(pl).find((k) => pl[k] === id); if (t) { sel = t; bd.select(t); draw(); } else c.fb('Press an airplane (the buttons above the map) first, then its place.', 'no'); return; } bd.place(sel, id); const k = tokens.findIndex((t) => t.id === sel), nx = tokens.slice(k + 1).concat(tokens).find((t) => !bd.placed()[t.id]); sel = one ? sel : nx ? nx.id : null; bd.select(sel); draw(); });
@@ -232,7 +233,7 @@ export function makeLesson(c, act, i) {
           c.onSlot(null); const msg = bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>');
           for (const t of tokens) { bd.place(t.id, want[t.id]); } bd.select(null);
           if (!bad.length && tries === 1) tally.ok++;
-          c.fb(bad.length ? no(`${msg}<br><b>The map now shows where each one is.</b> ${clean(o.right)}`) : yes(o.right || 'Every airplane is where its call puts it.'), bad.length ? 'no' : 'ok'); await L.next(); return { ok: !bad.length && tries === 1 };
+          c.fb(bad.length ? no(`${msg}<br><b>The map now shows where each one is.</b> ${clean(o.right)}`) : yes(o.right || 'Every airplane is where its call puts it.'), bad.length ? 'no' : 'ok'); if (o.then) await o.then(!bad.length); await L.next(); return { ok: !bad.length && tries === 1 };
         }
         c.fb(no('<br>' + bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>') + '<br>Move the ones marked in red and check again.'), 'no');
       }

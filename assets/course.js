@@ -79,8 +79,8 @@ window.AACourse = (() => {
       case 'systems': { const f = systemsProgress(), d = systemsDone(f); return { started: d > 0 || !!f.best || !!Object.keys(f.lessons || {}).length, done: !!f.best, frac: d / SYSTEMS_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, SYSTEMS_LESSONS, 'lessons done') }; }
       case 'performance': { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / PERFORMANCE_STEPS, line: b != null ? `Best test ${b}%` : of(d, PERFORMANCE_STEPS, 'Study steps done') }; }
       case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
-      // Section 7 has no Test yet (it comes with the next stage), so it counts as finished when all its Study parts are done
-      case 'airports': { const d = airportsDone(airportsProgress()); return { started: d > 0, done: d >= AIRPORTS_PARTS, frac: d / AIRPORTS_PARTS, line: of(d, AIRPORTS_PARTS, 'Study parts done') }; }
+      // Section 7 counts as finished once its Test has a score
+      case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
       case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Question bank and a guided flight' }; }
       default: return null;
     }
@@ -591,9 +591,9 @@ window.AACourse = (() => {
   function airportsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-airports-v1')) || {}; } catch { return {}; } }
   const AIRPORTS_PARTS = 30; // 10 Study activities, each with an example, a guided try and a fresh case (airports/ counts the same)
   const airportsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
-  function airportsStatus() { const d = airportsDone(airportsProgress()); return d ? `${d} of ${AIRPORTS_PARTS} parts done` : 'Study'; }
+  function airportsStatus() { const f = airportsProgress(), d = airportsDone(f); return f.testBest != null ? `Best test ${f.testBest} of 50` : d ? `${d} of ${AIRPORTS_PARTS} parts done` : 'Study, test and flight'; }
   function renderAirports($main) {
-    const d = airportsDone(airportsProgress());
+    const f = airportsProgress(), d = airportsDone(f), best = f.testBest, flown = f.flight && f.flight.done;
     $main.innerHTML = `<div class="s2">
       <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('airports')}</div><h1>Airports and radio communication</h1></header>
       <section class="cockpit-card" aria-labelledby="ap-h">
@@ -608,12 +608,14 @@ window.AACourse = (() => {
         </svg>
         <div class="ck-body">
           <h2 id="ap-h">Hear it on the radio, find it on the airport</h2>
-          <p>Ten activities at two fictional airports, one with a control tower and one without. You sit in the Cessna 172S, listen to recorded radio calls, and tie each phrase to the thing it points at: a sign, a painted line, a place on the airport diagram, an airplane in the pattern. You read clearances back, decide where to stop, notice when a call was not for you, and ask when something is unclear. Every call has a written transcript.</p>
+          <p>Ten activities at two fictional airports, one with a control tower and one without. You sit in the Cessna 172S, listen to recorded radio calls, and tie each phrase to the thing it points at: a sign, a painted line, a place on the airport diagram, an airplane in the pattern. You read clearances back, decide where to stop, notice when a call was not for you, and ask when something is unclear. Then a Test of 50 questions, and one flight from the towered airport to the one without a tower. Every call has a written transcript.</p>
           <div class="ck-ways">
             <div><a class="btn enter-btn" href="airports/#study" id="start-airports">Study</a><small>Each activity has a worked example, a guided try and a fresh case in the same cockpit.</small></div>
+            <div><a class="btn enter-btn" href="airports/#test" id="test-airports">Test</a><small>50 questions in real situations at both airports. After each answer you see the evidence that decides it.</small></div>
+            <div><a class="btn enter-btn" href="airports/#flight" id="flight-airports">Flight</a><small>From the ramp at the towered airport to parking at the one without a tower: the radio and the decisions are yours.</small></div>
             <div><a class="btn enter-btn" href="airports/#preview" id="warm-airports">Warm-up taxi</a><small>One short taxi with Ground at Aviationary Field: a route, a hold line, and a call for somebody else.</small></div>
           </div>
-          <p class="ck-count" id="ap-status">${d ? `You have done ${d} of ${AIRPORTS_PARTS} Study parts. ` : ''}Progress is saved in this browser. The Test for this section, and a flight from one airport to the other, are not built yet.</p>
+          <p class="ck-count" id="ap-status">${best != null ? `Your best Test: ${best} of 50. ` : ''}${d ? `You have done ${d} of ${AIRPORTS_PARTS} Study parts. ` : ''}${flown ? 'You have flown the flight to Cedar Flats. ' : ''}Progress is saved in this browser.</p>
         </div>
       </section>
       <section class="ck-sources" aria-labelledby="ap-src-h">

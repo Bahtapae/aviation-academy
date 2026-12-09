@@ -29,6 +29,12 @@ export function makeLesson(c, act, i) {
   const speed = () => (window.__AP_FAST ? 40 : 1);
   // what the card is waiting for now, with its right answer: the browser test plays the page through this
   const Q = (o) => { const A = window.__ap; if (A) { o.seq = A.qn = (A.qn || 0) + 1; A.q = o; } };
+  // feedback always opens with the verdict in bold; explanations written as "Right. ..." lose that word, because
+  // "Right" also names a direction in these questions
+  const clean = (t) => String(t || '').replace(/^\s*(Right|Correct)[.:!]\s*/, '');
+  const yes = (t) => `<b class="vd">Correct.</b> ${clean(t)}`, no = (t) => `<b class="vd">Not this one.</b> ${t}`;
+  // the question of a card goes in the yellow box, right above the answers: the last plain paragraph, unless one is marked
+  const boxQ = (h) => { if (/class="do"/.test(h)) return h; const i = h.lastIndexOf('<p>'); return i < 0 ? h : h.slice(0, i) + '<p class="do">' + h.slice(i + 3); };
   const L = {
     c, S, radio, dg, bd, act, part, K: c.AP, tally, live, example: part.k === 'look', guided: part.k === 'try', own: part.k === 'own',
     stepHtml: head, Q,
@@ -69,14 +75,14 @@ export function makeLesson(c, act, i) {
     async info(title, html, button = 'Continue', o = {}) { Q({ kind: 'next' }); c.show({ stepHtml: head(), title, html, buttons: [{ id: 'ok', t: button, primary: true }], ...o }); await c.wait(); },
     // a Continue button under whatever the card shows now (the answers stay visible)
     next(label = 'Continue') {
-      const acts = $('#acts'); if (!acts) return Promise.resolve(); for (const b of $$('#acts button.primary')) b.classList.remove('primary'); Q({ kind: 'next' });
+      const acts = $('#acts'); if (!acts) return Promise.resolve(); for (const b of $$('#acts button')) { b.classList.remove('primary'); if (['check', 'reset', 'help', 'sight', 'none', 'ok'].includes(b.dataset.btn)) b.style.display = 'none'; } Q({ kind: 'next' });
       const b = document.createElement('button'); b.className = 'primary'; b.textContent = label; b.dataset.btn = 'cont'; acts.appendChild(b); b.focus({ preventScroll: true });
       return live(new Promise((r) => b.addEventListener('click', () => { b.disabled = true; r(); }, { once: true })));
     },
     // a question. choices: [[answer, what to say when it is picked], ...]. Example and Your turn: a wrong answer is
     // explained and you try again. On your own: one answer, then the explanation.
     async ask(title, html, choices, correct, o = {}) {
-      c.show({ stepHtml: head(), title, html, choices: choices.map((x) => ({ t: x[0] })), after: o.after });
+      c.show({ stepHtml: head(), title, html: boxQ(html), choices: choices.map((x) => ({ t: x[0] })), after: o.after });
       if (!o.unscored) tally.n++; let first = true; Q({ kind: 'ask', correct, n: choices.length });
       for (;;) {
         const a = await c.wait(); if (a.choice == null) continue;
@@ -84,11 +90,11 @@ export function makeLesson(c, act, i) {
         if (ok || L.own || o.once) {
           btns.forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === correct); b.classList.toggle('wrong', k === a.choice && !ok); });
           if (ok && first && !o.unscored) tally.ok++;
-          c.fb(ok ? choices[correct][1] : `${choices[a.choice][1]} <b>Answer: ${esc(choices[correct][0])}.</b> ${choices[correct][1]}`, ok ? 'ok' : 'no');
+          c.fb(ok ? yes(choices[correct][1]) : no(`${choices[a.choice][1]} <b>The answer is: ${esc(choices[correct][0])}.</b> ${clean(choices[correct][1])}`), ok ? 'ok' : 'no');
           if (o.then) await o.then(ok);
           await L.next(o.next); return { ok: ok && first, choice: a.choice };
         }
-        first = false; btns[a.choice].disabled = true; btns[a.choice].classList.add('wrong'); c.fb(choices[a.choice][1] + ' Try another answer.', 'no');
+        first = false; btns[a.choice].disabled = true; btns[a.choice].classList.add('wrong'); c.fb(no(choices[a.choice][1] + ' Try another answer.'), 'no');
       }
     },
 
@@ -173,10 +179,10 @@ export function makeLesson(c, act, i) {
         if (ok || L.own) {
           const pl = places.find((p) => p.id === want.id); dg.setGuess(null); dg.setPlaces(null); dg.showYou(true); c.onPlace(null);
           if (ok && tries === 1) tally.ok++;
-          c.fb(ok ? (o.right || 'Right.') : `${why(pid, hdg)} <b>You are ${esc(pl.name.replace(/^./, (ch) => ch.toLowerCase()))}, facing ${compass(want.hdg)}.</b> The magenta arrow on the diagram shows it.`, ok ? 'ok' : 'no');
+          c.fb(ok ? yes(o.right || '') : no(`${why(pid, hdg)} <b>You are ${esc(pl.name.replace(/^./, (ch) => ch.toLowerCase()))}, facing ${compass(want.hdg)}.</b> The magenta arrow on the diagram shows it.`), ok ? 'ok' : 'no');
           await L.next(); if (o.zoom) dg.zoom(null); return { ok: ok && tries === 1 };
         }
-        c.fb(why(pid, hdg) + ' Change your choice and check again.', 'no');
+        c.fb(no(why(pid, hdg) + ' Change your choice and check again.'), 'no');
       }
     },
     // pick the bar (runway holding position) where you must stop. want: the hold id; why(id) explains a wrong one
@@ -188,8 +194,8 @@ export function makeLesson(c, act, i) {
         const a = await c.wait(); if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const st = dg.stop(); if (!st) { c.fb('Press one of the red bars on the diagram first (the Diagram tab, below).', 'no'); continue; }
         const ok = st === want; tries++;
-        if (ok || L.own) { c.onHold(null); dg.mode(''); dg.setStop(want); const h = holdXY(want); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? (o.right || 'Right.') : `${why(st)} <b>The bar that is pulsing now is the one.</b> ${o.right || ''}`, ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
-        c.fb(why(st) + ' Pick again.', 'no');
+        if (ok || L.own) { c.onHold(null); dg.mode(''); dg.setStop(want); const h = holdXY(want); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(o.right || '') : no(`${why(st)} <b>The bar that is pulsing now is the one.</b> ${clean(o.right)}`), ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
+        c.fb(no(why(st) + ' Pick again.'), 'no');
       }
     },
     // trace a route piece by piece and pick the stop. good: the routes that are accepted; why(route, stop) explains
@@ -202,19 +208,19 @@ export function makeLesson(c, act, i) {
         if (a.button === 'reset') { dg.clearRoute(); c.fb('', ''); continue; }
         if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const rt = dg.route(), st = dg.stop(), ok = spec.good.some((g) => g.join() === rt.join()) && st === spec.stop; tries++;
-        if (ok || L.own) { c.onEdge(null); c.onHold(null); dg.mode(''); dg.showRoute(spec.good[0], spec.stop); const h = holdXY(spec.stop); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? spec.right : `${spec.why(rt, st)} <b>The diagram now shows the route and the stop.</b> ${spec.right}`, ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
-        c.fb(spec.why(rt, st), 'no'); if (o.onWrong) o.onWrong(rt, st);
+        if (ok || L.own) { c.onEdge(null); c.onHold(null); dg.mode(''); dg.showRoute(spec.good[0], spec.stop); const h = holdXY(spec.stop); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(spec.right) : no(`${spec.why(rt, st)} <b>The diagram now shows the route and the stop.</b> ${clean(spec.right)}`), ok ? 'ok' : 'no'); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
+        c.fb(no(spec.why(rt, st)), 'no'); if (o.onWrong) o.onWrong(rt, st);
       }
     },
 
     // ---- the board (Cedar Flats from above): put each airplane where its call says it is
     // tokens: [{ id, label, cls }], slots: [{ id, x, y, hdg, name }], want: { tokenId: slotId }, why(tok, slot) explains
     async board(title, html, tokens, slots, want, why, o = {}) {
-      c.tab('diagram'); bd.setSlots(slots); bd.setTokens(tokens); tally.n++; let sel = null, tries = 0;
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">Press an airplane below, then press the circle on the map where it is. Do that for each airplane, then press Check.</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
+      c.tab('diagram'); bd.setSlots(slots); bd.setTokens(tokens); tally.n++; const one = tokens.length === 1; let sel = one ? tokens[0].id : null, tries = 0; if (one) bd.select(sel);
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">${one ? 'On the map, press the circle where your airplane goes. Then press Check.' : 'Press an airplane below, then press the circle on the map where it is. Do that for each airplane, then press Check.'}</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
       const draw = () => { const pl = bd.placed(); for (const b of $$('.tokrow button', c.card)) { b.setAttribute('aria-pressed', String(b.dataset.tok === sel)); b.classList.toggle('placed', !!pl[b.dataset.tok]); } const s = $('#toksel', c.card); if (s) s.textContent = tokens.map((t) => `${t.label}: ${pl[t.id] ? (slots.find((x) => x.id === pl[t.id]) || {}).name : 'not placed'}`).join(' · '); };
       $('.tokrow', c.card).addEventListener('click', (e) => { const b = e.target.closest('[data-tok]'); if (b) { sel = b.dataset.tok; bd.select(sel); draw(); c.fb('', ''); } });
-      c.onSlot((id) => { if (!sel) { const pl = bd.placed(), t = Object.keys(pl).find((k) => pl[k] === id); if (t) { sel = t; bd.select(t); draw(); } else c.fb('Press an airplane (the buttons above the map) first, then its place.', 'no'); return; } bd.place(sel, id); const k = tokens.findIndex((t) => t.id === sel), nx = tokens.slice(k + 1).concat(tokens).find((t) => !bd.placed()[t.id]); sel = nx ? nx.id : null; bd.select(sel); draw(); });
+      c.onSlot((id) => { if (!sel) { const pl = bd.placed(), t = Object.keys(pl).find((k) => pl[k] === id); if (t) { sel = t; bd.select(t); draw(); } else c.fb('Press an airplane (the buttons above the map) first, then its place.', 'no'); return; } bd.place(sel, id); const k = tokens.findIndex((t) => t.id === sel), nx = tokens.slice(k + 1).concat(tokens).find((t) => !bd.placed()[t.id]); sel = one ? sel : nx ? nx.id : null; bd.select(sel); draw(); });
       draw(); Q({ kind: 'board', want, slots: slots.map((x) => x.id) });
       for (;;) {
         const a = await c.wait(); if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
@@ -226,9 +232,9 @@ export function makeLesson(c, act, i) {
           c.onSlot(null); const msg = bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>');
           for (const t of tokens) { bd.place(t.id, want[t.id]); } bd.select(null);
           if (!bad.length && tries === 1) tally.ok++;
-          c.fb(bad.length ? `${msg}<br><b>The map now shows where each one is.</b> ${o.right || ''}` : (o.right || 'Right: every airplane is where its call puts it.'), bad.length ? 'no' : 'ok'); await L.next(); return { ok: !bad.length && tries === 1 };
+          c.fb(bad.length ? no(`${msg}<br><b>The map now shows where each one is.</b> ${clean(o.right)}`) : yes(o.right || 'Every airplane is where its call puts it.'), bad.length ? 'no' : 'ok'); await L.next(); return { ok: !bad.length && tries === 1 };
         }
-        c.fb(bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>') + '<br>Move the ones marked in red and check again.', 'no');
+        c.fb(no('<br>' + bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>') + '<br>Move the ones marked in red and check again.'), 'no');
       }
     },
     // wait until something is true (checked four times a second), showing a hint after a while

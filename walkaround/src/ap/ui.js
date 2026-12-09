@@ -160,9 +160,11 @@ export async function start() {
   const card = $('#task');
   let answer = null;
   function show(o) {
-    card.innerHTML = `<div class="step">${o.stepHtml || esc(o.step || '')}</div><h2>${esc(o.title)}</h2>${o.html || ''}<div class="fb" id="fb" aria-live="polite"></div><div class="acts" id="acts"></div>`;
+    // reading order: what is going on, the one thing to do (yellow box), the answers, then the feedback, then Continue
+    card.innerHTML = `<div class="step">${o.stepHtml || esc(o.step || '')}</div><h2>${esc(o.title)}</h2>${o.html || ''}<div class="acts" id="acts"></div>`;
     const acts = $('#acts', card);
     for (const [i, c] of (o.choices || []).entries()) { const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = `<kbd>${i + 1}</kbd> ${esc(c.t)}`; b.dataset.i = i; b.addEventListener('click', () => answer && answer({ choice: i })); acts.appendChild(b); }
+    { const f = document.createElement('div'); f.className = 'fb'; f.id = 'fb'; f.setAttribute('aria-live', 'polite'); acts.appendChild(f); }
     for (const btn of o.buttons || []) { const b = document.createElement('button'); b.className = btn.primary ? 'primary' : ''; b.textContent = btn.t; b.addEventListener('click', () => answer && answer({ button: btn.id })); if (btn.key) b.dataset.key = btn.key; if (btn.id) b.dataset.btn = btn.id; acts.appendChild(b); }
     if (o.after) o.after(card);
     card.scrollTop = 0; $('#panel').scrollTop = 0;
@@ -170,7 +172,7 @@ export async function start() {
   const fb = (html, cls = '') => { const f = $('#fb', card); if (f) { f.className = 'fb ' + cls; f.innerHTML = html; } };
   const wait = () => new Promise((r) => { answer = (a) => { answer = null; r(a); }; });
   // after a decision: keep the explanation on screen until the student presses Continue (Space or Enter)
-  async function cont(label = 'Continue') { const acts = $('#acts', card); if (!acts) return; acts.innerHTML = ''; const bt = document.createElement('button'); bt.className = 'primary'; bt.textContent = label; bt.addEventListener('click', () => answer && answer({ button: 'cont' })); acts.appendChild(bt); bt.focus({ preventScroll: true }); await wait(); }
+  async function cont(label = 'Continue') { const acts = $('#acts', card); if (!acts) return; const picked = (e) => e.classList.contains('choice'); for (const n of [...acts.children]) { if (n.id === 'fb') continue; if (picked(n)) { n.disabled = true; continue; } n.remove(); } const bt = document.createElement('button'); bt.className = 'primary'; bt.textContent = label; bt.addEventListener('click', () => answer && answer({ button: 'cont' })); acts.appendChild(bt); bt.focus({ preventScroll: true }); await wait(); }
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (!$('#home').hidden || !$('#start').hidden) return;

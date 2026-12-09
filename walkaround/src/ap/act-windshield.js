@@ -1,0 +1,69 @@
+// Activity 2: read the airport through the windshield. Signs, paint and lights by what they tell you to do.
+import { panel, tbl, roundPath } from './util.js';
+
+const HOLD_OUT = { p: [-101, 934, 9], t: [-120, 962, 0], hfov: 50 }, HOLD_SIGN = { p: [-124, 942, 4.0], t: [-129, 961, 0.4], hfov: 56 };
+const NMAB = { p: [-160, 362, 6], t: [-140, 381, 0], hfov: 52 };
+const A_N = roundPath([[-120, 420], [-120, 1000]]);
+const arrayMarks = (S) => [{ ...panel(S, 'Sign_Array_A-north-at-C', 'C'), text: '1', cls: 'num' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A'), text: '2', cls: 'num' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A3'), text: '3', cls: 'num' }];
+const holdMarks = (S) => [{ ...panel(S, 'Sign_Hold_A_9-27_S', '9-27', 1.0), text: '1', cls: 'num' }, { ...panel(S, 'Sign_Hold_A_9-27_S', 'A', 1.0), text: '2', cls: 'num' }, { x: -120, y: 962, z: 0.3, text: '3', cls: 'num' }, { x: -111.8, y: 960.8, z: 1.5, text: '4', cls: 'num' }];
+const SUMMARY = tbl([
+  ['Yellow sign, black letters, arrow', 'Direction sign: another taxiway goes that way.'], ['Black sign, yellow letter', 'Location sign: the taxiway you are on.'],
+  ['Red sign, white numbers', 'A runway is ahead. Do not pass without a clearance.'], ['Four yellow lines across the taxiway, two solid and two dashed', 'Runway holding position. You stop before the solid lines.'],
+  ['Pair of flashing yellow lights at those lines', 'Runway guard lights: the same warning, easy to see at night.'], ['Solid and dashed yellow line at the ramp edge', 'Edge of the area the tower controls. Beyond it you need a taxi clearance.']], ['What you see', 'What it tells you']);
+
+export default {
+  id: 'windshield', title: 'Read the airport through the windshield', where: 'Aviationary Field',
+  blurb: 'Signs, paint and lights, by what each one tells you to do.',
+  keep: ['<b>Yellow sign with an arrow:</b> where another taxiway goes. <b>Black sign with a yellow letter:</b> where you are.',
+    '<b>Red sign with white numbers:</b> a runway is ahead. You need a clearance to go past it.',
+    '<b>Four yellow lines, two solid and two dashed:</b> stop before the solid ones. Leaving a runway, you are clear of it only when the whole airplane is past these lines.',
+    '<b>Flashing yellow lights</b> beside those lines are runway guard lights.',
+    'A sign tells you which way a taxiway goes. It does not tell you which way your destination is: the diagram does.'],
+  src: 'AIM 2-3-4 and 2-3-5 (taxiway and holding position markings), 2-3-6 (ramp boundary), 2-3-8 to 2-3-10 (signs), 2-1-10 (runway guard lights). The airport is fictional and the model is illustrative.',
+  parts: [
+    { k: 'look', done: 'You saw each kind of sign and marking where it stands, and what it asks of you.', async run(L) {
+      const { c, S, dg } = L; L.pose({ x: -120, y: 540, hdg: 0 }); L.lookAt(panel(S, 'Sign_Array_A-north-at-C', 'A', 0.3)); c.setZoom(true, 16); c.setMarks(arrayMarks(S)); c.tab('diagram'); dg.zoom({ x: -150, y: 700 }, 0.8);
+      await L.info('Signs at an intersection', `<p>You are taxiing north on Alpha and coming to an intersection. The view is zoomed in on the signs ahead, left of the taxiway. Colour tells you the kind of sign:</p><ul><li><b>1</b> and <b>3</b> are yellow with black letters and an arrow. These are <b>direction signs</b>: taxiway Charlie goes off to the left, taxiway A3 to the right.</li><li><b>2</b> is black with a yellow letter. This is a <b>location sign</b>: you are on taxiway A.</li></ul><p class="small">The signs stand before the intersection, usually on the left, in the order the taxiways appear from left to right.</p>`);
+      c.setZoom(false); c.setMarks([]); S.look(0, -5);
+      await L.info('The yellow line', `<p>The continuous yellow line down the middle is the <b>taxiway centreline</b>. Keep your nosewheel on it and your wings stay clear of the signs and lights at the edges.</p><p>Next the airplane taxis north to where Alpha meets runway 9-27.</p>`, 'Taxi north');
+      L.say('Taxiing north on Alpha…', '<p>Watch the intersection signs go by. The airplane stops before the runway.</p>'); dg.zoom({ x: -150, y: 900 }, 0.8);
+      await L.move(A_N, 120, 508, 10);
+      c.setView('shot', HOLD_OUT); c.setMarks([{ x: -120, y: 962, z: 0.2, text: 'Holding position marking' }]);
+      await L.info('The runway holding position', `<p>This is seen from outside, just before runway 9-27. Four yellow lines cross the taxiway: <b>two solid, two dashed</b>.</p><p>The <b>solid lines are on your side</b>. You stop before them, with no part of the airplane over them, unless you have been cleared onto or across the runway.</p><p>Coming the other way, off the runway, the dashed lines are on your side: you may cross, and you are clear of the runway when the whole airplane is past all four lines.</p>`);
+      c.setView('shot', HOLD_SIGN); c.setMarks([{ ...panel(S, 'Sign_Hold_A_9-27_S', '9-27', 1.0), text: 'Runway ahead: 9-27' }, { ...panel(S, 'Sign_Hold_A_9-27_S', 'A', 1.6), text: 'You are on A' }]);
+      await L.info('The red sign', `<p>Beside the lines stands a <b>red sign with white numbers</b>. Red means: a runway is ahead, do not go past without a clearance. The numbers name the runway, here 9-27.</p><p>Next to it, the black location sign says you are on A. Together they read: “on Alpha, at runway 9-27”.</p><p class="small">At this airport the same 9-27 is also painted in red on the pavement before the lines.</p>`);
+      c.setMarks([{ x: -111.8, y: 960.8, z: 1.5, text: 'Runway guard lights' }]); c.setView('shot', { p: [-116, 944, 3.2], t: [-112, 961, 0.7], hfov: 50 });
+      await L.info('Runway guard lights', `<p>At each side of the taxiway, level with the lines, a pair of <b>yellow lights flashes in turn</b>. These are runway guard lights. They mark the same stopping place as the lines and the red sign, and they are the first thing you notice at night.</p>`);
+      L.pose({ x: -160, y: 380, hdg: 90 }); c.setView('shot', NMAB); c.setMarks([{ x: -140, y: 380, z: 0.2, text: 'Ramp boundary' }]); dg.zoom({ x: -200, y: 400 }, 0.6);
+      await L.info('The edge of the ramp', `<p>Back at the ramp exit. The yellow line here is one solid line and one dashed line side by side. It is the boundary between the ramp and the taxiways the tower controls (the “movement area”).</p><p>The solid line is on the ramp side. At an airport with an operating tower, you get your taxi clearance from Ground before you cross it.</p>`);
+      c.setView('seat'); c.setMarks([]); dg.zoom(null);
+      await L.info('What each one tells you', SUMMARY, 'Finish');
+    } },
+    { k: 'try', lead: 'You read the same signs and paint yourself, with help.', done: 'Runway ahead, where you are, where to stop, and which way a taxiway goes: all read from the seat.', async run(L) {
+      const { c, S, dg } = L; L.pose({ x: -120, y: 895, hdg: 0 }); L.lookAt({ x: -124, y: 962, z: 0.6 }); c.setZoom(true, 30); c.setMarks(holdMarks(S)); c.tab('diagram'); dg.zoom({ x: -150, y: 900 }, 0.8);
+      const N4 = (ok, why) => ['1', '2', '3', '4'].map((t, k) => [t, k === ok ? why[4] : why[k]]);
+      await L.ask('What names the runway ahead?', `<p>You are on Alpha, coming up to a runway. Four things in the view carry a number label.</p><p>Which one tells you the <b>name of the runway ahead</b>?</p>`, N4(0, ['', 'Number 2 is black with a yellow letter: a location sign. It names the taxiway you are on.', 'Number 3 is the marking on the pavement. It shows where to stop, not which runway it is.', 'Number 4 is a pair of flashing yellow lights. They warn of a runway but do not name it.', 'Right. Red sign, white numbers: runway 9-27 is ahead.']), 0);
+      await L.ask('Where are you?', `<p>Which one tells you <b>which taxiway you are on</b>?</p>`, N4(1, ['Number 1 is red: it names the runway ahead.', '', 'Number 3 is the stopping place on the pavement.', 'Number 4 is the flashing guard lights.', 'Right. Black sign, yellow letter: you are on A.']), 1);
+      await L.ask('Where do you stop?', `<p>Ground told you: <i>“hold short of runway two seven.”</i></p><p>Which one marks the <b>exact place to stop</b>?</p>`, N4(2, ['The red sign stands beside the stopping place, off to the side. The exact place is on the pavement.', 'The black sign says where you are.', '', 'The guard lights stand beside the stopping place. The exact place is on the pavement.', 'Right. The four yellow lines on the pavement: you stop before the solid ones.']), 2);
+      c.setZoom(false); c.setView('shot', HOLD_OUT); c.setMarks([]);
+      await L.ask('Which side is yours?', `<p>Here are the four lines from outside. Your airplane is coming from the bottom of the picture.</p><p>Where do you stop?</p>`, [['Before the two solid lines', 'Right. The solid lines are on the side where you must hold.'], ['Between the solid and the dashed lines', 'Then your nose is already over the holding position. Stop before the solid lines.'], ['Past the dashed lines', 'That is on the runway side: you would have entered the runway area without a clearance.']], 0);
+      c.setView('seat'); L.pose({ x: -120, y: 540, hdg: 0 }); L.lookAt(panel(S, 'Sign_Array_A-north-at-C', 'A', 0.3)); c.setZoom(true, 16); c.setMarks([]); dg.zoom({ x: -150, y: 700 }, 0.8);
+      await L.ask('Which way is Charlie?', `<p>You are back at the intersection south of here, on Alpha, facing north. The view is zoomed in on the signs ahead, left of the taxiway.</p><p>Your route continues on Charlie. Which way is it?</p>`, [['Left', 'Right. The yellow sign with C has an arrow pointing left.'], ['Straight ahead', 'Straight ahead you stay on Alpha: the black sign says you are on A.'], ['Right', 'The arrow pointing right belongs to A3.']], 0);
+      c.setZoom(false); L.pose({ x: -160, y: 380, hdg: 90 }); c.setView('shot', NMAB); dg.zoom({ x: -200, y: 400 }, 0.6);
+      await L.ask('The line at the ramp edge', `<p>You are leaving the ramp. The yellow marking ahead is a solid line and a dashed line side by side, and the solid line is on your side.</p><p>What changes when you cross it at this towered airport?</p>`, [['Nothing. It is a lane marking.', 'It is a boundary. Look at which side is solid.'], ['You enter the area the tower controls, so you need a taxi clearance first', 'Right. Beyond this line are the taxiways and runways that Ground and Tower control.'], ['You enter a runway', 'A runway is marked by the four-line holding position and red signs. This line is the edge of the ramp.']], 1);
+      c.setView('seat'); dg.zoom(null);
+    } },
+    { k: 'own', lead: 'Three new places. One answer each, then the explanation.', done: 'You read fresh signs at two intersections and a runway crossing.', async run(L) {
+      const { c, S, dg } = L; c.tab('diagram');
+      L.sub('Case 1 of 3'); L.pose({ x: -228, y: 640, hdg: 90 }); L.lookAt({ x: -152, y: 655.3, z: 0.9 }); c.setZoom(true, 16);
+      await L.ask('Which way to the ramp?', `<p>You are on Charlie, heading east. The view is zoomed in on the signs ahead. Ground said: <i>“taxi to the main ramp via Charlie, Alpha.”</i></p><p>The diagram is in the tab below. At the intersection ahead, which way do you turn?</p>`, [['Left on Alpha', 'Left is north, toward runway 9-27. The main ramp is south of Charlie on the diagram.'], ['Straight ahead onto A3', 'A3 leads onto runway 18-36, and it is not in your clearance.'], ['Right on Alpha', 'The signs show that Alpha goes both left and right. They cannot tell you which way the ramp is: the diagram does. The main ramp is south of Charlie, and heading east, south is on your right.']], 2);
+      L.sub('Case 2 of 3'); L.pose({ x: -120, y: 745, hdg: 180 }); L.lookAt(panel(S, 'Sign_Array_A-south-at-C', 'A', 0.3)); c.setZoom(true, 16);
+      await L.ask('Which way to the T-hangars?', `<p>Now you are on Alpha, heading south. Ground said: <i>“taxi to the T-hangars via Alpha, Charlie, hold short of runway two seven.”</i></p><p>At the intersection ahead, which way do you turn?</p>`, [['Left onto A3', 'A3 is the arrow pointing left, and it leads onto runway 18-36.'], ['Straight ahead on Alpha', 'Your route leaves Alpha here: “via Alpha, Charlie”.'], ['Right onto Charlie', 'The yellow sign with C has its arrow pointing right. On the diagram Charlie runs west from here, then north to the T-hangars.']], 2);
+      L.sub('Case 3 of 3'); L.pose({ x: -470, y: 895, hdg: 0 }); L.lookAt(panel(S, 'Sign_Hold_C_9-27_S', '9-27', 0.3)); c.setZoom(true, 16);
+      await L.ask('Read the red sign', `<p>You followed Charlie and now face north. A red sign ahead on your left reads <b>9-27</b>.</p><p>What does the order of the numbers tell you?</p>`, [['The runway 9 end is to my left and the runway 27 end is to my right', 'The numbers on the sign are arranged like the runway itself. Facing north here, west is on your left, and that is the end where runway 9 begins.'], ['The runway 27 end is to my left', 'The sign is written the way the runway lies: the first number is the end on your left.'], ['Runway 9 is in use, then runway 27', 'The sign does not say which runway is in use. The ATIS or the controller does.']], 0);
+      c.setZoom(false); c.setView('shot', { p: [-452, 1012, 10], t: [-470, 1038, 0], hfov: 50 }); L.pose({ x: -470, y: 1032, hdg: 0 });
+      await L.ask('Clear of the runway?', `<p>Ground cleared you across, and you are now on the far side of runway 9-27. This view is from outside.</p><p>When are you clear of the runway?</p>`, [['When the nose is past the runway edge', 'The tail and wings could still be over the runway area.'], ['When the whole airplane is past the four yellow lines on this side', 'You are clear only when every part of the airplane has crossed the holding position marking on the side you leave by.'], ['When you are back on the yellow centreline', 'The centreline runs across the runway too. The four lines are what counts.']], 1);
+      c.setView('seat'); dg.zoom(null);
+    } },
+  ],
+};

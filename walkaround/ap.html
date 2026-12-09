@@ -1,8 +1,8 @@
-<title>Airports and Radio: taxi-and-radio preview | Section 7</title>
+<title>Airports and Radio Communication: Study | Section 7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
 <style>
-/* Section 7, Airports and Radio Communication — Stage 1 preview. The 3D view (from the seat) fills the left; the
+/* Section 7, Airports and Radio Communication: the Study (ten activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
    transmission run along the bottom of the 3D view. On a phone the 3D view stays on top and the panel scrolls below. */
 :root{color-scheme:light;--paper:#F3F6F8;--ink:#17222B;--mag:#A8236E;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(243,246,248,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(440px,calc(100vw - 24px))}
@@ -14,10 +14,22 @@ html,body{height:100%;margin:0;background:#B9C7D2;color:var(--ink);font:15px/1.4
 #veil{z-index:3;background:repeating-linear-gradient(135deg,#27343f 0 14px,#2c3a46 14px 28px);display:grid;place-items:center;color:#e8eef3;text-align:center;padding:20px}
 #veil div{max-width:360px}#veil b{display:block;font-size:17px;margin-bottom:4px}
 .placard{position:fixed;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(23,34,43,.13);border-radius:10px;box-shadow:0 8px 24px -14px rgba(10,25,40,.5)}
-#title{top:10px;left:12px;padding:7px 11px 8px;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - var(--pw) - 40px)}
+#topleft{position:fixed;top:10px;left:12px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:calc(100vw - var(--pw) - 40px);pointer-events:none}#topleft>*{pointer-events:auto;position:static}
+#title{padding:7px 11px 8px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
 #title h1{margin:0;font-size:16px;line-height:1.1}#title p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}#title a{color:var(--blue);font-weight:700}
 .seg{display:flex;gap:2px}.seg button{min-height:30px;padding:3px 9px;font-size:11.5px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #ff{position:fixed;right:calc(var(--pw) + 24px);top:12px;z-index:6}#ff[aria-pressed=true]{background:var(--ink);color:#fff}
+#zoom[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}#zoom{min-height:30px;padding:3px 9px;font-size:11.5px}
+body.zoomed #stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 3px #F2A900,inset 0 0 90px 30px rgba(0,0,0,.45)}
+body[data-todlock] #tod{display:none}
+#ctx{padding:5px 11px;font-weight:700;font-size:13.5px;border-left:6px solid var(--blue)}#ctx.air{border-left-color:var(--mag)}#ctx.gnd{border-left-color:var(--teal)}
+#over{z-index:4;pointer-events:none;overflow:hidden}
+.mk{position:absolute;left:0;top:0;will-change:transform}.mk span{position:absolute;transform:translate(-50%,-135%);white-space:nowrap;background:rgba(23,34,43,.88);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.55)}
+.mk span::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:9px;background:#fff;margin-left:-1px;box-shadow:0 0 0 1px rgba(23,34,43,.6)}
+.mk.num span{background:#F2A900;color:#17222B;border-color:#17222B;border-radius:50%;width:24px;height:24px;padding:0;display:grid;place-items:center;font-size:13.5px;transform:translate(-50%,-150%)}
+.mk.below span{transform:translate(-50%,45%)}.mk.below span::after{top:auto;bottom:100%}
+#ring{position:fixed;left:calc((100vw - var(--pw) - 12px)/2);top:50%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(23,34,43,.75),inset 0 0 0 2px rgba(23,34,43,.75);pointer-events:none;z-index:4}
+#hud{position:fixed;right:calc(var(--pw) + 24px);bottom:6px;z-index:5;font:700 11.5px "B612 Mono",monospace;background:rgba(23,34,43,.82);color:#fff;padding:2px 8px;border-radius:5px;pointer-events:none}
 #illus{position:fixed;left:12px;bottom:8px;font-size:11px;background:rgba(23,34,43,.78);color:#fff;padding:2px 7px;border-radius:5px;pointer-events:none;z-index:5}
 button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--glass);border:1px solid rgba(23,34,43,.2);border-radius:8px;padding:8px 12px;min-height:38px;cursor:pointer}
 button:hover{background:#fff}button:disabled{opacity:.55;cursor:default}
@@ -36,7 +48,21 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
 #panel{position:fixed;top:0;right:0;bottom:0;width:calc(var(--pw) + 12px);background:var(--paper);border-left:1px solid rgba(23,34,43,.15);overflow-y:auto;z-index:7;display:flex;flex-direction:column}
 #task{padding:14px 16px 12px;border-bottom:1px solid rgba(23,34,43,.12);background:#fff}
 #task .step{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-#task h2{margin:2px 0 8px;font-size:19px;line-height:1.2}
+#task .step{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}#task .step .back{color:var(--blue);font-weight:700}#task .step .an{flex:1 1 auto}
+.pk{font-size:11.5px;padding:1px 8px;border-radius:99px;color:#fff;background:var(--blue);letter-spacing:.02em}.pk-try{background:var(--amber)}.pk-own{background:var(--mag)}#task .step .sub{flex-basis:100%;color:var(--ink)}
+#task h2{margin:4px 0 8px;font-size:19px;line-height:1.2}#task h3{font-size:14.5px;margin:10px 0 4px}
+#task a{color:var(--blue)}#task ul,#task ol{margin:0 0 8px;padding-left:20px}#task li{margin:2px 0}
+#task .note{font-family:"B612 Mono",monospace;font-size:14px;background:#FFFBEA;border:1px dashed #C9A53A;border-radius:6px;padding:7px 9px;white-space:pre-wrap}
+#task .bad{color:var(--no);font-weight:700}#task .tally{font-size:13px;color:var(--muted)}#task .src{font-size:12px;color:var(--muted);border-top:1px solid rgba(23,34,43,.12);padding-top:6px}
+#task .keep li{margin:4px 0}#task details{margin:0 0 8px;font-size:13.5px}#task summary{cursor:pointer;color:var(--blue);font-weight:700}
+#task .calls{list-style:none;padding-left:0}#task .calls li{font-family:"B612 Mono",monospace;font-size:13px;background:#EEF2F5;border-radius:6px;padding:5px 8px;margin:4px 0}
+.phr{line-height:2.1}.phr .ph{min-height:0;padding:1px 6px;margin:0 1px;font:inherit;font-weight:700;background:#FFF1B8;border:1px solid #C9A53A;border-radius:5px}.phr .ph.seen{background:#E3F3E8;border-color:var(--ok)}.phr .ph.on{box-shadow:0 0 0 2px var(--mag)}
+table.kv{border-collapse:collapse;width:100%;font-size:13px;margin:0 0 8px}table.kv th,table.kv td{border:1px solid rgba(23,34,43,.16);padding:4px 7px;text-align:left;vertical-align:top}table.kv th{background:#EEF2F5;font-size:12px}
+.papi{display:inline-flex;gap:3px;vertical-align:-3px;background:#17222B;padding:3px 5px;border-radius:5px}.papi i{width:12px;height:12px;border-radius:50%;display:block}.papi i.W{background:#fff}.papi i.R{background:#FF3B30}
+.dirrow,.tokrow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.dirrow button,.tokrow button{min-height:34px;padding:4px 10px;font-size:12.5px}.dirrow button[aria-pressed=true],.tokrow button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tokrow button::before{content:"▲ ";color:var(--muted)}.tokrow .t1::before{color:#0B6B7A}.tokrow .t2::before{color:#9A5B00}.tokrow .t3::before{color:#5B3FA8}.tokrow .you::before{color:#A8236E}.tokrow button[aria-pressed=true]::before{color:#fff}.tokrow .placed{border-style:dashed}
+.acts .choice.right{background:#E3F3E8;border-color:var(--ok);opacity:1}.acts .choice.wrong{background:#FBE6E4;border-color:var(--no)}
+.acts{flex-direction:row;flex-wrap:wrap}.acts .choice{flex:1 1 100%}
 #task p{margin:0 0 8px}#task .small,.small{font-size:12.5px;color:var(--muted)}
 #task .do{font-weight:700;border-left:4px solid #F2A900;background:#FFF6D8;padding:6px 9px;border-radius:4px}
 #task .quote{font-family:"B612 Mono",monospace;font-size:13.5px;background:#EEF2F5;border-radius:6px;padding:7px 9px}
@@ -81,12 +107,40 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
 .dg .pulse{fill:none;stroke:#F2A900;stroke-width:6;animation:pl 1.2s ease-in-out infinite}
 @keyframes pl{50%{stroke-width:14;opacity:.5}}
 @media (prefers-reduced-motion:reduce){.dg .pulse{animation:none}}
+.dg .place{cursor:pointer}.dg .phit{fill:transparent}.dg .pdot{fill:#FFD23F;stroke:#17222B;stroke-width:3}.dg .place.picked .pdot{fill:#A8236E;stroke:#fff}.dg .place:focus-visible .pdot{stroke:#F2A900;stroke-width:7}
+.dg .ac.guess path{fill:#A8236E;stroke:#fff;stroke-width:2}
+#bdwrap{background:#fff;border:1px solid rgba(23,34,43,.2);border-radius:8px;overflow:hidden}
+.bd{display:block;width:100%;height:auto;max-height:72vh;font-family:"B612",sans-serif}
+.bd .bg{fill:#E6EEDD}.bd .water{fill:#BFD9EC;stroke:#7FA9C9;stroke-width:14}.bd .town{fill:#E6DACB;stroke:#A8937A;stroke-width:14;stroke-dasharray:60 40}.bd .road{stroke:#CDB98F;stroke-width:60}.bd .bldg{fill:#6B5B4B}
+.bd .ramp{fill:#C2CAD1}.bd .twy{stroke:#98A4AE;stroke-width:44;fill:none}.bd .rwy{stroke:#353F48;stroke-width:96}.bd .seg{fill:none;stroke:#17222B;stroke-width:14;stroke-dasharray:30 20}
+.bd .lb{font-size:165px;fill:#17222B;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:36px}.bd .lb.sm{font-size:140px}.bd .no{font:700 230px "B612",sans-serif;fill:#17222B;paint-order:stroke;stroke:#fff;stroke-width:50px}
+.bd .ttl{font:700 220px "B612",sans-serif;fill:#17222B}.bd .warn{font:700 150px "B612",sans-serif;fill:#B3261E}.bd .north{fill:#17222B}.bd .scale{stroke:#17222B;stroke-width:18}
+.bd .warrow{stroke:#1D5FA8;stroke-width:40}.bd .wah{fill:#1D5FA8}.bd .trk{fill:none;stroke:#A8236E;stroke-width:26;stroke-dasharray:90 60;opacity:.8}.bd .trk.ent{stroke:#1D5FA8}
+.bd .slot{cursor:pointer}.bd .shit{fill:transparent}.bd .sdot{fill:#fff;stroke:#17222B;stroke-width:18}.bd .slot.armed .sdot{fill:#FFD23F}.bd .slot.used .sdot{opacity:.2}.bd .slot:focus-visible .sdot{stroke:#F2A900;stroke-width:44}
+.bd .tok path{stroke:#fff;stroke-width:16;fill:#45525C}.bd .tok.t1 path{fill:#0B6B7A}.bd .tok.t2 path{fill:#9A5B00}.bd .tok.t3 path{fill:#5B3FA8}.bd .tok.you path,.bd .ac.you path{fill:#A8236E;stroke:#fff;stroke-width:16}
+.bd .tok .tl{font:700 150px "B612",sans-serif;fill:#17222B;paint-order:stroke;stroke:#fff;stroke-width:44px}.bd .tok.bad path{stroke:#B3261E;stroke-width:44}.bd .tok.good path{stroke:#1E7A46;stroke-width:44}
 .dgbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px;color:var(--muted)}
 .key{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:3px}
 /* transcript and info */
 #log{list-style:none;padding:0;margin:0;max-height:none}#log li{border-bottom:1px solid rgba(23,34,43,.1);padding:7px 0}
 #log .lh{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:baseline}#log .lh b{color:var(--ink)}#log .lt{font-size:14px}#log .lw{font:12px "B612 Mono",monospace;color:var(--muted)}#log .w-me .lh b{color:var(--mag)}#log .w-other .lh b{color:var(--teal)}
 #info pre{white-space:pre-wrap;font:12.5px/1.5 "B612 Mono",monospace;background:#fff;border:1px solid rgba(23,34,43,.15);border-radius:6px;padding:8px}#info h3{font-size:14px;margin:12px 0 4px}.fict{background:#FBE6E4;border-left:4px solid var(--no);padding:7px 10px;font-size:13px;border-radius:4px}
+/* keying the microphone (pilot-controlled lighting) */
+.keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0}#keyn{font-size:12px;color:var(--muted)}
+/* home: the list of activities */
+#home{position:fixed;inset:0;z-index:15;background:var(--paper);overflow-y:auto;padding:22px 16px 60px}
+.hwrap{max-width:860px;margin:0 auto}.hwrap .crumb{margin:0 0 6px;font-size:13px}.hwrap a{color:var(--blue)}
+#home h1{font-size:26px;line-height:1.15;margin:0 0 6px}#home .lead{font-size:15.5px;margin:0 0 12px;max-width:68ch}
+#homeprog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 12px}#homeprog .bar{flex:0 0 220px;height:8px;border-radius:99px;background:#D5DEE5;overflow:hidden}#homeprog .bar i{display:block;height:100%;background:var(--ok)}
+#actlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#actlist li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid rgba(23,34,43,.14);border-radius:10px;padding:11px 14px}
+#actlist .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center}#actlist li.done .n{background:var(--ok)}
+#actlist .b{flex:1 1 auto}#actlist h3{margin:0;font-size:16.5px}#actlist p{margin:2px 0 6px;font-size:13.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.chips a{font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid rgba(23,34,43,.25);border-radius:99px;padding:3px 10px;background:#F6F8FA}.chips a:hover{background:#fff;border-color:var(--ink)}.chips a.ok{background:#E3F3E8;border-color:var(--ok);color:#14532D}
+.chips .where{font-size:12px;color:var(--muted);margin-left:4px}
+a.btn{flex:0 0 auto;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid rgba(23,34,43,.25);border-radius:8px;padding:9px 14px;min-width:92px;text-align:center;background:#fff}a.btn.primary{background:var(--mag);border-color:var(--mag);color:#fff}a.btn:hover{filter:brightness(.94)}
+a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+#home .more{margin:16px 0 0;display:grid;gap:8px}#home .more p{margin:0;font-size:13.5px}
 /* start */
 #start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(23,34,43,.55);padding:16px}
 #start .box{background:var(--paper);border-radius:12px;max-width:560px;padding:20px 22px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
@@ -95,18 +149,26 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
   :root{--pw:100vw}
   #stage,#over,#veil{right:0;bottom:auto;height:46vh}
   #panel{top:46vh;width:100vw;border-left:0;border-top:1px solid rgba(23,34,43,.2)}
-  #title{max-width:calc(100vw - 24px)}#title p{display:none}
-  #cap{right:12px;bottom:auto;top:calc(46vh - 92px)}#cap .txt{font-size:14px}
+  #topleft{max-width:calc(100vw - 24px);top:6px;left:6px}#title{padding:4px 7px 5px;gap:4px 6px}#title p{display:none}#title h1{font-size:12.5px}.seg button,#zoom{min-height:28px;padding:2px 7px;font-size:11px}
+  #ring{left:50%;top:23vh}#hud{right:8px;bottom:auto;top:calc(46vh - 24px)}#ctx{font-size:12px;padding:3px 8px}
+  #actlist li{flex-wrap:wrap}#actlist .b{flex-basis:calc(100% - 50px)}a.btn{flex:1 1 100%}#home h1{font-size:21px}#homeprog .bar{flex-basis:120px}
+  #cap{right:12px;bottom:auto;top:auto;bottom:calc(54vh + 30px);padding:5px 9px}#cap .txt{font-size:13.5px}
   #ff{right:12px;top:auto;bottom:calc(54vh + 8px)}#illus{display:none}
 }
 </style>
 <div id="stage" aria-label="3D view from the pilot's seat"></div>
 <div id="veil" hidden><div><b>Loading the airport…</b>Aviationary Field (fictional) and the Cessna 172S.</div></div>
+<div id="over" aria-hidden="true"></div><div id="ring" hidden aria-hidden="true"></div>
+<div id="topleft">
 <header id="title" class="placard">
-  <div><h1>Section 7 · Airports and Radio</h1><p>Stage 1 preview: taxi and radio at Aviationary Field (fictional). <a href="../#/course/7">Course</a></p></div>
+  <div><h1>Section 7 · Airports and Radio</h1><p><a href="#study">All activities</a> · <a href="../#/course/7">Course</a> · fictional airports</p></div>
   <div class="seg" id="vw" role="group" aria-label="View"><button data-vw="seat" aria-pressed="true">Seat</button><button data-vw="chase" aria-pressed="false">Outside</button></div>
   <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-tod="day" aria-pressed="true">Day</button><button data-tod="dusk" aria-pressed="false">Dusk</button><button data-tod="night" aria-pressed="false">Night</button></div>
+  <button id="zoom" aria-pressed="false" title="Binoculars: a closer look from the seat (Z)">🔍 Zoom <kbd>Z</kbd></button>
 </header>
+<div id="ctx" class="placard" hidden role="status"></div>
+</div>
+<div id="hud" hidden></div>
 <button id="ff" hidden aria-pressed="false" title="Taxi faster">⏩ Faster</button>
 <div id="cap" class="placard" hidden aria-live="polite"></div>
 <div id="illus">Fictional airport · illustrative model</div>
@@ -128,22 +190,37 @@ kbd{font:700 11px "B612 Mono",monospace;border:1px solid rgba(23,34,43,.3);borde
         <div class="row"><b>MIC</b><button data-mic="com1">COM1</button><button data-mic="com2">COM2</button><span class="small" style="color:#b8b0a0">your microphone talks on this radio</span></div>
         <div class="row"><b>LISTEN</b><button data-rx="com1">COM1</button><button data-rx="com2">COM2</button><span class="small" style="color:#b8b0a0">you hear these radios</span></div></div>
     </div>
+    <div class="keyrow"><button id="keymic" title="Press the microphone button without speaking (K)">Click the mic <kbd>K</kbd></button><span id="keyn">A short press of the microphone button with nothing said. Some airports' lights are switched on this way.</span></div>
     <p class="small">Type a frequency into a standby window, or use the knobs (25 kHz steps). The airplane's own radio faces in the 3D cockpit show the same numbers.</p>
     <p id="voices"></p>
   </section>
   <section class="tabp" id="tab-diagram" hidden>
-    <div class="dgbar"><span>Airport diagram (north up)</span><button id="dgzoom" aria-pressed="false">Zoom to me</button></div>
-    <div id="dgwrap"></div>
-    <div class="key"><span><i style="background:#A8236E"></i>You (N172AV)</span><span><i style="background:#0B6B7A"></i>N127AV</span><span><i style="background:#B3261E"></i>Runway holding position</span><span><i style="background:#1D5FA8"></i>Your traced route</span></div>
+    <div class="dgbar"><span id="dgname">Airport diagram (north up)</span><button id="dgzoom" aria-pressed="false">Zoom to me</button></div>
+    <div id="dgwrap"></div><div id="bdwrap" hidden></div>
+    <div class="key" id="bdkey" hidden><span><i style="background:#A8236E"></i>You (N172AV)</span><span><i style="background:#0B6B7A"></i><i style="background:#9A5B00"></i><i style="background:#5B3FA8"></i>Other airplanes</span><span>Dashed line: the traffic pattern, when it is shown</span></div>
+    <div class="key" id="dgkey"><span><i style="background:#A8236E"></i>You (N172AV)</span><span><i style="background:#0B6B7A"></i>N127AV</span><span><i style="background:#B3261E"></i>Runway holding position</span><span><i style="background:#1D5FA8"></i>Your traced route</span></div>
   </section>
   <section class="tabp" id="tab-log" hidden><p class="small">Every transmission you heard, word for word as spoken, with the written short form under it. Replay plays it again.</p><ol id="log"></ol></section>
   <section class="tabp" id="tab-info" hidden><div id="info"></div></section>
 </aside>
+<main id="home" hidden><div class="hwrap">
+  <p class="crumb"><a href="../#/course/7">‹ Course</a></p>
+  <h1>Section 7 · Airports and Radio Communication</h1>
+  <p class="lead">Study: ten activities, all from the pilot's seat of Cessna N172AV. Each one has a worked <b>Example</b>, a guided <b>Your turn</b>, and a fresh case <b>On your own</b> that gives no hints until you have answered.</p>
+  <div id="homeprog"></div>
+  <ol id="actlist"></ol>
+  <div class="more">
+    <p><b>Warm-up:</b> <a href="#preview">one taxi from the ramp to a runway crossing</a>, with the radio calls (about 10 minutes). It is the first preview of this section, kept as practice.</p>
+    <p><b>Not built yet:</b> the Test (50 questions) and the flight from one airport to the other. They are the next stage.</p>
+    <p class="fict">Both airports are FICTIONAL and made for this course: Aviationary Field (KXYZ, with a control tower) and Cedar Flats (KXYW, without one). The radio voices are computer-generated, not real controllers or pilots. Every word spoken is also shown as text.</p>
+  </div>
+</div></main>
 <div id="start" hidden><div class="box">
   <h2>Taxi and radio, from the seat</h2>
-  <p>A preview of Section 7 (Stage 1). You are in Cessna <b>N172AV</b> on the ramp at <b>Aviationary Field</b>, a fictional towered airport. You will:</p>
+  <p>The warm-up for Section 7. You are in Cessna <b>N172AV</b> on the ramp at <b>Aviationary Field</b>, a fictional towered airport. You will:</p>
   <ul><li>get the airport information and call Ground on the radio,</li><li>trace your taxi route on the diagram and read back the clearance,</li><li>taxi (the airplane drives itself between decision points) and stop where you must,</li><li>decide whether a clearance you hear is yours.</li></ul>
-  <p class="small">Sound: the radio voices are computer-generated (an open neural voice model, not real controllers) and filtered to sound like a radio; turn your sound on. Every word is also shown on screen and in the Transcript, so it works with the sound off. Keys: <kbd>1</kbd>–<kbd>4</kbd> answers, <kbd>Space</kbd> main button, <kbd>T</kbd> transmit, arrows look around, <kbd>D</kbd> <kbd>R</kbd> <kbd>X</kbd> <kbd>I</kbd> tabs, <kbd>N</kbd> night.</p>
+  <p class="small">Sound: the radio voices are computer-generated (an open neural voice model, not real controllers) and filtered to sound like a radio; turn your sound on. Every word is also shown on screen and in the Transcript, so it works with the sound off. Keys: <kbd>1</kbd>–<kbd>4</kbd> answers, <kbd>Space</kbd> main button, <kbd>T</kbd> transmit, arrows look around, <kbd>D</kbd> <kbd>R</kbd> <kbd>X</kbd> <kbd>I</kbd> tabs, <kbd>N</kbd> night, <kbd>Z</kbd> zoom.</p>
+  <p class="small"><a href="#study">Back to all activities</a></p>
   <button class="primary" id="go">Start</button>
 </div></div>
 <script>/*BUNDLE*/</script>

@@ -7,7 +7,7 @@ const { open } = require('./guided-lib.cjs');
 const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
 
 (async () => {
-  const { p, b, errs } = await open({ w: 1280, h: 800, url: 'airports/' });
+  const { p, b, errs } = await open({ w: 1280, h: 800, url: 'airports/#preview' });
   await p.addInitScript(() => { window.__AP_AUDIO_TEST = 1; });
   const asked = []; p.on('request', (r) => { if (/\/ap\/audio\//.test(r.url())) asked.push(r.url().split('/').pop()); });
   await p.route('**/ap/audio/gSayAgain.mp3', (r) => r.fulfill({ status: 404, body: 'gone' }));
@@ -28,7 +28,7 @@ const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); co
   }, ids.filter((id) => id !== 'gSayAgain').map((id) => [id, man.clips[id].f]));
   const bad = Object.entries(meas).filter(([id, d]) => !(Math.abs(d - man.clips[id].d) < 0.12));
   ok(bad.length === 0 && Object.keys(meas).length === ids.length - 1, `all ${ids.length - 1} clips load and match their listed length` + (bad.length ? ' — bad: ' + JSON.stringify(bad.slice(0, 5)) : ''));
-  ok(Object.keys(man.pieces).length === 21, 'a clip for each of the 21 call pieces');
+  ok(Object.keys(man.pieces).length === 61, 'a clip for each of the 61 call pieces (warm-up and Study)');
 
   // helper: play a line and record the caption events
   const play = (expr, opts = { sidetone: true }, stopAfter = 0) => p.evaluate(async ([expr, opts, stopAfter]) => {
@@ -61,7 +61,7 @@ const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); co
 
   // 4. the verify call (fixed text of your own) finds its clip by its words
   r = await play(`({ id: 'me1', who: 'me', freq: 121700, parts: [{ t: 'Aviationary Ground, Cessna One Seven Two Alpha Victor, verify clearance for Cessna One Seven Two Alpha Victor.' }] })`);
-  ok(r.clips && r.clips[0] === 'meVerify' && r.how === 'recorded', 'your "verify clearance" call plays its recorded clip');
+  ok(r.clips && ['meVerify', 'mVerify'].includes(r.clips[0]) && r.how === 'recorded', `your "verify clearance" call plays a recorded clip of those words (${r.clips && r.clips[0]})`);   // the warm-up and the Study each recorded this call
 
   // 5. fallbacks: an edited line, the device setting, a clip that will not load
   r = await p.evaluate(() => __ap.radio.clipsFor({ id: 'g2', parts: [] }, 'Cessna One Seven Two Alpha Victor, runway three six.'));

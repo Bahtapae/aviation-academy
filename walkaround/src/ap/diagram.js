@@ -21,7 +21,7 @@ export function network(ap) {
   return E;
 }
 
-export function createDiagram(ap, { onEdge, onHold, onSpot } = {}) {
+export function createDiagram(ap, { onEdge, onHold, onSpot, onPlace } = {}) {
   const box = { x0: -640, x1: 480, y0: -90, y1: 1630 };
   const svg = el('svg', { viewBox: `${box.x0} ${-box.y1} ${box.x1 - box.x0} ${box.y1 - box.y0}`, class: 'dg', role: 'img', 'aria-label': 'Airport diagram of Aviationary Field (fictional)' });
   el('rect', { x: box.x0, y: -box.y1, width: box.x1 - box.x0, height: box.y1 - box.y0, fill: '#fff' }, svg);
@@ -73,6 +73,15 @@ export function createDiagram(ap, { onEdge, onHold, onSpot } = {}) {
   const mk = (cls) => { const m = el('g', { class: 'ac ' + cls }, svg); el('path', { d: 'M0,-16 L9,10 L0,5 L-9,10 Z' }, m); return m; };
   const you = mk('you'), oth = mk('oth'); oth.style.display = 'none';
   const pulse = el('circle', { r: 30, class: 'pulse', cx: 0, cy: 0 }, svg); pulse.style.display = 'none';
+  // "where am I" choices: dots the student can press, and an arrow for the position and direction they chose
+  const placeG = el('g', { class: 'places' }, svg); const guess = mk('guess'); guess.style.display = 'none';
+  function setPlaces(list) {
+    placeG.textContent = '';
+    for (const pl of list || []) { const d = el('g', { class: 'place', 'data-place': pl.id, tabindex: '0', role: 'button', 'aria-label': pl.name }, placeG); el('circle', { cx: pl.x, cy: -pl.y, r: 30, class: 'phit' }, d); el('circle', { cx: pl.x, cy: -pl.y, r: 13, class: 'pdot' }, d); const t = el('title', {}, d); t.textContent = pl.name;
+      const go = () => onPlace && onPlace(pl.id); d.addEventListener('click', go); d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); go(); } }); }
+  }
+  function setGuess(p) { if (!p) { guess.style.display = 'none'; return; } guess.style.display = ''; guess.setAttribute('transform', `translate(${p.x},${-p.y}) rotate(${p.hdg}) scale(1.5)`); for (const n of placeG.children) n.classList.toggle('picked', n.dataset.place === p.id); }
+  const showYou = (on) => { you.style.display = on ? '' : 'none'; };
   // legend and chart notes
   const lg = el('g', { class: 'legend' }, svg);
   const ln = (x, y, s, c = 'small') => { const t = el('text', { x, y: -y, class: c }, lg); t.textContent = s; };
@@ -83,16 +92,19 @@ export function createDiagram(ap, { onEdge, onHold, onSpot } = {}) {
 
   // ---- state
   let route = [], stop = null; const byId = Object.fromEntries(E.map((e) => [e.id, e]));
+  // where a route may begin: the piece the airplane is on, and which of its ends the airplane is at ('a' or 'b')
+  let starts = { stub380: 'a', stub520: 'a' }, startWhy = 'Start at your airplane: the first piece leaves the ramp.';
+  function setStarts(m, why) { starts = m || { stub380: 'a', stub520: 'a' }; startWhy = why || 'Start at your airplane: the first piece leaves the ramp.'; }
   function drawRoute(bad) {
     routeG.textContent = '';
     for (const id of route) { const e = byId[id]; el('polyline', { points: e.pts.map((q) => P(q[0], q[1])).join(' '), class: 'rt' + (bad && bad.includes(id) ? ' bad' : '') }, routeG); }
     for (const n of holdG.children) n.classList.toggle('picked', n.dataset.hold === stop);
   }
-  const ends = () => { if (!route.length) return null; let end = byId[route[0]].b; for (let i = 1; i < route.length; i++) { const e = byId[route[i]]; end = e.a === end ? e.b : e.a; } return end; };
+  const ends = () => { if (!route.length) return null; const f = byId[route[0]]; let end = starts[f.id] === 'b' ? f.a : f.b; for (let i = 1; i < route.length; i++) { const e = byId[route[i]]; end = e.a === end ? e.b : e.a; } return end; };
   function addEdge(id) {
     const e = byId[id]; if (!e) return { ok: false };
     if (route[route.length - 1] === id) { route.pop(); drawRoute(); return { ok: true, undo: true }; }
-    if (!route.length) { if (e.id !== 'stub380' && e.id !== 'stub520') return { ok: false, why: 'Start at your airplane: the first piece leaves the ramp.' }; route.push(id); drawRoute(); return { ok: true }; }
+    if (!route.length) { if (!starts[e.id]) return { ok: false, why: startWhy }; route.push(id); drawRoute(); return { ok: true }; }
     if (route.includes(id)) return { ok: false, why: 'That piece is already in your route.' };
     const end = ends(); if (e.a !== end && e.b !== end) return { ok: false, why: 'Pick a piece that joins the end of your route.' };
     route.push(id); drawRoute(); return { ok: true };
@@ -105,5 +117,5 @@ export function createDiagram(ap, { onEdge, onHold, onSpot } = {}) {
   function highlight(x, y) { if (x == null) { pulse.style.display = 'none'; return; } pulse.style.display = ''; pulse.setAttribute('cx', x); pulse.setAttribute('cy', -y); }
   function zoom(c, k = 1) { if (!c) { svg.setAttribute('viewBox', `${box.x0} ${-box.y1} ${box.x1 - box.x0} ${box.y1 - box.y0}`); return; } const w = 560 * k, h = 860 * k; svg.setAttribute('viewBox', `${c.x - w / 2} ${-c.y - h / 2} ${w} ${h}`); }
   function mode(m) { svg.dataset.mode = m || ''; }
-  return { svg, addEdge, setStop, clearRoute, showRoute, route: () => route.slice(), stop: () => stop, setYou, setOther, highlight, zoom, mode, E, byId };
+  return { svg, addEdge, setStop, clearRoute, showRoute, route: () => route.slice(), stop: () => stop, setYou, setOther, highlight, zoom, mode, E, byId, setPlaces, setGuess, showYou, setStarts };
 }

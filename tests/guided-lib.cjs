@@ -4,9 +4,9 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'test-output'); fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css', '.mp3': 'audio/mpeg' };
 exports.OUT = OUT;
-exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, touch = false, fonts = null, keep = null } = {}) => {
+exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, touch = false, fonts = null, keep = null, dsf = 1 } = {}) => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: touch, isMobile: touch, storageState: keep || undefined });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: touch, isMobile: touch, storageState: keep || undefined });
   const p = await ctx.newPage(), errs = [];
   await p.route('http://site.test/**', (r) => { let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f.endsWith('/')) f += 'index.html'; const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return r.fulfill({ status: 404, body: 'not found' }); r.fulfill({ status: 200, body: fs.readFileSync(fp), contentType: TYPES[path.extname(fp)] || 'application/octet-stream' }); });
   if (fonts) await fonts(p); else await p.route('https://fonts.**', (r) => r.abort());

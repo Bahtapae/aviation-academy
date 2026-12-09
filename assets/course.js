@@ -30,7 +30,7 @@ window.AACourse = (() => {
     { id: 'systems', title: 'Aircraft systems and manuals', about: 'Engine, fuel, electrical, instruments, and the pilot’s operating handbook.', built: true },
     { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.', built: true },
     { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.', built: true },
-    { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.' },
+    { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.', built: true },
     { id: 'airspace', title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
@@ -60,7 +60,7 @@ window.AACourse = (() => {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : isDev() ? 'Not built yet' : 'Later';
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       const fin = s.built && (s.id === 'becoming' ? pr.done : !!placeOf(s)?.done);
       return `<li class="${open ? 'open' : 'later'}${fin ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
@@ -79,6 +79,8 @@ window.AACourse = (() => {
       case 'systems': { const f = systemsProgress(), d = systemsDone(f); return { started: d > 0 || !!f.best || !!Object.keys(f.lessons || {}).length, done: !!f.best, frac: d / SYSTEMS_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, SYSTEMS_LESSONS, 'lessons done') }; }
       case 'performance': { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / PERFORMANCE_STEPS, line: b != null ? `Best test ${b}%` : of(d, PERFORMANCE_STEPS, 'Study steps done') }; }
       case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
+      // Section 7 has no Test yet (it comes with the next stage), so it counts as finished when all its Study parts are done
+      case 'airports': { const d = airportsDone(airportsProgress()); return { started: d > 0, done: d >= AIRPORTS_PARTS, frac: d / AIRPORTS_PARTS, line: of(d, AIRPORTS_PARTS, 'Study parts done') }; }
       case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Question bank and a guided flight' }; }
       default: return null;
     }
@@ -585,6 +587,47 @@ window.AACourse = (() => {
       ${sectionNav('weather')}
     </div>`;
   }
+  // ---------- SECTION 7: Airports and radio communication, from the seat of the Cessna (airports/) ----------
+  function airportsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-airports-v1')) || {}; } catch { return {}; } }
+  const AIRPORTS_PARTS = 30; // 10 Study activities, each with an example, a guided try and a fresh case (airports/ counts the same)
+  const airportsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
+  function airportsStatus() { const d = airportsDone(airportsProgress()); return d ? `${d} of ${AIRPORTS_PARTS} parts done` : 'Study'; }
+  function renderAirports($main) {
+    const d = airportsDone(airportsProgress());
+    $main.innerHTML = `<div class="s2">
+      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('airports')}</div><h1>Airports and radio communication</h1></header>
+      <section class="cockpit-card" aria-labelledby="ap-h">
+        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="ap-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB0D2"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#ap-sky)"/><path d="M0 150 H640 V300 H0 Z" fill="#6F8A55"/>
+          <path d="M0 150 H640 V166 H0 Z" fill="#3E4347"/><path d="M40 158 H600" stroke="#F4F6F8" stroke-width="2" stroke-dasharray="26 18"/>
+          <path d="M292 166 L348 166 L470 300 L170 300 Z" fill="#5E6468"/><path d="M320 166 L320 300" stroke="#E8B923" stroke-width="3"/>
+          <g stroke="#E8B923" fill="none"><path d="M262 200 H378" stroke-width="3"/><path d="M257 206 H383" stroke-width="3"/><path d="M252 213 H388" stroke-width="3" stroke-dasharray="12 8"/><path d="M246 220 H394" stroke-width="3" stroke-dasharray="12 8"/></g>
+          <g font-family="B612, sans-serif" font-weight="700" font-size="17"><path d="M150 206 V222 M222 206 V222" stroke="#2B3238" stroke-width="3"/><rect x="138" y="178" width="30" height="28" fill="#17222B" stroke="#E8B923" stroke-width="2"/><text x="147" y="198" fill="#E8B923">A</text><rect x="168" y="178" width="66" height="28" fill="#C9302C"/><text x="177" y="198" fill="#fff">9-27</text></g>
+          <g font-family="B612 Mono, monospace" font-size="14"><rect x="36" y="252" width="568" height="30" rx="6" fill="#fff" opacity=".95"/><text x="48" y="272" fill="#17222B">Ground: “…taxi via Alpha, <tspan fill="#A8236E" font-weight="700">hold short of runway two seven</tspan>.”</text></g>
+        </svg>
+        <div class="ck-body">
+          <h2 id="ap-h">Hear it on the radio, find it on the airport</h2>
+          <p>Ten activities at two fictional airports, one with a control tower and one without. You sit in the Cessna 172S, listen to recorded radio calls, and tie each phrase to the thing it points at: a sign, a painted line, a place on the airport diagram, an airplane in the pattern. You read clearances back, decide where to stop, notice when a call was not for you, and ask when something is unclear. Every call has a written transcript.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="airports/#study" id="start-airports">Study</a><small>Each activity has a worked example, a guided try and a fresh case in the same cockpit.</small></div>
+            <div><a class="btn enter-btn" href="airports/#preview" id="warm-airports">Warm-up taxi</a><small>One short taxi with Ground at Aviationary Field: a route, a hold line, and a call for somebody else.</small></div>
+          </div>
+          <p class="ck-count" id="ap-status">${d ? `You have done ${d} of ${AIRPORTS_PARTS} Study parts. ` : ''}Progress is saved in this browser. The Test for this section, and a flight from one airport to the other, are not built yet.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="ap-src-h">
+        <h2 id="ap-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): taxiing (Area II, Task D), communications, light signals and runway lighting (Area III, Task A) and traffic patterns (Area III, Task B).</li>
+          <li><b>Signs, markings, lights and radio procedures</b> come from the FAA <i>Aeronautical Information Manual</i> (chapters 2, 4, 5 and 7), the Pilot/Controller Glossary, Advisory Circular 90-66C for airports without a tower, and 14 CFR part 91. Controller wording follows FAA Order JO 7110.65. Every activity names the paragraphs it rests on.</li>
+          <li><b>Everything else is simulated.</b> Aviationary Field (KXYZ) and Cedar Flats (KXYW), their diagrams, frequencies, call signs and radio calls are made up for practice. The voices are computer-generated. Never use this section to find your way at a real airport.</li>
+          <li><b>Drawn larger than life</b> so that they can be seen on a screen: the tower’s signal light, the airport’s lights, and airplanes that are far away.</li>
+        </ul>
+      </section>
+      ${sectionNav('airports')}
+    </div>`;
+  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
@@ -596,6 +639,7 @@ window.AACourse = (() => {
     if (sec.id === 'systems') { renderSystems($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'performance') { renderPerformance($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
       return;

@@ -11,7 +11,7 @@ const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); co
 const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
 
 (async () => {
-  const { p, b, errs } = await open({ w: 1440, h: 900, url: 'airports/' }).then(async (o) => o);
+  const { p, b, errs } = await open({ w: 1440, h: 900, url: 'airports/#preview' }).then(async (o) => o);
   const shot = (name, wait = 600) => SHOTS ? p.waitForTimeout(wait).then(() => p.screenshot({ path: path.join(OUT, `ap-${name}.png`) })) : null;
   await p.addInitScript(() => { window.__AP_FAST = 1; });
   await p.reload();

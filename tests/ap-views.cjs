@@ -6,7 +6,7 @@ const { open, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 
 (async () => {
-  const { p, b, errs } = await open({ w: 1440, h: 900, url: 'airports/' });
+  const { p, b, errs } = await open({ w: 1440, h: 900, url: 'airports/#preview' });
   await p.addInitScript(() => { window.__AP_FAST = 1; });
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 });

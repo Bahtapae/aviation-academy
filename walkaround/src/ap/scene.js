@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { loadPlane2 } from '../plane2.js';
+import { buildLand, buildSkyMaterial, LANDS, pave, buildingShadowGeometry, planeShadowTexture } from './land.js';
+import AIRPORTS from './airports.json';
 
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const B = (e, n, z = 0) => new THREE.Vector3(e, z, -n);
@@ -15,28 +17,26 @@ const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
 const wrap180 = (d) => ((d + 540) % 360) - 180;
 
 export async function createScene({ stage }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.AgXToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); stage.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x9fb0c0, 3.912 / 30000);
+  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x9fb0c0, 2.8e-5);
   const loadAp = (id) => Promise.all([
     fetch(MODELS + `ap/${id.toLowerCase()}-meta.json`).then((r) => { if (!r.ok) throw new Error('airport data ' + r.status); return r.json(); }),
     (async () => { const draco = new DRACOLoader().setDecoderPath(MODELS + 'draco/'); const g = await new GLTFLoader().setDRACOLoader(draco).loadAsync(MODELS + `ap/${id.toLowerCase()}.glb`); draco.dispose(); return g; })(),
   ]);
   const first = await loadAp('KXYZ');
 
-  // ---- sky: a gradient dome that follows the time of day
-  const skyU = { hor: { value: new THREE.Color() }, zen: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0, 0.5, 1).normalize() } };
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: skyU,
-    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 0.0); gl_Position = p.xyww; }',
-    fragmentShader: `uniform vec3 hor, zen, glow, sunDir; varying vec3 vD;
-      void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.0); vec3 c = mix(hor, zen, pow(y, 0.5)); float s = max(dot(d, sunDir), 0.0); c += glow * pow(s, 6.0) * (1.0 - y);
-        gl_FragColor = vec4(c, 1.0);
-        #include <colorspace_fragment>
-      }` }));
+  // ---- sky: a gradient dome with the sun, clouds and stars, following the time of day (land.js)
+  const SKY = buildSkyMaterial(), skyU = SKY.U;
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), SKY.m);
   sky.frustumCulled = false; sky.renderOrder = -10; sky.layers.set(3); scene.add(sky);
-  const sun = new THREE.DirectionalLight(0xfff2e0, 2.4); sun.layers.enableAll(); scene.add(sun);
-  const hemi = new THREE.HemisphereLight(0xa9bfdc, 0x4c4a3c, 1.0); hemi.layers.enableAll(); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.layers.enableAll(); scene.add(sun);
+  const hemi = new THREE.HemisphereLight(0xcfe1ff, 0x8a8778, 0.85); hemi.layers.enableAll(); scene.add(hemi);
+  // soft light from all around for the airplane's own materials (paint, glass, the cabin): a sky over green land
+  { const es = new THREE.Scene(), e = buildSkyMaterial(); e.U.hor.value.set('#c4d3e2').convertSRGBToLinear(); e.U.mid.value.set('#8db5df').convertSRGBToLinear(); e.U.zen.value.set('#3a74c0').convertSRGBToLinear(); e.U.sunDir.value.set(-0.3, 0.6, 0.7).normalize();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), e.m)); const g = new THREE.Mesh(new THREE.CircleGeometry(400, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#8b897e' })); g.position.y = -8; es.add(g);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.02).texture; pm.dispose(); }
 
   // ---- airports. Each is a group: the model, a far ground out to the horizon, its lights as points, its windsock
   const LK = { redge: 1, thr: 2, end: 3, tedge: 4, guard: 5, papi: 6, reil: 7, beacon: 8, flood: 9, sock: 10 };
@@ -68,18 +68,28 @@ export async function createScene({ stage }) {
       if (o.name) byName[o.name] = o;
       if (!o.isMesh) return; o.geometry.computeVertexNormals();
       const src = o.material, nm = src.name || '', c = src.color ? src.color.clone() : new THREE.Color(0.5, 0.5, 0.5);
-      const m = new THREE.MeshLambertMaterial({ color: c, flatShading: true, name: nm });
+      // trees are rounded (smooth shading); glass reflects the sky; everything else keeps its flat faces
+      const m = nm === 'Glass' ? new THREE.MeshStandardMaterial({ color: new THREE.Color('#1d2a36').convertSRGBToLinear(), roughness: 0.08, metalness: 0.5, name: nm })
+        : new THREE.MeshLambertMaterial({ color: c, flatShading: !/^(Leaf|Conifer)/.test(nm), name: nm });
       // draw order on the flat ground: grass behind pavement, runway above taxiway, paint above both
       const off = { Grass: 4, GrassDry: 4, Asphalt: -1, PaintRed: -2 }[nm] ?? (/^Paint/.test(nm) ? -3 : 0);
       if (off) { m.polygonOffset = true; m.polygonOffsetFactor = off; m.polygonOffsetUnits = off; }
       if (/^(SignRed|SignYellow|LegendWhite|LegendYellow)$/.test(nm)) { m.emissive = c.clone(); if (nm === 'LegendWhite') m.emissive.setRGB(1, 1, 1); m.emissiveIntensity = 0; m.userData.gk = { SignRed: 0.5, SignYellow: 0.5, LegendWhite: 1.0, LegendYellow: 0.8 }[nm]; glow.push(m); }
-      if (nm === 'Glass') { m.color.setRGB(0.03, 0.05, 0.08); }
+      // pavement: lighter, with slabs, grain and wear (land.js)
+      if (nm === 'Concrete') { m.color.set('#c4c3bd').convertSRGBToLinear(); pave(m, 'concrete', id === 'KXYW' ? -60 * D2R : 0); }
+      if (nm === 'Asphalt' || nm === 'AsphaltTwy') { m.color.set(nm === 'Asphalt' ? '#4d4f52' : '#55575a').convertSRGBToLinear(); pave(m, 'asphalt'); }
       if (/^Grass/.test(nm) && /^Ground/.test(o.name)) grass = c.clone();
       o.material = m; o.layers.set(0);
     });
-    const grp = new THREE.Group(); grp.add(ap);
-    // the land beyond the model, out to the horizon: drawn first and never written to the depth buffer, so the model always covers it
-    const far = new THREE.Mesh(new THREE.CircleGeometry(90000, 64).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: grass, depthWrite: false })); far.position.y = -0.5; far.renderOrder = -5; far.layers.set(0); grp.add(far);
+    const grp = new THREE.Group(); grp.add(ap); void grass;
+    // the land (land.js): a flat disc under the airport and the country out to the horizon, which replace the model's
+    // own square of grass and its ring of hills
+    ap.traverse((o) => { if (/^(Ground|Hills)/.test(o.name)) o.visible = false; });
+    const land = buildLand(id); grp.add(land.near, land.far, land.trees);
+    // building shadows (day only): darken each ground pixel once, however many shadows cover it (stencil)
+    const shadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x0a0c14, transparent: true, opacity: 0.38, depthWrite: false, fog: false, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
+    shadow.position.y = 0.04; shadow.renderOrder = 2; shadow.layers.set(0); grp.add(shadow);
     const lights = meta.lights.filter((l) => l.k !== 'flood' && l.k !== 'sock');
     const lp = new Float32Array(lights.length * 3), lc1 = new Float32Array(lights.length * 3), lc2 = new Float32Array(lights.length * 3), ld = new Float32Array(lights.length * 3), lprm = new Float32Array(lights.length);
     lights.forEach((l, i) => {
@@ -93,7 +103,7 @@ export async function createScene({ stage }) {
     const floods = meta.lights.filter((l) => l.k === 'flood').map((l) => { const p = new THREE.PointLight(0xffd9a0, 0, 140, 1.2); p.position.copy(B(l.p[0], l.p[1], l.p[2])); p.layers.enableAll(); grp.add(p); return p; });
     const sock = new THREE.Group(); { const ws = meta.lights.find((l) => l.k === 'sock'); if (ws) { sock.position.copy(B(ws.p[0], ws.p[1], 6.4)); for (let k = 0; k < 5; k++) { const g = new THREE.CylinderGeometry(0.42 - k * 0.055, 0.365 - k * 0.055, 0.8, 12, 1, true); g.rotateZ(Math.PI / 2); g.translate(0.4 + k * 0.8, 0, 0); sock.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: k % 2 ? 0xf2f2ee : 0xff6a13, side: THREE.DoubleSide }))); } grp.add(sock); } }
     grp.visible = false; scene.add(grp);
-    return (APS[id] = { id, grp, meta, glow, byName, floods, sock, signs: meta.signs });
+    return (APS[id] = { id, grp, meta, glow, byName, floods, sock, signs: meta.signs, land, shadow });
   }
   let A = buildAirport('KXYZ', first[0], first[1]); A.grp.visible = true;
   const wind = { dir: 190, kt: 8 };
@@ -109,7 +119,7 @@ export async function createScene({ stage }) {
   // ---- the tower's light gun (Aviationary Field): one bright point in the tower cab. colour 'green' | 'red' | 'white' |
   // 'redgreen' (alternating); flash true or false. null switches it off.
   const GUN = { on: { value: 0 }, c1: { value: new THREE.Color(0, 1, 0) }, c2: { value: new THREE.Color(0, 1, 0) }, flash: { value: 0 }, t: LU.t, px: LU.px, zm: LU.zm };
-  { const g = new THREE.BufferGeometry(); const tw = B(-352, 470, 21.6); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([tw.x, tw.y, tw.z]), 3));
+  { const g = new THREE.BufferGeometry(); const tw = B(-352, 470, 25.6); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([tw.x, tw.y, tw.z]), 3));
     const m = new THREE.ShaderMaterial({ uniforms: GUN, transparent: true, depthWrite: false, depthTest: false, fog: false,
       vertexShader: `uniform float on, flash, t, px, zm; uniform vec3 c1, c2; varying vec3 vC; varying float vA; varying float vL;
         void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; float ph = fract(t * 1.0); float lit = flash > 1.5 ? 1.0 : flash > 0.5 ? step(ph, 0.5) : 1.0; vC = flash > 1.5 ? (ph < 0.5 ? c1 : c2) : c1; vA = on; vL = lit; gl_PointSize = clamp(9000.0 / length(mv.xyz), 20.0, 38.0) * sqrt(zm) * px; }`,
@@ -147,11 +157,21 @@ export async function createScene({ stage }) {
       s.tex.needsUpdate = true; }
   }
   // the other airplanes: copies of the same model (static), on the world layer. tint: a paint colour for that copy.
+  // a soft shadow under each airplane on the ground (by day), offset away from the sun
+  const pTex = planeShadowTexture(), pShadowMat = new THREE.MeshBasicMaterial({ map: pTex, color: 0x0a0c14, transparent: true, opacity: 0.42, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -9, polygonOffsetUnits: -9 });
+  pShadowMat.alphaMap = pTex; pShadowMat.map = null;
+  const shadowOf = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), pShadowMat); m.renderOrder = 3; m.layers.set(0); scene.add(m); return m; };
+  const myShadow = shadowOf(); let dayShadows = false;   // set by applyTod
+  function placeShadow(m, p, scale = 1) {
+    m.visible = !(p.z > 1) && dayShadows; if (!m.visible) return;
+    const h = p.hdg * D2R, dx = Math.sin(h), dy = Math.cos(h), k = 1.7 * scale, cx = p.x - dx * 3.0 * scale + (-sun.position.x / sun.position.y) * k, cy = p.y - dy * 3.0 * scale + (sun.position.z / sun.position.y) * k;
+    m.position.set(cx, 0.05, -cy); m.rotation.set(0, (90 - p.hdg) * D2R, 0); m.scale.setScalar(scale);
+  }
   const others = {};
   function addOther(id, tint) {
     const g = np.group.clone(true); g.traverse((o) => { o.layers.set(0); });
     if (tint) { const tc = lin(tint), done = new Map(); g.traverse((o) => { if (!o.isMesh) return; const fix = (m) => { if (!m || !/^(Paint_White|Livery_)/.test(m.name)) return m; if (!done.has(m)) { const c = m.clone(); if (m.name === 'Paint_White') c.color.copy(tc); else c.color.multiplyScalar(0.5); done.set(m, c); } return done.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(fix) : fix(o.material); }); }
-    const c = new THREE.Group(); c.add(g); scene.add(c); const pr = g.getObjectByName('Propeller'); others[id] = { c, prop: pr, spin: false, light: false, p: { x: 0, y: 0, z: 0, hdg: 0 } }; return others[id];
+    const c = new THREE.Group(); c.add(g); scene.add(c); const pr = g.getObjectByName('Propeller'); others[id] = { c, prop: pr, spin: false, light: false, p: { x: 0, y: 0, z: 0, hdg: 0 }, sh: shadowOf() }; return others[id];
   }
   // a small light on each airplane in the air (its landing light), so that traffic a mile or two away can be found
   const GL = 10, glp = new Float32Array(GL * 3), gla = new Float32Array(GL);
@@ -174,34 +194,39 @@ export async function createScene({ stage }) {
   function placeCraft(c, p) { const h = p.hdg * D2R, dx = Math.sin(h), dy = Math.cos(h); c.position.copy(B(p.x - dx * NOSE, p.y - dy * NOSE, (p.z || 0) - FOOT)); c.rotation.set((p.bank || 0) * D2R, (90 - p.hdg) * D2R, (p.pitch || 0) * D2R, 'YZX'); c.updateMatrixWorld(true); }
   let groundLights = null;   // set once the lighting exists: switches the taxi light with the airplane on or off the ground
   function setPose(p) {
-    Object.assign(pose, { z: 0, pitch: 0, bank: 0 }, p); placeCraft(craft, pose); dirty = true; if (groundLights) groundLights();
+    Object.assign(pose, { z: 0, pitch: 0, bank: 0 }, p); placeCraft(craft, pose); placeShadow(myShadow, pose); dirty = true; if (groundLights) groundLights();
     // the flight instruments follow: heading always; altitude, airspeed and attitude when given
     np.T.heading = np.P.heading = ((pose.hdg % 360) + 360) % 360; np.T.bank = pose.bank || 0; np.T.pitch = pose.pitch || 0;
     if (p.alt != null) np.T.altitude = np.P.altitude = p.alt; if (p.ias != null) np.T.airspeed = p.ias;
     if (p.rpm != null) np.T.throttle = clamp((p.rpm - 1000) / 1350, 0, 1);
   }
   function setOther(id, p) {
-    if (p === null) { if (others[id]) others[id].c.visible = false; return; }
+    if (p === null) { if (others[id]) { others[id].c.visible = false; others[id].sh.visible = false; } return; }
     const o = others[id] || addOther(id, p.tint); o.c.visible = true; Object.assign(o.p, { z: 0, pitch: 0, bank: 0 }, p); placeCraft(o.c, o.p); o.spin = !!p.spin; o.light = !!p.light; dirty = true;
   }
-  const hideOthers = () => { for (const k in others) others[k].c.visible = false; };
+  const hideOthers = () => { for (const k in others) { others[k].c.visible = false; others[k].sh.visible = false; } };
   // an airplane more than 450 m away is drawn larger than life (up to 6 times), so that it stays about 1.4 degrees wide
   // and can be found on a screen. Its wheels stay at its true height.
   const od = new THREE.Vector3();
-  function sizeOthers(from) { for (const k in others) { const o = others[k]; if (!o.c.visible) continue; const h = o.p.hdg * D2R; od.copy(B(o.p.x - Math.sin(h) * NOSE, o.p.y - Math.cos(h) * NOSE, o.p.z || 0)); const s = clamp(od.distanceTo(from) / 320, 1, 6); o.c.scale.setScalar(s); o.c.position.y = od.y - FOOT * s; } }
+  function sizeOthers(from) { for (const k in others) { const o = others[k]; if (!o.c.visible) continue; const h = o.p.hdg * D2R; od.copy(B(o.p.x - Math.sin(h) * NOSE, o.p.y - Math.cos(h) * NOSE, o.p.z || 0)); const s = clamp(od.distanceTo(from) / 320, 1, 6); o.c.scale.setScalar(s); o.c.position.y = od.y - FOOT * s; placeShadow(o.sh, o.p, s); } }
   setPose(pose);
 
   // ---- time of day and lighting
   const st = { tod: 'day', view: 'seat', yaw: 0, pitch: -4, rwy: 1, twy: 1, live: 0, chase: { dist: 16, h: 5.5 }, focus: null };
   const TOD = {
-    day: { sun: 2.4, el: 38, az: 200, hemi: 1.0, hor: '#c9d6e2', zen: '#5d8fc9', glow: '#fff2d8', fog: '#b9c7d4', night: 0, glowI: 0.45, exp: 1.0 },
-    dusk: { sun: 0.7, el: 3, az: 245, hemi: 0.35, hor: '#e8a77a', zen: '#2c4470', glow: '#ff9a50', fog: '#8a7c80', night: 0.65, glowI: 1.2, exp: 1.0 },
-    night: { sun: 0.0, el: -20, az: 250, hemi: 0.24, hor: '#0d1422', zen: '#02040a', glow: '#000000', fog: '#070a12', night: 1, glowI: 2.0, exp: 1.25 },
+    day: { sun: 2.4, sunC: '#fff1dc', el: 40, az: 135, hemi: 1.15, hs: '#cfe1ff', hg: '#8a8778', hor: '#c4d3e2', mid: '#8db5df', zen: '#3a74c0', glow: '#fff0d6', cl: '#ffffff', cd: '#a3adbb', stars: 0, fog: 3.6e-5, night: 0, glowI: 0.45, exp: 0.95, env: 1.0 },
+    dusk: { sun: 0.85, sunC: '#ffc49c', el: 3, az: 245, hemi: 0.62, hs: '#9aa2c8', hg: '#4a4540', hor: '#eeac80', mid: '#9c88a6', zen: '#2a4170', glow: '#ff9a50', cl: '#ffc8a0', cd: '#6c5c74', stars: 0.15, fog: 3.2e-5, night: 0.65, glowI: 1.2, exp: 1.0, env: 0.35 },
+    night: { sun: 0.0, sunC: '#ffffff', el: -20, az: 250, hemi: 0.2, hs: '#31406a', hg: '#14181f', hor: '#0f1626', mid: '#0a1020', zen: '#02040a', glow: '#000000', cl: '#1a2030', cd: '#0b0f17', stars: 0.9, fog: 3.6e-5, night: 1, glowI: 2.0, exp: 1.15, env: 0.06 },
   };
   function applyTod() {
     const T = TOD[st.tod]; sun.intensity = T.sun; const az = T.az * D2R, el = Math.max(T.el, 4) * D2R; sun.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).multiplyScalar(1000);
-    skyU.sunDir.value.copy(sun.position).normalize(); hemi.intensity = T.hemi; hemi.color.set(st.tod === 'night' ? 0x31406a : 0xa9bfdc);
-    skyU.hor.value.copy(lin(T.hor)); skyU.zen.value.copy(lin(T.zen)); skyU.glow.value.copy(lin(T.glow)); scene.fog.color.copy(lin(T.fog)); scene.fog.density = 3.912 / (st.tod === 'night' ? 24000 : 30000);
+    skyU.sunDir.value.copy(sun.position).normalize(); hemi.intensity = T.hemi; hemi.color.copy(lin(T.hs)); hemi.groundColor.copy(lin(T.hg)); sun.color.copy(lin(T.sunC));
+    skyU.hor.value.copy(lin(T.hor)); skyU.mid.value.copy(lin(T.mid)); skyU.zen.value.copy(lin(T.zen)); skyU.glow.value.copy(lin(T.glow)); skyU.cloudLit.value.copy(lin(T.cl)); skyU.cloudDark.value.copy(lin(T.cd)); skyU.stars.value = T.stars;
+    // the clouds match the recorded weather: few clouds at Aviationary Field, clear below 12,000 at Cedar Flats
+    skyU.cu.value = (LANDS[A.id] || {}).cu || 0; skyU.ci.value = st.tod === 'night' ? 0 : 0.2;
+    scene.fog.color.copy(lin(T.hor)); scene.fog.density = T.fog; scene.environmentIntensity = T.env;
+    dayShadows = T.night < 0.5; A.shadow.visible = dayShadows; if (A.shadow.visible) { A.shadow.geometry.dispose(); A.shadow.geometry = buildingShadowGeometry(A.id, (AIRPORTS[A.id] || {}).buildings || [], sun.position.clone().normalize()); }
+    placeShadow(myShadow, pose); for (const k in others) if (others[k].c.visible) placeShadow(others[k].sh, others[k].p, others[k].c.scale.x);
     LU.night.value = T.night; for (const m of A.glow) m.emissiveIntensity = T.glowI * (m.userData.gk || 1); renderer.toneMappingExposure = T.exp;
     const lit = T.night > 0.5; taxiLight.intensity = lit && !(pose.z > 2) ? 60 : 0; for (const f of A.floods) f.intensity = lit ? 26 : 0;
     groundLights = () => { taxiLight.intensity = TOD[st.tod].night > 0.5 && !(pose.z > 2) ? 60 : 0; };
@@ -214,7 +239,10 @@ export async function createScene({ stage }) {
   applyTod();
 
   // ---- cameras and views: seat (two passes: the world, then the cockpit on top), outside (chase), a fixed shot
-  const cam = new THREE.PerspectiveCamera(60, 1, 0.3, 30000), cam2 = new THREE.PerspectiveCamera(60, 1, 0.05, 40);
+  const cam = new THREE.PerspectiveCamera(60, 1, 0.3, 30000), cam2 = new THREE.PerspectiveCamera(60, 1, 0.05, 40), farCam = new THREE.PerspectiveCamera(60, 1, 20, 150000);
+  // the sky and the far land are drawn first, from the same eye, with planes that suit kilometres; the airport goes on top
+  function drawFar(c) { farCam.position.copy(c.position); farCam.quaternion.copy(c.quaternion); farCam.fov = c.fov; farCam.aspect = c.aspect; farCam.updateProjectionMatrix(); farCam.updateMatrixWorld(true);
+    farCam.layers.set(3); farCam.layers.enable(4); sky.position.copy(c.position); renderer.render(scene, farCam); renderer.clearDepth(); }
   const tmp = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), eu = new THREE.Euler();
   let W = 1, H = 1;
   function layout() { W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; renderer.setSize(W, H, false); dirty = true; }
@@ -230,15 +258,15 @@ export async function createScene({ stage }) {
       const eye = EYE.clone().applyMatrix4(craft.matrixWorld); cam.fov = cam2.fov = fovFor(st.hfov || 74);
       // the head turns inside the airplane: the airplane's own attitude (heading, pitch, bank), then your look left/right and up/down
       cam.position.copy(eye); sizeOthers(eye); craft.getWorldQuaternion(qa); qb.setFromEuler(eu.set(st.pitch * D2R, -(90 + st.yaw) * D2R, 0, 'YXZ')); cam.quaternion.copy(qa).multiply(qb);
-      cam.near = 0.3; cam.far = far; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); cam.layers.set(0); cam.layers.enable(3);
-      sky.position.copy(cam.position); LU.cam.value.copy(cam.position); if (prop) prop.visible = false;
+      cam.near = 0.3; cam.far = far; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); drawFar(cam); cam.layers.set(0);
+      LU.cam.value.copy(cam.position); if (prop) prop.visible = false;
       renderer.render(scene, cam); renderer.clearDepth();
       cam2.position.copy(cam.position); cam2.quaternion.copy(cam.quaternion); cam2.near = 0.05; cam2.far = 40; cam2.updateProjectionMatrix(); cam2.layers.set(1); renderer.render(scene, cam2);
     } else {
       let from;
       if (st.view === 'shot' && st.shot) { const s = st.shot; from = B(...s.p); cam.position.copy(from); cam.up.set(0, 1, 0); if (s.up) cam.up.set(s.up[0], s.up[2], -s.up[1]); cam.lookAt(B(...s.t)); cam.fov = fovFor(s.hfov || 50); }
       else { const h = (pose.hdg + st.yaw) * D2R, d = st.chase.dist; from = B(pose.x - Math.sin(h) * d, pose.y - Math.cos(h) * d, (pose.z || 0) + st.chase.h); aim(cam, from, pose.hdg + st.yaw, -12 + st.pitch * 0.5); cam.fov = fovFor(62); }
-      sizeOthers(cam.position); cam.near = 0.3; cam.far = far; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); cam.layers.set(0); cam.layers.enable(1); cam.layers.enable(3); sky.position.copy(cam.position); LU.cam.value.copy(cam.position); if (prop) prop.visible = true;
+      sizeOthers(cam.position); cam.near = 0.3; cam.far = far; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); drawFar(cam); cam.layers.set(0); cam.layers.enable(1); LU.cam.value.copy(cam.position); if (prop) prop.visible = true;
       renderer.render(scene, cam);
     }
   }

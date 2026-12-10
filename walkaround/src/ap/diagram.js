@@ -112,8 +112,8 @@ export function createDiagram(ap, { onEdge, onHold, onSpot, onPlace } = {}) {
   function setStop(id) { stop = id; drawRoute(); }
   function clearRoute() { route = []; stop = null; drawRoute(); }
   function showRoute(ids, stopId, bad) { route = ids.slice(); stop = stopId || null; drawRoute(bad); }
-  function setYou(p) { you.setAttribute('transform', `translate(${p.x},${-p.y}) rotate(${p.hdg}) scale(1.3)`); }
-  function setOther(p) { if (!p) { oth.style.display = 'none'; return; } oth.style.display = ''; oth.setAttribute('transform', `translate(${p.x},${-p.y}) rotate(${p.hdg}) scale(1.3)`); }
+  function setYou(p) { you.setAttribute('transform', `translate(${p.x},${-p.y}) rotate(${p.hdg}) scale(${p.s || 1.3})`); }
+  function setOther(p) { if (!p) { oth.style.display = 'none'; return; } oth.style.display = ''; oth.setAttribute('transform', `translate(${p.x},${-p.y}) rotate(${p.hdg}) scale(${p.s || 1.3})`); }
   function highlight(x, y) { if (x == null) { pulse.style.display = 'none'; return; } pulse.style.display = ''; pulse.setAttribute('cx', x); pulse.setAttribute('cy', -y); }
   function zoom(c, k = 1) { if (!c) { svg.setAttribute('viewBox', `${box.x0} ${-box.y1} ${box.x1 - box.x0} ${box.y1 - box.y0}`); return; } const w = 560 * k, h = 860 * k; svg.setAttribute('viewBox', `${c.x - w / 2} ${-c.y - h / 2} ${w} ${h}`); }
   function mode(m) { svg.dataset.mode = m || ''; }

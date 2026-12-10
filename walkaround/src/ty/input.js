@@ -13,7 +13,7 @@ export const KEYS = {
   flapsUp: ['KeyZ'], flapsDown: ['KeyX'], brakes: ['Space'], brakeL: ['Comma'], brakeR: ['Period'], park: ['KeyP'],
   view: ['KeyC'], lookL: ['KeyJ'], lookR: ['KeyL'], lookPanel: ['KeyK'], lookAhead: ['KeyI'], help: ['KeyH', 'F1'], pause: ['Escape'],
   radio1: ['Digit1', 'Numpad1'], radio2: ['Digit2', 'Numpad2'], radio3: ['Digit3', 'Numpad3'], radio4: ['Digit4', 'Numpad4'],
-  flip: ['KeyY'], tune: ['KeyU'], transcript: ['KeyV'], starter: ['KeyN'], mixture: ['KeyM'],
+  flip: ['KeyY'], tune: ['KeyU'], transcript: ['KeyV'], starter: ['KeyN'], mixture: ['KeyM'], diagram: ['KeyB'],
 };
 const HELD = new Set([...KEYS.starter, ...KEYS.pitchDown, ...KEYS.pitchUp, ...KEYS.rollLeft, ...KEYS.rollRight, ...KEYS.rudLeft, ...KEYS.rudRight, ...KEYS.power, ...KEYS.unpower, ...KEYS.trimUp, ...KEYS.trimDown, ...KEYS.brakes, ...KEYS.brakeL, ...KEYS.brakeR]);
 
@@ -28,7 +28,7 @@ export function createInput({ el, settings, onPress }) {
   let last = { device: 'keyboard' };
   // gate.on false (the walkaround, getting in): the flight controls do nothing; help and pause still work
   const gate = { on: true };
-  const ALWAYS = new Set(['help', 'pause']);
+  const ALWAYS = new Set(['help', 'pause', 'diagram']);
 
   window.addEventListener('keydown', (e) => {
     if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;

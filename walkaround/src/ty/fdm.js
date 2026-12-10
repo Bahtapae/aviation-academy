@@ -211,7 +211,10 @@ export function createFDM(opts = {}) {
     // only friction acts. The starter motor (an estimate: about 120 N m at rest, none above about 380 RPM) cranks a
     // stopped engine near 250 RPM.
     const frac = clamp((mp - 0.2) / 0.75, 0, 1.06), fire = c.fire != null ? !!c.fire : (c.mixture == null || c.mixture > 0.1);
-    const Qeng = fire ? frac * (Qwot + Qf) - Qf : -Qf * (s.omega > 1 ? 1 : 0);
+    // mag: running on one magneto during the run-up burns the charge a little less completely (an estimate tuned for a drop
+    // of about 80 to 120 RPM at 1,800 RPM; the POH allows up to 150 on either magneto and 50 between them)
+    const mag = c.mag == null ? 1 : c.mag;
+    const Qeng = fire ? frac * (Qwot + Qf) * mag - Qf : -Qf * (s.omega > 1 ? 1 : 0);
     const Qst = c.starter ? Math.max(0, 120 * (1 - s.omega / 40)) : 0;
     if (h > 0) s.omega = Math.max(0, s.omega + (Qeng + Qst - Qprop) / P.prop.I * h);
     // slipstream: momentum theory gives the speed added behind the propeller; it reaches part of the tail

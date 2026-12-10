@@ -1,11 +1,12 @@
-<title>Test Yourself: preflight, radio and fly the Cessna 172S | Aviation Academy</title>
+<title>Test Yourself: fly a whole flight in the Cessna 172S | Aviation Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Test Yourself: you are the pilot of the Cessna 172S at Aviationary Field. The 3D view fills the screen; the instruments
    strip runs along the bottom, the guide (with the compact checklist) and the map sit in the top corners, the radio tray on
    the right below the map: away from the windshield, the instruments and the brakes. Nothing ever covers the runway ahead.
-   On touch screens the yoke pad and the throttle are at the two bottom corners. Stage 2: the walkaround panels. */
+   On touch screens the yoke pad and the throttle are at the two bottom corners. Stage 2: the walkaround panels.
+   Stage 3: the dispatch sheet, the airport diagram panel (left, over the guide), Practice and Checkride. */
 :root{color-scheme:dark;--ink:#EAF0F4;--mut:#A9B6C1;--glass:rgba(16,24,31,.78);--glass2:rgba(16,24,31,.9);--line:rgba(234,240,244,.18);--amber:#FFB547;--green:#5BD38A;--red:#FF6B5E;--blue:#7DB7FF;--mag:#E58BD0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -106,6 +107,31 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 #tthr{position:relative;width:44px;height:150px;border-radius:10px;touch-action:none;background:rgba(16,24,31,.55);border:1px solid var(--line)}#tthr i{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(91,211,138,.6);border-radius:7px}#tthr span{position:absolute;top:-18px;left:-6px;right:-6px;text-align:center;font-size:11px;color:var(--mut)}
 #tbtns{display:grid;grid-template-columns:repeat(2,48px);gap:6px}#tbtns button{height:44px;padding:0;font-size:12px;touch-action:none;background:rgba(16,24,31,.6)}
 #tbtns button.on{background:rgba(232,165,49,.5)}
+/* the airport diagram (Section 7's drawing) in a panel on the left, over the guide */
+#dgm{position:fixed;left:10px;top:52px;z-index:6;width:min(340px,calc(100vw - 20px));padding:8px 10px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.dgh{display:flex;align-items:center;gap:8px;font-size:12.5px}.dgh b{color:var(--amber);flex:1}#dgnote{margin:0;color:var(--mut);font-size:11.5px}#dgnote:empty{display:none}.dgh button{font-size:12px;padding:2px 8px}
+#dgbox{background:#fff;border-radius:8px;overflow:hidden;min-height:0}#dgbox svg{max-height:calc(100vh - 150px)}
+.dg{display:block;width:100%;height:auto;max-height:70vh;font-family:"B612",sans-serif}
+.dg .rwyno{font:700 30px "B612",sans-serif;fill:#17222B}.dg .small{font-size:20px;fill:#17222B}.dg .ttl{font:700 30px "B612",sans-serif;fill:#17222B}.dg .warn{font:700 22px "B612",sans-serif;fill:#B3261E}.dg .frq{font:700 22px "B612 Mono",monospace;fill:#17222B}.dg .hs{font:700 26px "B612",sans-serif;fill:#A8236E}
+.dg .twl rect{fill:#17222B}.dg .twl text{font:700 20px "B612",sans-serif;fill:#ffd23f}
+.dg .spot circle{fill:#fff;stroke:#17222B;stroke-width:2}.dg .spot text{font-size:18px;fill:#17222B}
+.dg .edge{fill:none;stroke:transparent;stroke-width:34;stroke-linecap:round;cursor:default}
+.dg .rt{fill:none;stroke:#1D5FA8;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.dg .rt.bad{stroke:#B3261E}
+.dg .hbar{stroke:#B3261E;stroke-width:7}.dg .hhit{fill:transparent}.dg .hold.picked .hbar{stroke:#A8236E;stroke-width:12}
+.dg .ac path{stroke:#fff;stroke-width:2.5}.dg .ac.you path{fill:#A8236E}.dg .ac.oth path{fill:#0B6B7A}
+.dg .pulse{fill:none;stroke:#F2A900;stroke-width:6;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{stroke-width:14;opacity:.5}}
+@media (prefers-reduced-motion:reduce){.dg .pulse{animation:none}}
+/* the dispatch sheet, the end of a flight */
+table.disp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}table.disp th{width:22%;text-align:left;vertical-align:top;color:var(--mut);font-weight:400;padding:6px 8px 6px 0;border-top:1px solid var(--line)}table.disp td{padding:6px 0;border-top:1px solid var(--line)}
+.mono{font-family:"B612 Mono",monospace}
+ul.sumlist{margin:6px 0;padding-left:20px}ul.sumlist li{margin:3px 0}
+.starts.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#top button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+/* Checkride (simulated assessment): no teaching overlays; the diagram and the checklists stay */
+body[data-mode=checkride] #cue,body[data-mode=checkride] #rfb,body[data-mode=checkride] .gnav #gprev,body[data-mode=checkride] .gnav #gnext{display:none}
+body[data-mode=checkride] #gp{display:block;color:var(--mut);font-size:12px}
+body[data-mode=checkride] #top .ttl{border-color:rgba(229,139,208,.7)}
 /* phones and narrow windows */
 @media (max-width:760px){
   #top{max-width:calc(100vw - 150px);gap:5px}#top .tag small,#top .ttl,#top kbd{display:none}#top .panel{padding:5px 8px;font-size:12px}
@@ -115,6 +141,7 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
   #radio{top:auto;bottom:278px;left:10px;right:10px;width:auto;max-height:34vh;padding:6px 8px}
   #radio .rtune>span,#rch button span,.rlbl{display:none}#rch{grid-template-columns:1fr 1fr}#rch button{padding:4px 6px}#rch button b{font-size:12px}.ract b{font-size:17px}
   #walk{width:calc(100vw - 20px);max-height:34vh}
+  #dgm{width:calc(100vw - 20px)}#dgbox svg{max-height:calc(100vh - 260px)}
   #insp{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62vh;border-radius:14px 14px 0 0}
   #toasts{width:calc(100vw - 20px);top:auto;bottom:70px}
   #tpad{bottom:70px}#tright{bottom:70px}
@@ -131,10 +158,11 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 </style>
 <div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
-<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 2 preview: walkaround, start, radio</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 3 preview · <span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
 <section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="ckl"></div><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
 <section id="walk" class="panel" hidden aria-label="Walkaround"><h2>Walkaround</h2><div id="prelist"></div></section>
 <section id="insp" class="panel" hidden aria-label="A close look"></section>
+<section id="dgm" class="panel" hidden aria-label="Airport diagram"><div class="dgh"><b>KXYZ diagram</b><button id="dgz" aria-pressed="false">Zoom in</button><button id="dgx">Close <kbd>B</kbd></button></div><div id="dgbox"></div><p id="dgnote"></p></section>
 <div id="hots" hidden></div><div id="ring" hidden></div>
 <div id="map" class="panel"><canvas id="mapc" width="380" height="380" aria-label="Map of Aviationary Field with your airplane"></canvas><span id="maplbl">North up</span></div>
 <div id="stall" hidden>STALL</div>
@@ -158,17 +186,20 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 </div>
 <div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
 <div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
-  <h1 id="st-h">Test Yourself: be the pilot</h1>
-  <p class="sub">Stage 2 preview. Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). Walk around it and decide what to do about what you find, get in, start the engine with the checklist, listen to the ATIS, call Ground, read back the clearance and taxi out. The radio never stops the airplane: you talk while you steer.</p>
-  <h2>Start from</h2>
-  <div class="starts" id="starts"></div>
+  <h1 id="st-h">Test Yourself: fly a whole flight</h1>
+  <p class="sub">Stage 3 preview. Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). You fly one trip around the pattern from your parking place back to it: walk around the airplane, start it, get the ATIS, taxi with Ground, do the run-up, depart with Tower, find the traffic, land or go around, turn off, taxi back, park and shut down. The radio never stops the airplane: you talk while you fly.</p>
+  <h2>The day</h2><div class="starts" id="mis"></div>
+  <h2>How</h2><div class="starts two" id="modes"></div>
+  <h2>Start from</h2><div class="starts" id="parts"></div>
+  <div id="again"></div><div id="recent"></div>
   <h2>Three things to try</h2>
-  <ol class="try"><li><b>Find the problem on the walkaround.</b> Look closely at each check (hold the fuel sample up to the sky, wipe the dipstick). If something is wrong, fix it or do not fly: stopping is a good decision.</li><li><b>Start it by the book.</b> Follow the compact checklist from the POH. The engine starts only if the switches, the fuel and the mixture are right.</li><li><b>Make one wrong readback on purpose.</b> Then listen to Ground's correction and read it back right. The wrong one is marked once; the airplane keeps rolling, so keep it on the centreline.</li></ol>
-  <p class="note">An educational simulator: the forces come from published data for this airplane and it is checked against the POH, but it is not a certified training device. The voices are computer voices recorded for this course; the airport and every call sign are made up. Click the view or press any key to give it the keyboard.</p>
+  <ol class="try"><li><b>Today's flight, all of it.</b> From the walkaround to the shutdown on spot 5. Use the diagram (<kbd>B</kbd>) for the route, and the checklists for the run-up and the shutdown.</li><li><b>Busy afternoon.</b> The Skyhawk ahead of you lands and stops on the runway. Watch it on final: go around (full power, climb) and tell Tower, then fly another circuit and land.</li><li><b>A fresh flight.</b> A different parking place, wind and traffic, and one surprise: Ground may change your taxi route, or the wind may change.</li></ol>
+  <p class="note">An educational simulator: the forces come from published data for this airplane and it is checked against the POH, but it is not a certified training device, and Checkride is a simulated assessment, not an FAA test. The voices are computer voices recorded for this course; the airport and every call sign are made up. Click the view or press any key to give it the keyboard.</p>
   <div class="btns"><button class="primary" id="go">Start</button><button id="go-help">Controls first</button></div>
 </div></div>
+<div id="ovDisp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="di-h"><h1 id="di-h">Dispatch</h1><div id="dispbody"></div><div class="btns"><button class="primary" id="di-go">Go to the airplane</button><button id="di-dg">Airport diagram</button><button id="di-back">Change the flight</button></div></div></div>
 <div id="ovHelp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="hl-h"><h1 id="hl-h">Controls</h1><div id="helpbody"></div><div class="btns"><button class="primary" data-close>Back to flying</button></div></div></div>
 <div id="ovSet" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="se-h"><h1 id="se-h">Settings</h1><div id="setbody"></div><div class="btns"><button class="primary" data-close>Done</button></div></div></div>
 <div id="ovPause" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="pa-h"><h1 id="pa-h">Paused</h1><p class="sub">The airplane waits where it is. Nothing pauses unless you do it.</p><div class="btns"><button class="primary" data-close>Continue flying</button><button id="pa-start">Start over</button><button id="pa-help">Controls</button></div></div></div>
-<div id="ovEnd" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="en-h"><h1 id="en-h"></h1><div id="endbody"></div><div class="btns"><button class="primary" id="en-again">Try again from the same place</button><button id="en-start">Choose a start</button></div></div></div>
+<div id="ovEnd" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="en-h"><h1 id="en-h"></h1><div id="endbody"></div><div class="btns" id="enbtns"></div></div></div>
 <script>/*BUNDLE*/</script>

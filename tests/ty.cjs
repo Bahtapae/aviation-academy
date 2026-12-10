@@ -5,11 +5,11 @@
 // lockstep with the bot (?lockstep=1: the page advances only when told), because the software renderer here draws about
 // one frame a second; the physics and the controls are the same fixed 240 Hz steps a real screen runs.
 // Also checks the mouse yoke, a simulated gamepad (dead zone, centre calibration) and the touch controls on a phone.
-// Env: CHROME (browser path), DSF (picture scale, default 1), SHOTS=1 (pictures along the way), ONLY=home,walk,phone,lap,mouse,pad,touch (walk: the Stage 2 checkpoint; VARIANT=th for the T-hangars),
+// Env: CHROME (browser path), DSF (picture scale, default 1), SHOTS=1 (pictures along the way), ONLY=boot,home,walk,phone,lap,mouse,pad,touch (boot: the page as a visitor opens it; walk: the Stage 2 checkpoint; VARIANT=th for the T-hangars),
 // START=runway|downwind (short lap runs for tuning), STOPAT=<lap phase> (end the lap there, e.g. roll), DEBUG=1 (hold-line and fast-turn notes)
 const { open, OUT } = require('./guided-lib.cjs');
 const fs = require('fs'), path = require('path');
-const E = process.env, ONLY = (E.ONLY || 'home,walk,phone,lap,mouse,pad,touch').split(',');
+const E = process.env, ONLY = (E.ONLY || 'boot,home,walk,phone,lap,mouse,pad,touch').split(',');
 const res = [], meas = {};
 const ok = (cond, name, detail = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); console.log(res[res.length - 1]); return cond; };
 const info = (name, detail) => { res.push(`INFO ${name} — ${detail}`); console.log(res[res.length - 1]); };
@@ -543,7 +543,37 @@ async function home() {
   }
 }
 
+// ---------------------------------------------------------------- the page as a visitor opens it: no test switches in the address
+// (every other test starts with ?start=..., which skips the start screen; a grey screen on Dec 10 came from that gap)
+async function boot() {
+  const frames = (p) => p.evaluate(() => +document.querySelector('#stage').dataset.frames || 0);
+  const grows = async (p, n = 3) => { const f0 = await frames(p); await p.waitForFunction((f0) => (+document.querySelector('#stage').dataset.frames || 0) >= f0 + 3, f0, { timeout: 120000 }).catch(() => {}); return (await frames(p)) - f0; };
+  const { b, p, errs } = await open({ url: 'test-yourself/', w: 1280, h: 800 });
+  await p.waitForFunction(() => window.__ty && !document.querySelector('#ovStart').hidden, null, { timeout: 400000 });
+  const before = await grows(p);
+  ok(before >= 3 && errs.length === 0, 'visitor: the page draws behind the start screen, no errors', `${before} new frames; ${errs.slice(0, 2).join(' | ')}`);
+  await p.click('#go');
+  await p.waitForFunction(() => __ty.phase === 'walk' && __ty.S.st.view === 'shot', null, { timeout: 120000 }).catch(() => {});
+  const st = await p.evaluate(() => ({ phase: __ty.phase, view: __ty.S.st.view })), after = await grows(p);
+  if (E.SHOTS) await p.screenshot({ path: path.join(OUT, 'ty2-boot-walk.png') });
+  ok(st.phase === 'walk' && st.view === 'shot' && after >= 3 && errs.length === 0, 'visitor: Start shows the airplane for the walkaround, and the picture keeps drawing', `${JSON.stringify(st)}, ${after} new frames; ${errs.slice(0, 2).join(' | ')}`);
+  // someone who flew Stage 1 in this browser: old saved settings
+  await p.evaluate(() => localStorage.setItem('aviation-academy-ty-v1', JSON.stringify({ settings: { wind: 'x10', start: 'ramp', sens: 1.2 }, landings: [{ fpm: 300 }] })));
+  await p.reload(); await p.waitForFunction(() => window.__ty && !document.querySelector('#ovStart').hidden, null, { timeout: 400000 });
+  await p.click('#go'); await p.waitForFunction(() => __ty.phase === 'walk' && __ty.S.st.view === 'shot', null, { timeout: 120000 }).catch(() => {});
+  const st2 = await p.evaluate(() => ({ phase: __ty.phase, view: __ty.S.st.view })), after2 = await grows(p);
+  ok(st2.phase === 'walk' && after2 >= 3 && errs.length === 0, 'visitor with Stage 1 settings saved: Start goes to the walkaround and draws', `${JSON.stringify(st2)}, ${after2} new frames; ${errs.slice(0, 2).join(' | ')}`);
+  await b.close();
+  // the cockpit running in real time (not stepped by the test)
+  const r = await open({ url: 'test-yourself/?start=ramp', w: 1280, h: 800 });
+  await r.p.waitForFunction(() => window.__ty && __ty.atc, null, { timeout: 400000 });
+  const t0 = await r.p.evaluate(() => __ty.atc.st.t), g = await grows(r.p, 3); await r.p.waitForTimeout(4000); const t1 = await r.p.evaluate(() => __ty.atc.st.t);
+  ok(g >= 3 && t1 > t0 + 0.5 && r.errs.length === 0, 'real time: the cockpit draws and the simulation and radio clock run with no test stepping', `${g} new frames, radio clock ${t0.toFixed(1)} to ${t1.toFixed(1)} s; ${r.errs.slice(0, 2).join(' | ')}`);
+  await r.b.close();
+}
+
 (async () => {
+  if (ONLY.includes('boot')) await boot();
   if (ONLY.includes('home')) await home();
   if (ONLY.includes('walk')) await walk();
   if (ONLY.includes('phone')) await phone();

@@ -202,7 +202,15 @@ export async function start() {
   const critical = (o) => (o.onGround && o.ias > 35) || (!o.onGround && o.agl < 15);
 
   // ---- the frame: fixed steps for the time that passed, then the picture, the strip, the sounds
+  // A mistake in one frame must never stop the picture (three.js stops its loop on an exception): show it once, keep going.
+  let frameErr = null;
   S.onFrame((dt) => {
+    try { frame(dt); } catch (e) {
+      if (!frameErr) { frameErr = e; console.error(e); toast(`Something went wrong on this page (${e.message}). Please tell us; Start over may help.`, 'bad', 12000); }
+    }
+  });
+  function frame(dt) {
+    if (!atc) return;   // nothing to run until Start is pressed (the radio and the run are made in begin())
     frames++;
     sys.show();
     if (phase === 'walk') { pre.update(dt); audio.update(fdm.s.out, false, true); return; }
@@ -211,7 +219,7 @@ export async function start() {
     place(); hud(o); audio.update(o, S.st.view === 'seat', paused || ended); events(o); guide(o); tray.update(o); drawMap(o); traffic(); sysLog();
     if (frames % 6 === 0) ckl.draw();
     if (lockWarn) { lockWarn = 0; if (!toastHas('control lock')) toast('The yoke will not move: the control lock is still in it. Remove it (checklist) before you taxi.', 'bad', 6000); }
-  });
+  }
   function advanceLocked(sec) { const n = Math.round(sec / fdm.H); for (let i = 0; i < n && !ended; i++) { if (fdm.s.crashed) break; fdm.step(fdm.H, simStep(fdm.H)); } }
 
   // ---- instruments strip

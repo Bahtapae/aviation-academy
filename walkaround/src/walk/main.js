@@ -15,6 +15,8 @@ import { partName, partInfo } from '../parts-info.js';
 import { createControls } from './controls.js';
 import { PARTS, CATEGORIES, cardForNode } from '../basics/parts.js';
 import { createBasics, studyHTML } from '../basics/basics.js';
+import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback, refreshFallback } from '../fallback3d.js';
+import FBPICS from './fb-pics.json';
 
 const $ = (s, r = document) => r.querySelector(s);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -26,7 +28,9 @@ const ui = { stage: $('#stage'), tip: $('#tip'), hint: $('#hint'), bar: $('#bar'
 const touchFirst = matchMedia('(hover: none)').matches;
 
 // ---------- renderer ----------
-const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+trackLoads();
+// the real renderer, or (no WebGL here) a stand-in that draws nothing while the page shows pictures instead (fbAlt below)
+const renderer = makeRenderer({ antialias: false, powerPreference: 'high-performance' });
 const DPR = window.devicePixelRatio || 1;
 const LEVELS = [{ name: 'Sharp', pr: Math.min(2.6, DPR * 1.6) }, { name: 'Standard', pr: DPR }, { name: 'Fast', pr: Math.max(0.7, DPR * 0.75) }];
 let level = 0, levelLocked = false;
@@ -78,6 +82,7 @@ new ResizeObserver(resize).observe(ui.stage);
 // whatever the camera looks at sits in the clear space beside (or above, on a phone) the panel.
 const vo = { x: 0, y: 0, tx: 0, ty: 0 };
 function panelSpace() {
+  fbLayout();
   if (ui.panel.hidden) { vo.tx = vo.ty = 0; return; }
   const r = ui.panel.getBoundingClientRect(), wide = r.left > W * 0.35;
   vo.tx = wide ? (W - r.left) / 2 : 0; vo.ty = wide ? 0 : Math.max(0, H - r.top) / 2;
@@ -342,12 +347,12 @@ function updateTip() {
 }
 // highlight exactly these parts (Blender names), or nothing
 // `through`: also outline what is hidden behind other parts (a light set inside the wingtip)
-function highlight(names, through = false) { if (np) np.dropShapes(hl); hl = names && names.length ? np.partShapes(names) : []; outline.hiddenEdgeColor.set(through ? '#FFB21E' : '#000000'); outlineSet(); }
+function highlight(names, through = false) { if (np) np.dropShapes(hl); hl = names && names.length && np ? np.partShapes(names) : []; outline.hiddenEdgeColor.set(through ? '#FFB21E' : '#000000'); outlineSet(); }
 
 // ---------- the side panel: one place for a part's information, the controls, and Study or Test ----------
 let panelOwner = null;
-function showPanel(html, owner) { ui.panel.innerHTML = html; ui.panel.hidden = false; document.body.classList.add('panel-open'); panelOwner = owner; ui.panel.scrollTop = 0; panelSpace(); ui.panel.querySelector('[data-close]')?.addEventListener('click', closePanel); return ui.panel; }
-function closePanel() { ui.panel.hidden = true; document.body.classList.remove('panel-open'); panelOwner = null; ui.panel.innerHTML = ''; selected = null; highlight(null); panelSpace(); refreshUI(); }
+function showPanel(html, owner) { queueMicrotask(refreshFallback); ui.panel.innerHTML = html; ui.panel.hidden = false; document.body.classList.add('panel-open'); panelOwner = owner; ui.panel.scrollTop = 0; panelSpace(); ui.panel.querySelector('[data-close]')?.addEventListener('click', closePanel); return ui.panel; }
+function closePanel() { queueMicrotask(refreshFallback); ui.panel.hidden = true; document.body.classList.remove('panel-open'); panelOwner = null; ui.panel.innerHTML = ''; selected = null; highlight(null); panelSpace(); refreshUI(); }
 function selectPart(h) {
   selected = { name: h.name }; highlight([h.name]);
   const card = cardForNode(h.name), cat = card ? CATEGORIES[card.cat] : null;
@@ -626,12 +631,91 @@ loadPlane2({ base: MODELS, keep: ['Cowl_Lower', ...PARTS.flatMap((p) => p.hideNo
   controls = createControls({ np, sounds, toast, onToggle: () => { if (panelOwner === 'part' && selected) { /* the action label may have changed */ } refreshUI(); } });
   addItems(); contactShadows();
   rig.mode = 'explore';
-  if (PAGE === 'basics') basics = createBasics({ np, C, V, rig, camera, scene, sounds, toast, goView, highlight, setLabels, showPanel, closePanel, setPip, panelEl: ui.panel, isMoving: () => !!move, seated: () => seatedHere, home: () => { if (seatedHere) getOut(() => fly('door')); else fly('door'); }, refreshUI, SPOTS, startOrbit, locate }); if (PAGE === 'basics') setTimeout(() => locBaseImage(), 0);
+  if (PAGE === 'basics') basics = makeBasics(np); if (PAGE === 'basics' && !isFallback()) setTimeout(() => locBaseImage(), 0);
   else { ui.hint.innerHTML = touchFirst ? 'Tap any part of the airplane to learn about it. Drag to look around.' : 'Click any part of the airplane to learn about it. Drag to look around; walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, rise and sink with <kbd>Space</kbd> and <kbd>C</kbd>.'; ui.hint.hidden = false; setTimeout(firstUse, 16000); }
   refreshUI();
   renderer.compile(scene, camera);
-  requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); });
-}).catch((e) => { console.error(e); ui.loading.querySelector('div').textContent = 'The airplane did not load. Check your connection and reload the page.'; });
+  requestAnimationFrame(() => { ui.loading.classList.add('done'); setTimeout(() => (ui.loading.hidden = true), 600); requestAnimationFrame(threeReady); });
+  if (isFallback()) { refreshFallback(); fbLayout(); }
+}).catch((e) => {
+  console.error(e); ui.loading.querySelector('div').textContent = 'The airplane did not load. Check your connection and reload the page.';
+  fail3d('model');
+  // Section 2 still runs on its pictures: a stand-in airplane that has no parts to move or outline
+  if (PAGE === 'basics' && !basics) { basics = makeBasics({ T: {}, P: {}, set() {}, byName: () => null, partShapes: () => [], dropShapes() {} }); refreshFallback(); }
+});
+
+function makeBasics(npObj) {
+  return createBasics({ np: npObj, C, V, rig, camera, scene, sounds, toast, goView, highlight, setLabels, showPanel, closePanel, setPip, panelEl: ui.panel, isMoving: () => !!move, seated: () => seatedHere, home: () => { if (seatedHere) getOut(() => fly('door')); else fly('door'); }, refreshUI, SPOTS, startOrbit, locate });
+}
+
+// ---------- without 3D: pictures of the same airplane (models/fb, made by capture-walk-fb.cjs) ----------
+// Explore: seven labelled views; each name opens the same part panel a click on the 3D airplane opens.
+// Airplane Basics: each Study and Test card shows the Test's own view of its part, outlined, before the question.
+const FBM = MODELS + 'fb/';
+let fbView = 'whole', fbKey = '';
+function fbLayout() {
+  const box = document.getElementById('fb3d'); if (!box || !isFallback()) return;
+  const vw = innerWidth, vh = innerHeight, t = $('#title').getBoundingClientRect(), pad = vw < 761 ? 8 : 16;
+  let top = t.bottom + 8, left = pad, right = pad, bottom = pad;
+  const p = ui.panel.hidden ? null : ui.panel.getBoundingClientRect(), b = $('#bstart'), br = b && !b.hidden ? b.getBoundingClientRect() : null;
+  if (p) { if (p.left > vw * 0.35) right = vw - p.left + 10; else bottom = vh - p.top + 8; }
+  if (br && br.width) { if (vw - br.right > 420) left = br.right + 12; else bottom = Math.max(bottom, vh - br.top + 8); }
+  Object.assign(box.style, { top: top + 'px', left: left + 'px', right: right + 'px', bottom: bottom + 'px' });
+  const w = vw - left - right, h = vh - top - bottom;
+  box.style.setProperty('--fbpw', Math.max(200, Math.min(w - 2 * pad - 4, (h - (PAGE === 'basics' ? 150 : 170)) * (PAGE === 'basics' ? FBPICS.partAspect || 1.08 : FBPICS.viewAspect || 1.6))) + 'px');
+  box.classList.toggle('narrow', Math.min(w, (h - 170) * FBPICS.viewAspect) < 620);
+  requestAnimationFrame(() => fitPins(box));
+}
+// each name label goes on the side the capture chose, unless at this size it would cover another number or name or
+// leave the picture; then the other side, and failing both only the number shows (the name is in the list below
+// and appears on hover or focus)
+function fitPins(box) {
+  const pic = box.querySelector('.fbw-pic'); if (!pic || box.classList.contains('narrow')) return;
+  const pins = [...pic.querySelectorAll('.fbpin')], P = pic.getBoundingClientRect(), placed = pins.map((b) => b.getBoundingClientRect());
+  const hit = (a, b) => a.left < b.right + 3 && b.left < a.right + 3 && a.top < b.bottom + 2 && b.top < a.bottom + 2;
+  for (const [k, b] of pins.entries()) {
+    const want = b.dataset.want ?? (b.dataset.want = b.dataset.side), sp = b.querySelector('span');
+    let ok = '';
+    for (const side of want === 'l' ? ['l', 'r'] : ['r', 'l']) {
+      b.dataset.side = side; const r = sp.getBoundingClientRect();
+      if (r.left >= P.left && r.right <= P.right && placed.every((q, j) => j === k || !hit(r, q))) { ok = side; placed.push(r); break; }
+    }
+    b.dataset.side = ok;
+  }
+}
+function fbAlt(box) {
+  const what = PAGE === 'basics' ? fbBasicsKey() : 'explore:' + fbView + ':' + (selected?.name || '');
+  if (what === fbKey && box.firstChild) return; fbKey = what;
+  if (PAGE === 'basics') return fbBasics(box);
+  const v = FBPICS.views.find((q) => q.id === fbView) || FBPICS.views[0];
+  const sel = selected ? cardForNode(selected.name)?.id : null;
+  box.innerHTML = `<div class="fb-card fbw"><div class="fbw-tabs" role="group" aria-label="Views of the airplane">${FBPICS.views.map((q) => `<button type="button" data-fbview="${q.id}" aria-pressed="${q.id === v.id}">${esc(q.name)}</button>`).join('')}</div>
+    <div class="fbw-body"><figure class="fbw-fig"><div class="fbw-pic"><img src="${FBM}views/${v.id}.webp" alt="The Cessna 172S: ${esc(v.name.toLowerCase())}, with ${v.pins.length} parts labelled" width="1040" height="650">
+      ${v.pins.map((q, k) => `<button type="button" class="fbpin" data-fbnode="${esc(q.node)}" data-side="${q.side || ''}" style="left:${q.x}%;top:${q.y}%" aria-pressed="${q.id === sel}" aria-label="${esc(q.name)}"><i>${k + 1}</i><span>${esc(q.name)}</span></button>`).join('')}</div>
+      <figcaption>${touchFirst ? 'Tap' : 'Choose'} a number or a name in the list to read about that part. These are pictures of the same airplane, taken in 3D.</figcaption></figure>
+    <ol class="fbw-key">${v.pins.map((q, k) => `<li><button type="button" data-fbnode="${esc(q.node)}" aria-pressed="${q.id === sel}"><i>${k + 1}</i>${esc(q.name)}</button></li>`).join('')}</ol></div></div>`;
+  fbLayout();
+}
+function fbBasicsKey() { const st = basics?.state, inCard = !ui.panel.hidden && (ui.panel.querySelector('.qtext') || ui.panel.querySelector('.phead')); return inCard && st?.card ? `b:${st.mode}:${st.card}:${st.answer !== null}` : 'b:start'; }
+function fbBasics(box) {
+  const st = basics?.state, inCard = fbBasicsKey() !== 'b:start', card = inCard ? PARTS.find((p) => p.id === st.card) : null;
+  if (!card) {
+    box.innerHTML = `<div class="fb-card fbb"><figure><img src="${FBM}views/whole.webp" alt="The Cessna 172S parked on the ramp" width="1040" height="650"><figcaption>Study and Test still work without 3D: every part comes up in a picture taken from the same view the 3D airplane would show, with the part outlined in orange.</figcaption></figure></div>`;
+  } else {
+    const test = st.mode === 'test', named = !test || st.answer !== null;
+    const demo = !test && card.demo ? `<p class="fb-need fb-card">The 3D view lets you move this part from the cockpit and watch it work. That part needs 3D: the picture shows it at rest. Retry 3D above, or carry on with the next part.</p>` : '';
+    box.innerHTML = `<div class="fb-card fbb"><figure><img src="${FBM}parts/${card.id}.webp" alt="${test && !named ? 'The part this question is about, outlined in orange. Printed labels are hidden.' : `${esc(card.name)}, outlined in orange`}" width="640" height="${Math.round(640 / FBPICS.partAspect)}"><figcaption>${test ? (named ? `${esc(card.name)}, outlined in orange.` : 'Look at the part outlined in orange, then answer beside it. Printed labels are hidden, as in the 3D test.') : `${esc(card.name)}, outlined in orange.`}</figcaption></figure></div>${demo}`;
+  }
+  fbLayout();
+}
+document.addEventListener('click', (e) => {
+  const v = e.target.closest('#fb3d [data-fbview]'), n = e.target.closest('#fb3d [data-fbnode]');
+  if (v) { fbView = v.dataset.fbview; refreshFallback(); return; }
+  if (n) { const node = n.dataset.fbnode; selectPart({ name: node, it: items.find((i) => i.node === node) || null, obj: null }); ui.panel.querySelector('#ptitle')?.focus({ preventScroll: true }); }
+});
+initFallback({ page: PAGE, stage: ui.stage, loading: ui.loading, host: document.body, cls: 'walk-fb', what: PAGE === 'basics' ? 'a picture of each part' : 'labelled pictures of the airplane', alt: fbAlt,
+  onShow: () => { document.body.classList.add('no3d'); ui.hint.hidden = true; fbLayout(); requestAnimationFrame(fbLayout); } });
+addEventListener('resize', fbLayout);
 
 // ---------- for the automated checks ----------
 window.__c172 = { rayCtor: THREE.Raycaster, cardForNode, get np() { return np; }, get basics() { return basics; }, rig, camera, scene, renderer, outline, composer, items, pick, goView, getIn, getOut, inspectEngine, exitInspect, fly, SPOTS, selectPart, showControls, closePanel, highlight, setLabels, get labelNodes() { return labelNodes; },

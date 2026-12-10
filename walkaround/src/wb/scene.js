@@ -12,6 +12,7 @@ import { loadPlane2 } from '../plane2.js';
 import { HAZE } from '../cockpit/sky.js';
 import { buildWorld, envSky } from '../aero/world.js';
 import { clamp, lerp } from '../util.js';
+import { makeRenderer, trackLoads, threeReady } from '../fallback3d.js';
 
 const $ = (s) => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -23,7 +24,9 @@ export const st2z = (st) => -(FW + st * IN);
 export const z2st = (z) => (-z - FW) / IN;
 
 export function createScene({ onPick, onReady, onError } = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  trackLoads();
+  // a stand-in that draws nothing when this browser has no WebGL: the page's worksheet, graphs and questions keep working
+  const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false; renderer.localClippingEnabled = true;
@@ -325,7 +328,9 @@ export function createScene({ onPick, onReady, onError } = {}) {
     const U = world.uniforms, sm = sun.shadow.map; if (sm) { U.uShMap.value = sm.texture; U.uShMat.value.copy(sun.shadow.matrix); } U.uShOn.value.set(sm ? 0.85 : 0, 1 + sim.h * 0.75); U.uJet.value.w = 0;
     renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam);
     drawLabels(); frames++;
+    if (ready && frames > 1 && !told) { told = true; threeReady(); }
   }
+  let told = false;
   function resize() { renderer.setSize(innerWidth, innerHeight, false); }
   addEventListener('resize', resize); resize(); frame();
   load().catch((e) => { console.error(e); onError?.(e); });

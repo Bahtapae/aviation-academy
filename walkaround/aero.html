@@ -184,6 +184,13 @@ svg .pick.on .hit{stroke:rgba(168,35,110,.25)}
   #cond{font-size:11px}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+/* no 3D in this browser: the step's picture where the airplane would be (src/fallback3d.js, fbAlt in main.js) */
+#fb3d.aero-fb{position:fixed;z-index:2;inset:auto;background:transparent;padding:0;gap:6px;overflow:hidden}
+body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
+.fb3d-on #labels,.fb3d-on #cmp,.fb3d-on #pip{display:none!important}
+.aero-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+.aero-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:10px}
+.aero-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;align-self:flex-start}
 </style>
 <div id="stage" aria-label="The Cessna 172S in flight"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>

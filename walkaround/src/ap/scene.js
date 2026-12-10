@@ -16,8 +16,11 @@ const D2R = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ler
 const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
 const wrap180 = (d) => ((d + 540) % 360) - 180;
 
-export async function createScene({ stage, lookFilter = null }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: true });
+// makeRenderer (Section 7 passes the one from fallback3d.js): the real renderer, or without WebGL a stand-in that draws
+// nothing while the page shows pictures instead. Test Yourself keeps the plain renderer.
+export async function createScene({ stage, lookFilter = null, makeRenderer = null }) {
+  const RP = { antialias: true, powerPreference: 'high-performance', stencil: true };
+  const renderer = makeRenderer ? makeRenderer(RP) : new THREE.WebGLRenderer(RP);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x9fb0c0, 2.8e-5);

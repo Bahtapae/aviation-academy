@@ -10,6 +10,8 @@ import { HAZE } from '../cockpit/sky.js';
 import { buildWorld, envSky, RWY, FIELD_FT, wrap } from './world.js';
 import { clamp, lerp } from '../util.js';
 import { createUI } from './ui.js';
+import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
+import FBP from './fb-pics.json';
 
 const $ = (s) => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -20,7 +22,10 @@ const AGL = 900;                       // about 3,000 ft above the farmland
 
 // ---------- renderer and the two scenes (kilometres of world, then metres of airplane) ----------
 // the drawing buffer is kept so that the last picture can be copied for a cross-dissolve when the scene jumps
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+trackLoads();
+// the real renderer, or (no WebGL here) a stand-in that draws nothing: the lessons still run, and pictures of each step
+// (models/fb/aero, capture-aero-fb.cjs) take the airplane's place (fbAlt below)
+const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
@@ -553,6 +558,7 @@ function frame() {
   else { layoutCmp(null); drawScene(dt, free, 0); }
   drawPip();
   ui?.frame(dt);
+  if (isFallback()) fbFrame();
   frames++;
 }
 function resize() { renderer.setSize(innerWidth, innerHeight, false); }
@@ -583,8 +589,50 @@ loadPlane2({ base: MODELS, keep: ['Propeller', 'Elevator_Trim_Tab', 'Flap_R', 'F
   ui = createUI(A);
   setView('hero', { instant: true });
   renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
-  requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); });
-}).catch((e) => { console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.'; });
+  requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); requestAnimationFrame(threeReady); });
+}).catch((e) => {
+  console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.';
+  fail3d('model');
+  // the lessons still run on their pictures: the part positions they use are the model's own, measured once
+  Object.assign(box, Object.fromEntries(Object.entries(BOX0).map(([k, v]) => [k, V(...v)])));
+  if (!ui) { ui = createUI(A); setView('hero', { instant: true }); }
+});
+
+// ---------- without 3D: the step's or question's picture where the airplane would be ----------
+// The pictures are this page's own screen (capture-aero-fb.cjs): the airplane with its arrows, lines and labels, taken
+// as each Study step opens (a) and once its control has done its job (b), and as each Test question is asked (a) and
+// after it is answered (b). The cards beside the airplane (the diagram, the instruments, what is held the same) are the
+// page's live ones and keep working.
+const BOX0 = { trimTab: [-5.33, -0.31, 0.48], flapR: [-0.64, 0.63, 1.58], flapL: [-0.64, 0.63, -1.58], elevator: [-5.1, -0.3, 0.93], rudder: [-5.23, 0.4, 0], aileronL: [-0.68, 0.72, -3.92], aileronR: [-0.68, 0.72, 3.92] }; // measured from __aero.A.box, Dec 10 2026
+const FBH = new Set(FBP.have || []);
+let fbKey = null;
+function fbPicKey() {
+  const s = ui?.state(); if (!s) return null;
+  if (s.mode === 'study' && s.step) {
+    const why = document.querySelector('#panel [data-act=why]'), done = s.phase === 'why' || (why && !why.disabled);
+    return `s-${s.step}-${done ? 'b' : 'a'}`;
+  }
+  if (s.mode === 'test' && s.q) return `q-${s.q}-${s.checked ? 'b' : 'a'}`;
+  return s.mode === 'test' ? 'results' : 'start';
+}
+function fbFrame() {
+  const el = document.getElementById('fb3d'); if (!el) return;
+  const phone = innerWidth <= 760, f = free, pad = phone ? 6 : 10;
+  const top = Math.max(f.y, 0) + 2, left = Math.max(f.x, 0) + pad, w = Math.max(220, f.w - 2 * pad), h = Math.max(160, f.h - 4);
+  el.style.cssText = `top:${top}px;left:${left}px;width:${w}px;height:${h}px`;
+  const k = fbPicKey(); if (k === fbKey) return; fbKey = k;
+  const alt = el.querySelector('.fb3d-alt'); if (alt) drawFb(alt);
+}
+function drawFb(box) {
+  const k = fbKey || fbPicKey(), s = ui?.state();
+  if (k && FBH.has(k)) {
+    const q = s?.mode === 'test', after = /-b$/.test(k);
+    box.innerHTML = `<figure class="fbpic"><img src="${MODELS}fb/aero/${k}.webp" alt="${q ? (after ? 'The airplane with the evidence for this answer drawn on it' : 'The airplane in the situation the question describes') : (after ? 'The result of this step on the airplane, with its arrows and labels' : 'The airplane as this step begins, with its arrows and labels')}"><figcaption>${q ? (after ? 'After the answer: the evidence, drawn on the airplane.' : 'The situation in the question. Nothing that gives the answer away is drawn yet.') : (after ? 'The result: what the control did to the airplane.' : 'The step as it begins. Move the control in the panel: the instruments and the diagram respond, and this picture shows the result once it has happened.')}</figcaption></figure>`;
+  } else if (k && k.startsWith('q-')) box.innerHTML = '<div class="fb-card"><h3>A written question</h3><p>Everything you need is in the question. Answer it in the panel.</p></div>';
+  else if (k && k.startsWith('s-')) box.innerHTML = '<div class="fb-card fb-need"><h3>This step needs the 3D view</h3><p>Its picture isn’t available. Read the step and the diagram beside it, then carry on: Retry 3D above shows it moving.</p></div>';
+  else box.innerHTML = '<div class="fb-card"><h3>Lessons and the Test still work</h3><p>Each step shows a picture of the airplane with its arrows, lines and labels, taken in 3D, before you predict and after the control has done its job. The diagram cards and instruments beside it are the live ones. Test questions show the situation first, and the evidence after you answer.</p></div>';
+}
+initFallback({ page: 'aero', stage: $('#stage'), loading: $('#loading'), host: document.body, cls: 'aero-fb', what: 'a picture of each step and the diagrams', alt: (b) => { fbKey = fbPicKey(); drawFb(b); }, onShow: () => document.body.classList.add('no3d') });
 
 // ---------- for the automated checks ----------
 window.__aero = { A, sim, cam, VIEWS, PLACES, world, clouds, outside, inside, sky, get time() { return t; },

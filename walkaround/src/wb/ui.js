@@ -9,6 +9,8 @@ import { BANK, GROUPS, COUNTS, question } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, LINKS } from './handbook.js';
 import { tableHTML, envelopeSVG, loadingGraphSVG, climbTableHTML, tfdTableHTML, cruiseTableHTML, envFromXY, envXY, esc } from './charts.js';
 import { renderPane, PANES, paneOf } from './panes.js';
+import { initFallback, isFallback, refreshFallback, fail as fail3d } from '../fallback3d.js';
+import SIDE from '../../../assets/wb/side.json';
 
 const KEY = 'aviation-academy-performance-v1';
 const $ = (s) => document.querySelector(s);
@@ -41,11 +43,11 @@ export function createUI() {
     scene = createScene({
       onPick,
       onReady: () => { scene.view(W.view, { instant: true }); scene.ruler(W.ruler); scene.datum(W.datum); sync(); doneLoading(); },
-      onError: () => { doneLoading(); say('The 3D airplane did not load. The worksheet, the graphs and the tables still work.', 9000); },
+      onError: () => { doneLoading(); fail3d('model'); },
     });
-  } catch (e) { console.error(e); scene = null; setTimeout(doneLoading, 50); }
+  } catch (e) { console.error(e); scene = null; fail3d('gl'); }
   function doneLoading() { const l = $('#loading'); if (!l || l.classList.contains('done')) return; l.classList.add('done'); setTimeout(() => (l.hidden = true), 600); }
-  setTimeout(doneLoading, 25000);
+
   const VIEWS = [['exterior', 'Outside'], ['cabin', 'Cabin'], ['baggage', 'Baggage'], ['side', 'Side cutaway']];
   viewsEl.innerHTML = VIEWS.map(([id, t]) => `<button type="button" data-view="${id}" aria-pressed="false">${t}</button>`).join('');
   viewsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
@@ -96,6 +98,9 @@ export function createUI() {
     updateEditors();
     if (mode === 'study') studyTick();
     if (mode === 'ws') { store.ws = { S: W.S, P: W.P }; saveStore(store); }
+    document.body.classList.toggle('trymode', mode === 'try');
+    if (mode === 'try') renderTry();
+    if (isFallback()) { refreshFallback(); fbSize(); }
   }
 
   // ---------------------------------------------------------------- labels on the airplane
@@ -108,7 +113,7 @@ export function createUI() {
     if (!scene?.ready || !X) return;
     const hotQ = mode === 'test' && test?.q.a.kind === 'pick' && test.q.a.on === 'hot', showSt = !hotQ && mode !== 'start';
     for (const [st, [name, at, side]] of Object.entries(LBL)) {
-      if (!showSt) { scene.setLabel('st:' + st, null); continue; }
+      if (!showSt || (mode === 'try' && st !== 'b1' && st !== 'b2')) { scene.setLabel('st:' + st, null); continue; }
       const w = X.c.rows.find((r) => r.id === st)?.w || 0;
       scene.setLabel('st:' + st, { at, side: side || 'up', button: true, html: `${name}<small>${st === 'fuel' ? fmt(W.S.fuelGal, 0) + ' gal · ' : ''}${fmt(w)} lb</small>`, cls: `${st}${hlStation() === st ? ' sel' : ''}`, onClick: () => stationClick(st), label: `${name}, ${fmt(w)} pounds. Select it.` });
     }
@@ -125,6 +130,12 @@ export function createUI() {
   }
   function onPick(p) {
     if (mode === 'start') return;
+    if (mode === 'try') {
+      if (p.kind === 'bag' && p.id === 'duffel') { W.bagSel = 'duffel'; return say('Duffel picked up. Now click Baggage Area 1 or 2.'); }
+      if (p.kind === 'station' && (p.id === 'b1' || p.id === 'b2')) { W.bagSel = null; return moveBag('duffel', p.id); }
+      if (p.kind === 'bag') return say('Here only the 50 lb duffel moves. Click it, or a baggage area.');
+      return;
+    }
     if (mode === 'test' && test?.q.a.kind === 'pick' && test.q.a.on === 'hot') return;
     if (p.kind === 'bag') {
       const b = W.S.bags.find((x) => x.id === p.id); if (!b) return;
@@ -137,7 +148,7 @@ export function createUI() {
     if (p.kind === 'seat') { select(p.id === 'pilot' || p.id === 'front' ? 'front' : 'rear'); const inp = panel.querySelector(`[data-seat="${p.id}"]`); if (inp) { inp.focus({ preventScroll: false }); inp.select?.(); } }
   }
   // a station clicked (on the airplane or its label): with a bag picked up, the bag goes there
-  function stationClick(st) { if (W.bagSel && canEdit() && (st === 'b1' || st === 'b2')) { const id = W.bagSel; W.bagSel = null; return moveBag(id, st); } select(st); }
+  function stationClick(st) { if (mode === 'try') { if (st === 'b1' || st === 'b2') { W.bagSel = null; moveBag('duffel', st); } return; } if (W.bagSel && canEdit() && (st === 'b1' || st === 'b2')) { const id = W.bagSel; W.bagSel = null; return moveBag(id, st); } select(st); }
   function select(st) { W.sel = st; W.scrollSel = true; if (W.panes && ['front', 'rear', 'b1', 'b2', 'fuel', 'empty', 'ramp', 'takeoff'].includes(st) && !['ws', 'env', 'lg'].includes(W.tabs.left)) { /* keep the numbers the student chose */ } sync(); }
 
   // =================================================================== the dock (two figures under the airplane)
@@ -242,7 +253,7 @@ export function createUI() {
   function setPanel(html) {
     const ae = document.activeElement, fid = ae && panel.contains(ae) ? ae.id || (ae.dataset.act ? 'act:' + ae.dataset.act : null) : null, sel = ae?.selectionStart;
     if (dock.parentElement === panel) document.body.appendChild(dock);
-    panel.innerHTML = html; panel.hidden = false; start.hidden = true;
+    panel.innerHTML = html; panel.hidden = false; start.hidden = true; panel.classList.remove('trying');
     placeDock();
     if (fid) { const el = fid.startsWith('act:') ? panel.querySelector(`[data-act="${fid.slice(4)}"]`) : panel.querySelector('#' + CSS.escape(fid)); if (el && !el.disabled) { el.focus({ preventScroll: true }); if (sel != null && el.setSelectionRange && el.type === 'text') try { el.setSelectionRange(sel, sel); } catch { /* number inputs */ } } }
   }
@@ -335,6 +346,7 @@ export function createUI() {
     const t = e.target.closest('button'); if (!t || t.disabled) return; const d = t.dataset;
     if (d.act) return act(d.act, t);
     if (d.bagat) { const [id, at] = d.bagat.split(':'); return moveBag(id, at); }
+    if (d.tryat) { W.bagSel = null; return moveBag('duffel', d.tryat); }
     if (d.rec) return edit('rec', () => (W.S.record = d.rec));
     if (d.pset) { const [k, v] = d.pset.split(':'); return edit('pset:' + k, () => (W.P[k] = v === 'true' ? true : v === 'false' ? false : v)); }
     if (d.term) { if (cur && !cur.st.extra.includes(d.term) && !(cur.step.terms || []).includes(d.term)) cur.st.extra.push(d.term); return renderStudy(); }
@@ -371,6 +383,8 @@ export function createUI() {
     if (a === 'quit') return go('test');
     if (a === 'ws') return go('workspace');
     if (a === 'test') return go('test');
+    if (a === 'tryws') return tryToWorkspace();
+    if (a === 'wsfromtry') { const S = W.carry; W.carry = null; if (S) { pushUndo('fromtry'); W.S = D.clone(S); W.base = snapshot(); sync(); renderWs(); say('The duffel exercise’s loading is in the workspace now. Undo puts your saved loading back.'); } return; }
   }
 
   // =================================================================== start, menu, workspace
@@ -381,7 +395,8 @@ export function createUI() {
     start.innerHTML = `<h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today’s runway is long enough, and what to change when it is not.</p>
       <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `50 scored questions${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
-      <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>`;
+      <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>
+      <button type="button" class="ws try" data-go="try">Try it: move the 50 lb duffel forward</button>`;
     start.hidden = false; sync();
   }
   function stepsDone() { return LESSONS.reduce((s, L) => s + (store.lessons?.[L.id]?.done?.length || 0), 0); }
@@ -402,16 +417,109 @@ export function createUI() {
     mode = 'ws'; cur = null; test = null; closeBook(true);
     applySetup(WS_SETUP());
     if (store.ws?.S && store.ws?.P) { try { W.S = Object.assign(D.blank(), store.ws.S); W.P = Object.assign(D.perfBlank(), store.ws.P); W.base = snapshot(); } catch { /* keep the default */ } }
+    W.carry = W.tryCarry || null; W.tryCarry = null;
     W.cmp = true; renderWs(); sync();
+  }
+  // the workspace exactly as a first visit would set it up (a saved copy of it holds nothing of the student's)
+  function wsIsDefault(ws) {
+    if (!ws?.S || !ws?.P) return true;
+    const P = Object.assign(D.perfBlank(), JSON.parse(JSON.stringify(WS_SETUP().P))); P.known = { oat: true, altim: true, wind: true };
+    return JSON.stringify(ws.S) === JSON.stringify(LOADS.core()) && JSON.stringify(ws.P) === JSON.stringify(P);
+  }
+  function tryToWorkspace() {
+    const S = D.clone(W.S);
+    if (wsIsDefault(store.ws)) { const P = Object.assign(D.perfBlank(), JSON.parse(JSON.stringify(WS_SETUP().P))); P.known = { oat: true, altim: true, wind: true }; store.ws = { S, P }; saveStore(store); W.tryCarry = null; }
+    else W.tryCarry = S;   // the student's own saved loading stays; the workspace offers this one beside it
+    go('workspace');
   }
   function renderWs() {
     setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Workspace</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="home">Home</button></div></div>
       <h2>Load it, check it, plan the takeoff</h2>
       <p>Click a person, a bag or a baggage area on the airplane, or type exact values here. The worksheet, the CG graph, the conditions, the handbook table and the runway all follow. Press <b>Compare from here</b> to keep a version to compare with; <b>Undo</b> goes back one change.</p>
+      ${W.carry ? `<div class="carry" role="status"><p>This is <b>your saved loading</b> from an earlier visit, kept as it was. The duffel exercise didn’t change it.</p><button type="button" data-act="wsfromtry">Use the duffel exercise’s loading instead</button></div>` : ''}
       ${editorsHTML(true)}
       <p class="src">Limits: ${srcHTML(['tcds'])}. Arms: ${srcHTML(['ws'])}. Tables: ${srcHTML(['perf', 'notes'])}. The course airplane’s empty weight is made up: use your own airplane’s record.</p>
       <div class="foot"><button type="button" data-act="menu">Study</button><button type="button" class="primary" data-act="test">Test</button></div>`);
   }
+
+  // =================================================================== the guided first view: move the duffel (#try)
+  // One instruction, the bag, both baggage areas, the takeoff weight, the CG and the envelope together. The loading is
+  // the course loading (the homepage preview shows the same one); nothing here is saved, so a test in progress or a
+  // saved workspace stays exactly as it was.
+  function showTry() {
+    mode = 'try'; cur = null; test = null; closeBook(true); start.hidden = true; dock.hidden = true;
+    applySetup({ S: LOADS.core, view: 'side', ruler: false }); W.panes = null; W.cmp = true; W.bagSel = null;
+    sync();
+  }
+  function tryText(c, b) {
+    const d = W.S.bags.find((x) => x.id === 'duffel'), dm = b.takeoff.m - c.takeoff.m, dcg = b.takeoff.cg - c.takeoff.cg;
+    if (d.at === 'b2' || Math.abs(dcg) < 1e-6) return null;
+    const z = D.where(c.takeoff.cg, Math.min(c.takeoff.w, D.AC.maxTakeoff));
+    return `The duffel’s ${fmt(d.lb)} lb now sits ${fmt(D.ST.b2.arm - D.ST.b1.arm)} in further forward (arm ${fmt(D.ST.b1.arm)} instead of ${fmt(D.ST.b2.arm)}), so the total moment fell by ${fmt(dm, 0)} lb-in while the weight stayed ${fmt(c.takeoff.w, 0)} lb: the CG moved ${fmt(dcg, 2)} in forward, from ${fmt(b.takeoff.cg, 2)} to ${fmt(c.takeoff.cg, 2)} in, ${z.inside ? `inside the ${fmt(D.AC.aft, 1)} in aft limit` : 'still outside the envelope'}.`;
+  }
+  function renderTry() {
+    const c = X.c, b = D.compute(W.base.S), d = W.S.bags.find((x) => x.id === 'duffel'), z = D.where(c.takeoff.cg, Math.min(c.takeoff.w, D.AC.maxTakeoff));
+    const why = tryText(c, b), chip = z.inside ? '<em class="chip in">Inside limit</em>' : '<em class="chip out">Outside limit</em>';
+    const btn = (st, name) => `<button type="button" id="try-${st}" data-tryat="${st}" aria-pressed="${d.at === st}">${name}<small>arm ${fmt(D.ST[st].arm)} in · ${st === 'b1' ? 'station 82 to 108' : 'station 108 to 142'}</small></button>`;
+    setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Try it</p><div class="pbtns"><button type="button" data-act="home">Section 5</button></div></div>
+      <h2 id="try-h">Move the 50 lb duffel forward. What changes?</h2>
+      <div class="tryread"><div><small>Takeoff weight</small><b id="try-w">${fmt(c.takeoff.w, 0)} lb</b></div><div><small>Center of gravity</small><b id="try-cg">${fmt(c.takeoff.cg, 2)} in</b>${chip}</div></div>
+      <div class="trybtns" role="group" aria-label="Where the 50 lb duffel rides">${btn('b1', 'Baggage Area 1')}${btn('b2', 'Baggage Area 2')}</div>
+      ${why ? `<p class="trysay" id="try-say">${esc(why)}</p>` : `<p class="tryhint">${isFallback() ? 'Click a baggage area on the picture, or use the two buttons.' : 'Click the duffel on the airplane, then a baggage area, or use the two buttons.'}</p>`}
+      <div class="trygraph" aria-label="CG envelope">${renderPane('env', X)}</div>
+      <div class="foot"><button type="button" data-act="undo" ${W.undo.length ? '' : 'disabled'}>Undo</button><button type="button" class="primary" data-act="tryws">Open full workspace</button></div>`);
+    panel.classList.add('trying');
+  }
+
+  // =================================================================== the 2D picture when there is no 3D
+  // A capture of Section 5's own side cutaway (assets/wb/side.webp, made by capture-wb-side.cjs) with the duffel drawn
+  // where the loading puts it; the baggage areas are buttons, so the try view works the same way without 3D.
+  const PIC = '../assets/wb/';
+  const pc = (v, of) => `${(Math.round((v / of) * 1000) / 10)}%`;
+  function sidePicHTML({ duffelAt = 'b2', areas = 'move', marks = null, ruler = false, note = '' } = {}) {
+    const I = SIDE, d = I.duffel, k = I.backpack, pos = d[duffelAt] || null;
+    const area = (st, at) => {
+      const lab = st === 'b1' ? 'Area 1' : 'Area 2', m = marks?.[st];
+      if (areas === 'move') return `<button type="button" class="fbarea ${st}${duffelAt === st ? ' on' : ''}" data-fbst="${st}" style="left:${pc(at[0], I.w)};top:${pc(at[1], I.h)}" aria-pressed="${duffelAt === st}"><span class="lg">Baggage </span>${lab}</button>`;
+      if (areas === 'pick') return `<button type="button" class="fbarea ${st}${m ? ' ' + m : ''}" data-fbpick="${st}" style="left:${pc(at[0], I.w)};top:${pc(at[1], I.h)}">${lab}</button>`;
+      return `<span class="fbarea ${st}" style="left:${pc(at[0], I.w)};top:${pc(at[1], I.h)}">${lab}</span>`;
+    };
+    let scale = '';
+    if (ruler) { for (const st of [0, 50, 100, 108, 150]) { const x = I.st0[0] + st * I.pxPerIn; scale += `<span class="fbst${st === 108 ? ' b' : ''}" style="left:${pc(x, I.w)};top:${pc(I.st0[1] - 6, I.h)}">${st === 108 ? '108' : 'st ' + st}</span>`; } }
+    return `<figure class="fbside"><div class="fbpic" style="aspect-ratio:${I.w} / ${I.h}"><img src="${PIC}side.webp" alt="Side cutaway of the Cessna 172S: front seats, rear seats, Baggage Area 1 behind them and Baggage Area 2 at the back." width="${I.w}" height="${I.h}">
+      ${pos ? `<img class="fbbag" src="${PIC}duffel.webp" alt="The 50 lb duffel, in Baggage ${duffelAt === 'b1' ? 'Area 1' : 'Area 2'}" style="left:${pc(pos[0], I.w)};top:${pc(pos[1], I.h)};width:${pc(d.w, I.w)}">` : ''}
+      <img class="fbbag" src="${PIC}backpack.webp" alt="" style="left:${pc(k.at[0], I.w)};top:${pc(k.at[1], I.h)};width:${pc(k.w, I.w)}">
+      ${area('b1', I.area1)}${area('b2', I.area2)}${scale}</div>${note ? `<figcaption>${note}</figcaption>` : ''}</figure>`;
+  }
+  function fbKey() {
+    const d = W.S.bags.find((x) => x.id === 'duffel'), q = mode === 'test' && test ? test.q : null, r = q ? store.run?.ans[q.id] : null;
+    return [mode, d?.at, q?.id, test?.sel, r ? r.given : '', cur?.L?.id, cur?.si].join('|');
+  }
+  function fbAlt(box) {
+    const key = fbKey(); if (box.dataset.key === key) return; box.dataset.key = key;
+    const q = mode === 'test' && test ? test.q : null, a = q?.a;
+    if (mode === 'try') { box.innerHTML = sidePicHTML({ duffelAt: W.S.bags.find((x) => x.id === 'duffel').at, areas: 'move', note: 'Section 5’s own side cutaway, as a picture. Click Baggage Area 1 or Area 2 to move the duffel there.' }); return; }
+    if (a?.kind === 'pick' && a.on === 'hot') {
+      const r = store.run?.ans[q.id], right = [].concat(a.right), mark = (id) => (r ? (right.includes(id) ? 'right' : r.given === id ? 'wrong' : '') : test.sel === id ? 'on' : '');
+      if (q.setup?.view === 'profile') { box.innerHTML = profilePicHTML(a.options, mark); return; }
+      box.innerHTML = sidePicHTML({ duffelAt: null, areas: 'pick', marks: { b1: mark('b1'), b2: mark('b2') }, ruler: !!q.setup?.ruler, note: 'The baggage areas on Section 5’s side cutaway (this picture carries the course loading; the question’s own loads don’t matter here). Click the area to choose it.' });
+      return;
+    }
+    box.innerHTML = `<div class="fb-card"><p>Everything in this section works without the 3D airplane: the worksheet, the CG graph, the handbook tables and every question. To change a load, type it in the panel under <b>Load the airplane</b>.</p></div>${mode === 'start' || mode === 'menu' || mode === 'testmenu' || mode === 'results' ? sidePicHTML({ duffelAt: 'b2', areas: 'show', note: 'The course loading, seen from the side: pilot, two rear passengers, the backpack in Area 1 and the duffel in Area 2.' }) : ''}`;
+  }
+  function profilePicHTML(options, mark) {
+    const P = SIDE.profile; if (!P) return '<div class="fb-card fb-need"><p>This question needs the 3D airplane to show where its choices are.</p></div>';
+    return `<figure class="fbside"><div class="fbpic" style="aspect-ratio:${P.w} / ${P.h}"><img src="${PIC}profile.webp" alt="The Cessna 172S from the side, with five lettered places marked: A to E." width="${P.w}" height="${P.h}">
+      ${options.map((o) => { const at = P.spots[o.id]; return at ? `<button type="button" class="fbspot ${mark(o.id)}" data-fbpick="${o.id}" style="left:${pc(at[0], P.w)};top:${pc(at[1], P.h)}" aria-label="Choice ${o.label}">${o.label}</button>` : ''; }).join('')}</div>
+      <figcaption>Section 5’s side view of the airplane, as a picture. Click a letter to choose it.</figcaption></figure>`;
+  }
+  function fbSize() { const el = document.getElementById('fb3d'); if (el) document.documentElement.style.setProperty('--fbh', Math.ceil(el.getBoundingClientRect().height) + 'px'); }
+  addEventListener('resize', () => { if (isFallback()) fbSize(); });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('#fb3d [data-fbst], #fb3d [data-fbpick]'); if (!t) return;
+    if (t.dataset.fbst && mode === 'try') return moveBag('duffel', t.dataset.fbst);
+    if (t.dataset.fbpick && mode === 'test' && test && !store.run?.ans[test.q.id]) return pickChoose(t.dataset.fbpick);
+  });
 
   // =================================================================== Study
   function openLesson(id, si = 0, { fromTest = false } = {}) {
@@ -787,9 +895,13 @@ export function createUI() {
     if (h === 'study') return showMenu();
     if (h === 'test') return store.run && mode === 'study' && cur?.fromTest ? showQuestion() : showTestMenu();
     if (h === 'workspace') return showWs();
+    if (h === 'try') return showTry();
     return showStart();
   }
   addEventListener('popstate', () => route());
+  // without 3D: the worksheet, the graphs and every question carry on; the 2D picture and the note take the 3D's place
+  initFallback({ page: 'performance', stage: $('#stage'), loading: $('#loading'), host: document.body, cls: 'wb-fb', what: 'the worksheet and the graphs', alt: fbAlt,
+    onShow: () => { document.body.classList.add('no3d'); setTimeout(() => sync(), 0); } });
   route();
 
   const api = {

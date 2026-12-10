@@ -11,6 +11,8 @@ import { createBoard } from './pattern.js';
 import { LINES, PIECES, writtenOf, piecesInText } from './script.js';
 import { preview } from './preview.js';
 import { ACTS, PART_NAMES, makeLesson } from './study.js';
+import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
+import FBP from './fb-pics.json';
 import { createTest } from './test.js';
 import { flight } from './flight.js';
 
@@ -30,12 +32,44 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } c
 const doneParts = (id) => ((store.lessons[id] || {}).done || []);
 function markDone(id, pi) { const l = (store.lessons[id] ||= { done: [] }); if (!l.done.includes(pi)) l.done.push(pi); l.at = Date.now(); store.last = id; save(); }
 
+// ---------------- without 3D ----------------
+// The panel keeps working: the airport diagram, the radio and its Transcript tab, the airport information, every card
+// and question. The 3D area shows a picture of the same view (models/fb/ap, capture-ap-fb.cjs): each Test question's
+// scene as it is asked and each Study part as it opens. The flight needs the windshield, so it says so and offers the
+// rest. On the home and result pages only the message and Retry 3D show, above the page.
+function apFallback() {
+  const FBH = new Set(FBP.have || []), FBM = (window.__AA_MODELS || '../walkaround/models/') + 'fb/ap/';
+  let key = null, timer = 0;
+  const keyNow = () => {
+    if (document.body.dataset.fbdead) return 'dead';
+    const h = location.hash, A = window.__ap, full = !$('#home').hidden || !$('#page').hidden;
+    if (full) return 'page';
+    let m = /^#study\/(\w+)\/(\d+)/.exec(h); if (m) return `s-${m[1]}-${m[2]}`;
+    if (/^#test\/(run|review)/.test(h)) return A && A.tq ? `q-${A.tq.id}` : 'wait';
+    if (/^#flight/.test(h)) return 'flight';
+    return A && A.S ? 'other' : 'wait';
+  };
+  const draw = (box, k) => {
+    document.body.classList.toggle('fb-top', k === 'page');
+    if (k === 'page') { box.innerHTML = ''; return; }
+    if (FBH.has(k)) box.innerHTML = `<figure class="fbpic"><img src="${FBM}${k}.webp" alt="${k.startsWith('q-') ? 'The scene this question sets up, from the 3D view' : 'This part’s opening view, from the 3D view'}"><figcaption>${k.startsWith('q-') ? 'The scene the question sets up.' : 'The view as this part opens.'} The diagram, the radio and its Transcript are in the panel, and work as usual.</figcaption></figure>`;
+    else if (k === 'flight') box.innerHTML = '<div class="fb-card fb-need"><h3>The flight needs the 3D view</h3><p>Finding the airplane you are told to follow, and seeing the signs and the runway from the seat, is the point of the flight, so it waits for 3D. Retry 3D above, or practise the same calls and clearances in Study and the Test, which work with pictures.</p><p><a class="btn primary" href="#study">Go to Study</a> <a class="btn" href="#test">Go to the Test</a></p></div>';
+    else if (k === 'wait') box.innerHTML = '<div class="fb-card"><p>Getting the airport ready…</p></div>';
+    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The airport didn’t download</h3><p>Study, the Test and the flight are all set at these airports, built from the airport files that didn’t arrive, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../#/course/airports">go back to the course</a>.</p></div>';
+    else box.innerHTML = '<div class="fb-card"><h3>Use the diagram and the transcript</h3><p>This view’s picture isn’t available. The airport diagram, the radio and its Transcript tab are in the panel, and work as usual.</p></div>';
+  };
+  const tick = () => { clearTimeout(timer); if (!isFallback()) return; timer = setTimeout(tick, 300); const k = keyNow(); if (k === key) return; key = k; const box = document.querySelector('#fb3d .fb3d-alt'); if (box) draw(box, k); };
+  initFallback({ page: 'airports', stage: $('#stage'), host: document.body, cls: 'ap-fb', what: 'the airport diagram, the transcript and a picture of each scene', alt: (b) => { key = keyNow(); draw(b, key); tick(); }, onShow: () => { document.body.classList.add('no3d'); $('#veil').hidden = true; tick(); } });
+}
+
 export async function start() {
   const stage = $('#stage');
   $('#veil').hidden = false;
   let S;
-  try { S = await createScene({ stage }); } catch (e) { $('#veil').innerHTML = `<div><b>The 3D airport could not load.</b>${esc(e.message)}</div>`; throw e; }
-  $('#veil').hidden = true;
+  trackLoads();
+  apFallback();
+  try { S = await createScene({ stage, makeRenderer }); } catch (e) { $('#veil').innerHTML = `<div><b>The 3D airport could not load.</b>${esc(e.message)}</div>`; document.body.dataset.fbdead = '1'; fail3d('model'); throw e; }
+  $('#veil').hidden = true; requestAnimationFrame(() => requestAnimationFrame(threeReady));
   const radio = createRadio(); S.radio(radio.R);
   let log = [];
 

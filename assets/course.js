@@ -60,7 +60,7 @@ window.AACourse = (() => {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
       const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Question bank') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
+      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
       const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
       const fin = s.built && (s.id === 'becoming' ? pr.done : !!placeOf(s)?.done);
       return `<li class="${open ? 'open' : 'later'}${fin ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
@@ -81,7 +81,7 @@ window.AACourse = (() => {
       case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
       // Section 7 counts as finished once its Test has a score
       case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
-      case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Question bank and a guided flight' }; }
+      case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Study, a guided flight and the question bank' }; }
       default: return null;
     }
   }
@@ -116,13 +116,13 @@ window.AACourse = (() => {
     $main.innerHTML = `${extras}<div class="home2">
       <section class="hero" aria-labelledby="hero-h">
         <p class="hero-kicker">Ground school for the FAA Private Pilot Airplane knowledge test, starting from zero</p>
-        ${resume ? nextCardHTML(ns) : `<a class="start-card" href="#/course/1" aria-describedby="start-desc">
+        ${resume ? nextCardHTML(ns) : `<div class="hero-card"><a class="start-card" href="#/course/1" aria-describedby="start-desc">
           <span class="start-tag">${pr.started ? 'Continue where you are' : 'Start here'}</span>
           <h1 id="hero-h">Becoming a private pilot</h1>
           <span class="start-desc" id="start-desc">Three questions, about 15 minutes. By the end you can say what a private pilot can do, what you’ll study here, and what you’ll learn at flight school.</span>
           <span class="start-qs">${pips.map((p, i) => `<span class="pip${pr.parts[i] ? ' on' : ''}"><i aria-hidden="true">${i + 1}</i>${esc(p)}</span>`).join('')}</span>
           <span class="btn start-btn">${label}${ARROW}</span>
-        </a>`}
+        </a>${wbPreviewHTML()}</div>`}
       </section>
       <section class="path-ahead" aria-labelledby="ahead-h">
         <div class="ahead-head"><h2 id="ahead-h">The path ahead</h2><span>11 sections, in order</span></div>
@@ -140,6 +140,103 @@ window.AACourse = (() => {
         </a>
       </div>
     </div>`;
+    wbPreviewRun($main);
+  }
+
+  // ---------- the homepage preview: "Same weight. Different balance." ----------
+  // The same 50 lb duffel moves from Baggage Area 2 to Area 1 in Section 5's own airplane. The picture is a capture of
+  // Section 5's side cutaway (assets/wb/), and every number comes from assets/wb-preview.js, which
+  // walkaround/build-wb-preview.mjs writes from Section 5's data and arithmetic. No 3D, no sound.
+  const WBP = { x0: 30, x1: 232, y0: 12, y1: 100, cg0: 43.5, cg1: 49, w0: 2250, w1: 2650 };
+  const wbX = (cg) => WBP.x0 + ((cg - WBP.cg0) / (WBP.cg1 - WBP.cg0)) * (WBP.x1 - WBP.x0);
+  const wbY = (w) => WBP.y1 - ((w - WBP.w0) / (WBP.w1 - WBP.w0)) * (WBP.y1 - WBP.y0);
+  const n1 = (v) => Math.round(v * 10) / 10;
+  const lbs = (v) => Math.round(v).toLocaleString('en-US');
+  function wbInside(P, cg, w) { const L = P.limits, f = w <= L.fwdLowW ? L.fwdLow : L.fwdLow + ((w - L.fwdLowW) * (L.fwdHigh - L.fwdLow)) / (L.maxW - L.fwdLowW); return w <= L.maxW && cg >= f - 1e-9 && cg <= L.aft + 1e-9; }
+  function wbGraphSVG(P) {
+    const L = P.limits, ax = n1(wbX(L.aft)), ty = n1(wbY(L.maxW)), y = n1(wbY(P.weight));
+    let g = `<defs><clipPath id="wbp-clip"><rect x="${WBP.x0}" y="${WBP.y0}" width="${WBP.x1 - WBP.x0}" height="${WBP.y1 - WBP.y0}"/></clipPath></defs>`;
+    g += `<rect x="${WBP.x0}" y="${WBP.y0}" width="${WBP.x1 - WBP.x0}" height="${WBP.y1 - WBP.y0}" class="wbp-plot"/>`;
+    g += `<polygon clip-path="url(#wbp-clip)" class="wbp-envfill" points="${L.envelope.map(([cg, w]) => `${n1(wbX(cg))},${n1(wbY(w))}`).join(' ')}"/>`;
+    for (let c = 44; c <= 48; c++) { const x = n1(wbX(c)); g += `<line x1="${x}" y1="${WBP.y1}" x2="${x}" y2="${WBP.y1 + 3}" class="wbp-tk"/><text x="${x}" y="${WBP.y1 + 13}" class="wbp-tt" text-anchor="middle">${c}</text>`; }
+    for (const w of [2300, 2400, 2500, 2600]) { const yy = n1(wbY(w)); g += `<line x1="${WBP.x0 - 3}" y1="${yy}" x2="${WBP.x0}" y2="${yy}" class="wbp-tk"/><text x="${WBP.x0 - 5}" y="${yy + 3.5}" class="wbp-tt" text-anchor="end">${(w / 1000).toFixed(1)}k</text>`; }
+    g += `<polyline points="${WBP.x0},${ty} ${ax},${ty} ${ax},${WBP.y1}" class="wbp-lim"/>`;
+    g += `<text x="${WBP.x0 + 4}" y="${ty - 4}" class="wbp-lt">Max ${lbs(L.maxW)} lb</text>`;
+    g += `<text x="${ax - 4}" y="${WBP.y1 - 5}" class="wbp-lt" text-anchor="end">Aft limit ${L.aft} in</text>`;
+    g += `<line x1="${WBP.x0}" y1="${y}" x2="${WBP.x1}" y2="${y}" class="wbp-wline"/>`;
+    // the faint marker left at the original point, and the point itself (moved by wbPreviewRun)
+    const bx = n1(wbX(P.before.cg)), axx = n1(wbX(P.after.cg));
+    // labels: "Outside limit" above, on the outside of the aft limit line; "Inside limit" below, on the inside
+    g += `<g class="wbp-was"><circle cx="${bx}" cy="${y}" r="4.6"/><text x="${ax + 4}" y="${y - 9}" class="wbp-pl">Outside limit</text></g>`;
+    g += `<text x="${ax - 4}" y="${y + 17}" class="wbp-pl wbp-inl" text-anchor="end">Inside limit</text>`;
+    g += `<g class="wbp-pt" transform="translate(${bx} ${y})"><path class="wbp-out" d="M0 -6 L6 0 L0 6 L-6 0 Z"/><circle class="wbp-in" r="5.2"/><text class="wbp-pl wbp-outl" x="${n1(ax + 4 - bx)}" y="-9">Outside limit</text></g>`;
+    g += `<text x="${(WBP.x0 + WBP.x1) / 2}" y="${WBP.y1 + 26}" class="wbp-tt" text-anchor="middle">CG, inches aft of datum</text>`;
+    return `<svg class="wbp-env" viewBox="0 0 240 130" aria-hidden="true">${g}</svg>`;
+  }
+  function wbPreviewHTML() {
+    const P = window.WB_PREVIEW; if (!P) return '';
+    const I = P.pic, d = I.duffel, k = I.backpack, pc = (v, of) => `${n1((v / of) * 100)}%`;
+    const at = (x, y) => `left:${pc(x, I.w)};top:${pc(y, I.h)}`;
+    const lb1 = 30, lb2 = P.bag.lb; // Area 1 holds the 30 lb backpack; the duffel starts in Area 2
+    const arrowL = d.b1[0] + d.w / 2, arrowR = d.b2[0] + d.w / 2;
+    const zx = Math.max(0, Math.round(Math.min(I.st95[0], d.b1[0]) - 300)); // on a phone the picture starts at the rear seats, so the bags are bigger and the arrow fits under them
+    const sum = `Same weight, different balance: the 50 lb duffel moves from Baggage Area 2 (arm ${P.bag.armFrom} in) to Baggage Area 1 (arm ${P.bag.armTo} in). Takeoff weight stays ${lbs(P.weight)} lb. The center of gravity moves from ${P.before.cgText} in, outside the ${P.limits.aft} in aft limit, to ${P.after.cgText} in, inside it.`;
+    return `<figure class="wbp" id="wbp" data-phase="start" aria-labelledby="wbp-h">
+          <div class="wbp-head"><h2 id="wbp-h">Same weight. Different balance.</h2><span>From Section 5</span></div>
+          <p class="wbp-sr">${esc(sum)}</p>
+          <div class="wbp-pic" aria-hidden="true" style="--ar-d:${n1(I.w / I.h * 1000) / 1000};--ar-m:${n1((I.w - zx) / I.h * 100) / 100};--zw-m:${n1(I.w / (I.w - zx) * 1000) / 1000};--zx-m:${n1(zx / (I.w - zx) * 1000) / 1000}"><div class="wbp-layer">
+            <img class="wbp-bg" src="${I.files.side}" width="${I.w}" height="${I.h}" alt="" decoding="async">
+            <img class="wbp-bag wbp-ghost" src="${I.files.duffel}" alt="" width="${d.w}" height="${d.h}" style="${at(...d.b2)};width:${pc(d.w, I.w)}">
+            <span class="wbp-bag wbp-duffel" style="${at(...d.b2)};width:${pc(d.w, I.w)};--dx:${n1(((d.b1[0] - d.b2[0]) / d.w) * 100)}%;--dy:${n1(((d.b1[1] - d.b2[1]) / d.h) * 100)}%"><img src="${I.files.duffel}" alt="" width="${d.w}" height="${d.h}"><span class="wbp-tag">${P.bag.lb} lb duffel</span></span>
+            <img class="wbp-bag wbp-pack" src="${I.files.backpack}" alt="" width="${k.w}" height="${k.h}" style="${at(...k.at)};width:${pc(k.w, I.w)}">
+            <span class="wbp-area wbp-a1" style="${at(...I.area1)}">Area 1 <b data-a="1">${lb1} lb</b></span>
+            <span class="wbp-area wbp-a2" style="${at(...I.area2)}">Area 2 <b data-a="2">${lb2} lb</b></span>
+            <span class="wbp-arrow" style="left:${pc(arrowL, I.w)};width:${pc(arrowR - arrowL, I.w)};top:calc(${pc(d.b1[1] + d.h, I.h)} + var(--agap))">${P.bag.dist} in forward</span>
+          </div></div>
+          <div class="wbp-data" aria-hidden="true">
+            <div class="wbp-num wbp-w"><small>Takeoff weight</small><b>${lbs(P.weight)} lb</b><i>Same before and after</i></div>
+            <div class="wbp-num wbp-cg"><small>Center of gravity</small><b><span class="wbp-was-cg">${P.before.cgText} in → </span><span class="wbp-cgv">${P.before.cgText}</span> in</b><em class="wbp-chip">Outside limit</em></div>
+            <div class="wbp-graph"><small>CG envelope, close-up</small>${wbGraphSVG(P)}</div>
+          </div>
+          <figcaption class="wbp-foot"><span class="wbp-say" aria-hidden="true"></span><span class="wbp-acts"><button type="button" class="wbp-replay" disabled>Play again</button><a class="wbp-try" href="performance/#try">Try the loading exercise${ARROW}</a></span></figcaption>
+        </figure>`;
+  }
+  function wbPreviewRun(root) {
+    const P = window.WB_PREVIEW, fig = root.querySelector('#wbp'); if (!P || !fig) return;
+    const $ = (s) => fig.querySelector(s), bag = $('.wbp-duffel'), cgv = $('.wbp-cgv'), chip = $('.wbp-chip'), pt = $('.wbp-pt'), say = $('.wbp-say'), replay = $('.wbp-replay');
+    const y = n1(wbY(P.weight)), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SAY = {
+      start: `The ${P.bag.lb} lb duffel rides in Baggage Area 2. The CG is ${P.before.out ? P.before.out.by.toFixed(2) : '0'} in aft of the ${P.limits.aft} in limit.`,
+      move: `The same duffel moves ${P.bag.dist} in forward, to Baggage Area 1…`,
+      done: `Still ${lbs(P.weight)} lb, but the CG moved ${P.bag.shift.toFixed(2)} in forward: inside the limit.`,
+      still: `Before: Area 2, CG ${P.before.cgText} in, outside the limit. After: Area 1, CG ${P.after.cgText} in, inside it. ${lbs(P.weight)} lb both times.`,
+    };
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    function set(k) {
+      bag.style.transform = `translate(calc(var(--dx) * ${k}), calc(var(--dy) * ${k}))`;
+      const cg = P.before.cg + (P.after.cg - P.before.cg) * k, inside = wbInside(P, cg, P.weight);
+      cgv.textContent = cg.toFixed(2);
+      pt.setAttribute('transform', `translate(${n1(wbX(cg))} ${y})`);
+      fig.dataset.inside = String(inside); chip.textContent = inside ? 'Inside limit' : 'Outside limit';
+      const moved = k >= 1; fig.querySelector('[data-a="1"]').textContent = `${30 + (moved ? P.bag.lb : 0)} lb`; fig.querySelector('[data-a="2"]').textContent = `${moved ? 0 : P.bag.lb} lb`;
+    }
+    const phase = (p) => { fig.dataset.phase = p; say.textContent = SAY[p]; replay.disabled = p !== 'done'; };
+    let raf = 0, t0 = 0, timer = 0;
+    function play() {
+      cancelAnimationFrame(raf); clearTimeout(timer); set(0); phase('start');
+      timer = setTimeout(() => {
+        phase('move'); t0 = performance.now();
+        const step = (now) => { if (!fig.isConnected) return; const k = Math.min(1, (now - t0) / 2200); set(ease(k)); if (k < 1) raf = requestAnimationFrame(step); else phase('done'); };
+        raf = requestAnimationFrame(step);
+      }, 2300);
+    }
+    if (reduce) { fig.classList.add('wbp-still'); set(1); phase('still'); return; }
+    set(0); phase('start');
+    replay.addEventListener('click', () => { play(); });
+    const go = () => { if (fig.dataset.played) return; fig.dataset.played = '1'; play(); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: 0.55 }); io.observe($('.wbp-pic')); }
+    else setTimeout(go, 800);
+    window.__wbp = { play, set, P };
   }
 
   // ---------- SECTION 10: Pilot judgment and risk (flight/ and cockpit/) ----------

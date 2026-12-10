@@ -31,7 +31,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     ok(rows.length === 11 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 11 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
     ok(rows[1].s === 'Best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
     ok(rows[9].s === '3 answered', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
-    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,10', `open sections are 1, 2, 3, 4 and 10 (${rows.filter((r) => r.open).map((r) => r.n)})`);
+    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,10', `open sections are 1 to 7 and 10 (${rows.filter((r) => r.open).map((r) => r.n)})`);
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('#start-flight-aero');
     ok(/Section 3/.test(await p.textContent('.crumbs')), 'Section 3 page is How Airplanes Fly');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/2' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');
@@ -117,7 +117,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
 
   // ---------- 3. Test: hidden evidence, a missed concept returns in a new form, results lead back to practice ----------
   await p.evaluate(() => __aero.ui.startTest());
-  const ids = [], concepts = []; let followCheck = null, hiddenOK = 0, hiddenBad = [], revealOK = 0;
+  const ids = [], concepts = []; let followCheck = null, hiddenOK = 0, hiddenBad = [], revealOK = 0, withReveal = 0;
   for (let k = 0; k < 30; k++) {
     const s = await st(); if (s.mode !== 'test') break;
     await settle();
@@ -129,6 +129,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     const pick = wrong ? (s.answer === 0 ? 1 : 0) : s.answer;
     await p.click(`[data-choice="${pick}"]`);      // one tap answers: there is no separate Check button any more
     const after = await p.evaluate(() => ({ things: __aero.things.size, vort: !!__aero.vtx.cfg, inset: document.querySelector('#inset').hidden ? '' : document.querySelector('#inset').innerHTML, labels: [...__aero.labels.keys()].length, gauges: document.querySelector('#gauges').textContent, mark: __aero.cmp ? __aero.cmp.mark : null, hasReveal: !!__aero.ui.test.q.reveal || /revealed/.test(String(__aero.ui.test.q.inset)) || /revealed/.test(String(__aero.ui.test.q.gauges)) }));
+    if (after.hasReveal) withReveal++;
     if (after.hasReveal && (after.things > before.things || after.vort !== before.vort || after.inset !== before.inset || after.labels > before.labels || after.gauges !== before.gauges || after.mark !== before.mark)) revealOK++;
     else if (after.hasReveal) await p.waitForTimeout(1500).then(async () => { const g = await p.evaluate(() => document.querySelector('#gauges').textContent + document.querySelector('#inset').innerHTML); if (g !== before.gauges + before.inset) revealOK++; else hiddenBad.push(s.q + ' (no visible reveal)'); });
     if (wrong) {
@@ -141,7 +142,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   ok(new Set(ids).size === ids.length, `no question repeats within a test (${ids.length} questions: ${ids.join(' ')})`);
   ok(followCheck && followCheck.later.length === 1 && ids.includes(followCheck.later[0]) && followCheck.later[0] !== ids[0], `the missed concept (${followCheck && followCheck.c}) came back as a different question (${followCheck && followCheck.later})`);
   ok(hiddenBad.length === 0, `before each answer nothing was marked or revealed (${hiddenOK} questions)${hiddenBad.length ? ': ' + hiddenBad.join(', ') : ''}`);
-  ok(revealOK >= ids.length - 6, `after answering, the evidence appeared on the airplane, card or instruments in ${revealOK} of ${ids.length} questions (the rest are written questions with no picture to reveal)`);
+  ok(withReveal >= 3 && revealOK === withReveal, `after answering, the evidence appeared on the airplane, card or instruments in ${revealOK} of the ${withReveal} questions that have a picture to reveal (${ids.length - withReveal} of ${ids.length} were written questions)`);
   const kinds = await p.evaluate(() => __aero.ui.test.results.map((r) => r.id));
   ok((await st()).mode === 'results', 'the test ends on a results page');
   await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'aero-results.png') });

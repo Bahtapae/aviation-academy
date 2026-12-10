@@ -8,6 +8,8 @@ import { marksFor } from './marks.js';
 import { pane, TABS, badge, sayCell } from './panes.js';
 import { LESSONS } from './lessons.js';
 import { BANK, TOPICS } from './bank.js';
+import { initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
+import FBP from './fb-pics.json';
 
 const KEY = 'aviation-academy-weather-v1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -111,7 +113,9 @@ export function createUI() {
     V.sc = sc; if (!sc) { veil(true, msg || '<b>No picture yet</b>Work from the report, as you would on the day. The view appears with the answer.'); return; } veil(false);
     const wx = sc.from ? wxOf(rep(sc.from)) : sc.fromTaf ? wxOfGroup(rep(sc.fromTaf[0]).groups[sc.fromTaf[1]], rep(sc.fromTaf[0]).groups[sc.fromTaf[1]].from) : {}; Object.assign(wx, sc.wx || {});
     const all = sc.all || sc.views || ['seat']; V.viewSet = all.map((id) => ({ ids: [id] })); if ((sc.views || []).length === 2 || sc.both) V.viewSet.push({ ids: sc.both || sc.views, label: 'Both' });
-    await S.show({ place: sc.place || 'airport', views: sc.views || ['seat'], wx, p: { ...(sc.p || {}) }, marks: marksFor(sc.mk) }); if (V.sc !== sc) return;
+    // a place whose models didn't download: the question goes on, with the picture of that view in place of the 3D
+    try { await S.show({ place: sc.place || 'airport', views: sc.views || ['seat'], wx, p: { ...(sc.p || {}) }, marks: marksFor(sc.mk) }); } catch (e) { console.warn(e); fail3d('model'); }
+    if (V.sc !== sc) return;
     for (const v of V.viewSet) v.label = v.label || S.viewName(v.ids[0]); drawViews();
   }
   // change part of the scene in place (a tapped group, a slider)
@@ -283,7 +287,35 @@ export function createUI() {
   const ready = (async () => {
     S = await createScene({ stage: $stage, over: $over });
     const h = location.hash; if (/^#study\/(\w+)\/(\d+)/.test(h)) { const m = /^#study\/(\w+)\/(\d+)/.exec(h); await goStudy(m[1], +m[2]); } else if (h === '#study') drawList(); else if (h === '#test') { if (save.run) { run = save.run; await drawQ(); } else await startTest(); } else if (h === '#result' && save.lastResult) drawResult(); else drawStart();
-    $('#loading').classList.add('gone');
-  })().catch((e) => { $('#loading').firstElementChild.textContent = 'This page could not load its 3D scenes. ' + e.message; throw e; });
+    $('#loading').classList.add('gone'); requestAnimationFrame(() => requestAnimationFrame(threeReady)); fbTick();
+  })().catch((e) => { $('#loading').firstElementChild.textContent = 'This page could not load its 3D scenes. ' + e.message; fbDead = true; fail3d('model'); fbTick(); throw e; });
+
+  // ---------------------------------------------------------------- without 3D
+  // The reports, the figures (timeline, map, terrain, winds) and every question keep working; the 3D area shows a picture
+  // of the same view (models/fb/wx, capture-wx-fb.cjs): each Study step as it opens, and a Test question's scene as it is
+  // asked and with its answer. A question that shows no picture until it is answered keeps its "No picture yet" cover.
+  const FBH = new Set(FBP.have || []), FBM = (window.__AA_MODELS || '../walkaround/models/') + 'fb/wx/';
+  let fbKey = null, fbT = 0, fbDead = false;
+  function fbPicKey() {
+    if (fbDead) return 'dead';
+    if (!S) return 'wait';
+    if (mode === 'study') return `s-${cur.li}-${cur.si}`;
+    if (mode === 'test' && V.q) return `q-${V.q.id}-${V.locked ? 'b' : 'a'}`;
+    return mode;
+  }
+  function fbTick() {
+    if (!isFallback()) return; clearTimeout(fbT); fbT = setTimeout(fbTick, 300);
+    const k = fbPicKey(); if (k === fbKey) return; fbKey = k;
+    const box = document.querySelector('#fb3d .fb3d-alt'); if (box) fbDraw(box, k);
+  }
+  function fbDraw(box, k) {
+    if (FBH.has(k)) box.innerHTML = `<figure class="fbpic"><img src="${FBM}${k}.webp" alt="${k.startsWith('q-') ? (k.endsWith('-b') ? 'The weather in this question, shown with the answer' : 'The weather in this question') : 'The weather in this step, as the 3D view shows it'}"><figcaption>${k.startsWith('q-') ? (k.endsWith('-b') ? 'The scene that goes with the answer.' : 'The scene in the question.') : 'The step as it opens. The reports and figures below and beside it are live: select in them as usual.'}</figcaption></figure>`;
+    else if (k === 'wait') box.innerHTML = '<div class="fb-card"><p>Getting the reports and lessons ready…</p></div>';
+    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The weather data didn’t download</h3><p>The lessons and the Test are built on this page’s weather scenes and their data, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../#/course/weather">go back to the course</a>.</p></div>';
+    else if (k.startsWith('s-')) box.innerHTML = '<div class="fb-card"><h3>Work from the reports</h3><p>This step’s picture isn’t available without 3D. Its reports and figures are live: select in them as usual.</p></div>';
+    else if (k.startsWith('q-')) box.innerHTML = '<div class="fb-card"><h3>Answer from the question and the report</h3><p>Everything you need is in the question and the report below.</p></div>';
+    else box.innerHTML = '<div class="fb-card"><h3>Lessons and the Test still work</h3><p>The reports, the timeline, the map, the terrain and winds figures and every question work as usual. Where the 3D view would show the weather from the seat or from the side, a picture of that view is shown.</p></div>';
+  }
+  initFallback({ page: 'weather', stage: $stage, loading: $('#loading'), host: document.body, cls: 'wx-fb', what: 'the reports and charts, with a picture of each view', alt: (b) => { fbKey = fbPicKey(); fbDraw(b, fbKey); fbTick(); }, onShow: () => { document.body.classList.add('no3d'); fbTick(); } });
   return { ready, get S() { return S; }, V, LESSONS, BANK, TOPICS, goStudy, drawList, drawStart, startTest, submit, pick, optsOf, labelOf, isOk, tokensOf, state: () => ({ mode, li: cur.li, si: cur.si, stepOk, run, save, ctl: ctlState }), stepsTotal: STEPS_TOTAL };
 }

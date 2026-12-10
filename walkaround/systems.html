@@ -415,6 +415,18 @@ body.book-open #panel{visibility:hidden}
   body.study #title{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
   body.study #title h1,body.qm #title h1{font-size:15px}
 }
+/* no 3D in this browser: a picture of the lesson's view where the airplane would be (src/fallback3d.js, fbAlt in main.js) */
+#fb3d.sys-fb{position:fixed;z-index:2;inset:auto;background:transparent;padding:0;gap:6px;overflow:hidden}
+#fb3d.sys-fb[style=""]{inset:70px 16px 16px 16px;background:#EEF3EF;padding:14px;overflow:auto}
+body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
+.fb3d-on #labels,.fb3d-on #pip{display:none!important}
+.sys-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+.sys-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:10px}
+.sys-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;align-self:flex-start}
+.sys-fb .fbw-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sys-fb .fbw-tabs button{font:inherit;font-size:13px;font-weight:700;min-height:34px;padding:5px 10px;border-radius:8px;border:1px solid #CFD9D2;background:#fff;color:#18232B;cursor:pointer}
+.sys-fb .fbw-tabs button[aria-pressed=true]{background:#18232B;color:#fff}
+.sys-fb .fbdg svg{width:100%;max-width:760px;height:auto;background:#fff;border-radius:8px}
 </style>
 <div id="stage" aria-label="The Cessna 172S parked on the ramp"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>

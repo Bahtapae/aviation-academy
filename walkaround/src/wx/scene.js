@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { loadPlane2 } from '../plane2.js';
 import { SM, FT } from './codes.js';
+import { makeRenderer, trackLoads } from '../fallback3d.js';
 
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const B = (e, n, z = 0) => new THREE.Vector3(e, z, -n);
@@ -56,7 +57,9 @@ function cloudMat(tint = 1) {
 }
 
 export async function createScene({ stage, over }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  // the real renderer, or (no WebGL here) a stand-in that draws nothing while the page shows pictures (ui.js, fbAlt)
+  trackLoads();
+  const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false; renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   stage.appendChild(renderer.domElement);

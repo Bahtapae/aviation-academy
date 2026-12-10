@@ -13,6 +13,9 @@ import { buildWorld, envSky, FIELD_FT, wrap } from '../aero/world.js';
 import { clamp, lerp } from '../util.js';
 import { createSys } from './sys.js';
 import { createUI } from './ui.js';
+import { DIAGRAMS, diagramSVG } from './diagrams.js';
+import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
+import FBP from './fb-pics.json';
 
 const $ = (s) => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -21,7 +24,10 @@ const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- renderer and the two scenes (kilometres of world, then metres of airplane) ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+trackLoads();
+// the real renderer, or (no WebGL here) a stand-in that draws nothing: the lessons, the schematic card and the handbook
+// still run, and a picture of each lesson moment (models/fb/systems, capture-sys-fb.cjs) takes the airplane's place
+const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
@@ -491,6 +497,7 @@ function frame() {
   drawLabels();
   drawPip(dt);
   ui?.frame(dt, t);
+  if (isFallback()) fbFrame();
   frames++;
 }
 function resize() { renderer.setSize(innerWidth, innerHeight, false); }
@@ -509,8 +516,50 @@ loadPlane2({ base: MODELS, keep: KEEP }).then((m) => {
   ui = createUI(A, sys);
   setView('hero', { instant: true });
   renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
-  requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); });
-}).catch((e) => { console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.'; });
+  requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); requestAnimationFrame(threeReady); });
+}).catch((e) => { console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.'; fail3d('model'); });
+
+// ---------- without 3D: a picture of the lesson's view where the airplane would be ----------
+// The lessons, the schematic card and the handbook keep working (the systems model runs without drawing). The pictures
+// are this page's own screen (capture-sys-fb.cjs): each lesson moment as it opens, and each "point to the part" Test
+// question with its lettered parts, before and after the answer. If the airplane itself could not load, the lessons
+// can't run (they work its switches and gauges): the page then offers the schematic cards to read on their own.
+const FBH = new Set(FBP.have || []);
+let fbKey = null, fbDg = 'elec';
+function fbPicKey() {
+  if (!ui) return 'noplane';
+  const s = ui.state();
+  if (s.mode === 'study' && s.lesson != null) return `m-${s.lesson}-${s.mi}`;
+  if (s.mode === 'test' && s.q) return FBH.has(`q-${s.q}-a`) ? `q-${s.q}-${s.checked ? 'b' : 'a'}` : 'q';
+  return s.mode || 'start';
+}
+function fbFrame() {
+  const el = document.getElementById('fb3d'); if (!el) return;
+  if (ui) { const phone = innerWidth <= 760, f = free, pad = phone ? 6 : 10; el.style.cssText = `top:${Math.max(0, f.y) + 2}px;left:${Math.max(0, f.x) + pad}px;width:${Math.max(220, f.w - 2 * pad)}px;height:${Math.max(160, f.h - 4)}px`; }
+  else el.style.cssText = '';
+  const k = fbPicKey(); if (k === fbKey) return; fbKey = k;
+  const alt = el.querySelector('.fb3d-alt'); if (alt) drawFb(alt);
+}
+function drawFb(box) {
+  const k = fbKey || fbPicKey();
+  el3(box, k);
+}
+function el3(box, k) {
+  if (k === 'noplane') {
+    // the airplane never loaded: the schematic cards on their own
+    box.innerHTML = `<div class="fb-card"><h3>The schematic cards</h3><p>The lessons need the airplane to work its switches and gauges, so they wait for 3D. Each system's schematic card shows how its parts connect.</p>
+      <div class="fbw-tabs" role="group" aria-label="Systems">${Object.entries(DIAGRAMS).map(([id, d]) => `<button type="button" data-fbdg="${id}" aria-pressed="${id === fbDg}">${d.title}</button>`).join('')}</div>
+      <div class="fbdg">${diagramSVG(fbDg)}</div><p class="fbcap">Simplified teaching diagrams, as in the lessons. Retry 3D above to start the lessons.</p></div>`;
+    return;
+  }
+  if (FBH.has(k)) {
+    const q = k.startsWith('q-'), after = k.endsWith('-b');
+    box.innerHTML = `<figure class="fbpic"><img src="${MODELS}fb/systems/${k}.webp" alt="${q ? (after ? 'The airplane with the right part named' : 'The airplane with the parts to choose from lettered') : 'This lesson’s view of the airplane'}"><figcaption>${q ? (after ? 'After the answer: each lettered part named.' : 'Choose the letter of the part in the panel.') : 'The view this lesson opens on. Work the controls in the panel; the schematic card and the readings in the panel show what changes.'}</figcaption></figure>`;
+  } else if (k === 'q') box.innerHTML = '<div class="fb-card"><h3>Answer from the question and the card</h3><p>The conditions are in the question; the schematic card and the handbook are open to you as usual.</p></div>';
+  else box.innerHTML = '<div class="fb-card"><h3>The lessons and the Test still work</h3><p>Each lesson moment shows a picture of the airplane from the view it opens on. The schematic card and the handbook beside it are the live ones: they change as you work the controls in the panel.</p></div>';
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('#fb3d [data-fbdg]'); if (b) { fbDg = b.dataset.fbdg; const alt = document.querySelector('#fb3d .fb3d-alt'); if (alt) el3(alt, 'noplane'); } });
+initFallback({ page: 'systems', stage: $('#stage'), loading: $('#loading'), host: document.body, cls: 'sys-fb', what: 'the schematic card, the handbook and a picture of each view', alt: (b) => { fbKey = fbPicKey(); drawFb(b); }, onShow: () => document.body.classList.add('no3d') });
 
 // ---------- for the automated checks ----------
 window.__sys = { A, sim, cam, VIEWS, PLACES, world, outside, inside, get time() { return t; }, get ui() { return ui; }, get sys() { return sys; }, get np() { return np; },

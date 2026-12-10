@@ -11,7 +11,7 @@ tpl = swap(tpl, '<title>Cessna 172S Walkaround</title>', '<title>Guided flight: 
 tpl = swap(tpl, '</style>', fs.readFileSync('flight.css', 'utf8') + fs.readFileSync('judgment.css', 'utf8') + '</style>');
 tpl = swap(tpl, 'family=B612:wght@400;700&display=swap', 'family=B612:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
 tpl = swap(tpl, '<div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>',
-  `<div id="title" class="placard"><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../#/course/2">Back to the course</a></p>
+  `<div id="title" class="placard"><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../#/course/10">Back to the course</a></p>
 <ol id="fsteps" aria-label="Phases of the flight"><li data-phase="preflight">Preflight</li><li data-phase="taxi">Taxi</li><li data-phase="takeoff">Takeoff</li><li data-phase="enroute">In flight</li><li data-phase="approach">Approach</li><li data-phase="landing">Landing</li></ol>
 <button type="button" id="fmenu">Study or restart</button></div>`);
 tpl = swap(tpl, '<div id="fade"></div>', `<div id="fbrief" class="placard" role="status"><b id="fphase"></b><span id="fcaption"></span></div>
@@ -50,7 +50,7 @@ const START = `<div id="jstart" role="dialog" aria-modal="true" aria-labelledby=
 <section class="jway" aria-labelledby="jw-fly">${ART_FLY}<h2 id="jw-fly">Guided flight</h2><p>One flight in the Cessna 172. The airplane flies itself; you read the briefing and make the pilot’s decisions.</p>
 <div class="jacts"><button type="button" class="jbtn primary" id="jgo-fly">Start Guided Flight</button><button type="button" class="jbtn" id="jrestart" hidden>Restart the flight</button><small id="jfly-note" hidden></small></div></section>
 </div>
-<p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/2">Back to the course</a></p>
+<p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/10">Back to the course</a></p>
 </div></div>
 <div id="jstudy" hidden></div>`;
 tpl = swap(tpl, '<div id="loading">', START + '\n<div id="loading">');

@@ -439,6 +439,66 @@ button.lbl.on{background:var(--blue);color:#fff}
   .ptab td button{min-height:30px;padding:0 3px}
   .ptab{font-size:12.5px}
 }
+/* the guided first view (#try): one instruction, the readouts, two station buttons, the graph */
+#panel.trying h2{font-size:21px;margin-bottom:10px}
+.tryread{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(24,35,43,.14);border-radius:10px;overflow:hidden;margin:4px 0 10px}
+.tryread>div{background:#fff;padding:8px 11px;display:flex;flex-direction:column;gap:2px}
+.tryread small{font-size:11.5px;color:var(--muted);font-weight:700}
+.tryread b{font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+.chip{align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:3px}
+.chip.out{background:#FBE8E6;color:#B3261E;border:1px solid #E9B7B2}
+.chip.in{background:#E3F3EA;color:#1F7A47;border:1px solid #A9D7BC}
+.trybtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trybtns button{display:grid;gap:2px;text-align:left;min-height:56px;font-size:14px}
+.trybtns button small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.trybtns button[aria-pressed=true]{background:rgba(168,35,110,.1);border-color:var(--mag);box-shadow:inset 0 0 0 1px var(--mag)}
+#panel .tryhint{font-size:12.5px;color:var(--muted);margin:6px 0 4px}
+.trygraph{background:#fff;border-radius:10px;padding:6px 6px 0;margin-top:6px}
+.trygraph .pnote{display:none}
+.trygraph svg{max-height:250px}
+#panel .trysay{background:#E3F3EA;border-left:4px solid #1F7A47;border-radius:8px;padding:8px 11px;margin-top:10px;font-size:14px}
+#start .ws.try{margin-top:6px;background:rgba(168,35,110,.08);border-color:rgba(168,35,110,.45)}
+.carry{background:#FFF8E1;border:1px solid #E8D28A;border-radius:10px;padding:8px 11px;margin-top:10px}
+#panel .carry p{margin:0 0 6px;font-size:13.5px}
+/* no 3D: the note and the 2D picture take the 3D's place; the worksheet and graph get the room that is left */
+.fb3d-on #labels,.fb3d-on #views{display:none!important}
+#fb3d.wb-fb{position:fixed;left:max(14px,env(safe-area-inset-left,0px));right:calc(var(--pw) + 28px);top:calc(78px + env(safe-area-inset-top,0px));bottom:auto;max-height:calc(100vh - 100px);background:none;padding:0;z-index:4}
+.fb3d-on #dock{height:auto;top:calc(90px + var(--fbh,80px))}
+.fb3d-on #stage{background:#DDE6EC}
+.fbside{background:#fff;border-radius:10px;padding:8px;border:1px solid rgba(24,35,43,.12)}
+.fbpic{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#C9D7DF}
+.fbpic>img:first-child{display:block;width:100%;height:100%}
+.fbbag{position:absolute;height:auto;pointer-events:none}
+.fbarea,.fbspot{position:absolute;transform:translate(-50%,-100%);min-height:34px;padding:4px 10px;font-size:13px;color:#fff;border:2px solid #fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);white-space:nowrap}
+.fbarea.b1{background:#0E7F59}.fbarea.b2{background:#B0520A}
+span.fbarea{min-height:0;padding:2px 8px;font-weight:700}
+.fbarea.on,.fbspot.on{outline:3px solid #F2A900;outline-offset:1px}
+.fbarea.right,.fbspot.right{outline:3px solid #1F7A47}.fbarea.wrong,.fbspot.wrong{outline:3px solid #B3261E}
+.fbspot{transform:translate(-50%,-50%);background:#18232B;min-width:36px;min-height:36px;padding:0;border-radius:50%;font-size:14px}
+.fbst{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:700;color:#18232B;background:rgba(255,255,255,.85);border-radius:4px;padding:0 4px}
+.fbst.b{color:#B0520A}
+.fbside figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+@media (max-width:760px){
+  #fb3d.wb-fb{left:8px;right:8px;top:calc(44px + env(safe-area-inset-top,0px));max-height:calc(38vh - 50px)}
+  .fb3d-on #dock{top:auto}
+  .fbarea{font-size:11px;min-height:28px;padding:2px 6px}
+  .fbarea .lg{display:none}
+  .fbarea.b1{transform:translate(-75%,-100%)}.fbarea.b2{transform:translate(-20%,-100%)}
+  #fb3d.wb-fb .fb3d-bar{padding:6px 8px;gap:8px;flex-wrap:nowrap}
+  #fb3d.wb-fb .fb3d-bar p{font-size:12.5px;line-height:1.3}
+  #fb3d.wb-fb .fb3d-bar svg{display:none}
+  #fb3d.wb-fb .fb3d-retry{padding:6px 10px;min-height:36px;font-size:12.5px;white-space:nowrap}
+  .fbside{padding:4px}.fbside figcaption{display:none}
+  .trygraph svg{max-height:150px}
+  body.trymode #panel{top:30vh}
+  body.trymode #fb3d.wb-fb{max-height:calc(30vh - 48px)}
+  #panel.trying h2{font-size:18px;margin-bottom:6px}
+  .trybtns button{min-height:44px}
+  .trybtns button small{display:none}
+  #panel .trysay{font-size:13px;padding:6px 9px;margin-top:8px}
+  .tryread b{font-size:17px}
+  .tryread b{font-size:18px}
+}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 </style>
 <div id="stage" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>

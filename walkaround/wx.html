@@ -177,6 +177,12 @@ table.ap td.g{color:var(--ok);font-weight:700}table.ap td.b{color:var(--no);font
   .raw{gap:4px 5px}.tk{padding:5px 4px}.raw .ln{gap:4px 5px;padding:1px 3px}
   #start .go{grid-template-columns:1fr}
 }
+/* no 3D in this browser: a picture of the same view where the 3D was (src/fallback3d.js; ui.js) */
+#fb3d.wx-fb{position:fixed;left:0;top:0;right:calc(var(--pw) + 28px);bottom:calc(var(--dh) + 26px);inset-inline-start:0;z-index:2;padding:calc(var(--th,64px) + 12px) 12px 10px;background:#DCE5EA;gap:6px;overflow:hidden}
+.fb3d-on #over{display:none!important}
+.wx-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+.wx-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:8px}
+.wx-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;align-self:flex-start}
 </style>
 <div id="stage" aria-label="The view from the Cessna 172S and the atmosphere beside it"></div>
 <div id="over"><div id="vlabs"></div><div id="illus" hidden></div></div>

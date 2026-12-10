@@ -140,6 +140,31 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
   body.panel-open #bar{display:none}
 }
 @media (prefers-reduced-motion:reduce){#loading{transition:none}}
+/* no 3D in this browser: pictures of the same airplane where the 3D view was (src/fallback3d.js, fbAlt in main.js) */
+#fb3d.walk-fb{position:fixed;inset:auto;z-index:4;border-radius:12px;background:rgba(238,243,239,.97);box-shadow:0 8px 24px -14px rgba(10,25,40,.5)}
+body.no3d{background:linear-gradient(#A9CBE6,#DCE7EC 60%,#C9CEC6)}
+.fb3d-on #bar,.fb3d-on #hint,.fb3d-on #getin,.fb3d-on #tip,.fb3d-on #pip,.fb3d-on #quality,.fb3d-on #panel .pact,.fb3d-on #panel .locmap,.fb3d-on #panel .demo,.fb3d-on #panel .qhint{display:none!important}
+.fbw-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fbw-tabs button{font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:6px 11px;border-radius:8px;border:1px solid #CFD9D2;background:#fff;color:#18232B;cursor:pointer;box-shadow:none;backdrop-filter:none}
+.fbw-tabs button[aria-pressed=true]{background:#18232B;color:#fff;border-color:#18232B}
+.fbw-fig,.fbb figure{margin:0}
+.fbw-pic{position:relative;width:var(--fbpw,100%);max-width:100%;aspect-ratio:1280/800}
+.fbw-pic img,.fbb img{display:block;width:100%;height:auto;border-radius:8px}
+.fbb img{width:var(--fbpw,100%);max-width:100%}
+.fbpin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:#A8236E;color:#fff;font:700 12px/1 B612,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.45);backdrop-filter:none;display:grid;place-items:center}
+.fbpin i{font-style:normal}
+.fbpin span{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(255,255,255,.95);color:#18232B;font-size:12.5px;font-weight:700;padding:3px 7px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.fbpin[data-side=r] span{left:20px}.fbpin[data-side=l] span{right:20px}.fbpin[data-side=""] span{display:none;left:20px}
+.fbpin:hover span,.fbpin:focus-visible span{display:block;z-index:2}
+.fbpin[aria-pressed=true]{background:#18232B;outline:3px solid #FFB21E}
+.fbpin:focus-visible{outline:3px solid #1D5FA8;outline-offset:2px}
+.narrow .fbpin span{display:none}.narrow .fbpin{width:22px;height:22px;font-size:11px}
+.fbw-body{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.fbw-fig{flex:0 1 auto;max-width:100%}
+.fbw-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px;flex:1 1 200px;min-width:200px}
+.fbw-key button{font:inherit;font-size:13px;text-align:left;width:100%;min-height:34px;padding:5px 8px;border-radius:7px;border:1px solid #DDE5DF;background:#fff;color:#18232B;cursor:pointer;display:flex;gap:7px;align-items:center;box-shadow:none;backdrop-filter:none}
+.fbw-key i{font-style:normal;font-weight:700;color:#A8236E;min-width:1.4em}
+.fbw-key button[aria-pressed=true]{border-color:#A8236E;background:#FBEFF5}
+@media (max-width:760px){.fbw-tabs button{font-size:12px;min-height:34px;padding:5px 8px}.fbw-key{grid-template-columns:1fr 1fr}}
 </style>
 <div id="stage" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S Skyhawk</h1><p>Click any part to learn about it, or climb in.</p></div>

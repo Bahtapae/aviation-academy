@@ -6,7 +6,9 @@
 // Stage 3 makes it a whole flight from the parking place back to it (mission.js): a dispatch sheet, the airport diagram in
 // the cockpit, the run-up, Tower, the pattern with traffic you have to find, the landing or a go-around, the exit, the taxi
 // back, parking and shutdown; other days (missions), Practice and Checkride, a part on its own, a restart after a crash.
-// Nothing ever pauses the airplane except the pause key. window.__ty is the handle the browser tests use (tests/ty.cjs).
+// Stage 4 records the flight (the track, the radio, what the flight model reported) and turns it into six separate results and
+// a debrief of key moments after the shutdown (score.js, debrief.js); an interrupted flight resumes at the start of the part it
+// was in. Nothing ever pauses the airplane except the pause key. window.__ty is the handle the browser tests use (tests/ty.cjs).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -23,6 +25,8 @@ import { createATC, KHZ, STN, fmtF, WHO, TRAFFIC } from './atc.js';
 import { createVoice } from './voice.js';
 import { createPreflight, makeRun, ITEMS } from './preflight.js';
 import { MISSIONS, missionOf, PARTS, dispatchHTML, spotPose, WINDS } from './mission.js';
+import { score, fmtT } from './score.js';
+import { createDebrief } from './debrief.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), wrap = (d) => ((d + 540) % 360) - 180, D2R = Math.PI / 180;
@@ -31,6 +35,8 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const QS = new URLSearchParams(location.search);
 const STORE = 'aviation-academy-ty-v1';
+const RECS = 'aviation-academy-ty-records-v1';     // the last few flight records, whole (for the debrief)
+const RESUME = 'aviation-academy-ty-resume-v1';    // a flight interrupted: where it can go on from, and its record so far
 const AP = AIRPORTS.KXYZ, GROUND = airportGround(AP), LAND = LANDS.KXYZ;
 const FIELD_FT = AP.elev_ft;
 const seedNow = () => (Date.now() % 100000) + 7;
@@ -44,6 +50,14 @@ const landings = saved.landings || [];
 const flights = saved.flights || [];
 let walks = saved.walks || 0, lastStart = saved.lastStart || null;
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ settings, landings: landings.slice(-20), walks, flights: flights.slice(-30), lastStart })); } catch { /* private mode */ } };
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+// whole records are large (the track): keep the last three; if the browser's storage is full, keep fewer
+function keepRecord(R) {
+  let list = readJSON(RECS, []).filter((x) => x && x.id !== R.id); list.push(R); list = list.slice(-3);
+  while (list.length) { try { localStorage.setItem(RECS, JSON.stringify(list)); return true; } catch { list.shift(); } }
+  return false;
+}
+const HOLDS_AP = AIRPORTS.KXYZ.holds.map((h) => ({ rwy: h.rwy, twy: h.twy, x: h.x, y: h.y, side: h.hold }));
 
 // ---------------------------------------------------------------- where each part of the flight starts (x, y metres: x east, y north of the runway 36 threshold)
 const PARK = { throttle: 0, trim: 0.15, flaps: 0, park: true };
@@ -117,6 +131,57 @@ export async function start() {
   const logIt = (kind, text) => flightLog.push({ t: +(atc ? atc.st.t : 0).toFixed(1), kind, text });
   const teach = () => mode !== 'checkride';
 
+  // ---- the flight recorder (Stage 4). The track is sampled on the radio's clock: 5 times a second on the runway at speed and
+  // near the ground in the air, twice a second otherwise, every 2 s while stopped. A resumed flight carries the record of
+  // the parts flown before (carry) and goes on from its end time (toff).
+  const REC_COLS = ['t', 'x', 'y', 'alt', 'agl', 'ias', 'gs', 'hdg', 'vs', 'bank', 'pitch', 'flaps', 'thr', 'gnd', 'brk', 'elev', 'ail', 'rud', 'stall', 'slip', 'cl', 'wh'];
+  let rec = null, carry = null, toff = 0, recNext = 0, recRoute = null, othNext = 0, flightId = null, lastRec = null, lastScore = null;
+  const nowT = () => +((atc ? atc.st.t : 0) + toff).toFixed(2);
+  const newRec = () => ({ trace: [], oth: [], fev: [], tds: [], routes: [], parts: [], blocked: 0, blockedT: null, start: null, runup: null, pre: null, crash: null });
+  const startRec = () => rec.start || (rec.start = { t: null, avn: false, noClear: false, missed: [] });
+  function recSample(o) {
+    const t = nowT(); if (!rec || t < recNext) return;
+    const g = GROUND.where(o.x, o.y), c = input.c;
+    const fast = (!o.onGround && o.agl < 60) || (o.onGround && g.kind === 'runway' && o.gs > 15);
+    recNext = t + (fast ? 0.2 : o.onGround && o.gs < 0.5 ? 2 : 0.5) - 0.001;
+    let cl = null;
+    if (o.onGround && (g.kind === 'taxiway' || g.kind === 'runway')) { const p = centreline(o.x, o.y, g), rx = Math.cos(o.hdg * D2R), ry = -Math.sin(o.hdg * D2R); cl = +((o.x - p.x) * rx + (o.y - p.y) * ry).toFixed(2); }
+    const wh = !o.onGround ? 'air' : g.kind === 'runway' ? 'R' + g.id : g.kind === 'taxiway' ? g.id : g.kind === 'taxilane' ? 'lane' : g.kind;
+    const f1 = (v) => Math.round(v * 10) / 10, f2 = (v) => Math.round(v * 100) / 100;
+    rec.trace.push([t, f1(o.x), f1(o.y), Math.round(o.altFt), f1(o.agl), f1(o.ias), f1(o.gs), f1(o.hdg), Math.round(o.vs), f1(o.bank), f1(o.pitch), Math.round(o.flaps), f2(c.throttle), o.onGround ? 1 : 0, c.park ? 2 : f2(Math.max(c.brakeL, c.brakeR)), f2(c.elev), f2(c.ail), f2(c.rud), o.stallHorn ? 1 : 0, Math.round(o.slip * 1000) / 1000, cl, wh]);
+    // the route drawn on the diagram (what Ground gave), each time it changes
+    const r = routeNow(), k = r ? r.ids.join() + '|' + r.stop : '';
+    if (k !== recRoute) { recRoute = k; rec.routes.push({ t, ids: r ? r.ids : [], stop: r ? r.stop : null }); }
+    // the other airplanes, once a second (the debrief draws them where the radio placed them)
+    if (t >= othNext) { othNext = t + 1; for (const [id, q] of others()) rec.oth.push([t, id, Math.round(q.x), Math.round(q.y), Math.round(q.z || 0), Math.round(q.hdg || 0)]); }
+  }
+  // the whole record: what was carried from before a resume, and this run's (the radio's times moved on by toff)
+  function collect() {
+    const A = atc ? atc.st : null, T = (v) => Math.round((v + toff) * 10) / 10, C = carry || {};
+    const tds = rec.tds.map(({ t, td }) => ({ t, fpm: Math.round(td.fpm), kind: td.kind, ias: Math.round(td.ias), pitch: +td.pitch.toFixed(1), bank: +td.bank.toFixed(1), x: +td.x.toFixed(1), y: +td.y.toFixed(1), hdg: +td.hdg.toFixed(1), noseFirst: !!td.noseFirst, bounce: !!td.bounce, onRunway: GROUND.where(td.x, td.y).kind === 'runway' }));
+    const cur = {
+      decisions: A ? Object.entries(A.decisions).map(([id, d]) => ({ id, first: d.first, wrongs: d.wrongs, okAfter: d.okAfter, tOk: d.tOk != null ? T(d.tOk) : null, notes: d.notes.slice(0, 3), t: T(d.t), tries: d.tries.map((x) => ({ ...x, t: T(x.t) })), said: d.said, want: d.want, instr: d.instr ? { ...d.instr, t: T(d.instr.t) } : null })) : [],
+      events: A ? A.events.map((e) => ({ ...e, t: T(e.t) })) : [],
+      tx: A ? A.txlog.map((x) => ({ ...x, t: T(x.t), end: T(x.end) })) : [],
+      log: flightLog.map((l) => ({ ...l, t: T(l.t) })),
+    };
+    const cat = (k) => [...(C[k] || []), ...(cur[k] || rec[k] || [])];
+    return {
+      v: 1, id: flightId, when: new Date().toISOString(), mission: { ...mis, label: mis.id === 'fresh' ? 'A fresh flight' : MISSIONS[mis.id].label }, mode, part: C.part !== undefined ? C.part : part,
+      cols: REC_COLS, noseD: +(NOSE_TIP - fdm.cgX).toFixed(2), holds: HOLDS_AP,
+      parts: cat('parts'), trace: cat('trace'), oth: cat('oth'), fev: cat('fev'), tds: [...(C.tds || []), ...tds], routes: cat('routes'),
+      decisions: cat('decisions'), events: cat('events'), tx: cat('tx'), log: cat('log'),
+      pre: rec.pre || C.pre || null, start: rec.start || C.start || null, runup: rec.runup || C.runup || null,
+      blocked: (C.blocked || 0) + rec.blocked, blockedT: rec.blockedT ?? C.blockedT ?? null, crash: rec.crash, end: nowT(), ended: null, parked: null, secured: false,
+    };
+  }
+  // where an interrupted flight can go on from: the start of the part it is in (saved as each part begins)
+  function checkpoint(sec) {
+    const p = PART_OF[sec]; if (!p || ended || finished || !rec) return;
+    try { localStorage.setItem(RESUME, JSON.stringify({ when: Date.now(), mis, mode, part: p, rec: collect() })); } catch { /* storage full or private: no resume */ }
+  }
+  const dropResume = () => { try { localStorage.removeItem(RESUME); } catch { /* fine */ } };
+
   // ---- the walkaround (Stage 2)
   const pre = createPreflight({ S, np, sys, toast, onBoard: boarded, onEvent: (k, d) => {
     if (k === 'new') { toast('A new airplane: a new walkaround.', ''); begin(mis, part, { newRun: true, noDisp: true }); }
@@ -127,6 +192,12 @@ export async function start() {
   function setPaused(v) { paused = v; if (v) voice.suspend(); else voice.resume(); }
   function begin(m, p = null, o = {}) {
     mis = m; part = p || null; mode = o.mode || settings.mode || 'practice'; finished = false;
+    // a resumed flight goes on with its record; any other start is a new flight (and replaces an interrupted one)
+    carry = o.resume || null; toff = carry ? Math.ceil(carry.end || 0) + 2 : 0; flightId = carry && carry.id ? carry.id : 'f' + Date.now().toString(36);
+    if (!carry) dropResume();
+    // the part it goes on from starts again: its first moments from before the interruption (saved as it began) give way
+    else if (carry.parts && carry.parts.length && PART_OF[carry.parts[carry.parts.length - 1].sec] === p) carry = { ...carry, parts: carry.parts.slice(0, -1) };
+    $('#ovDeb').hidden = true;
     lastStart = { m: { ...m }, part }; save();
     const st = partStart(part, m); ended = false; setPaused(false);
     document.body.dataset.mode = mode;
@@ -138,7 +209,7 @@ export async function start() {
     lastEv = fdm.s.evN || 0; vsi = 0; lastTdShown = null; startHeld = false; primeT = 0; flightLog.length = 0; flightTd.length = 0; lockIn = false; pitotBad = false; preRes = null;
     ru = newRunup(!!st.runup); trfSeen = 0; lastTrf = null; dgKey = null;
     for (const id of ['ovEnd', 'ovStart', 'ovPause', 'ovDisp']) $('#' + id).hidden = true;
-    newATC(st);
+    newATC(st); rec = newRec(); recNext = 0; recRoute = null; othNext = 0;
     steps = buildSteps(m); ckl.reset();
     if (st.walk) {
       sys.cold(); phase = 'walk'; input.gate.on = false; S.st.hfov = 74;
@@ -154,12 +225,13 @@ export async function start() {
       S.setView('seat'); S.look(0, part === 'land' || part === 'pattern' ? -3 : -4); S.st.hfov = 74; place();
       gotoStep(st.step); showPhase(); toast(`Starting: ${part ? PARTS.find((x) => x.id === part)?.label || 'on the runway' : 'the whole flight'}.`, '');
     }
-    logIt('start', `${m.id === 'fresh' ? 'Fresh flight' : MISSIONS[m.id].label}, ${mode}, ${part ? 'part: ' + part : 'whole flight'}.`);
+    logIt('start', `${m.id === 'fresh' ? 'Fresh flight' : MISSIONS[m.id].label}, ${mode}, ${part ? 'part: ' + part : 'whole flight'}${carry ? ' (resumed)' : ''}.`);
     if (!o.noDisp) showDisp(true);
   }
   // you are in the seat: the walkaround's results stay with the run
   function boarded(res) {
     preRes = res; lockIn = !!res.lockIn; pitotBad = !!(res.coverOn || (pre.state('pitot') && pre.state('pitot').blocked));
+    if (rec) rec.pre = { t: nowT(), items: res.items.map((r) => ({ id: r.id, title: r.title, first: r.first, last: r.last, done: !!r.done, skipped: !!r.skipped, fault: !!r.fault })), lockIn: !!res.lockIn, coverOn: !!res.coverOn };
     phase = 'cockpit'; input.gate.on = true; S.setView('seat'); S.look(0, -10); S.st.hfov = 74;
     const n = res.items.length, ok = res.items.filter((r) => r.done).length, miss = res.items.filter((r) => r.first === 'missed' || (r.skipped && r.fault));
     logIt('preflight', `Walkaround: ${ok} of ${n} checks done${miss.length ? `; missed: ${miss.map((r) => r.title).join(', ')}` : ''}.`);
@@ -229,7 +301,7 @@ export async function start() {
       if (tr !== lastTrf) { lastTrf = tr; trfSeen = 0; }
       if (tr && tr.phase === 'air' && inView(tr.x, tr.y, tr.z)) trfSeen += atcAcc;
       atc.tick(atcAcc, world()); atcAcc = 0;
-      collide(o);
+      collide(o); recSample(o);
     }
     return c;
   }
@@ -270,7 +342,7 @@ export async function start() {
       if (d < (o.onGround && (t.z || 0) < 1 ? 9 : 15)) {
         const where = o.onGround ? (GROUND.where(o.x, o.y).kind === 'runway' ? 'on the runway' : 'on the ground') : 'in the air';
         logIt('crash', `Collision with ${OTH[id].name} ${where}.`);
-        crash(`You collided with ${OTH[id].name} ${where}. ${o.onGround ? 'Before you move, look where you are going, and stop where Ground or Tower tells you to.' : 'In the pattern, keep the traffic you were told about in sight, follow it, and go around if you are closing on it.'}`);
+        crash(`You collided with ${OTH[id].name} ${where}. ${o.onGround ? 'Before you move, look where you are going, and stop where Ground or Tower tells you to.' : 'In the pattern, keep the traffic you were told about in sight, follow it, and go around if you are closing on it.'}`, 'collision');
         return;
       }
     }
@@ -328,6 +400,8 @@ export async function start() {
   // ---- the frame: fixed steps for the time that passed, then the picture, the strip, the sounds
   // A mistake in one frame must never stop the picture (three.js stops its loop on an exception): show it once, keep going.
   let frameErr = null;
+  // the walkaround's labels follow the camera of the frame just drawn: placed after the drawing, they cannot trail behind
+  S.onDrawn(() => { if (phase === 'walk') pre.place(); });
   S.onFrame((dt) => {
     try { frame(dt); } catch (e) {
       if (!frameErr) { frameErr = e; console.error(e); toast(`Something went wrong on this page (${e.message}). Please tell us; Start over may help.`, 'bad', 12000, true); }
@@ -366,8 +440,9 @@ export async function start() {
   function events(o) {
     for (const e of fdm.s.events) {
       if (e.n <= lastEv) continue; lastEv = e.n;
+      if (rec) { rec.fev.push({ t: nowT(), kind: e.kind, text: e.text }); if (e.kind === 'touchdown' && e.td) rec.tds.push({ t: nowT(), td: e.td }); }
       if (e.kind === 'touchdown') { audio.chirp(Math.min(1, Math.max(0.25, e.td.fpm / 500))); }
-      if (e.kind === 'crash') { logIt('crash', e.text); crash(e.text); return; }
+      if (e.kind === 'crash') { logIt('crash', e.text); crash(e.text, 'aircraft'); return; }
       if (e.kind !== 'touchdown') logIt('aircraft', e.text);
       toast(e.text, e.kind === 'touchdown' ? (e.td.kind === 'gentle' || e.td.kind === 'normal' ? 'good' : 'bad') : e.kind === 'limit' || e.kind === 'strike' || e.kind === 'hard' || e.kind === 'bounce' || e.kind === 'nosefirst' ? 'bad' : '');
     }
@@ -383,47 +458,65 @@ export async function start() {
     }
   }
   // a crash or a collision ends the flight: say what happened, and offer a restart from the start of this part of the flight
-  function crash(text) {
+  function crash(text, kind = 'aircraft') {
     if (ended) return;
+    const o = fdm.s.out;
+    if (rec) rec.crash = { t: nowT(), text, kind, onGround: !!o.onGround };
     ended = true; input.releaseAll(); voice.stopAll(); setPaused(false);
     const sec = (steps[step] && steps[step].sec) || 'taxi', from = sec === 'walk' ? 'taxi' : PART_OF[sec] || 'taxi';
+    // the flight so far is scored and kept: the debrief shows what led to it
+    let R = null; try { R = collect(); R.ended = 'crash'; lastRec = R; lastScore = score(R); keepRecord(R); } catch (e) { console.warn('record', e); }
+    dropResume();
     $('#en-h').textContent = 'The flight ended';
-    $('#endbody').innerHTML = `<p>${esc(text)}</p><p class="sub">In the airplane this would be an accident. Start again from the beginning of this part of the flight (${esc(SEC[sec === 'walk' ? 'taxi' : sec])}), from the whole flight, or choose another.</p>`;
-    $('#enbtns').innerHTML = `<button class="primary" id="en-again">Restart: ${esc(PARTS.find((x) => x.id === from)?.label || 'this part')}</button><button id="en-whole">The whole flight</button><button id="en-start">Choose a flight</button>`;
+    $('#endbody').innerHTML = `<p>${esc(text)}</p><p class="sub">In the airplane this would be an accident. Look at what led to it in the debrief, start again from the beginning of this part of the flight (${esc(SEC[sec === 'walk' ? 'taxi' : sec])}), from the whole flight, or choose another.</p>`;
+    $('#enbtns').innerHTML = `<button class="primary" id="en-again">Restart: ${esc(PARTS.find((x) => x.id === from)?.label || 'this part')}</button>${lastScore ? '<button id="en-deb">Debrief this flight</button>' : ''}<button id="en-whole">The whole flight</button><button id="en-start">Choose a flight</button>`;
     $('#en-again').onclick = () => begin(mis, from, { noDisp: true, mode }); $('#en-whole').onclick = () => begin(mis, null, { mode }); $('#en-start').onclick = () => showStart();
+    if (lastScore) $('#en-deb').onclick = () => { $('#ovEnd').hidden = true; openDebrief(); };
     $('#ovEnd').hidden = false; $('#en-again').focus();
   }
-  // parked and secured: the flight is saved (Stage 4 turns it into scores and a debrief)
+  // parked and secured: the flight is scored, saved, and the debrief opens
   function finish() {
     if (finished) return; finished = true;
-    const A = atc.st, dec = Object.entries(A.decisions), cnt = { ok: 0, wrong: 0, neutral: 0 };
-    for (const [, d] of dec) cnt[d.first] = (cnt[d.first] || 0) + 1;
     const ps = parkSpot(mis), pd = parkDist(), atSpot = pd < ps.tol;
-    const rec = { when: new Date().toISOString(), mission: { ...mis }, mode, part, secs: Math.round(A.t), counts: cnt, parked: { dist: +pd.toFixed(1), ok: atSpot, name: ps.name },
-      decisions: Object.fromEntries(dec.map(([k, d]) => [k, { first: d.first, wrongs: d.wrongs, okAfter: d.okAfter, note: d.notes[0] || '' }])),
-      landings: flightTd.slice(), goArounds: A.ga.n, exitAt: A.exitAt, events: A.events.slice(-150), log: flightLog.slice(-150),
-      preflight: preRes ? { done: preRes.items.filter((r) => r.done).length, of: preRes.items.length } : null, runup: ru && ru.drop ? ru.drop : null };
-    flights.push(rec); save();
     logIt('end', 'Parked and secured.');
-    const wrong = dec.filter(([, d]) => d.first === 'wrong');
-    $('#en-h').textContent = mode === 'checkride' ? 'Simulated assessment complete' : 'Flight complete';
-    $('#endbody').innerHTML = `<p>${atSpot ? `Parked at ${esc(ps.name)}` : `Shut down ${Math.round(pd)} m from ${esc(ps.name)}`} and secured, ${Math.max(1, Math.round(A.t / 60))} min after ${part ? 'the start of this part' : 'you walked out to the airplane'}. Saved in this browser (flight ${flights.length}).</p>
-      <ul class="sumlist"><li>Radio and taxi decisions: <b>${cnt.ok}</b> right first time, <b>${cnt.wrong}</b> marked wrong, <b>${cnt.neutral}</b> noted.</li>
-      <li>Landings: ${flightTd.length ? flightTd.map((r) => `${r.fpm} ft/min (${r.kind})${r.onRunway ? '' : ', not on the runway'}`).join('; ') : 'none in this part'}. Go-arounds: ${A.ga.n}.</li>
-      ${A.exitAt ? `<li>Left the runway at ${A.exitAt}.</li>` : ''}${rec.runup ? `<li>Run-up: magneto drops left ${rec.runup.L} RPM, right ${rec.runup.R} RPM.</li>` : ''}</ul>
-      ${wrong.length ? `<h2>Marked wrong</h2><ul class="sumlist">${wrong.slice(0, 6).map(([, d]) => `<li>${esc(d.notes[0] || '')}</li>`).join('')}</ul>` : ''}
-      <p class="sub">Stage 4 adds the separate scores (preflight, ground, radio, control, approach and landing, judgment) and the timeline debrief.</p>`;
-    $('#enbtns').innerHTML = `<button class="primary" id="en-same">Fly it again</button><button id="en-fresh">A fresh version</button><button id="en-start">Choose a flight or a part</button>`;
-    $('#en-same').onclick = () => begin(mis, part, { mode }); $('#en-fresh').onclick = () => begin(missionOf('fresh', seedNow()), part, { mode }); $('#en-start').onclick = () => showStart();
-    $('#ovEnd').hidden = false; $('#en-same').focus();
+    const R = collect(); R.ended = 'parked'; R.parked = { dist: +pd.toFixed(1), ok: atSpot, name: ps.name, t: nowT() }; R.secured = !!(rec && rec.secured);
+    const S = score(R); lastRec = R; lastScore = S;
+    keepFlight(R, S, { dist: +pd.toFixed(1), ok: atSpot, name: ps.name });
+    save(); dropResume();
+    openDebrief();
   }
+  function keepFlight(R, S, parked) {
+    const A = atc.st, kept = keepRecord(R);
+    flights.push({ id: R.id, when: R.when, mission: { ...mis }, mode, part: R.part, ended: R.ended, secs: Math.round(R.end), cats: Object.fromEntries(S.cats.map((c) => [c.id, c.pct])), verdict: S.verdict ? S.verdict.pass : null, goArounds: A.ga.n, parked, kept,
+      counts: { ok: R.decisions.filter((d) => d.first === 'ok').length, wrong: R.decisions.filter((d) => d.first === 'wrong').length, neutral: R.decisions.filter((d) => d.first === 'neutral').length } });
+  }
+  // the pilot ends the flight where it is (the pause card): what was flown so far is scored, kept and debriefed
+  function endHere() {
+    if (ended || finished || !rec || !atc) return;
+    finished = true; ended = true; input.releaseAll(); voice.stopAll(); $('#ovPause').hidden = true;
+    logIt('end', 'Flight ended here by the pilot.');
+    const R = collect(); R.ended = 'stopped';
+    const S = score(R); lastRec = R; lastScore = S;
+    keepFlight(R, S, null); save(); dropResume();
+    openDebrief();
+  }
+  // the debrief of the last flight (or of a saved one)
+  const debrief = createDebrief({ root: $('#ovDeb'), voice, AP, createDiagram, onPractice: (p) => { audio.start(); voice.start(); begin(lastRec ? { ...lastRec.mission } : mis, p || null, { mode: 'practice', noDisp: true }); },
+    buttons: { list: [['Fly it again', () => begin(lastRec ? { ...lastRec.mission } : mis, lastRec ? lastRec.part : part, { mode: lastRec ? lastRec.mode : mode })], ['A fresh version', () => begin(missionOf('fresh', seedNow()), lastRec ? lastRec.part : part, { mode: lastRec ? lastRec.mode : mode })], ['Choose a flight or a part', () => showStart()]], onClose: () => { $('#bdeb').hidden = !lastScore; if ($('#ovStart').hidden && $('#ovEnd').hidden && $('#ovDisp').hidden) setPaused(false); } } });
+  function openDebrief(R, S, o) {
+    if (R) { lastRec = R; lastScore = S || score(R); }
+    if (!lastRec) return;
+    closeOv(); $('#ovStart').hidden = true; voice.stopAll(); setPaused(true);
+    debrief.show(lastRec, lastScore, o || {}); $('#bdeb').hidden = false;
+  }
+  $('#bdeb').onclick = () => openDebrief();
   // the engine and the switches: things worth telling the pilot
   let sysSeen = 0;
   function sysLog() {
     while (sysSeen < sys.log.length) {
       const e = sys.log[sysSeen++];
-      if (e.kind === 'avn-start') { toast('The avionics master was ON during the start. The POH: it "must be off during engine start to prevent possible damage to avionics".', 'bad', 8000); logIt('start', 'Avionics master on during the engine start.'); }
-      else if (e.kind === 'started') { toast('The engine is running. Check the oil pressure.', 'good', 3000); logIt('start', `Engine started${sys.c.clear ? '' : ' without calling the propeller area clear'}.`); }
+      if (e.kind === 'avn-start') { if (rec) startRec().avn = true; toast('The avionics master was ON during the start. The POH: it "must be off during engine start to prevent possible damage to avionics".', 'bad', 8000); logIt('start', 'Avionics master on during the engine start.'); }
+      else if (e.kind === 'started') { if (rec) { const r = startRec(); r.t = nowT(); r.noClear = !sys.c.clear; } toast('The engine is running. Check the oil pressure.', 'good', 3000); logIt('start', `Engine started${sys.c.clear ? '' : ' without calling the propeller area clear'}.`); }
       else if (e.kind === 'mixture') { toast(steps[step] && steps[step].id === 'secure' ? 'Mixture idle cutoff: the engine stops.' : 'The engine stopped: the mixture is in idle cutoff. After a start, advance it smoothly to RICH.', steps[step] && steps[step].id === 'secure' ? '' : 'bad', 5000); logIt('engine', 'Engine stopped: mixture idle cutoff.'); }
       else if (e.kind === 'fuel') { toast('The engine stopped: no fuel reaches it. Fuel selector BOTH, fuel shutoff pushed in.', 'bad', 7000); logIt('engine', 'Engine stopped: fuel.'); }
       else if (e.kind === 'key-off') { toast('Ignition OFF: the engine stops.', '', 3000); logIt('engine', 'Ignition off.'); }
@@ -472,6 +565,7 @@ export async function start() {
   function gotoStep(id) { const i = idx(id); if (i >= 0) { step = i; showStep(); } }
   function showStep() {
     const s = steps[step]; if (!s) return;
+    if (rec && (!rec.parts.length || rec.parts[rec.parts.length - 1].sec !== s.sec)) { rec.parts.push({ t: nowT(), sec: s.sec, ...(carry && !rec.parts.length ? { resumed: true } : {}) }); checkpoint(s.sec); }
     const real = steps.filter((x) => !x.jump), n = real.indexOf(s);
     if (teach()) { $('#gt').textContent = s.jump ? s.t : `Step ${n + 1} of ${real.length}: ${s.t}`; $('#gp').innerHTML = s.p; }
     else { $('#gt').textContent = `Checkride · ${SEC[s.sec]}`; $('#gp').innerHTML = 'Simulated assessment: no hints and no marks while you fly. The airport diagram (<kbd>B</kbd>) and the checklists stay available.'; }
@@ -482,7 +576,10 @@ export async function start() {
     for (let n = 0; n < 4; n++) {
       const s = steps[step]; if (!s || s.id === 'done' || !s.done(o, g)) break;
       const next = s.next ? idx(s.next) : step + 1; if (next < 0 || next >= steps.length || (steps[next].jump && !s.next)) break;
-      if (s.ckl && !ckl.complete(s.ckl)) { const L = ckl.list(s.ckl); const left = L ? L.slice(ckl.ci).filter((x) => !x.opt && !x.ok()) : []; if (left.length) logIt('checklist', `${s.t}: moved on with ${left.length} checklist line${left.length > 1 ? 's' : ''} not done (${left.map((x) => x.t).join(', ')}).`); }
+      let left = [];
+      if (s.ckl && !ckl.complete(s.ckl)) { const L = ckl.list(s.ckl); left = L ? L.slice(ckl.ci).filter((x) => !x.opt && !x.ok()) : []; if (left.length) logIt('checklist', `${s.t}: moved on with ${left.length} checklist line${left.length > 1 ? 's' : ''} not done (${left.map((x) => x.t).join(', ')}).`); }
+      if (s.id === 'secure' && rec) rec.secured = !left.length;
+      if (s.id === 'runup' && rec && ru && !rec.runup) rec.runup = { t: nowT(), magDone: !!ru.magDone, magOk: !!ru.magOk, drop: ru.drop, left: left.map((x) => `${x.t} ${x.want}`) };
       step = next; showStep();
     }
     if (steps[step] && steps[step].id === 'done' && !finished) finish();
@@ -582,7 +679,7 @@ export async function start() {
       const L = list(); if (!L) { key = null; return; }
       if (steps[step].ckl !== key) { key = steps[step].ckl; ci = 0; }
       // the engine running makes the start lines before it moot
-      if (key === 'start' && sys.e.running) { const j = L.findIndex((x) => x.id === 'mixrich'); if (ci < j) { for (let i = ci; i < j; i++) if (!L[i].ok()) logIt('start', `Checklist line not done before the start: ${L[i].t} ${L[i].want}.`); ci = j; } }
+      if (key === 'start' && sys.e.running) { const j = L.findIndex((x) => x.id === 'mixrich'); if (ci < j) { for (let i = ci; i < j; i++) if (!L[i].ok()) { logIt('start', `Checklist line not done before the start: ${L[i].t} ${L[i].want}.`); if (rec) startRec().missed.push(`${L[i].t} ${L[i].want}`); } ci = j; } }
       while (ci < L.length && L[ci].ok()) ci++;
     }
     function draw() {
@@ -636,7 +733,7 @@ export async function start() {
     else if (ev === 'tune') { voice.play(d, Math.max(0, atc.st.t - d.at)); playing.add(d); tray.dirty = true; }
     else if (ev === 'txend') { playing.delete(d); if (d.who === 'me') { RS.tx = false; RS.dirty = true; while (markQ.length) tray.mark(markQ.shift()); } if (d.heard && d.who !== 'me') tray.heard(d); tray.dirty = true; }
     else if (ev === 'com') { for (const tx of [...playing]) if (tx.freq !== atc.st.com.act) { voice.stop(tx); playing.delete(tx); } tray.dirty = true; screens(); }
-    else if (ev === 'blocked') { voice.blocked(d.over); playing.delete(d.over); tray.note('Blocked: you pressed the microphone while someone else was talking. Neither call got through (the squeal).', 'bad'); tray.dirty = true; }
+    else if (ev === 'blocked') { if (rec) { rec.blocked++; rec.blockedT = nowT(); } voice.blocked(d.over); playing.delete(d.over); tray.note('Blocked: you pressed the microphone while someone else was talking. Neither call got through (the squeal).', 'bad'); tray.dirty = true; }
     else if (ev === 'mark') {   // the verdict on your own call shows once you have finished saying it (in Practice)
       logIt('radio', `${d.id}: ${d.res}${d.note ? ' (' + d.note + ')' : ''}`);
       if (!teach()) return;
@@ -810,7 +907,7 @@ export async function start() {
   function closeOv() { for (const id of ['ovHelp', 'ovSet', 'ovPause']) $('#' + id).hidden = true; if ($('#ovStart').hidden && $('#ovEnd').hidden && $('#ovDisp').hidden) setPaused(false); }
   $$('[data-close]').forEach((b) => (b.onclick = () => { closeOv(); audio.start(); }));
   $('#bhelp').onclick = () => openOv('ovHelp'); $('#bset').onclick = () => openOv('ovSet'); $('#bview').onclick = toggleView;
-  $('#bstart').onclick = () => showStart(); $('#pa-start').onclick = () => showStart(); $('#pa-help').onclick = () => openOv('ovHelp');
+  $('#bstart').onclick = () => showStart(); $('#pa-start').onclick = () => showStart(); $('#pa-help').onclick = () => openOv('ovHelp'); $('#pa-deb').onclick = () => endHere();
   $('#bdisp').onclick = () => showDisp(false);
   // the dispatch sheet: before the flight (first), and from the top bar at any time (the airplane waits while it is open)
   function showDisp(first) {
@@ -834,13 +931,23 @@ export async function start() {
     $('#parts').innerHTML = btn('data-part', '', !pick.part, 'The whole flight', 'Walkaround, start, taxi, the pattern, the landing, the taxi back and the shutdown.') + PARTS.map((p) => btn('data-part', p.id, pick.part === p.id, p.label, p.desc)).join('');
     const ls = lastStart && lastStart.m, lbl = ls ? `${ls.id === 'fresh' ? 'A fresh flight' : (MISSIONS[ls.id] || MISSIONS.main).label}, ${lastStart.part ? (PARTS.find((x) => x.id === lastStart.part)?.label || 'part') : 'the whole flight'}` : '';
     $('#again').innerHTML = ls ? `<h2>Repeat</h2><p class="sub">Last start: ${esc(lbl)}.</p><div class="btns"><button id="ag-same">The same start again</button><button id="ag-fresh">A fresh version of it</button></div>` : '';
-    const rec = flights.slice(-3).reverse();
-    $('#recent').innerHTML = rec.length ? `<h2>Saved flights (this browser)</h2><ul class="sumlist">${rec.map((f) => `<li>${esc(new Date(f.when).toLocaleString())}: ${esc(f.mission.id === 'fresh' ? 'fresh flight' : (MISSIONS[f.mission.id] || MISSIONS.main).label)}${f.part ? ' (' + esc(f.part) + ')' : ''}, ${f.mode}: ${f.counts.ok} right, ${f.counts.wrong} wrong, ${f.goArounds} go-around${f.goArounds === 1 ? '' : 's'}${f.parked.ok ? ', parked' : ''}.</li>`).join('')}</ul>` : '';
+    // an interrupted flight first: it can go on from the start of the part it was in
+    const rs = readJSON(RESUME, null), pl = (p) => (p ? PARTS.find((x) => x.id === p)?.label || p : 'the whole flight');
+    if (rs && rs.rec && rs.mis && Date.now() - rs.when < 7 * 864e5) {
+      $('#resume').innerHTML = `<p><b>Your last flight was interrupted.</b> ${esc(rs.mis.id === 'fresh' ? 'A fresh flight' : (MISSIONS[rs.mis.id] || MISSIONS.main).label)}, ${rs.mode === 'checkride' ? 'Checkride' : 'Practice'}, saved ${esc(new Date(rs.when).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. It goes on from the start of <b>${esc(pl(rs.part))}</b>; everything before that stays in its record for the debrief. Starting another flight replaces it.</p><div class="btns"><button class="primary" id="rs-go">Resume: ${esc(pl(rs.part))}</button><button id="rs-drop">Discard it</button></div>`;
+      $('#rs-go').onclick = () => { audio.start(); voice.start(); begin({ ...rs.mis }, rs.part, { mode: rs.mode, resume: rs.rec, noDisp: true }); };
+      $('#rs-drop').onclick = () => { dropResume(); $('#resume').innerHTML = ''; $('#go').focus(); };
+    } else $('#resume').innerHTML = '';
+    // the flights saved in this browser, with their six results; the last three keep their whole record for the debrief
+    const kept = readJSON(RECS, []), recent = flights.slice(-5).reverse();
+    const ABBR = { pre: 'Preflight', gnd: 'Ground', radio: 'Radio', ctl: 'Control', app: 'Landing', judg: 'Judgment' };
+    $('#recent').innerHTML = recent.length ? `<h2>Saved flights (this browser)</h2><ul class="sumlist">${recent.map((f) => `<li>${esc(new Date(f.when).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}: ${esc(f.mission.id === 'fresh' ? 'fresh flight' : (MISSIONS[f.mission.id] || MISSIONS.main).label)}${f.part ? ' (' + esc(pl(f.part)) + ')' : ''}, ${f.mode}${f.verdict != null ? (f.verdict ? ', satisfactory' : ', unsatisfactory') : ''}: ${f.cats ? Object.entries(f.cats).filter(([, v]) => v != null).map(([k, v]) => `${ABBR[k]} ${v}%`).join(' · ') : `${f.counts.ok} right, ${f.counts.wrong} wrong`}${f.id && kept.some((r) => r.id === f.id) ? ` <button class="lnk" data-deb="${f.id}">Debrief</button>` : ''}</li>`).join('')}</ul>` : '';
+    $$('#recent [data-deb]').forEach((b) => (b.onclick = () => { const R = readJSON(RECS, []).find((r) => r.id === b.dataset.deb); if (R) { $('#ovStart').hidden = true; openDebrief(R, score(R)); } }));
     $$('#mis button').forEach((b) => (b.onclick = () => { pick.mission = b.dataset.mis; settings.mission = pick.mission; save(); $$('#mis button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     $$('#modes button').forEach((b) => (b.onclick = () => { settings.mode = b.dataset.mode; save(); $$('#modes button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     $$('#parts button').forEach((b) => (b.onclick = () => { pick.part = b.dataset.part; settings.part = pick.part; save(); $$('#parts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     if (ls) { $('#ag-same').onclick = () => { audio.start(); voice.start(); begin({ ...ls }, lastStart.part); }; $('#ag-fresh').onclick = () => { audio.start(); voice.start(); begin(missionOf('fresh', seedNow()), lastStart.part); }; }
-    $('#ovStart').hidden = false; $('#go').focus();
+    $('#ovStart').hidden = false; ($('#rs-go') || $('#go')).focus();
   }
   $('#go').onclick = () => { audio.start(); voice.start(); begin(missionOf(pick.mission, seedNow()), pick.part || null); };
   $('#go-help').onclick = () => { $('#ovStart').hidden = true; openOv('ovHelp'); };
@@ -934,7 +1041,7 @@ export async function start() {
   // ---- test handle
   window.__ty = { S, NOSE_TIP, EXT, fdm, input, settings, begin, place, out: () => fdm.s.out, advance: advanceLocked, setLock: (v) => { lockstep = v; }, get step() { return step; }, get steps() { return steps; }, get stepId() { return steps[step] && steps[step].id; }, get ended() { return ended; }, get finished() { return finished; }, get paused() { return paused; },
     get phase() { return phase; }, get atc() { return atc; }, sys, pre, ITEMS, voice, tray, ckl, flightLog, landings, flights, GROUND, toggleView, onPress, clickPart, partNear, setStartHeld: (v) => { startHeld = v; }, get preRes() { return preRes; }, get lockIn() { return lockIn; }, get pitotBad() { return pitotBad; }, noseAt,
-    get mission() { return mis; }, get part() { return part; }, get mode() { return mode; }, gotoStep, get ru() { return ru; }, parkDist, parkedNow, get trfSeen() { return trfSeen; }, inView, clearOfRwy, dg, toggleDg, showStart, showDisp, missionOf, crash, finish,
+    get mission() { return mis; }, get part() { return part; }, get mode() { return mode; }, get rec() { return rec; }, collect, score, get lastRec() { return lastRec; }, get lastScore() { return lastScore; }, debrief, openDebrief, nowT, readJSON, RESUME, RECS, frame: (dt) => frame(dt), gotoStep, get ru() { return ru; }, parkDist, parkedNow, get trfSeen() { return trfSeen; }, inView, clearOfRwy, dg, toggleDg, showStart, showDisp, missionOf, crash, finish,
     legacy: (name) => { const [mid, p] = LEGACY[name] || LEGACY.full; begin(missionOf(mid, 1), p, { noDisp: true }); } };
   // how the page opens: ?start=<Stage 1-2 name> (no dispatch sheet), ?m=<mission>&part=<part>&mode=<mode>&seed=<n>[&nodisp], or the start screen
   const legacy = QS.get('start');

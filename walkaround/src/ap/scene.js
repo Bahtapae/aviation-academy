@@ -284,14 +284,15 @@ export async function createScene({ stage, lookFilter = null }) {
   function lookTo(x, y, z) { const eye = EYE.clone().applyMatrix4(craft.matrixWorld); craft.getWorldQuaternion(qi).invert(); to.copy(B(x, y, z)).sub(eye).normalize().applyQuaternion(qi); return { yaw: Math.atan2(to.z, to.x) / D2R, pitch: Math.asin(clamp(to.y, -1, 1)) / D2R }; }
 
   // ---- frame loop: render when something changed or while something moves
-  let last = performance.now(), onFrame = null, R = null; void dirty;
+  let last = performance.now(), onFrame = null, onDrawn = null, R = null; void dirty;
   function frame() {
     const now = performance.now(), dt = Math.min(0.5, (now - last) / 1000); last = now; const t = now / 1000;
     if (onFrame) onFrame(dt, t);
     LU.t.value = t; setSock(t);
     np.step(dt, t); for (const k in others) { const o = others[k]; if (o.spin && o.prop && o.c.visible) o.prop.rotation.x += dt * 9; }
     if (R && R.dirty) { drawScreens(R); R.dirty = false; }
-    if (!W || !H || st.noRender) return; render(); stage.dataset.frames = String((+stage.dataset.frames || 0) + 1);
+    if (!W || !H || st.noRender) return; render(); if (onDrawn) onDrawn();   // labels placed with the camera just drawn (not the last frame's)
+    stage.dataset.frames = String((+stage.dataset.frames || 0) + 1);
   }
   renderer.setAnimationLoop(frame);
   new ResizeObserver(layout).observe(stage); layout();
@@ -306,5 +307,5 @@ export async function createScene({ stage, lookFilter = null }) {
 
   return { craft, setCraft, EYE, cam, scene, st, setPose, setOther, hideOthers, others, pose, setTod, setLevels, setView, look, lookTo, offAxis, project, wind, NOSE, gun, gunSt, useAirport, airport: () => A, APS, np,
     get meta() { return A.meta; }, get byName() { return A.byName; }, get signs() { return A.signs; },
-    onFrame: (f) => { onFrame = f; }, radio: (r) => { R = r; R.dirty = true; }, renderer, B };
+    onFrame: (f) => { onFrame = f; }, onDrawn: (f) => { onDrawn = f; }, radio: (r) => { R = r; R.dirty = true; }, renderer, B };
 }

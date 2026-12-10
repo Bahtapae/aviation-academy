@@ -27,8 +27,12 @@ const DSF = +E.DSF || 1;
 // STOPAT=<phase>, SHOTS=1 DSF=2 (pictures, tagged ty3-<M>-<PART>).
 const GND = 121700, TWR = 118300, ATIS = 125650;
 async function mission(o = {}) {
-  const M = o.M || E.M || 'main', PART = o.PART || E.PART || 'whole', SEED = +(E.SEED || 7), MODE = E.MODE || 'practice', LOOK = E.LOOK !== '0', T0 = Date.now();
-  const tag = `ty3-${M}-${PART}${MODE === 'checkride' ? '-ck' : ''}`, ck = MODE === 'checkride';
+  const M = o.M || E.M || 'main', PART = o.PART || E.PART || 'whole', SEED = +(E.SEED || 7), MODE = o.MODE || E.MODE || 'practice', LOOK = E.LOOK !== '0', T0 = Date.now();
+  // SCEN (Stage 4): rbfix = read "hold short of 36" back as a takeoff clearance, then correct it after Tower's query, stopped;
+  // cross = taxi across the A1 hold line with no clearance (stop on "hold position"), then end the flight from the pause card;
+  // resume = close the page on the downwind, open Test Yourself again, resume from the start screen and finish the flight
+  const SCEN = o.SCEN || E.SCEN || '';
+  const tag = `ty3-${M}-${PART}${MODE === 'checkride' ? '-ck' : ''}${SCEN ? '-' + SCEN : ''}`, ck = MODE === 'checkride';
   const url = `test-yourself/?lockstep=1&m=${M}&seed=${SEED}${PART === 'whole' ? '&first=1' : '&nodisp=1&part=' + PART}${ck ? '&mode=checkride' : ''}`;
   console.log(`mission ${M} ${PART} ${MODE} seed ${SEED}: ${url}`);
   const { b, p, errs } = await open({ url, w: 1440, h: 900, dsf: DSF });
@@ -88,6 +92,7 @@ async function mission(o = {}) {
     }
     R.start = await p.evaluate(() => ({ eng: __ty.sys.e.running, rpm: __ty.out().rpm, avn: __ty.sys.avBus(), step: __ty.stepId }));
     R.start.order = order;
+    if (E.DEBUG) console.log('  start', JSON.stringify(R.start));
     await shot('02-engine-running');
   } else { await p.evaluate(() => { __ty.S.st.noRender = true; }); quick = true; }
 
@@ -103,7 +108,7 @@ async function mission(o = {}) {
       c: { elev: c.elev, ail: c.ail, rud: c.rud, throttle: c.throttle, trim: c.trim, flaps: c.flaps, park: c.park }, flaps: o.flaps,
       radio: { pend: st.pending, ch: A.choices().list.map((x) => x.k), busy: A.air.some((x) => x.freq === st.com.act && !x.ended && !x.atis), act: st.com.act, sby: st.com.sby, atis: st.atis.heard, tgDone: st.tgDone, keDone: st.keDone,
         clr: Object.fromEntries(Object.entries(st.clr).map(([k, v]) => [k, v ? !!v.ok : null])), land: !!st.clr.land, cross: st.clr.cross ? { twy: st.clr.cross.twy, hsc: st.clr.cross.hsc } : null, inLine: st.clr.taxiIn ? st.clr.taxiIn.line : null,
-        ak: st.ak.phase, ph: st.phase, exitAt: st.exitAt, ga: { n: st.ga.n, active: st.ga.active }, extend: st.extend, called: { ...st.called } },
+        ak: st.ak.phase, ph: st.phase, exitAt: st.exitAt, ga: { n: st.ga.n, active: st.ga.active }, inc: Object.keys(st.incursion).length, extend: st.extend, called: { ...st.called } },
       trf: tr ? { kind: tr.kind, phase: tr.phase, x: tr.x, y: tr.y, z: tr.z } : null, rr: rr ? { phase: rr.phase, hold: rr.hold, x: rr.x, y: rr.y } : null, seen: __ty.trfSeen,
       paused: __ty.paused, step: __ty.stepId, finished: __ty.finished, ended: __ty.ended, crashed: s.crashed && s.crashed.text, td: s.lastTd, park: __ty.parkDist(), eng: __ty.sys.e.running, rfb: document.querySelector('#rfb').textContent }; }, dt);
   let s = await read(0); s.trk = s.hdg;
@@ -170,6 +175,36 @@ async function mission(o = {}) {
   };
   const RB_IN = { g_in_main: 'm_rb_in_main', g_in_main_27: 'm_rb_in_main_27', g_in_th: 'm_rb_in_th', g_in_th_27a: 'm_rb_in_th_27a' };
   if (PART !== 'whole') await shot('01-start');
+  // FLASH=1: every 2 s in the air (10 s on the ground), one frame is drawn and the ground in it is measured right after the drawing: the share
+  // of the ground below the horizon that is white or near white (a white flash shows as a jump that goes away again).
+  // Every fifth one is drawn from the outside view. The airplane's own white wing and strut sit in the seat view all the
+  // time, so they are a steady floor, not a jump.
+  const FLASH = !!E.FLASH, flashLog = [];
+  if (FLASH) await p.evaluate(() => {
+    const S = __ty.S, THREE = S.cam.constructor.prototype; void THREE; window.__fp = { want: 0, log: [] };
+    const RW = 96, RH = 60;
+    S.onDrawn(() => {
+      if (__ty.phase === 'walk') __ty.pre.place();
+      const F = window.__fp; if (!F.want) return; F.want = 0;
+      const gl = S.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, buf = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      const cam = S.cam, v = cam.position.clone(); let ground = 0, white = 0;
+      for (let j = 0; j < RH; j++) for (let i = 0; i < RW; i++) {
+        const nx = ((i + 0.5) / RW) * 2 - 1, ny = ((j + 0.5) / RH) * 2 - 1;
+        v.set(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); if (v.y >= -0.055) continue;
+        const px = Math.floor(((nx + 1) / 2) * w), py = Math.floor(((ny + 1) / 2) * h), k = (py * w + px) * 4, r = buf[k], g = buf[k + 1], b = buf[k + 2], mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+        ground++; if (mn >= 178 && mx - mn <= 64) white++;
+      }
+      const o = __ty.out(); F.log.push({ t: +o.t.toFixed(1), view: S.st.view, ground, white, share: ground > 40 ? +(white / ground).toFixed(3) : null, agl: Math.round(o.agl * 3.281), hdg: Math.round(o.hdg), bank: Math.round(o.bank), pitch: Math.round(o.pitch) });
+    });
+  });
+  let flashNext = 0, flashN = 0;
+  async function flashProbe() {
+    flashN++; const out = flashN % 5 === 0 && s.radio.pend !== 'trf';
+    await p.evaluate((out) => { if (out && __ty.S.st.view === 'seat') __ty.toggleView(); __ty.S.st.noRender = false; window.__fp.want = 1; }, out);
+    await p.waitForFunction(() => !window.__fp.want, null, { timeout: 300000, polling: 30 });
+    await p.evaluate((out) => { __ty.S.st.noRender = true; if (out && __ty.S.st.view !== 'seat') __ty.toggleView(); }, out);
+  }
   for (let i = 0; i < 80000; i++) {
     want.clear();
     if (s.radio.pend !== pendSince.k) pendSince = { k: s.radio.pend, t: s.t };
@@ -233,11 +268,14 @@ async function mission(o = {}) {
         if (s.t - tPhase > 90 && !log.ckDump) { log.ckDump = 1; console.log('  RUNUP STUCK', JSON.stringify(await p.evaluate(() => ({ ckl: document.querySelector('#ckl').innerText, ru: { ...__ty.ru }, rpm: __ty.out().rpm, park: __ty.input.c.park, gs: __ty.out().gs, step: __ty.stepId })))); }
       }
     }
+    else if (phase === 'hold' && SCEN === 'cross') { stop(); if (s.t - tPhase > 3 && s.gs < 0.3) P('xcross'); }
+    else if (phase === 'xcross') { if (s.c.park) await tap('KeyP'); follow(LINEUP, 5); if (s.radio.inc) { log.xInc = { t: s.t, x: +s.x.toFixed(1), y: +s.y.toFixed(1) }; P('xhold'); } }
+    else if (phase === 'xhold') { stop(); if (s.gs < 0.3 && !log.xStop) { log.xStop = s.t; await shot('24-cross-stopped'); } if (log.xStop && s.t - log.xStop > 12 && quiet()) log.xEnd = true; }
     else if (phase === 'hold') {
       stop();
       if (s.radio.act !== TWR) await tune(TWR);
       else if (!log.ready && s.radio.keDone && quiet() && s.t - tPhase > 4) { if (await say('m_ready')) log.ready = s.t; }
-      else if (pendFor('hold36short') || pendFor('hold36')) await say('m_hs36');
+      else if (pendFor('hold36short') || pendFor('hold36')) { if (SCEN === 'rbfix' && !log.rbWrong) { if (await say('m_rb_tko_as_hold')) log.rbWrong = { t: s.t, x: +s.x.toFixed(1), gs: s.gs }; } else await say('m_hs36'); }
       else if (pendFor('luaw')) { if (await say('m_luaw')) { if (s.c.park) await tap('KeyP'); meas.waitAtHold = s.t - tPhase; P('lineup'); } }
       else if (pendFor('tko')) { if (await say('m_tko')) { if (s.c.park) await tap('KeyP'); P('lineup'); log.tkoDirect = true; } }
     }
@@ -382,16 +420,49 @@ async function mission(o = {}) {
       if (now != null && !ckClicked.has(now)) { ckClicked.add(now); await p.click('#ckl li.now button[data-ci]'); }
       if (s.t - tPhase > 120) { meas.secureStuck = s.step; break; }
     }
-    if (s.crashed || (s.ended && !s.finished) || (E.STOPAT && phase === E.STOPAT)) break;
+    if (s.crashed || (s.ended && !s.finished) || (E.STOPAT && phase === E.STOPAT) || log.xEnd) break;
+    if (FLASH && s.t >= flashNext && !s.finished) { flashNext = s.t + (s.onGround ? 10 : 2); await flashProbe(); }
+    // the interrupted session: on the downwind (the pattern part has begun, so the page has saved where to go on from), the
+    // page is closed and Test Yourself is opened again from its own address; the start screen offers to resume
+    if (SCEN === 'resume' && !log.resumed && phase === 'downwind' && i % 40 === 0 && s.t - tPhase > 8) {
+      const rs = await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('aviation-academy-ty-resume-v1')); } catch { return null; } });
+      if (rs && rs.part === 'pattern') {
+        want.clear(); await keys();
+        log.resumed = { tBefore: +s.t.toFixed(1), part: rs.part, decBefore: rs.rec.decisions.map((d) => d.id), traceBefore: rs.rec.trace.length, endBefore: rs.rec.end, where: { x: Math.round(s.x), y: Math.round(s.y), alt: Math.round(s.alt) } };
+        await shot('25-before-interrupt');
+        await p.goto(p.url().replace(/\?.*$/, '?lockstep=1'));
+        await p.waitForFunction(() => window.__ty && !document.querySelector('#ovStart').hidden, null, { timeout: 400000 });
+        log.resumed.card = await p.evaluate(() => ({ text: (document.querySelector('#resume') || {}).innerText || '', go: !!document.querySelector('#rs-go'), focus: document.activeElement && document.activeElement.id }));
+        await p.evaluate(() => { __ty.S.st.noRender = false; }); await shot('26-resume-card');
+        await p.click('#rs-go');
+        await p.waitForFunction(() => __ty.atc && __ty.part === 'pattern' && !__ty.paused && document.querySelector('#ovStart').hidden, null, { timeout: 400000 });
+        await p.evaluate(() => { __ty.S.st.noRender = true; });
+        s = await read(0); s.trk = s.hdg; P('downwind'); iE = 0; iA = 0; trimHist = []; trimPend = { n: 0 }; win = [];   // the page's clock starts again at 0
+        log.resumed.after = { t: +s.t.toFixed(1), x: Math.round(s.x), y: Math.round(s.y), alt: Math.round(s.alt), part: await p.evaluate(() => __ty.part), mode: await p.evaluate(() => __ty.mode) };
+        continue;
+      }
+    }
     keysUsed.total++; if (want.has('KeyS') || want.has('KeyW')) keysUsed.pitch++;
     await keys();
     { const x0 = s.x, y0 = s.y, slow = /^(atis|gnd|clr|rbwait|crosswait|runup|hold|lined|clearwait|gndin|secure)$/.test(phase) && s.gs < 0.3; s = await read(slow ? 0.25 : DT); s.trk = Math.hypot(s.x - x0, s.y - y0) > 0.05 ? (Math.atan2(s.x - x0, s.y - y0) * 57.2958 + 360) % 360 : s.hdg; }
     if (i % 300 === 0) console.log(`  ${s.t.toFixed(0)}s ${phase} ${s.step} x ${s.x.toFixed(0)} y ${s.y.toFixed(0)} alt ${s.alt.toFixed(0)} ias ${s.ias.toFixed(0)} gs ${s.gs.toFixed(1)} hdg ${s.hdg.toFixed(0)} pend ${s.radio.pend} trf ${s.trf ? s.trf.phase : '-'}`);
   }
   want.clear(); await keys();
+  if (FLASH) {
+    const L = await p.evaluate(() => window.__fp.log);
+    const seat = L.filter((r) => r.view === 'seat' && r.share != null), outv = L.filter((r) => r.view !== 'seat' && r.share != null);
+    const spikes = []; for (let k = 1; k < seat.length - 1; k++) { const a = seat[k - 1], m = seat[k], c = seat[k + 1]; if (m.share - Math.max(a.share, c.share) > 0.1) spikes.push(m); }
+    const med = (a) => { const v = a.map((r) => r.share).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
+    const worst = (a) => a.reduce((m, r) => (r.share > (m ? m.share : -1) ? r : m), null);
+    info(`${tag} white ground`, `${L.length} frames measured; seat view: typical ${Math.round(100 * med(seat))}% white (the wing and strut), most ${Math.round(100 * worst(seat).share)}% at ${worst(seat).t} s; outside view: typical ${outv.length ? Math.round(100 * med(outv)) : '-'}%, most ${outv.length ? Math.round(100 * worst(outv).share) + '% at ' + worst(outv).t + ' s' : '-'}`);
+    ok(spikes.length === 0 && (!outv.length || worst(outv).share < 0.3), `${tag} no white flashes on the ground (${L.length} frames through the flight)`, spikes.slice(0, 4).map((r) => JSON.stringify(r)).join(' | ') || 'no frame jumped more than 10 points above both neighbours');
+    fs.writeFileSync(path.join(OUT, `${tag}-flash.json`), JSON.stringify(L));
+  }
+  if (SCEN === 'cross') { await crossChecks(p, { tag, M, PART, MODE, log, rfbSeen, shot, errs }); await b.close(); return; }
   // ---------------- what happened
   const A = await p.evaluate(() => { const st = __ty.atc.st; return { dec: Object.fromEntries(Object.entries(st.decisions).map(([k, d]) => [k, { first: d.first, wrongs: d.wrongs, okAfter: d.okAfter, notes: d.notes && d.notes.slice(0, 1) }])), ev: st.events.map((e) => e.kind + ': ' + e.text), inc: st.incursion, ga: st.ga.n, trfAns: st.trf && st.trf.ans, exitAt: st.exitAt, crossed: st.crossed || 0, log: __ty.tray.log.map((x) => (x.who ? x.who + ': ' : '') + x.text) }; });
-  const F = await p.evaluate(() => { const L = JSON.parse(localStorage.getItem('aviation-academy-ty-v1') || '{}'); const f = (L.flights || []).at(-1); return { n: (L.flights || []).length, last: f ? { mission: f.mission && (f.mission.id || f.mission), mode: f.mode, part: f.part, secs: f.secs, parked: f.parked, goArounds: f.goArounds, exitAt: f.exitAt, decisions: f.decisions && Object.keys(f.decisions).length, events: f.events && f.events.length } : null, end: !document.querySelector('#ovEnd').hidden, endTitle: (document.querySelector('#ovEnd h2') || {}).textContent, endText: (document.querySelector('#ovEnd') || {}).innerText }; });
+  if (SCEN === 'resume') { const W = await p.evaluate(() => { const R = __ty.lastRec; return R ? { dec: Object.fromEntries(R.decisions.map((d) => [d.id, { first: d.first, wrongs: d.wrongs, okAfter: d.okAfter, notes: d.notes.slice(0, 1) }])), ev: R.events.map((e) => e.kind + ': ' + e.text) } : null; }); if (W) { A.dec = W.dec; A.ev = W.ev; } }
+  const F = await p.evaluate(() => { const L = JSON.parse(localStorage.getItem('aviation-academy-ty-v1') || '{}'); const f = (L.flights || []).at(-1); return { n: (L.flights || []).length, last: f ? { mission: f.mission && (f.mission.id || f.mission), mode: f.mode, part: f.part, secs: f.secs, parked: f.parked, goArounds: f.goArounds, exitAt: f.exitAt, decisions: f.decisions && Object.keys(f.decisions).length, events: f.events && f.events.length } : null, end: !document.querySelector('#ovDeb').hidden, endTitle: (document.querySelector('#db-h') || {}).textContent, endText: (document.querySelector('#ovDeb') || {}).innerText }; });
   const sec = await p.evaluate(() => ({ lock: __ty.lockIn, master: __ty.sys.c.master, avn: __ty.sys.c.avn, mix: __ty.sys.c.mix, key: __ty.sys.c.key, sel: __ty.sys.c.sel, eng: __ty.sys.e.running, park: __ty.input.c.park, dist: __ty.parkDist() }));
   const fdmEv = await p.evaluate(() => __ty.fdm.s.events.filter((e) => e.kind === 'touchdown' || e.kind === 'bounce').map((e) => ({ kind: e.kind, t: e.t, text: e.text })));
   info('time', `${((Date.now() - T0) / 60000).toFixed(1)} min of real time, ${s.t.toFixed(0)} s simulated`);
@@ -401,7 +472,7 @@ async function mission(o = {}) {
   const D = A.dec, first = (k) => D[k] && D[k].first;
   const T = `[${M}${PART !== 'whole' ? ' ' + PART : ''}${ck ? ' checkride' : ''}]`;
   ok(!s.crashed && !(s.ended && !s.finished), `${T} flown without a crash`, s.crashed || '');
-  ok(s.finished && F.end, `${T} parked, secured and finished: the end card shows`, `${F.endTitle || ''}; step ${s.step}`);
+  ok(s.finished && F.end, `${T} parked, secured and finished: the debrief opens`, `${F.endTitle || ''}; step ${s.step}`);
   if (PART === 'whole') {
     ok(R.dispatch && R.dispatch.paused && /One Seven Two Alpha Victor/.test(R.dispatch.text) && /125\.65/.test(R.dispatch.text) && /KXYZ/.test(R.dispatch.text), `${T} dispatch sheet before the flight (paused): call sign, airport, parking, flight, weather, frequencies`, R.dispatch ? R.dispatch.text.split('\n').slice(0, 4).join(' / ').slice(0, 220) : '');
     ok(R.walk && R.walk.items.every((r) => r.done) && !R.walk.coverOn, `${T} walkaround: every check done, faults found and fixed`, R.walk ? R.walk.items.map((r) => `${r.id} ${r.first}${r.first !== r.last ? '→' + r.last : ''}`).join(', ') : '');
@@ -419,7 +490,7 @@ async function mission(o = {}) {
     if (dev) ok(dev.max < 2.5, `${T} taxi: on the Taxiway A centreline`, `max ${dev.max.toFixed(2)} m, rms ${dev.rms.toFixed(2)} m off the line`);
   }
   if (['whole', 'taxi', 'depart'].includes(PART)) {
-    ok(first('twr-call') === 'ok' && first('hold36-rb') === 'ok' && first('trap-3ak') === 'ok' && first('luaw-rb') === 'ok' && first('tko-rb') === 'ok' && !first('luaw-roll'), `${T} Tower: ready, hold short, (the similar call sign left alone), line up and wait, then the takeoff clearance`, JSON.stringify(['twr-call', 'hold36-rb', 'trap-3ak', 'luaw-rb', 'tko-rb', 'luaw-roll'].map((k) => k + ':' + (first(k) || '-'))));
+    ok(first('twr-call') === 'ok' && (SCEN === 'rbfix' ? D['hold36-rb'] && D['hold36-rb'].first === 'wrong' && D['hold36-rb'].okAfter : first('hold36-rb') === 'ok') && first('trap-3ak') === 'ok' && first('luaw-rb') === 'ok' && first('tko-rb') === 'ok' && !first('luaw-roll'), `${T} Tower: ready, hold short, (the similar call sign left alone), line up and wait, then the takeoff clearance`, JSON.stringify(['twr-call', 'hold36-rb', 'trap-3ak', 'luaw-rb', 'tko-rb', 'luaw-roll'].map((k) => k + ':' + (first(k) || '-'))));
   }
   const holdEv = A.ev.filter((e) => /^hold:/.test(e));
   ok(!Object.keys(A.inc).length && holdEv.every((e) => /with a clearance|cleared/i.test(e)), `${T} every hold line crossed only with a clearance (judged from the nose)`, holdEv.join(' | ') || 'no hold lines on this part');
@@ -448,17 +519,21 @@ async function mission(o = {}) {
   ok(sec.lock && sec.master < 0.5 && sec.avn < 0.5 && sec.mix < 0.05 && sec.key === 0 && !sec.eng && sec.sel !== 0, `${T} secured by the POH checklist: avionics and master off, mixture cutoff, ignition off, control lock in, fuel selector off BOTH`, JSON.stringify(sec));
   ok(F.last && F.last.mission === mis.id && F.last.mode === MODE, `${T} flight saved in this browser (${F.n} on record)`, JSON.stringify(F.last));
   const wrongs = Object.entries(D).filter(([, d]) => d.first === 'wrong').map(([k]) => k);
-  ok(!wrongs.length, `${T} a clean flight: no radio or procedure call marked wrong`, wrongs.join(', ') || 'none');
+  if (SCEN === 'rbfix') ok(wrongs.join() === 'hold36-rb', `${T} the only call marked wrong is the hold-short readback`, wrongs.join(', '));
+  else ok(!wrongs.length, `${T} a clean flight: no radio or procedure call marked wrong`, wrongs.join(', ') || 'none');
   if (ck) ok(rfbSeen.length === 0, `${T} checkride: no right/wrong shown while flying`, rfbSeen.slice(0, 3).join(' | ') || 'radio feedback line stayed empty');
   if (log.dgCheck) { const d = log.dgCheck, over = d.box.dg[0] < d.box.guide[2] && d.box.dg[1] < d.box.guide[3] && d.box.dg[2] > d.box.guide[0]; ok(ck ? d.route === 0 : d.route > 0 && !over, `${T} airport diagram from the cockpit while taxiing: ${ck ? 'no route drawn in a checkride' : 'the cleared route drawn, beside the guide'}`, JSON.stringify(d)); }
   // the end card's retry buttons: the same starting state again, and a fresh version of the same part
   if (F.end) {
-    const ids = await p.evaluate(() => [...document.querySelectorAll('#enbtns button')].map((b) => b.id));
-    await p.click('#en-same'); await p.waitForFunction(() => !__ty.ended && !__ty.finished, null, { timeout: 60000 });
+    await debriefChecks(p, { T, M, PART, MODE, mis, D, A, shot, ok, info });
+    if (SCEN === 'rbfix') await rbfixChecks(p, { T, log, shot });
+    if (SCEN === 'resume') await resumeChecks(p, { T, log, shot });
+    const ids = await p.evaluate(() => [...document.querySelectorAll('#db-btns button')].map((b) => b.textContent));
+    await p.click('#db-btns [data-b="0"]'); await p.waitForFunction(() => !__ty.ended && !__ty.finished, null, { timeout: 60000 });
     const a1 = await p.evaluate(() => ({ m: __ty.mission.id, seed: __ty.mission.seed, spot: __ty.mission.spot, part: __ty.part, mode: __ty.mode, step: __ty.stepId }));
     ok(a1.m === mis.id && a1.spot === mis.spot && a1.part === (PART === 'whole' ? null : PART) && a1.mode === MODE, `${T} "Fly it again" restarts the same day from the same starting point`, `${ids.join(', ')} -> ${JSON.stringify(a1)}`);
     // back to the end card (the test ends this second run at once), then a fresh version of the same part
-    await p.evaluate(() => __ty.finish()); await p.click('#en-fresh'); await p.waitForFunction(() => !__ty.finished, null, { timeout: 60000 });
+    await p.evaluate(() => __ty.finish()); await p.click('#db-btns [data-b="1"]'); await p.waitForFunction(() => !__ty.finished, null, { timeout: 60000 });
     const a2 = await p.evaluate(() => ({ m: __ty.mission.id, seed: __ty.mission.seed, ramp: __ty.mission.ramp, surprise: __ty.mission.surprise, occupied: __ty.mission.occupied, part: __ty.part, mode: __ty.mode }));
     ok(a2.m === 'fresh' && a2.part === (PART === 'whole' ? null : PART) && a2.mode === MODE && (mis.id !== 'fresh' || a2.seed !== mis.seed), `${T} "A fresh version": a new day for the same part`, JSON.stringify(a2));
   }
@@ -467,6 +542,133 @@ async function mission(o = {}) {
   ok(errs.length === 0, `${T} no page errors`, errs.slice(0, 3).join(' | '));
   meas[tag] = { mis, R, D, A, F, sec, takeoff, trimTest, turnTest, td: tdRep, roll, radioSaid, log, meas2, runup: meas.runup, stopAt: meas.stopAt, hsaStop: meas.hsaStop };
   await b.close();
+}
+
+// ---------------------------------------------------------------- Stage 4: the debrief that opens after the shutdown
+// Six separate results, the record kept in this browser, the timeline (marks and buttons for the same moments), a radio
+// moment (the instruction, your words, the decisive words playable), a taxi moment (the track over the route on the diagram),
+// a landing moment (from the side and from above), the scrubber, and "Practise this moment" on every moment.
+async function debriefChecks(p, { T, PART, MODE, shot, ok, info }) {
+  const d = await p.evaluate(() => {
+    const S = __ty.lastScore, R = __ty.lastRec, root = document.querySelector('#ovDeb');
+    return { open: !root.hidden, paused: __ty.paused, cats: S.cats.map((c) => ({ id: c.id, pct: c.pct, n: c.n, wrong: c.wrong })), tiles: [...root.querySelectorAll('.tile')].map((t) => t.innerText.replace(/\s+/g, ' ')),
+      items: S.items.map((i) => ({ id: i.id, cat: i.cat, res: i.res, t: i.t, note: i.note })), moments: S.moments.map((m) => ({ id: m.id, kind: m.kind, t: m.t, res: m.res, title: m.title, n: m.items.length, instr: !!m.instr, said: !!m.said, text: m.text })),
+      practise: S.practise.map((x) => `${x.catName}: ${x.title} (${x.part || 'whole'})`), verdict: S.verdict, chips: root.querySelectorAll('#db-chips .chip').length, marks: root.querySelectorAll('#db-tl .tm').length,
+      trace: R.trace.length, end: R.end, parts: R.parts.map((x) => x.sec).join(' '), kept: (JSON.parse(localStorage.getItem('aviation-academy-ty-records-v1') || '[]')).some((r) => r.id === R.id) };
+  });
+  ok(d.open && d.paused, `${T} debrief: opens after the shutdown, the airplane waits`, `${d.trace} track samples over ${Math.round(d.end)} s; parts ${d.parts}`);
+  const flown = d.cats.filter((c) => c.pct != null);
+  ok(d.tiles.length === 6 && (PART !== 'whole' || flown.length === 6), `${T} debrief: six separate results`, d.tiles.join(' | '));
+  ok(d.kept && d.trace > 50, `${T} debrief: the whole record (track, radio, decisions) kept in this browser`, `kept ${d.kept}`);
+  ok(d.moments.length >= 3 && d.chips === d.moments.length && d.marks === d.moments.length, `${T} debrief: a timeline of key moments (marks and buttons)`, d.moments.map((m) => `${Math.round(m.t)}s ${m.kind} ${m.res} ${m.title}`).join(' | '));
+  info(`${T} results`, d.cats.map((c) => `${c.id} ${c.pct ?? '-'}% (${c.n} items, ${c.wrong} wrong)`).join(', '));
+  info(`${T} moments`, d.moments.map((m) => `${Math.round(m.t)}s ${m.kind} ${m.res} ${m.title} (${m.n})`).join(' | '));
+  info(`${T} practise next`, d.practise.join(' | ') || 'nothing');
+  if (d.verdict) info(`${T} checkride verdict`, JSON.stringify(d.verdict));
+  const bad = d.items.filter((i) => i.res === 'wrong' || i.res === 'rec' || i.res === 'note');
+  info(`${T} items not right`, bad.map((i) => `${i.id} ${i.res}: ${i.note}`).join(' | ').slice(0, 1500) || 'none');
+  // one clock for everything: the recorded track, the radio's events and the other airplanes agree at the same moments
+  const sy = await p.evaluate(() => {
+    const R = __ty.lastRec, C = R.cols, rows = R.trace.map((r) => Object.fromEntries(C.map((c, i) => [c, r[i]]))), D2R = Math.PI / 180;
+    const at = (t) => rows.reduce((b, r) => (Math.abs(r.t - t) < Math.abs(b.t - t) ? r : b), rows[0]);
+    const out = { holds: [], tko: null, tds: [], landed: [] };
+    for (const e of R.events.filter((e) => e.kind === 'hold' && e.rwy)) { const r = at(e.t), nx = r.x + Math.sin(r.hdg * D2R) * R.noseD, ny = r.y + Math.cos(r.hdg * D2R) * R.noseD; out.holds.push(+(e.side === 'W' || e.side === 'E' ? Math.abs(nx - e.hx) : Math.abs(ny - e.hy)).toFixed(1)); }
+    const to = R.events.find((e) => e.kind === 'takeoff'); if (to) { const k = rows.findIndex((r, i) => i > 0 && rows[i - 1].gnd && !r.gnd && r.t <= to.t + 1 && r.t >= to.t - 60); out.tko = k > 0 ? { liftoffBefore: +(to.t - rows[k].t).toFixed(1), airborneThen: !at(to.t).gnd } : { liftoffBefore: null }; }
+    for (const d of R.tds) { const r = at(d.t); out.tds.push({ dt: +(r.t - d.t).toFixed(2), dxy: +Math.hypot(r.x - d.x, r.y - d.y).toFixed(1) }); }
+    for (const e of R.events.filter((e) => e.kind === 'traffic' && /has landed|off the runway/.test(e.text))) { const near = R.oth.filter((q) => Math.abs(q[0] - e.t) <= 1.5); out.landed.push(near.length ? Math.min(...near.map((q) => q[4])) : null); }
+    return out;
+  });
+  ok(sy.holds.every((d) => d < 4) && sy.tds.every((d) => Math.abs(d.dt) < 0.6 && d.dxy < 12) && (sy.tko == null || (sy.tko.airborneThen && sy.tko.liftoffBefore >= 0 && sy.tko.liftoffBefore < 30)) && sy.landed.every((z) => z != null && z < 4), `${T} one clock: hold-line events, the takeoff, touchdowns and the other airplanes line up with the recorded track`, JSON.stringify(sy));
+  await shot('20-debrief');
+  // a radio moment: the instruction, what you said, buttons to hear the decisive words
+  const rm = d.moments.find((m) => m.said && m.instr && m.res !== 'ok') || d.moments.find((m) => m.said && m.instr);
+  if (rm) {
+    await p.click(`#db-chips [data-m="${rm.id}"]`);
+    const r = await p.evaluate(() => { const m = document.querySelector('#db-mom'); return { who: [...m.querySelectorAll('.rl .who')].map((e) => e.textContent), play: [...m.querySelectorAll('[data-play]')].map((b) => b.textContent), marks: m.querySelectorAll('.rl mark').length, what: (m.querySelector('.what') || {}).textContent, prac: !!m.querySelector('[data-prac]') }; });
+    ok(r.who.some((w) => /said/.test(w)) && r.who.includes('You said') && r.play.length >= 2 && r.prac, `${T} debrief radio moment: the instruction, your words and play buttons, Practise this moment`, `${rm.title}: ${JSON.stringify(r)}`);
+    const pl = await p.evaluate(async () => { const S = __ty.lastScore, m = S.moments.find((x) => x.id === __ty.debrief.sel); if (!m || !m.instr) return null; const sp = m.dz && m.dz.spans && m.dz.spans[0]; const r = await __ty.voice.playClip(m.instr.id, sp ? sp[0] : null, sp ? sp[1] : null); __ty.voice.stopClip(); return r ? { t0: +r.t0.toFixed(2), t1: +r.t1.toFixed(2), span: sp, text: sp ? m.instr.text.slice(sp[0], sp[1]) : null } : 'failed'; });
+    ok(pl && pl !== 'failed' && pl.t1 > pl.t0, `${T} debrief: the controller's recording plays (the decisive words when there are some)`, JSON.stringify(pl));
+    if (E.SHOTS) await p.evaluate(() => document.querySelector('#db-mom').scrollIntoView());
+    await shot('21-debrief-radio');
+  }
+  // a taxi moment: the route Ground gave and the track on the diagram
+  const tm = d.moments.find((m) => m.kind === 'taxi' && m.res !== 'ok') || d.moments.find((m) => m.kind === 'taxi' && /^Taxi (out|in)/.test(m.title)) || d.moments.find((m) => m.kind === 'taxi');
+  if (tm) {
+    await p.click(`#db-chips [data-m="${tm.id}"]`);
+    const r = await p.evaluate(() => { const v = document.querySelector('#db-vis'); const tr = v.querySelector('svg.dg polyline.trk'); return { dg: !!v.querySelector('svg.dg'), trk: tr ? tr.getAttribute('points').split(' ').length : 0, route: v.querySelectorAll('.route .rt').length, scrub: !!v.querySelector('.scrub input') }; });
+    ok(r.dg && r.trk > 3 && r.scrub, `${T} debrief taxi moment: the recorded track on the airport diagram${r.route ? ' over the route Ground gave' : ''}`, `${tm.title}: ${JSON.stringify(r)}`);
+    const sc = await p.evaluate(() => { const i = document.querySelector('#db-vis .scrub input'), l = document.querySelector('#db-vis .scrub span'), a = l.textContent; i.value = 0; i.dispatchEvent(new Event('input')); const b = l.textContent; i.value = i.max; i.dispatchEvent(new Event('input')); return [a, b, l.textContent]; });
+    ok(new Set(sc).size >= 2, `${T} debrief: the scrubber moves the airplane along the track`, sc.join(' / '));
+    if (E.SHOTS) await p.evaluate(() => document.querySelector('#db-mom').scrollIntoView());
+    await shot('22-debrief-taxi');
+  }
+  // a landing moment: from the side (with a 3° path) and from above
+  const lm = d.moments.find((m) => m.kind === 'landing');
+  if (lm) {
+    await p.click(`#db-chips [data-m="${lm.id}"]`);
+    const r = await p.evaluate(() => { const v = document.querySelector('#db-vis'); return { side: v.querySelectorAll('svg.side').length, trk: v.querySelectorAll('svg.side polyline.trk').length, gp: !!v.querySelector('svg.side .gp'), td: !!v.querySelector('svg.side .tdm, svg.side .bad'), cap: [...v.querySelectorAll('.cap')].map((c) => c.textContent) }; });
+    ok(r.side === 2 && r.trk === 2 && r.gp, `${T} debrief landing moment: the approach from the side against a 3° path, and from above`, `${lm.title}: ${JSON.stringify(r)}`);
+    if (E.SHOTS) await p.evaluate(() => document.querySelector('#db-mom').scrollIntoView());
+    await shot('23-debrief-landing');
+  }
+  await p.evaluate(() => { document.querySelector('#db-mom').scrollIntoView(); });
+}
+
+// ---- Stage 4 scenarios
+// rbfix: the wrong readback (a takeoff clearance that was never given) while stopped at A1, corrected after Tower's query
+async function rbfixChecks(p, { T, log, shot }) {
+  const d = await p.evaluate(() => { const S = __ty.lastScore, it = S.items.find((i) => i.dec === 'hold36-rb'), rc = S.items.find((i) => i.id === 'recover-hold36-rb'), m = it && S.moments.find((x) => x.items.includes(it.id));
+    return { it: it && { res: it.res, w: it.w, note: it.note }, rc: rc && { res: rc.res, note: rc.note, cat: rc.cat }, m: m && { id: m.id, title: m.title, res: m.res, text: m.text, instr: m.instr && m.instr.text, said: m.said && m.said.text, want: m.want && m.want.text, dz: m.dz }, radio: S.cats.find((c) => c.id === 'radio').pct, judg: S.cats.find((c) => c.id === 'judg').pct, gnd: S.cats.find((c) => c.id === 'gnd').pct, holds: S.items.filter((i) => /^hold-/.test(i.id)).map((i) => i.id + ' ' + i.res) }; });
+  ok(log.rbWrong && log.rbWrong.gs < 0.5, `${T} the wrong readback was said while stopped at Alpha One`, JSON.stringify(log.rbWrong));
+  ok(d.it && d.it.res === 'rec', `${T} scoring: the readback counts as recovered (wrong first, corrected), not as right and not as wrong`, JSON.stringify(d.it));
+  ok(d.rc && d.rc.cat === 'judg' && d.rc.res === 'ok' && /after Tower queried you/.test(d.rc.note), `${T} scoring: Judgment credits the recovery`, JSON.stringify(d.rc));
+  ok(d.holds.every((h) => / ok$/.test(h)), `${T} scoring: the hold line is not charged (nothing was crossed)`, d.holds.join(', '));
+  ok(d.m && /You stopped before the holding position \(\d+ ft before the line\) and stayed there\./.test(d.m.text) && /after Tower queried you/.test(d.m.text), `${T} the moment says what the airplane did and what the radio did, apart`, d.m && d.m.text);
+  info(`${T} results with the recovery`, `radio ${d.radio}%, judgment ${d.judg}%, ground ${d.gnd}%`);
+  await p.click(`#db-chips [data-m="${d.m.id}"]`);
+  const r = await p.evaluate(() => { const m = document.querySelector('#db-mom'); return { rl: [...m.querySelectorAll('.rl')].map((e) => e.innerText.replace(/\s+/g, ' ')), marks: [...m.querySelectorAll('.rl mark')].map((e) => e.textContent), tries: (m.querySelector('.tries') || {}).textContent || '' }; });
+  ok(r.rl.length === 3 && r.marks.some((x) => /hold short/i.test(x)) && r.marks.some((x) => /cleared for takeoff/i.test(x)), `${T} the radio moment: Tower's words with "Hold short" marked, your words with "cleared for takeoff" marked, the right answer`, JSON.stringify(r));
+  await shot('24-rbfix-moment');
+}
+// cross: a deliberate hold-line crossing at A1 in a checkride, stopped on "hold position", the flight ended from the pause card
+async function crossChecks(p, { tag, M, PART, MODE, log, rfbSeen, shot, errs }) {
+  const T = `[${M} ${PART} ${MODE} cross]`;
+  const A = await p.evaluate(() => ({ inc: { ...__ty.atc.st.incursion }, ev: __ty.atc.st.events.filter((e) => e.kind === 'hold').map((e) => e.text), log: __ty.tray.log.map((x) => (x.who ? x.who + ': ' : '') + x.text).slice(-6) }));
+  ok(log.xInc && A.inc['18/36@A1'] && A.ev.some((e) => /CROSSED the hold line for runway 18\/36 at A1 without a clearance/.test(e)), `${T} the crossing is found from the airplane's position (the nose past the line)`, `${JSON.stringify(log.xInc)} ${A.ev.join(' | ')}`);
+  ok(A.log.some((x) => /hold position/i.test(x)), `${T} Tower: "hold position"`, A.log.join(' | '));
+  ok(ck(MODE) ? rfbSeen.length === 0 : true, `${T} checkride: no right/wrong shown while flying`, rfbSeen.slice(0, 3).join(' | ') || 'radio feedback line stayed empty');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#ovPause:not([hidden])', { timeout: 30000 });
+  await p.evaluate(() => { __ty.S.st.noRender = false; }); await shot('25-pause-end-here');
+  await p.click('#pa-deb');
+  await p.waitForSelector('#ovDeb:not([hidden])', { timeout: 60000 });
+  const d = await p.evaluate(() => { const S = __ty.lastScore, R = __ty.lastRec; const h = S.items.find((i) => i.id.startsWith('hold-18/36@A1')), hp = S.items.find((i) => i.id.startsWith('holdpos@')), m = h && S.moments.find((x) => x.items.includes(h.id));
+    return { ended: R.ended, sub: document.querySelector('#db-sub').textContent, h: h && { res: h.res, crit: h.crit, w: h.w, cat: h.cat, note: h.note }, hp: hp && { res: hp.res, note: hp.note }, v: S.verdict, vtxt: (document.querySelector('#db-verdict') || {}).innerText || '', m: m && { id: m.id, title: m.title, res: m.res }, wrong: S.items.filter((i) => i.res === 'wrong').map((i) => i.cat + ' ' + i.id), prac: S.practise.map((x) => x.title), kept: JSON.parse(localStorage.getItem('aviation-academy-ty-records-v1') || '[]').some((r) => r.id === R.id), resume: localStorage.getItem('aviation-academy-ty-resume-v1') }; });
+  ok(d.ended === 'stopped' && /not finished/.test(d.sub) && d.kept && !d.resume, `${T} "End here and debrief": scored, kept, and nothing left to resume`, `${d.sub}; kept ${d.kept}`);
+  ok(d.h && d.h.res === 'wrong' && d.h.crit && d.h.cat === 'gnd' && d.h.w === 4, `${T} scoring: the crossing is a critical Ground operations item`, JSON.stringify(d.h));
+  ok(d.wrong.filter((x) => /18\/36@A1|tko-noclr|trap/.test(x)).length === 1, `${T} scoring: charged once`, d.wrong.join(', '));
+  ok(d.hp && d.hp.res === 'ok', `${T} scoring: "hold position" obeyed (stopped within 8 s)`, JSON.stringify(d.hp));
+  ok(d.v && d.v.pass === false && /Unsatisfactory/.test(d.vtxt) && /Hold line/.test(d.vtxt), `${T} checkride verdict: Unsatisfactory, naming the hold line`, d.vtxt.replace(/\s+/g, ' '));
+  ok(d.prac.length >= 1, `${T} practise next`, d.prac.join(' | '));
+  await p.click(`#db-chips [data-m="${d.m.id}"]`);
+  const r = await p.evaluate(() => { const v = document.querySelector('#db-vis'), tr = v.querySelector('svg.dg polyline.trk'), pu = v.querySelector('svg.dg .pulse'); return { trk: tr ? tr.getAttribute('points').split(' ').length : 0, bad: v.querySelectorAll('circle.bad').length, pulse: pu && pu.style.display !== 'none' ? [+pu.getAttribute('cx'), +pu.getAttribute('cy')] : null, prac: (document.querySelector('#db-mom [data-prac]') || {}).textContent }; });
+  ok(d.m.res === 'wrong' && r.trk > 3 && r.bad >= 1 && r.pulse && Math.abs(r.pulse[0] + 38.1) < 1, `${T} the moment "${d.m.title}": the track over the diagram, the place marked, the hold line highlighted, ${r.prac}`, JSON.stringify(r));
+  await shot('26-cross-debrief');
+  if (E.SHOTS) { await p.evaluate(() => document.querySelector('#db-mom').scrollIntoView()); await shot('27-cross-moment'); }
+  ok(errs.length === 0, `${T} no page errors`, errs.slice(0, 3).join(' | '));
+}
+const ck = (m) => m === 'checkride';
+// resume: the flight was closed on the downwind, resumed from the start screen, and finished
+async function resumeChecks(p, { T, log, shot }) {
+  const r = log.resumed || {};
+  ok(r.card && r.card.go && /interrupted/i.test(r.card.text) && /pattern/i.test(r.card.text), `${T} the start screen offers to resume, from the start of the pattern`, JSON.stringify(r.card));
+  ok(r.after && r.after.part === 'pattern' && Math.abs(r.after.alt - 2450) < 200, `${T} resumed at the start of the pattern part (downwind, pattern altitude)`, JSON.stringify({ before: r.where, after: r.after }));
+  const d = await p.evaluate(() => { const R = __ty.lastRec, S = __ty.lastScore; return { parts: R.parts.map((x) => x.sec + (x.resumed ? '*' : '')), dec: R.decisions.map((x) => x.id), t0: R.trace[0][0], tN: R.trace[R.trace.length - 1][0], n: R.trace.length, ctl: S.items.filter((i) => i.cat === 'ctl').map((i) => i.id), app: S.items.filter((i) => i.cat === 'app').map((i) => i.id), resume: localStorage.getItem('aviation-academy-ty-resume-v1'), tl: [...document.querySelectorAll('#db-tl text')].map((e) => e.textContent) }; });
+  ok(d.parts.some((x) => x.endsWith('*')) && d.tl.includes('resumed'), `${T} the timeline marks where the flight was resumed`, d.parts.join(' '));
+  ok(r.decBefore && r.decBefore.every((k) => d.dec.includes(k)) && d.dec.includes('land-rb') === d.dec.includes('land-rb'), `${T} the decisions before the interruption are kept, once each`, `${r.decBefore} -> ${d.dec}`);
+  ok(new Set(d.dec).size === d.dec.length, `${T} no decision counted twice`, d.dec.join(','));
+  ok(d.t0 < 5 && d.n > r.traceBefore && d.ctl.some((x) => /^(tko-cl|liftoff|climb)$/.test(x)) && d.app.some((x) => /^td-/.test(x)), `${T} one record: the takeoff (before) and the landing (after) are both scored`, `ctl ${d.ctl} app ${d.app}; ${d.n} samples from ${d.t0} to ${d.tN} s`);
+  ok(!d.resume, `${T} the finished flight leaves nothing to resume`);
 }
 
 // the Stage 1 lap names still work: START=ramp|runway|downwind|final flies that part of today's flight to the end
@@ -765,6 +967,119 @@ async function pad() {
   await b.close();
 }
 
+// ---------------------------------------------------------------- Stage 4: the radio never takes the controls
+// Stopped at A1 with the engine running (Tower to call): hold the brakes and a rudder pedal, then talk with the number keys
+// and with a mouse click on a radio button; press Space while a radio button has the keyboard focus. The brakes and the
+// rudder must stay exactly as held, and Space must brake (not press the focused button). Then the mouse yoke: dragging in
+// the view while a transmission plays keeps the yoke where the mouse holds it.
+async function radioIn() {
+  const { b, p, errs } = await open({ url: 'test-yourself/?lockstep=1&m=main&seed=7&nodisp=1&part=depart', w: 1440, h: 900, dsf: DSF });
+  await p.waitForFunction(() => window.__ty && __ty.atc && __ty.out().t != null, null, { timeout: 400000 });
+  await p.evaluate(() => { __ty.S.st.noRender = true; });
+  const st = () => p.evaluate(() => { const c = __ty.input.c, A = __ty.atc; return { bL: c.brakeL, bR: c.brakeR, rud: c.rud, elev: c.elev, ail: c.ail, thr: c.throttle, park: c.park, gs: __ty.out().gs, mine: A.st.said ? A.st.said.t : -1, tx: __ty.tray.log.length, ch: A.choices().list.map((x) => x.k), act: A.st.com.act, busy: A.air.some((x) => x.freq === A.st.com.act && x.started && !x.ended && !x.atis), focus: document.activeElement && (document.activeElement.dataset.k || document.activeElement.id || document.activeElement.tagName) }; });
+  const adv = (t) => p.evaluate((t) => { __ty.advance(t); __ty.frame(0.016); }, t);
+  // to Tower first (key Y swaps the frequencies after the standby is set by its button)
+  await p.click('.rtune button[data-f="118300"]'); await p.keyboard.press('KeyY'); await adv(0.5);
+  if ((await st()).park) { await p.keyboard.press('KeyP'); await adv(0.2); }
+  // hold the toe brakes and the left pedal
+  await p.keyboard.down('Space'); await p.keyboard.down('KeyQ'); await adv(1.0);
+  const s0 = await st();
+  ok(s0.bL > 0.9 && s0.bR > 0.9 && s0.rud < -0.5, 'radio vs controls: brakes and left rudder held before talking', JSON.stringify(s0));
+  // talk with the number key while both are held
+  await p.keyboard.press('Digit1'); await adv(1.5);
+  const s1 = await st();
+  ok(s1.mine > s0.mine && s1.bL > 0.9 && s1.bR > 0.9 && Math.abs(s1.rud - s0.rud) < 0.05 && s1.gs < 0.3, 'radio vs controls: a number key transmits; the brakes and the rudder stay held', `${s0.mine} -> ${s1.mine} of my transmissions; brakes ${s1.bL.toFixed(2)}/${s1.bR.toFixed(2)}, rudder ${s1.rud.toFixed(2)} (was ${s0.rud.toFixed(2)}), ${s1.gs.toFixed(2)} kt`);
+  // a mouse click on a radio button while the keys are still held (once Tower has answered and the frequency is quiet)
+  for (let k = 0; k < 40; k++) { await adv(1); const q = await st(); if (!q.busy && !q.ch.includes('m_ready') && q.ch.length) break; }
+  const s2a = await st(); let clicked = null;
+  if (s2a.ch.length) { clicked = s2a.ch[0]; await p.click(`#rch button[data-k="${clicked}"]`); await adv(1.0); }
+  const s2 = await st();
+  ok(clicked && s2.mine > s2a.mine && s2.bL > 0.9 && Math.abs(s2.rud - s0.rud) < 0.05, 'radio vs controls: a click on a radio button transmits; the held keys keep working', `clicked ${clicked}; brakes ${s2.bL.toFixed(2)}, rudder ${s2.rud.toFixed(2)}, focus on ${s2.focus}`);
+  await p.keyboard.up('Space'); await p.keyboard.up('KeyQ'); await adv(1.0);
+  const s3 = await st();
+  ok(s3.bL < 0.1 && Math.abs(s3.rud) < 0.1, 'radio vs controls: letting go releases them (nothing stuck)', JSON.stringify({ bL: s3.bL, rud: s3.rud }));
+  // Space while a radio button has the focus: brakes, and no transmission
+  for (let k = 0; k < 40; k++) { await adv(1); const q = await st(); if (!q.busy && q.ch.length) break; }
+  const s4a = await st();
+  const has = await p.evaluate(() => { const bt = document.querySelector('#rch button:not([disabled])'); if (!bt) return null; bt.focus(); return bt.dataset.k; });
+  await p.keyboard.down('Space'); await adv(0.8);
+  const s4 = await st();
+  await p.keyboard.up('Space'); await adv(0.8);
+  const s5 = await st();
+  ok(has && s4.focus === has && s4.bL > 0.9 && s5.mine === s4a.mine, 'radio vs controls: Space with a radio button focused brakes and does not press the button', `focused ${has}; brakes ${s4.bL.toFixed(2)}; my transmissions ${s4a.mine} -> ${s5.mine}`);
+  // the mouse yoke: hold a drag in the view, then talk with a number key; the yoke stays where the mouse holds it
+  const box = await p.evaluate(() => { const r = document.querySelector('#stage canvas, canvas').getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.45 }; });
+  await p.mouse.move(box.x, box.y); await p.mouse.down(); await p.mouse.move(box.x + 60, box.y + 50, { steps: 4 }); await adv(0.5);
+  const m0 = await st(); for (let k = 0; k < 40; k++) { await adv(1); const q = await st(); if (!q.busy && q.ch.length) break; }
+  const chs = (await st()).ch; if (chs.length) await p.keyboard.press('Digit' + Math.min(chs.length, 2)); await adv(1.0);
+  const m1 = await st();
+  ok(m0.ail > 0.1 && m0.elev > 0.1 && Math.abs(m1.ail - m0.ail) < 0.05 && Math.abs(m1.elev - m0.elev) < 0.05 && m1.mine > m0.mine, 'radio vs controls: the mouse yoke keeps its position through a transmission', `yoke ${m0.ail.toFixed(2)}/${m0.elev.toFixed(2)} -> ${m1.ail.toFixed(2)}/${m1.elev.toFixed(2)}; my transmissions ${m0.mine} -> ${m1.mine}`);
+  await p.mouse.up();
+  ok(errs.length === 0, 'no page errors (radio vs controls)', errs.slice(0, 3).join(' | '));
+  await b.close();
+}
+
+// ---------------------------------------------------------------- Stage 4: different frame rates give the same flight
+// The physics runs in fixed 1/240 s steps whatever the screen does. The same takeoff (full power, the same pitch input
+// from the same key held for the same time) at 30, 60 and 144 frames a second, and at an uneven 15 to 144: the speed,
+// the distance and the height after 25 s must agree. A key held for exactly 1 s moves the controls the same at each rate.
+async function fps() {
+  const { b, p, errs } = await open({ url: 'test-yourself/?lockstep=1&m=main&seed=7&nodisp=1&part=tko', w: 1280, h: 800 });
+  await p.waitForFunction(() => window.__ty && __ty.atc && __ty.out().t != null, null, { timeout: 400000 });
+  await p.evaluate(() => { __ty.S.st.noRender = true; });
+  const rows = [];
+  for (const rate of [30, 60, 144, 'jitter']) {
+    await p.evaluate(() => { __ty.begin(__ty.missionOf('main', 7), 'tko', { noDisp: true, mode: 'practice' }); __ty.S.st.noRender = true; });
+    await p.waitForFunction(() => __ty.atc && __ty.out().t != null, null, { timeout: 60000 });
+    // the same inputs at every rate: full throttle by key (R held 2 s), then the yoke back (S) from 14 s to 16.5 s
+    const run = async (sec, keysDown) => p.evaluate(([rate, sec]) => {
+      let t = 0, seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      __ty.setLock(false);
+      try { while (t < sec - 1e-6) { const dt = Math.min(sec - t, rate === 'jitter' ? 1 / (15 + rnd() * 129) : 1 / rate); __ty.frame(dt); t += dt; } } finally { __ty.setLock(true); }
+      return t;
+    }, [rate, sec]);
+    if (await p.evaluate(() => __ty.input.c.park)) await p.keyboard.press('KeyP');
+    await p.keyboard.down('KeyR'); await run(2.0); await p.keyboard.up('KeyR');
+    const thr = await p.evaluate(() => __ty.input.c.throttle);
+    await run(12.0);
+    await p.keyboard.down('KeyS'); await run(2.5); await p.keyboard.up('KeyS');
+    await run(8.5);
+    const o = await p.evaluate(() => { const o = __ty.out(); return { t: o.t, y: o.y, x: o.x, agl: o.agl, ias: o.ias, pitch: o.pitch, crashed: __ty.fdm.s.crashed && __ty.fdm.s.crashed.text }; });
+    // a key held for exactly 1 s
+    await p.keyboard.down('KeyD'); await run(1.0); const ail = await p.evaluate(() => __ty.input.c.ail); await p.keyboard.up('KeyD'); await run(0.5);
+    rows.push({ rate, thr, ...o, ail });
+    info(`frame rate ${rate}`, `after ${o.t.toFixed(1)} s: ${(o.y * 3.281).toFixed(0)} ft down the runway, ${(o.agl * 3.281).toFixed(0)} ft up, ${o.ias.toFixed(1)} KIAS, pitch ${o.pitch.toFixed(1)}°; throttle after 2 s of R ${(thr * 100).toFixed(0)}%; aileron after 1 s of D ${(ail * 100).toFixed(0)}%`);
+  }
+  const ref = rows.find((r) => r.rate === 60), spread = (k) => Math.max(...rows.map((r) => Math.abs(r[k] - ref[k])));
+  ok(rows.every((r) => !r.crashed && Math.abs(r.t - ref.t) < 0.02), 'frame rates: the same simulated time at 30, 60, 144 and uneven frames', rows.map((r) => `${r.rate}: ${r.t.toFixed(3)} s`).join(', '));
+  ok(spread('thr') < 0.02 && spread('ail') < 0.03, 'frame rates: a key held for the same time moves the controls the same', `throttle spread ${(spread('thr') * 100).toFixed(1)}%, aileron spread ${(spread('ail') * 100).toFixed(1)}%`);
+  ok(spread('ias') < 1.5 && spread('y') < 15 && spread('agl') < 3, 'frame rates: the same takeoff (speed, distance, height) at every rate', `largest differences from 60 fps: ${spread('ias').toFixed(2)} kt, ${(spread('y') * 3.281).toFixed(1)} ft along, ${(spread('agl') * 3.281).toFixed(1)} ft up`);
+  ok(errs.length === 0, 'no page errors (frame rates)', errs.slice(0, 3).join(' | '));
+  await b.close();
+}
+
+// ---------------------------------------------------------------- Stage 4: labels stay on their parts while the camera moves
+// The walkaround's labels (one per check) are placed over the 3D airplane. Drag to walk around it and, after every drawn
+// frame, compare each label with where its part is in the picture just drawn. First the old way (labels placed before the
+// frame is drawn, with the previous frame's camera), then the page as built (placed after the drawing).
+async function labels() {
+  const { b, p, errs } = await open({ url: 'test-yourself/?lockstep=1&m=main&seed=7&first=1', w: 1280, h: 800, dsf: DSF });
+  await p.waitForSelector('#ovDisp:not([hidden])', { timeout: 400000 }); await p.click('#di-go');
+  await p.waitForFunction(() => __ty.pre && __ty.pre.run && !__ty.pre.flying && !__ty.paused, null, { timeout: 300000, polling: 200 });
+  const frame = async () => { const f0 = await p.evaluate(() => +document.querySelector('#stage').dataset.frames || 0); await p.waitForFunction((f) => (+document.querySelector('#stage').dataset.frames || 0) >= f, f0 + 1, { timeout: 120000, polling: 30 }); };
+  // measured in every drawn frame, right after the drawing: each visible label against its part in that picture
+  await p.evaluate(() => { window.__lbl = { worst: 0, n: 0, frames: 0 }; window.__lblMeasure = () => { const L = window.__lbl; L.frames++; for (const el of document.querySelectorAll('#hots .hot')) { if (el.hidden || document.querySelector('#hots').hidden) continue; const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(el.style.transform); const q = __ty.pre.screenOf(el.dataset.id); if (!m || !q) continue; L.n = Math.max(L.n, 1); L.worst = Math.max(L.worst, Math.hypot(+m[1] - q.x, +m[2] - q.y)); } }; });
+  const err = () => p.evaluate(() => ({ ...window.__lbl }));
+  const box = await p.evaluate(() => { const r = document.querySelector('#stage canvas').getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.6 }; });
+  const sweep = async () => { await p.evaluate(() => { window.__lbl = { worst: 0, n: 0, frames: 0 }; }); await p.mouse.move(box.x, box.y); await p.mouse.down(); for (let k = 1; k <= 8; k++) { await p.mouse.move(box.x + k * 45, box.y + (k % 2 ? 6 : -6), { steps: 3 }); await frame(); } await p.mouse.up(); for (let k = 0; k < 4; k++) await frame(); return err(); };
+  await p.evaluate(() => __ty.S.onDrawn(() => window.__lblMeasure())); const before = await sweep();
+  await p.evaluate(() => __ty.S.onDrawn(() => { __ty.pre.place(); window.__lblMeasure(); })); const after = await sweep();
+  info('labels while walking around the airplane', `placed before drawing (the old way): up to ${before.worst.toFixed(1)} px off their parts over ${before.frames} frames; placed after drawing (now): up to ${after.worst.toFixed(1)} px over ${after.frames} frames`);
+  ok(after.n >= 1 && after.frames >= 8 && after.worst < 1.5, 'labels stay on their parts while the camera moves (walkaround)', `worst ${after.worst.toFixed(2)} px over ${after.frames} drawn frames of dragging`);
+  ok(errs.length === 0, 'no page errors (labels)', errs.slice(0, 3).join(' | '));
+  await b.close();
+}
+
 // ---------------------------------------------------------------- touch, on a phone-sized screen
 async function touch() {
   const { b, p, errs } = await open({ url: 'test-yourself/?lockstep=1&start=runway&touch=1', w: 390, h: 844, touch: true, dsf: DSF > 1 ? 3 : 1 });
@@ -856,6 +1171,9 @@ async function boot() {
   if (ONLY.includes('mouse')) await mouse();
   if (ONLY.includes('pad')) await pad();
   if (ONLY.includes('touch')) await touch();
+  if (ONLY.includes('radioin')) await radioIn();
+  if (ONLY.includes('fps')) await fps();
+  if (ONLY.includes('labels')) await labels();
   const fail = res.filter((r) => r.startsWith('FAIL')).length;
   console.log(`\n${res.filter((r) => r.startsWith('PASS')).length} pass, ${fail} fail`);
   fs.writeFileSync(path.join(OUT, 'ty-results.json'), JSON.stringify({ res, meas }, null, 1));

@@ -6,7 +6,8 @@
    strip runs along the bottom, the guide (with the compact checklist) and the map sit in the top corners, the radio tray on
    the right below the map: away from the windshield, the instruments and the brakes. Nothing ever covers the runway ahead.
    On touch screens the yoke pad and the throttle are at the two bottom corners. Stage 2: the walkaround panels.
-   Stage 3: the dispatch sheet, the airport diagram panel (left, over the guide), Practice and Checkride. */
+   Stage 3: the dispatch sheet, the airport diagram panel (left, over the guide), Practice and Checkride.
+   Stage 4: the debrief (six results, the timeline of key moments, practise next) and resuming an interrupted flight. */
 :root{color-scheme:dark;--ink:#EAF0F4;--mut:#A9B6C1;--glass:rgba(16,24,31,.78);--glass2:rgba(16,24,31,.9);--line:rgba(234,240,244,.18);--amber:#FFB547;--green:#5BD38A;--red:#FF6B5E;--blue:#7DB7FF;--mag:#E58BD0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -132,6 +133,49 @@ ul.sumlist{margin:6px 0;padding-left:20px}ul.sumlist li{margin:3px 0}
 body[data-mode=checkride] #cue,body[data-mode=checkride] #rfb,body[data-mode=checkride] .gnav #gprev,body[data-mode=checkride] .gnav #gnext{display:none}
 body[data-mode=checkride] #gp{display:block;color:var(--mut);font-size:12px}
 body[data-mode=checkride] #top .ttl{border-color:rgba(229,139,208,.7)}
+/* Stage 4: resuming, and the debrief */
+#resume:empty{display:none}#resume{margin:6px 0 10px;padding:10px 12px;border:1px solid rgba(232,165,49,.6);border-radius:10px;background:rgba(232,165,49,.1)}#resume p{margin:0 0 6px}#resume .btns{margin-top:6px}
+.sumlist .lnk,#db-items .lnk{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit}
+.ov.deb{place-items:start center;overflow:auto}
+.dcard{width:min(1180px,100%);max-height:none;margin:0 auto 20px;padding:16px 20px 20px;outline:none}
+.dhead{display:flex;gap:14px;align-items:flex-start}.dhead>div:first-child{flex:1}.dhead h1{margin:0}.dx{padding:4px 10px}
+.verdict{padding:8px 12px;border-radius:10px;border:1px solid var(--line);max-width:420px;font-size:12.5px}.verdict b{display:block;font-size:17px}.verdict span{color:var(--mut)}.verdict ul{margin:4px 0 0;padding-left:18px}
+.verdict.good{border-color:var(--green);background:rgba(91,211,138,.1)}.verdict.good b{color:var(--green)}.verdict.bad{border-color:var(--red);background:rgba(255,107,94,.1)}.verdict.bad b{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.tile{display:grid;text-align:left;padding:9px 10px 8px;gap:1px;position:relative;overflow:hidden}.tile .tn{font-size:12px;color:var(--mut)}.tile b{font:700 26px/1.1 "B612 Mono",monospace}.tile i{font-style:normal;font-size:12.5px}.tile small{font-size:10.5px;color:var(--mut);margin-top:3px}
+.tile em{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:currentColor;opacity:.7}
+.tile.good b,.tile.good em{color:var(--green)}.tile.ok b,.tile.ok em{color:#9fd37a}.tile.mid b,.tile.mid em{color:var(--amber)}.tile.bad b,.tile.bad em{color:var(--red)}.tile.nf b{color:var(--mut)}
+.tile[aria-pressed=true]{border-color:var(--amber);background:rgba(232,165,49,.14)}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(234,240,244,.04)}.pcard .pk{font-size:11.5px;color:var(--amber);letter-spacing:.03em}.pcard b{display:block;font-size:15px;margin:2px 0 4px}.pcard p{margin:4px 0;font-size:13px}.pcard .tip,.its .tip{color:var(--blue)}.pcard .btns{margin-top:8px}
+.tlh{display:flex;gap:10px;align-items:baseline}.tlh .sub{font-size:12px}
+svg.tl{display:block;width:100%;height:auto;margin-top:2px}.tl .tlp{font-size:11px;fill:#cfd8df}.tl .tlt{font-size:10.5px;fill:#9fb0bd}
+.tl .tm{cursor:pointer}.tl .tm circle{stroke:#111;stroke-width:1.5}.tl .tm.sel circle{stroke:#fff;stroke-width:3}
+.r-ok circle,.tl .r-ok circle{fill:var(--green)}.tl .r-note circle{fill:var(--amber)}.tl .r-rec circle{fill:#7DB7FF}.tl .r-wrong circle{fill:var(--red)}.tl .r-info circle{fill:#889}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;scrollbar-width:thin}.chip{flex:none;font-size:12px;padding:4px 8px;display:flex;gap:5px;align-items:center;white-space:nowrap}.chip span{font-family:"B612 Mono",monospace;color:var(--mut)}.chip i{font-style:normal;font-weight:700}
+.chip.r-ok i{color:var(--green)}.chip.r-note i{color:var(--amber)}.chip.r-rec i{color:var(--blue)}.chip.r-wrong i{color:var(--red)}.chip[aria-pressed=true]{border-color:var(--amber);background:rgba(232,165,49,.16)}
+.mom{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(10,15,20,.35)}
+.mh{display:flex;gap:10px;align-items:center}.mh h3{margin:0;font-size:16px}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;border:1px solid currentColor;white-space:nowrap}.badge.r-ok{color:var(--green)}.badge.r-note{color:var(--amber)}.badge.r-rec{color:var(--blue)}.badge.r-wrong{color:var(--red)}.badge.r-info{color:var(--mut)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.mtxt .what{font-size:14px;margin:0 0 6px}.mtxt .where{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.radio{display:grid;gap:6px;margin:6px 0}.rl{border-left:3px solid var(--blue);padding:4px 8px;background:rgba(125,183,255,.07);border-radius:0 8px 8px 0}.rl.you{border-left-color:var(--amber);background:rgba(232,165,49,.07)}.rl.want{border-left-color:var(--green);background:rgba(91,211,138,.07)}
+.rl .who{font-size:11.5px;color:var(--mut);letter-spacing:.03em}.rl p{margin:2px 0 4px;font-size:13.5px}.rl mark{background:rgba(125,183,255,.35);color:#fff;border-radius:3px;padding:0 2px}.rl mark.bad{background:rgba(255,107,94,.45)}.rl mark.good{background:rgba(91,211,138,.4)}
+.pb{display:flex;gap:6px;flex-wrap:wrap}.pb button{font-size:12px;padding:3px 9px}.pb button.on{border-color:var(--green);color:var(--green)}
+.tries{font-size:12px;color:var(--mut);margin:2px 0}
+ul.its{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}ul.its li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:13px}ul.its.small li{font-size:12.5px}ul.its li>i{font-style:normal;font-weight:700}
+ul.its li.r-ok>i{color:var(--green)}ul.its li.r-note>i{color:var(--amber)}ul.its li.r-rec>i{color:var(--blue)}ul.its li.r-wrong>i{color:var(--red)}ul.its li.r-info>i{color:var(--mut)}ul.its small{color:var(--mut)}ul.its .tip{display:block;font-style:normal;font-size:12px;margin-top:2px}
+#db-items h3{font-size:14px;margin:12px 0 4px;color:var(--amber)}#db-all summary{cursor:pointer;margin-top:12px;color:var(--mut)}
+.mvis{min-width:0}.dgw{background:#fff;border-radius:8px;overflow:hidden}.ddg{max-height:380px}.ddg .legend{display:none}.ddg .trk{fill:none;stroke:#E8A531;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:.95}.ddg circle.bad{fill:none;stroke:#B3261E;stroke-width:5}
+.legend{font-size:11.5px;color:var(--mut);margin:5px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.legend .k{display:inline-block;width:16px;height:5px;border-radius:2px;vertical-align:middle;margin-right:4px}.k.route{background:#1D5FA8}.k.trk{background:#E8A531}.k.you{background:#A8236E;height:9px;width:9px;border-radius:50%}.k.hold{background:#F2A900}.k.oth{background:#0B6B7A;height:9px;width:9px;border-radius:50%}
+.scrub{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin:4px 0}.scrub input{flex:1}.scrub span{min-width:0;font-family:"B612 Mono",monospace;font-size:11.5px}
+.pv{margin-bottom:6px}.pv .cap{font-size:12px;color:var(--mut);margin:2px 0}
+svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pmap{max-height:420px}
+.side .grid{stroke:rgba(234,240,244,.12)}.side .ax{font-size:11px;fill:#9fb0bd}.side .lbl,.pmap .lbl{font-size:11.5px;fill:#fff}.side .gp{stroke:#7DB7FF;stroke-width:2;stroke-dasharray:6 5}.side .gate{stroke:rgba(255,181,71,.6);stroke-dasharray:3 4}
+.trk{fill:none;stroke:#E8A531;stroke-width:2.5;stroke-linejoin:round}.pmap .trk.dim{stroke:rgba(232,165,49,.28);stroke-width:1.5}.pmap .pl{font-size:13px;fill:#fff;font-weight:700}
+.side .tdm,.side .okm{fill:var(--green);stroke:#111}.side .bad{fill:var(--red);stroke:#111}.side .gam{fill:var(--blue);stroke:#111}
+.acm path,.acm circle{fill:#E58BD0;stroke:#111;stroke-width:1.2}.acm.oth path{fill:#7fd3e0}.acm text{font-size:10px;fill:#dff}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}.mgrid{grid-template-columns:1fr}.pcards{grid-template-columns:1fr}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.tile b{font-size:21px}.tile small{display:none}.dcard{padding:12px 12px 16px}.dhead{flex-wrap:wrap}.verdict{max-width:none;width:100%;order:3}}
 /* phones and narrow windows */
 @media (max-width:760px){
   #top{max-width:calc(100vw - 150px);gap:5px}#top .tag small,#top .ttl,#top kbd{display:none}#top .panel{padding:5px 8px;font-size:12px}
@@ -158,7 +202,7 @@ body[data-mode=checkride] #top .ttl{border-color:rgba(229,139,208,.7)}
 </style>
 <div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
-<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 3 preview · <span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small><span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdeb" class="panel" hidden>Debrief</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
 <section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="ckl"></div><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
 <section id="walk" class="panel" hidden aria-label="Walkaround"><h2>Walkaround</h2><div id="prelist"></div></section>
 <section id="insp" class="panel" hidden aria-label="A close look"></section>
@@ -187,7 +231,8 @@ body[data-mode=checkride] #top .ttl{border-color:rgba(229,139,208,.7)}
 <div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
 <div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
   <h1 id="st-h">Test Yourself: fly a whole flight</h1>
-  <p class="sub">Stage 3 preview. Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). You fly one trip around the pattern from your parking place back to it: walk around the airplane, start it, get the ATIS, taxi with Ground, do the run-up, depart with Tower, find the traffic, land or go around, turn off, taxi back, park and shut down. The radio never stops the airplane: you talk while you fly.</p>
+  <div id="resume"></div>
+  <p class="sub">Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). You fly one trip around the pattern from your parking place back to it: walk around the airplane, start it, get the ATIS, taxi with Ground, do the run-up, depart with Tower, find the traffic, land or go around, turn off, taxi back, park and shut down. The radio never stops the airplane: you talk while you fly. After the shutdown, a debrief scores six things separately and shows each key moment of your flight.</p>
   <h2>The day</h2><div class="starts" id="mis"></div>
   <h2>How</h2><div class="starts two" id="modes"></div>
   <h2>Start from</h2><div class="starts" id="parts"></div>
@@ -200,6 +245,7 @@ body[data-mode=checkride] #top .ttl{border-color:rgba(229,139,208,.7)}
 <div id="ovDisp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="di-h"><h1 id="di-h">Dispatch</h1><div id="dispbody"></div><div class="btns"><button class="primary" id="di-go">Go to the airplane</button><button id="di-dg">Airport diagram</button><button id="di-back">Change the flight</button></div></div></div>
 <div id="ovHelp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="hl-h"><h1 id="hl-h">Controls</h1><div id="helpbody"></div><div class="btns"><button class="primary" data-close>Back to flying</button></div></div></div>
 <div id="ovSet" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="se-h"><h1 id="se-h">Settings</h1><div id="setbody"></div><div class="btns"><button class="primary" data-close>Done</button></div></div></div>
-<div id="ovPause" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="pa-h"><h1 id="pa-h">Paused</h1><p class="sub">The airplane waits where it is. Nothing pauses unless you do it.</p><div class="btns"><button class="primary" data-close>Continue flying</button><button id="pa-start">Start over</button><button id="pa-help">Controls</button></div></div></div>
+<div id="ovPause" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="pa-h"><h1 id="pa-h">Paused</h1><p class="sub">The airplane waits where it is. Nothing pauses unless you do it.</p><div class="btns"><button class="primary" data-close>Continue flying</button><button id="pa-deb">End here and debrief</button><button id="pa-start">Start over</button><button id="pa-help">Controls</button></div></div></div>
+<div id="ovDeb" class="ov deb" hidden></div>
 <div id="ovEnd" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="en-h"><h1 id="en-h"></h1><div id="endbody"></div><div class="btns" id="enbtns"></div></div></div>
 <script>/*BUNDLE*/</script>

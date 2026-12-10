@@ -225,7 +225,9 @@ export function createATC(opts = {}) {
     called: { gnd: false, twr: false, gndIn: false },
     phase: 'out',           // out (before takeoff), air, landed (on the runway after a touchdown), in (clear of the runway)
     lastToMe: null, lastHeard: null, trap: null,
-    decisions: {},          // id -> { first: 'ok' | 'wrong' | 'neutral', wrongs, okAfter, notes: [] }
+    decisions: {},          // id -> { first: 'ok' | 'wrong' | 'neutral', wrongs, okAfter, notes: [], t, tries: [{ t, res, k }], said, want, instr }
+    txlog: [],              // Stage 4 debrief: every transmission you heard or made, and every one meant for you: { t, end, id, who, to, text, freq, heard, full, cut }
+    said: null,             // your last transmission: { t, k, text, freq, want }
     events: [],             // for the debrief: { t, kind, text }
     ak: { phase: 'none', t0: 0 }, tgDone: false, keDone: false, incursion: {}, movedWithout: false,
     route: { hs: variant === 'th' ? [{ twy: 'C', side: 'N' }] : [], i: 0, allowed: new Set(variant === 'th' ? ['C', 'A', 'A1'] : ['A', 'A1']), dest: variant },
@@ -251,8 +253,16 @@ export function createATC(opts = {}) {
   }
   // ---- decisions: each is marked once (the first answer counts; a correction later is recovery, not a second mark)
   function mark(id, res, note) {
-    let d = st.decisions[id]; if (!d) d = st.decisions[id] = { first: res, wrongs: 0, okAfter: false, notes: [], t: +st.t.toFixed(1) };
-    if (res === 'wrong') d.wrongs++; if (res === 'ok' && d.first !== 'ok') d.okAfter = true;
+    let d = st.decisions[id];
+    if (!d) {
+      d = st.decisions[id] = { first: res, wrongs: 0, okAfter: false, notes: [], t: +st.t.toFixed(1), tries: [], said: null, want: null, instr: null };
+      // the instruction this answers: the last call meant for you, if it came in the last minute
+      const I = st.lastToMe; if (I && st.t - I.end < 60) d.instr = { id: I.id, text: I.text, t: +I.at.toFixed(1), who: I.who, cut: I.cut != null || I.blocked || !I.heardFull };
+    }
+    const S = inEval && st.said && st.t - st.said.t < 1 ? st.said : null;
+    if (S && !d.said) { d.said = { k: S.k, text: S.text, freq: S.freq }; d.want = S.want ? { k: S.want, text: L[S.want].t } : null; }
+    d.tries.push({ t: +st.t.toFixed(1), res, k: S ? S.k : null });
+    if (res === 'wrong') d.wrongs++; if (res === 'ok' && d.first !== 'ok') { d.okAfter = true; d.tOk = +st.t.toFixed(1); }
     if (note) d.notes.push(note);
     st.events.push({ t: +st.t.toFixed(1), kind: 'radio', id, res, text: note || '' });
     emit('mark', { id, res, note, firstMark: res === 'wrong' && d.wrongs === 1, d });
@@ -347,11 +357,30 @@ export function createATC(opts = {}) {
     const tx = say(f, k, { now: true });
     if (st.trap && k !== 'm_land36' && !st.decisions['trap-3ak']) mark('trap-3ak', 'ok', 'You did not take the landing clearance meant for One Two Seven Alpha Victor.');
     st.trap = null;
-    const reply = evaluate(k, f);
+    st.said = { t: st.t, k, text: L[k].t, freq: f, want: expected(k) };
+    inEval = true; let reply; try { reply = evaluate(k, f); } finally { inEval = false; }
     tx.onEnd = () => { if (reply) reply(); };
     return { ok: true };
   }
 
+  // the call that was expected at this moment (the debrief compares it with what you said)
+  let inEval = false;
+  function expected(k) {
+    const P = st.pending, cl = st.clr;
+    if (k === 'm_sayagain') return null;
+    if (/^m_(gnd|twr)_/.test(k) && !cl.taxi) return variant === 'main' ? 'm_gnd_main' : 'm_gnd_th';
+    if (/^m_in_/.test(k)) return st.exitAt ? `m_in_${st.exitAt}_${st.route.dest}` : null;
+    if (k === 'm_ready' || k === 'm_taking' || k === 'm_ready_gnd') return 'm_ready';
+    if (k === 'm_holding27' || k === 'm_holding27a') return k;
+    if (k === 'm_ga') return 'm_ga';
+    const want = {
+      taxi: variant === 'main' ? 'm_rb_main' : 'm_rb_th', taxihold: 'm_hs27', hsa: 'm_hs_a', cont: 'm_cont_a', hold36: 'm_hs36', hold36short: 'm_hs36', luaw: 'm_luaw', tko: 'm_tko',
+      trf: (st.world.seen || 0) >= 0.5 ? 'm_tis' : 'm_negc', follow: st.trf ? 'm_follow_' + st.trf.kind : null, extend: 'm_extend', land: 'm_land36', baseclr: 'm_base_clr', ga: 'm_ga_rb', lct: 'm_lct', exit: 'm_exit_rb',
+      cross: cl.cross ? (cl.cross.twy === 'C' ? 'm_cross_c' : cl.cross.hsc ? 'm_cross_a_hsc' : 'm_cross_a') : null,
+      taxiin: cl.taxiIn ? { g_in_main: 'm_rb_in_main', g_in_main_27: 'm_rb_in_main_27', g_in_th: 'm_rb_in_th', g_in_th_27a: 'm_rb_in_th_27a' }[cl.taxiIn.line] : null,
+    }[P];
+    return want && L[want] ? want : null;
+  }
   // what each transmission means where it was said, and what happens next
   function evaluate(k, f) {
     const fac = STN[f] || null, w = st.world, cl = st.clr, P = st.pending;
@@ -699,7 +728,7 @@ export function createATC(opts = {}) {
     if (byTower) mark('ga-comply', 'ok', 'You went around when Tower told you to: full power, climb, then fly the pattern again.');
     else if (st.trf && st.trf.phase === 'stopped') mark('occupied', 'ok', 'You saw the Skyhawk stopped on the runway and went around before Tower told you. Recognizing it yourself is the point.');
     else mark('ga', 'neutral', 'You went around. Whenever an approach does not look right, going around is the right decision.');
-    ev('goaround', byTower ? 'Go-around, as Tower instructed.' : 'Go-around, your decision.');
+    ev('goaround', byTower ? 'Go-around, as Tower instructed.' : 'Go-around, your decision.', { byTower, occupied: !!(st.trf && st.trf.phase === 'stopped') });
     // no "going around" from you: Tower waits for a quiet moment on the frequency, then answers what it sees
     const nudge = () => { if (st.ga.reported || st.ga.acked) return; if (waiting(KHZ.TWR) || air.some((x) => x.who === 'me' && !x.ended)) { setTimeout0(nudge, 3); return; } mark('ga-call', 'neutral', 'Tell Tower "going around" so the controller knows at once.'); gaAck(); };
     if (!byTower && !g.reported) setTimeout0(nudge, 10);
@@ -732,6 +761,7 @@ export function createATC(opts = {}) {
           if (tx.cut != null || tx.blocked) tx.heardFull = false;
           if (tx.atis && tx.listen >= tx.dur * 0.9 && !st.atis.heard) { st.atis.heard = true; ev('atis', 'You have the ATIS: information Bravo.'); }
           if (tx.heard && tx.who !== 'me') { st.lastHeard = tx; if (tx.to === 'me' && !tx.atis) st.lastToMe = tx; }
+          if (!tx.atis && (tx.heard || tx.who === 'me' || tx.to === 'me') && !tx.repeatLogged) { st.txlog.push({ t: +tx.at.toFixed(1), end: +tx.end.toFixed(1), id: tx.id, who: tx.who, to: tx.to, text: tx.text, freq: tx.freq, heard: tx.heard, full: !!tx.heardFull, cut: tx.cut != null || tx.blocked }); if (st.txlog.length > 400) st.txlog.shift(); }
           // a clearance repeated or restated in full, and heard in full: now you have all of it
           const ck = CLR_OF[tx.id]; if (ck && st.clr[ck] && tx.heard && tx.heardFull) st.clr[ck].heardFull = true;
           if (tx.onEnd && !tx.repeat) tx.onEnd(tx);
@@ -810,7 +840,7 @@ export function createATC(opts = {}) {
     }
     // where the airplane is: moving off the ramp without a clearance, a taxiway that is not on the route, every hold line crossed
     if (w.onGround && st.phase === 'out' && !cl.taxi && !st.movedWithout && w.where && w.where.kind === 'taxiway') {
-      st.movedWithout = true; ev('ground', 'You taxied onto a taxiway without a taxi clearance.');
+      st.movedWithout = true; ev('ground', 'You taxied onto a taxiway without a taxi clearance.', { moved: true, twy: w.where.id });
       if (st.power && st.com.act === KHZ.GND) say(KHZ.GND, 'g_holdpos', { delay: 0.5 });
     }
     offRoute(w, gndFree);
@@ -899,7 +929,7 @@ export function createATC(opts = {}) {
     if (d < 14) return;
     st.offroute[id] = st.t;
     mark('route', 'wrong', `Wrong turn: ${id} is not on your route. Ground said ${st.phase === 'out' ? (variant === 'main' ? 'taxi via Alpha (to Alpha One: Alpha Two leads onto the runway)' : 'taxi via Charlie, Alpha') : 'the route back'}. Follow the taxiways in the order Ground gave them, and look at the diagram before each turn.`);
-    ev('ground', `Turned onto ${id}, off the route.`);
+    ev('ground', `Turned onto ${id}, off the route.`, { twy: id, phase: st.phase, off: true });
     say(KHZ.GND, 'g_offroute', { now: gndFree && st.power && st.com.act === KHZ.GND, delay: 0.3 });
     st.reissue = { t: st.t, id };
   }
@@ -916,7 +946,7 @@ export function createATC(opts = {}) {
     let ok = false, why = '';
     if (h.rwy === '9/27') { ok = !!(cl.cross && cl.cross.twy === h.twy); if (ok && !cl.cross.ok) { ok = false; why = 'before reading back the crossing clearance correctly'; } }
     else if (h.rwy === '18/36') { const c = cl.tko || cl.luaw; ok = h.twy === 'A1' && !!((cl.luaw && cl.luaw.ok) || (cl.tko && cl.tko.ok)); if (!ok && c && h.twy === 'A1') why = `before reading back the ${c === cl.luaw ? 'line up and wait' : 'takeoff'} clearance correctly`; }
-    st.events.push({ t: +st.t.toFixed(1), kind: 'hold', text: `${ok ? 'Crossed' : 'CROSSED'} the hold line for runway ${h.rwy} at ${at}${ok ? ' with a clearance' : why ? ' ' + why : ' without a clearance'}.`, ok });
+    st.events.push({ t: +st.t.toFixed(1), kind: 'hold', text: `${ok ? 'Crossed' : 'CROSSED'} the hold line for runway ${h.rwy} at ${at}${ok ? ' with a clearance' : why ? ' ' + why : ' without a clearance'}.`, ok, rwy: h.rwy, twy: h.twy, hx: h.x, hy: h.y, side: h.side, phase: st.phase });
     if (ok) { emit('hold', { h, ok }); return; }
     if (st.incursion[key]) return; st.incursion[key] = true;
     const issued = h.rwy === '9/27' ? cl.cross : (cl.tko || cl.luaw);
@@ -958,7 +988,7 @@ export function createATC(opts = {}) {
   }
   // (tick also runs the reissue of a route after a wrong turn)
   const tick2 = (dt, world) => { const s = tick(dt, world); reissue(st.world); return s; };
-  return { st, tick: tick2, choose, choices: choicesNow, flip, setSby, tune, preset, on: (f) => { subs.add(f); return () => subs.delete(f); }, air, onAir, audible, L, WHO, M };
+  return { st, tick: tick2, choose, choices: choicesNow, flip, setSby, tune, preset, on: (f) => { subs.add(f); return () => subs.delete(f); }, air, onAir, audible, L, WHO, M, expected };
 }
 
 // the hold lines a pilot may not cross without a clearance (from the airport file): side = where you wait

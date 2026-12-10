@@ -38,7 +38,9 @@ export function createInput({ el, settings, onPress }) {
     if (e.repeat) return;
     for (const [name, list] of Object.entries(KEYS)) if (list.includes(code)) { e.preventDefault(); press(name); return; }
   });
-  window.addEventListener('keyup', (e) => { keys.delete(e.code); });
+  // a flight key let go over a focused button (a radio choice, a checklist line) must not press that button: Space is the
+  // brakes, never a click, so the radio and the panels can never take the brakes or the steering away
+  window.addEventListener('keyup', (e) => { keys.delete(e.code); if (gate.on && HELD.has(e.code) && !typing(e)) e.preventDefault(); });
   window.addEventListener('blur', () => keys.clear());
   function press(name) {
     if (name === 'flapsDown') c.flaps = FLAP_NOTCHES[Math.min(3, FLAP_NOTCHES.indexOf(c.flaps) + 1)];

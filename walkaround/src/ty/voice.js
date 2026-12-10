@@ -48,9 +48,22 @@ export function createVoice() {
   function stopAll() { for (const tx of [...playing.keys()]) stop(tx); }
   // you pressed the microphone over someone: a short squeal, and the other station's words stop
   function blocked(over) { if (over) stop(over); squeal(0, 1.1, 0.25); }
+  // the debrief: play one recording, or the part of it between two characters of its text (the decisive words)
+  let solo = null;
+  function stopClip() { if (solo) { try { solo.stop(); } catch { /* ended */ } solo = null; } }
+  async function playClip(id, fromCh = null, toCh = null) {
+    stopClip(); const c = clip(id); if (!c || !ctx()) return false;
+    if (ac.state !== 'running') { try { await ac.resume(); } catch { return false; } }
+    const b = await load(id); if (!b) return false;
+    const t0 = fromCh != null ? Math.max(0, (timeAt(id, fromCh) ?? 0) - 0.3) : 0;
+    const t1 = toCh != null ? Math.min(b.duration, (timeAt(id, toCh) ?? b.duration) + 0.35) : b.duration;
+    const g = ac.createGain(); g.gain.value = 1; g.connect(out);
+    const s = ac.createBufferSource(); s.buffer = b; s.connect(g); s.start(0, t0, Math.max(0.2, t1 - t0)); solo = s; s.onended = () => { if (solo === s) solo = null; };
+    return { dur: t1 - t0, t0, t1 };
+  }
   const dur = (id) => clip(id)?.d || null;
   const durByText = (() => { const m = {}; for (const c of Object.values(VOICES.clips)) m[c.t] = c.d; return (t) => m[t] || null; })();
   // the page pauses: the radio's sound stops where it is and goes on from there
   const suspend = () => { if (ac && ac.state === 'running') ac.suspend(); }, resume = () => { if (ac && ac.state === 'suspended') ac.resume(); };
-  return { play, stop, stopAll, blocked, squeal, dur, durByText, start: ctx, suspend, resume, isPlaying: (tx) => playing.has(tx), setVolume: (v) => { vol = v; if (out) out.gain.value = v; }, preload: (ids) => ids.forEach(load), has: (id) => !!clip(id), get running() { return !!ac && ac.state === 'running'; } };
+  return { play, stop, stopAll, playClip, stopClip, timeAt, blocked, squeal, dur, durByText, start: ctx, suspend, resume, isPlaying: (tx) => playing.has(tx), setVolume: (v) => { vol = v; if (out) out.gain.value = v; }, preload: (ids) => ids.forEach(load), has: (id) => !!clip(id), get running() { return !!ac && ac.state === 'running'; } };
 }

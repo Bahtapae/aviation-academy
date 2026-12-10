@@ -368,7 +368,9 @@ export function createPreflight({ S, np, sys, toast, onBoard, onEvent }) {
   function results() { return { seed: run.seed, items: run.items.map(([id]) => ({ ...run.rec[id], title: ITEMS[id].title, fault: isFault(id) })), lockIn: lock.visible, coverOn: cover.visible }; }
   // leave the walkaround without getting in (another start was chosen)
   function stop() { if (open) close(true); active = false; fly = null; drag = null; pts.clear(); panel.hidden = true; if (hots) hots.hidden = true; if (ring) ring.hidden = true; cover.visible = lock.visible = false; for (const k of ['door_L', 'fuel_cap_L', 'oil_door', 'dipstick']) np.set(k, 0); }
-  return { begin, update, close, stop, results, get active() { return active; }, get open() { return open; }, get run() { return run; }, openItem, decide, examine, door, state: (id) => run && run.state[id], props: { cover, lock }, centres: () => centres, orbit, get flying() { return !!fly; } };
+  // where a check's label belongs on the screen, with the camera as last drawn (for the label test)
+  function screenOf(id) { const c = id === 'door' ? centres.door : centres[id]; if (!c) return null; const W = S.renderer.domElement.clientWidth, H = S.renderer.domElement.clientHeight, v = toW(c).project(S.cam); return { x: ((v.x + 1) / 2) * W, y: ((1 - v.y) / 2) * H }; }
+  return { begin, update, place: placeHots, screenOf, close, stop, results, get active() { return active; }, get open() { return open; }, get run() { return run; }, openItem, decide, examine, door, state: (id) => run && run.state[id], props: { cover, lock }, centres: () => centres, orbit, get flying() { return !!fly; } };
 }
 
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

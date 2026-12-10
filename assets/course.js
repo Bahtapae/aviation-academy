@@ -136,7 +136,7 @@ window.AACourse = (() => {
         </a>
         <a class="cessna-card ty-card" href="test-yourself/">
           <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true"><line x1="0" y1="45" x2="70" y2="45" class="ty-rwy"/><g transform="rotate(-12 56 26)">${planeSVG(10, 6, 0.95)}</g></svg>
-          <span><b>Test Yourself</b><span>Fly the Cessna yourself: taxi, take off, fly the pattern and land. Preview: the flying part.</span></span>
+          <span><b>Test Yourself</b><span>Be the pilot from parking to parking: walkaround, radio, taxi, the pattern, the landing. Then a debrief of every key moment.</span></span>
         </a>
       </div>
     </div>`;

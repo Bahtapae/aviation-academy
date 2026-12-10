@@ -92,7 +92,9 @@ async function mission(o = {}) {
     }
     R.start = await p.evaluate(() => ({ eng: __ty.sys.e.running, rpm: __ty.out().rpm, avn: __ty.sys.avBus(), step: __ty.stepId }));
     R.start.order = order;
-    if (E.DEBUG) console.log('  start', JSON.stringify(R.start));
+    console.log('  start', JSON.stringify(R.start));
+    if (R.start.step === 'after' || E.STARTONLY) console.log('  start detail', JSON.stringify(await p.evaluate(() => ({ now: [...document.querySelectorAll('#ckl li.now')].map((li) => li.textContent.slice(0, 80)), oilP: __ty.sys.e.oilP, rpm: __ty.out().rpm, avn: __ty.sys.c.avn, park: __ty.input.c.park, mix: __ty.sys.c.mix, thr: __ty.input.c.throttle, ckl: document.querySelector('#ckl') && document.querySelector('#ckl').getBoundingClientRect().height, toasts: [...document.querySelectorAll('.toast')].map((t) => t.textContent.slice(0, 60)) }))));
+    if (E.STARTONLY) return;
     await shot('02-engine-running');
   } else { await p.evaluate(() => { __ty.S.st.noRender = true; }); quick = true; }
 
@@ -552,7 +554,7 @@ async function debriefChecks(p, { T, PART, MODE, shot, ok, info }) {
   const d = await p.evaluate(() => {
     const S = __ty.lastScore, R = __ty.lastRec, root = document.querySelector('#ovDeb');
     return { open: !root.hidden, paused: __ty.paused, cats: S.cats.map((c) => ({ id: c.id, pct: c.pct, n: c.n, wrong: c.wrong })), tiles: [...root.querySelectorAll('.tile')].map((t) => t.innerText.replace(/\s+/g, ' ')),
-      items: S.items.map((i) => ({ id: i.id, cat: i.cat, res: i.res, t: i.t, note: i.note })), moments: S.moments.map((m) => ({ id: m.id, kind: m.kind, t: m.t, res: m.res, title: m.title, n: m.items.length, instr: !!m.instr, said: !!m.said, text: m.text })),
+      items: S.items.map((i) => ({ id: i.id, cat: i.cat, res: i.res, t: i.t, note: i.note })), moments: S.moments.map((m) => ({ id: m.id, kind: m.kind, t: m.t, res: m.res, title: m.title, n: m.items.length, td: !!m.td, gate: !!m.gate, instr: !!m.instr, said: !!m.said, text: m.text })),
       practise: S.practise.map((x) => `${x.catName}: ${x.title} (${x.part || 'whole'})`), verdict: S.verdict, chips: root.querySelectorAll('#db-chips .chip').length, marks: root.querySelectorAll('#db-tl .tm').length,
       trace: R.trace.length, end: R.end, parts: R.parts.map((x) => x.sec).join(' '), kept: (JSON.parse(localStorage.getItem('aviation-academy-ty-records-v1') || '[]')).some((r) => r.id === R.id) };
   });
@@ -607,7 +609,8 @@ async function debriefChecks(p, { T, PART, MODE, shot, ok, info }) {
   if (lm) {
     await p.click(`#db-chips [data-m="${lm.id}"]`);
     const r = await p.evaluate(() => { const v = document.querySelector('#db-vis'); return { side: v.querySelectorAll('svg.side').length, trk: v.querySelectorAll('svg.side polyline.trk').length, gp: !!v.querySelector('svg.side .gp'), td: !!v.querySelector('svg.side .tdm, svg.side .bad'), cap: [...v.querySelectorAll('.cap')].map((c) => c.textContent) }; });
-    ok(r.side === 2 && r.trk === 2 && r.gp, `${T} debrief landing moment: the approach from the side against a 3° path, and from above`, `${lm.title}: ${JSON.stringify(r)}`);
+    const nv = lm.td || lm.gate ? 2 : 1;
+    ok(r.side === nv && r.trk === nv && r.gp, `${T} debrief landing moment: the approach from the side against a 3° path${nv === 2 ? ', and from above' : ' (an early go-around: no view from above)'}`, `${lm.title}: ${JSON.stringify(r)}`);
     if (E.SHOTS) await p.evaluate(() => document.querySelector('#db-mom').scrollIntoView());
     await shot('23-debrief-landing');
   }
@@ -1002,7 +1005,8 @@ async function radioIn() {
   for (let k = 0; k < 40; k++) { await adv(1); const q = await st(); if (!q.busy && q.ch.length) break; }
   const s4a = await st();
   const has = await p.evaluate(() => { const bt = document.querySelector('#rch button:not([disabled])'); if (!bt) return null; bt.focus(); return bt.dataset.k; });
-  await p.keyboard.down('Space'); await adv(0.8);
+  // short steps: a new list of choices (after a call on the frequency) would take the focus away and prove nothing
+  await p.keyboard.down('Space'); await adv(0.3);
   const s4 = await st();
   await p.keyboard.up('Space'); await adv(0.8);
   const s5 = await st();

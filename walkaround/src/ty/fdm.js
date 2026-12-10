@@ -16,6 +16,7 @@
 // origin at the spinner tip at ground level (points below are given in that frame and converted once).
 
 export const KT = 0.514444, FT = 0.3048, LB = 0.45359237, G0 = 9.80665, D2R = Math.PI / 180;
+const ANC_K = 4e5, ANC_C = 2e4;   // a braked tyre standing still: N/m and N s/m per wheel
 export let THR_P = 2.6, BRAKE = 1500; export const setBrake = (v) => { BRAKE = v; }; export const setThrP = (v) => { THR_P = v; };
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -166,7 +167,7 @@ export function createFDM(opts = {}) {
     s.v = [V * Math.cos(init.alpha || 0), 0, V * Math.sin(init.alpha || 0)]; s.w = [0, 0, 0];
     s.omega = (init.rpm ?? 650) * Math.PI / 30; s.flaps = init.flaps || 0; s.t = 0; s.crashed = null; s.events = []; s.stalled = false; s.alphaPrev = init.alpha || 0; s.adot = 0;
     s.air = onGround ? 0 : 10; s.gnd = onGround ? 10 : 0; s.lastTd = null; s.hardSeen = {}; s.overspeed = {};
-    for (const w of wheels) { w.comp = 0; w.N = 0; w.on = false; }
+    for (const w of wheels) { w.comp = 0; w.N = 0; w.on = false; w.anc = null; }
     step(0, { throttle: init.throttle ?? 0, elev: 0, ail: 0, rud: 0, trim: init.trim || 0, flaps: s.flaps, brakeL: 0, brakeR: 0, park: false });
   }
 
@@ -258,7 +259,7 @@ export function createFDM(opts = {}) {
     for (const wh of wheels) {
       toW(R, wh.r, tmp); const ex = s.pos[1] + tmp[1], ny = s.pos[0] + tmp[0], hz = -(s.pos[2] + tmp[2]) - ground(ex, ny);
       wh.comp = -hz; const was = wh.on; wh.on = hz < 0;
-      if (!wh.on) { wh.N = 0; continue; }
+      if (!wh.on) { wh.N = 0; wh.anc = null; continue; }
       onAny = true; if (wh.id !== 'N') onMain++; else nosedown = true;
       // contact point velocity, world frame
       cross(s.w, wh.r, tmp2); const vb = [s.v[0] + tmp2[0], s.v[1] + tmp2[1], s.v[2] + tmp2[2]]; const vw = toW(R, vb, [0, 0, 0]);
@@ -280,6 +281,15 @@ export function createFDM(opts = {}) {
       const slip = vlat / Math.max(Math.abs(vlong), 0.8);
       let Fs = -clamp(slip / 0.08, -1, 1) * muLat * N;
       const lim = Math.sqrt(Math.max(0, (mu * N) ** 2 - Fl * Fl)); Fs = clamp(Fs, -lim, lim);
+      // standing on the brakes, the tyre holds its spot (static friction): the brakes hold run-up power and a parked airplane
+      // does not creep or turn in the wind. The spot lets go when the brake is released or the force needed is more than the tyre holds.
+      if (!(wh.brake && bIn >= 0.5)) wh.anc = null;
+      else if (!wh.anc && Math.hypot(vw[0], vw[1]) < 0.05) wh.anc = [ny, ex];
+      if (wh.anc) {
+        const fa0 = -ANC_K * (ny - wh.anc[0]) - ANC_C * vw[0], fa1 = -ANC_K * (ex - wh.anc[1]) - ANC_C * vw[1];
+        const al = fa0 * fw[0] + fa1 * fw[1], as = fa0 * rt[0] + fa1 * rt[1];
+        if (Math.abs(al) <= fRoll && Math.hypot(al, as) <= mu * N) { Fl = al; Fs = as; } else wh.anc = null;
+      }
       // world force on the airplane: normal up, longitudinal along the wheel, lateral to its right
       const Fw = [Fl * fw[0] + Fs * rt[0], Fl * fw[1] + Fs * rt[1], -N];
       const Fb = toB(R, Fw, [0, 0, 0]); F[0] += Fb[0]; F[1] += Fb[1]; F[2] += Fb[2];

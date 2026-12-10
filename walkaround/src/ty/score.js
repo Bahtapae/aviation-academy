@@ -386,7 +386,7 @@ export function score(R) {
     add({ cat: 'app', id: 'ga-fly' + k, t: g.t, title: 'Go-around: flying it', res: bad.length === 0 ? 'ok' : bad.length === 1 ? 'note' : 'wrong', w: 2, tip: 'ga', mom: 'landing', ga: k, note: bad.length ? `Lowest point ${ft(low.agl)} ft above the ground; ${bad.join(', ')}.` : `Full power, climbing, flaps up to 20, lowest point ${ft(low.agl)} ft above the ground.` });
     // the decision itself is judgment
     const ordered = g.byTower, occ = g.occupied, apk = apps.findIndex((a) => a.ga === g);
-    const why = ordered ? 'Tower told you to go around, and you did.' : occ ? 'You saw the airplane stopped on the runway and went around before Tower told you.' : apk >= 0 && apps[apk].res !== 'ok' ? `Your decision: the approach was not stable at 300 ft (${apps[apk].fails.join(', ')}). Going around was right.` : 'Your decision. Whenever an approach does not look right, going around is right.';
+    const why = ordered ? 'Tower told you to go around, and you did.' : occ ? 'Going around with an airplane on the runway was right.' : apk >= 0 && apps[apk].res !== 'ok' ? `Your decision: the approach was not stable at 300 ft (${apps[apk].fails.join(', ')}). Going around was right.` : 'Your decision. Whenever an approach does not look right, going around is right.';
     add({ cat: 'judg', id: 'ga-dec' + k, t: g.t, title: 'Go-around decision', res: 'ok', w: 2, tip: 'ga', mom: 'landing', ga: k, note: why });
   });
   const lcl = (R.log || []).find((l) => l.kind === 'checklist' && /^Downwind/.test(l.text));
@@ -445,6 +445,8 @@ export function score(R) {
 
 // ---------------------------------------------------------------- moments: what the timeline shows, and what each says
 function buildMoments({ R, T, items, apps, tds, gaEv, stops, partAt, dec, tx, end }) {
+  // the words of a moment where everything went right: decisions first, then the flying; the occupied-runway decision already says why you went around
+  const okText = (its) => { const occ = its.some((i) => i.id === 'occupied'); return its.filter((i) => !(occ && /^ga-dec/.test(i.id))).sort((a, b) => (a.cat === 'judg' ? 0 : 1) - (b.cat === 'judg' ? 0 : 1)).map((i) => i.note).join(' '); };
   const M = [], worst = (its) => { const o = ['wrong', 'rec', 'note', 'ok', 'info']; return its.map((i) => i.res).sort((a, b) => o.indexOf(a) - o.indexOf(b))[0] || 'info'; };
   const push = (m) => { m.id = 'm' + M.length; m.part = m.part ?? partAt(m.t); m.res = m.res || worst(m.its); m.items = m.its.map((i) => i.id); delete m.its; M.push(m); for (const id of m.items) { const it = items.find((i) => i.id === id); if (it && !it.moment) it.moment = m.id; } return m; };
   const used = new Set();
@@ -514,14 +516,14 @@ function buildMoments({ R, T, items, apps, tds, gaEv, stops, partAt, dec, tx, en
     const its = take((i) => i.app === k || (ap.td && i.td === tds.indexOf(ap.td)) || (ap.ga && i.ga === gaEv.indexOf(ap.ga)) || (i.mom === 'landing' && i.t >= ap.t - 5 && i.t <= (ap.td ? ap.td.t + 60 : ap.t + 60)));
     const tEnd = ap.td ? ap.td.t + 30 : ap.ga ? ap.ga.t + 30 : ap.t + 40;
     push({ t: ap.td ? ap.td.t : ap.ga ? ap.ga.t : ap.t, kind: 'landing', title: ap.ga ? 'Approach and go-around' : 'Approach and landing', its, win: [ap.t - 70, tEnd], gate: { t: ap.t, fails: ap.fails }, td: ap.td || null, ga: ap.ga || null, pos: T.at(ap.td ? ap.td.t : ap.t),
-      text: its.filter((i) => i.res !== 'ok').map((i) => i.note).join(' ') || `Stable at 300 ft and a good landing: ${its.filter((i) => /^td-/.test(i.id)).map((i) => i.note).slice(0, 2).join(' ')}` });
+      text: its.filter((i) => i.res !== 'ok').map((i) => i.note).join(' ') || (ap.td ? `Stable at 300 ft and a good landing: ${its.filter((i) => /^td-/.test(i.id)).map((i) => i.note).slice(0, 2).join(' ')}` : okText(its)) });
   });
   // a go-around before 300 ft on final (no approach gate was reached): its own moment, drawn from the side like a landing
   gaEv.forEach((g, k) => {
     if (apps.some((ap) => ap.ga === g)) return;
     const its = take((i) => i.ga === k || (i.mom === 'landing' && Math.abs(i.t - g.t) < 30));
     if (!its.length) return;
-    push({ t: g.t, kind: 'landing', title: 'Go-around', its, win: [g.t - 60, g.t + 40], gate: null, td: null, ga: g, pos: T.at(g.t), text: its.filter((i) => i.res !== 'ok').map((i) => i.note).join(' ') || its.map((i) => i.note).join(' ') });
+    push({ t: g.t, kind: 'landing', title: 'Go-around', its, win: [g.t - 60, g.t + 40], gate: null, td: null, ga: g, pos: T.at(g.t), text: its.filter((i) => i.res !== 'ok').map((i) => i.note).join(' ') || okText(its) });
   });
   // what is left (a landing without a recorded approach, a strike, the crash)
   for (const it of items.filter((i) => !used.has(i.id) && i.t != null && i.res !== 'info').sort((a, b) => a.t - b.t)) {

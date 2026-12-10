@@ -134,7 +134,7 @@ export function createDebrief({ root, voice, AP, createDiagram, onPractice, butt
     if (m.kind === 'pre') { box.innerHTML = preTable(m); return; }
     const win = m.win || [m.t - 40, m.t + 30], seg = range(win[0], win[1]);
     const onGround = m.pos ? !!m.pos.gnd : seg.length ? !!seg[Math.floor(seg.length / 2)].gnd : true;
-    if (m.kind === 'landing') { box.appendChild(sideView(m, seg)); box.appendChild(topView(m, seg)); return; }
+    if (m.kind === 'landing') { box.appendChild(sideView(m, seg)); if (m.td || m.gate) box.appendChild(topView(m, seg)); return; }   // an early go-around: never lined up on final, so no view from above
     if (m.kind === 'takeoff') { box.appendChild(topView(m, seg, true)); box.appendChild(sideView(m, seg, true)); return; }
     if (onGround) taxiView(box, m, seg); else patternView(box, m, seg);
   }
@@ -197,7 +197,10 @@ export function createDebrief({ root, voice, AP, createDiagram, onPractice, butt
   }
   // the approach from the side: height above the field against distance from the threshold, with a 3° path to the aim point
   function sideView(m, seg, climb) {
-    const pts = seg.filter((r) => Math.abs(r.x) < 900);
+    // an approach: only the final leg and what follows it straight ahead (heading within 70° of north, near the centreline),
+    // so the base turn and a go-around's circuit do not fold back over the profile
+    const hd = (r) => Math.abs((((r.hdg % 360) + 540) % 360) - 180);
+    const pts = seg.filter((r) => (climb ? Math.abs(r.x) < 900 : Math.abs(r.x) < 300 && hd(r) < 70));
     const yMin = climb ? -100 : Math.max(-3200, Math.min(-600, ...pts.map((r) => r.y))), yMax = climb ? Math.max(1800, ...pts.map((r) => r.y)) : Math.max(900, ...pts.filter((r) => r.gnd).map((r) => r.y + 150));
     const hMax = Math.max(400, ...pts.map((r) => r.agl * M2FT)) * 1.1, W = 560, H = 210, L = 46, B = 26;
     const sx = (y) => L + ((y - yMin) / (yMax - yMin)) * (W - L - 8), sy = (h) => H - B - (h / hMax) * (H - B - 10);

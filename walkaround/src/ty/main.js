@@ -794,8 +794,11 @@ export async function start() {
       const k = ch.list.map((x) => x.k).join(',') + '|' + crit + '|' + busy + '|' + !!me + '|' + pow;
       if (k !== lastKey || shownCrit !== crit) {
         lastKey = k; shownCrit = crit;
+        // a new list (someone else began to talk, the choices changed) keeps the keyboard focus on the same choice
+        const ae = document.activeElement, fk = ae && ae.closest && ae.closest('#rch') ? ae.dataset.k : null;
         $('#rch').innerHTML = !pow ? '' : ch.list.length ? ch.list.slice(0, 4).map((x, i) => `<li><button data-k="${x.k}" class="${busy ? 'busy' : ''}" ${me ? 'disabled' : ''}><kbd>${i + 1}</kbd><b>${esc(x.label)}</b>${crit ? '' : `<span>${marked(x.text, x.diff)}</span>`}</button></li>`).join('') : `<li class="none">${ch.why === 'listen' ? 'Nothing to say now: listen.' : ''}</li>`;
         $$('#rch button').forEach((b) => (b.onclick = () => choose(b.dataset.k)));
+        if (fk) { const b = $$('#rch button').find((x) => x.dataset.k === fk); if (b && !b.disabled) b.focus({ preventScroll: true }); }
       }
       $('#rhint').textContent = busy ? 'Someone is talking: wait for the end.' : '';
     }

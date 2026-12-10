@@ -158,7 +158,9 @@ const RB_OK = `Runway three six, cleared for takeoff, ${CS}.`, RB_BAD = `Holding
   const R = base({ trace: tr, parts: [{ t: 0, sec: 'land' }], events: [{ t: 20, kind: 'goaround', text: 'Going around.', byTower: false, occupied: true }], decisions: [dec('occupied', 'ok', 20, { note: 'You saw the Skyhawk stopped on the runway and went around before Tower told you.' })] });
   const S = score(R), g = S.moments.filter((m) => m.items.some((id) => /^(ga-|occupied)/.test(id)));
   ok(g.length === 1 && g[0].title === 'Go-around' && g[0].kind === 'landing' && g[0].items.length === 3, '12 go-around before the gate: one moment with the decision, the flying and the occupied runway', g.map((m) => `${m.title} ${m.items}`).join(' | '));
-  ok(S.items.find((i) => i.id === 'ga-dec0').res === 'ok' && /saw the airplane stopped on the runway/.test(S.items.find((i) => i.id === 'ga-dec0').note), '12 the go-around decision is credited with its reason');
+  ok(S.items.find((i) => i.id === 'ga-dec0').res === 'ok' && /airplane on the runway was right/.test(S.items.find((i) => i.id === 'ga-dec0').note), '12 the go-around decision is credited with its reason');
+  const words = g[0].text.split(/(?<=\.)\s+/);
+  ok(/^You saw the Skyhawk/.test(g[0].text) && /Full power/.test(g[0].text) && new Set(words).size === words.length && !/airplane on the runway was right/.test(g[0].text), '12 the moment says the decision first, then the flying, nothing twice', g[0].text);
 }
 
 console.log(`\n${pass} pass, ${fail} fail`);

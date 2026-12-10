@@ -298,7 +298,10 @@ figure.diagram svg { display: block; width: 100%; height: auto; border: 1px soli
 
 /* ---------- home ---------- */
 .home2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; }
-.home2 .cessna-card { grid-column: 1; }
+.home2 .side-cards { grid-column: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.side-cards .cessna-card { height: 100%; box-sizing: border-box; }
+@media (min-width: 901px) { .side-cards .cessna-card { flex-direction: column; align-items: flex-start; gap: 6px; } .side-cards .cessna-ill { width: 96px; } }
+.ty-rwy { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 7 5; }
 @media (max-width: 900px) { .home2 { grid-template-columns: 1fr; } }
 .hero-kicker { margin: 0 0 14px; color: var(--muted); font-size: .95rem; max-width: 52ch; }
 .start-card { display: grid; gap: 14px; padding: 28px 28px 26px; border-radius: 14px; background: var(--hero-bg); color: var(--hero-ink); text-decoration: none; position: relative; overflow: hidden; }

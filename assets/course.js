@@ -129,10 +129,16 @@ window.AACourse = (() => {
         ${outlineHTML({ compact: true })}
         <p class="ahead-note">We’re building one section at a time and checking each against FAA sources before opening the next.</p>
       </section>
-      <a class="cessna-card" href="walkaround/">
-        <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true">${planeSVG(8, 6, 1)}</svg>
-        <span><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span>
-      </a>
+      <div class="side-cards">
+        <a class="cessna-card" href="walkaround/">
+          <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true">${planeSVG(8, 6, 1)}</svg>
+          <span><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span>
+        </a>
+        <a class="cessna-card ty-card" href="test-yourself/">
+          <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true"><line x1="0" y1="45" x2="70" y2="45" class="ty-rwy"/><g transform="rotate(-12 56 26)">${planeSVG(10, 6, 0.95)}</g></svg>
+          <span><b>Test Yourself</b><span>Fly the Cessna yourself: taxi, take off, fly the pattern and land. Preview: the flying part.</span></span>
+        </a>
+      </div>
     </div>`;
   }
 

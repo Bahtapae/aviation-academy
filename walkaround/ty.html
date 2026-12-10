@@ -1,0 +1,126 @@
+<title>Test Yourself: fly the Cessna 172S | Aviation Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Test Yourself, Stage 1: you fly the Cessna 172S at Aviationary Field. The 3D view fills the screen; the instruments strip
+   runs along the bottom, the guide and the map sit in the top corners, and nothing ever covers the runway ahead. On touch
+   screens the yoke pad and the throttle are at the two bottom corners. */
+:root{color-scheme:dark;--ink:#EAF0F4;--mut:#A9B6C1;--glass:rgba(16,24,31,.78);--glass2:rgba(16,24,31,.9);--line:rgba(234,240,244,.18);--amber:#FFB547;--green:#5BD38A;--red:#FF6B5E;--blue:#7DB7FF;--mag:#E58BD0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#26323b;color:var(--ink);font:14px/1.4 "B612",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+button{font:inherit;color:inherit;background:rgba(234,240,244,.1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+button:hover{background:rgba(234,240,244,.18)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button.primary{background:#E8A531;color:#1a1204;border-color:#E8A531;font-weight:700}button.primary:hover{background:#f3b64a}
+a{color:var(--blue)}kbd{font:12px "B612 Mono",monospace;background:rgba(234,240,244,.12);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;white-space:nowrap}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1c262e;text-align:center;padding:20px}#veil b{display:block;font-size:17px;margin-bottom:6px}
+/* top bar */
+#top{position:fixed;left:10px;top:10px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 230px)}
+#top .tag{padding:6px 10px;font-weight:700}#top .tag small{font-weight:400;color:var(--mut);margin-left:6px}
+/* the guide: one step of the lap at a time */
+#guide{position:fixed;left:10px;top:52px;z-index:4;width:min(330px,calc(100vw - 210px));padding:10px 12px}
+#guide h2{margin:0 0 4px;font-size:13px;color:var(--amber);letter-spacing:.02em}#guide p{margin:0;font-size:13px}#guide .gnav{display:flex;gap:6px;margin-top:8px;align-items:center}#guide .gnav span{color:var(--mut);font-size:12px;margin-left:auto}
+#guide.min p,#guide.min .gnav{display:none}
+#cue{margin-top:6px;font:12px "B612 Mono",monospace;color:var(--green)}
+/* map */
+#map{position:fixed;right:10px;top:10px;z-index:4;width:190px;height:190px;padding:0;overflow:hidden}#map canvas{width:100%;height:100%;display:block}
+#maplbl{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--mut)}
+/* the instrument strip */
+#hud{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;gap:2px;align-items:stretch;padding:6px;max-width:calc(100vw - 20px)}
+.ro{padding:2px 10px;text-align:center;min-width:72px}.ro b{display:block;font:700 21px/1.1 "B612 Mono",monospace}.ro span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ro.warn b{color:var(--amber)}.ro.bad b{color:var(--red)}
+.sep{width:1px;background:var(--line);margin:2px 4px}
+#ctl{display:flex;gap:10px;align-items:center;padding:0 8px}
+#yokebox{position:relative;width:46px;height:46px;border:1px solid var(--line);border-radius:6px}#yokebox i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--amber);left:50%;top:50%}#yokebox::before,#yokebox::after{content:"";position:absolute;background:var(--line)}#yokebox::before{left:50%;top:0;bottom:0;width:1px}#yokebox::after{top:50%;left:0;right:0;height:1px}
+#rudbar,#thrbar,#trimbar{position:relative;border:1px solid var(--line);border-radius:4px}
+#rudbar{width:46px;height:10px;margin-top:4px}#rudbar i{position:absolute;top:1px;bottom:1px;width:6px;margin-left:-3px;left:50%;background:var(--blue);border-radius:2px}
+#thrbar{width:12px;height:46px}#thrbar i{position:absolute;left:1px;right:1px;bottom:1px;background:var(--green);border-radius:2px}
+#trimbar{width:12px;height:46px}#trimbar i{position:absolute;left:-3px;right:-3px;height:4px;margin-top:-2px;background:var(--mag);border-radius:2px;top:50%}
+.cl{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--mut);gap:2px;text-transform:uppercase;letter-spacing:.05em}
+#flapro b{font-size:17px}
+#stall{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:6;font:700 20px "B612 Mono",monospace;color:#1a0b06;background:var(--red);padding:4px 14px;border-radius:8px;letter-spacing:.1em}
+#brk{color:var(--red);font-weight:700}
+/* toasts: what just happened, never in the way */
+#toasts{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(520px,calc(100vw - 420px))}
+.toast{padding:7px 12px;font-size:13px;text-align:center;animation:tin .25s ease-out}.toast.good{border-color:rgba(91,211,138,.6)}.toast.bad{border-color:rgba(255,107,94,.7)}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+/* the radio tray: choices by key or click, the airplane keeps flying */
+#radio{position:fixed;right:10px;bottom:96px;z-index:5;width:min(360px,calc(100vw - 20px));padding:10px 12px}
+#radio h3{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+#radio .heard{font-size:13px;margin:0 0 6px;color:var(--blue)}#radio ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}#radio li button{width:100%;text-align:left;font-size:13px;padding:6px 8px}
+#radio li button kbd{margin-right:6px}#radio .res{font-size:12.5px;margin-top:6px}
+/* overlays: start, help, settings, pause, crash, landing report */
+.ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(10,15,20,.55);padding:14px}
+.card{width:min(760px,100%);max-height:calc(100vh - 28px);overflow:auto;padding:18px 20px}
+.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:15px;margin:16px 0 6px;color:var(--amber)}.card p{margin:6px 0}.card .sub{color:var(--mut)}
+.starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}.starts button{text-align:left;padding:10px}.starts button b{display:block}.starts button span{font-size:12px;color:var(--mut)}
+.starts button[aria-pressed=true]{border-color:var(--amber);background:rgba(232,165,49,.16)}
+table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}table.keys td:first-child{width:38%;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.row label{display:flex;gap:6px;align-items:center}
+.try{margin:4px 0 0;padding-left:20px}.try li{margin:4px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#padinfo{font:12px "B612 Mono",monospace;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut)}
+/* touch controls */
+#touch{position:fixed;inset:auto 0 0 0;z-index:5;pointer-events:none;height:0}
+#tpad{position:fixed;left:14px;bottom:92px;width:132px;height:132px;border-radius:50%;pointer-events:auto;touch-action:none;background:rgba(16,24,31,.45);border:1px solid var(--line)}
+#tpad i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(232,165,49,.75)}
+#tpad span{position:absolute;left:0;right:0;top:-18px;text-align:center;font-size:11px;color:var(--mut)}
+#tright{position:fixed;right:12px;bottom:92px;display:flex;gap:8px;align-items:flex-end;pointer-events:auto}
+#tthr{position:relative;width:44px;height:150px;border-radius:10px;touch-action:none;background:rgba(16,24,31,.55);border:1px solid var(--line)}#tthr i{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(91,211,138,.6);border-radius:7px}#tthr span{position:absolute;top:-18px;left:-6px;right:-6px;text-align:center;font-size:11px;color:var(--mut)}
+#tbtns{display:grid;grid-template-columns:repeat(2,48px);gap:6px}#tbtns button{height:44px;padding:0;font-size:12px;touch-action:none;background:rgba(16,24,31,.6)}
+#tbtns button.on{background:rgba(232,165,49,.5)}
+/* phones and narrow windows */
+@media (max-width:760px){
+  #top{max-width:calc(100vw - 150px)}#top .tag small{display:none}
+  #map{width:128px;height:128px}
+  #guide{width:calc(100vw - 160px);top:48px;padding:8px 10px}#guide p{font-size:12px}
+  #hud{bottom:6px;padding:4px;flex-wrap:nowrap;overflow-x:auto}.ro{min-width:54px;padding:2px 5px}.ro b{font-size:16px}#ctl{display:none}
+  #radio{bottom:250px;width:calc(100vw - 180px);right:auto;left:10px}
+  #toasts{width:calc(100vw - 20px);top:auto;bottom:70px}
+  #tpad{bottom:70px}#tright{bottom:70px}
+}
+@media (max-height:520px){#guide{display:none}#radio{bottom:70px}}
+</style>
+<div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
+<div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag">Test Yourself<small>Stage 1 preview: fly the Cessna</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
+<div id="map" class="panel"><canvas id="mapc" width="380" height="380" aria-label="Map of Aviationary Field with your airplane"></canvas><span id="maplbl">North up</span></div>
+<div id="stall" hidden>STALL</div>
+<div id="toasts" aria-live="polite"></div>
+<section id="radio" class="panel" hidden aria-label="Radio"><h3><span id="rstn">Radio</span><span id="rfreq"></span></h3><p class="heard" id="rheard"></p><ol id="rchoices"></ol><p class="res" id="rres"></p></section>
+<div id="hud" class="panel" role="group" aria-label="Instruments and controls">
+  <div class="ro" id="ro-ias"><b>0</b><span>Knots</span></div>
+  <div class="ro" id="ro-alt"><b>0</b><span>Feet</span></div>
+  <div class="ro" id="ro-vs"><b>0</b><span>Ft/min</span></div>
+  <div class="ro" id="ro-hdg"><b>000</b><span>Heading</span></div>
+  <div class="ro" id="ro-rpm"><b>0</b><span>RPM</span></div>
+  <div class="sep"></div>
+  <div id="ctl">
+    <div class="cl"><div id="yokebox"><i></i></div><div id="rudbar"><i></i></div>Yoke · rudder</div>
+    <div class="cl"><div id="thrbar"><i></i></div>Power</div>
+    <div class="cl"><div id="trimbar"><i></i></div>Trim</div>
+  </div>
+  <div class="ro" id="flapro"><b>0°</b><span>Flaps</span></div>
+  <div class="ro" id="ro-brk"><b>—</b><span>Brakes</span></div>
+</div>
+<div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
+<div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
+  <h1 id="st-h">Test Yourself: fly the Cessna</h1>
+  <p class="sub">Stage 1 preview. You are the pilot of our Cessna 172S at Aviationary Field (fictional, towered). The engine is running and the parking brake is set. Taxi out, take off from runway 36, fly one lap of the traffic pattern and land.</p>
+  <h2>Start from</h2>
+  <div class="starts" id="starts"></div>
+  <h2>Three things to try</h2>
+  <ol class="try"><li><b>Track a taxiway centreline.</b> Taxi south on Taxiway A at a fast walk. The line under the map shows how far you are from the yellow centreline.</li><li><b>Trim the airplane.</b> In level flight, press <kbd>T</kbd> or <kbd>G</kbd> until the nose stays where you put it with no keys pressed.</li><li><b>Land it.</b> Start on final if you like. Power to idle over the runway, raise the nose a little at a time and let the main wheels touch first. You get your touchdown rate after every landing.</li></ol>
+  <p class="note">An educational simulator: the forces come from published data for this airplane and it is checked against the POH, but it is not a certified training device. Click the view or press any key to give it the keyboard.</p>
+  <div class="btns"><button class="primary" id="go">Fly</button><button id="go-help">Controls first</button></div>
+</div></div>
+<div id="ovHelp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="hl-h"><h1 id="hl-h">Controls</h1><div id="helpbody"></div><div class="btns"><button class="primary" data-close>Back to flying</button></div></div></div>
+<div id="ovSet" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="se-h"><h1 id="se-h">Settings</h1><div id="setbody"></div><div class="btns"><button class="primary" data-close>Done</button></div></div></div>
+<div id="ovPause" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="pa-h"><h1 id="pa-h">Paused</h1><p class="sub">The airplane waits where it is. Nothing pauses unless you do it.</p><div class="btns"><button class="primary" data-close>Continue flying</button><button id="pa-start">Start over</button><button id="pa-help">Controls</button></div></div></div>
+<div id="ovEnd" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="en-h"><h1 id="en-h"></h1><div id="endbody"></div><div class="btns"><button class="primary" id="en-again">Try again from the same place</button><button id="en-start">Choose a start</button></div></div></div>
+<script>/*BUNDLE*/</script>

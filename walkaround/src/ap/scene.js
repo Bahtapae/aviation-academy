@@ -16,7 +16,7 @@ const D2R = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ler
 const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
 const wrap180 = (d) => ((d + 540) % 360) - 180;
 
-export async function createScene({ stage }) {
+export async function createScene({ stage, lookFilter = null }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: true });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); stage.appendChild(renderer.domElement);
@@ -204,6 +204,9 @@ export async function createScene({ stage }) {
     if (p === null) { if (others[id]) { others[id].c.visible = false; others[id].sh.visible = false; } return; }
     const o = others[id] || addOther(id, p.tint); o.c.visible = true; Object.assign(o.p, { z: 0, pitch: 0, bank: 0 }, p); placeCraft(o.c, o.p); o.spin = !!p.spin; o.light = !!p.light; dirty = true;
   }
+  // a flight model places the airplane itself (Test Yourself): p is the world position of the model's origin and q its rotation
+  // (three.js); nose is the pose the rest of the scene uses (the outside camera, the shadow, the taxi light)
+  function setCraft(p, q, nose) { craft.position.copy(p); craft.quaternion.copy(q); craft.updateMatrixWorld(true); Object.assign(pose, nose); placeShadow(myShadow, pose); dirty = true; if (groundLights) groundLights(); }
   const hideOthers = () => { for (const k in others) { others[k].c.visible = false; others[k].sh.visible = false; } };
   // an airplane more than 450 m away is drawn larger than life (up to 6 times), so that it stays about 1.4 degrees wide
   // and can be found on a screen. Its wheels stay at its true height.
@@ -288,20 +291,20 @@ export async function createScene({ stage }) {
     LU.t.value = t; setSock(t);
     np.step(dt, t); for (const k in others) { const o = others[k]; if (o.spin && o.prop && o.c.visible) o.prop.rotation.x += dt * 9; }
     if (R && R.dirty) { drawScreens(R); R.dirty = false; }
-    if (!W || !H) return; render(); stage.dataset.frames = String((+stage.dataset.frames || 0) + 1);
+    if (!W || !H || st.noRender) return; render(); stage.dataset.frames = String((+stage.dataset.frames || 0) + 1);
   }
   renderer.setAnimationLoop(frame);
   new ResizeObserver(layout).observe(stage); layout();
 
   // look around from the seat: drag, or the arrow keys
   let drag = null;
-  renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; renderer.domElement.setPointerCapture(e.pointerId); });
+  renderer.domElement.addEventListener('pointerdown', (e) => { if (lookFilter && !lookFilter(e)) return; drag = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; renderer.domElement.setPointerCapture(e.pointerId); });
   renderer.domElement.addEventListener('pointermove', (e) => { if (!drag) return; const k = (st.hfov || 74) * 0.95 / Math.max(300, W); st.yaw = clamp(drag.yaw - (e.clientX - drag.x) * k, -150, 150); st.pitch = clamp(drag.pitch + (e.clientY - drag.y) * k, -40, 30); });
   renderer.domElement.addEventListener('pointerup', () => { drag = null; });
   function look(yaw, pitch) { if (yaw != null) st.yaw = clamp(yaw, -150, 150); if (pitch != null) st.pitch = clamp(pitch, -40, 30); }
   function setView(v, shot) { st.view = v; st.shot = shot || null; ownLights(); dirty = true; }
 
-  return { st, setPose, setOther, hideOthers, others, pose, setTod, setLevels, setView, look, lookTo, offAxis, project, wind, NOSE, gun, gunSt, useAirport, airport: () => A, APS, np,
+  return { craft, setCraft, EYE, cam, scene, st, setPose, setOther, hideOthers, others, pose, setTod, setLevels, setView, look, lookTo, offAxis, project, wind, NOSE, gun, gunSt, useAirport, airport: () => A, APS, np,
     get meta() { return A.meta; }, get byName() { return A.byName; }, get signs() { return A.signs; },
     onFrame: (f) => { onFrame = f; }, radio: (r) => { R = r; R.dirty = true; }, renderer, B };
 }

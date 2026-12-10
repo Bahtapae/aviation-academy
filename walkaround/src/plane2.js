@@ -176,7 +176,7 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
       const r = (RATE[k] ?? 2) * dt; let s = d * Math.min(1, dt * 7); if (Math.abs(s) > r) s = Math.sign(d) * r;
       P[k] = Math.abs(d) < 1e-4 * Math.max(1, (meta[k]?.max ?? 1) - (meta[k]?.min ?? 0)) ? T[k] : P[k] + s; dirty = true;
     }
-    const rpm0 = P.rpm; stepEngine(dt); if (P.rpm !== rpm0 || P.rpm > 0) dirty = true;
+    const rpm0 = P.rpm; if (eng.ext) eng.ext(dt); else stepEngine(dt); if (P.rpm !== rpm0 || P.rpm > 0) dirty = true;
     if (dirty) { evalDrivers(); dirty = false; }
     // lights need the battery: beacon flashes about once a second, strobes double-flash, the rest burn steady
     const pwr = T.master > 0.5, on = (k) => pwr && T[k] > 0.5;

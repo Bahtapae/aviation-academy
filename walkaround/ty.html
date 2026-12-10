@@ -27,7 +27,7 @@ a{color:var(--blue)}kbd{font:12px "B612 Mono",monospace;background:rgba(234,240,
 #cue{margin-top:6px;font:12px "B612 Mono",monospace;color:var(--green)}
 /* map */
 #map{position:fixed;right:10px;top:10px;z-index:4;width:190px;height:190px;padding:0;overflow:hidden}#map canvas{width:100%;height:100%;display:block}
-#maplbl{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--mut)}
+#maplbl{position:absolute;left:6px;bottom:5px;right:6px;font-size:11px;color:var(--mut);background:rgba(16,24,31,.72);padding:1px 5px;border-radius:4px}
 /* the instrument strip */
 #hud{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;gap:2px;align-items:stretch;padding:6px;max-width:calc(100vw - 20px)}
 .ro{padding:2px 10px;text-align:center;min-width:72px}.ro b{display:block;font:700 21px/1.1 "B612 Mono",monospace}.ro span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -75,10 +75,10 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 #tbtns button.on{background:rgba(232,165,49,.5)}
 /* phones and narrow windows */
 @media (max-width:760px){
-  #top{max-width:calc(100vw - 150px)}#top .tag small{display:none}
-  #map{width:128px;height:128px}
-  #guide{width:calc(100vw - 160px);top:48px;padding:8px 10px}#guide p{font-size:12px}
-  #hud{bottom:6px;padding:4px;flex-wrap:nowrap;overflow-x:auto}.ro{min-width:54px;padding:2px 5px}.ro b{font-size:16px}#ctl{display:none}
+  #top{max-width:calc(100vw - 150px);gap:5px}#top .tag small,#top .ttl,#top kbd{display:none}#top .panel{padding:5px 8px;font-size:12px}
+  #map{width:128px;height:128px}#maplbl{font-size:9.5px}
+  #guide{width:calc(100vw - 160px);padding:8px 10px;max-height:32vh;overflow:auto}#guide p{font-size:12px}
+  #hud{bottom:6px;padding:4px;flex-wrap:nowrap;overflow-x:auto;width:calc(100vw - 20px);box-sizing:border-box}.ro{min-width:0;flex:1 1 0;padding:2px 2px}.ro b{font-size:15px}.ro span{font-size:8.5px;letter-spacing:.02em}#ctl{display:none}
   #radio{bottom:250px;width:calc(100vw - 180px);right:auto;left:10px}
   #toasts{width:calc(100vw - 20px);top:auto;bottom:70px}
   #tpad{bottom:70px}#tright{bottom:70px}
@@ -87,7 +87,7 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 </style>
 <div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
-<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag">Test Yourself<small>Stage 1 preview: fly the Cessna</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 1 preview: fly the Cessna</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
 <section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
 <div id="map" class="panel"><canvas id="mapc" width="380" height="380" aria-label="Map of Aviationary Field with your airplane"></canvas><span id="maplbl">North up</span></div>
 <div id="stall" hidden>STALL</div>

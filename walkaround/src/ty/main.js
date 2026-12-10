@@ -68,6 +68,9 @@ export async function start() {
   const input = createInput({ el: S.renderer.domElement, settings, onPress });
   const wantTouch = matchMedia('(pointer: coarse)').matches || QS.has('touch');
   $('#touch').hidden = !wantTouch; setupTouch(input);
+  // the step guide sits just under the top buttons, however many rows they wrap into on a narrow screen
+  const placeGuide = () => { $('#guide').style.top = Math.round($('#top').getBoundingClientRect().bottom + 6) + 'px'; };
+  new ResizeObserver(placeGuide).observe($('#top')); placeGuide();
 
   // the propeller and the engine's gauges follow the flight model
   np.eng.ext = (dt) => { np.P.rpm = np.T.rpm = fdm.s.omega * 30 / Math.PI; np.P.prop_angle = (np.P.prop_angle + np.P.rpm * 6 * dt) % 360; };

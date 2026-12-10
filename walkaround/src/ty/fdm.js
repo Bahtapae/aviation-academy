@@ -164,7 +164,7 @@ export function createFDM(opts = {}) {
     s.pos = [init.y || 0, init.x || 0, -h];
     const V = (init.kias || 0) * KT / Math.sqrt(atmos(fieldM + h).sigma);
     s.v = [V * Math.cos(init.alpha || 0), 0, V * Math.sin(init.alpha || 0)]; s.w = [0, 0, 0];
-    s.omega = (init.rpm || 650) * Math.PI / 30; s.flaps = init.flaps || 0; s.t = 0; s.crashed = null; s.events = []; s.stalled = false; s.alphaPrev = init.alpha || 0; s.adot = 0;
+    s.omega = (init.rpm ?? 650) * Math.PI / 30; s.flaps = init.flaps || 0; s.t = 0; s.crashed = null; s.events = []; s.stalled = false; s.alphaPrev = init.alpha || 0; s.adot = 0;
     s.air = onGround ? 0 : 10; s.gnd = onGround ? 10 : 0; s.lastTd = null; s.hardSeen = {}; s.overspeed = {};
     for (const w of wheels) { w.comp = 0; w.N = 0; w.on = false; }
     step(0, { throttle: init.throttle ?? 0, elev: 0, ail: 0, rud: 0, trim: init.trim || 0, flaps: s.flaps, brakeL: 0, brakeR: 0, park: false });
@@ -207,9 +207,13 @@ export function createFDM(opts = {}) {
     const af = clamp((at.sigma - 0.12) / 0.88, 0, 1), Qwot = 474.7 * af;                    // 180 BHP at 2,700 RPM = 474.7 N m at full throttle, less with altitude
     const Qf = 40 + 0.08 * s.omega;                                                        // friction and pumping (estimate)
     const area = 0.00595 + (1 - 0.00595) * Math.pow(clamp(c.throttle, 0, 1), THR_P), mp = area / (area + 1.86e-4 * Math.max(s.omega, 1));   // manifold pressure / ambient
-    const frac = clamp((mp - 0.2) / 0.75, 0, 1.06), running = c.mixture == null || c.mixture > 0.1;
-    const Qeng = running ? frac * (Qwot + Qf) - Qf : -Qf * (s.omega > 1 ? 1 : 0);
-    if (h > 0) s.omega = Math.max(0, s.omega + (Qeng - Qprop) / P.prop.I * h);
+    // fire: the engine is burning fuel (the page's systems decide it from the key, the fuel and the mixture); without it
+    // only friction acts. The starter motor (an estimate: about 120 N m at rest, none above about 380 RPM) cranks a
+    // stopped engine near 250 RPM.
+    const frac = clamp((mp - 0.2) / 0.75, 0, 1.06), fire = c.fire != null ? !!c.fire : (c.mixture == null || c.mixture > 0.1);
+    const Qeng = fire ? frac * (Qwot + Qf) - Qf : -Qf * (s.omega > 1 ? 1 : 0);
+    const Qst = c.starter ? Math.max(0, 120 * (1 - s.omega / 40)) : 0;
+    if (h > 0) s.omega = Math.max(0, s.omega + (Qeng + Qst - Qprop) / P.prop.I * h);
     // slipstream: momentum theory gives the speed added behind the propeller; it reaches part of the tail
     const Adisc = Math.PI * D * D / 4, ua = Math.max(u, 0), vi = thrust > 0 ? -ua / 2 + Math.sqrt(ua * ua / 4 + thrust / (2 * rho * Adisc)) : 0;
     const qWash = 0.5 * rho * (ua + 2 * vi) ** 2, qE = qbar + A.washElev * Math.max(0, qWash - qbar), qR = qbar + A.washRud * Math.max(0, qWash - qbar);

@@ -1,10 +1,11 @@
-<title>Test Yourself: fly the Cessna 172S | Aviation Academy</title>
+<title>Test Yourself: preflight, radio and fly the Cessna 172S | Aviation Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Test Yourself, Stage 1: you fly the Cessna 172S at Aviationary Field. The 3D view fills the screen; the instruments strip
-   runs along the bottom, the guide and the map sit in the top corners, and nothing ever covers the runway ahead. On touch
-   screens the yoke pad and the throttle are at the two bottom corners. */
+/* Test Yourself: you are the pilot of the Cessna 172S at Aviationary Field. The 3D view fills the screen; the instruments
+   strip runs along the bottom, the guide (with the compact checklist) and the map sit in the top corners, the radio tray on
+   the right below the map: away from the windshield, the instruments and the brakes. Nothing ever covers the runway ahead.
+   On touch screens the yoke pad and the throttle are at the two bottom corners. Stage 2: the walkaround panels. */
 :root{color-scheme:dark;--ink:#EAF0F4;--mut:#A9B6C1;--glass:rgba(16,24,31,.78);--glass2:rgba(16,24,31,.9);--line:rgba(234,240,244,.18);--amber:#FFB547;--green:#5BD38A;--red:#FF6B5E;--blue:#7DB7FF;--mag:#E58BD0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -47,11 +48,43 @@ a{color:var(--blue)}kbd{font:12px "B612 Mono",monospace;background:rgba(234,240,
 #toasts{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(520px,calc(100vw - 420px))}
 .toast{padding:7px 12px;font-size:13px;text-align:center;animation:tin .25s ease-out}.toast.good{border-color:rgba(91,211,138,.6)}.toast.bad{border-color:rgba(255,107,94,.7)}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}
-/* the radio tray: choices by key or click, the airplane keeps flying */
-#radio{position:fixed;right:10px;bottom:96px;z-index:5;width:min(360px,calc(100vw - 20px));padding:10px 12px}
-#radio h3{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
-#radio .heard{font-size:13px;margin:0 0 6px;color:var(--blue)}#radio ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}#radio li button{width:100%;text-align:left;font-size:13px;padding:6px 8px}
-#radio li button kbd{margin-right:6px}#radio .res{font-size:12.5px;margin-top:6px}
+/* the radio tray: COM1 active and standby, what you hear, your choices (keys 1-4 or click). The airplane keeps moving. */
+#radio{position:fixed;right:10px;top:210px;z-index:5;width:min(352px,calc(100vw - 20px));max-height:calc(100vh - 330px);overflow:auto;padding:8px 10px;font-size:13px}
+#radio.off .rhead b,#radio.off .rhead small{opacity:.35}
+.rhead{display:flex;align-items:center;gap:8px}.rlbl{font-size:11px;color:var(--mut);letter-spacing:.08em}
+.ract,.rsby{display:flex;flex-direction:column;line-height:1.05}.ract b{font:700 20px "B612 Mono",monospace;color:var(--amber)}.rsby b{font:700 15px "B612 Mono",monospace;color:var(--mut)}.ract small,.rsby small{font-size:10.5px;color:var(--mut)}
+#rflip{padding:3px 7px;font-size:13px}
+.rtune{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 4px;font-size:11px;color:var(--mut)}.rtune button{font-size:11.5px;padding:2px 6px;border-radius:6px}.rtune button.on{border-color:var(--amber);color:var(--amber)}
+.rrx{display:flex;gap:7px;align-items:flex-start;margin:4px 0 6px;font-size:12.5px;min-height:18px}.rrx i{flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:#3a4650}.rrx.rx i{background:var(--green);box-shadow:0 0 6px var(--green)}.rrx.tx i{background:var(--red);box-shadow:0 0 6px var(--red)}.rrx b{color:var(--blue)}.rrx.tx b{color:var(--red)}
+#rch{list-style:none;margin:0;padding:0;display:grid;gap:4px}#rch li.none{color:var(--mut);font-size:12px}
+#rch button{width:100%;text-align:left;padding:5px 7px;display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:baseline}#rch button kbd{grid-row:span 2}#rch button b{font-size:13px}#rch button span{grid-column:2;font-size:11.5px;color:var(--mut);line-height:1.3}#rch button em{font-style:normal;color:var(--ink);background:rgba(255,181,71,.2);border-radius:3px;padding:0 1px}
+#rch button.busy{border-style:dashed;border-color:rgba(255,107,94,.6)}#rch button:disabled{opacity:.5}
+#rfb p{margin:6px 0 0;font-size:12.5px;padding:5px 7px;border-radius:6px;background:rgba(234,240,244,.06)}#rfb p.good{border-left:3px solid var(--green)}#rfb p.bad{border-left:3px solid var(--red)}#rfb p.mid{border-left:3px solid var(--amber)}#rfb i{color:var(--mut)}
+.rfoot{display:flex;gap:8px;align-items:center;margin-top:6px}.rfoot button{font-size:11.5px;padding:2px 7px}#rhint{font-size:11.5px;color:var(--red)}
+#rlog{margin-top:6px;max-height:150px;overflow:auto;font-size:11.5px;border-top:1px solid var(--line);padding-top:4px}#rlog p{margin:2px 0}#rlog b{color:var(--blue)}#rlog small{color:var(--mut)}#rlog p.good{color:var(--green)}#rlog p.bad{color:var(--red)}#rlog p.mid{color:var(--amber)}
+/* the compact checklist inside the guide */
+#ckl:empty{display:none}#ckl{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.ckh{display:flex;gap:8px;align-items:center;font-size:12px}.ckh b{color:var(--amber)}.ckh span{color:var(--mut);margin-left:auto}.ckh button{font-size:11px;padding:1px 6px}
+ol.ckl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}ol.ckl li{display:grid;grid-template-columns:14px 1fr auto;column-gap:6px;align-items:center;font-size:12.5px;padding:3px 5px;border-radius:6px}
+ol.ckl li i{font-style:normal;color:var(--mut)}ol.ckl li em{font:11.5px "B612 Mono",monospace;font-style:normal;color:var(--mut)}ol.ckl li button{grid-column:2 / 4;justify-self:start;margin-top:3px;font-size:12px;padding:3px 9px}
+ol.ckl li.done{opacity:.6}ol.ckl li.done i{color:var(--green)}ol.ckl li.now{background:rgba(232,165,49,.13);border:1px solid rgba(232,165,49,.5)}ol.ckl li.now i{color:var(--amber)}
+.ckdone{margin:6px 0 0;color:var(--green);font-size:12.5px}
+/* the walkaround: the checks list (left), the close look at one part (right), labels on the airplane */
+#walk{position:fixed;left:10px;top:52px;z-index:4;width:min(340px,calc(100vw - 20px));padding:10px 12px;max-height:calc(100vh - 70px);overflow:auto}
+#walk h2{margin:0 0 4px;font-size:14px;color:var(--amber)}#walk .sub{font-size:12.5px;color:var(--mut);margin:0 0 6px}
+ol.checks{list-style:none;margin:0;padding:0;display:grid;gap:5px}ol.checks button{width:100%;text-align:left;display:grid;grid-template-columns:20px 1fr;column-gap:6px;padding:6px 8px}ol.checks button span{grid-column:2;font-size:11.5px;color:var(--mut)}
+ol.checks .st{font-style:normal;font-weight:700}.st.todo{color:var(--mut)}.st.ok{color:var(--green)}.st.miss{color:var(--red)}
+#walk .btns{align-items:center;margin-top:10px}
+#insp{position:fixed;right:10px;top:10px;z-index:6;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;padding:10px 14px 14px}
+#insp .ih{display:flex;align-items:center;gap:8px}#insp h2{margin:0;font-size:17px;flex:1}#insp .x{padding:2px 9px}
+#insp .where{margin:2px 0 6px;color:var(--mut);font-size:12.5px}#insp .poh{font-size:12.5px;margin:0 0 8px;padding:5px 8px;border-left:3px solid var(--blue);background:rgba(125,183,255,.08)}
+#insp .ev svg{display:block;width:100%;height:auto;border-radius:10px}.evwait{aspect-ratio:340/210;display:grid;place-items:center;background:#20282f;border-radius:10px;color:var(--mut);font-size:13px}
+#insp .exam{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#insp .note2{margin:4px 0;color:var(--amber);font-size:13px}#insp .facts{font-size:12.5px;color:var(--mut);margin:6px 0}
+#insp .dec{display:grid;gap:6px;margin-top:8px}#insp .dec button{text-align:left}#insp .dec button:disabled{opacity:.45;cursor:default}#insp .dec .sub{margin:0;font-size:12px}
+#insp .ifb p{margin:8px 0 0;font-size:13px;padding:6px 8px;border-radius:6px;background:rgba(234,240,244,.06)}#insp .ifb p.good{border-left:3px solid var(--green)}#insp .ifb p.bad{border-left:3px solid var(--red)}#insp .ifb p.mid{border-left:3px solid var(--amber)}#insp .ifb p.sub{border:0;background:none;color:var(--mut);padding:2px 0}
+#hots{position:fixed;inset:0;z-index:3;pointer-events:none}.hot{position:absolute;left:0;top:0;pointer-events:auto;font-size:12px;padding:4px 9px;border-radius:14px;background:rgba(16,24,31,.84);border:1px solid var(--amber);white-space:nowrap}.hot.door{border-color:var(--blue)}
+#ring{position:fixed;left:0;top:0;z-index:3;width:46px;height:46px;border-radius:50%;border:2px solid var(--amber);box-shadow:0 0 0 2px rgba(16,24,31,.6);pointer-events:none;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.hot::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:var(--amber)}
 /* overlays: start, help, settings, pause, crash, landing report */
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(10,15,20,.55);padding:14px}
 .card{width:min(760px,100%);max-height:calc(100vh - 28px);overflow:auto;padding:18px 20px}
@@ -79,26 +112,41 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
   #map{width:128px;height:128px}#maplbl{font-size:9.5px}
   #guide{width:calc(100vw - 160px);padding:8px 10px;max-height:32vh;overflow:auto}#guide p{font-size:12px}
   #hud{bottom:6px;padding:4px;flex-wrap:nowrap;overflow-x:auto;width:calc(100vw - 20px);box-sizing:border-box}.ro{min-width:0;flex:1 1 0;padding:2px 2px}.ro b{font-size:15px}.ro span{font-size:8.5px;letter-spacing:.02em}#ctl{display:none}
-  #radio{bottom:250px;width:calc(100vw - 180px);right:auto;left:10px}
+  #radio{top:auto;bottom:278px;left:10px;right:10px;width:auto;max-height:34vh;padding:6px 8px}
+  #radio .rtune>span,#rch button span,.rlbl{display:none}#rch{grid-template-columns:1fr 1fr}#rch button{padding:4px 6px}#rch button b{font-size:12px}.ract b{font-size:17px}
+  #walk{width:calc(100vw - 20px);max-height:34vh}
+  #insp{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62vh;border-radius:14px 14px 0 0}
   #toasts{width:calc(100vw - 20px);top:auto;bottom:70px}
   #tpad{bottom:70px}#tright{bottom:70px}
 }
-@media (max-height:520px){#guide{display:none}#radio{bottom:70px}}
+@media (max-height:520px){
+  #guide{display:none}#top .ttl,#top kbd{display:none}#top{gap:5px}#top .panel{padding:5px 8px;font-size:12px}
+  #map{width:128px;height:128px}#maplbl{font-size:9.5px}
+  #hud{bottom:6px;padding:3px}#ctl,.sep{display:none}.ro{min-width:0;padding:1px 6px}.ro b{font-size:15px}.ro span{font-size:8.5px}
+  #tpad{left:10px;bottom:58px;width:112px;height:112px}#tright{right:10px;bottom:58px}#tbtns{grid-template-columns:repeat(4,46px)}#tbtns button{height:40px}#tthr{height:112px}
+  #radio{top:52px;bottom:auto;left:10px;right:auto;width:min(340px,calc(100vw - 300px));max-height:calc(100vh - 236px);padding:6px 8px}
+  #radio .rtune>span,#rch button span,.rlbl{display:none}#rch{grid-template-columns:1fr 1fr}#rch button{padding:3px 6px}#rch button b{font-size:12px}.ract b{font-size:17px}
+  #toasts{top:auto;bottom:60px;width:min(420px,calc(100vw - 420px))}
+}
 </style>
 <div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
-<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 1 preview: fly the Cessna</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
-<section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small>Stage 2 preview: walkaround, start, radio</small></span><button id="bstart" class="panel">Start over</button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="ckl"></div><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
+<section id="walk" class="panel" hidden aria-label="Walkaround"><h2>Walkaround</h2><div id="prelist"></div></section>
+<section id="insp" class="panel" hidden aria-label="A close look"></section>
+<div id="hots" hidden></div><div id="ring" hidden></div>
 <div id="map" class="panel"><canvas id="mapc" width="380" height="380" aria-label="Map of Aviationary Field with your airplane"></canvas><span id="maplbl">North up</span></div>
 <div id="stall" hidden>STALL</div>
 <div id="toasts" aria-live="polite"></div>
-<section id="radio" class="panel" hidden aria-label="Radio"><h3><span id="rstn">Radio</span><span id="rfreq"></span></h3><p class="heard" id="rheard"></p><ol id="rchoices"></ol><p class="res" id="rres"></p></section>
+<section id="radio" class="panel" aria-label="Radio, COM1"></section>
 <div id="hud" class="panel" role="group" aria-label="Instruments and controls">
   <div class="ro" id="ro-ias"><b>0</b><span>Knots</span></div>
   <div class="ro" id="ro-alt"><b>0</b><span>Feet</span></div>
   <div class="ro" id="ro-vs"><b>0</b><span>Ft/min</span></div>
   <div class="ro" id="ro-hdg"><b>000</b><span>Heading</span></div>
   <div class="ro" id="ro-rpm"><b>0</b><span>RPM</span></div>
+  <div class="ro" id="ro-oil"><b>0</b><span>Oil psi</span></div>
   <div class="sep"></div>
   <div id="ctl">
     <div class="cl"><div id="yokebox"><i></i></div><div id="rudbar"><i></i></div>Yoke · rudder</div>
@@ -110,14 +158,14 @@ table.keys{width:100%;border-collapse:collapse;font-size:13px}table.keys td{padd
 </div>
 <div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
 <div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
-  <h1 id="st-h">Test Yourself: fly the Cessna</h1>
-  <p class="sub">Stage 1 preview. You are the pilot of our Cessna 172S at Aviationary Field (fictional, towered). The engine is running and the parking brake is set. Taxi out, take off from runway 36, fly one lap of the traffic pattern and land.</p>
+  <h1 id="st-h">Test Yourself: be the pilot</h1>
+  <p class="sub">Stage 2 preview. Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). Walk around it and decide what to do about what you find, get in, start the engine with the checklist, listen to the ATIS, call Ground, read back the clearance and taxi out. The radio never stops the airplane: you talk while you steer.</p>
   <h2>Start from</h2>
   <div class="starts" id="starts"></div>
   <h2>Three things to try</h2>
-  <ol class="try"><li><b>Track a taxiway centreline.</b> Taxi south on Taxiway A at a fast walk. The line under the map shows how far you are from the yellow centreline.</li><li><b>Trim the airplane.</b> In level flight, press <kbd>T</kbd> or <kbd>G</kbd> until the nose stays where you put it with no keys pressed.</li><li><b>Land it.</b> Start on final if you like. Power to idle over the runway, raise the nose a little at a time and let the main wheels touch first. You get your touchdown rate after every landing.</li></ol>
-  <p class="note">An educational simulator: the forces come from published data for this airplane and it is checked against the POH, but it is not a certified training device. Click the view or press any key to give it the keyboard.</p>
-  <div class="btns"><button class="primary" id="go">Fly</button><button id="go-help">Controls first</button></div>
+  <ol class="try"><li><b>Find the problem on the walkaround.</b> Look closely at each check (hold the fuel sample up to the sky, wipe the dipstick). If something is wrong, fix it or do not fly: stopping is a good decision.</li><li><b>Start it by the book.</b> Follow the compact checklist from the POH. The engine starts only if the switches, the fuel and the mixture are right.</li><li><b>Make one wrong readback on purpose.</b> Then listen to Ground's correction and read it back right. The wrong one is marked once; the airplane keeps rolling, so keep it on the centreline.</li></ol>
+  <p class="note">An educational simulator: the forces come from published data for this airplane and it is checked against the POH, but it is not a certified training device. The voices are computer voices recorded for this course; the airport and every call sign are made up. Click the view or press any key to give it the keyboard.</p>
+  <div class="btns"><button class="primary" id="go">Start</button><button id="go-help">Controls first</button></div>
 </div></div>
 <div id="ovHelp" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="hl-h"><h1 id="hl-h">Controls</h1><div id="helpbody"></div><div class="btns"><button class="primary" data-close>Back to flying</button></div></div></div>
 <div id="ovSet" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="se-h"><h1 id="se-h">Settings</h1><div id="setbody"></div><div class="btns"><button class="primary" data-close>Done</button></div></div></div>

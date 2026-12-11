@@ -55,15 +55,17 @@ window.AACourse = (() => {
   // developer mode (Settings): every section opens, built or not, without finishing the ones before it
   const isDev = () => { try { return localStorage.getItem('aa-dev') === '1'; } catch { return false; } };
 
+  // the status line of a section, from its own saved progress (the same words in the outline and on the homepage cards)
+  function statusOf(s) {
+    const pr = s1Progress(), jd = s.id === 'judgment' ? judgmentAnswered() : 0;
+    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
+  }
+  const finished = (s) => s.built && (s.id === 'becoming' ? s1Progress().done : !!placeOf(s)?.done);
   function outlineHTML({ compact = false } = {}) {
-    const pr = s1Progress();
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
       const open = s.built || isDev();
-      const jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-      const status = s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
-      const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${status}</span>`;
-      const fin = s.built && (s.id === 'becoming' ? pr.done : !!placeOf(s)?.done);
-      return `<li class="${open ? 'open' : 'later'}${fin ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${statusOf(s)}</span>`;
+      return `<li class="${open ? 'open' : 'later'}${finished(s) ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
 
@@ -98,7 +100,7 @@ window.AACourse = (() => {
     return `<a class="start-card next-card" href="#/course/${s.n}" aria-describedby="start-desc">
           <span class="start-tag">${p.started ? 'Continue where you are' : 'Your next section'}</span>
           <span class="next-sec">Section ${s.n} of ${SECTIONS.length}</span>
-          <h1 id="hero-h">${esc(s.title)}</h1>
+          <h2 class="start-h">${esc(s.title)}</h2>
           <span class="start-desc" id="start-desc">${esc(s.about)}</span>
           <span class="next-prog"><span class="next-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span>${esc(p.line)}${hint}</span></span>
           ${doneLine}
@@ -107,40 +109,166 @@ window.AACourse = (() => {
   }
 
   // ---------- home ----------
+  // Two halves on a wide screen: on the left, the "hangar stage", the course's Cessna 172S on a turntable (a still
+  // picture first, then live 3D from assets/home3d.js when the screen can show it); on the right, where the student
+  // is, the Section 5 preview, and the eleven sections, each on its own card with a picture made from the course's own
+  // 3D models (walkaround/capture-home.cjs). As a card comes to the middle of the screen, the stage poses the airplane
+  // for it. On a phone the stage is a picture at the top, with a button that turns it into 3D.
+  const SEC_PIC = { becoming: 'The pilot’s door of the Cessna open beside the left seat', basics: 'The Cessna from above, its ailerons, elevator and rudder drawn in magenta', flight: 'The Cessna in a climbing turn, with arrows for lift, weight, thrust and drag',
+    systems: 'The Cessna’s engine with the top cowling raised', performance: 'A cutaway of the Cessna’s cabin with bags in the baggage area', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
+    airports: 'A model airport: runway, taxiway, signs and control tower', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'A magenta course line over farmland, with a barn, a silo and a water tower as checkpoints',
+    judgment: 'The Cessna on the ramp facing a building thunderstorm', planning: 'A dashed route between two airports, with checkpoints along the way' };
+  // what the stage shows for each section (the airplane's pose is set in walkaround/src/home/stage.js)
+  const STAGE_CAP = {
+    home: 'The airplane this whole course is built around.',
+    becoming: 'The pilot’s door, open. The left seat is where this course is headed.',
+    basics: 'Ailerons, elevator and rudder, moving the way the controls move them.',
+    flight: 'Flaps down, 30°: more lift and more drag, for a slower, steeper approach.',
+    systems: 'Top cowling raised: the engine bay. The 172S has a 180-horsepower Lycoming IO-360.',
+    performance: 'Baggage door open. Where you put the load moves the center of gravity.',
+    weather: 'Weather decides many flights before the engine ever starts.',
+    airports: 'Anti-collision, position and landing lights on, as for a flight at night.',
+    airspace: 'Seen from above. Airspace is the map you can’t see, drawn around every airport.',
+    navigation: 'Master and avionics on: the radios and instruments you navigate with.',
+    judgment: 'Every flight starts with one decision: go, or no-go.',
+    planning: 'Fuel cap open. Every cross-country plan starts with the fuel on board.',
+  };
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function secCardsHTML() {
+    return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
+      const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = finished(s), st = statusOf(s);
+      const pct = p ? Math.round(Math.min(1, p.done ? 1 : p.frac) * 100) : 0;
+      const pic = `<span class="sc-pic"><img src="assets/home/sec-${s.id}-s.webp" srcset="assets/home/sec-${s.id}-s.webp 560w, assets/home/sec-${s.id}.webp 1120w" sizes="(min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">${open ? '' : '<span class="sc-soon">In production</span>'}</span>`;
+      const body = `<span class="sc-body"><span class="sc-top"><span class="wp" aria-hidden="true">${s.n}</span><span class="sc-k">Section ${pad2(s.n)}</span><span class="os">${esc(st)}</span></span>
+          <span class="ot"><b>${esc(s.title)}</b><span class="oa">${esc(s.about)}</span></span>
+          ${open ? `<span class="sc-foot"><span class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sc-go">${fin ? 'Review' : p && p.started ? 'Continue' : 'Open'}${ARROW}</span></span>` : '<span class="sc-foot"><span class="sc-later">Opens once it’s built and checked against FAA sources</span></span>'}</span>`;
+      return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="#/course/${s.n}">${pic}${body}</a>` : `<div aria-disabled="true">${pic}${body}</div>`}</li>`;
+    }).join('')}</ol>`;
+  }
+  function stageHTML() {
+    return `<aside class="hstage" id="stage" aria-label="The course’s Cessna 172S" data-shot="home">
+        <div class="stage-media"><picture><source media="(max-width: 899px)" srcset="assets/home/stage-phone.webp"><img class="stage-poster" src="assets/home/stage-wide.webp" width="840" height="1000" alt="The Cessna 172S Skyhawk this course is built around, on a turntable in a dark studio" decoding="async" fetchpriority="high"></picture></div>
+        <div class="stage-hud">
+          <div class="stage-top"><span class="stage-id"><b>Cessna 172S</b> Skyhawk</span><span class="stage-reg">N172AV</span></div>
+          <div class="stage-cap"><span class="cap-k" id="stage-k">The airplane</span><span class="cap-t" id="stage-t">${esc(STAGE_CAP.home)}</span></div>
+          <div class="stage-ctl"><button class="stage-3d" type="button" id="stage-3d">Turn it in 3D</button><span class="stage-load" aria-hidden="true"><i></i></span><a class="stage-walk" href="walkaround/">Walk around it${ARROW}</a></div>
+        </div>
+      </aside>`;
+  }
+  // where the student is, from this browser's saved progress (no account yet: it stays on this device)
+  function dashHTML() {
+    const open = SECTIONS.filter((s) => s.built), done = open.filter(finished).length, started = open.filter((s) => placeOf(s)?.started).length;
+    const pct = Math.round((done / open.length) * 100), R = 26, C = 2 * Math.PI * R;
+    return `<div class="dash">
+        <div class="dash-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" class="dr-bg"/><circle cx="32" cy="32" r="${R}" class="dr-fg" style="stroke-dasharray:${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg><span aria-hidden="true">${done}<small>/${open.length}</small></span></div>
+        <div class="dash-t"><b>${done ? `${done} of ${open.length} open sections finished` : `${started} section${started === 1 ? '' : 's'} started, none finished yet`}</b><span>Your progress is saved in this browser, on this device.</span></div>
+      </div>`;
+  }
   function renderHome($main, extras = '') {
     const pr = s1Progress();
     const label = pr.done ? 'Review section 1' : pr.started ? 'Continue section 1' : 'Start section 1';
     // once Section 1 is finished, the hero shows the next step (the first section, in order, not finished); until then, Section 1's own card
     const ns = nextStep(), resume = ns.any && ns.next && ns.next.s.id !== 'becoming';
     const pips = ['What could I do?', 'How do people become pilots?', 'Written test or checkride?', 'Quick check'];
-    $main.innerHTML = `${extras}<div class="home2">
+    const openN = SECTIONS.filter((s) => s.built).length;
+    document.documentElement.classList.add('is-home');
+    $main.innerHTML = `${extras}<div class="home3">
+      ${stageHTML()}
+      <div class="hdeck">
       <section class="hero" aria-labelledby="hero-h">
-        <p class="hero-kicker">Ground school for the FAA Private Pilot Airplane knowledge test, starting from zero</p>
+        <p class="hero-kicker"><span>Private pilot ground school</span><span>FAA Airplane knowledge test</span></p>
+        <h1 id="hero-h" class="hero-title">${ns.any ? 'Welcome back. <em>Pick up where you left off.</em>' : 'Learn to fly, <em>from the ground up.</em>'}</h1>
+        ${ns.any ? dashHTML() : `<p class="hero-lede">An interactive ground school built around one real airplane, the Cessna 172S. Every lesson is checked against FAA sources.</p>`}
         ${resume ? nextCardHTML(ns) : `<div class="hero-card"><a class="start-card" href="#/course/1" aria-describedby="start-desc">
           <span class="start-tag">${pr.started ? 'Continue where you are' : 'Start here'}</span>
-          <h1 id="hero-h">Becoming a private pilot</h1>
+          <h2 class="start-h">Becoming a private pilot</h2>
           <span class="start-desc" id="start-desc">Three questions, about 15 minutes. By the end you can say what a private pilot can do, what you’ll study here, and what you’ll learn at flight school.</span>
           <span class="start-qs">${pips.map((p, i) => `<span class="pip${pr.parts[i] ? ' on' : ''}"><i aria-hidden="true">${i + 1}</i>${esc(p)}</span>`).join('')}</span>
           <span class="btn start-btn">${label}${ARROW}</span>
         </a>${wbPreviewHTML()}</div>`}
       </section>
       <section class="path-ahead" aria-labelledby="ahead-h">
-        <div class="ahead-head"><h2 id="ahead-h">The path ahead</h2><span>11 sections, in order</span></div>
-        ${outlineHTML({ compact: true })}
-        <p class="ahead-note">We’re building one section at a time and checking each against FAA sources before opening the next.</p>
+        <div class="ahead-head"><p class="eyebrow">The course</p><h2 id="ahead-h">Eleven sections. One airplane.</h2><p class="ahead-sub">${openN} are open now. The rest open one at a time, each checked against FAA sources first.</p></div>
+        ${secCardsHTML()}
       </section>
-      <div class="side-cards">
-        <a class="cessna-card" href="walkaround/">
-          <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true">${planeSVG(8, 6, 1)}</svg>
-          <span><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span>
-        </a>
-        <a class="cessna-card ty-card" href="test-yourself/">
-          <svg class="cessna-ill" viewBox="0 0 120 48" aria-hidden="true"><line x1="0" y1="45" x2="70" y2="45" class="ty-rwy"/><g transform="rotate(-12 56 26)">${planeSVG(10, 6, 0.95)}</g></svg>
-          <span><b>Test Yourself</b><span>Be the pilot from parking to parking: walkaround, radio, taxi, the pattern, the landing. Then a debrief of every key moment.</span></span>
-        </a>
+      <section class="more" aria-labelledby="more-h">
+        <div class="ahead-head"><p class="eyebrow">Beyond the lessons</p><h2 id="more-h">Climb in. Then prove it.</h2></div>
+        <div class="side-cards">
+          <a class="cessna-card" href="walkaround/"><span class="sc-pic"><img src="assets/home/sec-explore-s.webp" srcset="assets/home/sec-explore-s.webp 560w, assets/home/sec-explore.webp 1120w" sizes="(min-width: 1400px) 22vw, (min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="" loading="lazy" decoding="async"></span>
+            <span class="side-body"><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span></a>
+          <a class="cessna-card ty-card" href="test-yourself/"><span class="sc-pic"><img src="assets/home/sec-test-s.webp" srcset="assets/home/sec-test-s.webp 560w, assets/home/sec-test.webp 1120w" sizes="(min-width: 1400px) 22vw, (min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="" loading="lazy" decoding="async"></span>
+            <span class="side-body"><b>Test Yourself</b><span>Be the pilot from parking to parking: walkaround, radio, taxi, the pattern, the landing. Then a debrief of every key moment.</span></span></a>
+        </div>
+      </section>
       </div>
     </div>`;
     wbPreviewRun($main);
+    bindHome($main);
+  }
+
+  // the stage: load the live 3D when the screen can show it, and pose the airplane for the card in the middle of the screen
+  let homeOff = null;
+  function bindHome($main) {
+    homeOff?.();
+    const stage = $main.querySelector('#stage'); if (!stage) return;
+    const wide = matchMedia('(min-width: 900px)'), still = reduced();
+    const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+    const saver = !!(navigator.connection && navigator.connection.saveData);
+    let no3d = false; try { no3d = localStorage.getItem('aa-home3d') === '0' || /[?&]no3d\b/.test(location.search); } catch { /* ignore */ }
+    const btn = stage.querySelector('#stage-3d');
+    if (!gl || no3d) { stage.classList.add('no3d'); btn.hidden = true; }
+    const load = () => {
+      if (!gl || no3d) return;
+      if (window.AAStage) { window.AAStage.mount(document.getElementById('stage')); return; }
+      if (document.getElementById('home3d-js')) return;
+      const sc = document.createElement('script'); sc.id = 'home3d-js'; sc.src = 'assets/home3d.js'; sc.async = true;
+      sc.onload = () => { const el = document.getElementById('stage'); if (window.AAStage && el) window.AAStage.mount(el); };
+      sc.onerror = () => document.getElementById('stage')?.classList.add('no3d');
+      document.head.appendChild(sc);
+    };
+    btn.addEventListener('click', () => { btn.hidden = true; stage.classList.add('want3d'); load(); });
+    if (window.AAStage && window.AAStage.ready) { btn.hidden = true; load(); }
+    else if (wide.matches && !still && !saver && gl && !no3d) {
+      btn.hidden = true;
+      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1800 }) : setTimeout(load, 600));
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    }
+    // which section the stage shows: the card under the pointer or keyboard focus, else the one nearest the middle
+    const cards = [...$main.querySelectorAll('.sec-card')], k = stage.querySelector('#stage-k'), t = stage.querySelector('#stage-t');
+    let shown = 'home', hover = null, raf = 0;
+    const show = (id) => {
+      if (id === shown) return; shown = id; stage.dataset.shot = id;
+      const s = byId(id);
+      k.textContent = s ? `Section ${s.n} · ${s.title}` : 'The airplane'; t.textContent = STAGE_CAP[id] || STAGE_CAP.home;
+      stage.classList.remove('cap-in'); void stage.offsetWidth; stage.classList.add('cap-in');
+      for (const c of cards) c.classList.toggle('shown', c.dataset.sec === id);
+      if (window.AAStage) window.AAStage.focus(id);
+    };
+    const pick = () => {
+      raf = 0; if (!stage.isConnected) return;
+      if (!stage.classList.contains('live') || !wide.matches) { show('home'); return; }
+      if (hover) { show(hover); return; }
+      const vh = innerHeight; let best = null, bd = Infinity;
+      for (const c of cards) { const r = c.getBoundingClientRect(), m = r.top + r.height / 2, d = Math.abs(m - vh * 0.5); if (r.bottom > vh * 0.3 && r.top < vh * 0.7 && d < bd) { bd = d; best = c; } }
+      show(best ? best.dataset.sec : 'home');
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    for (const c of cards) {
+      c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = c.dataset.sec; ask(); } });
+      c.addEventListener('pointerleave', () => { if (hover === c.dataset.sec) { hover = null; ask(); } });
+      c.addEventListener('focusin', () => { hover = c.dataset.sec; ask(); });
+      c.addEventListener('focusout', () => { if (hover === c.dataset.sec) { hover = null; ask(); } });
+    }
+    stage.addEventListener('stage:live', ask);
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+    // the cards rise into place as they arrive (not with reduced motion)
+    let io = null;
+    if (!still && 'IntersectionObserver' in window) {
+      const home = $main.querySelector('.home3'), items = [...$main.querySelectorAll('.sec-card, .side-cards > a')];
+      io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      home.classList.add('rise'); for (const el of items) io.observe(el);
+    }
+    homeOff = () => { removeEventListener('scroll', ask); removeEventListener('resize', ask); cancelAnimationFrame(raf); io?.disconnect(); };
   }
 
   // ---------- the homepage preview: "Same weight. Different balance." ----------
@@ -736,6 +864,7 @@ window.AACourse = (() => {
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
+    document.documentElement.classList.remove('is-home'); homeOff?.(); homeOff = null;
     const sec = resolve(key ?? 1);
     if (!sec) { $main.innerHTML = `<section class="page"><h1>Not found</h1><p>There’s no section called that.</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`; return; }
     if (sec.id === 'judgment') return renderSection2($main);

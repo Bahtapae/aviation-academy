@@ -488,6 +488,7 @@
     const [path, query] = raw.split('?');
     const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
     if (session && parts[0] !== 'review') session = null;
+    if (parts[0]) document.documentElement.classList.remove('is-home');
     updateBadge();
     switch (parts[0]) {
       case undefined: case '': return viewHome();

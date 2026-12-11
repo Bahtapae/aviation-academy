@@ -950,7 +950,7 @@ export async function start() {
     $$('#modes button').forEach((b) => (b.onclick = () => { settings.mode = b.dataset.mode; save(); $$('#modes button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     $$('#parts button').forEach((b) => (b.onclick = () => { pick.part = b.dataset.part; settings.part = pick.part; save(); $$('#parts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     if (ls) { $('#ag-same').onclick = () => { audio.start(); voice.start(); begin({ ...ls }, lastStart.part); }; $('#ag-fresh').onclick = () => { audio.start(); voice.start(); begin(missionOf('fresh', seedNow()), lastStart.part); }; }
-    $('#ovStart').hidden = false; ($('#rs-go') || $('#go')).focus();
+    $('#ovStart').hidden = false; ($('#rs-go') || $('#go')).focus({ preventScroll: true }); $('#ovStart .card').scrollTop = 0;
   }
   $('#go').onclick = () => { audio.start(); voice.start(); begin(missionOf(pick.mission, seedNow()), pick.part || null); };
   $('#go-help').onclick = () => { $('#ovStart').hidden = true; openOv('ovHelp'); };

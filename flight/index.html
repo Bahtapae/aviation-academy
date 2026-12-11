@@ -7,7 +7,8 @@
 <title>Guided flight: Pilot judgment and risk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* VOICE everyday learning, calm and precise like a good flight school
    IDEA standing on the ramp next to a real trainer; the interface is a quiet set of placards around it
@@ -464,6 +465,107 @@ span.jterm:hover,.jterm.open{background:var(--tint)}
   .jph small{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){.jcue{transition:none}}
+/* ---------- studio look (2026-12-11): the start screen, Study and the flight cards dark like the rest of the site.
+   The lesson figures (.jfig) and the drawings on the flight cards stay light like paper. Added last by build-flight.mjs. ---------- */
+:root:root{--tint:rgba(139,189,242,.13);--tint-2:rgba(139,189,242,.07);--mute:#A3B4C0;--ok-bg:rgba(98,211,150,.12);--no-bg:rgba(242,145,138,.12);--mid:#F2C987;--mid-bg:rgba(242,182,90,.12);--blue-d:#A9CDF5;--card:rgba(14,28,42,.78)}
+html .jbtn.primary,html button.primary{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html .jbtn.primary:hover,html button.primary:hover{background:var(--mag-btn-h);border-color:var(--mag-btn-h)}
+html .jbtn{background:rgba(14,28,42,.82);color:var(--ink);border-color:var(--line2)}
+html .jbtn:hover,html .jbtn:active{background:rgba(32,52,72,.92);border-color:var(--blue)}
+html .jbtn[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--blue)}
+html .jbtn.ghost{background:transparent;border-color:transparent;color:var(--blue)}
+html .jbtn.ghost:hover{background:var(--tint)}
+html #getin::after{background:var(--mag-btn)}
+html #fsample{background:var(--blue);color:#0b1825;border-color:var(--blue)}
+html #fsample:hover{background:#A9CDF5}
+
+/* the strip and the flight cards */
+html #fsteps li{background:rgba(255,255,255,.07);color:var(--muted)}
+html #fsteps li.now{background:#E9EFF3;color:#0b1825}
+html #fsteps li.past{background:rgba(139,189,242,.14);color:var(--blue)}
+html #fcard,html #fend{background:rgba(9,18,28,.94)}
+html #fcard .eyebrow span{color:var(--muted)}
+html #fcard .cue{background:rgba(139,189,242,.1)}
+html #fcard .figure{background:#fff;border-color:rgba(255,255,255,.14);color:#18232B}
+html .jreport,html #fcard .report{background:rgba(255,255,255,.05);border-color:var(--line)}
+html #fcard .report small{color:var(--muted)}
+html .choice{background:rgba(255,255,255,.04);border-color:var(--line2)}
+html .choice:hover{border-color:rgba(255,255,255,.5)}
+html .choice.right{background:var(--ok-bg);border-color:var(--ok)}
+html .choice.wrong{background:var(--no-bg);border-color:var(--no)}
+html .result .verdict.ok{color:var(--ok)}html .result .verdict.no{color:var(--no)}
+html .result .refs,html .src{color:var(--muted)}
+html #fend li{background:rgba(255,255,255,.05);border-color:var(--line)}
+html #fend li.ok span{color:var(--ok)}html #fend li.no span{color:var(--no)}
+html #fend .fsum li button:hover{background:rgba(139,189,242,.2)}
+html .btn{background:rgba(14,28,42,.82);color:var(--ink);border-color:var(--line2)}
+html .sreview,html #fstudy.review,html #fend .slink.miss,html #fend .fsum li button.review{color:#F2C987!important;border-color:rgba(242,182,90,.6)!important}
+html .stabs{background:rgba(255,255,255,.04)}
+html .stabs button:hover{background:rgba(255,255,255,.06)}
+html .stabs button[aria-selected=true]{background:var(--tint)}
+html .sdocs,html .observe,html .jterms>div,html .jsort>div,html .jrem,html .jdeep,html .jq,html .jfb{background:var(--card)}
+html .spane .slines li,html .jcl{background:rgba(255,255,255,.05)}
+html .spane .slines li:has(.jhot){background:none}
+html .jcl-t{background:rgba(255,255,255,.08);border-color:rgba(139,189,242,.35)}
+html .jcl-n i,html .jph .done i,html .jlist .done i{color:#0b1825}
+html .jradio li{background:rgba(255,255,255,.06)}
+
+/* the start screen: the section's cover, then the two ways in */
+html #jstart{background:radial-gradient(1100px 620px at 70% -10%,#12263a,rgba(7,16,26,0) 70%),#07101a;color:var(--ink)}
+html .jcover{margin:0 0 18px;aspect-ratio:16/6.6;overflow:hidden;border-radius:20px;position:relative;background:#0c1824;border:1px solid var(--line)}
+html .jcover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+html .jcover::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(to top,rgba(7,16,26,.8),rgba(7,16,26,0))}
+html .jstart-in>p.jkick{font:700 12px/1.3 "B612",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F48CC4}
+html #jstart h1{font-family:var(--display);font-weight:600;letter-spacing:-.025em;color:#fff;max-width:none}
+html .jway{grid-template-rows:auto 1fr auto;background:var(--card);border-color:var(--line);padding:22px 0 22px;box-shadow:0 24px 50px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html .jway h2{margin:0 22px;font-family:var(--display);font-weight:600;letter-spacing:-.015em;color:#fff}
+html .jway p{color:#C9D5DD}
+html #jstart .jfoot{color:var(--muted)}
+html #jstart a{color:var(--blue)}
+
+/* Study */
+html #jstudy{background:#07101a;color:var(--ink)}
+html .jbar{background:linear-gradient(#07101a 78%,rgba(7,16,26,0))}
+html .jhome h1,html .jlesson h1{font-family:var(--display);font-weight:600;letter-spacing:-.025em;color:#fff}
+html .jlist button{background:var(--card);color:var(--ink);border-color:var(--line)}
+html .jlist button:hover{background:rgba(32,52,72,.85);border-color:var(--blue)}
+html .jph button{background:var(--card);color:var(--ink)}
+html .jidea{color:#F1F5F8}
+html .jopt,html .jhot{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line2)}
+html .jhot{border-color:rgba(139,189,242,.5)}
+html .jopt:hover:not(:disabled),html .jhot:hover:not(:disabled){background:var(--tint-2);border-color:var(--blue)}
+html .jopt.sel,html .jopt[aria-pressed=true],html .jopt[aria-checked=true]{background:var(--tint);border-color:var(--blue)}
+html .jopt.right,html .jhot.right{background:var(--ok-bg);border-color:var(--ok)}
+html .jopt.wrong,html .jhot.wrong{background:var(--no-bg);border-color:var(--no)}
+html .jhot.inline{background:rgba(139,189,242,.1)}
+html .jbrief li.key>.jhot{border-color:rgba(242,182,90,.7);background:var(--mid-bg)}
+html .jopt small,html .jcite,html .jend p,html .jterms dd p.ex,html .jbrief .jnotes li{color:#C9D5DD}
+html .jcite{border-top-color:var(--line)}
+html .jterms dd p.ex b,html .jkeyline{color:#F2C987}
+html .jterm{text-decoration-color:rgba(139,189,242,.9)}
+html span.jterm{text-decoration-color:rgba(139,189,242,.9)}
+html .jdef,html .jdef::before{background:#132434;border-color:rgba(139,189,242,.4);color:var(--ink)}
+html .jdef .jdstudy,html .jterm.chip{background:rgba(255,255,255,.05);color:var(--blue);border-color:rgba(139,189,242,.4)}
+html .jtask{border-color:rgba(139,189,242,.25)}
+html .jfb.mid{border-color:rgba(242,182,90,.8)}
+html .jcmp li[data-row].hit,html .smins li.hit{border-color:rgba(242,182,90,.8);box-shadow:inset 0 0 0 1px rgba(242,182,90,.8)}
+html .smins li{background:rgba(255,255,255,.05)}
+
+/* lesson figures stay paper: the light tokens and the original white controls inside them */
+html .jfig{background:#fff;border-color:rgba(255,255,255,.14);color:#18232B;
+  --ink:#18232B;--muted:#4A5761;--mute:#4A5761;--blue:#1D5FA8;--line:rgba(24,35,43,.16);--line2:rgba(24,35,43,.24);--tint:#E8F0FA;--tint-2:#F3F7FC;--ok:#1B7A43;--ok-bg:#EAF6EE;--no:#B3261E;--no-bg:#FBEEEC;--mid:#7A5200;--mid-bg:#FFF4D9}
+html .jfig .jopt,html .jfig .jhot{background:#fff;color:#18232B;border-color:rgba(29,95,168,.55)}
+html .jfig .jhot.inline{background:rgba(29,95,168,.08)}
+html .jfig .jopt.right,html .jfig .jhot.right{background:var(--ok-bg);border-color:var(--ok)}
+html .jfig .jopt.wrong,html .jfig .jhot.wrong{background:var(--no-bg);border-color:var(--no)}
+html .jfig .jopt:hover:not(:disabled),html .jfig .jhot:hover:not(:disabled){background:var(--tint-2);border-color:var(--blue)}
+html .jfig .jcmp li[data-row].hit{border-color:#B98200;box-shadow:inset 0 0 0 1px #B98200}
+html .jfig .jterm{text-decoration-color:rgba(29,95,168,.9)}
+html .jfig button{box-shadow:none}
+html .jfig figcaption{color:#4A5761}
+html .jstrip li{background:rgba(255,255,255,.07);color:var(--muted)}
+html .jstrip li.now{background:var(--blue);color:#0b1825}
+html .jcard h1{font-family:var(--display);font-weight:600;letter-spacing:-.025em;color:#fff}
 </style>
 </head>
 <body class="need-preflight menu">
@@ -489,29 +591,13 @@ span.jterm:hover,.jterm.open{background:var(--tint)}
 <aside id="fend" class="placard" aria-label="Flight summary" hidden></aside>
 <div id="fade"></div>
 <div id="jstart" role="dialog" aria-modal="true" aria-labelledby="jstart-h"><div class="jstart-in">
+<figure class="jcover"><img src="../assets/home/sec-judgment.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w, ../assets/home/sec-judgment-l.webp 1600w" sizes="(max-width: 960px) 100vw, 920px" width="1120" height="700" alt="The Cessna on the ramp facing a building thunderstorm" fetchpriority="high"></figure>
 <p class="jkick">Private pilot ground school, Section 10</p>
 <h1 id="jstart-h" tabindex="-1">Pilot judgment and risk</h1>
 <div class="jways">
-<section class="jway" aria-labelledby="jw-study"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lesson page: a pilot’s written limits beside a weather briefing, with one line of the briefing marked, and a dotted-underlined word with its definition open."><rect width="480" height="240" fill="#DCEBF7"/>
-<g font-family="B612,sans-serif"><rect x="34" y="30" width="186" height="180" rx="12" fill="#fff"/><text x="50" y="58" font-size="13" font-weight="700" fill="#1D5FA8">My minimums</text>
-<g fill="#EEF2F0"><rect x="50" y="70" width="154" height="24" rx="6"/><rect x="50" y="100" width="154" height="24" rx="6"/><rect x="50" y="160" width="154" height="24" rx="6"/></g><rect x="50" y="130" width="154" height="24" rx="6" fill="#FFF4D9" stroke="#B98200" stroke-width="1.5"/>
-<g font-size="11" fill="#18232B"><text x="58" y="86">Ceiling</text><text x="196" y="86" text-anchor="end" font-weight="700">3,000 ft</text><text x="58" y="116">Visibility</text><text x="196" y="116" text-anchor="end" font-weight="700">5 miles</text><text x="58" y="146">Storms</text><text x="196" y="146" text-anchor="end" font-weight="700">none near</text><text x="58" y="176">Crosswind</text><text x="196" y="176" text-anchor="end" font-weight="700">8 knots</text></g>
-<rect x="246" y="30" width="200" height="118" rx="12" fill="#fff"/><text x="262" y="58" font-size="13" font-weight="700" fill="#1D5FA8">Briefing</text>
-<g fill="#EEF2F0"><rect x="262" y="70" width="168" height="24" rx="6"/></g><rect x="262" y="100" width="168" height="34" rx="6" fill="#FFF4D9" stroke="#B98200" stroke-width="1.5"/>
-<g font-size="11" fill="#18232B"><text x="270" y="86">Ceiling 3,500, visibility 6</text><text x="270" y="115">Thunderstorms on the</text><text x="270" y="128">route after 11:00</text></g>
-<path d="M204 142 C 226 142, 232 117, 262 117" fill="none" stroke="#B98200" stroke-width="2" stroke-dasharray="4 4"/>
-<text x="250" y="178" font-size="13" fill="#18232B">an <tspan font-weight="700">external pressure</tspan></text><path d="M269 183 H386" stroke="#1D5FA8" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>
-<rect x="250" y="192" width="196" height="30" rx="8" fill="#fff" stroke="#1D5FA8" stroke-opacity=".4"/><text x="260" y="211" font-size="10.5" fill="#4A5761">An outside influence on a decision</text></g></svg><h2 id="jw-study">Study for This Flight</h2><p>A briefing built from the flight: every word and idea you will meet, in the order you will meet them.</p>
+<section class="jway" aria-labelledby="jw-study"><h2 id="jw-study">Study for This Flight</h2><p>A briefing built from the flight: every word and idea you will meet, in the order you will meet them.</p>
 <div class="jacts"><button type="button" class="jbtn primary" id="jgo-study">Study for This Flight</button><button type="button" class="jbtn" id="jresume" hidden></button><small id="jstudy-note" hidden></small></div></section>
-<section class="jway" aria-labelledby="jw-fly"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The view from the left seat of a Cessna 172 on a clear morning: fields, a runway ahead, and a line of cloud building on the far horizon."><defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset=".62" stop-color="#A9D0F2"/><stop offset="1" stop-color="#EAF4FB"/></linearGradient><linearGradient id="jgnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CC9A"/><stop offset="1" stop-color="#6E9448"/></linearGradient></defs>
-<rect width="480" height="240" fill="url(#jsky)"/><circle cx="96" cy="46" r="15" fill="#FFF6DA"/><circle cx="96" cy="46" r="30" fill="#FFF6DA" opacity=".28"/>
-<g fill="#fff"><ellipse cx="150" cy="92" rx="34" ry="9" opacity=".9"/><ellipse cx="136" cy="86" rx="18" ry="9"/><ellipse cx="238" cy="104" rx="20" ry="5" opacity=".85"/></g>
-<g fill="#7F8FA3"><ellipse cx="392" cy="112" rx="56" ry="14" opacity=".85"/><ellipse cx="372" cy="98" rx="28" ry="18"/><ellipse cx="408" cy="92" rx="24" ry="22"/><ellipse cx="434" cy="104" rx="26" ry="14" opacity=".9"/></g>
-<path d="M0 122 H480 V240 H0Z" fill="url(#jgnd)"/><g stroke="#93A77A" stroke-width="1" opacity=".75" fill="none"><path d="M-30 240 L190 122 M120 240 L226 122 M360 240 L262 122 M520 240 L300 122 M0 150 H480 M0 184 H480"/></g>
-<path d="M226 174 L236 132 L246 132 L258 174Z" fill="#59636B"/><path d="M241 170 V136" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 5"/>
-<path d="M0 0 H480 V34 C 390 22, 90 22, 0 34Z" fill="#E9E6DD"/><path d="M0 0 L42 0 L92 170 L72 186Z M480 0 L438 0 L388 170 L408 186Z" fill="#DAD6CC"/>
-<path d="M40 184 C 150 158, 330 158, 440 184 L480 194 V240 H0 V194Z" fill="#1E2328"/><g fill="#0E1114" stroke="#5C656E" stroke-width="2"><circle cx="150" cy="216" r="17"/><circle cx="192" cy="216" r="17"/><circle cx="234" cy="216" r="17"/></g>
-<path d="M176 212 h32 v4 h-32z" fill="#5A9BD6"/><path d="M176 216 h32 v5 h-32z" fill="#8A5B34"/></svg><h2 id="jw-fly">Guided flight</h2><p>One flight in the Cessna 172. The airplane flies itself; you read the briefing and make the pilot’s decisions.</p>
+<section class="jway" aria-labelledby="jw-fly"><h2 id="jw-fly">Guided flight</h2><p>One flight in the Cessna 172. The airplane flies itself; you read the briefing and make the pilot’s decisions.</p>
 <div class="jacts"><button type="button" class="jbtn primary" id="jgo-fly">Start Guided Flight</button><button type="button" class="jbtn" id="jrestart" hidden>Restart the flight</button><small id="jfly-note" hidden></small></div></section>
 </div>
 <p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/10">Back to the course</a></p>

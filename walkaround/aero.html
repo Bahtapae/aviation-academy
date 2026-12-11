@@ -1,6 +1,7 @@
 <title>How Airplanes Fly | Section 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 3, How Airplanes Fly. Same voice and placards as Airplane Basics: the airplane fills the window, one panel
    on the right (a bottom sheet on a phone) holds the lesson, and the few things a step needs sit around the airplane:
@@ -191,6 +192,34 @@ body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
 .aero-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
 .aero-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:10px}
 .aero-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;align-self:flex-start}
+
+/* ---- the studio look (2026-12-11; shared rules in ../assets/studio-app.css) ---- */
+html #panel{background:rgba(9,18,28,.9)}
+html .foot{background:linear-gradient(rgba(9,18,28,0),#0b1824 12px)}
+html .ctl{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .ctl .seg button[aria-pressed=true]{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html .pred{background:rgba(255,255,255,.06)}
+html .watch{background:rgba(224,85,159,.1)}
+html .know{background:rgba(98,211,150,.09)}
+html .oral{background:rgba(139,189,242,.1)}
+html .stage-tag{color:#0b1825}
+html .dots>i{background:rgba(255,255,255,.2)}
+html .dots>i.now{background:#0b1824}
+html .choices-q button[aria-pressed=true]{background:rgba(139,189,242,.16)}
+html #panel.qmode .choices-q button:not(:disabled):hover{background:rgba(139,189,242,.1)}
+html #panel.qmode .choices-q button b{background:rgba(255,255,255,.1)}
+html #panel.qmode .choices-q button.right b,html #panel.qmode .choices-q button.wrong b{color:#0b1825}
+html .qresult{background:rgba(255,255,255,.05);border-color:var(--line)}
+html button.primary:disabled{background:#4a3242;border-color:#4a3242;color:rgba(255,255,255,.6)}
+html .g{background:rgba(9,18,28,.85);border-color:var(--line)}
+html .g.alert{background:rgba(242,145,138,.16)}
+/* the diagram beside the airplane is paper: light, in the light theme's ink */
+html #seatbtn{background:rgba(14,28,42,.82);color:var(--blue);border-color:var(--blue)}
+html #seatbtn[aria-pressed="true"]{background:var(--blue);color:#0b1825}
+html body.no3d{background:radial-gradient(120% 90% at 50% 30%,#12263a,#07101a 70%)}
+html .aero-fb .fbpic figcaption{background:rgba(9,18,28,.9);color:var(--ink)}
+html #start h2{font-size:26px}
+html #start .choices button{border-radius:12px}
 </style>
 <div id="stage" aria-label="The Cessna 172S in flight"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>
@@ -198,7 +227,7 @@ body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
 <div id="cmp" hidden><i class="bar"></i><b class="tag"></b><b class="tag"></b></div>
 <div id="pip" hidden aria-hidden="true"><span></span></div>
 <header id="title" class="placard"><h1>How Airplanes Fly</h1><p>Section 3 · <a href="../#/course/flight">Back to the course</a></p><button id="seatbtn" type="button" aria-pressed="false">Cockpit view</button></header>
-<div id="inset" class="placard" hidden></div>
+<div id="inset" class="placard paper" hidden></div>
 <div id="gauges" class="placard" hidden aria-live="off"></div>
 <div id="cond" class="placard" hidden></div>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>

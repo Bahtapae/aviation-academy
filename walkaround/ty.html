@@ -1,6 +1,6 @@
 <title>Test Yourself: fly a whole flight in the Cessna 172S | Aviation Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Test Yourself: you are the pilot of the Cessna 172S at Aviationary Field. The 3D view fills the screen; the instruments
    strip runs along the bottom, the guide (with the compact checklist) and the map sit in the top corners, the radio tray on
@@ -199,6 +199,14 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
   #radio .rtune>span,#rch button span,.rlbl{display:none}#rch{grid-template-columns:1fr 1fr}#rch button{padding:3px 6px}#rch button b{font-size:12px}.ract b{font-size:17px}
   #toasts{top:auto;bottom:60px;width:min(420px,calc(100vw - 420px))}
 }
+/* studio look (2026-12-11): the page was already dark; the start card gets the cover the course uses for this page, and the headings the site's display type */
+.ty-cover{display:block;margin:-18px -20px 14px;aspect-ratio:16/6;overflow:hidden;border-radius:12px 12px 0 0;position:relative;background:#0c1824}
+.ty-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ty-cover::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(16,24,31,.92),rgba(16,24,31,0))}
+.ty-kick{display:block;margin:0 0 4px;font:700 11.5px/1.3 "B612",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F48CC4}
+.card h1{font-family:"Inter Tight","B612",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:26px;color:#fff}
+.ov{background:rgba(7,16,26,.62)}
+@media (max-width:760px){.ty-cover{aspect-ratio:16/7}.card h1{font-size:22px}}
 </style>
 <div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
@@ -230,6 +238,8 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
 </div>
 <div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
 <div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
+  <figure class="ty-cover"><img src="../assets/home/sec-test.webp" srcset="../assets/home/sec-test-s.webp 560w, ../assets/home/sec-test.webp 1120w, ../assets/home/sec-test-l.webp 1600w" sizes="(max-width: 790px) 100vw, 760px" width="1120" height="700" alt="The Cessna on short final for runway 36, flaps down"></figure>
+  <span class="ty-kick">Test Yourself</span>
   <h1 id="st-h">Test Yourself: fly a whole flight</h1>
   <div id="resume"></div>
   <p class="sub">Our Cessna 172S is parked at Aviationary Field (fictional, with a control tower). You fly one trip around the pattern from your parking place back to it: walk around the airplane, start it, get the ATIS, taxi with Ground, do the run-up, depart with Tower, find the traffic, land or go around, turn off, taxi back, park and shut down. The radio never stops the airplane: you talk while you fly. After the shutdown, a debrief scores six things separately and shows each key moment of your flight.</p>

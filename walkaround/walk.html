@@ -1,7 +1,8 @@
 <title>Cessna 172S Skyhawk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* VOICE everyday learning, calm and precise like a good flight school
    IDEA standing on the ramp next to a real trainer; the airplane is the interface, and one panel says what you are looking at
@@ -165,6 +166,26 @@ body.no3d{background:linear-gradient(#A9CBE6,#DCE7EC 60%,#C9CEC6)}
 .fbw-key i{font-style:normal;font-weight:700;color:#A8236E;min-width:1.4em}
 .fbw-key button[aria-pressed=true]{border-color:#A8236E;background:#FBEFF5}
 @media (max-width:760px){.fbw-tabs button{font-size:12px;min-height:34px;padding:5px 8px}.fbw-key{grid-template-columns:1fr 1fr}}
+
+/* ---- the studio look (2026-12-11; shared rules in ../assets/studio-app.css) ---- */
+html #panel{background:rgba(9,18,28,.9)}
+html .bnext{background:linear-gradient(rgba(9,18,28,0),#0b1824 14px)}
+html .c-tog[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#0b1825}
+html #panel .c-eng,html .wrap-note{background:rgba(255,255,255,.06)}
+html #panel details,html .demo{border-top-color:var(--line)}
+html #pip{border-color:rgba(255,255,255,.75)}
+html #getin::after{background:var(--mag-btn)}
+html .locmap canvas{background:#E6ECEF}
+html .locmap figcaption b{color:var(--ink)}
+html body.no3d{background:radial-gradient(120% 90% at 50% 30%,#12263a,#07101a 70%)}
+html #fb3d.walk-fb{background:rgba(9,18,28,.95);border:1px solid var(--line)}
+html .fbw-tabs button,html .fbw-key button{background:#122130;color:var(--ink);border-color:var(--line)}
+html .fbw-tabs button[aria-pressed=true]{background:#E9EFF3;color:#0b1825;border-color:#E9EFF3}
+html .fbw-key i{color:var(--mag)}
+html .fbw-key button[aria-pressed=true]{border-color:var(--mag);background:rgba(224,85,159,.16)}
+html #bstart{padding-top:18px}
+html #bstart .choices button{border-radius:12px}
+html #bstart h2{font-size:26px}
 </style>
 <div id="stage" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S Skyhawk</h1><p>Click any part to learn about it, or climb in.</p></div>

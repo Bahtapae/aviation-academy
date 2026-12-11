@@ -1,6 +1,7 @@
 <title>Weather and Weather Reports | Section 6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 6, Weather and Weather Reports. Three things stay side by side: what the pilot sees and what the atmosphere
    is doing (the 3D stage, top left), what the reports say (the "Report and map" desk under it), and the lesson or
@@ -183,6 +184,48 @@ table.ap td.g{color:var(--ok);font-weight:700}table.ap td.b{color:var(--no);font
 .wx-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
 .wx-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:8px}
 .wx-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;align-self:flex-start}
+/* ---------- studio look (2026-12-11): the panel, the report desk frame and the buttons dark like the rest of the site;
+   the printed reports, charts and maps stay light like paper, and so do the labels drawn over the 3D view ---------- */
+html #over,html #vlabs,html .rep,html .fbb,html #dock svg.fig,html #panel svg.fig,html .decode{--ink:#17222B;--muted:#45525C;--mag:#A8236E;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--violet:#6A3FA0;--ok:#1E7A46;--no:#B3261E;color:#17222B}
+html .rep,html .fbb{border-color:rgba(255,255,255,.16)}
+html .rep.new,html .fbb.on,html .fbb.ev{border-color:var(--mag)}
+html .rep .tk,html .fbb .cell{background:none;color:inherit;box-shadow:none}
+html .rep .tk.on,html .rep .ln.on,html .fbb .cell.on{background:#d6ecf0;border-color:var(--teal)}
+html .rep .tk.sel,html .rep .ln.sel,html .fbb .cell.sel{background:var(--mag);color:#fff;border-color:var(--mag)}
+html .rep .tk.ev,html .rep .ln.ev,html .fbb .cell.ev{background:#f6dbe9;border-color:var(--mag)}
+html .rep .tk.right,html .rep .ln.right,html .fbb .cell.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+html .rep .tk.wrong,html .rep .ln.wrong,html .fbb .cell.wrong{background:var(--no);color:#fff;border-color:var(--no)}
+html .rep .tk.chg{background:#fff1c9;border-color:#d9a400}
+html .rep .tk.say:hover,html .rep .tk[data-opt]:hover,html .rep .ln[data-opt]:hover,html .fbb .cell[data-opt]:hover{background:#e3eef2}
+html #vlabs span{color:#17222B}
+html .steps i{background:rgba(255,255,255,.16)}
+html .tag-k{background:rgba(255,255,255,.1);color:var(--ink)}
+html .tag-k.worked{background:rgba(95,201,214,.16);color:#8FE0EA}html .tag-k.guided{background:rgba(242,182,90,.16);color:#F2C987}html .tag-k.fresh{background:rgba(224,85,159,.16);color:#F8A6D0}html .tag-k.try{background:rgba(183,155,239,.16);color:#CDB8F5}
+html .def{background:rgba(95,201,214,.1)}
+html .checks li{background:rgba(255,255,255,.05)}
+html .checks li::before{border-color:#7f8f9b}
+html .checks li.done{background:rgba(98,211,150,.1)}
+html .seg button[aria-pressed=true]{background:#E9EFF3;color:#0b1825;border-color:#E9EFF3}
+html .note,html .why,html .cluebox span,html .two div,html .result-list li{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .note b.mvfr{color:#7FB0F5}html .note b.ifr{color:#F2918A}html .note b.lifr{color:#E58BD8}
+html .how{background:rgba(242,182,90,.1);color:#DCCDA8}
+html .choices button .k{border-color:rgba(255,255,255,.35)}
+html .choices button.sel .k,html .choices button.right .k,html .choices button.wrong .k{color:#0b1825}
+html .choices button.right{background:rgba(98,211,150,.12)}
+html .choices button.wrong{background:rgba(242,145,138,.12)}
+html .picked{border-color:rgba(255,255,255,.3)}
+html .lessons .n{background:rgba(255,255,255,.1)}
+html .lessons .done .n{color:#0b1825}
+html .dots i.cur{outline-color:rgba(224,85,159,.4)}
+html .bars span{background:rgba(255,255,255,.12)}
+html .tabs button[aria-selected=true]{background:#E9EFF3;color:#0b1825;border-color:#E9EFF3}
+html .tabs button.has-ev::after{box-shadow:0 0 0 1.5px #0b1824}
+html .sw.none{background:#E9EFF3}
+html .tl .tl-t,html .xs .ax,html .pf .ax,html .map .mt{stroke:#fff}
+html body[data-mode=test].reading #veil{background:#0c1824}
+html #fb3d.wx-fb{background:#0c1824}
+html .wx-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);border:1px solid var(--line)}
+@media (max-width:760px){html #dock{background:none;border:0;box-shadow:none}}
 </style>
 <div id="stage" aria-label="The view from the Cessna 172S and the atmosphere beside it"></div>
 <div id="over"><div id="vlabs"></div><div id="illus" hidden></div></div>

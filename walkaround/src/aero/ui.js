@@ -78,7 +78,7 @@ export function createUI(A) {
     clearScene(); A.set({ ias: 105, thr: 0.62, pitch: 2.5, path: 0 }); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), d = Object.keys(p.studied || {}).length;
-    start.innerHTML = `<h2 id="start-h">How Airplanes Fly</h2>
+    start.innerHTML = `<figure class="app-cover"><img src="../assets/home/sec-flight-s.webp" srcset="../assets/home/sec-flight-s.webp 560w, ../assets/home/sec-flight.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 03</span><h2 id="start-h">How Airplanes Fly</h2>
       <p>The Cessna 172S in steady flight. Nine short lessons show what the airplane does and why: forces, controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.</p>
       <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.best ? `Best ${p.best.right} of ${p.best.of}` : 'Fresh situations, shuffled'}</small></button></div>`;
     $('#go-study').onclick = () => showMenu();

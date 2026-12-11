@@ -124,7 +124,7 @@ export function createUI(A, S) {
     mode = 'start'; cur = null; test = null; savedTest = null; clearAll(); S.setup('cold'); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
-    start.innerHTML = `<h2 id="start-h">Aircraft Systems and Manuals</h2>
+    start.innerHTML = `<figure class="app-cover"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 04</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
       <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.best ? `Best ${p.best.right} of ${p.best.of}` : 'New situations, shuffled'}</small></button></div>`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };

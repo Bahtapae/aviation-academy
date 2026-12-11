@@ -6,7 +6,8 @@
 <meta name="description" content="Section 5 of the ground school: weight, balance and performance in the Cessna 172S. Load the airplane, work the worksheet, plot the CG, read the takeoff and landing tables, and make the departure decision, studied and tested on the parked airplane.">
 <title>Weight, Balance and Performance | Section 5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 5, Weight, Balance and Performance. Same voice and placards as Sections 3 and 4: the parked Cessna fills the
    top of the window; the lesson or question sits in the panel on the right; the workspace dock under the airplane
@@ -505,6 +506,77 @@ span.fbarea{min-height:0;padding:2px 8px;font-weight:700}
   .tryread b{font-size:17px}
   .tryread b{font-size:18px}
 }
+/* ---------- studio look (2026-12-11): the panel and buttons dark like the rest of the site; the worksheet, graphs,
+   handbook tables and the enlarged figure stay light like paper ---------- */
+html input[type=number],html input[type=text],html select{background:#0b1824;color:var(--ink);border-color:var(--line2)}
+html .steps button{color:var(--muted);background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:none}
+html .steps button.done{color:var(--ok);background:rgba(98,211,150,.1);border-color:rgba(98,211,150,.3)}
+html .steps button.now{color:#0b1825;background:var(--blue);border-color:var(--blue)}
+html .tag{color:#0b1825;background:var(--blue)}
+html .tag.worked{background:#A9CDF5}html .tag.guided{background:#F48CC4}html .tag.solo{background:var(--violet)}html .tag.judge{background:var(--ok)}html .tag.see{background:#A3B4C0}html .tag.predict{background:var(--amber)}html .tag.final{background:#E9EFF3}
+html .term{color:var(--blue);background:rgba(139,189,242,.1);border-bottom-color:rgba(139,189,242,.5);box-shadow:none}
+html .term:hover{background:rgba(139,189,242,.2)}
+html .defs{background:rgba(139,189,242,.08)}
+html .calc button{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:none}
+html .calc button.on{background:rgba(224,85,159,.1);border-color:var(--mag)}
+html .calc .res{background:rgba(98,211,150,.1);border-color:rgba(98,211,150,.35)}
+html .ask,html .editor{background:rgba(255,255,255,.04);border-color:var(--line)}
+html .clues li{background:rgba(224,85,159,.1)}
+html .sol li{background:rgba(255,255,255,.05)}
+html .sol li.key{background:rgba(98,211,150,.12)}
+html .choices button b{background:rgba(255,255,255,.1)}
+html .choices button[aria-pressed=true]{background:rgba(139,189,242,.16);color:var(--ink);border-color:var(--blue)}
+html .choices button.right{background:rgba(98,211,150,.12)}
+html .choices button.wrong{background:rgba(242,145,138,.12)}
+html .choices button.right b,html .choices button.wrong b{color:#0b1825}
+html .warnbox{background:rgba(242,145,138,.1)}
+html .know{background:rgba(98,211,150,.09)}
+html .flag{background:rgba(242,182,90,.16);color:#F2C987}
+html .flag.v{background:rgba(98,211,150,.14);color:#8FE3B5}
+html .flagline{color:#F2C987}
+html .seg button[aria-pressed=true]{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html .items button[aria-pressed=true]{background:#E9EFF3;border-color:#E9EFF3;color:#0b1825}
+html .chips button[aria-pressed=true]{background:rgba(139,189,242,.16);color:var(--ink);border-color:var(--blue)}
+html .chips button.right{background:rgba(98,211,150,.12)}
+html .chips button.wrong{background:rgba(242,145,138,.12)}
+html .result-list li{background:rgba(255,255,255,.05)}
+html .bagrow.bsel{background:rgba(224,85,159,.1)}
+html #dock .slot{border-right-color:var(--line)}
+html .tabs button{box-shadow:none}
+html .tabs button[aria-selected=true]{background:#fff;color:#18232B;border-color:#fff}
+html .tabs .mini{background:rgba(14,28,42,.82);color:var(--ink);border-color:var(--line2)}
+html #dock .pane,html #zoom,html .trygraph,html .fbside{--ink:#18232B;--muted:#46525B;--blue:#1D5FA8;--mag:#A8236E;--ok:#1E7A46;--no:#B3261E;--amber:#9A5B00;--line:rgba(24,35,43,.14);--line2:rgba(24,35,43,.22);color:#18232B}
+html #dock .pane{border-color:rgba(255,255,255,.14)}
+html #dock .pane button,html #zoom button{background:#fff;color:#18232B;border-color:rgba(24,35,43,.2);box-shadow:none}
+html #dock .pane button:hover,html #zoom button:hover{background:#EEF2EC}
+html #dock .pane button[aria-pressed=true]{background:rgba(29,95,168,.2);color:#18232B;border-color:#1D5FA8}
+html #dock .pane .checks button.ok{color:#1E7A46;border-color:rgba(30,122,70,.35);background:rgba(30,122,70,.06)}
+html #dock .pane .checks button.no{color:#fff;background:#B3261E;border-color:#B3261E}
+html #dock .pane .ci.comp{background:#F6F8FA}
+html #dock .pane .ci.chg{background:#FDF0D2;border-color:rgba(184,110,0,.5)}
+html #dock .pane .ci.em{border-color:#A8236E;background:#FBEFF5}
+html #dock .pane .ci.on{border-color:#1D5FA8;background:#E3EDF8}
+html #dock .pane .ci.right{border-color:#1E7A46;background:#E0F1E7}
+html #dock .pane .ci.wrong{border-color:#B3261E;background:#F8E3E1}
+html #dock .pane .ptab td button{background:none;border:0}
+html #dock .pane .ptab td button:hover{background:rgba(29,95,168,.12)}
+html #dock .pane .ptab td button[aria-pressed=true]{background:rgba(29,95,168,.2)}
+html .tryread{background:var(--line)}
+html .tryread>div{background:#0e1c29}
+html .chip.out{background:rgba(242,145,138,.16);color:#F7B1AB;border-color:rgba(242,145,138,.45)}
+html .chip.in{background:rgba(98,211,150,.14);color:#8FE3B5;border-color:rgba(98,211,150,.4)}
+html .trybtns button[aria-pressed=true]{background:rgba(224,85,159,.14);color:var(--ink);border-color:var(--mag);box-shadow:inset 0 0 0 1px var(--mag)}
+html #panel .trysay{background:rgba(98,211,150,.1);border-left-color:var(--ok)}
+html #start .ws.try{background:rgba(224,85,159,.12);border-color:rgba(224,85,159,.5)}
+html .carry{background:rgba(242,182,90,.1);border-color:rgba(242,182,90,.45)}
+html #labels{--ink:#18232B;--blue:#1D5FA8;--ok:#1E7A46;--no:#B3261E;--mag:#A8236E}
+html #labels .lbl{box-shadow:0 2px 8px -3px rgba(0,0,0,.5)}
+html #labels button.lbl{background:#fff;color:#18232B}
+html #labels button.lbl:hover{background:#EEF2EC}
+html #labels button.lbl[aria-pressed=true]{background:#1D5FA8;color:#fff;border-color:#1D5FA8}
+html #labels button.lbl.right{background:#1E7A46;border-color:#1E7A46;color:#fff}
+html #labels button.lbl.wrong{background:#B3261E;border-color:#B3261E;color:#fff}
+html .fb3d-on #stage{background:#0c1824}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 </style>
 </head>
@@ -516,7 +588,7 @@ span.fbarea{min-height:0;padding:2px 8px;font-weight:700}
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>
 <section id="dock" class="placard" hidden aria-label="Workspace"></section>
-<aside id="book" class="placard" hidden aria-label="Handbook"></aside>
+<aside id="book" class="placard paper" hidden aria-label="Handbook"></aside>
 <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Figure, enlarged"></div>
 <div id="toast" class="placard" hidden role="status"></div>
 <div id="loading"><div>Loading the Cessna 172S and its loads…</div></div>
@@ -4798,7 +4870,7 @@ void main() {
       ${_("elev","Field elevation",100,"ft",0,9e3)}${_("altim","Altimeter setting",.01,"inHg",28.5,31)}${_("oat","Temperature",1,"\xB0C",-20,50)}${_("wind","Wind (+ head, \u2212 tail)",1,"kt",-15,30)}
       ${C("grass",[[!1,"Paved"],[!0,"Dry grass"]],"Surface")}${_("rwy","Runway available",100,"ft",800,9e3)}${C("obstacle",[[!0,"Yes"],[!1,"No"]],"50 ft obstacle")}
       <div class="row"><label for="ec-margin">Planning margin</label><input type="number" id="ec-margin" data-pm step="5" min="0" max="100" value="${Math.round(y.margin*100)}"><span class="unit">%</span></div>
-      <details><summary>Reported values</summary>${["oat","altim","wind"].map(D=>`<label class="chk"><input type="checkbox" data-known="${D}" ${y.known?.[D]!==!1?"checked":""}> ${{oat:"Temperature",altim:"Altimeter setting",wind:"Wind"}[D]} reported</label>`).join("")}</details></div>`}function U(){let y=document.activeElement,_=o.S,C=o.P,D=(it,jt)=>{it&&it!==y&&String(it.value)!==String(jt)&&(it.value=jt)};i.querySelectorAll("[data-seat]").forEach(it=>D(it,_.seats[it.dataset.seat])),i.querySelectorAll("[data-baglb]").forEach(it=>D(it,_.bags.find(jt=>jt.id===it.dataset.baglb).lb)),i.querySelectorAll("[data-bagat]").forEach(it=>{let[jt,On]=it.dataset.bagat.split(":");it.setAttribute("aria-pressed",String(_.bags.find(zr=>zr.id===jt).at===On))}),i.querySelectorAll(".bagrow").forEach(it=>it.classList.toggle("bsel",!!o.bagSel&&!!it.querySelector(`[data-baglb="${o.bagSel}"]`))),i.querySelectorAll("[data-rec]").forEach(it=>it.setAttribute("aria-pressed",String(_.record===it.dataset.rec)));let B=i.querySelector("[data-fuel]");D(B,_.fuelGal);let Q=i.querySelector("#o-fuel");Q&&(Q.textContent=`${ot(_.fuelGal)} gal`);let pe=i.querySelector("[data-burn]");pe&&(pe.max=He(),D(pe,_.burnGal));let me=i.querySelector("#o-burn");me&&(me.textContent=`${ot(_.burnGal,1)} gal`),i.querySelectorAll("[data-p]").forEach(it=>D(it,C[it.dataset.p]));let qe=i.querySelector("[data-pm]");D(qe,Math.round(C.margin*100)),i.querySelectorAll("[data-pset]").forEach(it=>{let[jt,On]=it.dataset.pset.split(":");it.setAttribute("aria-pressed",String(String(C[jt])===On))}),i.querySelectorAll("[data-known]").forEach(it=>{it.checked=C.known?.[it.dataset.known]!==!1});let ht=i.querySelector("[data-act=undo]");ht&&(ht.disabled=!o.undo.length)}function X(){U()}function E(y){let _=performance.now();(y!==o.lastField||_-(o.lastT||0)>1500)&&(o.undo.push(T()),o.undo.length>60&&o.undo.shift()),o.lastField=y,o.lastT=_}function A(y,_){E(y),_(),b()}function O(y,_){let C=o.S.bags.find(D=>D.id===y);!C||C.at===_||(A("bagat:"+y,()=>{C.at=_,_!=="ramp"&&!(C.lb>0)&&(C.lb=y==="duffel"?50:20)}),o.lastField=null,_!=="ramp"&&re(_))}function J(){let y=o.undo.pop();y&&(o.S=y.S,o.P=y.P,o.lastField=null,o.flags.lowFuel&&(o.flags.undo=!0),b(),M("Undone."))}i.addEventListener("input",y=>{let _=y.target,C=_.dataset;if(C.seat!=null){let D=Hi(_.value);D!=null&&A("seat:"+C.seat,()=>o.S.seats[C.seat]=zi(D,0,400));return}if(C.baglb!=null){let D=Hi(_.value);D!=null&&A("bag:"+C.baglb,()=>o.S.bags.find(B=>B.id===C.baglb).lb=zi(D,0,150));return}if(C.fuel!=null){A("fuel",()=>{o.S.fuelGal=+_.value,o.S.burnGal=Math.min(o.S.burnGal,+He())});return}if(C.burn!=null){A("burn",()=>o.S.burnGal=+_.value);return}if(C.p!=null){let D=Hi(_.value);D!=null&&A("p:"+C.p,()=>o.P[C.p]=D);return}if(C.pm!=null){let D=Hi(_.value);D!=null&&A("pm",()=>o.P.margin=zi(D,0,200)/100);return}if(C.known!=null){A("known",()=>o.P.known={...o.P.known,[C.known]:_.checked});return}if(_.id==="ans"&&h&&(h.st.typed=_.value),_.id==="tans"&&u){u.typed=_.value;let D=i.querySelector("[data-act=submit]");D&&(D.disabled=Hi(_.value)==null)}}),i.addEventListener("keydown",y=>{y.key==="Enter"&&(y.target.id==="ans"&&(y.preventDefault(),te("check")),y.target.id==="tans"&&(y.preventDefault(),Hi(u?.typed)!=null&&Ft()))}),i.addEventListener("click",y=>{let _=y.target.closest("button");if(!_||_.disabled)return;let C=_.dataset;if(C.act)return te(C.act,_);if(C.bagat){let[D,B]=C.bagat.split(":");return O(D,B)}if(C.tryat)return o.bagSel=null,O("duffel",C.tryat);if(C.rec)return A("rec",()=>o.S.record=C.rec);if(C.pset){let[D,B]=C.pset.split(":");return A("pset:"+D,()=>o.P[D]=B==="true"?!0:B==="false"?!1:B)}if(C.term)return h&&!h.st.extra.includes(C.term)&&!(h.step.terms||[]).includes(C.term)&&h.st.extra.push(C.term),Me();if(C.step!=null)return K(+C.step);if(C.calc!=null)return Ct(+C.calc);if(C.pred!=null)return en(+C.pred);if(C.judge!=null)return Pn(+C.judge);if(C.open)return Pe(C.open,l.lessons?.[C.open]?.at||0);if(C.tch!=null)return vt(+C.tch);if(C.tpick)return je(C.tpick);if(C.ref)return Xl(C.ref);if(C.go)return Nt(C.go)}),e.addEventListener("click",y=>{let _=y.target.closest("[data-go]");_&&Sn(_.dataset.go)});function te(y){if(y==="undo")return J();if(y==="pin")return o.base=T(),o.cmp=!0,b(),M("Comparing from here: the hollow point, the crossed-out numbers and the faint runway marks show this version.");if(y==="wsreset")return P(Ie()),b(),tt();if(y==="book")return Pt(oe());if(y==="menu")return Sn("study");if(y==="home")return Sn("");if(y==="next")return Z();if(y==="prev")return ge();if(y==="check")return jn();if(y==="clue")return h.st.clues=Math.min((h.st.clues||0)+1,h.step.clues.length),Me();if(y==="show")return h.st.shown=!0,Me();if(y==="fresh")return We();if(y==="backtest")return Sn("test");if(y==="submit")return Ft();if(y==="tnext")return It();if(y==="tresume")return ee();if(y==="tfull")return V("full");if(y==="tquick")return V("quick");if(y==="quit")return Sn("test");if(y==="ws")return Sn("workspace");if(y==="test")return Sn("test");if(y==="tryws")return Re();if(y==="wsfromtry"){let _=o.carry;o.carry=null,_&&(E("fromtry"),o.S=La(_),o.base=T(),b(),tt(),M("The duffel exercise\u2019s loading is in the workspace now. Undo puts your saved loading back."));return}}function ne(){c="start",h=null,u=null,i.hidden=!0,t.hidden=!0,Yt(!0),o.panes=null,P({S:Je.core,view:"exterior"}),o.panes=null;let y=Ae(),_=l.run;e.innerHTML=`<h2 id="start-h">Weight, Balance and Performance</h2>
+      <details><summary>Reported values</summary>${["oat","altim","wind"].map(D=>`<label class="chk"><input type="checkbox" data-known="${D}" ${y.known?.[D]!==!1?"checked":""}> ${{oat:"Temperature",altim:"Altimeter setting",wind:"Wind"}[D]} reported</label>`).join("")}</details></div>`}function U(){let y=document.activeElement,_=o.S,C=o.P,D=(it,jt)=>{it&&it!==y&&String(it.value)!==String(jt)&&(it.value=jt)};i.querySelectorAll("[data-seat]").forEach(it=>D(it,_.seats[it.dataset.seat])),i.querySelectorAll("[data-baglb]").forEach(it=>D(it,_.bags.find(jt=>jt.id===it.dataset.baglb).lb)),i.querySelectorAll("[data-bagat]").forEach(it=>{let[jt,On]=it.dataset.bagat.split(":");it.setAttribute("aria-pressed",String(_.bags.find(zr=>zr.id===jt).at===On))}),i.querySelectorAll(".bagrow").forEach(it=>it.classList.toggle("bsel",!!o.bagSel&&!!it.querySelector(`[data-baglb="${o.bagSel}"]`))),i.querySelectorAll("[data-rec]").forEach(it=>it.setAttribute("aria-pressed",String(_.record===it.dataset.rec)));let B=i.querySelector("[data-fuel]");D(B,_.fuelGal);let Q=i.querySelector("#o-fuel");Q&&(Q.textContent=`${ot(_.fuelGal)} gal`);let pe=i.querySelector("[data-burn]");pe&&(pe.max=He(),D(pe,_.burnGal));let me=i.querySelector("#o-burn");me&&(me.textContent=`${ot(_.burnGal,1)} gal`),i.querySelectorAll("[data-p]").forEach(it=>D(it,C[it.dataset.p]));let qe=i.querySelector("[data-pm]");D(qe,Math.round(C.margin*100)),i.querySelectorAll("[data-pset]").forEach(it=>{let[jt,On]=it.dataset.pset.split(":");it.setAttribute("aria-pressed",String(String(C[jt])===On))}),i.querySelectorAll("[data-known]").forEach(it=>{it.checked=C.known?.[it.dataset.known]!==!1});let ht=i.querySelector("[data-act=undo]");ht&&(ht.disabled=!o.undo.length)}function X(){U()}function E(y){let _=performance.now();(y!==o.lastField||_-(o.lastT||0)>1500)&&(o.undo.push(T()),o.undo.length>60&&o.undo.shift()),o.lastField=y,o.lastT=_}function A(y,_){E(y),_(),b()}function O(y,_){let C=o.S.bags.find(D=>D.id===y);!C||C.at===_||(A("bagat:"+y,()=>{C.at=_,_!=="ramp"&&!(C.lb>0)&&(C.lb=y==="duffel"?50:20)}),o.lastField=null,_!=="ramp"&&re(_))}function J(){let y=o.undo.pop();y&&(o.S=y.S,o.P=y.P,o.lastField=null,o.flags.lowFuel&&(o.flags.undo=!0),b(),M("Undone."))}i.addEventListener("input",y=>{let _=y.target,C=_.dataset;if(C.seat!=null){let D=Hi(_.value);D!=null&&A("seat:"+C.seat,()=>o.S.seats[C.seat]=zi(D,0,400));return}if(C.baglb!=null){let D=Hi(_.value);D!=null&&A("bag:"+C.baglb,()=>o.S.bags.find(B=>B.id===C.baglb).lb=zi(D,0,150));return}if(C.fuel!=null){A("fuel",()=>{o.S.fuelGal=+_.value,o.S.burnGal=Math.min(o.S.burnGal,+He())});return}if(C.burn!=null){A("burn",()=>o.S.burnGal=+_.value);return}if(C.p!=null){let D=Hi(_.value);D!=null&&A("p:"+C.p,()=>o.P[C.p]=D);return}if(C.pm!=null){let D=Hi(_.value);D!=null&&A("pm",()=>o.P.margin=zi(D,0,200)/100);return}if(C.known!=null){A("known",()=>o.P.known={...o.P.known,[C.known]:_.checked});return}if(_.id==="ans"&&h&&(h.st.typed=_.value),_.id==="tans"&&u){u.typed=_.value;let D=i.querySelector("[data-act=submit]");D&&(D.disabled=Hi(_.value)==null)}}),i.addEventListener("keydown",y=>{y.key==="Enter"&&(y.target.id==="ans"&&(y.preventDefault(),te("check")),y.target.id==="tans"&&(y.preventDefault(),Hi(u?.typed)!=null&&Ft()))}),i.addEventListener("click",y=>{let _=y.target.closest("button");if(!_||_.disabled)return;let C=_.dataset;if(C.act)return te(C.act,_);if(C.bagat){let[D,B]=C.bagat.split(":");return O(D,B)}if(C.tryat)return o.bagSel=null,O("duffel",C.tryat);if(C.rec)return A("rec",()=>o.S.record=C.rec);if(C.pset){let[D,B]=C.pset.split(":");return A("pset:"+D,()=>o.P[D]=B==="true"?!0:B==="false"?!1:B)}if(C.term)return h&&!h.st.extra.includes(C.term)&&!(h.step.terms||[]).includes(C.term)&&h.st.extra.push(C.term),Me();if(C.step!=null)return K(+C.step);if(C.calc!=null)return Ct(+C.calc);if(C.pred!=null)return en(+C.pred);if(C.judge!=null)return Pn(+C.judge);if(C.open)return Pe(C.open,l.lessons?.[C.open]?.at||0);if(C.tch!=null)return vt(+C.tch);if(C.tpick)return je(C.tpick);if(C.ref)return Xl(C.ref);if(C.go)return Nt(C.go)}),e.addEventListener("click",y=>{let _=y.target.closest("[data-go]");_&&Sn(_.dataset.go)});function te(y){if(y==="undo")return J();if(y==="pin")return o.base=T(),o.cmp=!0,b(),M("Comparing from here: the hollow point, the crossed-out numbers and the faint runway marks show this version.");if(y==="wsreset")return P(Ie()),b(),tt();if(y==="book")return Pt(oe());if(y==="menu")return Sn("study");if(y==="home")return Sn("");if(y==="next")return Z();if(y==="prev")return ge();if(y==="check")return jn();if(y==="clue")return h.st.clues=Math.min((h.st.clues||0)+1,h.step.clues.length),Me();if(y==="show")return h.st.shown=!0,Me();if(y==="fresh")return We();if(y==="backtest")return Sn("test");if(y==="submit")return Ft();if(y==="tnext")return It();if(y==="tresume")return ee();if(y==="tfull")return V("full");if(y==="tquick")return V("quick");if(y==="quit")return Sn("test");if(y==="ws")return Sn("workspace");if(y==="test")return Sn("test");if(y==="tryws")return Re();if(y==="wsfromtry"){let _=o.carry;o.carry=null,_&&(E("fromtry"),o.S=La(_),o.base=T(),b(),tt(),M("The duffel exercise\u2019s loading is in the workspace now. Undo puts your saved loading back."));return}}function ne(){c="start",h=null,u=null,i.hidden=!0,t.hidden=!0,Yt(!0),o.panes=null,P({S:Je.core,view:"exterior"}),o.panes=null;let y=Ae(),_=l.run;e.innerHTML=`<figure class="app-cover"><img src="../assets/home/sec-performance-s.webp" srcset="../assets/home/sec-performance-s.webp 560w, ../assets/home/sec-performance.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 05</span><h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today\u2019s runway is long enough, and what to change when it is not.</p>
       <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills \xB7 ${y} of ${R_} steps done</small></button><button type="button" data-go="test">Test<small>${_?`continue: question ${_.i+1} of ${_.ids.length}`:`50 scored questions${l.best?.full!=null?` \xB7 best ${Math.round(l.best.full*100)}%`:""}`}</small></button></div>
       <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>

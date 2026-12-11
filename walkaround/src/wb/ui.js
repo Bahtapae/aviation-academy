@@ -392,7 +392,7 @@ export function createUI() {
     mode = 'start'; cur = null; test = null; panel.hidden = true; dock.hidden = true; closeBook(true); W.panes = null;
     applySetup({ S: LOADS.core, view: 'exterior' }); W.panes = null;
     const done = stepsDone(), run = store.run;
-    start.innerHTML = `<h2 id="start-h">Weight, Balance and Performance</h2>
+    start.innerHTML = `<figure class="app-cover"><img src="../assets/home/sec-performance-s.webp" srcset="../assets/home/sec-performance-s.webp 560w, ../assets/home/sec-performance.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 05</span><h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today’s runway is long enough, and what to change when it is not.</p>
       <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `50 scored questions${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
       <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>

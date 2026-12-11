@@ -1,6 +1,7 @@
 <title>Airports and Radio Communication: Study, Test and Flight | Section 7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 7, Airports and Radio Communication: the Study (ten activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
@@ -187,6 +188,70 @@ a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
 .ap-fb .fbpic{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
 .ap-fb .fbpic img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:center top;border-radius:8px}
 .ap-fb .fbpic figcaption{flex:none;background:rgba(255,255,255,.92);border-radius:8px;padding:6px 10px;align-self:flex-start}
+/* ---------- studio look (2026-12-11): the activity list, the panel and the Test pages dark like the rest of the site;
+   the airport diagram, the bird's-eye drawing and the airport entry stay light like paper ---------- */
+html #panel{background:#0b1622;border-left-color:var(--line)}
+html #task{background:#0e1b29;border-bottom-color:var(--line)}
+html #tabs{background:#08121c;border-bottom-color:var(--line)}
+html #tabs button{background:none;box-shadow:none;color:var(--muted)}
+html #tabs button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+html #tabs button[aria-selected=true]{background:#0b1622;color:#fff;box-shadow:inset 0 -3px 0 var(--mag)}
+html #ff[aria-pressed=true]{background:#E9EFF3;color:#0b1825}
+html .pk{color:#0b1825;background:var(--blue)}html .pk-try{background:var(--amber)}html .pk-own{background:#F48CC4}
+html #task .note{background:rgba(242,182,90,.08);border-color:rgba(242,182,90,.5)}
+html #task .calls li,html #task .quote,html #task .facts{background:rgba(255,255,255,.06)}
+html #task .do{background:rgba(242,182,90,.1)}
+html #task .src{border-top-color:var(--line)}
+html .phr .ph{background:rgba(242,182,90,.16);border-color:rgba(242,182,90,.55);color:var(--ink);box-shadow:none}
+html .phr .ph.seen{background:rgba(98,211,150,.14);border-color:var(--ok)}
+html table.kv th,html table.kv td,html #task table.deb th,html #task table.deb td,html #page table.kv th,html #page table.kv td{border-color:var(--line)}
+html table.kv th,html #task table.deb th,html #page table.kv th{background:rgba(255,255,255,.06)}
+html #page table.kv{background:rgba(255,255,255,.03)}
+html .dirrow button[aria-pressed=true],html .tokrow button[aria-pressed=true]{background:#E9EFF3;color:#0b1825;border-color:#E9EFF3}
+html .tokrow .t1::before{color:#5FC9D6}html .tokrow .t2::before{color:#F2B65A}html .tokrow .t3::before{color:#B79BEF}html .tokrow .you::before{color:#F48CC4}html .tokrow button[aria-pressed=true]::before{color:#0b1825}
+html .acts .choice.right{background:rgba(98,211,150,.12)}html .acts .choice.wrong{background:rgba(242,145,138,.12)}
+html .fb.ok{background:rgba(98,211,150,.1)}html .fb.no{background:rgba(242,145,138,.1)}html .fb.hint{background:rgba(242,182,90,.1)}
+html .fb .ev{background:rgba(242,182,90,.07)}html .fb .ev .src{border-top-color:var(--line)}
+html .msg{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.25)}
+html .msg .mp{background:rgba(139,189,242,.14);border-color:rgba(139,189,242,.45);color:var(--ink)}
+html .typ input{background:#0b1824;color:var(--ink);border-color:var(--line2)}
+html #cap .txt span{color:#7f909c}html #cap .txt span.said{color:var(--ink)}
+html #cap .txt span.k-hold.said,html #log .k-hold,html .hi,html #info mark,html #task .tq .qt span.hi{color:#17222B}
+html #log li{border-bottom-color:var(--line)}
+html #info pre{color:#17222B;background:#F4F6F2;border-color:rgba(255,255,255,.14)}
+html .fict{background:rgba(242,145,138,.1)}
+html #dgwrap,html #bdwrap{border-color:rgba(255,255,255,.14)}
+html .dgbar #dgzoom[aria-pressed=true]{background:#E9EFF3;color:#0b1825}
+html #start{background:rgba(4,10,16,.7)}
+html #start .box{background:var(--glass-solid);border:1px solid var(--line);border-radius:16px}
+html #start .box h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:#fff}
+/* the activity list and the Test pages */
+html #home,html #page{background:radial-gradient(1200px 600px at 70% -10%,#12263a,rgba(7,16,26,0) 70%),#07101a;color:var(--ink)}
+html #home h1,html #page h1{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:#fff;font-size:34px}
+html #home h2,html #page h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em;color:#fff}
+html .hwrap .crumb a{color:var(--muted);text-decoration:none}html .hwrap .crumb a:hover{color:#fff}
+html .ap-cover{margin:6px 0 16px;aspect-ratio:16/7;overflow:hidden;border-radius:18px;position:relative;background:#0c1824;border:1px solid var(--line)}
+html .ap-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+html .ap-cover::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(7,16,26,.85),rgba(7,16,26,0))}
+html #homeprog .bar{background:rgba(255,255,255,.12)}
+html #actlist li,html #extlist li,html .tskills li,html .tmiss li{background:rgba(14,28,42,.72);border-color:var(--line);border-radius:14px}
+html #extlist li{border-left-color:var(--mag)}
+html .tskills li{border-left-color:var(--no)}html .tskills li.ok{border-left-color:var(--ok)}
+html #actlist li:hover,html #extlist li:hover{border-color:var(--line2)}
+html #actlist .n{background:#E9EFF3;color:#0b1825}html #actlist li.done .n,html #extlist li.done .n{background:var(--ok);color:#0b1825}
+html #extlist .n{background:var(--mag-btn);color:#fff}
+html .tmiss .okp{color:#8FE3B5}
+html .chips a{background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--ink)}
+html .chips a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+html .chips a.ok{background:rgba(98,211,150,.12);border-color:rgba(98,211,150,.45);color:#8FE3B5}
+html a.btn{background:rgba(14,28,42,.82);border-color:var(--line2);color:var(--ink)}
+html a.btn:hover{filter:none;background:rgba(32,52,72,.92)}
+html a.btn.primary,html #page a.btn.primary{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html a.btn.primary:hover{background:var(--mag-btn-h)}
+html #fb3d.ap-fb{background:#0c1824}
+html .fb-top #fb3d.ap-fb{background:transparent}
+html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);border:1px solid var(--line)}
+@media (max-width:760px){html .ap-cover{aspect-ratio:16/8;border-radius:14px}html #home h1,html #page h1{font-size:24px}}
 </style>
 <div id="stage" aria-label="3D view from the pilot's seat"></div>
 <div id="veil" hidden><div><b>Loading the airport…</b>Aviationary Field (fictional) and the Cessna 172S.</div></div>
@@ -237,7 +302,9 @@ a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
 </aside>
 <main id="home" hidden><div class="hwrap">
   <p class="crumb"><a href="../#/course/7">‹ Course</a></p>
-  <h1>Section 7 · Airports and Radio Communication</h1>
+  <figure class="ap-cover"><img src="../assets/home/sec-airports.webp" srcset="../assets/home/sec-airports-s.webp 560w, ../assets/home/sec-airports.webp 1120w, ../assets/home/sec-airports-l.webp 1600w" sizes="(max-width: 900px) 100vw, 860px" width="1120" height="700" alt="The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short"></figure>
+  <span class="app-kick">Section 07</span>
+  <h1>Airports and Radio Communication</h1>
   <p class="lead">Study: ten activities, all from the pilot's seat of Cessna N172AV. Each one has a worked <b>Example</b>, a guided <b>Your turn</b>, and a fresh case <b>On your own</b> that gives no hints until you have answered. Then take the Test, and fly from one airport to the other.</p>
   <div id="homeprog"></div>
   <ol id="actlist"></ol>

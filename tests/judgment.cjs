@@ -228,8 +228,8 @@ async function answer(p, bank, pickWrong) {
       await waitLevel(p, () => __cockpit.storm.level >= 0.999);
       const atExit = await p.evaluate(() => { document.querySelector('#exit').click(); return { level: __cockpit.storm.level, visible: __cockpit.storm.group.visible, sky: __cockpit.sky.material.uniforms.uStorm.value }; });
       ok(atExit.level === 0 && !atExit.visible && atExit.sky === 0, `${name}: Exit cockpit clears the storm immediately`);
-      await p.waitForURL(/#\/course\/2/, { timeout: 20000 });
-      ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), `${name}: Exit returns to Section 2`);
+      await p.waitForURL(/#\/course\/(judgment|10)$/, { timeout: 20000 }); // Section 10 since the Dec 5 reorder
+      ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), `${name}: Exit returns to Section 10`);
       ok(errs.length === 0, `${name}: no page errors` + (errs.length ? ': ' + errs.join(' | ') : ''));
       await ctx.close();
     }

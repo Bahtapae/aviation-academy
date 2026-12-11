@@ -1,6 +1,7 @@
 <title>Aircraft Systems and Manuals | Section 4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 4, Aircraft Systems and Manuals. Same voice and placards as Sections 2 and 3: the airplane fills the window,
    one panel on the right (a bottom sheet on a phone) holds the lesson or the question, the schematic card sits beside
@@ -427,16 +428,67 @@ body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
 .sys-fb .fbw-tabs button{font:inherit;font-size:13px;font-weight:700;min-height:34px;padding:5px 10px;border-radius:8px;border:1px solid #CFD9D2;background:#fff;color:#18232B;cursor:pointer}
 .sys-fb .fbw-tabs button[aria-pressed=true]{background:#18232B;color:#fff}
 .sys-fb .fbdg svg{width:100%;max-width:760px;height:auto;background:#fff;border-radius:8px}
+
+/* ---- the studio look (2026-12-11; shared rules in ../assets/studio-app.css) ---- */
+html #panel{background:rgba(9,18,28,.9)}
+html .foot{background:linear-gradient(rgba(9,18,28,0),#0b1824 12px)}
+html .ctl{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .ctl .seg button[aria-pressed=true]{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html .pred{background:rgba(255,255,255,.06)}
+html .watch{background:rgba(224,85,159,.1)}
+html .know{background:rgba(98,211,150,.09)}
+html .oral{background:rgba(139,189,242,.1)}
+html .stage-tag{color:#0b1825}
+html .dots>i{background:rgba(255,255,255,.2)}
+html .dots>i.now{background:#0b1824}
+html .choices-q button[aria-pressed=true]{background:rgba(139,189,242,.16)}
+html #panel.qmode .choices-q button:not(:disabled):hover{background:rgba(139,189,242,.1)}
+html #panel.qmode .choices-q button b{background:rgba(255,255,255,.1)}
+html #panel.qmode .choices-q button.right b,html #panel.qmode .choices-q button.wrong b{color:#0b1825}
+html .qresult{background:rgba(255,255,255,.05);border-color:var(--line)}
+html button.primary:disabled{background:#4a3242;border-color:#4a3242;color:rgba(255,255,255,.6)}
+html .g{background:rgba(9,18,28,.85);border-color:var(--line)}
+html .g.alert{background:rgba(242,145,138,.16)}
+/* the diagram beside the airplane is paper: light, in the light theme's ink */
+html #seatbtn{background:rgba(14,28,42,.82);color:var(--blue);border-color:var(--blue)}
+html #seatbtn[aria-pressed="true"]{background:var(--blue);color:#0b1825}
+html body.no3d{background:radial-gradient(120% 90% at 50% 30%,#12263a,#07101a 70%)}
+html .aero-fb .fbpic figcaption{background:rgba(9,18,28,.9);color:var(--ink)}
+html #start h2{font-size:26px}
+html #start .choices button{border-radius:12px}
+html .viewbar{background:#0b1824;box-shadow:0 1px 0 var(--line)}
+html .log li,html .res li{background:rgba(255,255,255,.05)}
+html .task{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .task.done{background:rgba(98,211,150,.08);border-color:rgba(98,211,150,.3)}
+html .taskbox{background:rgba(242,182,90,.12);border-color:rgba(242,182,90,.5)}
+html .taskbox .tl{color:#F2B65A}
+html .task.early .taskbox{background:rgba(242,182,90,.06)}
+html .conds li{background:rgba(139,189,242,.14);color:var(--blue)}
+html .conds li.warn{background:rgba(242,145,138,.14);color:var(--no)}
+html .cands button.wrong{background:rgba(242,145,138,.1)}
+html .cands button.right,html .cands button.done{background:rgba(98,211,150,.1)}
+html .cw .seg button[aria-pressed=true],html .cw .hold{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+html .cw .hold.down{background:#6E1647}
+html .cw .bk{border-color:rgba(139,189,242,.35);background:transparent}
+html .moments button{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .moments button.now{background:var(--blue);border-color:var(--blue);color:#0b1825}
+html .sub li::before{border-color:rgba(255,255,255,.35)}
+html .endbox{background:rgba(98,211,150,.09)}
+html .model{background:rgba(139,189,242,.1)}
+html .ordr button b{background:rgba(255,255,255,.1)}
+html .ordr button.set b{background:var(--blue);color:#0b1825}
+html #fb3d.sys-fb[style=""]{background:#0b1824}
+html .sys-fb .fbpic figcaption{background:rgba(9,18,28,.9);color:var(--ink)}
 </style>
 <div id="stage" aria-label="The Cessna 172S parked on the ramp"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <div id="pip" hidden aria-hidden="true"><span></span></div>
 <header id="title" class="placard"><h1>Aircraft Systems and Manuals</h1><p>Section 4 · <a href="../#/course/systems">Back to the course</a></p><button id="seatbtn" type="button" aria-pressed="false">Pilot seat</button></header>
-<div id="diagram" class="placard" hidden></div>
+<div id="diagram" class="placard paper" hidden></div>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>
-<aside id="book" class="placard" hidden aria-label="Handbook"></aside>
+<aside id="book" class="placard paper" hidden aria-label="Handbook"></aside>
 <div id="toast" class="placard" hidden role="status"></div>
 <div id="loading"><div>Loading the Cessna 172S…</div></div>
 <script>/*BUNDLE*/</script>

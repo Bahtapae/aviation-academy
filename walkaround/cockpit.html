@@ -1,6 +1,7 @@
 <title>Pilot judgment and risk: in the cockpit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* The cockpit for Section 10, Pilot judgment and risk. The scene fills the window; a few quiet placards sit around it.
    Same voice and palette as the walkaround: paper placards, ink text, magenta for the one action. */
@@ -170,6 +171,33 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .missed i{display:block;font-style:normal;color:var(--muted);font-size:11.5px;margin-top:2px}
 @media (max-width:420px){.study .seg{grid-template-columns:repeat(2,1fr)}.study-body{padding:12px 16px 18px}.study .stem{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#fade,#hint{transition:none}.study *{transition:none!important;animation:none!important}}
+/* ---------- studio look (2026-12-11): the question panel and the buttons dark like the rest of the site ---------- */
+:root:root{--card:rgba(255,255,255,.05);--ok:#62D396;--bad:#F2918A}
+html .study{background:rgba(9,18,28,.92);border-color:var(--line)}
+html .study h2{font-family:var(--display);font-weight:600;letter-spacing:-.015em;color:#fff}
+html .study .grip{background:rgba(255,255,255,.25)}
+html .study .ck-cover{margin:-14px -18px 12px;aspect-ratio:16/7;border-radius:12px 12px 0 0}
+html .study .ck-cover img{object-position:36% 64%}
+html .study[data-mode=sheet] .ck-cover{display:none}
+html .study .seg span{border-color:var(--line2)}
+html .study .seg input:checked+span i{color:#44535f}
+html .study .note,html .study .source .key{background:rgba(242,182,90,.1);border-color:rgba(242,182,90,.4)}
+html .study .mode:not(:disabled):hover,html .study .choice:not(:disabled):hover{border-color:rgba(255,255,255,.45)}
+html .study .topic .bar,html .study .prog{background:rgba(255,255,255,.1)}
+html .study .chip{background:rgba(255,255,255,.08);color:#C9D5DD}
+html .study .chip.src-official{background:rgba(139,189,242,.14);color:#A9CDF5}
+html .study .chip.src-original{background:rgba(183,155,239,.14);color:#CDB8F5}
+html .study .choice{border-color:var(--line2)}
+html .study .choice .letter,html .study .choice.is-other .letter{border-color:rgba(255,255,255,.35)}
+html .study .choice[aria-checked=true] .letter,html .study .choice.is-answer .letter,html .study .choice.is-wrong .letter{color:#0b1825}
+html .study .choice.is-answer{background:rgba(98,211,150,.12)}
+html .study .choice.is-wrong{background:rgba(242,145,138,.12)}
+html .study .why{color:#C9D5DD}
+html .study .actions button:disabled{opacity:1;background:#3b2b38;border-color:#5a4252;color:rgba(255,255,255,.62)}
+html .study .source{background:rgba(255,255,255,.04)}
+html .study .study-note{background:rgba(242,182,90,.08);border-color:rgba(242,182,90,.35)}
+html .study .missed li{border-color:var(--line)}
+html #fade{background:#07101a}
 </style>
 <div id="stage"></div>
 <div class="placard" id="title"><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p></div>

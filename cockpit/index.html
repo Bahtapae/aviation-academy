@@ -6,7 +6,8 @@
 <meta name="description" content="Sit in the left seat of a Cessna 172 in cruise and look around.">
 <title>Pilot judgment and risk: in the cockpit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* The cockpit for Section 10, Pilot judgment and risk. The scene fills the window; a few quiet placards sit around it.
    Same voice and palette as the walkaround: paper placards, ink text, magenta for the one action. */
@@ -176,6 +177,33 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .missed i{display:block;font-style:normal;color:var(--muted);font-size:11.5px;margin-top:2px}
 @media (max-width:420px){.study .seg{grid-template-columns:repeat(2,1fr)}.study-body{padding:12px 16px 18px}.study .stem{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#fade,#hint{transition:none}.study *{transition:none!important;animation:none!important}}
+/* ---------- studio look (2026-12-11): the question panel and the buttons dark like the rest of the site ---------- */
+:root:root{--card:rgba(255,255,255,.05);--ok:#62D396;--bad:#F2918A}
+html .study{background:rgba(9,18,28,.92);border-color:var(--line)}
+html .study h2{font-family:var(--display);font-weight:600;letter-spacing:-.015em;color:#fff}
+html .study .grip{background:rgba(255,255,255,.25)}
+html .study .ck-cover{margin:-14px -18px 12px;aspect-ratio:16/7;border-radius:12px 12px 0 0}
+html .study .ck-cover img{object-position:36% 64%}
+html .study[data-mode=sheet] .ck-cover{display:none}
+html .study .seg span{border-color:var(--line2)}
+html .study .seg input:checked+span i{color:#44535f}
+html .study .note,html .study .source .key{background:rgba(242,182,90,.1);border-color:rgba(242,182,90,.4)}
+html .study .mode:not(:disabled):hover,html .study .choice:not(:disabled):hover{border-color:rgba(255,255,255,.45)}
+html .study .topic .bar,html .study .prog{background:rgba(255,255,255,.1)}
+html .study .chip{background:rgba(255,255,255,.08);color:#C9D5DD}
+html .study .chip.src-official{background:rgba(139,189,242,.14);color:#A9CDF5}
+html .study .chip.src-original{background:rgba(183,155,239,.14);color:#CDB8F5}
+html .study .choice{border-color:var(--line2)}
+html .study .choice .letter,html .study .choice.is-other .letter{border-color:rgba(255,255,255,.35)}
+html .study .choice[aria-checked=true] .letter,html .study .choice.is-answer .letter,html .study .choice.is-wrong .letter{color:#0b1825}
+html .study .choice.is-answer{background:rgba(98,211,150,.12)}
+html .study .choice.is-wrong{background:rgba(242,145,138,.12)}
+html .study .why{color:#C9D5DD}
+html .study .actions button:disabled{opacity:1;background:#3b2b38;border-color:#5a4252;color:rgba(255,255,255,.62)}
+html .study .source{background:rgba(255,255,255,.04)}
+html .study .study-note{background:rgba(242,182,90,.08);border-color:rgba(242,182,90,.35)}
+html .study .missed li{border-color:var(--line)}
+html #fade{background:#07101a}
 </style>
 </head>
 <body>
@@ -4456,6 +4484,8 @@ float seam(float v, float period, float w){ float f = abs(fract(v / period + 0.5
       <span class="grip" aria-hidden="true"></span><span class="hl" id="sheet-label">Questions</span><span class="hs" id="sheet-action">Hide</span>
     </button>
     <div class="study-body" id="study-body"></div>`;let a=i.querySelector("#study-body"),l=i.querySelector("#sheet-handle"),c=()=>innerWidth<760;function h(M,{focus:A=!1}={}){n.ui.open=M,s(),i.dataset.open=String(M),l.setAttribute("aria-expanded",String(M)),i.querySelector("#sheet-action").textContent=M?"Hide":"Show",M&&A&&a.querySelector('h2,[tabindex="-1"]')?.focus({preventScroll:!0}),d()}function u(){let M=o==="q"&&n.session&&(c()||n.ui.open===!1);i.querySelector("#sheet-label").textContent=M?`Question ${n.session.i+1} of ${n.session.ids.length}`:"Questions"}function d(){i.dataset.mode=c()?"sheet":"side",u();let M=n.ui.open!==!1,A=document.documentElement;A.style.setProperty("--panel-w",!c()&&M?i.offsetWidth+24+"px":"0px"),A.dataset.sheet=c()?M?"open":"closed":"none",t?.()}l.addEventListener("click",()=>h(n.ui.open===!1,{focus:!0})),addEventListener("resize",d);function p(){let M=i.getBoundingClientRect();return c()?{right:0,bottom:Math.max(0,innerHeight-M.top)}:{right:n.ui.open!==!1?Math.max(0,innerWidth-M.left):0,bottom:0}}let g=M=>n.filter==="all"||Ri.get(M).source===n.filter,y=()=>uo.filter(M=>g(M.id)),m=()=>y().filter(M=>n.answers[M.id]&&!n.answers[M.id].ok).map(M=>M.id),f=M=>Ll.map(A=>({...A,ids:A.ids.filter(g)})).filter(A=>A.ids.length&&M(A)),w=M=>{for(let A=M.length-1;A>0;A--){let L=Math.floor(Math.random()*(A+1));[M[A],M[L]]=[M[L],M[A]]}return M};function v(M,A){if(M==="guided")return n.session={kind:M,arg:null,label:kl.title,ids:kl.ids.filter(O=>Ri.has(O)),i:0,pick:{},result:{},seen:{}},s(),b();let L;if(M==="short"){let O=K=>{let ee=K.ids.map(fe=>n.answers[fe]);return ee.some(fe=>!fe)?0:ee.some(fe=>!fe.ok)?1:2+Math.min(...ee.map(fe=>fe.t))/1e14},B=w(f(()=>!0)).sort((K,ee)=>Math.floor(O(K))-Math.floor(O(ee))||O(K)-O(ee));L=[];let X=0;for(let K of B){if(X>=_u)break;X+K.ids.length>_u+3||(L.push(K),X+=K.ids.length)}}else if(M==="all"){let O=B=>{let X=B.ids.map(K=>n.answers[K]);return X.some(K=>!K)?0:X.some(K=>!K.ok)?1:2};L=w(f(()=>!0)).sort((B,X)=>O(B)-O(X))}else if(M==="sub")L=w(f(O=>O.sub===A));else{let O=new Set(m());L=f(B=>B.ids.some(X=>O.has(X)))}let H=L.flatMap(O=>O.ids);if(!H.length)return;let D=M==="short"?"Short session":M==="all"?"All questions":M==="sub"?Ap.get(A):"Review";n.session={kind:M,arg:A||null,label:D,ids:H,i:0,pick:{},result:{}},s(),b()}function x(M,{focus:A="h2"}={}){a.innerHTML=M,a.scrollTop=0,u(),A&&n.ui.open!==!1&&a.querySelector(A)?.focus({preventScroll:!0}),d()}function S(){o="menu",r=!1,e("clear",null);let M=y(),A=M.filter(K=>n.answers[K.id]).length,L=M.filter(K=>n.answers[K.id]?.ok).length,H=m().length,D=K=>uo.filter(ee=>K==="all"||ee.source===K).length,O=n.session,B=O&&O.i<O.ids.length,X=!M.length;x(`
+      <figure class="app-cover ck-cover"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
+      <span class="app-kick">Section 10 \xB7 Question bank</span>
       <h2 tabindex="-1">Pilot judgment and risk</h2>
       <p class="lede">Decisions a private pilot makes before, during and at the end of a flight, one question at a time. The view outside changes only when a question puts you near a storm.</p>
       <p class="tally" id="tally">${A?`You\u2019ve answered <b>${A}</b> of ${M.length}: <b>${L}</b> right on your last try${H?`, <b>${H}</b> to review`:""}.`:`${M.length} questions. Nothing answered yet.`}</p>

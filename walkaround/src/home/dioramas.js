@@ -157,6 +157,15 @@ function arrow(len, color, rad = 0.07) {
   const h = new THREE.Mesh(new THREE.ConeGeometry(rad * 2.6, hl, 36), m); h.position.y = len - hl / 2; h.castShadow = true; g.add(h);
   return g;
 }
+// a round paved pad, laid on the flat middle of the land
+function pad(r, color = '#454b51') { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03, 128), new THREE.MeshStandardMaterial({ color, roughness: 0.86 })); m.receiveShadow = true; return m; }
+// the Cessna in a holder that turns about the middle of the airplane (the model's origin is near its nose)
+async function parked(S, set, yaw = 0) { const c = await cessna(S, set); c.position.x = 3.3 * S; const h = new THREE.Group(); h.add(c); h.rotation.y = yaw; h.userData.c = c; return h; }
+// painted runway numbers (or any short word), flat on the ground
+function paint(text, w = 1, h = 0.6) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 300; const g = cv.getContext('2d'); g.fillStyle = '#f2f2ec'; g.font = '700 250px "Arial Narrow", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 160);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3 })); m.rotation.x = -Math.PI / 2; return m;
+}
 function look(from, at, fov = 30) { if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); from = c.slice(0, 3); at = c.slice(3, 6); fov = c[6] || fov; } camera.fov = fov; camera.position.set(...from); camera.lookAt(new THREE.Vector3(...at)); camera.updateProjectionMatrix(); }
 
 // ---------------------------------------------------------------- the eleven sections (and the two features)
@@ -172,16 +181,17 @@ const BUILD = {
     key.position.set(-8, 9, -30); rim.position.set(14, 6, 18); bgU.glowDir.value.set(0, 0.05, -1).normalize();
     look([2.4, 3.9, 12.6], [0, 0.35, -0.6], 34);
   },
-  // Section 2: the controls, drawn in magenta and moved
+  // Section 2: the Cessna parked on a small round world, its control surfaces in magenta and moved
   async basics() {
     scene.add(plinth(10));
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.02, 160), new THREE.MeshStandardMaterial({ color: '#272c31', roughness: 0.8 })); top.receiveShadow = true; scene.add(top);
-    const line = new THREE.Mesh(new THREE.RingGeometry(5.6, 5.75, 160, 1, Math.PI * 0.15, Math.PI * 1.2), new THREE.MeshStandardMaterial({ color: '#d8a015', roughness: 0.6 })); line.rotation.x = -Math.PI / 2; line.position.y = 0.012; scene.add(line);
-    const c = await cessna(1, { yoke_roll: 0.9, yoke_pitch: -0.7, rudder: 0.8 }); const np = c.userData.np;
-    const hi = new THREE.MeshStandardMaterial({ color: '#e0469a', emissive: '#e0469a', emissiveIntensity: 0.55, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    const L = land(10, { seed: 13, hills: 0.7, flat: [{ x: 0, z: 0.4, r: 3.8, h: 0.02, edge: 1.3 }], trees: 240 }); scene.add(L);
+    const ramp = pad(3.6); ramp.position.set(0, 0.025, 0.4); scene.add(ramp);
+    const S = 0.58, h = await parked(S, { yoke_roll: 0.9, yoke_pitch: -0.7, rudder: 0.8, flaps: 0 }, 0.62); const np = h.userData.c.userData.np;
+    const hi = new THREE.MeshStandardMaterial({ color: '#e0469a', emissive: '#e0469a', emissiveIntensity: 0.6, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     for (const m of np.partShapes(['Aileron_L', 'Aileron_R', 'Elevator_L', 'Elevator_R', 'Rudder'])) { if (m.isMesh) m.material = hi; else m.traverse((o) => { if (o.isMesh) o.material = hi; }); }
-    c.position.set(2.4, 0.012, 0); c.rotation.y = 0.55; scene.add(c);
-    look([-11, 12.5, 11.5], [-0.6, 0.6, -0.2], 30);
+    h.position.set(0, 0.04, 0.4); scene.add(h);
+    rim.position.set(-16, 10, -6); // keep the rim light's shine on the studio floor out of the picture
+    look([-5.6, 5.4, 8.4], [0, 0.6, 0.2], 32);
   },
   // Section 3: the four forces, on the airplane in a climbing turn
   async flight() {
@@ -194,33 +204,35 @@ const BUILD = {
     A(2.3, '#7db1ec', [-2.5, 2.25, 0], 0); A(2.2, '#e0469a', [-2.5, 0.55, 0], Math.PI); A(1.9, '#5fd39a', [0.25, 1.2, 0], -Math.PI / 2); A(1.6, '#f2b441', [-7.6, 1.45, 0], Math.PI / 2);
     look([8.6, 6.0, 10.8], [0.3, 4.0, 0], 34);
   },
-  // Section 4: the engine bay, from the right
+  // Section 4: parked on a small round world with the top cowling off and set on the ground, the engine bay lit
   async systems() {
     scene.add(plinth(10));
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.02, 160), new THREE.MeshStandardMaterial({ color: '#262b30', roughness: 0.85 })); top.receiveShadow = true; scene.add(top);
-    const c = await cessna(1, { cowl_lift: 1, oil_door: 1 }); c.position.set(0.6, 0.012, -0.8); c.rotation.y = -0.35; scene.add(c);
-    key.position.set(10, 20, 14); rim.position.set(-14, 8, -12);
-    look([4.7, 2.75, 3.3], [1.0, 1.1, -0.85], 32);
+    const L = land(10, { seed: 17, hills: 0.7, flat: [{ x: 0, z: 0.2, r: 3.8, h: 0.02, edge: 1.3 }], trees: 240 }); scene.add(L);
+    const ramp = pad(3.6); ramp.position.set(0, 0.025, 0.2); scene.add(ramp);
+    const S = 0.52, h = await parked(S, { cowl_lift: 1, oil_door: 1, master: 1, beacon: 1, nav_lights: 1 }, -0.2); const c = h.userData.c;
+    const glow = new THREE.PointLight('#ffb36b', 3.5, 1.6, 1.6); glow.position.set(-0.75, 1.25, 0); c.add(glow);
+    h.position.set(0, 0.04, 0.2); scene.add(h);
+    look([5.0, 3.6, 5.4], [0.4, 0.7, 0.5], 32);
   },
-  // Section 5: the airplane balances at its center of gravity
+  // Section 5: on a small round world, the airplane balances on a fulcrum under its center of gravity, the bags beside it
   async performance() {
     scene.add(plinth(10));
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.02, 160), new THREE.MeshStandardMaterial({ color: '#262b30', roughness: 0.85 })); top.receiveShadow = true; scene.add(top);
-    const S = 0.82, Y = 1.25, c = await cessna(S, { baggage_door: 1 }); c.position.set(2.9 * S, Y, 0); scene.add(c);
-    // the fulcrum under the CG (about the wing's quarter chord): a glossy wedge, and the CG symbol on the fuselage side
-    const cgx = (-2.45 + 2.9) * S; const tri = new THREE.Shape(); tri.moveTo(-0.55, 0); tri.lineTo(0.55, 0); tri.lineTo(0, Y + 0.02); tri.closePath();
-    const wg = new THREE.ExtrudeGeometry(tri, { depth: 1.1, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }); wg.translate(0, 0, -0.55);
-    const wedge = new THREE.Mesh(wg, new THREE.MeshPhysicalMaterial({ color: '#c33a85', roughness: 0.28, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12 })); wedge.position.set(cgx, 0.012, 0); wedge.castShadow = true; wedge.receiveShadow = true; scene.add(wedge);
+    const L = land(10, { seed: 23, hills: 0.7, flat: [{ x: 0, z: 0.6, r: 4.6, h: 0.02, edge: 1.3 }], trees: 220 }); scene.add(L);
+    const ramp = pad(4.3); ramp.position.set(0, 0.025, 0.6); scene.add(ramp);
+    const S = 0.66, Y = 1.05, c = await cessna(S, { baggage_door: 1 }); c.position.set(2.9 * S, Y, 0); scene.add(c);
+    const cgx = (-2.45 + 2.9) * S; const tri = new THREE.Shape(); tri.moveTo(-0.46, 0); tri.lineTo(0.46, 0); tri.lineTo(0, Y + 0.02); tri.closePath();
+    const wg = new THREE.ExtrudeGeometry(tri, { depth: 0.9, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }); wg.translate(0, 0, -0.45);
+    const wedge = new THREE.Mesh(wg, new THREE.MeshPhysicalMaterial({ color: '#c33a85', roughness: 0.28, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12 })); wedge.position.set(cgx, 0.04, 0); wedge.castShadow = true; wedge.receiveShadow = true; scene.add(wedge);
     const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g2 = cv.getContext('2d'); const R = 118;
     for (let i = 0; i < 4; i++) { g2.beginPath(); g2.moveTo(128, 128); g2.arc(128, 128, R, i * Math.PI / 2, (i + 1) * Math.PI / 2); g2.closePath(); g2.fillStyle = i % 2 ? '#ffffff' : '#141414'; g2.fill(); }
     g2.lineWidth = 9; g2.strokeStyle = '#141414'; g2.beginPath(); g2.arc(128, 128, R, 0, Math.PI * 2); g2.stroke();
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
-    const sym = new THREE.Mesh(new THREE.CircleGeometry(0.3, 48), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4 })); sym.position.set(cgx, Y + 1.0 * S, 0.6 * S + 0.03); scene.add(sym);
+    const sym = new THREE.Mesh(new THREE.CircleGeometry(0.25, 48), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4 })); sym.position.set(cgx, Y + 1.0 * S, 0.6 * S + 0.03); scene.add(sym);
     const ld = await glb('c172s-loading.glb');
-    const duffel = part(ld, 'WB_Load_Bag_Duffel', 1.7), pack = part(ld, 'WB_Load_Bag_Backpack', 1.7);
-    duffel.position.set(-1.9, 0.012, 1.6); duffel.rotation.y = 0.35; pack.position.set(-0.9, 0.012, 1.9); pack.rotation.y = -0.5; scene.add(duffel, pack);
+    const duffel = part(ld, 'WB_Load_Bag_Duffel', 1.4), pack = part(ld, 'WB_Load_Bag_Backpack', 1.4);
+    duffel.position.set(-1.6, 0.04, 2.0); duffel.rotation.y = 0.35; pack.position.set(-0.7, 0.04, 2.35); pack.rotation.y = -0.5; scene.add(duffel, pack);
     for (const o of [duffel, pack]) o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-    look([0.6, 3.1, 9.6], [-0.2, 1.45, 0], 32);
+    look([1.2, 4.4, 11.4], [-0.2, 1.0, 0.2], 32);
   },
   // Section 6: a towering cumulus over farmland, and a small airplane beside it
   async weather() {
@@ -326,45 +338,43 @@ const BUILD = {
     key.position.set(16, 8, 14);
     look([7.8, 4.6, 14.2], [-0.6, 2.6, -1.0], 38);
   },
-  // Section 11: a cross-country route between two airports, with checkpoints
+  // Section 11: two airports on a small round world, the planned route between them with its checkpoints, and the airplane on it
   async planning() {
     scene.add(plinth(10));
-    const A = { x: -6.2, z: 3.8 }, B = { x: 6.0, z: -3.6 };
-    const L = land(10, { seed: 41, hills: 0.75, flat: [{ ...A, r: 1.5, h: 0.02 }, { ...B, r: 1.5, h: 0.02 }], trees: 260 }); scene.add(L); const hh = L.userData.height;
-    const r1 = runway(2.6, 0.22); r1.position.set(A.x, 0.04, A.z); r1.rotation.y = 0.5; const r2 = runway(2.4, 0.22); r2.position.set(B.x, 0.04, B.z); r2.rotation.y = -0.3; scene.add(r1, r2);
-    const way = [new THREE.Vector3(A.x, 0, A.z), new THREE.Vector3(-2.6, 0, 4.4), new THREE.Vector3(1.4, 0, 0.6), new THREE.Vector3(3.4, 0, -1.4), new THREE.Vector3(B.x, 0, B.z)];
-    const mag = new THREE.MeshStandardMaterial({ color: '#e0469a', emissive: '#e0469a', emissiveIntensity: 0.6, roughness: 0.35 });
-    // the route flown at 1.6 units, dashed, with pins down to each checkpoint
-    const ALT = 1.6; for (let i = 0; i < way.length - 1; i++) { const a = way[i].clone().setY(ALT), b = way[i + 1].clone().setY(ALT), n = Math.max(2, Math.floor(a.distanceTo(b) / 0.42));
-      for (let k = 0; k < n; k++) { const t0 = (k + 0.15) / n, t1 = (k + 0.65) / n, p0 = a.clone().lerp(b, t0), p1 = a.clone().lerp(b, t1); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, p0.distanceTo(p1), 10), mag); d.position.copy(p0).add(p1).multiplyScalar(0.5); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); scene.add(d); } }
-    for (const w of way) { const g0 = hh(w.x, w.z); const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, ALT - g0), new THREE.MeshStandardMaterial({ color: '#f59bcb', transparent: true, opacity: 0.7 })); pin.position.set(w.x, (ALT + g0) / 2, w.z); scene.add(pin);
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), mag); dot.position.set(w.x, ALT, w.z); scene.add(dot);
-      const disc = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.26, 48), new THREE.MeshBasicMaterial({ color: '#f59bcb', toneMapped: false, side: THREE.DoubleSide })); disc.rotation.x = -Math.PI / 2; disc.position.set(w.x, g0 + 0.06, w.z); scene.add(disc); }
-    const c = await cessna(0.11, { nav_lights: 1, master: 1 }); const p = way[2].clone().lerp(way[3], 0.45), dir = way[3].clone().sub(way[2]); c.position.set(p.x, ALT + 0.28, p.z); c.rotation.set(0, Math.atan2(-dir.z, dir.x), -0.05, 'YXZ'); scene.add(c);
-    look([2.2, 10.6, 12.6], [0, 0.5, 0.2], 32);
+    const A = { x: -5.6, z: 3.2 }, B = { x: 5.4, z: -3.0 };
+    const L = land(10, { seed: 41, hills: 0.75, flat: [{ ...A, r: 1.9, h: 0.02 }, { ...B, r: 1.9, h: 0.02 }], trees: 240 }); scene.add(L); const hh = L.userData.height;
+    const r1 = runway(3.4, 0.34); r1.position.set(A.x, 0.04, A.z); r1.rotation.y = 0.5; const r2 = runway(3.2, 0.34); r2.position.set(B.x, 0.04, B.z); r2.rotation.y = -0.3; scene.add(r1, r2);
+    const twr = (x, z) => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: '#d9dde0', roughness: 0.6 }); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.6, 16), m); sh.position.y = 0.3; const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.14, 8), new THREE.MeshStandardMaterial({ color: '#2b3a46', roughness: 0.3, metalness: 0.3 })); cab.position.y = 0.67; g.add(sh, cab); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); g.position.set(x, 0.03, z); return g; };
+    scene.add(twr(A.x + 0.75, A.z + 0.5), twr(B.x - 0.7, B.z - 0.55));
+    const way = [new THREE.Vector3(A.x, 0, A.z), new THREE.Vector3(-2.4, 0, 3.9), new THREE.Vector3(0.9, 0, 0.9), new THREE.Vector3(3.0, 0, -1.2), new THREE.Vector3(B.x, 0, B.z)];
+    const mag = new THREE.MeshStandardMaterial({ color: '#e0469a', emissive: '#e0469a', emissiveIntensity: 0.7, roughness: 0.35 });
+    const ALT = 1.5; for (let i = 0; i < way.length - 1; i++) { const a = way[i].clone().setY(i ? ALT : 0.3), b = way[i + 1].clone().setY(i + 1 < way.length - 1 ? ALT : 0.3), n = Math.max(2, Math.floor(a.distanceTo(b) / 0.42));
+      for (let k = 0; k < n; k++) { const t0 = (k + 0.15) / n, t1 = (k + 0.65) / n, p0 = a.clone().lerp(b, t0), p1 = a.clone().lerp(b, t1); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, p0.distanceTo(p1), 10), mag); d.position.copy(p0).add(p1).multiplyScalar(0.5); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); scene.add(d); } }
+    for (const w of way.slice(1, -1)) { const g0 = hh(w.x, w.z); const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, ALT - g0), new THREE.MeshStandardMaterial({ color: '#f59bcb', transparent: true, opacity: 0.75 })); pin.position.set(w.x, (ALT + g0) / 2, w.z); scene.add(pin);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), mag); dot.position.set(w.x, ALT, w.z); scene.add(dot);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 8, 64), mag); ring.rotation.x = Math.PI / 2; ring.position.set(w.x, g0 + 0.06, w.z); scene.add(ring); }
+    const c = await cessna(0.17, { nav_lights: 1, master: 1, beacon: 1 }); const p = way[1].clone().lerp(way[2], 0.5), dir = way[2].clone().sub(way[1]); c.position.set(p.x + 0.4, ALT + 0.32, p.z - 0.1); c.rotation.set(0, Math.atan2(-dir.z, dir.x), -0.06, 'YXZ'); scene.add(c);
+    look([1.6, 7.4, 13.6], [0, 0.6, 0.2], 34);
   },
-  // Explore the Cessna: from the back seat, between the front seats, to the panel
+  // Explore the Cessna: parked on a small round world, the pilot's door open and the cabin lit, ready to climb in
   async explore() {
-    const c = await cessna(1, { master: 1, avionics: 1 }); scene.add(c);
-    const lamp = new THREE.PointLight('#fff1dc', 5, 3.2, 1.4); lamp.position.set(-2.6, 1.85, 0); scene.add(lamp);
-    const lamp2 = new THREE.PointLight('#cfe2ff', 3, 2.6, 1.4); lamp2.position.set(-2.1, 1.3, 0.3); scene.add(lamp2);
-    look([-2.72, 1.66, 0.04], [-1.85, 1.28, -0.1], 64);
+    scene.add(plinth(10));
+    const L = land(10, { seed: 29, hills: 0.7, flat: [{ x: 0, z: 0.4, r: 3.8, h: 0.02, edge: 1.3 }], trees: 240 }); scene.add(L);
+    const ramp = pad(3.6); ramp.position.set(0, 0.025, 0.4); scene.add(ramp);
+    const S = 0.56, h = await parked(S, { door_L: 1, window_L: 1, master: 1, beacon: 1, nav_lights: 1 }, Math.PI - 0.55); const c = h.userData.c;
+    const lamp = new THREE.PointLight('#ffe2b8', 4, 1.6, 1.4); lamp.position.set(-2.35, 1.55, -0.05); c.add(lamp);
+    h.position.set(0, 0.04, 0.4); scene.add(h);
+    look([3.4, 2.6, 8.6], [-0.3, 0.8, 0.2], 32);
   },
-  // Test Yourself: in the pattern over the course's airport
+  // Test Yourself: on short final for runway 36 on a small round world, flaps down, landing light on
   async test() {
-    const S = 0.0215, cx = -40, cz = -150, half = 300;
-    scene.add(plinth(half * S, 1.2, { square: true }));
-    const grass = new THREE.Mesh(new THREE.BoxGeometry(half * 2 * S, 0.02, half * 2 * S), new THREE.MeshStandardMaterial({ color: '#56813d', roughness: 0.95 })); grass.receiveShadow = true; scene.add(grass);
-    const ap = await glb('ap/kxyz.glb');
-    const clip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), half * S), new THREE.Plane(new THREE.Vector3(-1, 0, 0), half * S), new THREE.Plane(new THREE.Vector3(0, 0, 1), half * S), new THREE.Plane(new THREE.Vector3(0, 0, -1), half * S)];
-    ap.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = true; o.castShadow = !/^(Pave|Mark)/.test(o.name) && !/^(Pave|Mark)/.test(o.parent?.name || '');
-      const fix = (m) => { m = m.clone(); m.clippingPlanes = clip; m.clipShadows = true; if (/Asphalt/.test(m.name)) m.color.set('#2a2d31'); if (/^Concrete$/.test(m.name)) m.color.multiplyScalar(0.95); return m; }; o.material = Array.isArray(o.material) ? o.material.map(fix) : fix(o.material); });
-    const g = new THREE.Group(); g.add(ap); ap.position.set(-cx, 0, -cz); g.scale.setScalar(S); g.position.y = 0.012; scene.add(g);
-    // short final for runway 36: over the threshold, flaps down, landing light on
-    const c = await cessna(S * 1.6, { nav_lights: 1, master: 1, landing_light: 1, beacon: 1, strobe: 1, flaps: 30 });
-    c.position.set((0 - cx) * S, 0.9, (60 - cz) * S); c.rotation.set(0, Math.PI / 2, 0.05, 'YXZ'); scene.add(c);
-    key.position.set(-22, 12, 14);
-    look([(0 - cx) * S + 0.42, 1.32, (60 - cz) * S + 1.5], [(0 - cx) * S, 0.55, (-40 - cz) * S], 40);
+    scene.add(plinth(10));
+    const L = land(10, { seed: 37, hills: 0.45, strips: [{ x: 0, z: -1.5, w: 2.2, l: 14, edge: 1.6 }], trees: 240 }); scene.add(L);
+    const rw = runway(12, 0.95); rw.position.set(0, 0.04, -1.5); scene.add(rw);
+    const n = paint('36', 0.62, 0.42); n.position.set(0, 0.06, 3.85); scene.add(n);
+    const c = await cessna(0.24, { nav_lights: 1, master: 1, landing_light: 1, beacon: 1, strobe: 1, flaps: 30 });
+    c.position.set(0.05, 1.3, 5.4); c.rotation.set(0, Math.PI / 2, 0.06, 'YXZ'); scene.add(c);
+    look([0.4, 3.2, 12.5], [0, 0.4, 0], 30);
   },
 };
 

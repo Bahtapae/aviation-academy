@@ -114,10 +114,20 @@ window.AACourse = (() => {
   // is, the Section 5 preview, and the eleven sections, each on its own card with a picture made from the course's own
   // 3D models (walkaround/capture-home.cjs). As a card comes to the middle of the screen, the stage poses the airplane
   // for it. On a phone the stage is a picture at the top, with a button that turns it into 3D.
-  const SEC_PIC = { becoming: 'The pilot’s door of the Cessna open beside the left seat', basics: 'The Cessna from above, its ailerons, elevator and rudder drawn in magenta', flight: 'The Cessna in a climbing turn, with arrows for lift, weight, thrust and drag',
-    systems: 'The Cessna’s engine with the top cowling raised', performance: 'A cutaway of the Cessna’s cabin with bags in the baggage area', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
-    airports: 'A model airport: runway, taxiway, signs and control tower', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'A magenta course line over farmland, with a barn, a silo and a water tower as checkpoints',
-    judgment: 'The Cessna on the ramp facing a building thunderstorm', planning: 'A dashed route between two airports, with checkpoints along the way' };
+  const SEC_PIC = { becoming: 'The Cessna lined up on a runway at sunrise, on a small round world', basics: 'The Cessna parked on a small round world, its ailerons, elevator and rudder in magenta and deflected', flight: 'The Cessna in a climbing turn over a small round world, with arrows for lift, weight, thrust and drag',
+    systems: 'The Cessna parked with its top cowling off and set on the ground, the engine bay lit', performance: 'The Cessna balanced on a magenta wedge under its center of gravity, two bags beside it', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
+    airports: 'The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'A magenta course line over farmland, with a barn, a silo and a water tower as checkpoints',
+    judgment: 'The Cessna on the ramp facing a building thunderstorm', planning: 'A dashed route between two airports, with checkpoints along the way', explore: 'The Cessna parked with the pilot’s door open and the cabin lit', test: 'The Cessna on short final for runway 36, flaps down' };
+  // a section page's title block and its cover (the same picture as its homepage card, larger)
+  function secTop(id) {
+    const s = byId(id), fin = finished(s), st = s.built ? statusOf(s) : 'Coming later';
+    return `<header class="sec-top${s.built ? '' : ' is-later-top'}"><div class="st-text"><div class="crumbs"><a href="#/">Course</a> / Section ${s.n}</div>
+      <p class="sec-kick"><span>Section ${pad2(s.n)}</span><span class="sec-st${fin ? ' done' : ''}">${esc(fin ? 'Complete' : st)}</span></p>
+      <h1>${esc(s.title)}</h1><p class="sec-about">${esc(s.about)}</p></div>${coverHTML(id)}</header>`;
+  }
+  // where each cover's subject sits, so a narrow crop keeps it in view
+  const COVER_FOCUS = { becoming: '30% 62%', basics: '50% 56%', flight: '60% 42%', systems: '44% 58%', performance: '52% 56%', weather: '42% 46%', airports: '50% 62%', airspace: '50% 50%', navigation: '56% 52%', judgment: '36% 56%', planning: '46% 52%' };
+  const coverHTML = (id) => `<figure class="ck-cover" style="--focus:${COVER_FOCUS[id] || '50% 50%'}"><img src="assets/home/sec-${id}.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="(min-width: 980px) 56vw, 100vw" width="1600" height="1000" alt="${esc(SEC_PIC[id] || '')}" fetchpriority="high" decoding="async"></figure>`;
   // what the stage shows for each section (the airplane's pose is set in walkaround/src/home/stage.js)
   const STAGE_CAP = {
     home: 'The airplane this whole course is built around.',
@@ -378,13 +388,8 @@ window.AACourse = (() => {
   function renderSection3($main) {
     const b = basicsProgress();
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('basics')}</div><h1>Airplane basics</h1></header>
+      ${secTop('basics')}
       <section class="cockpit-card" aria-labelledby="ab-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="ab-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#ab-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/><path d="M0 250 L640 236" stroke="#E8C547" stroke-width="5"/>
-          <g transform="translate(120 70) scale(3.3)">${planeSVG(0, 0, 1)}</g>
-        </svg>
         <div class="ck-body">
           <h2 id="ab-h">Learn the airplane on the airplane</h2>
           <p>The ${BASICS_PARTS} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. You start beside the airplane and choose Study or Test. For each part, the camera takes you to it and outlines it, in a new order every time.</p>
@@ -413,14 +418,8 @@ window.AACourse = (() => {
   function renderFlight($main) {
     const f = flightProgress(), d = Object.keys(f.studied || {}).length;
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('flight')}</div><h1>How airplanes fly</h1></header>
+      ${secTop('flight')}
       <section class="cockpit-card" aria-labelledby="hf-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="hf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#hf-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#9DB27F"/>
-          <g transform="translate(200 92) scale(2.4)">${planeSVG(0, 0, 1)}</g>
-          <g stroke-width="5" stroke-linecap="round" fill="none"><path d="M318 96 V44" stroke="#1D5FA8"/><path d="M318 156 V206" stroke="#46525B"/><path d="M448 134 H520" stroke="#A8236E"/><path d="M190 134 H130" stroke="#C26A12"/></g>
-        </svg>
         <div class="ck-body">
           <h2 id="hf-h">See what the airplane does, predict it, explain why</h2>
           <p>Nine short lessons on the Cessna 172S in flight: the four forces, the controls and coordination (with trim, stability and the left-turning tendencies), angle of attack, drag, turns and load factor, slow flight and stalls, flaps, ground effect and wake turbulence. Each one gives you a prediction, one control to try and the result on the airplane, then a plain-English explanation.</p>
@@ -449,14 +448,8 @@ window.AACourse = (() => {
   function renderSystems($main) {
     const f = systemsProgress(), d = systemsDone(f);
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('systems')}</div><h1>Aircraft systems and manuals</h1></header>
+      ${secTop('systems')}
       <section class="cockpit-card" aria-labelledby="sy-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="sy-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#sy-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/>
-          <g transform="translate(150 70) scale(3.0)">${planeSVG(0, 0, 1)}</g>
-          <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M250 152 C 300 170, 360 170, 420 150" stroke="#D9480F"/><path d="M262 172 C 320 190, 380 192, 440 176" stroke="#C98A00" stroke-dasharray="1 0"/><path d="M276 132 C 330 120, 400 118, 470 130" stroke="#1D5FA8" stroke-dasharray="9 6"/></g>
-        </svg>
         <div class="ck-body">
           <h2 id="sy-h">Switch it on, follow it behind the panel, check it in the handbook</h2>
           <p>Ten lessons in the pilot’s seat of the parked Cessna 172S: electrical power, the engine, fuel, starting and ignition, oil and cooling, the pitot-static instruments, the gyro instruments and avionics, flaps, trim and brakes, cabin heat and carbon monoxide, and how to use the manuals; then a final challenge on a frozen panel. You work the real controls, watch what responds, trace the path on a diagram, and look it up in the handbook drawer.</p>
@@ -487,14 +480,8 @@ window.AACourse = (() => {
   function renderPerformance($main) {
     const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f);
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('performance')}</div><h1>Weight, balance, and performance</h1></header>
+      ${secTop('performance')}
       <section class="cockpit-card" aria-labelledby="wb-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="wb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBE6"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#wb-sky)"/><path d="M0 214 H640 V300 H0 Z" fill="#8C959A"/>
-          <g transform="translate(40 70) scale(3.0)">${planeSVG(0, 0, 1)}</g>
-          <g transform="translate(430 40)"><rect width="180" height="150" rx="6" fill="#fff" opacity=".92"/><path d="M30 130 L30 70 L70 30 L150 30 L150 130 Z" fill="#E3EEF8" stroke="#1D5FA8" stroke-width="2"/><circle cx="160" cy="44" r="6" fill="#fff" stroke="#C92A2A" stroke-width="3"/><circle cx="138" cy="44" r="6" fill="#1D5FA8"/><path d="M152 44 H146" stroke="#1D5FA8" stroke-width="2.5" stroke-linecap="round"/></g>
-        </svg>
         <div class="ck-body">
           <h2 id="wb-h">Load the airplane, check the balance, then check the runway</h2>
           <p>Eight skills beside the parked Cessna 172S: datum, arm and moment; the loading worksheet and the CG envelope; moving a load without changing the weight; pressure and density altitude; takeoff and landing distance from the handbook tables; climb and cruise; and a complete departure decision. You load people, bags and fuel on the model or type exact values, and the worksheet, the envelope, the handbook table and the runway all follow the same numbers.</p>
@@ -520,27 +507,18 @@ window.AACourse = (() => {
   // previous and next section, always in today's order
   function sectionNav(id) {
     const s = byId(id), prev = SECTIONS[s.n - 2], next = SECTIONS[s.n];
-    const link = (x, dir) => !x ? '<span></span>' : (x.built || isDev()) ? `<a class="sec-nav-${dir}" href="#/course/${x.n}"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b></a>` : `<span class="sec-nav-${dir} later"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b><i>Coming later</i></span>`;
+    const link = (x, dir) => {
+      if (!x) return '<span></span>';
+      const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-s.webp" alt="" width="560" height="350" loading="lazy" decoding="async"></span>`;
+      const t = `<span class="sn-t"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b>${open ? '' : '<i>Coming later</i>'}</span>`;
+      return open ? `<a class="sec-nav-${dir}" href="#/course/${x.n}">${pic}${t}</a>` : `<span class="sec-nav-${dir} later">${pic}${t}</span>`;
+    };
     return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
   }
   function renderSection2($main) {
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('judgment')}</div><h1>Pilot judgment and risk</h1></header>
+      ${secTop('judgment')}
       <section class="cockpit-card" aria-labelledby="ck-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F86D6"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient>
-          <linearGradient id="ck-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CC9A"/><stop offset="1" stop-color="#6E9448"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#ck-sky)"/>
-          <g class="ck-clouds"><ellipse cx="470" cy="112" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="452" cy="104" rx="26" ry="14" fill="#fff"/><ellipse cx="150" cy="96" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="300" cy="120" rx="18" ry="6" fill="#fff" opacity=".8"/></g>
-          <path d="M0 150 H640 V300 H0 Z" fill="url(#ck-gnd)"/>
-          <g class="ck-fields" stroke="#86906C" stroke-width="1.2" opacity=".7"><path d="M-40 300 L250 150 M140 300 L300 150 M330 300 L340 150 M520 300 L390 150 M700 300 L440 150 M0 190 H640 M0 228 H640"/></g>
-          <path d="M0 0 H640 V60 C 520 40, 120 40, 0 60 Z" fill="#E6E3DA"/>
-          <path d="M0 60 C 120 40, 520 40, 640 60 L640 70 C 520 52, 120 52, 0 70 Z" fill="#CFCBC0"/>
-          <path d="M0 0 L60 0 L120 210 L96 230 Z M640 0 L580 0 L520 210 L544 230 Z" fill="#D9D5CB"/>
-          <path d="M60 226 C 200 196, 440 196, 580 226 L640 238 V300 H0 V238 Z" fill="#1E2328"/>
-          <g fill="#0E1114" stroke="#59626B" stroke-width="2"><circle cx="210" cy="266" r="20"/><circle cx="258" cy="266" r="20"/><circle cx="306" cy="266" r="20"/></g>
-          <rect x="230" y="258" width="56" height="9" rx="2" fill="#5A9BD6"/><rect x="230" y="266" width="56" height="9" rx="2" fill="#8A5B34"/>
-        </svg>
         <div class="ck-body">
           <h2 id="ck-h">Learn the idea, then make the call from the left seat</h2>
           <p>How a private pilot decides whether to go, when to turn back or divert, and what to do about pressure, fatigue and weather. Study a briefing built from the flight, then fly that guided flight in the Cessna 172, where the decisions are yours.</p>
@@ -784,17 +762,8 @@ window.AACourse = (() => {
   function renderWeather($main) {
     const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f);
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('weather')}</div><h1>Weather and weather reports</h1></header>
+      ${secTop('weather')}
       <section class="cockpit-card" aria-labelledby="wx-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="wx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB6C8"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#wx-sky)"/><path d="M0 236 H640 V300 H0 Z" fill="#7F8C74"/><path d="M250 236 L300 300 H380 L330 236 Z" fill="#6E7479"/>
-          <g fill="#F4F6F8" stroke="#8796A3" stroke-width="1.2"><path d="M60 92 q18 -16 40 -6 q20 -14 44 -2 q26 -8 40 8 q30 -6 44 10 H60 Z"/><path d="M270 92 q22 -18 48 -6 q24 -12 46 2 q28 -8 44 8 q26 -4 40 8 H270 Z"/><path d="M470 92 q20 -14 42 -4 q22 -10 40 4 q24 -4 34 10 H470 Z"/></g>
-          <g fill="#E6EBEF" stroke="#8796A3" stroke-width="1.2"><path d="M110 168 q16 -14 36 -5 q20 -10 38 3 q20 -4 30 8 H110 Z"/><path d="M420 168 q18 -14 38 -5 q22 -10 40 4 q18 -4 28 8 H420 Z"/></g>
-          <path d="M560 236 V102" stroke="#17222B" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M554 110 L560 100 L566 110 M554 228 L560 238 L566 228" fill="none" stroke="#17222B" stroke-width="1.6"/>
-          <g font-family="B612 Mono, monospace" font-size="15"><rect x="36" y="252" width="388" height="30" rx="6" fill="#fff" opacity=".95"/><text x="48" y="272" fill="#17222B">KXYZ 141753Z 16006KT 8SM SCT012 <tspan fill="#A8236E" font-weight="700">BKN025</tspan></text></g>
-          <g font-family="B612, sans-serif" font-size="13" font-weight="700"><rect x="446" y="150" width="104" height="24" rx="5" fill="#A8236E"/><text x="456" y="167" fill="#fff">ceiling 2,500</text></g>
-        </svg>
         <div class="ck-body">
           <h2 id="wx-h">See it through the windshield, then read it in the report</h2>
           <p>Twelve lessons at one fictional airport, built on the FAA Aviation Weather Handbook. Each puts three things side by side: what the pilot sees from the Cessna 172S, what the atmosphere is doing, and what the report, forecast or chart says for the same moment. You select the group that sets the ceiling and its layer lights up; you move your arrival along a forecast and the group that applies follows; you finish with a flight briefing over a ridge, then change the departure time and brief it again.</p>
@@ -826,17 +795,8 @@ window.AACourse = (() => {
   function renderAirports($main) {
     const f = airportsProgress(), d = airportsDone(f), best = f.testBest, flown = f.flight && f.flight.done;
     $main.innerHTML = `<div class="s2">
-      <header class="s1-head"><div class="crumbs"><a href="#/">Course</a> / Section ${num('airports')}</div><h1>Airports and radio communication</h1></header>
+      ${secTop('airports')}
       <section class="cockpit-card" aria-labelledby="ap-h">
-        <svg class="ck-view" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="ap-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB0D2"/><stop offset="1" stop-color="#DCE7EC"/></linearGradient></defs>
-          <rect width="640" height="300" fill="url(#ap-sky)"/><path d="M0 150 H640 V300 H0 Z" fill="#6F8A55"/>
-          <path d="M0 150 H640 V166 H0 Z" fill="#3E4347"/><path d="M40 158 H600" stroke="#F4F6F8" stroke-width="2" stroke-dasharray="26 18"/>
-          <path d="M292 166 L348 166 L470 300 L170 300 Z" fill="#5E6468"/><path d="M320 166 L320 300" stroke="#E8B923" stroke-width="3"/>
-          <g stroke="#E8B923" fill="none"><path d="M262 200 H378" stroke-width="3"/><path d="M257 206 H383" stroke-width="3"/><path d="M252 213 H388" stroke-width="3" stroke-dasharray="12 8"/><path d="M246 220 H394" stroke-width="3" stroke-dasharray="12 8"/></g>
-          <g font-family="B612, sans-serif" font-weight="700" font-size="17"><path d="M150 206 V222 M222 206 V222" stroke="#2B3238" stroke-width="3"/><rect x="138" y="178" width="30" height="28" fill="#17222B" stroke="#E8B923" stroke-width="2"/><text x="147" y="198" fill="#E8B923">A</text><rect x="168" y="178" width="66" height="28" fill="#C9302C"/><text x="177" y="198" fill="#fff">9-27</text></g>
-          <g font-family="B612 Mono, monospace" font-size="14"><rect x="36" y="252" width="568" height="30" rx="6" fill="#fff" opacity=".95"/><text x="48" y="272" fill="#17222B">Ground: “…taxi via Alpha, <tspan fill="#A8236E" font-weight="700">hold short of runway two seven</tspan>.”</text></g>
-        </svg>
         <div class="ck-body">
           <h2 id="ap-h">Hear it on the radio, find it on the airport</h2>
           <p>Ten activities at two fictional airports, one with a control tower and one without. You sit in the Cessna 172S, listen to recorded radio calls, and tie each phrase to the thing it points at: a sign, a painted line, a place on the airport diagram, an airplane in the pattern. You read clearances back, decide where to stop, notice when a call was not for you, and ask when something is unclear. Then a Test of 50 questions, and one flight from the towered airport to the one without a tower. Every call has a written transcript.</p>
@@ -875,26 +835,41 @@ window.AACourse = (() => {
     if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
-      $main.innerHTML = `<section class="page"><div class="crumbs"><a href="#/">Course</a> / Section ${sec.n}</div><h1>${esc(sec.title)}</h1><p>This section is coming later. We’re building the course one section at a time.</p>${sectionNav(sec.id)}</section>`;
-      return;
+      $main.innerHTML = `<div class="s2">${secTop(sec.id)}
+        <section class="cockpit-card is-later" aria-labelledby="cl-h">
+          <div class="ck-body"><h2 id="cl-h">This section is coming later</h2>
+            <p>The course opens one section at a time, and each one is checked against FAA sources and tested before it opens. Until then, the sections before it are open.</p>
+            <div class="ck-ways"><div><a class="btn enter-btn" href="#/">Back to the course</a></div></div></div>
+        </section>${sectionNav(sec.id)}</div>`;
+      window.scrollTo(0, 0); return;
     }
     const st = s1();
     if (sub != null && !isNaN(sub)) st.part = Math.max(0, Math.min(3, sub - 1));
+    const pr1 = s1Progress();
     $main.innerHTML = `<div class="s1">
-      <header class="s1-head">
-        <div class="crumbs"><a href="#/">Course</a> / Section 1</div>
-        <h1>Becoming a private pilot</h1>
-        <nav class="parts" aria-label="Parts of this section"><ol id="parts"></ol></nav>
-      </header>
+      ${secTop('becoming')}
+      <section class="cockpit-card" aria-labelledby="s1-h">
+        <div class="ck-body">
+          <h2 id="s1-h">What the certificate lets you do, and how you earn it</h2>
+          <p>Four short parts. Decide which flights a private pilot may make, follow the two tracks from the first lesson to the checkride, sort what the knowledge test and the checkride each cover, then check yourself with five questions.</p>
+          <div class="ck-ways"><div><button class="btn enter-btn" type="button" id="s1-go">${pr1.done ? 'Go over it again' : pr1.started ? `Continue with part ${st.part + 1}` : 'Start part 1'}</button><small>Each part takes a few minutes. Every rule links to the FAA source it comes from.</small></div></div>
+          <p class="ck-count">${pr1.done ? 'You have finished this section. ' : pr1.started ? `You have done ${pr1.count} of 4 parts. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <div class="s1-main">
+      <nav class="parts s1-head" id="s1-parts" aria-label="Parts of this section"><ol id="parts"></ol></nav>
       <div class="stage" id="stage" aria-live="polite"></div>
       <details class="sources-panel"><summary>Sources</summary>
         <p>Checked against FAA sources on December 2, 2026. Rules change; your instructor and the FAA’s own publications have the final word.</p>
         <ul>${Object.values(SRC).map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul>
       </details>
+      </div>
       ${sectionNav('becoming')}
     </div>`;
     $root = $main;
     drawParts(); showPart(st.part, { initial: true });
+    document.getElementById('s1-go').addEventListener('click', () => { document.getElementById('s1-parts').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); const h2 = document.querySelector('#stage h2'); h2?.setAttribute('tabindex', '-1'); h2?.focus({ preventScroll: true }); });
+    window.scrollTo(0, 0);
   }
 
   function drawParts() {
@@ -917,7 +892,7 @@ window.AACourse = (() => {
       document.getElementById('back-check').addEventListener('click', () => { const k = revisitFrom.q; revisitFrom = null; showPart(3, { focusItem: k }); });
     }
     animate(stage, [{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }]);
-    if (!initial) { stage.querySelector('h2')?.setAttribute('tabindex', '-1'); stage.querySelector('h2')?.focus({ preventScroll: true }); document.querySelector('.s1-head').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
+    if (!initial) { stage.querySelector('h2')?.setAttribute('tabindex', '-1'); stage.querySelector('h2')?.focus({ preventScroll: true }); document.getElementById('s1-parts').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
   }
   const nextPartBtn = (i, text) => `<div class="part-next"><button class="btn" type="button" data-go="${i}">${esc(text)}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div>`;
   const wireNext = (el) => el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showPart(Number(b.dataset.go))));

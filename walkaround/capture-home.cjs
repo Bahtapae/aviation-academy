@@ -1,6 +1,6 @@
 // Captures the homepage's pictures from its own 3D (build-home.mjs --dev first):
 //   the stage's still picture (assets/home/stage-*.webp): the opening view, exactly as the live stage draws it;
-//   each section card's picture (assets/home/sec-<id>.webp), from the dioramas page.
+//   each section's cover (assets/home/sec-<id>.webp, -s small, -l large for the section's own page), from the dioramas page.
 // CHROME=/usr/bin/google-chrome node capture-home.cjs [stage|shots|cards] [ONLY=id,id]  (OUT=dir writes PNG proofs there instead)
 // Pictures are drawn at twice their size and scaled down (Pillow, Lanczos) for clean edges.
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
@@ -51,7 +51,7 @@ async function grab(url, w, h, ss, fn) {
       await grab(`walkaround/dist/home-dio.html?d=${id}&w=${W * ss}&h=${H * ss}`, W, H, ss, async (p) => {
         await p.waitForTimeout(400); const tmp = `/tmp/home-sec-${id}.png`; await p.locator('canvas').screenshot({ path: tmp });
         if (PROOF) shrink(tmp, path.join(PROOF, `sec-${id}.png`), W, H);
-        else { shrink(tmp, path.join(DST, `sec-${id}.webp`), W, H, 82); shrink(tmp, path.join(DST, `sec-${id}-s.webp`), 560, 350, 80); }
+        else { shrink(tmp, path.join(DST, `sec-${id}-l.webp`), 1600, 1000, 80); shrink(tmp, path.join(DST, `sec-${id}.webp`), W, H, 82); shrink(tmp, path.join(DST, `sec-${id}-s.webp`), 560, 350, 80); }
       });
       console.log('card', id, `${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }

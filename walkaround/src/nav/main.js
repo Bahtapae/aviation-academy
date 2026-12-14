@@ -15,6 +15,10 @@ import { createNavlog } from './navlog.js';
 import { createCompassPanel } from './compass.js';
 import { glossaryHtml, TERMS, wireTerms } from './terms.js';
 import { TRIP, windTri } from './navmath.js';
+import { BANK } from './bank9.js';
+import { createNavTest } from './test9.js';
+import { createReview } from './review.js';
+import { createExplore } from './explore9.js';
 
 const $ = (s) => document.querySelector(s);
 const KEY = 'aviation-academy-navigation-v1';
@@ -26,7 +30,9 @@ function createStore() {
 const store = createStore();
 // the nav log is worked out from the progress each time it is saved, so Section 11 always reads the latest
 let navlog = null;
-{ const save0 = store.save; store.save = () => { try { navlog?.sync(); } catch (e) { console.warn('nav log', e); } save0(); navlog?.render(); }; }
+// and each Study part carries fin: true once every kind of step in it is done, so the course page can count parts
+let finSync = null;
+{ const save0 = store.save; store.save = () => { try { navlog?.sync(); } catch (e) { console.warn('nav log', e); } try { finSync?.(); } catch (e) { console.warn('fin', e); } save0(); navlog?.render(); }; }
 const st = { mode: null, sc: null, S: null, W: null, drape: false, userDrape: false, sel: null, tex: null };
 
 // ---------------------------------------------------------------- the chart and the plotter
@@ -67,6 +73,7 @@ function applyWorld(sc, { animate = true } = {}) {
   if (w.feature) W.highlight(w.feature, { fly: w.fly !== false && !w.pose, animate }); else W.clear();
   if (w.pose) S.setView(typeof w.pose === 'string' ? POSE[w.pose] || POSE.overview : w.pose, { animate });
   if (w.lookFrom) W.lookFrom(w.lookFrom[0], w.lookFrom[1], w.lookFrom[2], { animate });
+  S.setDaySky?.(!!w.lookFrom || document.body.classList.contains('where-on'));   // a daytime sky when looking out from the air
   if (!w.pose && !w.feature && !w.lookFrom) S.setView(POSE.overview, { animate });
 }
 // the chart laid on the land (the button, or a step that needs the lines of latitude and longitude in 3D)
@@ -89,8 +96,8 @@ function pick(id, from) {
     if (f && !(f.x > b[0] && f.x < b[2] && f.y > b[1] && f.y < b[3])) { const w = b[2] - b[0], h = b[3] - b[1]; chart.setView([f.x - w / 2, f.y - h / 2, f.x + w / 2, f.y + h / 2], { animate: !RM() }); }
   }
   $('#panel-live').textContent = st.sel ? `${nameOf(st.sel)}: lit up on the chart and in 3D.` : '';
-  if (st.mode === 'explore') renderExplore();
-  else study.feature(st.sel);
+  if (st.mode === 'explore') { if (!explore.tab) renderExplore(); }
+  else if (st.mode === 'study') study.feature(st.sel);
 }
 chart.on('feature', (id) => pick(id, 'chart'));
 
@@ -116,7 +123,7 @@ function renderExplore() {
   const box = $('#panel-body'), f = st.sel && FEATS.get(st.sel);
   const list = `<h3>Along the route</h3><div class="found">${ROUTE_FEATS.filter((id) => FEATS.has(id)).map((id) => `<button type="button" class="small" data-feat="${esc(id)}" aria-pressed="${st.sel === id}">${esc(nameOf(id).replace(/ \(K\w+\)$/, ''))}</button>`).join('')}</div>`;
   if (!f) {
-    box.innerHTML = `<div class="phead"><span class="chip">Explore</span></div><h2 tabindex="-1">One region, two ways to see it</h2>
+    box.innerHTML = `<div class="phead"><span class="chip">Explore</span><span class="count fict">Fictional · not for navigation</span></div>${explore.tabsHtml()}<h2 tabindex="-1">One region, two ways to see it</h2>
       <p class="say">The chart is a picture of the ground. Pick any symbol on the chart, or anything in 3D: the other view finds the same thing and this card says what it is.</p>
       <ul class="say"><li>Drag the chart to move it; scroll or pinch to zoom.</li><li>“Chart on the land” lays the chart over the 3D ground.</li><li>The plotter measures a true course and a distance anywhere on the chart.</li></ul>${list}
       <p class="muted">Then go to <a href="#study">Study</a> for the lessons.</p>`;
@@ -224,8 +231,16 @@ function see(feat, from, alt) {
   if (st.W) { st.W.highlight(feat, { fly: false }); st.W.lookFrom(from, alt, feat); }
   showWorld();
 }
+// a Study step's address: #study/<part>/<step name as a slug>, so the Test and the Review can link to the exact step
+const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const stepHref = (part, name) => `#study/${part}/${slug(name)}`;
+const stepIndex = (part, key) => { const P = PARTS.find((q) => String(q.id) === String(part)); if (!P || key == null) return null; const i = P.steps.findIndex((s) => slug(s.name || '') === key); return i >= 0 ? i : /^\d+$/.test(key) ? Math.min(P.steps.length - 1, Math.max(0, +key - 1)) : null; };
+let review = null;                                                   // made below, once the page's pieces exist
+const homeExtra = () => { const c = review?.counts?.() || { due: 0, all: 0 }, best = store.data.testBest;
+  return `<div class="totest"><div><h3>The Test</h3><p>${BANK.length} questions like the FAA knowledge test: ${BANK.length - BANK.filter((q) => q.fig).length} on this chart, ${BANK.filter((q) => q.fig).length} on real FAA figures.${best != null ? ` Your best: ${best} of ${BANK.length}.` : ''}</p></div><a class="btn" href="#test">Test</a></div>
+    ${c.all ? `<div class="totest"><div><h3>Review</h3><p>${c.due ? `${c.due} idea${c.due > 1 ? 's' : ''} you missed ${c.due > 1 ? 'are' : 'is'} due now.` : `${c.all} waiting for your next visit.`}</p></div><a class="btn ${c.due ? 'primary' : ''}" href="#review">Review</a></div>` : ''}`; };
 const study = createStudy({
-  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld,
+  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld, homeExtra, stepHref,
   featureAt: (id) => FEATS.get(id) || null, see, tools,
   get S() { return st.S; }, get W() { return st.W; }, get V() { return st.V; }, world: $('#world'), stage: $('#stage'), navlogUI: () => navlog,
   showPanel: () => { if (phone()) setSheet(true); },
@@ -234,12 +249,23 @@ const study = createStudy({
   done: (P, s) => { if (s.done?.navlog) { navlog.sync(); store.save(); $('#navlog-btn').classList.add('new'); $('#panel-live').textContent += ' Your nav log has new numbers.'; } }, route: (pts) => { chart.setRoute(pts || null, { label: null }); st.S?.setRoute?.(pts || null); }, highlight: (id, o) => { chart.highlightFeature(id); st.W?.highlight(id, o); },
 });
 
+// ---------------------------------------------------------------- the Test, the Review and Explore's tools
+finSync = () => { for (const P of PARTS) { const pr = store.data.study[P.id]; if (pr) pr.fin = study.isDone(P.id); } };
+review = createReview({ body: $('#panel-body'), live: $('#panel-live'), store, BANK, PARTS, mode: () => st.mode, scene, top, sheetTitle, stepHref });
+const test = createNavTest({ body: $('#panel-body'), live: $('#panel-live'), store, BANK, PARTS, mode: () => st.mode, scene, top, sheetTitle, stepHref, review, showWorld,
+  go: (h) => { location.hash = h; } });
+const explore = createExplore({ body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, chart, plotter, tools, sheetTitle, showWorld, showChart, syncWind: () => syncWindBtn(),
+  lockPick: (on) => { st.lockPick = !!on; document.body.classList.toggle('pick-locked', !!on); },
+  get S() { return st.S; }, get W() { return st.W; }, get V() { return st.V; } });
+
 // ---------------------------------------------------------------- modes and the address
 function setMode(m) {
-  if (st.mode === m) return; if (st.mode === 'study' && m !== 'study') study.stop(); st.mode = m; document.body.dataset.mode = m;
+  if (st.mode === m) return; if (st.mode === 'study' && m !== 'study') study.stop(); if (st.mode === 'explore') explore.leave();
+  st.mode = m; document.body.dataset.mode = m;
   for (const a of document.querySelectorAll('#modes a')) a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false');
   st.sel = null;
-  if (m === 'explore') { tools.step(null, null, {}); plotter.close(); scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } }); renderExplore(); }
+  if (m === 'explore' || m === 'test' || m === 'review') { tools.step(null, null, {}); plotter.close(); applyWind(null); }
+  if (m === 'explore') scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } });
 }
 function renderWords(key) {
   tools.step(null, null, {});
@@ -250,20 +276,28 @@ function renderWords(key) {
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h === 'explore') { setMode('explore'); focusQuiet($('#panel-body h2')); return; }
+  if (h === 'explore' || h.startsWith('explore/')) {
+    const sub = h.split('/')[1] || null; setMode('explore');
+    if (sub && ['route', 'where', 'vor'].includes(sub)) explore.open(sub);
+    else { explore.leave(); scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } }); renderExplore(); focusQuiet($('#panel-body h2')); }
+    return;
+  }
+  if (h === 'test' || h === 'test/results') { setMode('test'); if (h === 'test') test.show(); else test.results(); return; }
+  if (h === 'review') { setMode('review'); review.show(); return; }
   if (h === 'words' || h.startsWith('words/')) { setMode('study'); study.home({ quiet: true }); renderWords(h.split('/')[1]); return; }
   setMode('study');
-  const n = h.startsWith('study/') ? h.split('/')[1] : null;
-  if (n && PARTS.some((p) => p.id === n && !p.soon)) study.open(n); else study.home();
+  const [, n, k] = h.startsWith('study/') ? h.split('/') : [];
+  if (n && PARTS.some((p) => p.id === n && !p.soon)) { const i = stepIndex(n, k); study.open(n, i != null ? { step: i } : {}); } else study.home();
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('keydown', (e) => {
-  if (st.mode !== 'study' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  if (!['study', 'test', 'review'].includes(st.mode) || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t.closest?.('input,textarea,select,[contenteditable],.plotter,.e6b,#cockpit,.navlog')) return;
-  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
+  // Enter on a focused choice of the Test or the Review checks it (a choice takes the focus when picked by its key)
+  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]') && !(st.mode !== 'study' && t.closest('[data-choice]'))) return;
   if (e.key !== 'Enter' && t.closest?.('#chart')) return;
-  if (study.key(e)) e.preventDefault();
+  if ((st.mode === 'test' ? test.key(e) : st.mode === 'review' ? review.key(e) : study.key(e))) e.preventDefault();
 });
 
 // ---------------------------------------------------------------- the 3D view
@@ -287,13 +321,19 @@ async function start3d() {
   } catch (e) {
     document.body.classList.add('no3d'); window.__nav.no3d = String((e && e.message) || e); window.__nav.ready = true;
     console.warn('3D view unavailable:', e);
+    // a still picture of the region where the 3D view was, and Retry 3D (reloads only if this browser can now draw it)
+    const fig = $('#still'), img = fig?.querySelector('img');
+    if (fig && !matchMedia('(max-width:899px)').matches) { img.src = img.dataset.src; fig.hidden = false; document.body.classList.add('has-still'); }
+    const canWebGL = () => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
+    $('#retry3d')?.addEventListener('click', () => { if (canWebGL()) location.reload(); else $('#retry3d-say').textContent = 'This browser still can’t draw the 3D view.'; });
   }
 }
 window.__nav = {
   ready: false, no3d: null, chart, plotter, store, st, study, pick, scene, PARTS, MEF, VARIATION, LEGS, featureOf: (id) => FEATS.get(id) || null,
+  test, review, explore, BANK, stepHref, stepIndex,
   e6b, ladder, navlog, tools, TRIP, get compass() { return cp; }, get wind() { return st.V; },
   get S() { return st.S; }, get W() { return st.W; }, get mode() { return st.mode; },
-  state: () => ({ mode: st.mode, sel: st.sel, drape: st.drape, plotter: plotter.state, study: study.state(), world: st.S ? st.S.state() : null, chartFeature: chart.featureId,
+  state: () => ({ mode: st.mode, sel: st.sel, drape: st.drape, plotter: plotter.state, study: study.state(), test: test.state(), review: review.state(), explore: explore.state(), world: st.S ? st.S.state() : null, chartFeature: chart.featureId,
     ladder: ladder.state, e6b: e6b.state(), wind: st.V ? st.V.state() : null, compass: cp ? cp.state() : null, navlog: { open: navlog.isOpen } }),
 };
 document.body.dataset.mode = 'study';

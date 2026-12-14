@@ -113,7 +113,7 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
     ctx.lockPick(true); document.body.classList.add('where-on');
     ctx.chart.setPlane(null); ctx.chart.setMark(null); ctx.chart.highlightFeature(null);
     if (!S || !W) return;
-    S.setPlane(null, { animate: false }); W.clear(); W.showLandmarkTags(false);
+    S.setPlane(null, { animate: false }); W.clear(); W.showLandmarkTags(false); S.setDaySky?.(true);
     // out the windshield: the camera at the airplane, looking ahead along the heading a little below the horizon
     // (the heights are stretched, so a point on the ground 7 NM ahead would look far too steeply down)
     const D = 12, EL = 11, hd = d.hdgG * D2R, ah = [d.x + Math.sin(hd) * D, d.y + Math.cos(hd) * D];
@@ -125,7 +125,7 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
   }
   function reveal() {
     const d = st.drop, g = st.guess, S = ctx.S;
-    document.body.classList.remove('where-on'); ctx.lockPick(false);
+    document.body.classList.remove('where-on'); ctx.lockPick(false); S?.setDaySky?.(false);
     ctx.chart.setMark([{ x: d.x, y: d.y, text: 'You were here', tone: 'good' }, { x: g[0], y: g[1], text: `Your guess · ${st.result.nm.toFixed(1)} NM off`, tone: 'warn' }]);
     gLine.setAttribute('d', `M${g[0].toFixed(3)},${(-g[1]).toFixed(3)}L${d.x.toFixed(3)},${(-d.y).toFixed(3)}`); gLine.style.display = '';
     const x0 = Math.min(d.x, g[0]) - 4, x1 = Math.max(d.x, g[0]) + 4, y0 = Math.min(d.y, g[1]) - 4, y1 = Math.max(d.y, g[1]) + 4;
@@ -138,7 +138,7 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
     if (!st.drop || st.result) return;
     const nm = Math.hypot(p[0] - st.drop.x, p[1] - st.drop.y);
     st.guess = p; st.result = { nm, score: scoreOf(nm) };
-    saved.n++; saved.list.push({ nm: Math.round(nm * 10) / 10, hints: st.hints, haze: !!haze, vor });
+    saved.n++; saved.list.push({ nm: Math.round(nm * 10) / 10, hints: st.hints, haze: !!haze, vor }); if (saved.list.length > 50) saved.list.splice(0, saved.list.length - 50);
     if (saved.n >= drops) saved.done = true;
     if (nm > 3) api.miss(vor ? 'where-vor' : haze ? 'where-haze' : 'where');
     delete saved.cur; api.save();
@@ -168,18 +168,19 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
   function html() {
     if (!ctx.S) return '<p class="say">This one needs the 3D view, and it could not start on this device. Try another browser, or skip it for now.</p>';
     const done = saved.n, d = st.drop, r = st.result, hs = d ? hintsFor(d, visNm) : [];
-    const list = saved.list.length ? `<p class="muted">Your drops: ${saved.list.map((q) => `${q.nm.toFixed(1)} NM`).join(' · ')}${saved.done ? ' · done' : ''}</p>` : '';
+    const endless = !Number.isFinite(drops), shown = endless ? saved.list.slice(-8) : saved.list;   // Explore's endless game: the last 8
+    const list = saved.list.length ? `<p class="muted">${endless ? 'Your last drops' : 'Your drops'}: ${shown.map((q) => `${q.nm.toFixed(1)} NM`).join(' · ')}${saved.done ? ' · done' : ''}</p>` : '';
     if (r) return `<div class="qresult ${r.nm <= 3 ? 'is-right' : 'is-wrong'}" tabindex="-1"><p class="verdict ${r.nm <= 3 ? 'ok' : 'no'}">${r.score}: ${r.nm.toFixed(1)} NM off.</p>
         <p>${r.nm <= 1.5 ? 'You matched the land to the chart.' : r.nm <= 3 ? 'Close: within a few miles is a good start; the next checkpoint would pin it down.' : 'Look at what was around you on the chart: the shapes you could see from the windshield are there.'}${st.hints ? ` (With ${st.hints} hint${st.hints > 1 ? 's' : ''}.)` : ''}</p>
         ${haze && r ? '<p class="say">In haze the small things vanish first. The lake, the river and the highways still showed; the barn and the tank did not. That is why checkpoints should be big ones (PHAK 16-12).</p>' : ''}</div>
-        ${list}<p class="muted">${Math.min(done, drops)} of ${drops} drops${saved.n > drops ? ` (${saved.n} in all)` : ''}.</p>`;
+        ${list}<p class="muted">${endless ? `${done} drop${done === 1 ? '' : 's'} so far` : `${Math.min(done, drops)} of ${drops} drops${saved.n > drops ? ` (${saved.n} in all)` : ''}`}.</p>`;
     return `<p class="say">${haze ? `Visibility today is about ${haze} SM in haze. ` : ''}You are at 6,500 ft somewhere near the course line, looking ahead. <b>Tap the chart where you think you are.</b> Drag the 3D view to look around; nothing in 3D has its name on.</p>
       ${vor ? `<div class="wa-vor"><p class="say">The VOR is tuned to XYZ (112.7) and identified. Turn the knob until the needle centers with <b>FROM</b>, then draw that radial on the chart.</p><div class="wa-cdi"></div>
         <p><button type="button" data-a="radial">Draw the ${String(st.cdi?.obs ?? 360).padStart(3, '0')} radial on the chart</button></p>
         ${st.drawn ? `<p class="${st.drawn.flag === 'FROM' && Math.abs(st.drawn.dev) <= 2 ? 'say' : 'trap'}">${st.drawn.flag === 'FROM' && Math.abs(st.drawn.dev) <= 2 ? `You are on the ${String(st.drawn.obs).padStart(3, '0')} radial: somewhere on the blue line. What you see ahead says where along it.` : st.drawn.flag === 'TO' ? 'With TO, the line you drew points to the station from the other side: you are not on it. Turn the knob 180°.' : 'The needle was not centered, so that line is not where you are.'}</p>` : ''}</div>` : ''}
       <div class="clues">${hs.slice(0, st.hints).map((h, i) => `<p class="clue"><b>Hint ${i + 1}</b> ${h.say}</p>`).join('')}${st.hints < Math.min(2, hs.length) ? `<button type="button" class="ghost" data-a="hint">Show a hint <span class="muted">(${st.hints + 1} of ${Math.min(2, hs.length)})</span></button>` : ''}</div>
       <p class="muted">No mouse? Move the chart with the arrow keys so the + is where you think you are, then use “Answer at the +”.</p>
-      ${list}<p class="muted">Drop ${Math.min(done + 1, Math.max(drops, done + 1))}${done < drops ? ` of ${drops}` : ''}.</p>`;
+      ${list}<p class="muted">Drop ${endless ? done + 1 : `${Math.min(done + 1, Math.max(drops, done + 1))}${done < drops ? ` of ${drops}` : ''}`}.</p>`;
   }
   function foot() {
     if (!ctx.S) return '';
@@ -213,7 +214,7 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
       gLine.remove(); rLine.remove(); cross.remove(); st.cdi?.dispose();
       if (st.hz) { ctx.S?.scene.remove(st.hz); st.hz.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); st.hz = null; }
       document.body.classList.remove('where-on'); ctx.lockPick(false); ctx.chart.setMark(null); ctx.chart.setPlane(null);
-      ctx.W?.showLandmarkTags(true); ctx.S?.setPlane(null, { animate: false }); ctx.S?.kick?.();
+      ctx.W?.showLandmarkTags(true); ctx.S?.setPlane(null, { animate: false }); ctx.S?.setDaySky?.(false); ctx.S?.kick?.();
     },
   };
 }

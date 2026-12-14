@@ -9,9 +9,16 @@
 // Stage 3: Part 4's flight (calls, the two questions and their named mistakes, the nav log's actual times), "Where am
 // I?" by a tap on the chart and on a haze day, the VOR (predict, Fly the Needle, which airplane, Morse, GPS), Part 6's
 // diversion (named mistakes, one of your own) and the VOR fix, a reload, and reduced motion (the flight jumps, the track).
+// Stage 4: the Test of 40 (every question answered, marked, its evidence, sources and Study-step link; keys; results by
+// part and by skill; the best score; a reload in the middle), the Review (the misses come back, two right answers on two
+// visits clear one), Explore (a route by taps and presets, the wind, the numbers, Fly it in 3D, the endless "Where am I?"
+// on a clear day, in haze and with the VOR, the VOR playground), the course page's Section 9, reduced motion, the dark
+// theme, a phone at 375 px with no sideways scroll, and the still picture when there is no WebGL.
+// ONLY=desktop,part1,stage2,e6b,stage3,rm3,rm,phone,stage4,stage4rm,stage4phone,nogl runs just those blocks.
 const { open, report } = require('./guided-lib.cjs');
 const res = [], errs = [];
-const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) => !ONLY || ONLY.includes(k);
+const ok = (c, m, d) => res.push((c ? 'ok   ' : 'FAIL ') + m + (!c && d ? `  (${d})` : ''));
 const ready = (p) => p.waitForFunction(() => window.__nav && __nav.ready, null, { timeout: 240000 });
 const settled = (p) => p.waitForFunction(() => !__nav.S || !__nav.S.state().busy, null, { timeout: 120000 }).catch(() => {});
 const st = (p) => p.evaluate(() => __nav.study.state());
@@ -19,12 +26,13 @@ const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('aviation-
 const go = (p, i) => p.evaluate((i) => __nav.study.go(i), i);
 const stepOf = (p, kind, extra = '') => p.evaluate(([k, x]) => __nav.PARTS[0].steps.findIndex((s) => s.kind === k && (!x || s.mode === x || s.name === x)), [kind, extra]);
 const near = (a, b, e = 0.02) => Math.abs(a - b) <= e;
+const __nav_sel_ok = (sel) => sel == null;            // a tap that adds a route point must not also open the symbol's card
 const angd = (a, b) => { const d = Math.abs((((a - b) % 360) + 360) % 360); return Math.min(d, 360 - d); };
 // write an answer in the measure step and press Check
 const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p.fill('#m-nm', String(nm)); await p.click('[data-act=check]'); await p.waitForTimeout(150); return st(p); };
 
 (async () => {
-  { // ------------------------------------------------------------ desktop
+  if (want('desktop')) { // ------------------------------------------------------------ desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study/1' });
     await ready(p);
     ok(!(await p.evaluate(() => __nav.no3d)), '3D view built');
@@ -105,7 +113,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ Part 1 start to finish, then a reload
+  if (want('part1')) { // ------------------------------------------------------------ Part 1 start to finish, then a reload
     const { b, p, errs: e } = await open({ w: 1366, h: 768, url: 'navigation/#study/1' });
     await ready(p);
     const steps = await p.evaluate(() => __nav.PARTS[0].steps.map((s) => ({ kind: s.kind, mode: s.mode, name: s.name, need: s.task && s.task.need })));
@@ -153,7 +161,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
   }
 
 
-  { // ------------------------------------------------------------ Stage 2: Parts 2 and 3 start to finish, the ladder, the nav log
+  if (want('stage2')) { // ------------------------------------------------------------ Stage 2: Parts 2 and 3 start to finish, the ladder, the nav log
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study/2' });
     await ready(p);
     const fillCalc = async (ans, kind) => {
@@ -262,7 +270,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ Stage 2: the E6B, both sides, both ways
+  if (want('e6b')) { // ------------------------------------------------------------ Stage 2: the E6B, both sides, both ways
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#explore' });
     await ready(p);
     await p.click('#e6b-btn'); await p.waitForTimeout(200);
@@ -295,7 +303,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ Stage 3: Parts 4 to 6
+  if (want('stage3')) { // ------------------------------------------------------------ Stage 3: Parts 4 to 6
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study/4' });
     await ready(p);
     const act = (f, a) => p.evaluate(([f, a]) => { const A = __nav.study.act; return A && (typeof A[f] === 'function' ? A[f](...(a || [])) : A[f]); }, [f, a || []]);
@@ -389,7 +397,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     let x = await ast(); const rad = Math.round(x.radialHere ?? 0) % 360 || 360;
     ok(x.drop && x.radialHere != null && await p.isVisible('.wa-cdi'), `VOR fix: a drop on the ${rad} radial, the VOR instrument shown`);
     await act('setObs', [rad]); await p.click('[data-a=radial]'); await p.waitForTimeout(200);
-    x = await ast(); ok(x.drawn && x.drawn.flag === 'FROM' && Math.abs(x.drawn.dev) <= 2 && await p.evaluate(() => getComputedStyle(document.querySelector('.wa-radial')).display !== 'none'), `VOR fix: the ${rad} radial (FROM, centered) is drawn on the chart`);
+    x = await ast(); ok(x.drawn && x.drawn.flag === 'FROM' && Math.abs(x.drawn.dev) <= 2 && await p.evaluate(() => [...document.querySelectorAll('.wa-radial')].some((l) => getComputedStyle(l).display !== 'none')), `VOR fix: the ${rad} radial (FROM, centered) is drawn on the chart`);
     await act('answer', [[x.drop.x, x.drop.y]]); x = await ast(); ok(x.result && x.result.nm < 0.1, 'VOR fix: the answer on the radial is spot on');
     // ---- reload: the saved progress comes back
     await p.reload(); await ready(p); await part('4'); await go(p, await idx('4', "s.act === 'flight'")); await p.waitForTimeout(500);
@@ -398,7 +406,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ Stage 3: reduced motion (the flight jumps; the track flies at once)
+  if (want('rm3')) { // ------------------------------------------------------------ Stage 3: reduced motion (the flight jumps; the track flies at once)
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/#study/4', reduced: true });
     await ready(p);
     const ast = () => p.evaluate(() => __nav.study.act && __nav.study.act.state());
@@ -417,7 +425,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ reduced motion
+  if (want('rm')) { // ------------------------------------------------------------ reduced motion
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/#study/1', reduced: true });
     await ready(p);
     const wi = await p.evaluate(() => __nav.PARTS[0].steps.findIndex((s) => s.kind === 'worked')); await go(p, wi);
@@ -432,7 +440,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ phone
+  if (want('phone')) { // ------------------------------------------------------------ phone
     const { b, p, errs: e } = await open({ w: 390, h: 844, url: 'navigation/#study/1', touch: true });
     await ready(p);
     ok(await p.evaluate(() => document.body.classList.contains('sheet-open')), 'phone: the lesson sheet starts open');
@@ -460,11 +468,188 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
-  { // ------------------------------------------------------------ no WebGL
+  if (want('stage4')) { // ------------------------------------------------------------ Stage 4: the Test, the Review, Explore, the course page
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#test' });
+    await ready(p); await settled(p);
+    const ts = () => p.evaluate(() => __nav.test.state());
+    ok(/Check yourself/.test(await p.textContent('#panel h2')) && /40 questions/.test(await p.textContent('#panel')) && await p.evaluate(() => document.querySelector('#modes a[href="#test"]')?.getAttribute('aria-current') === 'page'), 'Test: the start card, 40 questions, Test marked in the top bar');
+    await p.click('[data-act=start]'); await p.waitForTimeout(300);
+    let s = await ts();
+    ok(s.started && s.total === 40 && s.order.some((id, i) => id !== `NV-${String(i + 1).padStart(2, '0')}`), `Test: started, 40 questions in a shuffled order (${s.order.slice(0, 4).join(', ')}…)`);
+    const BANK = await p.evaluate(() => __nav.BANK.map((q) => ({ id: q.id, part: q.part, step: q.step, acs: q.acs, fig: q.fig ? { url: q.fig.url, page: q.fig.page } : null, feature: q.ev && q.ev.feature || null, skill: q.skill, n: q.choices.length })));
+    const byId = new Map(BANK.map((q) => [q.id, q]));
+    const wrongIds = new Set(), slow = [], bad = [], shuffledChoices = [];
+    for (let i = 0; i < 40; i++) {
+      s = await ts(); const q = byId.get(s.id), wrong = i % 4 === 1;       // 10 wrong, 30 right
+      if (s.choices.some((c, k) => c !== k)) shuffledChoices.push(s.id);
+      const pickI = wrong ? (s.answer + 1) % 3 : s.answer; if (wrong) wrongIds.add(s.id);
+      const pre = await p.evaluate(() => ({ fig: document.querySelector('#panel .figure a')?.getAttribute('href') || null, chip: [...document.querySelectorAll('#panel .chip')].map((c) => c.textContent).join('|'), res: !!document.querySelector('.qresult'), btn: document.querySelectorAll('.choices-q button').length }));
+      if (q.fig ? pre.fig !== q.fig.url || !/FAA figure/.test(pre.chip) : pre.fig || !/Aviationary chart/.test(pre.chip)) bad.push(`${s.id} figure box/chip`);
+      if (pre.res || pre.btn !== 3) bad.push(`${s.id} before the answer: ${JSON.stringify(pre)}`);
+      if (i === 2 || i === 3) { const k = s.choices.indexOf(pickI); await p.keyboard.press(String(k + 1)); await p.keyboard.press('Enter'); }   // by keys: 1 to 3, then Enter
+      else {   // Check pressed in the page, timed in the page: from the press to the second frame drawn after it (the result painted)
+        await p.click(`.choices-q [data-choice="${pickI}"]`);
+        const dt = await p.evaluate(() => new Promise((res) => { const t0 = performance.now(); document.querySelector('[data-act=check]').click(); const ok = !!document.querySelector('.qresult'); requestAnimationFrame(() => requestAnimationFrame(() => res(ok ? performance.now() - t0 : 1e9))); }));
+        if (dt > 1000) slow.push(`${s.id} ${Math.round(dt)} ms`); }
+      const r = await p.evaluate(() => { const q = document.querySelector('.qresult'); return q && { verdict: q.querySelector('.verdict')?.textContent, ev: q.querySelector('.ev')?.textContent.length || 0, src: [...q.querySelectorAll('.src a')].map((a) => a.href), acs: q.querySelector('.acs')?.textContent, link: q.querySelector('.study-link')?.getAttribute('href'), answer: !!q.querySelector('.theanswer'), sel: __nav.chart.featureId, w: __nav.W && __nav.W.highlighted }; });
+      const sv = await ts();
+      if (!r) { bad.push(`${s.id}: no result`); await p.evaluate(() => __nav.test.next()); continue; }
+      const m = /#study\/(\d)\/([a-z0-9-]+)$/.exec(r.link || ''), si = m ? await p.evaluate(([a, b]) => __nav.stepIndex(a, b), [m[1], m[2]]) : null;
+      const stepName = m ? await p.evaluate(([a, i]) => __nav.PARTS.find((P) => P.id === a).steps[i]?.name, [m[1], si]) : null;
+      if ((sv.answers[s.id] === s.answer) === wrong) bad.push(`${s.id}: marked wrong`);
+      if (wrong ? !/Not quite/.test(r.verdict) || !r.answer : !/^Right/.test(r.verdict)) bad.push(`${s.id}: verdict "${r.verdict}"`);
+      if (r.ev < 20 || !r.src.length || r.src.some((u) => !/^https:\/\/|\/(airspace|airports|performance)\//.test(u)) || !(r.acs || '').includes(q.acs)) bad.push(`${s.id}: evidence/sources/ACS`);
+      if (!m || +m[1] !== q.part || stepName !== q.step) bad.push(`${s.id}: step link ${r.link} -> ${stepName}`);
+      if (q.feature && (r.sel !== q.feature || r.w !== q.feature)) bad.push(`${s.id}: evidence ${q.feature} not lit (chart ${r.sel}, 3D ${r.w})`);
+      if (i === 19) {                                                  // a reload half way: the place and the answers come back
+        await p.reload(); await ready(p); await p.waitForTimeout(300);
+        const s2 = await ts(); ok(s2.at === 19 && s2.answered === 20 && !!(await p.$('.qresult')), `Test: a reload half way comes back to question 20, answered and marked (${s2.answered} answered)`);
+      }
+      await p.click('[data-act=next]'); await p.waitForTimeout(40);
+    }
+    ok(!bad.length, 'Test: all 40 questions shown with their figure box or chart chip, marked right or wrong, with evidence, sources, ACS code and a link to the exact Study step; the evidence lights up on the chart and in 3D', bad.slice(0, 6).join('; '));
+    ok(!slow.length, 'Test: from Check to the explanation painted, under 1 s on every question (software graphics)', slow.join(', '));
+    ok(shuffledChoices.length >= 20, `Test: the choices are shuffled too (${shuffledChoices.length} of 40 not in the written order)`);
+    await p.waitForFunction(() => location.hash === '#test/results', null, { timeout: 5000 }).catch(() => {});
+    s = await ts(); const sv = await saved(p);
+    ok(/30 of 40 right/.test(await p.textContent('#panel h2')) && s.done && s.score === 30 && sv.testBest === 30 && sv.test.done, `Test results: 30 of 40, best 30 saved (${sv.testBest})`);
+    const parts = await p.$$eval('table.byskill tbody tr', (rows) => rows.map((r) => r.textContent.replace(/\s+/g, ' ').trim()));
+    const want4 = [1, 2, 3, 4, 5, 6].map((n) => { const all = BANK.filter((q) => q.part === n); return `${all.length - all.filter((q) => wrongIds.has(q.id)).length} of ${all.length}`; });
+    ok(parts.length === 6 && parts.every((t, i) => t.includes(want4[i])), `Test results: the score by part (${want4.join(', ')})`);
+    const skills = [...new Set(BANK.filter((q) => wrongIds.has(q.id)).map((q) => q.skill))];
+    const missed = await p.$$eval('ul.missed li', (li) => li.map((x) => ({ k: x.querySelector('b').textContent, links: [...x.querySelectorAll('.study-link')].map((a) => a.getAttribute('href')) })));
+    ok(missed.length === skills.length && missed.every((m) => skills.includes(m.k) && m.links.length >= 1), `Test results: what was missed, by skill (${missed.length} skills), each with its Study step`);
+    await p.click('[data-act=review]'); await p.waitForTimeout(200);
+    ok(await p.$$eval('ol.review li', (l) => l.length) === 40 && await p.$$eval('ol.review li.no', (l) => l.length) === 10, 'Test results: "Review answers" lists all 40, the 10 missed marked');
+    const showId = await p.evaluate(() => { const b = document.querySelector('ol.review [data-show]'); const id = b.dataset.show; b.click(); return id; }); await p.waitForTimeout(300);
+    const shown = byId.get(showId); ok(!shown.feature || await p.evaluate((f) => __nav.chart.featureId === f, shown.feature), `Test results: "Show it in 3D and on the chart" (${showId})`);
+    // a missed question's Study link opens that exact step
+    const link = missed[0].links[0]; await p.click(`ul.missed a[href="${link}"]`); await p.waitForTimeout(500);
+    const [, lp, ls] = /#study\/(\d)\/(.+)$/.exec(link); const st0 = await st(p);
+    ok(st0.part === lp && st0.step === await p.evaluate(([a, b]) => __nav.stepIndex(a, b), [lp, ls]), `the "Review this step" link opens Part ${lp}, step ${st0.step + 1} (${st0.name})`);
+    // ---- the Review: the 10 misses come back; right on two visits clears them
+    await p.evaluate(() => { location.hash = 'review'; }); await p.waitForTimeout(400);
+    let rv = await p.evaluate(() => __nav.review.state());
+    ok(rv.due.length === 10 && rv.due.every((k) => wrongIds.has(k.slice(2))), `Review: the 10 missed questions are due (${rv.due.length})`);
+    const firstKey = rv.cur && rv.cur.key;
+    for (let k = 0; k < 10; k++) { rv = await p.evaluate(() => __nav.review.state()); const a = rv.cur.answer, w = k === 0;
+      await p.click(`.choices-q [data-choice="${w ? (a + 1) % 3 : a}"]`); await p.click('[data-act=rcheck]'); await p.waitForTimeout(60);
+      if (k === 0) ok(/Not quite/.test(await p.textContent('.qresult .verdict')) && /next visit/.test(await p.textContent('.qresult')), 'Review: a wrong answer says it comes back next visit');
+      await p.click('[data-act=rnext]'); await p.waitForTimeout(60); }
+    rv = await p.evaluate(() => __nav.review.state());
+    ok(rv.due.length === 0 && /Done for this visit/.test(await p.textContent('#panel h2')) && Object.values(rv.items).filter((x) => x.box === 1).length === 9 && rv.items[firstKey].box === 0, 'Review: after one visit, 9 moved up a box and the one answered wrong stays in the first box; nothing more is due in this visit');
+    await p.evaluate(() => sessionStorage.clear()); await p.reload(); await ready(p); await p.waitForTimeout(300);   // a new visit
+    rv = await p.evaluate(() => __nav.review.state());
+    ok(rv.due.length === 10, `Review: on the next visit all 10 are due again (${rv.due.length})`);
+    for (let k = 0; k < 10; k++) { await p.evaluate(() => __nav.review.answer(__nav.review.state().cur.answer)); await p.evaluate(() => __nav.review.next()); }
+    rv = await p.evaluate(() => __nav.review.state());
+    ok(rv.cleared === 9 && Object.keys(rv.items).length === 1, `Review: right on two visits clears them (${rv.cleared} cleared, 1 still to come)`);
+    // Study's named mistakes feed it: a mistake kind brings back the Test question on that idea
+    await p.evaluate(() => { const d = __nav.store.data; (d.study['3'] ||= {}).missed = { 'tas-gs': 1 }; __nav.store.save(); location.hash = 'study'; }); await p.waitForTimeout(200);
+    await p.evaluate(() => { location.hash = 'review'; }); await p.waitForTimeout(300);
+    rv = await p.evaluate(() => __nav.review.state()); ok(rv.items['q:NV-17'] && rv.due.includes('q:NV-17'), 'Review: a Study mistake (TAS used for the time) brings back the Test question on that idea (NV-17)');
+    // ---- Explore: plan a route
+    await p.evaluate(() => { location.hash = 'explore/route'; }); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => document.querySelector('#modes a[href="#explore"]')?.getAttribute('aria-current') === 'page' && /Fictional/i.test(document.querySelector('#panel .count.fict').textContent)), 'Explore: marked in the top bar, "Fictional · not for navigation" on the card');
+    const tap = async (x, y) => { const q = await p.evaluate(([x, y]) => { const r = __nav.chart.el.getBoundingClientRect(), px = __nav.chart.toPx(x, y); return { x: r.left + px[0], y: r.top + px[1] }; }, [x, y]); await p.mouse.click(q.x, q.y); await p.waitForTimeout(200); };
+    const A = await p.evaluate(() => ['apt:KXYZ', 'apt:KXYN', 'apt:KXYW'].map((id) => { const f = __nav.featureOf(id); return [f.x, f.y]; }));
+    if (await p.$('[data-x=clear]')) await p.click('[data-x=clear]');
+    await tap(A[0][0] + 0.5, A[0][1] - 0.4); await tap(A[1][0] - 0.6, A[1][1] + 0.3); await tap(A[2][0] + 0.4, A[2][1] + 0.5);
+    let x = await p.evaluate(() => __nav.explore.state());
+    ok(x.route.pts.map((q) => q.id).join() === 'apt:KXYZ,apt:KXYN,apt:KXYW' && x.legs.length === 2 && await p.$$eval('table.xlegs tbody', (t) => t.length) === 2 && __nav_sel_ok(await p.evaluate(() => __nav.st.sel)), `Explore: three taps near airports snap to them and make two legs (${x.route.pts.map((q) => q.name).join(' → ')})`);
+    const l1 = x.legs[0]; ok(l1.th === (l1.tc + l1.wca + 360) % 360 && l1.mh === (l1.th + 10) % 360 && l1.mc === (l1.tc + 10) % 360, `Explore: each leg adds up on paper (TC ${l1.tc} ${l1.wca > 0 ? '+' : ''}${l1.wca} = TH ${l1.th}, +10 = MH ${l1.mh})`);
+    await p.click('[data-x=undo]'); x = await p.evaluate(() => __nav.explore.state()); ok(x.route.pts.length === 2, 'Explore: Undo takes the last point away');
+    await p.click('[data-preset=practice]'); await p.waitForTimeout(200);
+    x = await p.evaluate(() => __nav.explore.state()); const L0 = x.legs[0];
+    ok(L0.tc === 276 && L0.mc === 286 && L0.wca === 11 && L0.th === 287 && L0.mh === 297 && Math.round(L0.gs) === 90 && Math.abs(L0.min - 18) < 0.2 && Math.abs(L0.gal - 2.67) < 0.05, `Explore: the practice leg, wind 320/30: 276°T, 286°M, 11 R, 287°T, 297°M, ${Math.round(L0.gs)} kt, ${L0.min.toFixed(1)} min, ${L0.gal.toFixed(1)} gal`);
+    await p.fill('#x-wdir', '140'); await p.dispatchEvent('#x-wdir', 'change'); await p.waitForTimeout(150);
+    x = await p.evaluate(() => __nav.explore.state()); ok(x.legs[0].wca < 0 && x.legs[0].gs > 114, `Explore: the wind from behind and the other side (140/30): WCA ${x.legs[0].wca}, GS ${Math.round(x.legs[0].gs)} kt`);
+    await p.fill('#x-wdir', '320'); await p.dispatchEvent('#x-wdir', 'change'); await p.fill('#x-alt', '5500'); await p.dispatchEvent('#x-alt', 'change'); await p.waitForTimeout(150);
+    ok(/cruising altitude rule/.test(await p.textContent('#panel')), 'Explore: 5,500 ft westbound is flagged by the cruising altitude rule (14 CFR 91.159)');
+    await p.fill('#x-alt', '6500'); await p.dispatchEvent('#x-alt', 'change'); await p.waitForTimeout(150);
+    await p.click('[data-x=fly]'); await p.waitForTimeout(800);
+    x = await p.evaluate(() => __nav.explore.state());
+    ok(x.flying && x.flyLeg === 0 && await p.evaluate(() => __nav.wind.state().see === true || document.querySelector('#wind-btn').getAttribute('aria-pressed') === 'true'), 'Explore: Fly it in 3D flies leg 1 with See the wind on');
+    await p.waitForFunction(() => !__nav.explore.state().flying, null, { timeout: 120000 }).catch(() => {});
+    ok(/Done: 1 leg, 27\.1 NM/.test(await p.textContent('#panel')), 'Explore: the flight ends at Cedar Flats ("Done: 1 leg, 27.1 NM")');
+    // ---- Explore: "Where am I?" with no end
+    await p.evaluate(() => { location.hash = 'explore/where'; }); await p.waitForTimeout(1000); await settled(p);
+    x = await p.evaluate(() => __nav.explore.state());
+    ok(x.where && x.where.drop && await p.evaluate(() => __nav.S.daySky === true && document.body.classList.contains('where-on')), 'Where am I? (Explore): a drop, out the windshield under a daytime sky, no names in 3D');
+    let n0 = x.where.n;
+    for (let k = 0; k < 4; k++) { const d = (await p.evaluate(() => __nav.explore.state())).where.drop; await tap(d.x + 0.4, d.y - 0.3); await p.waitForTimeout(150);
+      if (k === 0) { const w = (await p.evaluate(() => __nav.explore.state())).where; ok(w.result && w.result.nm < 1 && await p.evaluate(() => __nav.S.daySky === false), `Where am I? (Explore): a tap on the chart answers (${w.result.nm.toFixed(2)} NM off), then the view goes back to the studio`); }
+      await p.click('[data-a=next]'); await p.waitForTimeout(400); }
+    x = await p.evaluate(() => __nav.explore.state());
+    ok(x.where.n === n0 + 4 && !x.where.done && /Your last drops/.test(await p.textContent('#panel')) && new RegExp(`Drop ${n0 + 5}\\b`).test(await p.textContent('#panel')), `Where am I? (Explore): it does not end (${x.where.n} drops so far, now drop ${n0 + 5})`, `${x.where.n} ${x.where.done} ${(await p.textContent('#panel')).slice(0, 300)}`);
+    await p.click('[data-wk=haze]'); await p.waitForTimeout(600); x = await p.evaluate(() => __nav.explore.state());
+    ok(x.where.haze && await p.evaluate(() => __nav.store.data.practice.whereKind === 'haze'), 'Where am I? (Explore): a haze day');
+    await p.click('[data-wk=vor]'); await p.waitForTimeout(600);
+    x = await p.evaluate(() => __nav.explore.state()); const rr = Math.round(x.where.radialHere) % 360 || 360;
+    await p.evaluate((o) => __nav.explore.whereAct().setObs(o), rr); await p.click('[data-a=radial]'); await p.waitForTimeout(200);
+    x = await p.evaluate(() => __nav.explore.state()); ok(x.where.drawn && x.where.drawn.flag === 'FROM', `Where am I? (Explore) with the VOR: the ${rr} radial drawn`);
+    // ---- Explore: the VOR playground
+    await p.evaluate(() => { location.hash = 'explore/vor'; }); await p.waitForTimeout(800);
+    await tap(-15, 9); x = await p.evaluate(() => __nav.explore.state());
+    ok(Math.abs(x.vor.x + 15) < 0.2 && Math.abs(x.vor.y - 9) < 0.2 && await p.evaluate(() => [...document.querySelectorAll('.wa-radial')].some((l) => getComputedStyle(l).display !== 'none')), `VOR playground: a tap puts the airplane there; its radial is drawn (${Math.round(x.vor.radial)})`);
+    await p.click('[data-x=from]'); await p.waitForTimeout(200); x = await p.evaluate(() => __nav.explore.state());
+    ok(x.vor.flag === 'FROM' && Math.abs(x.vor.dev) < 1 && x.vor.obs === (Math.round(x.vor.radial) % 360 || 360), `VOR playground: "Center it with FROM" sets the radial (${x.vor.obs}) and centers the needle`);
+    const v0 = x.vor; await p.click('[data-h="30"]'); await p.click('[data-h="30"]'); await p.waitForTimeout(150); x = await p.evaluate(() => __nav.explore.state());
+    ok(x.vor.hdg === ((v0.hdg + 59) % 360) + 1 && x.vor.dev === v0.dev && x.vor.flag === v0.flag, 'VOR playground: turning the heading does not move the needle or the flag', JSON.stringify([v0, x.vor]));
+    await p.evaluate(() => __nav.explore.setHdg((__nav.explore.state().vor.obs + 180) % 360 || 360)); await p.waitForTimeout(150);
+    ok(/reverse sensing/.test(await p.textContent('#panel')), 'VOR playground: flying opposite the course set, it explains reverse sensing');
+    await p.click('[data-x=to]'); await p.waitForTimeout(200); x = await p.evaluate(() => __nav.explore.state());
+    ok(x.vor.flag === 'TO' && Math.abs(x.vor.dev) < 1, `VOR playground: "Center it with TO" (${x.vor.obs}, TO)`);
+    // ---- the dark theme, and the course page
+    await p.emulateMedia({ colorScheme: 'dark' }); await p.evaluate(() => { location.hash = 'test'; }); await p.waitForTimeout(300);
+    const lum = await p.evaluate(() => { const L = (c) => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }; return { bg: L(getComputedStyle(document.body).backgroundColor), fg: L(getComputedStyle(document.querySelector('#panel h2')).color) }; });
+    ok(lum.bg < 0.12 && lum.fg > 0.7, `dark theme: dark page, light text (${lum.bg.toFixed(2)} / ${lum.fg.toFixed(2)})`);
+    await p.goto('http://site.test/#/course/9'); await p.waitForTimeout(600);
+    const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('#nv-status')?.textContent, real: /What’s real and what’s made up/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
+    ok(cp.s === 'navigation/#study' && cp.t === 'navigation/#test' && cp.x === 'navigation/#explore' && cp.real && !cp.later, 'course page: Section 9 is open, with Study, Test and Explore and "What’s real and what’s made up"');
+    ok(/best Test: 30 of 40/.test(cp.st), `course page: it shows the saved best Test (${cp.st})`);
+    await p.goto('http://site.test/#/'); await p.waitForTimeout(800);
+    ok(/Best test 30 of 40/.test(await p.evaluate(() => [...document.querySelectorAll('li')].find((l) => /Charts and navigation/.test(l.textContent))?.textContent || '')), 'home: the Section 9 card shows "Best test 30 of 40"');
+    await b.close(); errs.push(...e);
+  }
+
+  if (want('stage4rm')) { // ------------------------------------------------------------ Stage 4: reduced motion
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/#explore/route', reduced: true });
+    await ready(p);
+    await p.click('[data-preset=three]'); await p.waitForTimeout(200);
+    await p.click('[data-x=fly]'); await p.waitForFunction(() => !__nav.explore.state().flying, null, { timeout: 20000 }).catch(() => {});
+    ok(/Done: 3 legs/.test(await p.textContent('#panel')), 'reduced motion: Fly it in 3D jumps through the three legs at once');
+    await p.evaluate(() => { location.hash = 'test'; }); await p.waitForTimeout(200); await p.click('[data-act=start]'); await p.waitForTimeout(200);
+    const t0 = Date.now(); await p.evaluate(() => __nav.test.answer(__nav.test.state().answer)); await p.waitForSelector('.qresult'); const dt = Date.now() - t0;
+    ok(dt < 1000 && await p.evaluate(() => !__nav.S || !__nav.S.state().busy), `reduced motion: the answer shows at once and the views jump, no animation (${dt} ms)`);
+    await b.close(); errs.push(...e);
+  }
+
+  if (want('stage4phone')) { // ------------------------------------------------------------ Stage 4: a phone, 375 px
+    const { b, p, errs: e } = await open({ w: 375, h: 667, url: 'navigation/#test', touch: true });
+    await ready(p);
+    const sx = () => p.evaluate(() => document.scrollingElement.scrollWidth - innerWidth);
+    if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
+    await p.tap('[data-act=start]'); await p.waitForTimeout(300);
+    const s = await p.evaluate(() => __nav.test.state()); await p.tap(`.choices-q [data-choice="${s.answer}"]`); await p.tap('[data-act=check]'); await p.waitForTimeout(300);
+    ok(await p.isVisible('.qresult') && await sx() <= 0, 'phone 375: a Test question answered, no sideways scroll');
+    await p.evaluate(() => { location.hash = 'explore/route'; }); await p.waitForTimeout(500);
+    if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
+    await p.tap('[data-preset=three]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => { const t = document.querySelector('table.xlegs'), w = document.querySelector('.tscroll'); return t.scrollWidth <= w.clientWidth + 1; }) && await sx() <= 0, 'phone 375: the legs table fits without sideways scroll');
+    await p.evaluate(() => { location.hash = 'explore/vor'; }); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => { const r = document.querySelector('.wa-cdi svg, .wa-cdi canvas')?.getBoundingClientRect(); return r && r.right <= innerWidth + 1; }) && await sx() <= 0, 'phone 375: the VOR playground instrument fits');
+    await p.evaluate(() => { location.hash = 'review'; }); await p.waitForTimeout(400);
+    ok(await sx() <= 0, 'phone 375: the Review fits');
+    await b.close(); errs.push(...e);
+  }
+
+  if (want('nogl')) { // ------------------------------------------------------------ no WebGL
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/navigation/#study/1'); await p.reload(); await ready(p);
-    ok(await p.evaluate(() => document.body.classList.contains('no3d') && getComputedStyle(document.querySelector('#nodata')).display !== 'none'), 'no WebGL: the page says so and keeps the chart and the lesson');
+    ok(await p.evaluate(() => document.body.classList.contains('no3d') && !document.querySelector('#still').hidden && document.querySelector('#still img').naturalWidth > 0 && /can’t draw the 3D view/.test(document.querySelector('#still').textContent)), 'no WebGL: a still picture of the region where the 3D was, saying why, with Retry 3D; the chart and the lesson stay');
+    await p.click('#retry3d'); await p.waitForTimeout(200); ok(/still can’t/.test(await p.textContent('#retry3d-say')), 'no WebGL: Retry 3D checks first and says it still can’t (no reload loop)');
     const gi = await stepOf(p, 'measure', 'guided'); await go(p, gi); await p.waitForTimeout(200);
     await p.click('[data-act=plotter]');
     const L = await p.evaluate(() => __nav.LEGS.practice); const s = await answer(p, Math.round(L.tc), L.nm.toFixed(1));

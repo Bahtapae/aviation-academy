@@ -509,5 +509,6 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   kick();
   return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
     // Section 9 (additive): its own tags, objects and redraws on the same scene
-    addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; } };
+    addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; },
+    setDaySky: (on) => { lights.daySky(on); dirty(); }, get daySky() { return lights.dayOn; } };
 }

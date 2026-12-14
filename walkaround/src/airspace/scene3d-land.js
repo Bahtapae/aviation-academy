@@ -58,7 +58,23 @@ export function studio(renderer, scene, { shadow = 4096 } = {}) {
     for (const k of ['top', 'hor', 'glow']) bgU[k].value.copy(srgb(D[k])).lerp(vA.copy(srgb(N[k])), t);
     lerpC(scene.fog.color, D.hor, N.hor, t); lerpC(floor.material.color, D.floor, N.floor, t);
   }
-  return { key, rim, hemi, backdrop, floor, sunDir, mood };
+  // Section 9 (additive): out the windshield, a daytime sky and a light haze toward the horizon, so the land fades into
+  // the sky instead of ending at the dark studio backdrop. off puts the studio look back exactly as it was.
+  const DAY = { top: '#4d84bd', hor: '#c3d5e1', glow: '#f1e5cb', fog: '#b6c8d4', floor: '#a0a98c', near: 22, far: 105 };
+  let daySaved = null;
+  function daySky(on) {
+    if (!!on === !!daySaved) return;
+    if (on) {
+      daySaved = { bg: ['top', 'hor', 'glow'].map((k) => bgU[k].value.clone()), fog: scene.fog.color.clone(), near: scene.fog.near, far: scene.fog.far, floor: floor.material.color.clone() };
+      bgU.top.value.copy(srgb(DAY.top)); bgU.hor.value.copy(srgb(DAY.hor)); bgU.glow.value.copy(srgb(DAY.glow));
+      scene.fog.color.set(DAY.fog); scene.fog.near = DAY.near; scene.fog.far = DAY.far; floor.material.color.set(DAY.floor);
+    } else {
+      ['top', 'hor', 'glow'].forEach((k, i) => bgU[k].value.copy(daySaved.bg[i]));
+      scene.fog.color.copy(daySaved.fog); scene.fog.near = daySaved.near; scene.fog.far = daySaved.far; floor.material.color.copy(daySaved.floor);
+      daySaved = null;
+    }
+  }
+  return { key, rim, hemi, backdrop, floor, sunDir, mood, daySky, get dayOn() { return !!daySaved; } };
 }
 
 // ---------------------------------------------------------------- the terrain mesh, and its exact height anywhere

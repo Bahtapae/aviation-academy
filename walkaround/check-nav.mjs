@@ -35,10 +35,12 @@ export { PART5, NUM5 } from ${JSON.stringify(path.join(src, 'nav/part5.js'))};
 export { PART6, NUM6, DIV_PROBLEM, divCheck, genDiv, divProblem } from ${JSON.stringify(path.join(src, 'nav/part6.js'))};
 export * as F from ${JSON.stringify(path.join(src, 'nav/navfly.js'))};
 export * as V from ${JSON.stringify(path.join(src, 'nav/vormath.js'))};
+export { BANK as BANK9, SPREAD as SPREAD9 } from ${JSON.stringify(path.join(src, 'nav/bank9.js'))};
+export { routeLegs } from ${JSON.stringify(path.join(src, 'nav/explore9.js'))};
 `);
 await esbuild.build({ entryPoints: [entry], bundle: true, platform: 'node', format: 'esm', outfile: path.join(dir, 'out.mjs'), loader: { '.json': 'json' }, logLevel: 'warning' });
 const { G, N, PART1, NUM, judge, BANK, AS_PARTS, M, PART2, NUM2, ladderCheck, genHeading, PART3, HOME, tripCheck, tsdCheck, genTsd, buildNavlog, TERMS, CRUISE, TFD, AC,
-  PART4, NUM4, WORK4, checkCheck, genCheck, PART5, NUM5, PART6, NUM6, DIV_PROBLEM, divCheck, genDiv, divProblem, F, V } = await import(path.join(dir, 'out.mjs'));
+  PART4, NUM4, WORK4, checkCheck, genCheck, PART5, NUM5, PART6, NUM6, DIV_PROBLEM, divCheck, genDiv, divProblem, F, V, BANK9, SPREAD9, routeLegs } = await import(path.join(dir, 'out.mjs'));
 fs.rmSync(dir, { recursive: true, force: true });
 
 let fails = 0, passes = 0;
@@ -497,6 +499,135 @@ out.push('', '18. Parts 4 to 6: sources, units and words');
   ok(/one VOR|a radial and a landmark|radial and a landmark/i.test(strip3(txt)), 'Part 6 says honestly that with one VOR, the fix is a radial plus a landmark');
 }
 
+// ================================================================ Stage 4: the Test of 40 and Explore's route planner
+// The ACS elements the questions are tagged with, as FAA-S-ACS-6C words them (read from the ACS text; when that text is
+// in the project files it is read again here and every code and wording is checked against it).
+const ACS6C = {
+  'PA.I.C.K2e': 'Wind and Temperature Aloft Forecast (FB)',
+  'PA.I.D.K2': 'Altitude selection accounting for terrain and obstacles, glide distance of airplane, VFR cruising altitudes, and effect of wind.',
+  'PA.I.D.K3a': 'Time, climb and descent rates, course, distance, heading, true airspeed, and groundspeed',
+  'PA.I.D.K3c': 'Fuel requirements, including reserve',
+  'PA.VI.A.K1': 'Pilotage and dead reckoning.', 'PA.VI.A.K2': 'Magnetic compass errors.',
+  'PA.VI.A.K4b': 'Altitude(s)', 'PA.VI.A.K4c': 'Checkpoints',
+  'PA.VI.A.K5': 'Plotting a course, including:', 'PA.VI.A.K5a': 'Determining heading, speed, and course', 'PA.VI.A.K5b': 'Wind correction angle',
+  'PA.VI.A.K5c': 'Estimating time, speed, and distance', 'PA.VI.A.K5d': 'True airspeed and density altitude',
+  'PA.VI.A.K6': 'Power setting selection.', 'PA.VI.A.K7': 'Planned calculations versus actual results and required corrections.',
+  'PA.VI.B.K1': 'Ground-based navigation (identification, orientation, course determination, equipment, tests, regulations, interference, appropriate use of navigation data, and signal integrity).',
+  'PA.VI.B.R3': 'Limitations of the navigation system in use.',
+  'PA.VI.B.S2': 'Determine the airplane’s position using the navigation system.', 'PA.VI.B.S3': 'Intercept and track a given course, radial, or bearing.',
+  'PA.VI.C.S1': 'Select a suitable destination and route for diversion.',
+  'PA.VI.C.S2': 'Make a reasonable estimate of heading, groundspeed, arrival time, and fuel required to the “divert to” destination.',
+  'PA.VI.D.S2': 'Maintain an appropriate heading and climb as necessary.',
+};
+// Figure 35 (FAA-CT-8080-2H, page 2-32), the rows the questions use, copied from the FAA's table: [KTAS, GPH per engine]
+const FIG35 = { 'std-12000': [163, 10.9], 'isa+20-8000': [164, 11.5], 'isa-20-8000': [157, 11.5] };
+const qRows = [];
+out.push('', '19. The Test: 40 questions, their sources, their ACS codes and their numbers worked out again');
+{ const Q = BANK9, byId = new Map(Q.map((q) => [q.id, q])), num = (id) => byId.get(id).nums || {}, right = (id) => strip3(byId.get(id).choices[byId.get(id).answer][0]);
+  const PARTS9 = { 1: PART1, 2: PART2, 3: PART3, 4: PART4, 5: PART5, 6: PART6 };
+  ok(Q.length === 40 && new Set(Q.map((q) => q.id)).size === 40 && Q.every((q, i) => q.id === `NV-${String(i + 1).padStart(2, '0')}`), '40 questions, NV-01 to NV-40, each id once');
+  const per = {}; for (const q of Q) per[q.part] = (per[q.part] || 0) + 1;
+  ok(JSON.stringify(per) === JSON.stringify(SPREAD9) && Object.values(per).reduce((a, b) => a + b, 0) === 40, 'the spread by Study part is the one planned', JSON.stringify(per));
+  const figs = Q.filter((q) => q.fig);
+  ok(figs.length === 10 && Q.length - figs.length === 30, '30 on the Aviationary chart, 10 on FAA testing supplement figures', `${Q.length - figs.length} + ${figs.length}`);
+  // every question: three choices, one right, a reason for each, an ACS code that exists, FAA sources with links, evidence, a Study step
+  const SRC_OK = /^https:\/\/(www\.faa\.gov|aeronav\.faa\.gov|www\.ecfr\.gov)\/|^\.\.\/(airspace|airports|performance)\//;   // ../performance/: the 172S tables of Section 5
+  const REAL_EXAM = /appeared on|actual (knowledge )?test|real exam|on the (FAA )?exam/i;
+  const bad = { choices: [], acs: [], src: [], ev: [], step: [], exam: [], fig: [], why: [] };
+  for (const q of Q) {
+    const ch = q.choices || [];
+    if (ch.length !== 3 || q.answer !== 0 || new Set(ch.map((c) => strip3(c[0]))).size !== 3 || ch.some((c) => !c[0] || !c[1] || strip3(c[1]).length < 12)) bad.choices.push(q.id);
+    if (!ACS6C[q.acs]) bad.acs.push(`${q.id} ${q.acs}`);
+    if (/^ACS /.test(q.why || '') && !(q.why || '').includes(q.acs)) bad.why.push(q.id);
+    if (!q.src?.length || q.src.some((x) => !x.label || !SRC_OK.test(x.url)) || !q.src.some((x) => /faa\.gov|ecfr\.gov/.test(x.url))) bad.src.push(q.id);
+    if (!q.ev || strip3(q.ev.text || '').length < 20) bad.ev.push(q.id);
+    const P = PARTS9[q.part]; if (!P || !P.steps.some((st) => st.name === q.step)) bad.step.push(`${q.id} "${q.step}"`);
+    if (REAL_EXAM.test(JSON.stringify(q))) bad.exam.push(q.id);
+    if (q.fig) { const m = /\(page 2-(\d+)\)$/.exec(q.fig.title), u = q.fig.url || '';
+      if (!m || +m[1] + 34 !== q.fig.page || !u.startsWith('https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf') || !u.endsWith(`#page=${q.fig.page}`) || !new RegExp(`Figure ${q.fig.fig}\\b`).test(q.ask + q.fig.title)) bad.fig.push(q.id); }
+    qRows.push([q.id, q.part, q.step, q.acs, q.fig ? `Figure ${q.fig.fig}` : 'Aviationary', strip3(q.ask), strip3(q.choices[q.answer][0])]);
+  }
+  ok(!bad.choices.length, 'every question has three different choices, the right one first in the content (shown shuffled), and a reason for each', bad.choices.join(', '));
+  ok(!bad.acs.length, 'every ACS code is an element of FAA-S-ACS-6C', bad.acs.join(', '));
+  ok(!bad.why.length, 'the ACS code in each "why" is the question\'s own', bad.why.join(', '));
+  ok(!bad.src.length, 'every question names FAA sources with links', bad.src.join(', '));
+  ok(!bad.ev.length, 'every question has its evidence, shown after the answer', bad.ev.join(', '));
+  ok(!bad.step.length, 'every question links to a Study step that exists', bad.step.join(', '));
+  ok(!bad.exam.length, 'no question claims to have been on a real exam', bad.exam.join(', '));
+  ok(!bad.fig.length, 'every FAA figure links the FAA supplement at its own page (printed page + 34 = PDF page)', bad.fig.join(', '));
+  const acsTxt = '/mnt/project-files/section9/sources/acs-private-6c.txt';
+  if (fs.existsSync(acsTxt)) { const t = fs.readFileSync(acsTxt, 'utf8').replace(/\s+/g, ' '); const miss = Object.entries(ACS6C).filter(([k, v]) => !new RegExp(`${k.replace(/\./g, '\\.')} (\\w\\. )?${v.slice(0, 30).replace(/[().*+?[\]]/g, '\\$&')}`).test(t)).map(([k]) => k);
+    ok(!miss.length, 'the ACS wordings above match the FAA-S-ACS-6C text (project files)', miss.join(', ')); }
+  else say('(the ACS text is not here: codes checked against the copy above only)');
+
+  // the numbers, worked a second way
+  const has = (id, ...xs) => xs.every((x) => right(id).includes(x));
+  { const tw = R.land.obstacles.find((o) => o.id === 'twr-ridge'), n = num('NV-01'); ok(tw && n.msl === tw.msl && n.agl === tw.agl && 2500 - tw.msl === 688 && has('NV-01', '688'), `NV-01: 2,500 − ${tw.msl} = ${2500 - tw.msl} ft over the radio tower (${tw.msl} MSL, ${tw.agl} AGL in region.json)`); }
+  { const pk = N.feature('peak'), [pla, plo] = toLL(pk.x, pk.y), m = MEF.find((q) => pla >= q.lat0 && pla < q.lat1 && plo >= q.lon0 && plo < q.lon1);
+    const mef = Math.ceil((pk.elev + 300) / 100) * 100;
+    ok(num('NV-02').mef === mef && m.ft === mef && has('NV-02', mef.toLocaleString('en-US')), `NV-02: peak ${pk.elev} + 300 → MEF ${mef} ft, the chart's figure in that quadrant ${m.ft}`); }
+  { const nm = ((45 + 2 / 60) - (44 + 41 / 60)) * 60, yN = ap('KXYN')[1] - ap('KXYZ')[1]; ok(near(nm, 21, 0.01) && near(yN, 21, 0.5) && has('NV-03', '21 NM'), `NV-03: 45°02′ − 44°41′ = 21′ of latitude = ${nm.toFixed(1)} NM (on the chart ${yN.toFixed(1)} NM north)`); }
+  { const A = ap('KXYZ'), B = ap('KXYP'), C = courseOf(A, B), nm = distOf(A, B), tc = C.atMeridian ? C.atMeridian.tc : C.mid, txt = right('NV-04'), m = /(\d{3})°T, (\d+) NM/.exec(txt);
+    ok(m && ang(+m[1], tc) <= 1 && Math.abs(+m[2] - nm) <= 0.5, `NV-04: KXYZ to KXYP measured ${d3(tc)}°T, ${nm.toFixed(1)} NM; the answer says ${m && m[1]}°T, ${m && m[2]} NM`);
+    const ch = byId.get('NV-04').choices.map((c) => strip3(c[0])).join(' | '); ok(ch.includes(d3(tc + 180)) && ch.includes(String(Math.round(nm / 0.868976))), `NV-04's wrong choices are the reciprocal (${d3(tc + 180)}) and statute miles (${Math.round(nm / 0.868976)})`, ch); }
+  { const A = ap('KXYZ'), B = ap('KXYW'), e = N.feature('lm:elevator'), u = [(B[0] - A[0]), (B[1] - A[1])], L = Math.hypot(...u), along = ((e.x - A[0]) * u[0] + (e.y - A[1]) * u[1]) / L, toGo = distOf(A, B) - along;
+    ok(near(toGo, 2.4, 0.1) && has('NV-05', '2.4 NM'), `NV-05: the grain elevator is abeam ${toGo.toFixed(2)} NM before Cedar Flats`); }
+  ok(num('NV-07').mc === 85 && 90 - 5 === 85 && has('NV-07', '085'), 'NV-07: 090°T with 5° east variation: east is least, 090 − 5 = 085°M');
+  { const P = N.LEGS.practice, C = courseOf(P.a, P.b), mc = Math.round(C.atMeridian.tc) + 10; ok(has('NV-08', `${mc}°M`), `NV-08: ${d3(C.atMeridian.tc)}°T + 10 = ${mc}°M`); }
+  { const r = rungs({ tc: N.LEGS.practice.tc, tas: T2.tas, wind: T2.wind, varDeg: 10, varDir: 'W', card: CARD }), w = wtri(276, T2.tas, T2.wind.dir, T2.wind.spd);
+    ok(Math.round(w.wca) === 11 && has('NV-09', '11° right'), `NV-09: wind ${T2.wind.dir}/${T2.wind.spd} on 276°T at ${T2.tas} KTAS: WCA ${w.wca.toFixed(1)}° right`);
+    ok(r.ch === 299 && has('NV-11', '299'), `NV-11: 276 + ${r.wca} = ${r.th}°T, + 10 = ${r.mh}°M, deviation ${r.dev > 0 ? '+' : ''}${r.dev} = ${r.ch}°C`);
+    ok(Math.round(w.gs) === 90 && has('NV-12', '90 kt'), `NV-12: groundspeed ${w.gs.toFixed(1)} kt`);
+    const n16 = num('NV-16'); ok(norm(140 - 10 + 10) === 140 && n16.mh === 120 && has('NV-16', '116'), 'NV-16: 140°T, 10° left for wind, 10° east variation: 140 − 10 − 10 = 120°M; Figure 58 "For 120 steer 116"');
+    const climb = T2.climbR, cruise = T2.cruiseNm, min17 = cruise / 90 * 60, gal = 1.3 + climb.gal + T2.gph * cruise / 90;
+    ok(near(cruise, 15.5, 0.05) && Math.round(min17) === 10 && has('NV-17', '10 min'), `NV-17: ${cruise} NM of cruise at 90 kt = ${min17.toFixed(1)} min`);
+    ok(near(gal, 4.6, 0.05) && has('NV-18', '4.6'), `NV-18: taxi 1.3 + climb ${climb.gal} + cruise ${(T2.gph * cruise / 90).toFixed(2)} = ${gal.toFixed(2)} gal`); }
+  { const n = num('NV-19'), tas = n.cas * (1 + 0.02 * n.alt / 1000); ok(Math.round(tas) === 113 && has('NV-19', '113'), `NV-19: ${n.cas} KCAS + 2% per 1,000 ft at ${n.alt} ft ≈ ${tas.toFixed(0)} KTAS`); }
+  { const rows = CRUISE.rows.filter((r) => r[1] === 2500 && (r[0] === 6000 || r[0] === 8000)).sort((a, b) => a[0] - b[0]), g = rows[0][4] + (rows[1][4] - rows[0][4]) * 0.25, n = num('NV-21');
+    ok(rows.length === 2 && rows[0][4] === n.lo && rows[1][4] === n.hi && near(g, 8.9, 0.05) && has('NV-21', '8.9'), `NV-21: 172S cruise table, 2,500 RPM: ${rows[0][4]} GPH at 6,000, ${rows[1][4]} at 8,000; 6,500 ft is a quarter of the way: ${g.toFixed(2)} GPH`); }
+  { const min = 42 / 105 * 60, gal = 8.6 * min / 60; ok(near(min, 24, 0.01) && near(gal, 3.4, 0.05) && has('NV-22', '24 min', '3.4'), `NV-22: 42 NM at 105 kt = ${min.toFixed(0)} min; at 8.6 GPH = ${gal.toFixed(2)} gal`); }
+  { const [tas] = FIG35['isa+20-8000'], h = 246 / tas; ok(num('NV-23').tas === tas && near(h, 1.5, 0.01) && has('NV-23', '1 h 30'), `NV-23: Figure 35, ISA +20 °C, 8,000 ft: ${tas} KTAS; 246 NM ÷ ${tas} = ${h.toFixed(2)} h`); }
+  { const [tas, gph] = FIG35['std-12000'], n = num('NV-24'), gal = 200 / (tas - 20) * gph; ok(n.tas === tas && n.gph === gph && near(gal, 15.2, 0.05) && has('NV-24', '15.2'), `NV-24: Figure 35, standard day, 12,000 ft: ${tas} KTAS, ${gph} GPH per engine; 200 NM at ${tas - 20} kt = ${gal.toFixed(2)} gal per engine`); }
+  { const n = num('NV-25'), H = HOME, mc = norm(Math.round(H.tc) + 10), odd = ((n.alt - 500) / 1000) % 2 === 1;
+    ok(mc < 180 && odd && n.alt === 5500 && n.alt - n.pass >= 1000 && has('NV-25', '5,500'), `NV-25: home is ${d3(mc)}°M, eastbound: odd thousands + 500 = 5,500 ft, ${n.alt - n.pass} ft over the pass (${n.pass} ft)`); }
+  { const a = 60 * 2 / 13.2, ih = 297 + 2 * Math.round(a), nh = 297 + Math.round(a);
+    ok(Math.round(a) === 9 && has('NV-26', '9°'), `NV-26: 2.0 NM off after 13.2 NM: 60 × 2 ÷ 13.2 = ${a.toFixed(1)}°`);
+    ok(ih === 315 && nh === 306 && has('NV-27', '315', '306'), `NV-27: left of course, turn right twice the angle: 297 + 18 = ${ih}°M, then 297 + 9 = ${nh}°M`); }
+  { const t = (s) => { const [h, m, x] = s.split(':').map(Number); return h * 60 + m + x / 60; }, n = num('NV-28'), gs = n.nm / (t(n.t1) - t(n.t0)) * 60;
+    ok(Math.round(gs) === 79 && has('NV-28', '79'), `NV-28: ${n.nm} NM from ${n.t0} to ${n.t1} = ${(t(n.t1) - t(n.t0)).toFixed(2)} min → ${gs.toFixed(1)} kt`); }
+  { const vor = [V.VOR.x, V.VOR.y], B = ap('KXYW'), m = [(vor[0] + B[0]) / 2, (vor[1] + B[1]) / 2], tr = cwAngle(northVec(...m), [B[0] - vor[0], B[1] - vor[1]]), radial = norm(tr + 10), nm = distOf(vor, B);
+    ok(ang(radial, 287) <= 1 && near(nm, num('NV-32').nm, 0.5) && has('NV-32', 'FROM'), `NV-32: Cedar Flats is ${d3(tr)}°T = the ${d3(radial)} radial, ${nm.toFixed(1)} NM from XYZ: 287 set there reads FROM`); }
+  { const D = F.DIV, w = wtri(Math.round(D.tc), D.tas, M.TRIP.wind.dir, M.TRIP.wind.spd), mh = norm(Math.round(D.tc) + Math.round(w.wca) + 10), min = 21 / 95 * 60, gal = 9.1 * min / 60;
+    ok(mh === 14 && has('NV-37', '014'), `NV-37: ${d3(D.tc)}°T ${Math.round(w.wca)}° + 10 = ${d3(mh)}°M`);
+    ok(near(min, 13.3, 0.05) && near(gal, 2.0, 0.05) && has('NV-38', '13 min', '2.0'), `NV-38: 21 NM at 95 kt = ${min.toFixed(1)} min; at 9.1 GPH = ${gal.toFixed(2)} gal`); }
+  // the figure answers: what the FAA figure shows, as read off it (not computable here; listed for the record)
+  for (const [id, what] of [['NV-06', '46°56′'], ['NV-15', '230° true at 21 kt'], ['NV-30', '4,500'], ['NV-35', '2 and 8'], ['NV-36', '087'], ['NV-40', '122.8']]) ok(right(id).includes(what), `${id}: the answer is what ${byId.get(id).fig.title.replace(/^FAA-CT-8080-2H, /, '')} shows (${what}, read off the FAA figure)`);
+  ok(/T-E-S-T|TEST/.test(JSON.stringify(byId.get('NV-31'))) && byId.get('NV-31').src.some((x) => /AIM 1-1-3|AIM 1-1-11/.test(x.label)), 'NV-31: a VOR sending T-E-S-T is being worked on: don\'t use it (AIM 1-1-3, 1-1-11)');
+}
+
+out.push('', '20. Explore: Plan a route, every leg worked again (±1°, ±0.5 NM, ±1 kt, ±1 min, ±0.1 gal)');
+{ const pt = (id) => { const a = R.airports.find((q) => q.id === id); return { x: a.x, y: a.y, name: id }; };
+  const routes = { practice: ['KXYZ', 'KXYW'], back: ['KXYZ', 'KXYW', 'KXYZ'], three: ['KXYZ', 'KXYN', 'KXYW', 'KXYZ'] };
+  const opts = { wind: { dir: 320, spd: 30 }, tas: 114, gph: 8.9, alt: 6500 };
+  let n = 0; const bad = [];
+  for (const [name, ids] of Object.entries(routes)) {
+    const pts = ids.map(pt), L = routeLegs(pts, opts);
+    L.forEach((l, i) => { n++; const A = [pts[i].x, pts[i].y], B = [pts[i + 1].x, pts[i + 1].y], C = courseOf(A, B), tc = C.atMeridian ? C.atMeridian.tc : C.mid, nm = distOf(A, B);
+      const r = rungs({ tc, tas: opts.tas, wind: opts.wind, varDeg: 10, varDir: 'W', card: CARD }), min = nm / r.gs * 60, gal = opts.gph * min / 60;
+      const errs = [ang(l.tc, tc) > 1 && 'TC', ang(l.mc, tc + 10) > 1 && 'MC', Math.abs(l.nm - nm) > 0.5 && 'NM', l.wca !== r.wca && 'WCA', ang(l.th, norm(l.tc + l.wca)) > 0 && 'TH≠TC+WCA', ang(l.mh, l.th + 10) > 0 && 'MH≠TH+10',
+        Math.abs(l.gs - r.gs) > 1 && 'GS', Math.abs(l.min - min) > 1 && 'time', Math.abs(l.gal - gal) > 0.1 && 'fuel'].filter(Boolean);
+      if (errs.length) bad.push(`${name} leg ${i + 1}: ${errs.join(', ')}`);
+      if (name === 'three') say(`${ids[i]} to ${ids[i + 1]}: TC ${d3(l.tc)} MC ${d3(l.mc)} WCA ${l.wca} TH ${d3(l.th)} MH ${d3(l.mh)} GS ${Math.round(l.gs)} ${l.nm.toFixed(1)} NM ${l.min.toFixed(1)} min ${l.gal.toFixed(1)} gal`); });
+  }
+  ok(!bad.length, `${n} legs of the three ready-made routes match a second working (and each adds up on paper: TC + WCA = TH, TH + 10 = MH)`, bad.join('; '));
+  const P = routeLegs([pt('KXYZ'), pt('KXYW')], opts)[0];
+  ok(P.tc === 276 && P.wca === 11 && P.th === 287 && P.mh === 297 && Math.round(P.gs) === 90, 'the practice leg in Explore gives the same numbers as Part 2 (276, 11 R, 287, 297, 90 kt)');
+  const noWind = routeLegs([pt('KXYZ'), pt('KXYW')], { ...opts, wind: { dir: 0, spd: 0 } })[0];
+  ok(noWind.wca === 0 && noWind.th === noWind.tc && Math.round(noWind.gs) === 114, 'no wind: no correction and groundspeed = true airspeed');
+  const tooStrong = routeLegs([pt('KXYZ'), pt('KXYN')], { ...opts, wind: { dir: 270, spd: 200 }, tas: 100 })[0];
+  ok(tooStrong && !tooStrong.ok, 'a crosswind stronger than the airspeed is caught ("wind too strong"), not worked into nonsense');
+}
+
 out.push('', `${passes} passed, ${fails} failed.`);
 console.log(out.join('\n'));
 
@@ -593,8 +724,22 @@ The smoke from the fire TFR (3 NM round, surface to 7,500 ft MSL, over Ridge Pas
 
 Forecast wind ${T2.wind.dir}°T at ${T2.wind.spd} kt. ${F.DIV.alt.toLocaleString('en-US')} ft follows 14 CFR 91.159 (magnetic course 0° to 179°: odd thousands + 500). Highest ground on the line: ${F.DIV.hiFt.toLocaleString('en-US')} ft. Northfork (KXYN, fictional): elevation ${F.DIV.elev.toLocaleString('en-US')} ft, CTAF ${F.DIV.ctaf}. KTAS and GPH come from the cruise table between 4,000 and 6,000 ft at 2,500 RPM.
 
+## The Test (40 questions)
+
+30 are on this section's fictional chart and land, 10 on figures of the FAA's Airman Knowledge Testing Supplement (linked at their page, not copied). The spread follows the Study parts, adjusted after reading the FAA's sample questions (2021): Part 1: 7, Part 2: 9, Part 3: 8, Part 4: 6, Part 5: 6, Part 6: 4. The FAA does not publish its real test questions: these are written from the ACS, the FAA sample questions and the handbooks. Each question's numbers are worked out again by check-nav.mjs (section 19); the figure answers were read off the FAA figures.
+
+| # | Part | Study step | ACS | On | Question | Answer |
+|---|---|---|---|---|---|---|
+${qRows.map((r) => `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} | ${r[5].replace(/\|/g, '/')} | ${r[6].replace(/\|/g, '/')} |`).join('\n')}
+
+## Explore: Plan a route
+
+The route planner works every leg as Part 2 does on paper: the course to a whole degree, the wind correction from the wind triangle, TC + WCA = TH, TH + 10 = MH, then time and fuel from the groundspeed (cruise only; the climb and the taxi are added as in Part 3). check-nav.mjs works the three ready-made routes again a second way (section 20). Saved in \`practice.route\` (see \`walkaround/src/nav/README.md\`).
+
 ## Sources
 
+- PHAK chapter 11 (performance charts: interpolation 11-20, cruise power setting tables 11-24): https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf
+- FAA sample questions, Private Pilot Airplane (2021): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf
 - PHAK chapter 16: https://www.faa.gov/sites/faa.gov/files/18_phak_ch16.pdf
 - PHAK glossary: https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf
 - FAA Chart Users' Guide (9 July 2026): https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf
@@ -602,8 +747,8 @@ Forecast wind ${T2.wind.dir}°T at ${T2.wind.spd} kt. ${F.DIV.alt.toLocaleString
 - PHAK chapter 8 (true airspeed, the magnetic compass): https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
 - AIM 7-1-5 (winds aloft, true) and 7-1-10 (ATIS wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html
 - AIM 4-3-6 (tower wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html
-- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 22, 26, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
-- AIM 1-1 (VOR identifier, the tone, GPS: 1-1-3, 1-1-7, 1-1-17): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html
+- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 17, 22, 26, 28, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
+- AIM 1-1 (VOR identifier, the tone, T-E-S-T, GPS: 1-1-3, 1-1-7, 1-1-11, 1-1-17): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html
 - AIM 4-1-15 (radar traffic information service, flight following): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html
 - Instrument Flying Handbook FAA-H-8083-15B, 9-11 (CDI dots): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf#page=254
 - Airplane Flying Handbook chapter 18 (precautionary landing): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf

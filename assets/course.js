@@ -32,7 +32,7 @@ window.AACourse = (() => {
     { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.', built: true },
     { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.', built: true },
     { id: 'airspace', title: 'Airspace and the rules of the air', about: 'Airspace classes, weather minimums, special use airspace, and the rules that come with them.', built: true },
-    { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
+    { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.', built: true },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
     { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
   ].map((s, i) => ({ ...s, n: i + 1 }));
@@ -58,7 +58,7 @@ window.AACourse = (() => {
   // the status line of a section, from its own saved progress (the same words in the outline and on the homepage cards)
   function statusOf(s) {
     const pr = s1Progress(), jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : isDev() ? 'Not built yet' : 'Later';
+    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : s.id === 'navigation' ? navigationStatus() : isDev() ? 'Not built yet' : 'Later';
   }
   const finished = (s) => s.built && (s.id === 'becoming' ? s1Progress().done : !!placeOf(s)?.done);
   function outlineHTML({ compact = false } = {}) {
@@ -84,6 +84,7 @@ window.AACourse = (() => {
       // Section 7 counts as finished once its Test has a score
       case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
       case 'airspace': { const f = airspaceProgress(), d = airspaceDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRSPACE_PARTS, line: b != null ? `Best test ${b} of ${AIRSPACE_QS}` : of(d, AIRSPACE_PARTS, 'Study parts done') }; }
+      case 'navigation': { const f = navigationProgress(), d = navigationDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test || Object.keys(f.study || {}).length > 0, done: b != null, frac: b != null ? 1 : d / NAV_PARTS, line: b != null ? `Best test ${b} of ${NAV_QS}` : of(d, NAV_PARTS, 'Study parts done') }; }
       case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Study, a guided flight and the question bank' }; }
       default: return null;
     }
@@ -855,6 +856,42 @@ window.AACourse = (() => {
       ${sectionNav('airspace')}
     </div>`;
   }
+  // ---------- SECTION 9: Charts and navigation, one fictional cross-country leg on a chart beside the 3D land (navigation/) ----------
+  // The store: { v: 1, study: { '1'..'6': { ..., fin } }, test, testBest, navlog, practice }. A Study part counts once fin is
+  // true (every kind of step in it done); the section counts as finished once its Test has a score, as Sections 7 and 8.
+  function navigationProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-navigation-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
+  const NAV_PARTS = 6, NAV_QS = 40;
+  const navigationDone = (f) => Object.values(f.study || {}).filter((x) => x && x.fin).length;
+  function navigationStatus() { const f = navigationProgress(), d = navigationDone(f); return f.testBest != null ? `Best test ${f.testBest} of ${NAV_QS}` : d ? `${d} of ${NAV_PARTS} parts done` : 'Study, test and explore'; }
+  function renderNavigation($main) {
+    const f = navigationProgress(), d = navigationDone(f), best = f.testBest, mid = f.test && !f.test.done ? Object.keys(f.test.answers || {}).length : 0;
+    $main.innerHTML = `<div class="s2">
+      ${secTop('navigation')}
+      <section class="cockpit-card" aria-labelledby="nv-h">
+        <div class="ck-body">
+          <h2 id="nv-h">Read the chart, then find it out the window</h2>
+          <p>One cross-country leg in a fictional region: from Aviationary Field past Ridge Pass to Cedar Flats. The chart is on one side and the same land in 3D on the other. Pick a symbol and it lights up in both. Measure the course with a plotter, correct for the wind, work the time and fuel on an E6B, fill in a nav log, then fly the leg. Check yourself against landmarks, use the VOR and GPS, and divert when the weather turns.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="navigation/#study" id="study-navigation">Study</a><small>Six parts: reading the chart; wind and heading; time, speed and fuel; flying the leg (pilotage and dead reckoning); VOR and GPS; diverting and getting found. Each has a worked example, a guided try and one on your own.</small></div>
+            <div><a class="btn enter-btn" href="navigation/#test" id="test-navigation">Test</a><small>${mid ? `Carry on: ${mid} of ${NAV_QS} answered. ` : ''}${NAV_QS} questions in the FAA knowledge test’s style: 30 on this section’s chart and 10 on real FAA test figures. The plotter and the E6B are there, as on the real test. After each answer, the evidence lights up and a link takes you to the Study step that teaches it.</small></div>
+            <div><a class="btn enter-btn" href="navigation/#explore" id="explore-navigation">Explore</a><small>Plan your own route with wind and fly it in 3D, play “Where am I?” for as long as you like, and turn the VOR’s course knob anywhere in the region.</small></div>
+          </div>
+          <p class="ck-count" id="nv-status">${best != null ? `Your best Test: ${best} of ${NAV_QS}. ` : ''}${d ? `You have done ${d} of ${NAV_PARTS} Study parts. ` : ''}Progress and your nav log are saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="nv-src-h">
+        <h2 id="nv-src-h">What’s real and what’s made up</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Task D (cross-country flight planning) and Area VI (navigation: pilotage and dead reckoning, navigation systems and radar services, diversion, lost procedures), and the FAA’s published sample questions for the private pilot test.</li>
+          <li><b>Every fact about charts and navigation</b> comes from FAA sources, linked on each step and question: the <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapter 16), the <i>Aeronautical Chart Users’ Guide</i>, the <i>Aeronautical Information Manual</i> and 14 CFR. The Cessna’s numbers come from the Cessna 172S handbook.</li>
+          <li><b>Real:</b> the 10 test questions on FAA figures use the FAA’s own Airman Knowledge Testing Supplement (FAA-CT-8080-2H). The figures are linked, not copied.</li>
+          <li><b>The FAA does not publish its real test questions.</b> These are new questions written from the ACS, the FAA sample questions and the handbooks.</li>
+          <li><b>Made up for practice:</b> the region, its airports, frequencies, VOR, coordinates and the 10° West variation are fictional, and the chart only imitates a sectional. Heights in 3D are stretched 8 times. Never use this section to plan a real flight.</li>
+        </ul>
+      </section>
+      ${sectionNav('navigation')}
+    </div>`;
+  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
@@ -869,6 +906,7 @@ window.AACourse = (() => {
     if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'airspace') { renderAirspace($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'navigation') { renderNavigation($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<div class="s2">${secTop(sec.id)}
         <section class="cockpit-card is-later" aria-labelledby="cl-h">

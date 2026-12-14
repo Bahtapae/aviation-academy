@@ -90,6 +90,7 @@ export function createStudy(ctx) {
           <p>${esc(P.goal)}</p>${ticks(P, pr)}
           ${started && !fin ? `<p class="muted">You stopped at step ${(pr.step || 0) + 1}: ${esc(at.name)}. ${minsSpent(pr) ? `${minsSpent(pr)} min so far.` : ''}</p>` : ''}
           <a class="btn ${fin ? '' : 'primary'}" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${fin ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
+      ${ctx.homeExtra ? ctx.homeExtra() : ''}
       <div class="totest"><div><h3>The words</h3><p>Course, heading, track, variation and the rest: short definitions with their FAA source.</p></div><a class="btn" href="#words">Words</a></div>
       <div class="totest"><div><h3>Look around first?</h3><p>In Explore, pick any symbol on the chart or anything in 3D: the other view finds it.</p></div><a class="btn" href="#explore">Explore</a></div>`;
     focusQuiet(body.querySelector('h2')); ctx.top();

@@ -12,7 +12,7 @@ const PAGES = {
   5: { h1: 'Weight, balance, and performance', ids: { 'start-performance': 'performance/' } },
   6: { h1: 'Weather and weather reports', ids: { 'start-weather': 'weather/#study', 'test-weather': 'weather/#test' } },
   7: { h1: 'Airports and radio communication', ids: { 'start-airports': 'airports/#study', 'test-airports': 'airports/#test', 'flight-airports': 'airports/#flight', 'warm-airports': 'airports/#preview' } },
-  8: { h1: 'Airspace and the rules of the air', ids: { 'study-airspace': 'airspace/#study', 'test-airspace': 'airspace/#test', 'explore-airspace': 'airspace/#explore' } }, 9: { h1: 'Charts and navigation', later: true },
+  8: { h1: 'Airspace and the rules of the air', ids: { 'study-airspace': 'airspace/#study', 'test-airspace': 'airspace/#test', 'explore-airspace': 'airspace/#explore' } }, 9: { h1: 'Charts and navigation', ids: { 'study-navigation': 'navigation/#study', 'test-navigation': 'navigation/#test', 'explore-navigation': 'navigation/#explore' } },
   10: { h1: 'Pilot judgment and risk', ids: { 'start-study': 'flight/?start=study', 'start-flight': 'flight/?start=fly', 'enter-cockpit': 'cockpit/' } },
   11: { h1: 'Planning a complete flight', later: true },
 };

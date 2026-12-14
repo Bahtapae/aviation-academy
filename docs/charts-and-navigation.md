@@ -210,8 +210,61 @@ The smoke from the fire TFR (3 NM round, surface to 7,500 ft MSL, over Ridge Pas
 
 Forecast wind 320°T at 30 kt. 5,500 ft follows 14 CFR 91.159 (magnetic course 0° to 179°: odd thousands + 500). Highest ground on the line: 2,532 ft. Northfork (KXYN, fictional): elevation 1,620 ft, CTAF 123.0. KTAS and GPH come from the cruise table between 4,000 and 6,000 ft at 2,500 RPM.
 
+## The Test (40 questions)
+
+30 are on this section's fictional chart and land, 10 on figures of the FAA's Airman Knowledge Testing Supplement (linked at their page, not copied). The spread follows the Study parts, adjusted after reading the FAA's sample questions (2021): Part 1: 7, Part 2: 9, Part 3: 8, Part 4: 6, Part 5: 6, Part 6: 4. The FAA does not publish its real test questions: these are written from the ACS, the FAA sample questions and the handbooks. Each question's numbers are worked out again by check-nav.mjs (section 19); the figure answers were read off the FAA figures.
+
+| # | Part | Study step | ACS | On | Question | Answer |
+|---|---|---|---|---|---|---|
+| NV-01 | 1 | Obstacles | PA.I.D.K2 | Aviationary | You fly right over the radio tower at 2,500 ft MSL. How far above its top are you? | About 688 ft |
+| NV-02 | 1 | Highest figure | PA.I.D.K2 | Aviationary | What does the big blue 61 tell you? | The highest thing in that quadrant, terrain or obstacle, rounded up with margins: 6,100 ft MSL |
+| NV-03 | 1 | Latitude and longitude | PA.I.D.K3a | Aviationary | About how many nautical miles north of Aviationary Field is Northfork Municipal? | 21 NM |
+| NV-04 | 1 | Worked example | PA.VI.A.K5 | Aviationary | Measure it with the plotter: true course and distance from Aviationary Field to Pine Hollow? | About 244°T, 23 NM |
+| NV-05 | 1 | Checkpoints | PA.VI.A.K4c | Aviationary | Which is the best checkpoint just before Cedar Flats? | The grain elevator, 2.4 NM before the field |
+| NV-06 | 1 | Latitude and longitude | PA.VI.A.K5 | Figure 26 | Open Figure 26. Counting the ticks, about where is Jamestown Regional (area 4)? | 46°56′N, 98°41′W |
+| NV-07 | 1 | Isogonic line | PA.VI.A.K5a | Figure 26 | Open Figure 26. What is the dashed magenta line marked 5°E, and what does it mean for a true course of 090° there? | An isogonic line: variation 5° east, so 085° magnetic |
+| NV-08 | 2 | Variation | PA.VI.A.K5a | Aviationary | Which magnetic course goes in the nav log? | 286°M |
+| NV-09 | 2 | Wind triangle | PA.VI.A.K5b | Aviationary | Which way do you correct for the wind, and by about how much? | About 11° right |
+| NV-10 | 2 | Which north | PA.I.C.K2e | Aviationary | From which north is each wind? | The forecast from true north; the ATIS from magnetic north |
+| NV-11 | 2 | Worked example | PA.VI.A.K5a | Aviationary | What compass heading do you steer? | 299° |
+| NV-12 | 2 | Wind triangle | PA.VI.A.K5a | Aviationary | What groundspeed do you plan? | About 90 kt |
+| NV-13 | 2 | Deviation | PA.VI.A.K2 | Aviationary | What makes the 2° between 300 and 302? | The airplane’s own magnetism: engine, radios and wiring |
+| NV-14 | 2 | Predict first | PA.VI.A.K5b | Aviationary | Flying west, nose pointed straight at Ridge Pass, in a north wind. Where do you end up? | South of the pass |
+| NV-15 | 2 | Which north | PA.I.C.K2e | Figure 17 | Open Figure 17. DEN at 9,000 ft reads 2321-04. What is the wind, and how do you use it in the wind triangle? | 230° true at 21 kt: use it as it is with the true course |
+| NV-16 | 2 | Deviation | PA.VI.A.K2 | Figure 58 | Open Figure 58. What compass heading do you steer? | 116° |
+| NV-17 | 3 | Time en route | PA.VI.A.K5c | Aviationary | How long does the cruise part take? | About 10 min |
+| NV-18 | 3 | Fuel | PA.I.D.K3c | Aviationary | How much fuel do you plan for the leg, before any reserve? | About 4.6 gal |
+| NV-19 | 3 | True airspeed | PA.VI.A.K5d | Aviationary | By the rule of thumb (2% for each 1,000 ft), about what is your true airspeed? | About 113 kt |
+| NV-20 | 3 | Fuel | PA.I.D.K3c | Aviationary | Compared with calm air, how much fuel does the leg take? | More |
+| NV-21 | 3 | True airspeed | PA.VI.A.K6 | Aviationary | What fuel flow do you plan at 6,500 ft? | About 8.9 GPH |
+| NV-22 | 3 | On your own | PA.I.D.K3a | Aviationary | Time and fuel for the leg? | 24 min, 3.4 gal |
+| NV-23 | 3 | Time en route | PA.VI.A.K6 | Figure 35 | Open Figure 35. About how long does the leg take? | 1 h 30 min |
+| NV-24 | 3 | Fuel | PA.I.D.K3c | Figure 35 | Open Figure 35. About how much fuel does each engine burn on the leg? | 15.2 gal |
+| NV-25 | 4 | Cruising altitude | PA.VI.A.K4b | Aviationary | Flying home, Cedar Flats to Aviationary Field: which altitude fits the rule and clears the pass well? | 5,500 ft |
+| NV-26 | 4 | Worked example | PA.VI.A.K7 | Aviationary | About how many degrees off the course has the wind pushed you? | About 9° |
+| NV-27 | 4 | Worked example | PA.VI.A.K7 | Aviationary | Which headings get you back to the course line, then keep you on it? | 315°M back to the line, then 306°M |
+| NV-28 | 4 | Worked example | PA.VI.A.K7 | Aviationary | What groundspeed are you really making? | About 79 kt |
+| NV-29 | 4 | Pilotage and dead reckoning | PA.VI.A.K1 | Aviationary | What is that called? | Dead reckoning, checked by pilotage |
+| NV-30 | 4 | Cruising altitude | PA.VI.A.K4b | Figure 26 | Open Figure 26. Which cruising altitude fits the rule from Cooperstown to Jamestown? | 4,500 ft |
+| NV-31 | 5 | Identify it | PA.VI.B.K1 | Aviationary | What do you do? | Don’t use it: the station is being worked on |
+| NV-32 | 5 | The instrument | PA.VI.B.S2 | Aviationary | Over Cedar Flats, with 287 set and the needle centered, which flag shows? | FROM |
+| NV-33 | 5 | Intercept and track | PA.VI.B.S3 | Aviationary | Which way do you turn to get back onto the radial? | Right, toward the needle |
+| NV-34 | 5 | GPS | PA.VI.B.R3 | Aviationary | The GPS line runs through the TFR. What do you do? | Check the line against the chart and the NOTAMs, and plan around the TFR |
+| NV-35 | 5 | The instrument | PA.VI.B.S2 | Figure 28 | Open Figure 28. Which two instruments both put the airplane on the 210 radial? | 2 and 8 |
+| NV-36 | 5 | Intercept and track | PA.VI.B.S3 | Figure 26 | Open Figure 26. Eastbound on that airway, the needle centered, what is set and which flag shows? | 087 set, FROM |
+| NV-37 | 6 | Worked example | PA.VI.C.S2 | Aviationary | Which magnetic heading do you fly to Northfork? | 014°M |
+| NV-38 | 6 | Try it, with clues | PA.VI.C.S2 | Aviationary | Time and fuel to Northfork? | About 13 min, 2.0 gal |
+| NV-39 | 6 | Lost procedures | PA.VI.D.S2 | Aviationary | What helps most next? | Climb, then use the VOR or call for help |
+| NV-40 | 6 | Worked example | PA.VI.C.S1 | Figure 26 | Open Figure 26. You divert to Barnes County. Which frequency do you announce on, and how high is the field? | 122.8, field elevation 1,402 ft |
+
+## Explore: Plan a route
+
+The route planner works every leg as Part 2 does on paper: the course to a whole degree, the wind correction from the wind triangle, TC + WCA = TH, TH + 10 = MH, then time and fuel from the groundspeed (cruise only; the climb and the taxi are added as in Part 3). check-nav.mjs works the three ready-made routes again a second way (section 20). Saved in `practice.route` (see `walkaround/src/nav/README.md`).
+
 ## Sources
 
+- PHAK chapter 11 (performance charts: interpolation 11-20, cruise power setting tables 11-24): https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf
+- FAA sample questions, Private Pilot Airplane (2021): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf
 - PHAK chapter 16: https://www.faa.gov/sites/faa.gov/files/18_phak_ch16.pdf
 - PHAK glossary: https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf
 - FAA Chart Users' Guide (9 July 2026): https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf
@@ -219,8 +272,8 @@ Forecast wind 320°T at 30 kt. 5,500 ft follows 14 CFR 91.159 (magnetic course 0
 - PHAK chapter 8 (true airspeed, the magnetic compass): https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
 - AIM 7-1-5 (winds aloft, true) and 7-1-10 (ATIS wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html
 - AIM 4-3-6 (tower wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html
-- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 22, 26, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
-- AIM 1-1 (VOR identifier, the tone, GPS: 1-1-3, 1-1-7, 1-1-17): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html
+- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 17, 22, 26, 28, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
+- AIM 1-1 (VOR identifier, the tone, T-E-S-T, GPS: 1-1-3, 1-1-7, 1-1-11, 1-1-17): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html
 - AIM 4-1-15 (radar traffic information service, flight following): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html
 - Instrument Flying Handbook FAA-H-8083-15B, 9-11 (CDI dots): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf#page=254
 - Airplane Flying Handbook chapter 18 (precautionary landing): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf
@@ -228,4 +281,4 @@ Forecast wind 320°T at 30 kt. 5,500 ft follows 14 CFR 91.159 (magnetic course 0
 
 ## Checks
 
-`node check-nav.mjs`: 211 passed, 0 failed when this file was written.
+`node check-nav.mjs`: 260 passed, 0 failed when this file was written.

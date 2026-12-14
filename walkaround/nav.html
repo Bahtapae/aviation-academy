@@ -400,19 +400,56 @@ body.where-on #labels{visibility:hidden}
   #top .hbtn{order:3;width:auto}
 }
 /* ---------------------------------------------------------------- no WebGL: the chart and the card carry the page */
-body.no3d #world{display:none}
-body.no3d #app{grid-template-columns:minmax(0,1fr) var(--card)}
-body.no3d #chartpane{grid-column:1}
-body.no3d #side{grid-column:2}
+/* on a computer or a tablet, a still picture of the region where the 3D view was (as fallback3d.js does elsewhere) */
+body.no3d #c,body.no3d #labels,body.no3d #veil,body.no3d .vex3d,body.no3d #wind-btn,body.no3d #drape{display:none}
 body.no3d #nodata{display:block;padding:10px 12px;font-size:13px}
+body.no3d.has-still #nodata{display:none}
+#still{position:absolute;inset:0;margin:0;background:#0b1825;overflow:hidden}
+#still[hidden]{display:none}
+#still img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+#still figcaption{position:absolute;left:10px;right:10px;top:10px;padding:9px 12px;border-radius:10px;background:rgba(7,16,26,.86);border:1px solid var(--line);font:13px/1.45 "B612",system-ui,sans-serif;color:#dfe8f0}
+#still figcaption button{margin-left:6px;min-height:30px;padding:3px 10px;font:600 12.5px var(--display)}
 /* ---------------------------------------------------------------- a laptop: the two views stacked on the left */
+/* ---------------------------------------------------------------- Stage 4: the Test, the Review, Explore's tools */
+.count.fict{color:#F7B6D8;font:700 10.5px "B612",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+#panel .chip.real{background:rgba(139,189,242,.14);color:#BFDcff;border-color:rgba(139,189,242,.4);margin-left:6px}
+#panel .chip.fict{background:rgba(232,80,159,.12);color:#F7B6D8;border-color:rgba(232,80,159,.35);margin-left:6px}
+#panel .qresult .study-link{display:inline-block;margin-top:6px}
+#panel .qresult .acs{margin:6px 0 0}
+#panel .review .study-link.small{font-size:12px;margin-left:8px}
+table.byskill td:first-child{text-align:left;white-space:normal}
+table.byskill tr.ok td:last-child{color:var(--ok)}
+.xtabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.xtabs a{flex:1 1 auto;text-align:center;font:600 12.5px var(--display);color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:9px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+.xtabs a:hover{color:#fff}
+.xtabs a[aria-current=page]{background:var(--mag-btn);color:#fff}
+.xtabs a:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.xin{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px 12px}
+.xin .cin{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px}
+.xin .cin>span:first-child{grid-column:1/-1;font:600 12px var(--display);color:var(--muted)}
+.xin .cin input{width:78px;font:700 15px var(--display);font-variant-numeric:tabular-nums;padding:4px 8px}
+.xin .cin .unit{justify-self:start;border:0;padding:0;margin:0;font:600 12px "B612",system-ui,sans-serif;color:var(--muted)}
+.tscroll{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.tscroll table.mini{margin:0}
+table.xlegs{table-layout:auto;font-size:12.5px}
+table.xlegs th,table.xlegs td{padding:4px 3px}
+table.xlegs thead th{font-size:10.5px}
+table.xlegs tr.lname th{text-align:left;padding:5px 6px;font:600 12px var(--display);color:#fff;background:rgba(255,255,255,.03);white-space:normal}
+table.xlegs tfoot th{text-align:right;padding-right:8px}
+table.xlegs tfoot th,table.xlegs tfoot td{font-weight:700;color:#fff;border-top:2px solid rgba(255,255,255,.25)}
+ul.xwarn{list-style:none;padding:8px 10px}
+ul.xwarn li+li{margin-top:4px}
+.xvor{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:8px 0}
+.xvor .facts{margin:0 0 8px}
+.xhdg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 13px var(--display)}
+.xhdg span{min-width:118px;color:#fff}
+#panel .xhdg button.small{min-height:32px;min-width:40px;padding:3px 8px}
+#panel .found button[aria-pressed=true]{background:var(--mag-btn);border-color:transparent;color:#fff}
 @media (max-width:1199px) and (min-width:900px){
   #app{grid-template-columns:minmax(0,1fr) var(--card);grid-template-rows:var(--head) minmax(0,.82fr) minmax(0,1.18fr)}
   #world{grid-column:1;grid-row:2;border-bottom:1px solid var(--line)}
   #chartpane{grid-column:1;grid-row:3}
   #side{grid-column:2;grid-row:2/4}
-  body.no3d #app{grid-template-rows:var(--head) minmax(0,1fr)}
-  body.no3d #chartpane{grid-row:2}
 }
 /* ---------------------------------------------------------------- a phone: stacked views, a swap button, the card in a sheet */
 @media (max-width:899px){
@@ -446,6 +483,7 @@ body.no3d #nodata{display:block;padding:10px 12px;font-size:13px}
   .pl-bar .pl-t,.pl-bar [data-n=here],.pl-bar [data-n=say]{display:none}
   .pl-bar button{min-height:40px;min-width:38px;padding:4px 7px}
   .fict3d{font-size:9px}
+  body.no3d #world{display:none}
   body.no3d #app{grid-template-rows:auto minmax(0,1fr) var(--sheet)}
   body.no3d #chartpane{grid-row:2}
 }
@@ -454,14 +492,15 @@ body.no3d #nodata{display:block;padding:10px 12px;font-size:13px}
 <div id="app">
   <header id="top">
     <div id="title"><a class="back" href="../#/course/9">‹ Course</a><span class="kick">Section 09</span><h1>Charts and navigation</h1></div>
-    <nav id="modes" aria-label="Mode"><a href="#study" data-mode="study" aria-current="page">Study</a><a href="#explore" data-mode="explore" aria-current="false">Explore</a></nav>
+    <nav id="modes" aria-label="Mode"><a href="#study" data-mode="study" aria-current="page">Study</a><a href="#test" data-mode="test" aria-current="false">Test</a><a href="#explore" data-mode="explore" aria-current="false">Explore</a></nav>
     <button type="button" id="navlog-btn" class="hbtn" title="Your nav log of the practice leg">Nav log</button>
   </header>
   <section id="world" class="pane" aria-label="The fictional region in 3D">
     <div class="ph"><h2>3D</h2><small>The region, from the air</small><div class="acts"><button type="button" id="wind-btn" aria-pressed="false" disabled title="Show the air moving over the land">See the wind</button><button type="button" id="drape" aria-pressed="false" title="Lay the chart on the land">Chart on the land</button><button type="button" class="swap" data-swap aria-label="Make the chart the big view">⇅ Swap</button></div></div>
     <div id="stage"><canvas id="c"></canvas><div id="labels"></div><span class="fict3d">FICTIONAL · NOT FOR NAVIGATION</span><span class="vex3d">Heights ×8</span>
       <div id="ladder" hidden></div><div id="cockpit" class="cockpit" hidden></div><div id="wclock" class="wclock" role="timer" aria-live="off" hidden></div>
-      <div id="veil"><div>Building the region…<i><b></b></i></div></div></div>
+      <div id="veil"><div>Building the region…<i><b></b></i></div></div>
+      <figure id="still" hidden><img alt="A still picture of the fictional region from the air, looking north-west: Ridge Pass and the ridge in the middle, Aviationary Field and Mirror Lake on the right, Cedar Flats on the left, farmland all round." data-src="still-region.jpg" width="1400" height="980"><figcaption><b>A still picture of the region.</b> This browser can’t draw the 3D view. The chart, the plotter and the lessons still work. <button type="button" id="retry3d">Retry 3D</button><span id="retry3d-say" class="sr" aria-live="polite"></span></figcaption></figure></div>
   </section>
   <section id="chartpane" class="pane" aria-label="The sectional-style chart">
     <div class="ph"><h2>Chart</h2><small>Fictional · not for navigation</small><div class="acts"><button type="button" id="plotter-btn" aria-pressed="false">Plotter</button><button type="button" id="e6b-btn" aria-pressed="false" title="The E6B flight computer">E6B</button><button type="button" class="swap" data-swap aria-label="Make the 3D view the big view">⇅ Swap</button></div></div>

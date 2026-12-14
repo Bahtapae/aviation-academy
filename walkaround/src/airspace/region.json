@@ -1,6 +1,9 @@
 {
- "note": "Section 8, Airspace: the region. FICTIONAL, for training only, not for navigation. One source for the 3D airspace shells, the sectional-style chart and the question scenes. Positions are nautical miles east (x) and north (y) of the airport reference point of Aviationary Field (KXYZ). Altitudes are feet. Magnetic variation is taken as 0. The geography continues Sections 6 and 7: Cedar Flats 27 NM west of Aviationary Field, the ridge and Ridge Pass between them, the lake east of the field.",
+ "note": "Section 8, Airspace: the region. FICTIONAL, for training only, not for navigation. One source for the 3D airspace shells, the sectional-style chart and the question scenes. Positions are nautical miles east (x) and north (y) of the airport reference point of Aviationary Field (KXYZ). Altitudes are feet. Magnetic variation is 10° West everywhere in the region (variation below): a magnetic direction is the true direction plus 10°. Fictional latitude and longitude (geo below) are for the chart grid and the navigation lessons of Section 9. The geography continues Sections 6 and 7: Cedar Flats 27 NM west of Aviationary Field, the ridge and Ridge Pass between them, the lake east of the field.",
  "bounds": [-42, -38, 64, 32],
+ "variation": {"deg": 10, "dir": "W", "note": "Fictional and the same everywhere in the region, so the numbers stay simple. On a real chart the variation changes slowly from place to place and several isogonic lines cross a sectional. The chart draws one isogonic line, labeled 10°W.", "isogonic": [[-30.6, -38], [-31.6, -8], [-32.5, 12], [-33.3, 32]]},
+ "geo": {"lat": 44.68333, "lon": -102.68333, "note": "FICTIONAL coordinates of the KXYZ airport reference point (N 44°41.0', W 102°41.0'). Latitude: 1 minute = 1 NM north or south. Longitude: 1 minute = cos(latitude) NM east or west, so the meridians come together toward the pole. geo.js toLatLon / fromLatLon."},
+ "navaids": [{"id": "XYZ", "name": "AVIATIONARY", "type": "VOR", "freq": "112.7", "x": 0.9, "y": -0.7, "elev": 1450, "note": "Fictional. On the field, south-east of the runways. The chart draws its compass rose oriented to magnetic north."}],
  "vex": 8,
  "airports": [
   {
@@ -431,11 +434,16 @@
    },
    {"name": "83", "kind": "highway", "pts": [[-28.3, -38], [-28.0, -14], [-28.1, 1.3], [-27.9, 12], [-26.5, 32]]}
   ],
+  "landmarks": [
+   {"id": "watertank", "kind": "tank", "name": "water tank", "x": -19.6, "y": 2.35, "agl": 120, "charted": true, "note": "A water tower beside Highway 26 west of the ridge. Charted as a tank: a small black circle with the word for it."},
+   {"id": "farm", "kind": "farm", "name": "farm with a red barn and a silo", "x": -10.3, "y": -0.6, "agl": 70, "charted": false, "note": "Not on the chart: sectionals do not show single farms. In 3D only, as a poor checkpoint (it looks like many others)."},
+   {"id": "elevator", "kind": "landmark", "name": "grain elevator", "x": -24.6, "y": 3.1, "agl": 131, "msl": 1640, "charted": true, "note": "Tall concrete grain bins 2.4 NM east of the Cedar Flats airport. Under 200 ft above the ground, so it is not an obstacle symbol: the chart shows it as a landmark (a small black square with its name)."},
+   {"id": "jct", "kind": "junction", "name": "Interstate 9 and Highway 26", "x": -3.3, "y": -1.75, "charted": true, "note": "Where Highway 26 meets Interstate 9, just south-west of Aviationary Field."}
+  ],
   "obstacles": [
-   {"x": -7.4, "y": -3.2, "msl": 1812, "agl": 305},
-   {"x": 12.6, "y": 6.4, "msl": 2049, "agl": 420},
-   {"x": 30.5, "y": -12.2, "msl": 1705, "agl": 499},
-   {"x": -24.6, "y": 3.1, "msl": 1640, "agl": 131, "name": "grain elevator"}
+   {"id": "twr-ridge", "x": -7.4, "y": -3.2, "msl": 1812, "agl": 305, "name": "radio tower"},
+   {"id": "twr-elk", "x": 12.6, "y": 6.4, "msl": 2049, "agl": 420},
+   {"id": "twr-bend", "x": 30.5, "y": -12.2, "msl": 1705, "agl": 499}
   ]
  },
  "pieces": [
@@ -445,7 +453,7 @@
    "title": "Class B",
    "view": [9, -32, 64, 22],
    "focus": ["b-core", "b-shelf1", "b-shelf2", "b-veil"],
-   "plane": {"x": 15.5, "y": -3.2, "alt": 4500, "hdg": 98}
+   "plane": {"x": 15.5, "y": -3.2, "alt": 3500, "hdg": 98}
   },
   {
    "id": "c",
@@ -469,7 +477,7 @@
    "focus": ["r-9001", "p-901", "moa-coyote", "a-901"],
    "plane": {"x": -18.5, "y": -15.2, "alt": 4500, "hdg": 236}
   },
-  {"id": "tfr", "title": "A TFR", "view": [-25, -9, -2, 9], "focus": ["tfr-fire"], "plane": {"x": -6.4, "y": 0.9, "alt": 5500, "hdg": 262}},
+  {"id": "tfr", "title": "A TFR", "view": [-25, -9, -2, 9], "focus": ["tfr-fire"], "plane": {"x": -6.4, "y": 0.9, "alt": 6500, "hdg": 262}},
   {"id": "a", "title": "Class A", "view": [-42, -38, 64, 32], "focus": ["a"]}
  ]
 }

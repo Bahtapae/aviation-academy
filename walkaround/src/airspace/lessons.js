@@ -2,7 +2,8 @@
 // the 3D airspace and the chart, a worked example (one sentence per step), a try with two clues and a try on your own.
 // Every rule here was read on the FAA page named in `src` (the AIM, or 14 CFR on eCFR) in December 2026; the numbers of
 // the region (floors, ceilings, hours) are fictional and come from region.json. Positions: NM east (x) and north (y)
-// of KXYZ; altitudes feet MSL. In this region true and magnetic courses are the same (region.json: variation 0).
+// of KXYZ; altitudes feet MSL. Magnetic variation is 10° West (region.json): magnetic = true + 10°. Scene `hdg` values
+// are true (they turn the 3D airplane); headings and courses in the facts are magnetic, the way a pilot reads them.
 // The Test (bank.js) asks about the same rules; these scenes and questions are kept different from its questions.
 // Plain module, no imports.
 
@@ -108,7 +109,7 @@ export const PARTS = [
     ],
     worked: {
       scene: { piece: 'd', plane: { x: 8, y: 4, alt: 3500, hdg: 90 }, clouds: [{ x: 10, y: 4, r: 6, base: 3800, top: 5600 }], vis: 7, time: '1:30 PM', show: [] },
-      facts: [['Altitude', '3,500 ft MSL, about 2,200 ft above the ground'], ['Heading', '090°, east toward Orchard'], ['Visibility', '7 statute miles'], ['Clouds', 'A layer over you, base 3,800 ft MSL']],
+      facts: [['Altitude', '3,500 ft MSL, about 2,200 ft above the ground'], ['Heading', '100° magnetic, east toward Orchard'], ['Visibility', '7 statute miles'], ['Clouds', 'A layer over you, base 3,800 ft MSL']],
       ask: 'What is the highest you may fly under this layer?',
       steps: [
         { hi: 'e', say: 'There is no magenta shading here, so Class E starts 1,200 ft above the ground, and at about 2,200 ft above it you are in Class E.', src: '14 CFR 71.71(e)' },
@@ -236,15 +237,15 @@ export const PARTS = [
     ],
     worked: {
       scene: { piece: 'tfr', plane: { x: -22, y: 2.28, alt: 4000, hdg: 96 }, route: [[-27, 2.8], [0, 0]], tfr: false, time: '10:00 AM', show: [] },
-      facts: [['Flight', 'Cedar Flats to Aviationary'], ['Course', '096° (in this region true and magnetic are the same)'], ['Now', 'Climbing through 4,000 ft MSL'], ['The ridge', 'Ridge Pass 4,100 ft; crests near the route up to about 5,300 ft'], ['NOTAMs', 'Checked: no TFR today']],
+      facts: [['Flight', 'Cedar Flats to Aviationary'], ['Course', '106° magnetic'], ['Now', 'Climbing through 4,000 ft MSL'], ['The ridge', 'Ridge Pass 4,100 ft; crests near the route up to about 5,300 ft'], ['NOTAMs', 'Checked: no TFR today']],
       ask: 'At which altitude should you level off for the cruise?',
       steps: [
         { hi: 'e', say: 'You will cruise in Class E more than 3,000 ft above the ground, so the VFR cruising altitude rule applies.', src: '14 CFR 91.159' },
-        { hi: 'e', say: 'A magnetic course from 0° to 179° takes an odd thousand plus 500 ft, so 096° gives 3,500, 5,500 or 7,500 ft.', src: '14 CFR 91.159(a)(1)' },
+        { hi: 'e', say: 'A magnetic course from 0° to 179° takes an odd thousand plus 500 ft, so 106° gives 3,500, 5,500 or 7,500 ft.', src: '14 CFR 91.159(a)(1)' },
         { hi: null, say: '3,500 ft is lower than Ridge Pass, and 5,500 ft clears the ground at the pass by only about 1,200 ft, with crests near 5,300 ft close by.' },
         { hi: null, say: '7,500 ft clears the ground near the route by about 2,000 ft or more.' },
       ],
-      answer: '7,500 ft MSL: it fits a 096° course and clears the ridge with room to spare.',
+      answer: '7,500 ft MSL: it fits a 106° magnetic course and clears the ridge with room to spare.',
       src: '14 CFR 91.159(a)(1)' },
     guided: {
       scene: { piece: 'd', plane: { x: -1.5, y: -2.5, alt: 2800, hdg: 30 }, tower: true, time: '11:00 AM', show: [] },

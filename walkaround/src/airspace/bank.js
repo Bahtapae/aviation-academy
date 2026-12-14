@@ -1,6 +1,8 @@
 // Section 8, Airspace and the rules of the air: the Test. 30 questions in the BANK-FORMAT.md shape.
 // The region is FICTIONAL (region.json): positions are NM east (x) and north (y) of Aviationary Field (KXYZ),
-// altitudes feet MSL, magnetic variation taken as 0. Every rule below was read on the FAA page in srcUrl.
+// altitudes feet MSL. Magnetic variation is 10° West (region.json): a magnetic course or heading is the true one plus 10°.
+// Scene `hdg` values are TRUE (they turn the 3D airplane on the true-north grid); the facts give headings and courses as
+// magnetic, the way a pilot reads them. Every rule below was read on the FAA page in srcUrl.
 // Why these 30, the ACS element and the FAA sample question each one mirrors: /mnt/project-files/section8/stage2/plan.md
 const AIM = (s) => `https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap${s}.html`;
 const CFR = (s) => `https://www.ecfr.gov/current/title-14/section-${s}`;
@@ -93,7 +95,7 @@ export const BANK = [
     src: '14 CFR 91.215(b)(4); 14 CFR 91.225(d)(3)', srcUrl: [CFR('91.215'), CFR('91.225')],
     why: 'Mirrors FAA sample PAR Q61 (when ADS-B Out is required: flying over a Class C below 10,000 ft MSL); ACS PA.I.E.S2 (equipment requirements).',
     scene: { piece: 'c', plane: { x: 6, y: -24, alt: 6500, hdg: 200 }, time: '4:15 PM', show: ['c-core', 'c-shelf'] },
-    facts: [['Altitude', '6,500 ft MSL, heading 200°'], ['Position', 'Right over Harlow Rgnl, above the top of its Class C (5,200 ft MSL)'],
+    facts: [['Altitude', '6,500 ft MSL, heading 210° magnetic'], ['Position', 'Right over Harlow Rgnl, above the top of its Class C (5,200 ft MSL)'],
       ['Radio', 'Not talking to Harlow Approach'], ['Mode C veil', 'You are outside the 30 NM ring around Riverbend']],
     ask: 'What equipment must be working for you to fly here?',
     choices: [
@@ -277,7 +279,7 @@ export const BANK = [
     src: '14 CFR 91.133(a); AIM 3-4-3', srcUrl: [CFR('91.133'), AIM('3_section_4')],
     why: 'ACS PA.I.E.K3 and S3 (special use airspace). FAA sample PAR Q15 tests entry into a MOA; the restricted-area rule is its usual partner.',
     scene: { piece: 'sua', plane: { x: -21.6, y: -19.5, alt: 4500, hdg: 240 }, time: 'Tuesday, 10:30 AM', show: ['r-9001'] },
-    facts: [['Altitude', '4,500 ft MSL, heading 240°'], ['Ahead', 'R-9001, about 2 NM ahead: surface to 10,000 ft MSL, Monday to Friday 7 AM to 7 PM. Controlling agency: Riverbend Center'],
+    facts: [['Altitude', '4,500 ft MSL, heading 250° magnetic'], ['Ahead', 'R-9001, about 2 NM ahead: surface to 10,000 ft MSL, Monday to Friday 7 AM to 7 PM. Controlling agency: Riverbend Center'],
       ['Radio', 'Not talking to anyone']],
     ask: 'May you fly through R-9001 now?',
     choices: [
@@ -306,7 +308,7 @@ export const BANK = [
     src: 'AIM 3-4-5', srcUrl: [AIM('3_section_4')],
     why: 'Mirrors FAA sample PAR Q15 (what to do VFR in a MOA); ACS PA.I.E.K3.',
     scene: { piece: 'sua', plane: { x: -25, y: 16, alt: 8500, hdg: 300 }, time: 'Wednesday, 2:15 PM', show: ['moa-coyote'] },
-    facts: [['Altitude', '8,500 ft MSL, heading 300°'], ['Position', 'Inside Coyote MOA (7,000 ft MSL up to, but not including, 18,000 ft)'],
+    facts: [['Altitude', '8,500 ft MSL, heading 310° magnetic'], ['Position', 'Inside Coyote MOA (7,000 ft MSL up to, but not including, 18,000 ft)'],
       ['MOA hours', 'Monday to Friday, 8 AM to 6 PM. It is in use now'], ['Radio', 'Not talking to anyone']],
     ask: 'What must you do to keep flying VFR through the MOA?',
     choices: [
@@ -336,7 +338,7 @@ export const BANK = [
     src: '14 CFR 91.137(a)(2), (c); AIM 3-5-3', srcUrl: [CFR('91.137'), AIM('3_section_5')],
     why: 'ACS PA.I.E.K3 and S3 name TFRs directly; 91.137 disaster-relief TFRs are commonly tested. The FAA sample set has no TFR question.',
     scene: { piece: 'tfr', plane: { x: -8, y: 1, alt: 6500, hdg: 262 }, tfr: true, route: [[-8, 1], [-13.1, 1.6], [-27, 2.8]], time: '11:05 AM', show: ['tfr-fire'] },
-    facts: [['Altitude', '6,500 ft MSL, heading 262° toward Ridge Pass'], ['NOTAM', 'Wildfire TFR (14 CFR 91.137(a)(2)): 3 NM around the fire, surface to 7,500 ft MSL. Ridge Pass is inside it'],
+    facts: [['Altitude', '6,500 ft MSL, heading 272° magnetic, toward Ridge Pass'], ['NOTAM', 'Wildfire TFR (14 CFR 91.137(a)(2)): 3 NM around the fire, surface to 7,500 ft MSL. Ridge Pass is inside it'],
       ['You', 'A private pilot, VFR, flying to Cedar Flats'], ['Weather', 'Clear, visibility 30 miles: you could go over the top or round it'], ['Radio', 'Flight following with Riverbend Center']],
     ask: 'May you fly through Ridge Pass today?',
     choices: [
@@ -380,7 +382,7 @@ export const BANK = [
     src: '14 CFR 91.117(a), (b), (c)', srcUrl: [CFR('91.117')],
     why: 'ACS PA.I.E.K1. The 250-knot limit below 10,000 ft MSL is the base rule of 91.117; no FAA sample covers it.',
     scene: { piece: 'eg', plane: { x: -33, y: -6, alt: 7500, hdg: 80 }, time: '10:10 AM', show: [] },
-    facts: [['Altitude', '7,500 ft MSL, heading 080°'], ['Airspace', 'Class E, far from any Class B, C or D airport']],
+    facts: [['Altitude', '7,500 ft MSL, heading 090° magnetic'], ['Airspace', 'Class E, far from any Class B, C or D airport']],
     ask: 'What is the highest indicated airspeed any airplane may fly here?',
     choices: [
       ['200 knots.', '200 knots is the limit under a Class B shelf, and low down near Class C or D airports.'],
@@ -395,7 +397,7 @@ export const BANK = [
     why: 'ACS PA.I.D.K2 names VFR cruising altitudes. The 91.159 odd/even rule is a standard question; the FAA sample set has none.',
     scene: { piece: 'eg', view: [-30, 0, 0, 24], pose: { target: [-15, 12, 2500], az: 170, el: 26, dist: 32 },
       plane: { x: -24, y: 5.1, alt: 4000, hdg: 53 }, route: [[-27, 2.8], [-3, 21]], time: '8:30 AM', show: [] },
-    facts: [['Flight', 'Cedar Flats to Northfork, VFR'], ['Magnetic course', '053°'], ['Altitude', 'Climbing through 4,000 ft MSL'],
+    facts: [['Flight', 'Cedar Flats to Northfork, VFR'], ['Magnetic course', '063°'], ['Altitude', 'Climbing through 4,000 ft MSL'],
       ['Ground', 'Below 2,100 ft MSL all along the route']],
     ask: 'Which cruising altitude fits the VFR rule for this course?',
     choices: [
@@ -411,7 +413,7 @@ export const BANK = [
     why: 'ACS PA.I.D.K2 names VFR cruising altitudes. The 91.159 odd/even rule is a standard question; the FAA sample set has none.',
     scene: { piece: 'eg', view: [-24, -14, 4, 4], pose: { target: [-10, -5, 2500], az: 150, el: 26, dist: 30 },
       plane: { x: -6, y: -2.9, alt: 4000, hdg: 245 }, route: [[0, 0], [-21, -10]], time: '1:50 PM', show: [] },
-    facts: [['Flight', 'Aviationary to Pine Hollow, VFR'], ['Magnetic course', '245°'], ['Altitude', 'Climbing through 4,000 ft MSL'],
+    facts: [['Flight', 'Aviationary to Pine Hollow, VFR'], ['Magnetic course', '254°'], ['Altitude', 'Climbing through 4,000 ft MSL'],
       ['Ground', 'Up to about 3,100 ft MSL near the south end of the ridge']],
     ask: 'Which cruising altitude fits the VFR rule for this course?',
     choices: [
@@ -459,7 +461,7 @@ export const BANK = [
     src: '14 CFR 91.129(c)(1); AIM 3-2-5; AIM 3-2-6', srcUrl: [CFR('91.129'), AIM('3_section_2')],
     why: 'ACS PA.I.E.R1 and K1. Reading a Class D ceiling and knowing that flying above it needs no call is a common chart question (same family as FAA sample PAR Q5 and Q7).',
     scene: { piece: 'd', plane: { x: 0, y: 6, alt: 4500, hdg: 180 }, tower: true, route: [[0, 8], [0, -8]], time: '2:05 PM', show: ['d-xyz'] },
-    facts: [['Altitude', '4,500 ft MSL, heading 180°'], ['Course', 'Straight over Aviationary Field'],
+    facts: [['Altitude', '4,500 ft MSL, heading 190° magnetic'], ['Course', 'Straight over Aviationary Field'],
       ['Class D', 'From the surface to 4,000 ft MSL (the chart shows "40"). Tower open'], ['Radio', 'Not talking to the tower']],
     ask: 'What is your decision?',
     choices: [

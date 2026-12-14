@@ -191,3 +191,65 @@ export const STYLE = {
 };
 // 3D world: X east, Y up, Z south (so north is away from a camera that looks north). One unit = one NM on the ground.
 export const toWorld = (x, y, ft = 0, vex = VEX) => [x, ftToUnits(ft, vex), -y];
+
+// ---------------------------------------------------------------- Section 9 additions (Charts and navigation)
+// Everything below is new and additive: Section 8 code above does not depend on it.
+// Magnetic variation (region.json `variation`): 10° West, the same everywhere in the fictional region.
+// "East is least, West is best": with West variation, magnetic = true + variation; with East, magnetic = true - variation.
+export const VARIATION = REGION.variation || { deg: 0, dir: 'E' };
+export const VAR_W = VARIATION.dir === 'W' ? VARIATION.deg : -VARIATION.deg;   // degrees to add to a true direction
+export const norm360 = (d) => ((d % 360) + 360) % 360;
+export const trueToMag = (t, varW = VAR_W) => norm360(t + varW);
+export const magToTrue = (m, varW = VAR_W) => norm360(m - varW);
+// a direction the way a pilot writes it: three digits, 360 rather than 000 (no unit: callers add °T, °M or °C)
+export const deg3 = (d) => String(Math.round(norm360(d)) % 360 || 360).padStart(3, '0');
+
+// Fictional latitude and longitude (region.json `geo`, the KXYZ airport reference point). One minute of latitude is
+// one NM; one minute of longitude is cos(latitude) NM, so meridians come together toward the pole. The flat NM grid
+// of the region maps to the globe as x = (lon - lon0) * 60 * cos(lat), y = (lat - lat0) * 60 (a sinusoidal projection
+// about KXYZ's meridian): a meridian away from the centre leans toward it, as on a real chart.
+export const GEO = REGION.geo || { lat: 45, lon: -100 };
+export const toLatLon = (x, y) => { const lat = GEO.lat + y / 60; return [lat, GEO.lon + x / (60 * Math.cos(lat * D2R))]; };
+export const fromLatLon = (lat, lon) => [(lon - GEO.lon) * 60 * Math.cos(lat * D2R), (lat - GEO.lat) * 60];
+// degrees, minutes as a chart writes them: N 44°41.0'  W 102°41.0'
+export function fmtLat(lat, dp = 1) { const a = Math.abs(lat), d = Math.floor(a + 1e-9), m = (a - d) * 60; return `${lat >= 0 ? 'N' : 'S'} ${d}°${m.toFixed(dp).padStart(dp ? 3 + dp : 2, '0')}'`; }
+export function fmtLon(lon, dp = 1) { const a = Math.abs(lon), d = Math.floor(a + 1e-9), m = (a - d) * 60; return `${lon >= 0 ? 'E' : 'W'} ${d}°${m.toFixed(dp).padStart(dp ? 3 + dp : 2, '0')}'`; }
+// The angle from grid north (straight up the chart) to true north at a point, degrees, clockwise positive: the lean of
+// the meridian there. It is 0 on KXYZ's meridian and about 2° at the chart's edges.
+export function meridianLean(x, y) { const [lat, lon] = toLatLon(x, y); return Math.atan(-(lon - GEO.lon) * Math.sin(lat * D2R) * D2R) / D2R; }
+// Bearing on the chart grid, and the true course the way a plotter measures it: against the meridian at the middle of
+// the line (the meridians lean a little, so the middle one gives the best average).
+export const gridBearing = (a, b) => norm360(Math.atan2(b[0] - a[0], b[1] - a[1]) / D2R);
+export const trueCourse = (a, b) => norm360(gridBearing(a, b) - meridianLean((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
+export const distNm = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+export const NM_PER_SM = 0.868976;              // 1 statute mile = 5,280 ft; 1 NM = 6,076.12 ft
+export const nmToSm = (nm) => nm / NM_PER_SM;
+export const smToNm = (sm) => sm * NM_PER_SM;
+// the highest ground under a line (sampled every 0.05 NM), and where it is
+export function maxElevOnLine(a, b, step = 0.05) { const n = Math.max(2, Math.ceil(distNm(a, b) / step)); let best = -1e9, at = null;
+  for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, e = elevFt(x, y); if (e > best) { best = e; at = [x, y, t]; } }
+  return { ft: best, at }; }
+// navaids and the landmarks of Section 9 (region.json `navaids`, `land.landmarks`), and every named feature a chart
+// symbol stands for, with one id each, for the chart <-> 3D links
+export const NAVAIDS = REGION.navaids || [];
+export const LANDMARKS = L.landmarks || [];
+// Every named thing on the ground that a chart symbol stands for, with one id each (the chart <-> 3D links of
+// Section 9): { id, kind, name, x, y, pts? (rivers and roads), r? (towns), agl?, msl? }. Ids: apt:KXYZ, town:Cedar Flats,
+// river:North Fork, road:26, lake, pass, peak, obst:twr-ridge, lm:watertank, nav:XYZ.
+let FEATS = null;
+export function features() {
+  if (FEATS) return FEATS;
+  const out = [];
+  for (const a of REGION.airports) out.push({ id: 'apt:' + a.id, kind: 'airport', name: `${a.full} (${a.id})`, x: a.x, y: a.y, elev: a.elev });
+  for (const c of L.cities) out.push({ id: 'town:' + c.name, kind: 'town', name: c.name.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()), x: c.x, y: c.y, r: c.r });
+  for (const r of L.rivers) { const m = r.pts[Math.floor(r.pts.length / 2)]; out.push({ id: 'river:' + r.name, kind: 'river', name: r.name, x: m[0], y: m[1], pts: r.pts }); }
+  for (const r of L.roads) { const m = r.pts[Math.floor(r.pts.length / 2)]; out.push({ id: 'road:' + r.name, kind: r.kind, name: r.kind === 'interstate' ? `Interstate ${r.name}` : `Highway ${r.name}`, x: m[0], y: m[1], pts: r.pts }); }
+  out.push({ id: 'lake', kind: 'lake', name: L.lake.name, x: L.lake.x, y: L.lake.y, elev: L.lake.elev });
+  { const R = L.ridge; out.push({ id: 'pass', kind: 'pass', name: R.passName, x: ridgeX(R.passY), y: R.passY, elev: R.pass });
+    out.push({ id: 'peak', kind: 'peak', name: 'Highest point of The Ridge', x: ridgeX(R.peakY), y: R.peakY, elev: Math.round(ridgeCrestFt(R.peakY)) }); }
+  for (const o of L.obstacles) out.push({ id: 'obst:' + o.id, kind: 'obstacle', name: o.name ? o.name.charAt(0).toUpperCase() + o.name.slice(1) : 'Tower', x: o.x, y: o.y, agl: o.agl, msl: o.msl });
+  for (const m of LANDMARKS) out.push({ id: 'lm:' + m.id, kind: m.kind, name: m.name.charAt(0).toUpperCase() + m.name.slice(1), x: m.x, y: m.y, agl: m.agl, charted: m.charted !== false });
+  for (const n of NAVAIDS) out.push({ id: 'nav:' + n.id, kind: 'vor', name: `${n.name.charAt(0)}${n.name.slice(1).toLowerCase()} ${n.type} (${n.id}) ${n.freq}`, x: n.x, y: n.y, elev: n.elev });
+  return (FEATS = out);
+}
+export const feature = (id) => features().find((f) => f.id === id) || null;

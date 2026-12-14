@@ -1,0 +1,184 @@
+<title>Charts and Navigation: the chart and the 3D region side by side | Section 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
+<style>
+/* Section 9, Charts and navigation. One trip across Section 8's fictional region, Aviationary Field to Cedar Flats
+   through Ridge Pass, seen two ways at once: the 3D world and the sectional-style chart, side by side, joined (pick a
+   symbol on the chart and the 3D view flies to the thing itself, and the other way round). The step card sits on the
+   right on a computer; on a phone the two views stack, a button swaps which one is big, and the card is a sheet
+   that slides up from the bottom. Study a part at a time, or Explore. */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--studio-bg);color:var(--ink);font:15px/1.45 "B612",system-ui,sans-serif}
+body{overflow:hidden;--card:clamp(330px,27vw,420px);--head:64px}
+a{color:var(--blue)}
+button{font:600 13px var(--display);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) var(--card);grid-template-rows:var(--head) minmax(0,1fr);background:radial-gradient(120% 90% at 30% 30%,#10233a,#07101a 70%)}
+/* ---------------------------------------------------------------- the header */
+#top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(7,16,26,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:6}
+#title{display:flex;align-items:baseline;gap:10px;min-width:0}
+#title a.back{font:600 12px var(--display);text-decoration:none;color:var(--muted);white-space:nowrap}#title a.back:hover{color:#fff}
+#title .kick{font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#F48CC4;white-space:nowrap}
+#title h1{margin:0;font:600 19px/1.15 var(--display);letter-spacing:-.015em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modes{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-left:auto;flex:none}
+html #modes a{font:600 13px var(--display);color:var(--muted);text-decoration:none;padding:5px 15px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center;transition:background .15s,color .15s}
+html #modes a:hover{color:#fff}
+html #modes a[aria-current=page]{background:var(--mag-btn);color:#fff;box-shadow:0 8px 20px -10px rgba(224,85,159,.8)}
+/* ---------------------------------------------------------------- the two views */
+.pane{position:relative;overflow:hidden;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.pane>.ph{display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:44px;border-bottom:1px solid var(--line);background:rgba(8,18,28,.72);z-index:3}
+.ph h2{margin:0;font:600 13.5px var(--display);color:#fff;letter-spacing:-.005em;white-space:nowrap}
+.ph small{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .acts{margin-left:auto;display:flex;gap:6px;flex:none}
+.ph button{min-height:30px;padding:4px 11px;font-size:12px;background:rgba(14,28,42,.8)}
+.ph .swap{display:none}
+#world{grid-column:1;grid-row:2}
+#stage{position:relative;flex:1}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#veil{position:absolute;inset:0;display:grid;place-items:center;z-index:3;background:radial-gradient(120% 90% at 50% 35%,#12263a,#07101a 70%);transition:opacity .5s}
+#veil.out{opacity:0;pointer-events:none}
+#veil div{text-align:center;color:var(--muted);font:600 14px var(--display)}
+#veil i{display:block;width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin:12px auto 0;overflow:hidden}
+#veil i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#C93A86,#E0559F);transition:width .2s}
+.fict3d{position:absolute;left:10px;bottom:9px;z-index:2;font:700 10px/1.2 "B612",system-ui,sans-serif;letter-spacing:.06em;color:#F7B6D8;background:rgba(7,16,26,.75);border:1px solid rgba(224,85,159,.45);border-radius:6px;padding:4px 8px;pointer-events:none}
+.vex3d{position:absolute;right:10px;bottom:9px;z-index:2;font:600 10.5px var(--display);color:var(--muted);background:rgba(7,16,26,.7);border-radius:6px;padding:4px 8px;pointer-events:none}
+#chartpane{grid-column:2;grid-row:2}
+#chartwrap{position:relative;flex:1;background:#152230}
+#chart{position:absolute;inset:0}
+#chart svg{display:block;width:100%;height:100%}
+#tools{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;z-index:5;display:flex;justify-content:center;pointer-events:none;max-width:calc(100% - 16px)}
+#tools>*{pointer-events:auto}
+.pl-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 8px;border-radius:14px;background:rgba(7,16,26,.9);border:1px solid var(--line2);box-shadow:0 14px 30px -14px rgba(0,0,0,.9)}
+.pl-bar .pl-t{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#F48CC4;padding:0 4px}
+.pl-bar .pl-g{display:flex;gap:3px}
+.pl-bar button{min-height:30px;min-width:32px;padding:3px 8px;font-size:12px}
+#nodata{display:none}
+/* ---------------------------------------------------------------- the card */
+#side{grid-column:3;grid-row:2;overflow-y:auto;padding:12px 12px 22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#0b1724,#081320)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--glass-solid);box-shadow:0 24px 50px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
+#sheetbar{display:none}
+#note{font-size:11.5px;color:var(--muted);padding:0 4px;line-height:1.5;margin:0}
+/* the step's buttons stay in sight at the bottom of the card while its text scrolls */
+#panel .pfoot{position:sticky;bottom:-22px;z-index:3;margin:14px -16px -16px;padding:10px 16px 14px;border-radius:0 0 16px 16px;background:linear-gradient(180deg,rgba(13,25,38,.0),rgba(13,25,38,.96) 22%)}
+@media (max-width:899px){#panel .pfoot{bottom:calc(-16px - env(safe-area-inset-bottom));margin:12px -12px -14px;padding:10px 12px 12px}}
+/*SHARED-PANEL-CSS*/
+/* ---------------------------------------------------------------- Section 9 pieces of the card */
+#panel .mins{font:600 12px var(--display);color:var(--muted)}
+#panel .say b,#panel .lede b{color:#fff}
+.unit{display:inline-block;font:700 10.5px/1 "B612 Mono",ui-monospace,monospace;padding:2px 5px;border-radius:4px;margin-left:2px;vertical-align:1px;border:1px solid currentColor}
+.u-t{color:#8BD3F7}.u-m{color:#F7B6D8}.u-c{color:#F2C46B}.u-nm{color:#A6E3B8}.u-sm{color:#F2A58A}.u-ft{color:#C9D3DB}
+.measure{display:grid;grid-template-columns:auto auto 1fr;gap:8px 10px;align-items:center;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.measure label{font:600 13px var(--display);color:var(--muted)}
+.measure input{width:96px;font:700 18px "B612 Mono",ui-monospace,monospace;color:#fff;background:#0b1825;border:1.5px solid var(--line2);border-radius:10px;padding:6px 10px;text-align:right}
+.measure input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.measure input.ok{border-color:var(--ok)}.measure input.no{border-color:var(--no)}
+.measure .u{font:700 13px "B612 Mono",monospace;color:var(--muted)}
+.notes{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.notes li{padding:8px 11px;border-radius:10px;background:rgba(242,145,138,.08);border:1px solid rgba(242,145,138,.35);font-size:13.5px}
+.notes li.tip{background:rgba(139,189,242,.08);border-color:rgba(139,189,242,.35)}
+.pick4{display:grid;gap:8px;margin:10px 0}
+.pick4 label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line2);cursor:pointer;font-size:14px}
+.pick4 input{width:20px;height:20px;accent-color:#E0559F;flex:none}
+.pick4 label.ok{border-color:var(--ok)}.pick4 label.no{border-color:var(--no)}
+.pick4 .why{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.rank{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px;counter-reset:r}
+.rank li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03)}
+.rank .ctl{display:grid;grid-template-columns:auto auto;gap:4px}
+.rank .ctl .see{grid-column:1/-1}
+#panel .rank li .ctl button{min-height:30px;min-width:34px;padding:2px 8px;font-size:12px}
+.rank li::before{counter-increment:r;content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12.5px var(--display);background:rgba(255,255,255,.1)}
+.rank li.ok{border-color:var(--ok)}.rank li.no{border-color:var(--no)}
+.rank li>span{font-size:14px}
+.rank li .why{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.rank li button{min-height:32px;min-width:34px;padding:2px 8px}
+.rank li .see{font-size:11.5px;min-width:0}
+.figure{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(139,189,242,.07);border:1px solid rgba(139,189,242,.3);font-size:13.5px}
+.figure b{color:#fff}
+.oral{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.oral textarea{width:100%;min-height:84px;margin-top:6px;font:14px/1.4 "B612",system-ui,sans-serif;color:var(--ink);background:#0b1825;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;resize:vertical}
+.model{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(98,211,150,.08);border:1px solid rgba(98,211,150,.4)}
+#panel .model ol,#panel .model ul{margin:6px 0 0;padding-left:20px}
+.acs{font:600 11.5px var(--display);color:var(--muted)}
+.feat-card h2{margin:6px 0 4px}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.found span{font:600 12px var(--display);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.found span.on{border-color:var(--ok);color:#fff;background:rgba(98,211,150,.12)}
+/* ---------------------------------------------------------------- no WebGL: the chart and the card carry the page */
+body.no3d #world{display:none}
+body.no3d #app{grid-template-columns:minmax(0,1fr) var(--card)}
+body.no3d #chartpane{grid-column:1}
+body.no3d #side{grid-column:2}
+body.no3d #nodata{display:block;padding:10px 12px;font-size:13px}
+/* ---------------------------------------------------------------- a laptop: the two views stacked on the left */
+@media (max-width:1199px) and (min-width:900px){
+  #app{grid-template-columns:minmax(0,1fr) var(--card);grid-template-rows:var(--head) minmax(0,.82fr) minmax(0,1.18fr)}
+  #world{grid-column:1;grid-row:2;border-bottom:1px solid var(--line)}
+  #chartpane{grid-column:1;grid-row:3}
+  #side{grid-column:2;grid-row:2/4}
+  body.no3d #app{grid-template-rows:var(--head) minmax(0,1fr)}
+  body.no3d #chartpane{grid-row:2}
+}
+/* ---------------------------------------------------------------- a phone: stacked views, a swap button, the card in a sheet */
+@media (max-width:899px){
+  body{--head:auto;--sheet:var(--sheet-h,96px)}
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.5fr) minmax(0,1fr) var(--sheet)}
+  #top{padding:7px 10px;gap:8px;flex-wrap:wrap}
+  #title{flex-wrap:wrap;gap:2px 8px;width:100%}
+  #title h1{font-size:16px;width:100%}
+  #modes{margin-left:0;width:100%}
+  html #modes a{flex:1;justify-content:center;min-height:36px}
+  #world{grid-column:1;grid-row:2;border-right:0;border-bottom:1px solid var(--line)}
+  #chartpane{grid-column:1;grid-row:3;border-right:0}
+  body.swapped #world{grid-row:3}
+  body.swapped #chartpane{grid-row:2;border-bottom:1px solid var(--line)}
+  .ph{min-height:38px!important;padding:4px 8px!important}
+  .ph .swap{display:inline-flex}
+  .ph small{display:none}
+  #side{position:fixed;left:0;right:0;bottom:0;height:min(var(--open-h,72vh),calc(100% - 70px));z-index:20;border-radius:18px 18px 0 0;border-top:1px solid var(--line2);box-shadow:0 -24px 50px -20px rgba(0,0,0,.9);padding:0 10px calc(16px + env(safe-area-inset-bottom));transform:translateY(calc(100% - var(--sheet)));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  body.sheet-open #side{transform:none}
+  #sheetbar{display:flex;position:sticky;top:0;z-index:2;align-items:center;gap:8px;padding:6px 2px 8px;background:linear-gradient(180deg,#0b1724 70%,rgba(11,23,36,0))}
+  #sheetbar .grip{position:absolute;left:50%;top:5px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.28)}
+  #sheetbar button.toggle{margin-top:10px;flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border-radius:12px;min-height:46px;padding:6px 12px;background:rgba(255,255,255,.05)}
+  #sheetbar .st{display:block;font:600 14px var(--display);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sheetbar .ss{display:block;font:600 11.5px var(--display);color:var(--muted)}
+  #sheetbar .chev{flex:none;font-size:16px;transition:transform .2s}
+  body.sheet-open #sheetbar .chev{transform:rotate(180deg)}
+  #panel{padding:12px 12px 14px}
+  #panel h2{font-size:17px}
+  #tools{bottom:36px}
+  .pl-bar{gap:4px;padding:5px 6px;flex-wrap:nowrap}
+  .pl-bar .pl-t,.pl-bar [data-n=here],.pl-bar [data-n=say]{display:none}
+  .pl-bar button{min-height:40px;min-width:38px;padding:4px 7px}
+  .fict3d{font-size:9px}
+  body.no3d #app{grid-template-rows:auto minmax(0,1fr) var(--sheet)}
+  body.no3d #chartpane{grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){#side{transition:none!important}html #modes a{transition:none}}
+</style>
+<div id="app">
+  <header id="top">
+    <div id="title"><a class="back" href="../#/course/9">‹ Course</a><span class="kick">Section 09</span><h1>Charts and navigation</h1></div>
+    <nav id="modes" aria-label="Mode"><a href="#study" data-mode="study" aria-current="page">Study</a><a href="#explore" data-mode="explore" aria-current="false">Explore</a></nav>
+  </header>
+  <section id="world" class="pane" aria-label="The fictional region in 3D">
+    <div class="ph"><h2>3D</h2><small>The region, from the air</small><div class="acts"><button type="button" id="drape" aria-pressed="false" title="Lay the chart on the land">Chart on the land</button><button type="button" class="swap" data-swap aria-label="Make the chart the big view">⇅ Swap</button></div></div>
+    <div id="stage"><canvas id="c"></canvas><div id="labels"></div><span class="fict3d">FICTIONAL · NOT FOR NAVIGATION</span><span class="vex3d">Heights ×8</span>
+      <div id="veil"><div>Building the region…<i><b></b></i></div></div></div>
+  </section>
+  <section id="chartpane" class="pane" aria-label="The sectional-style chart">
+    <div class="ph"><h2>Chart</h2><small>Fictional · not for navigation</small><div class="acts"><button type="button" id="plotter-btn" aria-pressed="false">Plotter</button><button type="button" class="swap" data-swap aria-label="Make the 3D view the big view">⇅ Swap</button></div></div>
+    <div id="chartwrap"><div id="chart"></div><div id="tools"></div></div>
+  </section>
+  <aside id="side" aria-label="Lesson">
+    <div id="sheetbar"><span class="grip" aria-hidden="true"></span><button type="button" class="toggle" aria-expanded="false" aria-controls="panel"><span><span class="st" id="sheet-t">Charts and navigation</span><span class="ss" id="sheet-s">Open the lesson</span></span><span class="chev" aria-hidden="true">▲</span></button></div>
+    <div id="nodata" class="card"><b>This browser can’t draw the 3D view.</b> The chart, the plotter and the lessons still work.</div>
+    <section id="panel" class="card qmode"><div id="panel-body"></div><p id="panel-live" class="sr" aria-live="polite"></p></section>
+    <p id="note">Everything in this region is fictional and made for training: the airports, the chart, its coordinates and the 10° West variation. Heights in 3D are stretched 8 times and small things are drawn larger than true, so they can be seen. Facts about real charts and navigation come from FAA handbooks, linked on each step.</p>
+  </aside>
+</div>
+<script>/*BUNDLE*/</script>

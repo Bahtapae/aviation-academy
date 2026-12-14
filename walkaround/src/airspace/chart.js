@@ -8,7 +8,8 @@
 // How each kind of airspace is drawn is set in SYM below, in one place, so it is easy to change after the FAA check.
 // The reader can move the chart (wheel or pinch to zoom, drag or two fingers to pan, double-click to zoom in, the
 // buttons); the lesson can draw on it (setRoute, setMark, setPlane). Symbol facts: section8/stage1/facts-chart-symbols.md.
-import { REGION, BOUNDS, STYLE, AIRSPACE, outline, ringInner, heightGrid, isWater, ridgeX, ridgeCrestFt, airport, elevFt } from './geo.js';
+import { REGION, BOUNDS, STYLE, AIRSPACE, outline, ringInner, heightGrid, isWater, ridgeX, ridgeCrestFt, airport, elevFt,
+  GEO, VARIATION, toLatLon, fromLatLon, trueCourse, trueToMag, NAVAIDS, LANDMARKS, features } from './geo.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const L = REGION.land;
@@ -48,12 +49,13 @@ export const LAND = {
 };
 // obstacles are blue on current FAA charts (IAC 2, section 3.4.5, item 3)
 const OBST = '#1f5f9e';
+const MEFC = '#1d5fa8';
 // how far the reader may zoom in: the narrowest view across, NM
 const MIN_W = 2.4;
 // level of detail: the fewest pixels per NM at which a kind of label shows
-const LOD = { as: 0, veil: 3, apt: 5, block: 13, city: 3, town: 11, range: 5, spot: 8, pass: 6, obst: 14, lake: 9, river: 15, shield: 9, route: 0, own: 0 };
+const LOD = { as: 0, veil: 3, apt: 5, block: 13, city: 3, town: 11, range: 5, spot: 8, pass: 6, obst: 14, lake: 9, river: 15, shield: 9, route: 0, own: 0, grat: 3.5, iso: 2.5, nav: 2.5, navbox: 6, lm: 12, mef: 2.6 };
 const lscale = (ppn) => Math.min(1, Math.max(0.72, 0.6 + ppn * 0.045));   // words and symbols shrink a little on a far view
-const PRIO = { as: 100, route: 99, own: 98, veil: 90, block: 80, apt: 80, pass: 66, city: 70, spot: 60, range: 50, town: 45, lake: 40, obst: 38, shield: 30, river: 20 };
+const PRIO = { as: 100, route: 99, own: 98, veil: 90, block: 80, apt: 80, pass: 66, city: 70, spot: 60, range: 50, town: 45, lake: 40, obst: 38, shield: 30, river: 20, grat: 24, iso: 56, nav: 85, navbox: 75, lm: 36, mef: 62 };
 const AIRLIKE = new Set(['as', 'veil', 'route', 'own']);   // labels that only have to keep clear of each other
 
 // ---------------------------------------------------------------- small helpers
@@ -104,6 +106,25 @@ function css(pre) {
 .${pre} .grat .tk{stroke-opacity:.42;stroke-width:calc(var(--u)*4);stroke-dasharray:calc(var(--u)*1) calc(var(--pp,10px) - var(--u)*1)}
 .${pre} .grat .tk5{stroke-opacity:.5;stroke-width:calc(var(--u)*8);stroke-dasharray:calc(var(--u)*1.2) calc(var(--pp,10px)*5 - var(--u)*1.2)}
 .${pre}.notk .grat .tk,.${pre}.notk5 .grat .tk5{display:none}
+.${pre} .grat.ll{stroke:#3d5b72;stroke-opacity:.42;stroke-width:calc(var(--u)*.9)}
+.${pre} .grat .tkm{stroke-opacity:.55;stroke-width:calc(var(--u)*5);stroke-dasharray:calc(var(--u)*1) calc(var(--pp,10px)*var(--k,1) - var(--u)*1)}
+.${pre} .grat .tkm10{stroke-opacity:.62;stroke-width:calc(var(--u)*11);stroke-dasharray:calc(var(--u)*1.3) calc(var(--pp,10px)*var(--k,1)*10 - var(--u)*1.3)}
+.${pre}.notk .grat .tkm,.${pre}.notk5 .grat .tkm10{display:none}
+.${pre} .iso{fill:none;stroke:${MAG};stroke-opacity:.9;stroke-width:calc(var(--u)*1.5);stroke-dasharray:calc(var(--u)*10) calc(var(--u)*6)}
+.${pre} [data-feat]{cursor:pointer}
+.${pre} .fhit{fill:none;stroke:#000;stroke-opacity:0;stroke-width:16px;pointer-events:stroke;cursor:pointer;outline:none}
+.${pre} .fhit:focus-visible{stroke:#F2A900;stroke-opacity:.8;stroke-width:3px}
+.${pre} .lbl[data-feat]:focus-visible{outline:2px solid #F2A900;outline-offset:2px}
+.${pre} .fhl-line{fill:none;stroke:#F2A900;stroke-opacity:.55;stroke-width:calc(var(--u)*9);stroke-linecap:round;stroke-linejoin:round}
+.${pre} .fhl-ring{fill:#F2A900;fill-opacity:.12;stroke:#F2A900;stroke-width:calc(var(--u)*2.4)}
+.${pre} .fhl-dot{animation:${pre}-pulse 1.6s ease-in-out infinite}
+@keyframes ${pre}-pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.${pre} .fhl-dot{animation:none}}
+.${pre}.nav .area{pointer-events:none}
+.${pre}.nav .lbl[data-feat]:hover text{stroke:#FFF1C2;stroke-width:4.5px;stroke-opacity:1}
+.${pre} .lbl.fsel text{stroke:#FFD873;stroke-width:5px;stroke-opacity:1}
+.${pre} path.fsel{stroke:#E39A00!important;stroke-width:2.6px!important}
+.${pre} .lbl.lm text{font-size:9px}
 .${pre} .rt-case{fill:none;stroke:#fff;stroke-opacity:.92;stroke-width:calc(var(--u)*6.5);stroke-linejoin:round;stroke-linecap:round}
 .${pre} .rt-line{fill:none;stroke:${ROUTE};stroke-width:calc(var(--u)*3.2);stroke-linejoin:round;stroke-linecap:round}
 .${pre} .mark text{white-space:pre}
@@ -252,7 +273,7 @@ function summit(pts, within) { const g = heightGrid(); let best = -1, at = null;
 // ================================================================= the chart
 export function createChart(host, opts = {}) {
   const pre = 'asc' + (++UID), [bx0, by0, bx1, by1] = BOUNDS;
-  const listeners = { pick: [], hover: [], view: [] }, emit = (ev, v) => (listeners[ev] || []).forEach((cb) => cb(v));
+  const listeners = { pick: [], hover: [], view: [], feature: [], fhover: [], frame: [] }, emit = (ev, v) => (listeners[ev] || []).forEach((cb) => cb(v));
   const ZOOM = opts.zoom !== false;                    // the reader may move and zoom the chart
   host.classList.add('as-chart-host');
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
@@ -263,8 +284,19 @@ export function createChart(host, opts = {}) {
   const defs = el('defs', {}, svg);
   { const cp = el('clipPath', { id: `${pre}-region`, clipPathUnits: 'userSpaceOnUse' }, defs); el('rect', { x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0 }, cp); }
   const clip = `url(#${pre}-region)`;
-  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LR = el('g', { class: 'route' }, svg), LP = el('g', { class: 'airports' }, svg),
-    LT = el('g', { class: 'labels' }, svg), LH = el('g', { class: 'hits' }, svg), LO = el('g', { class: 'own' }, svg), LM = el('g', { class: 'marks' }, svg);
+  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LF = el('g', { class: 'fhl' }, svg), LR = el('g', { class: 'route' }, svg), LP = el('g', { class: 'airports' }, svg),
+    LT = el('g', { class: 'labels' }, svg), LH = el('g', { class: 'hits' }, svg), LO = el('g', { class: 'own' }, svg), LM = el('g', { class: 'marks' }, svg), LX = el('g', { class: 'tools' }, svg);
+  // Section 9 (opts.nav): the XYZ VOR with its compass rose, the route landmarks, and every named feature clickable
+  // (emits 'feature' with a geo.js features() id). Section 8 leaves it off and its chart reads as before.
+  const NAV = !!opts.nav;
+  const FEATS = NAV ? new Map(features().map((q) => [q.id, q])) : null;
+  if (NAV) svg.classList.add('nav');
+  // mark a group as the chart's picture of a named feature; focusable ones can be picked with Enter
+  function featTag(g, id, quiet = false) {
+    const q = FEATS && FEATS.get(id); if (!q) return;
+    g.setAttribute('data-feat', id);
+    if (!quiet) { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', q.name + (opts.featHint || ': show it in 3D')); }
+  }
   const scaled = [];                                   // { g, x, y, rot } groups kept at a steady size on screen
   const labels = [];                                   // { g, x, y, kind, ids, box }
   const sym = (parent, x, y, rot = 0, cls = 'sym') => { const g = el('g', { class: cls }, parent); const s = { g, x, y, rot }; scaled.push(s); return s; };
@@ -276,21 +308,48 @@ export function createChart(host, opts = {}) {
   const rimg = el('image', { class: 'relief', x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0, preserveAspectRatio: 'none' }, L0);
   rimg.setAttribute('href', relief.toDataURL('image/jpeg', 0.9));
   const timg = el('image', { class: 'relief tile', preserveAspectRatio: 'none' }, L0); timg.style.display = 'none'; timg.style.transition = 'opacity .35s';
-  // the graticule, every 10 NM, with a tick every NM and a longer one every 5 (like the minute ticks on a sectional)
-  { const g = el('g', { class: 'grat' }, L0), d = [];
+  // the graticule. opts.grid 'latlon' (the default): lines of latitude and longitude every 30 minutes, as on a sectional,
+  // ticked every minute with a longer tick every 10 minutes. The coordinates are fictional (geo.js toLatLon): one minute
+  // of latitude is 1 NM, one minute of longitude is cos(latitude) NM, so the meridians lean together toward the pole.
+  // opts.grid 'nm': the plain grid every 10 NM, ticked every NM.
+  const GRAT = { parallels: [], meridians: [] };
+  if (opts.grid === 'nm') {
+    const g = el('g', { class: 'grat' }, L0), d = [];
     for (let x = Math.ceil(bx0 / 10) * 10; x <= bx1; x += 10) d.push(`M${x},${-by0}V${-by1}`); for (let y = Math.ceil(by0 / 10) * 10; y <= by1; y += 10) d.push(`M${bx0},${-y}H${bx1}`);
-    for (const q of d) { el('path', { class: 'nss', d: q }, g); el('path', { class: 'nss tk', d: q }, g); el('path', { class: 'nss tk tk5', d: q }, g); } }
+    for (const q of d) { el('path', { class: 'nss', d: q }, g); el('path', { class: 'nss tk', d: q }, g); el('path', { class: 'nss tk tk5', d: q }, g); }
+  } else {
+    const g = el('g', { class: 'grat ll' }, L0), D2 = Math.PI / 180, m0 = GEO.lon * 60, l0 = GEO.lat * 60;
+    const lats = [toLatLon(0, by0)[0], toLatLon(0, by1)[0]], corners = [[bx0, by0], [bx0, by1], [bx1, by0], [bx1, by1]].map(([x, y]) => toLatLon(x, y)[1]);
+    const lonMin = Math.min(...corners), lonMax = Math.max(...corners);
+    // parallels: straight lines across; the ticks start on a whole 10 minutes of longitude
+    for (let lat = Math.ceil(lats[0] * 2 - 1e-9) / 2; lat <= lats[1] + 1e-9; lat += 0.5) {
+      const y = lat * 60 - l0, k = Math.cos(lat * D2), mStart = Math.floor((m0 + (bx0 - 3) / k) / 10) * 10, x0 = (mStart - m0) * k, q = `M${f(x0)},${f(-y)}H${f(bx1 + 3)}`;
+      el('path', { class: 'nss', d: q }, g); for (const c of ['tkm', 'tkm10']) { const p = el('path', { class: 'nss ' + c, d: q }, g); p.style.setProperty('--k', k.toFixed(5)); }
+      GRAT.parallels.push({ lat, y });
+    }
+    // meridians: from a whole 10 minutes of latitude below the chart to above it, one point per minute
+    const yS = Math.floor((l0 + by0 - 3) / 10) * 10 - l0, yE = by1 + 3;
+    for (let lon = Math.ceil(lonMin * 2 - 1e-9) / 2; lon <= lonMax + 1e-9; lon += 0.5) {
+      const xAt = (y) => (lon - GEO.lon) * 60 * Math.cos((GEO.lat + y / 60) * D2), pts = [];
+      for (let y = yS; y <= yE + 1e-9; y += 1) pts.push([xAt(y), y]);
+      const q = pathD(pts, false); el('path', { class: 'nss', d: q }, g); el('path', { class: 'nss tkm', d: q }, g); el('path', { class: 'nss tkm10', d: q }, g);
+      GRAT.meridians.push({ lon, xAt });
+    }
+  }
   const CT = contours();
   { const g = el('g', { class: 'contours' }, L0); for (const c of CT) el('path', { class: 'contour nss' + (c.lev % LAND.index === 0 ? ' ix' : ''), d: pathD(c.pts, c.closed) }, g); }
   // water: the rivers (thin, a little wider downstream) and the lake with its shoreline
   for (const r of L.rivers) { const pts = chaikin(chaikin(r.pts, false), false); el('path', { class: 'nss', d: pathD(pts, false), fill: 'none', stroke: LAND.river, 'stroke-width': r.name === 'Bend River' ? 1.6 : 1.15, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, L0); }
   { const lk = L.lake, pts = Array.from({ length: 72 }, (_, i) => { const a = i / 72 * Math.PI * 2; return [lk.x + Math.cos(a) * lk.rx, lk.y + Math.sin(a) * lk.ry]; });
-    el('path', { class: 'nss', d: pathD(pts), fill: LAND.water, stroke: LAND.shore, 'stroke-width': 1.1 }, L0); }
+    const lp = el('path', { class: 'nss', d: pathD(pts), fill: LAND.water, stroke: LAND.shore, 'stroke-width': 1.1 }, L0); if (NAV) featTag(lp, 'lake', true); }
   // towns (yellow), then roads over them
-  for (const c of L.cities) el('path', { class: 'nss', d: pathD(townShape(c)), fill: LAND.town, stroke: LAND.townEdge, 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, L0);
+  for (const c of L.cities) { const tp = el('path', { class: 'nss', d: pathD(townShape(c)), fill: LAND.town, stroke: LAND.townEdge, 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, L0); if (NAV) featTag(tp, 'town:' + c.name, true); }
   for (const r of L.roads) { const pts = chaikin(r.pts, false);
     if (r.kind === 'interstate') { el('path', { class: 'nss', d: pathD(pts, false), fill: 'none', stroke: LAND.road, 'stroke-width': 3.2, 'stroke-linejoin': 'round' }, L0); el('path', { class: 'nss', d: pathD(pts, false), fill: 'none', stroke: '#f3efe1', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, L0); }
     else el('path', { class: 'nss', d: pathD(pts, false), fill: 'none', stroke: LAND.road, 'stroke-width': 1.25, 'stroke-linejoin': 'round' }, L0); }
+  // the isogonic line: points of the same magnetic variation (region.json variation.isogonic), a dashed magenta line
+  const ISO = VARIATION.isogonic && VARIATION.isogonic.length > 1 ? VARIATION.isogonic : null;
+  if (ISO) el('path', { class: 'iso nss', d: pathD(ISO, false) }, L0);
   el('rect', { class: 'neat nss', x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0 }, L0);
 
   // ---- airspace
@@ -330,8 +389,9 @@ export function createChart(host, opts = {}) {
   }
 
   // ---- labels (each in a group kept at a steady size on screen)
-  const label = (kind, x, y, build, { ids = null, rot = 0, cls = '' } = {}) => {
+  const label = (kind, x, y, build, { ids = null, rot = 0, cls = '', feat = null } = {}) => {
     const s = sym(LT, x, y, rot, 'lbl ' + kind + (cls ? ' ' + cls : '')); s.kind = kind; s.ids = ids;
+    if (feat && NAV) featTag(s.g, feat, kind === 'block' || kind === 'apt');
     if (ids) { s.g.setAttribute('data-id', ids[0]); const k = byKind(ids[0]); if (k) s.g.classList.add('k-' + k); }
     build(s.g); labels.push(s); return s; };
   const byKind = (id) => els.get(id)?.a.kind;
@@ -394,7 +454,8 @@ export function createChart(host, opts = {}) {
     // where its words may go: where the region file puts them, else right of the symbol, left, below, above
     const cands = [{ x: lx, y: ly }, { x: ap.x, y: ap.y, fx: (b) => [long ? 14 : 13, -b.y - 8] }, { x: ap.x, y: ap.y, fx: (b) => [-b.w - (long ? 14 : 13), -b.y - 8] },
       { x: ap.x, y: ap.y, fx: (b) => [-b.w / 2, -b.y + (long ? 14 : 15)] }, { x: ap.x, y: ap.y, fx: (b) => [-b.w / 2, -b.y - b.h - (long ? 14 : 19)] }];
-    for (const kind of ['block', 'apt']) { const s = label(kind, lx, ly, (g) => block(g, kind === 'block' ? lines : lines.slice(0, 1), c, 0), { cls: 'apt-' + ap.id }); s.cands = cands; s.apt = ap.id; }
+    for (const kind of ['block', 'apt']) { const s = label(kind, lx, ly, (g) => block(g, kind === 'block' ? lines : lines.slice(0, 1), c, 0), { cls: 'apt-' + ap.id, feat: 'apt:' + ap.id }); s.cands = cands; s.apt = ap.id; }
+    if (NAV) featTag(g, 'apt:' + ap.id);
   }
   function star(g, x, y, r, c) { const p = []; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.42 : r; p.push(`${f(x + Math.cos(a) * rr)},${f(y + Math.sin(a) * rr)}`); } el('path', { d: 'M' + p.join('L') + 'Z', fill: c, stroke: PAPER, 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, g); }
   // one data block: left-aligned lines; a star and a circled C are drawn by hand where their placeholders landed
@@ -407,25 +468,49 @@ export function createChart(host, opts = {}) {
 
   // ---- the rest of the map's words
   const big = L.cities.filter((c) => c.big);
-  for (const c of L.cities) label(c.big ? 'city' : 'town', c.x + (c.big ? 0 : 0), c.y - c.r * (c.big ? 0.15 : 1) - (c.big ? 0 : 0.35), (g) => T(g, 0, c.big ? 4 : 9, c.big ? c.name : c.name, { size: c.big ? 12 : 9.5, weight: c.big ? 700 : 400, ls: c.big ? '1.5px' : null }));
+  for (const c of L.cities) label(c.big ? 'city' : 'town', c.x + (c.big ? 0 : 0), c.y - c.r * (c.big ? 0.15 : 1) - (c.big ? 0 : 0.35), (g) => T(g, 0, c.big ? 4 : 9, c.big ? c.name : c.name, { size: c.big ? 12 : 9.5, weight: c.big ? 700 : 400, ls: c.big ? '1.5px' : null }), { feat: 'town:' + c.name });
   void big;
   for (const r of L.ranges.filter((q) => q.name)) { const a = r.pts[0], b = r.pts[r.pts.length - 1], m = r.pts[Math.floor(r.pts.length / 2)]; let ang = -Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
     const sm = summit(r.pts, r.half * 1.4);
     label('range', (a[0] + b[0]) / 2 * 0.5 + m[0] * 0.5, (a[1] + b[1]) / 2 * 0.5 + m[1] * 0.5 - r.half * 0.9, (g) => T(g, 0, 0, r.name.toUpperCase(), { size: 10.5, fill: '#6b4a2a', italic: 1, ls: '3px' }), { rot: ang });
     if (sm.at) label('spot', sm.at[0], sm.at[1], (g) => { el('circle', { r: 1.8, fill: INK }, g); T(g, 4, -3, String(sm.ft), { size: 9.5, anchor: 'start', weight: 700 }); }); }
-  { const R = L.ridge, sy = R.peakY, sx = ridgeX(sy); label('spot', sx, sy, (g) => { el('circle', { r: 2.2, fill: INK }, g); T(g, 5, -3, String(Math.round(ridgeCrestFt(sy))), { size: 10, anchor: 'start', weight: 700 }); });
+  { const R = L.ridge, sy = R.peakY, sx = ridgeX(sy); label('spot', sx, sy, (g) => { el('circle', { r: 2.2, fill: INK }, g); T(g, 5, -3, String(Math.round(ridgeCrestFt(sy))), { size: 10, anchor: 'start', weight: 700 }); }, { feat: 'peak' });
     const ry = R.passY, rx = ridgeX(ry);
     label('pass', rx, ry, (g) => { el('path', { d: 'M-6,-6Q0,-1.5 6,-6M-6,6Q0,1.5 6,6', fill: 'none', stroke: INK, 'stroke-width': 1.6 }, g);
-      T(g, 9, -1, R.passName.toUpperCase(), { size: 9.5, anchor: 'start', weight: 700, ls: '.4px' }); T(g, 9, 10, String(R.pass), { size: 9.5, anchor: 'start', weight: 700 }); });
+      T(g, 9, -1, R.passName.toUpperCase(), { size: 9.5, anchor: 'start', weight: 700, ls: '.4px' }); T(g, 9, 10, String(R.pass), { size: 9.5, anchor: 'start', weight: 700 }); }, { feat: 'pass' });
     const mid = (R.y0 + R.y1) / 2 - 3.2; label('range', ridgeX(mid) - 2.1, mid, (g) => T(g, 0, 0, R.name.toUpperCase(), { size: 10.5, fill: '#6b4a2a', italic: 1, ls: '3px' }), { rot: -90 }); }
   for (const o of L.obstacles) label('obst', o.x, o.y, (g) => { el('path', { d: 'M-3.6,4L0,-7.5L3.6,4', fill: 'none', stroke: OBST, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g); el('circle', { cy: 4, r: 1.4, fill: OBST }, g);
-    T(g, 5.5, -4, String(o.msl), { size: 9.5, anchor: 'start', weight: 700, fill: OBST }); T(g, 5.5, 7, `(${o.agl})`, { size: 9, anchor: 'start', fill: OBST }); });
-  { const lk = L.lake; label('lake', lk.x, lk.y, (g) => T(g, 0, 3, lk.name, { size: 9.5, fill: '#245f93', italic: 1 })); }
+    T(g, 5.5, -4, String(o.msl), { size: 9.5, anchor: 'start', weight: 700, fill: OBST }); T(g, 5.5, 7, `(${o.agl})`, { size: 9, anchor: 'start', fill: OBST }); }, { feat: o.id ? 'obst:' + o.id : null });
+  { const lk = L.lake; label('lake', lk.x, lk.y, (g) => T(g, 0, 3, lk.name, { size: 9.5, fill: '#245f93', italic: 1 }), { feat: 'lake' }); }
   for (const r of L.rivers) { const i = Math.floor(r.pts.length * 0.55), a = r.pts[i - 1], b = r.pts[i]; let ang = -Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-    label('river', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (g) => T(g, 0, -4, r.name, { size: 9, fill: '#245f93', italic: 1 }), { rot: ang }); }
+    label('river', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (g) => T(g, 0, -4, r.name, { size: 9, fill: '#245f93', italic: 1 }), { rot: ang, feat: 'river:' + r.name }); }
+  // the graticule's values (fictional), along the lines: parallels every 20 NM across, meridians every 20 NM up
+  const dm = (v, ns) => { const a = Math.abs(v), d = Math.floor(a + 1e-9), m = Math.round((a - d) * 60); return `${d}°${String(m).padStart(2, '0')}'${v >= 0 ? ns[0] : ns[1]}`; };
+  for (const p of GRAT.parallels) for (let x = bx0 + 9; x < bx1 - 4; x += 20) label('grat', x, p.y, (g) => T(g, 0, -4, dm(p.lat, 'NS'), { size: 9, fill: '#2f4b60', weight: 700, ls: '.3px' }));
+  for (const m of GRAT.meridians) for (let y = by0 + 8; y < by1 - 3; y += 20) label('grat', m.xAt(y), y, (g) => T(g, 0, -4, dm(m.lon, 'EW'), { size: 9, fill: '#2f4b60', weight: 700, ls: '.3px' }), { rot: -90 });
+  if (ISO) { const k = Math.floor(ISO.length / 2), a = ISO[k - 1], b = ISO[k]; let ang = -Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    const txt = `${VARIATION.deg}°${VARIATION.dir}`;
+    for (const t of [0.3, 0.7]) { const i = Math.min(ISO.length - 2, Math.floor(t * (ISO.length - 1))), u = t * (ISO.length - 1) - i, p = [ISO[i][0] + (ISO[i + 1][0] - ISO[i][0]) * u, ISO[i][1] + (ISO[i + 1][1] - ISO[i][1]) * u];
+      label('iso', p[0], p[1], (g) => T(g, 0, -5, txt, { size: 11, fill: MAG, weight: 700, ls: '.4px' }), { rot: ang }); } }
   for (const r of L.roads) { const i = Math.floor(r.pts.length * (r.kind === 'interstate' ? 0.3 : 0.62)), p = r.pts[i];
     label('shield', p[0], p[1], (g) => { if (r.kind === 'interstate') el('path', { d: 'M-8,-8H8Q9,1 0,9Q-9,1 -8,-8Z', fill: '#fff', stroke: INK, 'stroke-width': 1.2 }, g); else el('rect', { x: -9, y: -7, width: 18, height: 13, rx: 2, fill: '#fff', stroke: INK, 'stroke-width': 1.1 }, g);
-      const t = T(g, 0, 3, r.name, { size: 9, weight: 700 }); t.style.stroke = 'none'; }); }
+      const t = T(g, 0, 3, r.name, { size: 9, weight: 700 }); t.style.stroke = 'none'; }, { feat: 'road:' + r.name }); }
+
+  // ---- Section 9 (NAV): the charted landmarks, and wide invisible lines over the rivers and roads so they can be picked
+  if (NAV) {
+    for (const m of LANDMARKS) {
+      if (m.charted === false || (m.kind !== 'tank' && m.kind !== 'landmark')) continue;
+      const name = m.name.charAt(0).toUpperCase() + m.name.slice(1);
+      label('lm', m.x, m.y, (g) => { if (m.kind === 'tank') el('circle', { r: 2.7, fill: INK, stroke: PAPER, 'stroke-width': 0.9 }, g); else el('rect', { x: -2.6, y: -2.6, width: 5.2, height: 5.2, fill: INK, stroke: PAPER, 'stroke-width': 0.9 }, g);
+        T(g, 5, 3.4, name, { size: 9, anchor: 'start' }); }, { feat: 'lm:' + m.id });
+    }
+    for (const r of L.rivers) el('path', { class: 'fhit nss', d: pathD(chaikin(chaikin(r.pts, false), false), false), 'data-feat': 'river:' + r.name }, LH);
+    // the maximum elevation figure of each quadrant, given by the page (opts.mef: [{ at: [x, y], ft }]): thousands large,
+    // hundreds smaller, in blue, as on a sectional (FAA Chart Users' Guide)
+    for (const m of opts.mef || []) label('mef', m.at[0], m.at[1], (g) => { const t = el('text', { x: 0, y: 9, 'font-size': 27, 'font-weight': 700, fill: MEFC, 'text-anchor': 'middle', 'letter-spacing': '-.5px' }, g);
+      const a = el('tspan', {}, t); a.textContent = String(Math.floor(m.ft / 1000)); const b = el('tspan', { 'font-size': 19 }, t); b.textContent = String(Math.round((m.ft % 1000) / 100)); });
+    for (const r of L.roads) el('path', { class: 'fhit nss', d: pathD(chaikin(r.pts, false), false), 'data-feat': 'road:' + r.name }, LH);
+  }
 
   // ---- own ship
   const plane = sym(LO, 0, 0, 0, 'sym own'); plane.g.style.display = 'none';
@@ -445,14 +530,14 @@ export function createChart(host, opts = {}) {
   over.style.cssText = `position:absolute;inset:0;pointer-events:none;font:700 10px/1.2 ${FONT};color:#1d2328`;
   over.innerHTML = `<div class="as-scale" style="position:absolute;left:10px;bottom:9px;padding:4px 7px 5px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px"><div class="as-sbar" style="height:5px;border:1.4px solid #1d2328;border-top:0;width:60px"></div><div class="as-stxt" style="margin-top:2px">10 NM</div></div>
 <div class="as-north" style="position:absolute;right:10px;top:9px;width:26px;height:34px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px;display:grid;place-items:center"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1L12.5 15H1.5Z" fill="#1d2328"/><text x="7" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2328" font-family="B612,system-ui,sans-serif">N</text></svg></div>
-<div class="as-fict" style="position:absolute;right:10px;bottom:9px;padding:3px 7px;background:rgba(251,248,239,.9);border:1px solid rgba(179,37,122,.45);border-radius:5px;color:#8c1d5f;letter-spacing:.5px;font-size:9.5px">FICTIONAL · NOT FOR NAVIGATION</div>
+<div class="as-fict" style="position:absolute;right:10px;bottom:9px;padding:3px 7px;background:rgba(251,248,239,.9);border:1px solid rgba(179,37,122,.45);border-radius:5px;color:#8c1d5f;letter-spacing:.5px;font-size:9.5px;text-align:right"><span class="f1">FICTIONAL · NOT FOR NAVIGATION</span>${opts.grid === 'nm' ? '' : '<span class="f2" style="display:block;font-weight:400;letter-spacing:.2px;font-size:.92em">Fictional coordinates</span>'}</div>
 <button type="button" class="as-keybtn" aria-expanded="false" aria-label="Chart key: what the symbols mean"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 2h3M1 6h3M1 10h3" stroke="#2468B0" stroke-width="2"/><path d="M6.5 2h8.5M6.5 6h8.5M6.5 10h8.5" stroke="#1d2328" stroke-width="1.3"/></svg>KEY</button>
 ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (scroll, pinch or double-click)"><svg width="12" height="12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg width="12" height="12" aria-hidden="true"><path d="M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="home" aria-label="Back to the lesson's view" title="Back to the lesson's view" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.6A4.6 4.6 0 1 0 4 3.6" fill="none" stroke="#1d2328" stroke-width="1.6"/><path d="M1.6 1.4L4.4 3.8L1.4 5.6Z" fill="#1d2328"/></svg></button></div><div class="as-hint" aria-hidden="true">Use two fingers to move or zoom the chart</div>` : ''}
 <div class="as-key" role="dialog" aria-label="Chart key" hidden></div>`;
   host.appendChild(over);
   const keyBtn = over.querySelector('.as-keybtn'), keyBox = over.querySelector('.as-key'), hintEl = over.querySelector('.as-hint'), homeBtn = over.querySelector('[data-z=home]');
   const sbar = over.querySelector('.as-sbar'), stxt = over.querySelector('.as-stxt');
-  const small = () => { const w = host.clientWidth; over.style.fontSize = w < 460 ? '8.5px' : '10px'; if (hintEl) hintEl.textContent = matchMedia('(pointer: coarse)').matches ? 'Use two fingers to move or zoom the chart' : 'Scroll to zoom, drag to move'; over.querySelector('.as-fict').style.fontSize = w < 460 ? '8px' : '9.5px'; over.querySelector('.as-fict').textContent = w < 380 ? 'FICTIONAL · NOT FOR NAV' : 'FICTIONAL · NOT FOR NAVIGATION'; };
+  const small = () => { const w = host.clientWidth; over.style.fontSize = w < 460 ? '8.5px' : '10px'; if (hintEl) hintEl.textContent = matchMedia('(pointer: coarse)').matches ? 'Use two fingers to move or zoom the chart' : 'Scroll to zoom, drag to move'; over.querySelector('.as-fict').style.fontSize = w < 460 ? '8px' : '9.5px'; over.querySelector('.as-fict .f1').textContent = w < 380 ? 'FICTIONAL · NOT FOR NAV' : 'FICTIONAL · NOT FOR NAVIGATION'; };
 
   // ---------------------------------------------------------------- view
   // want: the area the lesson asked for (NM bounds) and its padding; home: the last view the lesson set (the reset)
@@ -483,6 +568,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
     svg.classList.toggle('notk', ppn < 9); svg.classList.toggle('notk5', ppn < 1.6);
     // the scale bar: 2, 5, 10, 20 or 40 NM, whichever is about 50 to 110 px
     const nm = [1, 2, 5, 10, 20, 40].find((n) => n * ppn >= 46) || 40; sbar.style.width = Math.round(nm * ppn) + 'px'; stxt.textContent = nm + ' NM';
+    if (listeners.frame.length) emit('frame', { view: vb, ppn });
   }
   // move to a view: animated in log space (so a big change of scale feels even), or at once
   function animateTo(to, animate, done) {
@@ -491,7 +577,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
     const from = { ...vb }, t0 = performance.now(), T = 700;
     const lw0 = Math.log(from.w), lw1 = Math.log(to.w), c0 = [from.x + from.w / 2, from.y + from.h / 2], c1 = [to.x + to.w / 2, to.y + to.h / 2], ar = to.h / to.w;
     svg.classList.add('moving');
-    const step = (now) => { const t = Math.min(1, (now - t0) / T), e = ease(t), w = Math.exp(lw0 + (lw1 - lw0) * e), h = t < 1 ? w * (from.h / from.w + (ar - from.h / from.w) * e) : to.h;
+    const step = (now) => { const t = Math.max(0, Math.min(1, (now - t0) / T)), e = ease(t), w = Math.exp(lw0 + (lw1 - lw0) * e), h = t < 1 ? w * (from.h / from.w + (ar - from.h / from.w) * e) : to.h;
       const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
       apply(t < 1 ? { x: cx - w / 2, y: cy - h / 2, w, h } : to);
       if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; svg.classList.remove('moving'); settle(); if (done) done(); } };
@@ -605,6 +691,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
       }
       if (ok && s.kind === 'block') aptShown.add(tag);
       s.g.classList.toggle('off', !ok);
+      if (NAV && s.g.getAttribute('role') === 'button') s.g.setAttribute('tabindex', ok ? '0' : '-1');
     }
     if (!marksDone) placeMarks();
   }
@@ -628,12 +715,16 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
   let lastHover;
   const hov = (id) => { if (id === lastHover) return; lastHover = id; emit('hover', id); };
   let noPickUntil = 0;                                 // a click that ends a drag is not a pick
-  svg.addEventListener('click', (e) => { if (performance.now() < noPickUntil) return; emit('pick', idAt(e.target)); });
-  svg.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && !drag?.on) hov(idAt(e.target)); });
-  svg.addEventListener('pointerleave', () => { if (!drag?.on) hov(null); });
-  svg.addEventListener('focusin', (e) => hov(idAt(e.target)));
-  svg.addEventListener('focusout', () => hov(null));
+  const featAt = (t) => (NAV && t.closest?.('[data-feat]')?.getAttribute('data-feat')) || null;
+  let lastFHover;
+  const fhov = (id) => { if (!NAV || id === lastFHover) return; lastFHover = id; emit('fhover', id); };
+  svg.addEventListener('click', (e) => { if (performance.now() < noPickUntil) return; const fid = featAt(e.target); if (fid) { emit('feature', fid); return; } emit('pick', idAt(e.target)); });
+  svg.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && !drag?.on) { hov(idAt(e.target)); fhov(featAt(e.target)); } });
+  svg.addEventListener('pointerleave', () => { if (!drag?.on) { hov(null); fhov(null); } });
+  svg.addEventListener('focusin', (e) => { hov(idAt(e.target)); fhov(featAt(e.target)); });
+  svg.addEventListener('focusout', () => { hov(null); fhov(null); });
   svg.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && featAt(e.target)) { e.preventDefault(); emit('feature', featAt(e.target)); return; }
     if ((e.key === 'Enter' || e.key === ' ') && idAt(e.target)) { e.preventDefault(); emit('pick', idAt(e.target)); return; }
     if (!ZOOM || e.altKey || e.ctrlKey || e.metaKey) return;
     const [W, H] = size(), step = { ArrowLeft: [W / 5, 0], ArrowRight: [-W / 5, 0], ArrowUp: [0, H / 5], ArrowDown: [0, -H / 5] }[e.key];
@@ -724,10 +815,15 @@ ${row(`<circle cx="27" cy="14" r="5.8" fill="#fff" stroke="${m}" stroke-width="1
 <h3>Land and obstacles</h3>
 ${row(`<path d="M23 21L27 8L31 21" fill="none" stroke="${OBST}" stroke-width="1.4"/><circle cx="27" cy="21" r="1.4" fill="${OBST}"/>`, '<b>Obstacle</b>: top in feet MSL, with its height above the ground in parentheses below.')}
 ${row(`<circle cx="18" cy="14" r="2.2" fill="${INK}"/>${txt(36, 17, '5800', INK, 9)}`, '<b>Spot elevation</b> in feet MSL. <b>)(</b> marks a mountain pass, with its height.')}
+${opts.grid === 'nm' ? '' : row(`<path d="M2 14H52M27 2V26" stroke="#3d5b72" stroke-opacity=".7" stroke-width="1"/>${[6, 10, 14, 18, 22, 32, 36, 40, 44, 48].map((x) => `<path d="M${x} 11.5V16.5" stroke="#3d5b72" stroke-width="1"/>`).join('')}`, '<b>Latitude and longitude</b> lines every 30 minutes, with a tick every minute and a longer tick every 10. The values on this chart are fictional.')}
+${ISO ? row(`<path d="M2 14H52" stroke="${m}" stroke-width="1.5" stroke-dasharray="10 6"/>${txt(27, 9, VARIATION.deg + '°' + VARIATION.dir, m, 9)}`, `<b>Isogonic line</b>: every point on it has the same magnetic variation, here ${VARIATION.deg}° ${VARIATION.dir === 'W' ? 'West' : 'East'}.`) : ''}
+${NAV ? row(`<rect x="13" y="11" width="5.2" height="5.2" fill="${INK}"/>${txt(36, 17, 'Elev', INK, 8.5, 400)}`, '<b>Landmark</b>: a small black square with its name, for things easy to see from the air.') : ''}
+${NAV ? row(`<circle cx="16" cy="14" r="2.7" fill="${INK}"/>${txt(36, 17, 'Tank', INK, 8.5, 400)}`, '<b>Tank</b> (water, oil or gas): a small black circle with the word for it.') : ''}
+${NAV && opts.mef ? row(`<text x="27" y="21" text-anchor="middle" font-family='${FONT}' font-weight="700" fill="${MEFC}"><tspan font-size="19">6</tspan><tspan font-size="13">1</tspan></text>`, '<b>Maximum elevation figure</b> for the quadrant between the ticked lines (30 minutes each way): 61 means 6,100 ft MSL.') : ''}
 ${row(`<rect x="4" y="5" width="18" height="16" rx="7" fill="${LAND.town}" stroke="${LAND.townEdge}" stroke-width=".8"/><path d="M26 19C34 9 42 21 52 9" fill="none" stroke="${LAND.river}" stroke-width="1.6"/><path d="M26 25H52" stroke="${LAND.road}" stroke-width="1.3"/>`, 'Yellow: towns. Blue: lakes and rivers. Black: roads. Colours from green to brown: higher ground, with a contour line every 500 ft.')}
 <h3>Drawn for the lesson</h3>
 ${row(`<g transform="translate(27 14) scale(.82)"><circle r="16" fill="#fff" fill-opacity=".42" stroke="${INK}" stroke-opacity=".55"/><path d="M0,-11 C1.5,-11 1.8,-8 1.8,-5 L1.8,-2 L11,1.5 L11,4 L1.8,2.6 L1.4,7.5 L4.6,9.6 L4.6,11.4 L0,10.3 L-4.6,11.4 L-4.6,9.6 L-1.4,7.5 L-1.8,2.6 L-11,4 L-11,1.5 L-1.8,-2 L-1.8,-5 C-1.8,-8 -1.5,-11 0,-11Z" fill="${INK}"/></g>`, '<b>Your airplane</b>, with its altitude when the lesson gives one.')}
-${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M3 14H51" stroke="${ROUTE}" stroke-width="3.2" stroke-linecap="round"/><path d="M33 14l-8 -5.5v11z" fill="${ROUTE}" stroke="#fff" stroke-width="1.2"/>`, '<b>Course line</b> with its direction, and the magnetic course when shown (MC). Magnetic variation here is 0°.')}
+${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M3 14H51" stroke="${ROUTE}" stroke-width="3.2" stroke-linecap="round"/><path d="M33 14l-8 -5.5v11z" fill="${ROUTE}" stroke="#fff" stroke-width="1.2"/>`, `<b>Course line</b> with its direction, and the magnetic course when shown (MC). Magnetic variation here is ${VARIATION.deg}° ${VARIATION.dir === 'W' ? 'West: add' : 'East: subtract'} ${VARIATION.deg}° to a true course to get the magnetic one.`)}
 <p style="margin:10px 12px 0;color:#5c6a74;font-size:10.5px">Fictional, for training only. Not for navigation.</p>`;
   }
   let keyOpen = false;
@@ -740,6 +836,22 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
   keyBtn.addEventListener('click', () => showKey());
   keyBox.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); showKey(false); } });
   keyBox.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+
+  // ---------------------------------------------------------------- Section 9: show one feature (a glow along a river or
+  // road, a ring round a town, a pulsing ring round a point)
+  let fhlSyms = [], fhlId = null;
+  function highlightFeature(id) {
+    for (const q of fhlSyms) { const i = scaled.indexOf(q); if (i >= 0) scaled.splice(i, 1); }
+    fhlSyms = []; LF.textContent = ''; fhlId = null;
+    for (const n of svg.querySelectorAll('.fsel')) n.classList.remove('fsel');
+    const q = id && FEATS && FEATS.get(id); if (!q) return false;
+    fhlId = id;
+    if (q.pts) el('path', { class: 'fhl-line nss', d: pathD(chaikin(q.pts, false), false) }, LF);
+    else if (q.r) el('circle', { class: 'fhl-ring nss', cx: q.x, cy: -q.y, r: q.r + 0.7 }, LF);
+    else { const s = sym(LF, q.x, q.y, 0, 'sym fhl'); el('circle', { class: 'fhl-ring fhl-dot', r: 15, style: 'stroke-width:2.4px' }, s.g); fhlSyms.push(s); }
+    for (const n of svg.querySelectorAll(`[data-feat="${CSS.escape(id)}"]`)) n.classList.add('fsel');
+    apply(vb); return true;
+  }
 
   // ---------------------------------------------------------------- TFR, own ship
   function setTfr(on) {
@@ -764,7 +876,8 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
   const deg3 = (d) => String(Math.round(d) % 360 || 360).padStart(3, '0') + '°';
   let routeSyms = [], routeLabels = [];
   const unscale = (list) => { for (const q of list) { const i = scaled.indexOf(q); if (i >= 0) scaled.splice(i, 1); const j = labels.indexOf(q); if (j >= 0) labels.splice(j, 1); q.g.remove(); } };
-  // pts: [[x, y], ...] NM. label: true (each leg's magnetic course; variation here is 0), a string (on the longest
+  // pts: [[x, y], ...] NM. label: true (each leg's magnetic course: the true course at the middle meridian plus the
+  // region's variation, 10° W), a string (on the longest
   // leg), or an array with one string (or null) per leg
   function setRoute(pts, { label = null } = {}) {
     unscale(routeSyms); unscale(routeLabels); routeSyms = []; routeLabels = []; LR.textContent = '';
@@ -777,7 +890,7 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
       const at = (t) => [l.a[0] + (l.b[0] - l.a[0]) * t, l.a[1] + (l.b[1] - l.a[1]) * t];
       const s = sym(LR, ...at(0.5), l.brg, 'sym rt-arrow'); routeSyms.push(s);
       el('path', { d: 'M0,-7.5L6,4.5L0,1.6L-6,4.5Z', fill: ROUTE, stroke: '#fff', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, s.g);
-      const txt = label === true ? 'MC ' + deg3(l.brg) : Array.isArray(label) ? label[i] : (typeof label === 'string' && i === longest ? label : null);
+      const txt = label === true ? 'MC ' + deg3(trueToMag(trueCourse(l.a, l.b))) : Array.isArray(label) ? label[i] : (typeof label === 'string' && i === longest ? label : null);
       if (!txt) return;
       const rot = ((l.brg - 90 + 540) % 360) - 180, up = rot > 90 ? rot - 180 : rot < -90 ? rot + 180 : rot;   // along the line, never upside down
       const lb = label_('route', ...at(0.5), (g) => { const t = T(g, 0, 0, txt, { size: 11, weight: 700, fill: ROUTE, ls: '.3px' }); t.setAttribute('dominant-baseline', 'central'); }, { rot: up });
@@ -811,16 +924,18 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
   }
 
   // ---------------------------------------------------------------- for the 3D land: the chart without its words
-  async function toTexture(width = 4096, { line = 1.6 } = {}) {
+  // Section 9 (additive): grat keeps the lines of latitude and longitude on the land
+  async function toTexture(width = 4096, { line = 1.6, grat = false } = {}) {
     const W = Math.round(width), H = Math.round(width * (by1 - by0) / (bx1 - bx0)), u = (bx1 - bx0) / W * line;
     const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
     ctx.imageSmoothingQuality = 'high'; ctx.drawImage(relief, 0, 0, W, H);
     const k = svg.cloneNode(true);
-    for (const n of k.querySelectorAll('.labels,.hits,.own,.route,.marks,.relief,.paper,.grat,.neat,.tfr,image')) n.remove();
+    for (const n of k.querySelectorAll(`.labels,.hits,.own,.route,.marks,.relief,.paper,${grat ? '' : '.grat,'}.neat,.tfr,.tools,.fhl,image`)) n.remove();
     for (const n of k.querySelectorAll('.hl,.hv')) n.classList.remove('hl', 'hv');
     k.classList.remove('pg', 'hl-on'); k.removeAttribute('style');
     k.setAttribute('viewBox', `${bx0} ${-by1} ${bx1 - bx0} ${by1 - by0}`); k.setAttribute('width', W); k.setAttribute('height', H);
     k.style.setProperty('--u', u + 'px'); k.style.background = 'none';
+    if (grat) { const css = document.createElementNS('http://www.w3.org/2000/svg', 'style'); css.textContent = `.grat .tk,.grat .tk5,.grat .tkm,.grat .tkm10{display:none!important}.grat.ll{stroke:#1b3347!important;stroke-opacity:.85!important;stroke-width:calc(var(--u)*3.2)!important}`; k.appendChild(css); }
     for (const n of k.querySelectorAll('.sym')) { const s = scaled.find((q) => q.g.getAttribute('data-apt') && q.g.getAttribute('data-apt') === n.getAttribute('data-apt')) || null; void s;
       const m = /translate\(([^,]+),([^)]+)\)/.exec(n.getAttribute('transform') || ''); if (m) n.setAttribute('transform', `translate(${m[1]},${m[2]}) scale(${u})`); }
     // strokes set as plain attributes (rivers, roads, towns) are px on the page: give them NM widths here
@@ -840,6 +955,11 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
   const buildMs = Math.round(performance.now() - t0);
   return {
     el: svg, setView, highlight, setHover, setTfr, setPlane, setRoute, setMark, toTexture, showKey, resetView,
+    // Section 9 (opts.nav): features, tools layer (NM units, north up: y is minus north), screen <-> chart
+    highlightFeature, get featureId() { return fhlId; }, grat: GRAT, layer: () => LX, host,
+    toNm: (clientX, clientY) => { const r = svg.getBoundingClientRect(), [W, H] = size(); return [vb.x + (clientX - r.left) / W * vb.w, -(vb.y + (clientY - r.top) / H * vb.h)]; },
+    toPx: (x, y) => { const [W, H] = size(); return [(x - vb.x) / vb.w * W, (-y - vb.y) / vb.h * H]; },
+    readerMove: (v) => readerMove(v), clampView: (cx, cy, w) => clampV(cx, cy, w),
     zoom: (k = 2) => { const [W, H] = size(); zoomAt(W / 2, H / 2, k, true); },
     on: (ev, cb) => { (listeners[ev] || (listeners[ev] = [])).push(cb); return () => { listeners[ev] = listeners[ev].filter((q) => q !== cb); }; },
     get ppn() { return ppn; }, get view() { return { ...vb }; }, get bounds() { return bounds(); }, get moved() { return moved; }, get tileMs() { return tileMs; }, buildMs, relief,

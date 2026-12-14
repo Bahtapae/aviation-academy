@@ -507,5 +507,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   { const d0 = REGION.pieces.find((p) => p.id === 'd'); if (d0 && d0.plane) setPlane(d0.plane, { animate: false }); }
   renderer.shadowMap.needsUpdate = true;
   kick();
-  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els };
+  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
+    // Section 9 (additive): its own tags, objects and redraws on the same scene
+    addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; } };
 }

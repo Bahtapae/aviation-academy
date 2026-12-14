@@ -397,7 +397,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     // nearest corner: the ruler and the side tags stand there
     let best = 0, bd = 1e18; A.corners.forEach(([x, y], i) => { const d = (x - camera.position.x) ** 2 + (y + camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } });
     if (best !== corner) { corner = best; }
-    rulers.forEach((r, i) => { r.visible = i === corner; });
+    rulers.forEach((r, i) => { r.visible = i === corner && !lights.dayOn; });   // Section 9: no height ruler out the windshield
     scalePlane();
     sky.update();
     const t0 = performance.now(); renderer.render(scene, camera); renderMs = performance.now() - t0; frames++;
@@ -510,5 +510,5 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
     // Section 9 (additive): its own tags, objects and redraws on the same scene
     addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; },
-    setDaySky: (on) => { lights.daySky(on); dirty(); }, get daySky() { return lights.dayOn; } };
+    setDaySky: (on) => { lights.daySky(on); for (const t of rulerTags) t.show = !on; dirty(); }, get daySky() { return lights.dayOn; } };
 }

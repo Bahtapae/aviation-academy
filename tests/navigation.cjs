@@ -551,7 +551,8 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     // ---- Explore: plan a route
     await p.evaluate(() => { location.hash = 'explore/route'; }); await p.waitForTimeout(600);
     ok(await p.evaluate(() => document.querySelector('#modes a[href="#explore"]')?.getAttribute('aria-current') === 'page' && /Fictional/i.test(document.querySelector('#panel .count.fict').textContent)), 'Explore: marked in the top bar, "Fictional · not for navigation" on the card');
-    const tap = async (x, y) => { const q = await p.evaluate(([x, y]) => { const r = __nav.chart.el.getBoundingClientRect(), px = __nav.chart.toPx(x, y); return { x: r.left + px[0], y: r.top + px[1] }; }, [x, y]); await p.mouse.click(q.x, q.y); await p.waitForTimeout(200); };
+    const tap = async (x, y) => { await p.waitForFunction(() => { const v = JSON.stringify(__nav.chart.view); const same = window.__lastV === v; window.__lastV = v; return same; }, null, { polling: 250, timeout: 15000 }).catch(() => {});   // the chart has stopped moving
+      const q = await p.evaluate(([x, y]) => { const r = __nav.chart.el.getBoundingClientRect(), px = __nav.chart.toPx(x, y); return { x: r.left + px[0], y: r.top + px[1] }; }, [x, y]); await p.mouse.click(q.x, q.y); await p.waitForTimeout(200); };
     const A = await p.evaluate(() => ['apt:KXYZ', 'apt:KXYN', 'apt:KXYW'].map((id) => { const f = __nav.featureOf(id); return [f.x, f.y]; }));
     if (await p.$('[data-x=clear]')) await p.click('[data-x=clear]');
     await tap(A[0][0] + 0.5, A[0][1] - 0.4); await tap(A[1][0] - 0.6, A[1][1] + 0.3); await tap(A[2][0] + 0.4, A[2][1] + 0.5);
@@ -591,7 +592,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     // ---- Explore: the VOR playground
     await p.evaluate(() => { location.hash = 'explore/vor'; }); await p.waitForTimeout(800);
     await tap(-15, 9); x = await p.evaluate(() => __nav.explore.state());
-    ok(Math.abs(x.vor.x + 15) < 0.2 && Math.abs(x.vor.y - 9) < 0.2 && await p.evaluate(() => [...document.querySelectorAll('.wa-radial')].some((l) => getComputedStyle(l).display !== 'none')), `VOR playground: a tap puts the airplane there; its radial is drawn (${Math.round(x.vor.radial)})`);
+    ok(Math.abs(x.vor.x + 15) < 0.2 && Math.abs(x.vor.y - 9) < 0.2 && await p.evaluate(() => [...document.querySelectorAll('.wa-radial')].some((l) => getComputedStyle(l).display !== 'none')), `VOR playground: a tap puts the airplane there; its radial is drawn (${Math.round(x.vor.radial)})`, JSON.stringify(x.vor));
     await p.click('[data-x=from]'); await p.waitForTimeout(200); x = await p.evaluate(() => __nav.explore.state());
     ok(x.vor.flag === 'FROM' && Math.abs(x.vor.dev) < 1 && x.vor.obs === (Math.round(x.vor.radial) % 360 || 360), `VOR playground: "Center it with FROM" sets the radial (${x.vor.obs}) and centers the needle`);
     const v0 = x.vor; await p.click('[data-h="30"]'); await p.click('[data-h="30"]'); await p.waitForTimeout(150); x = await p.evaluate(() => __nav.explore.state());

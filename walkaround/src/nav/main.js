@@ -311,6 +311,8 @@ async function start3d() {
     S.setPlane(null, { animate: false });
     st.S = S; st.W = createWorld(S, { onPick: (id) => { if (id) pick(id, '3d'); } });
     if (st.sc) applyWorld(st.sc, { animate: false });
+    // a Study activity or an Explore tool that opened before the 3D was ready puts its own view in now
+    if (st.mode === 'study') study.on3d(); else if (st.mode === 'explore') explore.on3d();
     const { createWindViz } = await import('./windviz.js');
     st.V = createWindViz(S, { onState: () => syncWindBtn(), clockEl: $('#wclock') });
     if (st.windSpec) applyWind(st.windSpec, { animate: false });
@@ -321,6 +323,7 @@ async function start3d() {
   } catch (e) {
     document.body.classList.add('no3d'); window.__nav.no3d = String((e && e.message) || e); window.__nav.ready = true;
     console.warn('3D view unavailable:', e);
+    if (st.mode === 'study') study.redraw(); else if (st.mode === 'explore') explore.on3d();   // a 3D game says it can't run here
     // a still picture of the region where the 3D view was, and Retry 3D (reloads only if this browser can now draw it)
     const fig = $('#still'), img = fig?.querySelector('img');
     if (fig && !matchMedia('(max-width:899px)').matches) { img.src = img.dataset.src; fig.hidden = false; document.body.classList.add('has-still'); }

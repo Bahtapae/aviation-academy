@@ -100,7 +100,7 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
   const cross = document.createElement('div'); cross.className = 'wa-cross'; cross.setAttribute('aria-hidden', 'true'); cross.hidden = true; ctx.chart.host.appendChild(cross);
   const onDown = (e) => { st.down = { x: e.clientX, y: e.clientY, t: performance.now() }; };
   const onClick = (e) => {
-    if (!st.drop || st.result) return; const d = st.down; st.down = null;
+    if (!st.drop || st.result || !ctx.S) return; const d = st.down; st.down = null;   // no answers before the view is there
     if (d && (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 900)) return;   // a drag, not a tap
     if (e.target.closest?.('.as-chart-over, button')) return;
     answer(ctx.chart.toNm(e.clientX, e.clientY));
@@ -166,7 +166,8 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
 
   // ---------------------------------------------------------------- the card
   function html() {
-    if (!ctx.S) return '<p class="say">This one needs the 3D view, and it could not start on this device. Try another browser, or skip it for now.</p>';
+    if (!ctx.S) return document.body.classList.contains('no3d') ? '<p class="say">This one needs the 3D view, and it could not start on this device. Try another browser, or skip it for now.</p>'
+      : '<p class="say" role="status">The 3D view is still loading. Your view out of the windshield appears here in a moment.</p>';
     const done = saved.n, d = st.drop, r = st.result, hs = d ? hintsFor(d, visNm) : [];
     const endless = !Number.isFinite(drops), shown = endless ? saved.list.slice(-8) : saved.list;   // Explore's endless game: the last 8
     const list = saved.list.length ? `<p class="muted">${endless ? 'Your last drops' : 'Your drops'}: ${shown.map((q) => `${q.nm.toFixed(1)} NM`).join(' · ')}${saved.done ? ' · done' : ''}</p>` : '';
@@ -207,6 +208,8 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
       if (vor) { const h = body.querySelector('.wa-cdi'); if (h) { const obs = st.cdi?.obs ?? 360; st.cdi?.dispose(); st.cdi = createCDI(h, { obs, size: 190, onObs: () => { readCdi(); const btn = body.querySelector('[data-a="radial"]'); if (btn) btn.textContent = `Draw the ${String(st.cdi.obs).padStart(3, '0')} radial on the chart`; } }); readCdi(); } }
     },
     done: () => !!saved.done,
+    // the step opened before the 3D view was ready (a link straight to it, or a reload): look out now, or show the answer
+    on3d() { if (st.result) reveal(); else if (st.drop) { look(); cross.hidden = false; } api.redraw(); },
     state: () => ({ n: saved.n, done: !!saved.done, drop: st.drop ? { ...st.drop } : null, result: st.result ? { ...st.result } : null, hints: st.hints, hintList: st.drop ? hintsFor(st.drop, visNm).map((h) => h.id) : [], haze: !!st.hz, obs: st.cdi?.obs ?? null, cdi: st.cdi ? st.cdi.reading : null, drawn: st.drawn, list: saved.list.slice(), radialHere: st.drop ? radialAt(st.drop.x, st.drop.y) : null }),
     answer, setObs: (o) => { st.cdi?.setObs(o); readCdi(); },
     stop() {

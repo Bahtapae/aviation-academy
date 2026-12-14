@@ -231,6 +231,8 @@ export function createExplore(ctx) {
   body.addEventListener('change', (e) => { if (ctx.mode() === 'explore' && tab === 'route' && e.target.closest?.('.xin')) { readInputs(); stopFly(); const id = e.target.id; renderRoute(); focusQuiet(body.querySelector('#' + id)); } });
   return {
     open, leave, get tab() { return tab; }, tabsHtml: () => tabs(),
+    // a tool opened before the 3D view was ready: draw its part of the 3D view now (the route, the drop, the airplane)
+    on3d() { if (tab === 'route') drawRoute(); else if (tab === 'where') act?.on3d?.(); else if (tab === 'vor') drawVor(); },
     state: () => ({ tab, route: JSON.parse(JSON.stringify(R())), legs: legsNow(), flying: !!(fly && fly.on), flyLeg: fly ? fly.i : null, where: act ? act.state() : null, vor: tab === 'vor' ? { ...VS(), ...vorRead() } : null }),
     addPoint, preset, placeVor, setObs: (o) => { VS().obs = o; store.save(); if (tab === 'vor') { renderVor(); drawVor(); } }, setHdg: (h) => { VS().hdg = h; store.save(); if (tab === 'vor') { renderVor(); drawVor(); } },
     setRoute: (o) => { Object.assign(R(), o); store.save(); if (tab === 'route') { drawRoute(); renderRoute(); } }, fly: flyRoute, whereAct: () => act,

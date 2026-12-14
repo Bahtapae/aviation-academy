@@ -14,7 +14,7 @@
 // visits clear one), Explore (a route by taps and presets, the wind, the numbers, Fly it in 3D, the endless "Where am I?"
 // on a clear day, in haze and with the VOR, the VOR playground), the course page's Section 9, reduced motion, the dark
 // theme, a phone at 375 px with no sideways scroll, and the still picture when there is no WebGL.
-// ONLY=desktop,part1,stage2,e6b,stage3,rm3,rm,phone,stage4,stage4rm,stage4phone,nogl runs just those blocks.
+// ONLY=desktop,part1,stage2,e6b,stage3,rm3,rm,phone,stage4,stage4rm,stage4phone,direct,nogl runs just those blocks.
 const { open, report } = require('./guided-lib.cjs');
 const res = [], errs = [];
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) => !ONLY || ONLY.includes(k);
@@ -645,6 +645,40 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e);
   }
 
+  if (want('direct')) { // ------------------------------------------------------------ an activity opened from a link or a reload, before the 3D is ready
+    const KEY = 'aviation-academy-navigation-v1';
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study' });
+    await ready(p);
+    const whereStep = await p.evaluate(() => __nav.PARTS.find((P) => P.id === 4 || P.id === '4').steps.findIndex((s) => s.act === 'where'));
+    const tagsShown = () => p.evaluate(() => [...document.querySelectorAll('#labels *')].filter((el) => el.offsetWidth > 0 && getComputedStyle(el).visibility === 'visible').length);
+    const openFresh = async (hash, edit) => {
+      await p.goto('http://site.test/robots-none.html');             // off the page first: leaving it saves its own copy of the progress
+      await p.evaluate(([KEY, edit]) => { const d = JSON.parse(localStorage.getItem(KEY) || '{"v":1}'); new Function('d', edit)(d); localStorage.setItem(KEY, JSON.stringify(d)); }, [KEY, edit]);
+      await p.goto('http://site.test/navigation/#' + hash, { waitUntil: 'commit' });
+      await p.waitForFunction(() => window.__nav && document.querySelector('#panel-body h2'), null, { timeout: 60000 });
+      return p.evaluate(() => ({ ready: !!__nav.ready, text: document.querySelector('#panel-body').textContent }));
+    };
+    let early = await openFresh('study/4', `d.study = d.study || {}; d.study['4'] = { ...(d.study['4'] || {}), step: ${whereStep} };`);
+    ok(early.ready || (/still loading/.test(early.text) && !/could not start/.test(early.text)), 'opened by link before the 3D is ready: "Where am I?" says the view is loading, not that it failed', early.text.slice(0, 120));
+    await ready(p); await settled(p); await p.waitForTimeout(400);
+    let w = await p.evaluate(() => ({ on: document.body.classList.contains('where-on'), day: __nav.S.daySky, cam: __nav.S.state().camera, act: __nav.study.act?.state?.() }));
+    ok(w.on && w.day && w.cam && Math.abs(w.cam.dist - 12 / Math.cos(11 * Math.PI / 180)) < 0.6 && w.act && w.act.drop, 'opened by link: once the 3D is ready, the view out the windshield of the drop (day sky, camera at the airplane)', JSON.stringify({ on: w.on, day: w.day, dist: w.cam && w.cam.dist }));
+    ok((await tagsShown()) === 0, 'opened by link: no names showing in 3D during "Where am I?" (airport tags too)', String(await tagsShown()));
+    ok(/Answer at the \+/.test(await p.textContent('#panel-body')), 'opened by link: the answer button is there once the view is');
+    early = await openFresh('explore/where', '');
+    await ready(p); await settled(p); await p.waitForTimeout(400);
+    w = await p.evaluate(() => ({ on: document.body.classList.contains('where-on'), cam: __nav.S.state().camera, x: __nav.explore.state().where }));
+    ok(w.on && w.cam && Math.abs(w.cam.dist - 12 / Math.cos(11 * Math.PI / 180)) < 0.6 && w.x && w.x.drop && (await tagsShown()) === 0, 'Explore "Where am I?" opened by link: the windshield view, no names', JSON.stringify({ on: w.on, dist: w.cam && w.cam.dist }));
+    await openFresh('explore/route', `d.practice = d.practice || {}; d.practice.route = { pts: [{ x: 0, y: 0, name: 'A' }, { x: 6, y: 22, name: 'B' }, { x: -22, y: 18, name: 'C' }], wind: { dir: 320, spd: 30 }, tas: 114, gph: 8.9, alt: 6500 };`);
+    await ready(p); await p.waitForTimeout(300);
+    ok((await p.evaluate(() => __nav.S.state().route)) === 3, 'Explore route opened by link: the 3D shows the saved 3-point route, not the practice leg');
+    await openFresh('explore/vor', `d.practice = d.practice || {}; d.practice.vor = { x: -15, y: 9, hdg: 290, obs: 290 };`);
+    await ready(p); await p.waitForTimeout(300);
+    const pl = await p.evaluate(() => __nav.S.state().plane);
+    ok(pl && Math.abs(pl.x + 15) < 0.01 && Math.abs(pl.y - 9) < 0.01, 'VOR playground opened by link: the airplane is in the 3D where it was left', JSON.stringify(pl));
+    await b.close(); errs.push(...e);
+  }
+
   if (want('nogl')) { // ------------------------------------------------------------ no WebGL
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
@@ -658,6 +692,13 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await p.evaluate(() => { location.hash = 'explore'; }); await p.waitForTimeout(300);
     await p.evaluate(() => __nav.pick('lm:elevator', 'chart'));
     ok(/Grain elevator/.test(await p.textContent('#panel h2')), 'no WebGL: Explore card for a picked symbol');
+    // opened straight on a 3D game: it first says the view is loading, then, when the 3D fails, that it can't run here
+    const wi = await p.evaluate(() => __nav.PARTS.find((P) => P.id === 4 || P.id === '4').steps.findIndex((s) => s.act === 'where'));
+    await p.goto('http://site.test/robots-none.html');             // off the page first: leaving it saves its own copy of the progress
+    await p.evaluate((wi) => { const d = JSON.parse(localStorage.getItem('aviation-academy-navigation-v1')); d.study['4'] = { ...(d.study['4'] || {}), step: wi }; localStorage.setItem('aviation-academy-navigation-v1', JSON.stringify(d)); }, wi);
+    await p.goto('http://site.test/navigation/#study/4'); await ready(p); await p.waitForTimeout(200);
+    const t4 = await p.textContent('#panel-body');
+    ok(/could not start on this device/.test(t4) && !/still loading/.test(t4), 'no WebGL: "Where am I?" opened by link says it needs the 3D view, not that it is loading', t4.slice(0, 140));
     await b.close(); errs.push(...e.filter((x) => !/WebGL|webgl/.test(x)));
   }
   process.exit(report(res, errs) || errs.length ? 1 : 0);

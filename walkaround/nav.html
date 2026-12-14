@@ -314,7 +314,7 @@ table.mini thead th{font:600 11px var(--display);color:var(--muted);background:r
 table.mini tbody th{text-align:left;font:600 12px var(--display);color:#fff}
 table.nl td.nl-act{color:#A6E3B8}
 /* "Where am I?": the cross where the student taps, the answer lines */
-body.where-on #labels{visibility:hidden}
+body.where-on #labels,body.where-on #labels *{visibility:hidden!important}   /* the 3D sets each tag visible inline: !important wins */
 .wa-cross{position:absolute;left:50%;top:50%;z-index:4;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;border-radius:50%;border:2.5px solid #FFC94D;box-shadow:0 0 0 2px rgba(7,16,26,.8)}
 .wa-cross::before,.wa-cross::after{content:"";position:absolute;background:#FFC94D;left:50%;top:-9px;bottom:-9px;width:2.5px;margin-left:-1.25px}
 .wa-cross::after{top:50%;left:-9px;right:-9px;bottom:auto;width:auto;height:2.5px;margin:-1.25px 0 0}

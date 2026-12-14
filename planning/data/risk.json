@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "about": "Step 2, Pilot and risk check. The IMSAFE and PAVE cards, the PAVE sorting game and the personal minimums builder. Questions and wording are the PHAK's (FAA-H-8083-25C); the examples are made up for training (kind: scenario). Each card names the facts it rests on (sources.json).",
+  "imsafe": [
+    { "L": "I", "word": "Illness", "q": "Am I sick? Illness is an obvious pilot risk.", "example": "You wake up on the morning of the trip with a stuffy head cold.", "take": "The PHAK notes that cold symptoms often take away the wish to fly, and treating them with a drug that has side effects only adds to the problem.", "facts": ["imsafe", "cold-symptoms"], "icon": "thermo" },
+    { "L": "M", "word": "Medication", "q": "Am I taking any medicines that might affect my judgment or make me drowsy?", "example": "Last night you took an allergy pill that contains diphenhydramine.", "take": "Diphenhydramine is known to cause drowsiness and stays in the body a long time. If you have any doubt about a medicine, the PHAK says to ask an aviation medical examiner (AME) before flying, and to wait at least 48 hours after the first dose of a new one. 14 CFR 91.17 bars flying on any drug that affects your faculties contrary to safety.", "facts": ["imsafe", "med-diphenhydramine", "med-ame", "alcohol-8h"], "icon": "pill" },
+    { "L": "S", "word": "Stress", "q": "Am I under psychological pressure from the job? Do I have money, health or family problems?", "example": "You have a big exam on Monday and a car repair bill you are worried about.", "take": "Stress causes concentration and performance problems. It is not on the list of conditions that ground you, so you have to judge how much it affects you today.", "facts": ["stress-text", "stress-not-grounding"], "icon": "bolt" },
+    { "L": "A", "word": "Alcohol", "q": "Have I been drinking within 8 hours? Within 24 hours?", "example": "You finished two beers at a party at 11:00 PM. You plan to take off at 9:30 AM.", "take": "14 CFR 91.17: no flying within 8 hours of a drink, while under the influence, or at 0.04 or more. Passing 8 hours is not enough by itself: the PHAK says a pilot with a hangover is still under the influence, and alcohol can stay in the body for over 16 hours. As little as one bottle of beer can impair flying skills.", "facts": ["imsafe", "alcohol-8h", "alcohol-hangover", "alcohol-amount"], "icon": "glass" },
+    { "L": "F", "word": "Fatigue", "q": "Am I tired and not adequately rested?", "example": "The neighbours' party kept you awake: you slept about four hours.", "take": "Fatigue is one of the most insidious hazards to flight safety: you may not notice it until you make serious errors.", "facts": ["imsafe", "fatigue-insidious"], "icon": "moon" },
+    { "L": "E", "word": "Emotion", "q": "Am I emotionally upset?", "example": "You had an argument with a family member just before you drove to the airport.", "take": "An upset mind is part of the Pilot item in PAVE: your physical and emotional condition both count when you ask whether you are ready for the trip.", "facts": ["imsafe", "pave-p"], "icon": "heart" }
+  ],
+  "pave": [
+    { "L": "P", "word": "Pilot in command", "q": "Am I ready for this trip: experience, recency, currency, and physical and emotional condition? The IMSAFE checklist gives the answers.", "here": "You have 60 hours in this airplane. Run IMSAFE on yourself the morning of the flight.", "facts": ["pave-p", "ims-in-pilot"], "icon": "pilot" },
+    { "L": "A", "word": "Aircraft", "q": "Is it the right airplane, am I current in it, is it equipped for the trip, can it use the runways with margin, carry the load, fly at the altitudes needed, and carry enough fuel with reserves?", "here": "Three people, bags and fuel: Step 7 checks whether the sample airplane can carry them, and Step 8 the fuel.", "facts": ["pave-a"], "icon": "plane" },
+    { "L": "V", "word": "enVironment", "q": "Weather (ceiling, visibility, wind and crosswind, storms, icing), terrain, airports (lights, NOTAMs, short fields), airspace (TFRs on the route) and night.", "here": "Step 3 reads the weather, Step 4 the airspace, Step 9 the NOTAMs. Watch for the NOTAM at Sioux City.", "facts": ["pave-v", "pave-tfr", "notams-pave"], "icon": "cloud" },
+    { "L": "E", "word": "External pressures", "q": "Someone waiting at the airport, a passenger you don't want to disappoint, wanting to impress someone, get-there-itis, pride.", "here": "Maya has told her family you will have them there by noon. That is an external pressure, and the PHAK calls managing it the single most important key to risk management.", "facts": ["pave-e", "pave-e-sops"], "icon": "clock" }
+  ],
+  "sort": {
+    "about": "Sort each item into P, A, V or E. Every item maps to one PHAK PAVE question (p. 2-8 to 2-10).",
+    "items": [
+      { "id": "s1", "text": "Maya has told her family you will have them there by noon.", "answer": "E", "why": "Someone waiting at the destination is an external pressure (PHAK 2-9 to 2-10).", "facts": ["pave-e"] },
+      { "id": "s2", "text": "You slept about four hours last night.", "answer": "P", "why": "Fatigue is an IMSAFE item, and IMSAFE answers the Pilot question (PHAK 2-8).", "facts": ["ims-in-pilot", "fatigue-insidious"] },
+      { "id": "s3", "text": "With the auxiliary tanks full, the airplane would be over its maximum weight with all three of you aboard.", "answer": "A", "why": "Can the aircraft carry the planned load? is an Aircraft question (PHAK 2-8 to 2-9).", "facts": ["pave-a"] },
+      { "id": "s4", "text": "Gusty winds are forecast at Sioux City for your arrival.", "answer": "V", "why": "Winds and crosswind are part of the weather, under enVironment (PHAK 2-9).", "facts": ["pave-v"] },
+      { "id": "s5", "text": "A NOTAM closes one of the runways at Sioux City.", "answer": "V", "why": "Airport conditions, including NOTAMs for closed runways, are under enVironment (PHAK 2-9).", "facts": ["notams-pave"] },
+      { "id": "s6", "text": "You want to show Sam you can handle a gusty landing.", "answer": "E", "why": "Wanting to demonstrate your skill or impress someone is an external pressure (PHAK 2-9 to 2-10).", "facts": ["pave-e"] },
+      { "id": "s7", "text": "You took a cold medicine that says it may cause drowsiness.", "answer": "P", "why": "Medication is an IMSAFE item, part of the Pilot question (PHAK 2-8).", "facts": ["ims-in-pilot", "imsafe"] },
+      { "id": "s8", "text": "A temporary flight restriction is published near your route.", "answer": "V", "why": "TFRs along the route are an airspace question, under enVironment (PHAK 2-9).", "facts": ["pave-tfr"] }
+    ]
+  },
+  "minimums": {
+    "about": "The student's own limits. Nothing is filled in for them: the PHAK says to set them yourself, on the ground, with no trip pending (p. 2-17). The legal floor shown is for the destination's Class D surface area (14 CFR 91.155(c) and (d)); it is the law, not a suggestion.",
+    "fields": [
+      { "id": "ceilingFt", "label": "Lowest ceiling", "unit": "ft above the ground", "min": 1000, "max": 10000, "step": 100, "legal": 1000, "legalWhy": "14 CFR 91.155(c): no VFR beneath a ceiling under 1,000 ft within a surface area of controlled airspace.", "fact": "vfr-ceiling-surface" },
+      { "id": "visSM", "label": "Lowest visibility", "unit": "statute miles", "min": 3, "max": 15, "step": 0.5, "legal": 3, "legalWhy": "14 CFR 91.155(d): 3 statute miles to take off, land or enter the pattern in a Class B, C, D or E surface area.", "fact": "vfr-vis-surface" },
+      { "id": "windKt", "label": "Highest surface wind (gusts included)", "unit": "knots", "min": 0, "max": 40, "step": 1, "legal": null, "legalWhy": "No regulation sets a wind limit. This one is yours.", "fact": "personal-minimums" },
+      { "id": "xwindKt", "label": "Highest crosswind", "unit": "knots", "min": 0, "max": 25, "step": 1, "legal": null, "legalWhy": "The PHAK's example: a flight manual may list 15 knots, but a pilot with experience up to 10 knots holds 10 knots until more training with a CFI. Step 6 shows the sample airplane's own crosswind figure.", "fact": "personal-minimums" }
+    ],
+    "night": { "label": "Night flying", "options": [["no", "Day only for now"], ["yes", "Night is OK for me"]] },
+    "reserve": { "label": "Personal fuel reserve (optional)", "unit": "minutes", "min": 30, "max": 90, "step": 5, "why": "14 CFR 91.151 requires 30 minutes by day and 45 at night. Many pilots carry more; Step 8 draws yours as a second line." }
+  }
+}

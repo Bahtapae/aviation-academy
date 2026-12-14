@@ -1,0 +1,1010 @@
+{
+ "id": "practice-tqe-sux",
+ "v": 1,
+ "kind": "practice",
+ "title": "Practice flight: Tekamah to Sioux City",
+ "trainingOnly": "Training only. Not for actual flight planning or navigation.",
+ "difficulty": {
+  "level": 1,
+  "of": 4,
+  "name": "Practice"
+ },
+ "acs": [
+  "PA.I.D.K1",
+  "PA.I.D.K2",
+  "PA.I.D.K3",
+  "PA.I.D.R1",
+  "PA.I.D.R2",
+  "PA.I.D.R3",
+  "PA.I.D.R4",
+  "PA.I.D.R6",
+  "PA.I.D.S1",
+  "PA.I.D.S2",
+  "PA.I.F.S1",
+  "PA.I.H.K4"
+ ],
+ "facts": [
+  "scenario-weather",
+  "fig78",
+  "fig79-sux",
+  "cs-tqe",
+  "fig78-tqe",
+  "fig78-lrj",
+  "cs-lrj",
+  "fig78-iso",
+  "scenario-taxi-climb"
+ ],
+ "mission": {
+  "purpose": "Fly your friend Maya and her brother Sam from Tekamah to Sioux City for their sister’s graduation ceremony at 1:00 PM. You fly them home at 5:00 PM.",
+  "pressure": "Maya has told her family you will have them there by noon.",
+  "pilot": "You. In this scenario you hold a private pilot certificate and have flown this airplane for 60 hours.",
+  "date": "Saturday, June 16",
+  "dateNote": "Scenario date. The chart and the airport data are from the testing supplement (2018), not current.",
+  "departLocal": "9:30 AM CDT",
+  "departUtc": "1430Z",
+  "night": false,
+  "dayNight": "Day",
+  "people": [
+   {
+    "id": "you",
+    "name": "You (pilot)",
+    "weight": 180,
+    "seat": "pilot"
+   },
+   {
+    "id": "maya",
+    "name": "Maya",
+    "weight": 140
+   },
+   {
+    "id": "sam",
+    "name": "Sam",
+    "weight": 175
+   }
+  ],
+  "bags": [
+   {
+    "id": "duffel",
+    "name": "Sam’s duffel bag",
+    "weight": 35,
+    "say": "Sam’s duffel bag"
+   },
+   {
+    "id": "carryon",
+    "name": "Maya’s carry-on",
+    "weight": 20,
+    "say": "Maya’s carry-on"
+   },
+   {
+    "id": "backpack",
+    "name": "Your flight bag",
+    "weight": 15,
+    "say": "your flight bag"
+   }
+  ],
+  "fuel": "Main tanks full (44 gal). Auxiliary tanks empty unless you ask for fuel."
+ },
+ "aircraft": "akts-sample",
+ "chart": {
+  "fact": "fig78",
+  "image": "img/fig78.jpg",
+  "small": "img/fig78-900.jpg",
+  "w": 1942,
+  "h": 2591,
+  "dateLabel": "Chart date: not current. FAA testing supplement Figure 78 (2018). Not for navigation.",
+  "scale": {
+   "pxPerNM": 37.8,
+   "note": "From the chart’s own scale bar (10 NM = 378 px on this image)."
+  },
+  "georef": {
+   "ax": [
+    1696.794647668613,
+    -27.9969299046344,
+    165576.56540554445
+   ],
+   "ay": [
+    47.56419132094614,
+    -2275.1279090313947,
+    101989.93322169958
+   ],
+   "how": "Straight-line fit from longitude/latitude to the picture, made on the airport symbols of TQE, SUX and LRJ."
+  }
+ },
+ "airports": {
+  "TQE": {
+   "id": "TQE",
+   "name": "Tekamah Muni",
+   "city": "Tekamah, Nebraska",
+   "lat": 41.7635,
+   "lon": -96.178,
+   "latText": "N41°45.81'",
+   "lonText": "W96°10.68'",
+   "elev": 1027,
+   "chart": {
+    "x": 1213,
+    "y": 2398
+   },
+   "runways": [
+    {
+     "id": "15-33",
+     "length": 4000,
+     "width": 75,
+     "surface": "concrete",
+     "lights": "MIRL"
+    }
+   ],
+   "pattern": "No right traffic noted: standard left traffic.",
+   "freqs": [
+    {
+     "use": "CTAF/UNICOM",
+     "mhz": "123.0"
+    },
+    {
+     "use": "ASOS",
+     "mhz": "127.275"
+    },
+    {
+     "use": "Omaha Approach/Departure",
+     "mhz": "124.5"
+    }
+   ],
+   "airspace": "Class G at the surface (no tower).",
+   "facts": [
+    "fig78-tqe",
+    "cs-tqe"
+   ],
+   "note": "Runway numbers, width and the approach frequency come from the current Chart Supplement (October 2026), because the testing supplement has no Chart Supplement page for Tekamah; everything Figure 78 prints for Tekamah matches it.",
+   "verify": "VERIFY: Class G at the surface for Tekamah is read from the chart (no Class E surface area symbol around TQE on Figure 78); confirm in Stage 3 with the airspace lesson."
+  },
+  "SUX": {
+   "id": "SUX",
+   "name": "Sioux Gateway/Col Bud Day Fld",
+   "city": "Sioux City, Iowa",
+   "lat": 42.40266666666667,
+   "lon": -96.38433333333333,
+   "latText": "N42°24.16'",
+   "lonText": "W96°23.06'",
+   "elev": 1098,
+   "chart": {
+    "x": 845,
+    "y": 934
+   },
+   "runways": [
+    {
+     "id": "13-31",
+     "length": 9002,
+     "width": 150,
+     "surface": "concrete, grooved",
+     "lights": "HIRL"
+    },
+    {
+     "id": "17-35",
+     "length": 6600,
+     "width": 150,
+     "surface": "asphalt, porous friction course",
+     "lights": "MIRL"
+    }
+   ],
+   "pattern": "Towered airport: the tower assigns the pattern. Runway 31 is the calm wind runway.",
+   "freqs": [
+    {
+     "use": "ATIS",
+     "mhz": "119.45"
+    },
+    {
+     "use": "Sioux City Approach/Departure (1200-0330Z)",
+     "mhz": "124.6"
+    },
+    {
+     "use": "Tower (1200-0330Z), CTAF when closed",
+     "mhz": "118.7"
+    },
+    {
+     "use": "Ground",
+     "mhz": "121.9"
+    },
+    {
+     "use": "UNICOM",
+     "mhz": "122.95"
+    }
+   ],
+   "airspace": "Class D 1200-0330Z, Class E at other times.",
+   "facts": [
+    "fig79-sux"
+   ]
+  },
+  "LRJ": {
+   "id": "LRJ",
+   "name": "Le Mars Muni",
+   "city": "Le Mars, Iowa",
+   "lat": 42.7785,
+   "lon": -96.19366666666667,
+   "latText": "N42°46.71'",
+   "lonText": "W96°11.62'",
+   "elev": 1197,
+   "chart": {
+    "x": 1158,
+    "y": 88
+   },
+   "runways": [
+    {
+     "id": "18-36",
+     "length": 4600,
+     "width": null,
+     "surface": "hard",
+     "lights": "lighted, with limitations (*L)"
+    }
+   ],
+   "pattern": "Right traffic for runway 18 (RP 18 on the chart).",
+   "freqs": [
+    {
+     "use": "CTAF/UNICOM",
+     "mhz": "122.8"
+    },
+    {
+     "use": "AWOS-3",
+     "mhz": "125.525"
+    }
+   ],
+   "airspace": "Class G at the surface (no tower).",
+   "facts": [
+    "fig78-lrj",
+    "cs-lrj"
+   ],
+   "dateNote": "Kept as Figure 78 prints it. Today’s Chart Supplement lists runway 18-36 as 5,056 by 75 ft with 300 ft displaced thresholds and the AWOS-3P on 120.975: charts go out of date, so a real flight uses the current ones.",
+   "verify": "VERIFY: runway 18-36 numbering is from the current Chart Supplement; Figure 78 prints only the longest length (4,600 ft) and RP 18."
+  }
+ },
+ "route": {
+  "from": "TQE",
+  "to": "SUX",
+  "alternate": "LRJ",
+  "variation": "3E",
+  "variationFact": "fig78-iso",
+  "deviation": 0,
+  "checkpoints": [
+   {
+    "id": "decatur",
+    "name": "Decatur and the Missouri River bridge",
+    "lat": 42.0041,
+    "lon": -96.2554,
+    "latText": "N42°00.24'",
+    "lonText": "W96°15.32'",
+    "chart": {
+     "x": 1075,
+     "y": 1847
+    },
+    "desc": "Town on the Nebraska side of the river, with the highway bridge to Iowa right on the course line.",
+    "fromChart": true
+   },
+   {
+    "id": "lakeport",
+    "name": "Lakeport (private airport)",
+    "lat": 42.2715,
+    "lon": -96.2898,
+    "latText": "N42°16.29'",
+    "lonText": "W96°17.39'",
+    "chart": {
+     "x": 1009,
+     "y": 1237
+    },
+    "desc": "Private airport about 2 NM right of course, just past the river bend at Albaton.",
+    "fromChart": true
+   },
+   {
+    "id": "sergeant-bluff",
+    "name": "Sergeant Bluff",
+    "lat": 42.3581,
+    "lon": -96.3697,
+    "latText": "N42°21.49'",
+    "lonText": "W96°22.18'",
+    "chart": {
+     "x": 871,
+     "y": 1036
+    },
+    "desc": "Town on the course line about 2.5 NM before Sioux Gateway; call the tower before this point.",
+    "fromChart": true
+   }
+  ],
+  "verify": "VERIFY: checkpoint positions are read off Figure 78 with the fit above (about 0.5 NM); Stage 2 checks them again when the route lesson is built."
+ },
+ "cruise": {
+  "altitude": 4500,
+  "altimeter": 30.03,
+  "wind": {
+   "dir": 305,
+   "kt": 13
+  },
+  "tempC": 15,
+  "how": "Wind and temperature at 4,500 ft interpolated from the winds aloft forecast below (Stage 2 teaches the interpolation)."
+ },
+ "load": {
+  "seats": {
+   "pilot": {
+    "who": "you",
+    "weight": 180
+   },
+   "front": {
+    "who": "maya",
+    "weight": 140
+   },
+   "rearL": {
+    "who": "sam",
+    "weight": 175
+   }
+  },
+  "bags": [
+   {
+    "id": "duffel",
+    "weight": 35,
+    "at": "baggage"
+   },
+   {
+    "id": "carryon",
+    "weight": 20,
+    "at": "baggage"
+   },
+   {
+    "id": "backpack",
+    "weight": 15,
+    "at": "baggage"
+   }
+  ],
+  "fuel": {
+   "mainGal": 44,
+   "auxGal": 0
+  },
+  "note": "The planned loading: Maya in the front seat, Sam behind you, all bags in the baggage area, main tanks full. Students may seat people differently; their answers are then graded against their own loading."
+ },
+ "fuelPlan": {
+  "taxiGal": 1,
+  "climbMin": 5,
+  "fact": "scenario-taxi-climb",
+  "verify": "VERIFY: taxi fuel and the climb allowance are scenario values (the testing supplement has no taxi or climb data for this airplane)."
+ },
+ "weather": {
+  "fact": "scenario-weather",
+  "fictional": true,
+  "metars": [
+   {
+    "station": "KTQE",
+    "raw": "METAR KTQE 161415Z AUTO 30008KT 10SM CLR 21/11 A3004 RMK AO2"
+   },
+   {
+    "station": "KSUX",
+    "raw": "METAR KSUX 161352Z 31010KT 10SM FEW050 22/11 A3003 RMK AO2"
+   },
+   {
+    "station": "KLRJ",
+    "raw": "METAR KLRJ 161415Z AUTO 31009KT 10SM CLR 21/10 A3003 RMK AO2"
+   }
+  ],
+  "tafs": [
+   {
+    "station": "KSUX",
+    "raw": "TAF KSUX 161120Z 1612/1712 30008KT P6SM FEW050 FM161800 31012G18KT P6SM SCT050 FM170100 32006KT P6SM SKC"
+   }
+  ],
+  "windsAloft": {
+   "levels": [
+    {
+     "ft": 3000,
+     "raw": "3010"
+    },
+    {
+     "ft": 6000,
+     "raw": "3116+12"
+    },
+    {
+     "ft": 9000,
+     "raw": "3120+06"
+    }
+   ],
+   "note": "Fictional forecast for the route."
+  },
+  "airmets": [],
+  "sigmets": [],
+  "pireps": [
+   {
+    "raw": "UA /OV SUX180010/TM 1420/FL045/TP BE36/SK FEW050/TB NEG"
+   }
+  ],
+  "verify": "VERIFY: report formats follow the FAA formats as Section 6 taught them; Stage 3 checks every group against the Aviation Weather Handbook and the AIM when the decoder is built."
+ },
+ "notams": [
+  {
+   "id": "sux-rwy",
+   "raw": "!SUX 06/012 SUX RWY 13/31 CLSD 1806161300-1806162200",
+   "gotcha": true,
+   "plain": "Runway 13-31 at Sioux Gateway is closed from 1300Z to 2200Z on June 16: your whole visit.",
+   "reaction": "Plan to land on runway 17-35 (6,600 ft). Work out the crosswind for runway 35 with the forecast wind, and check your landing distance on the shorter runway.",
+   "verify": "VERIFY: NOTAM text format to be checked against the current FAA NOTAM format (AIM 5-1-3) in Stage 3."
+  }
+ ],
+ "tfrs": [],
+ "expected": {
+  "nav": {
+   "tc": 346.6,
+   "distNM": 39.4,
+   "mc": 343.6,
+   "cruiseAltOk": true,
+   "tas": 158,
+   "gph": 11.5,
+   "wca": -3.1,
+   "th": 343.5,
+   "mh": 340.5,
+   "ch": 340.5,
+   "gs": 148,
+   "cruiseMin": 16,
+   "timeMin": 21
+  },
+  "fuel": {
+   "flightGal": 4,
+   "tripGal": 5,
+   "reserveGal": 5.8,
+   "requiredGal": 10.8,
+   "legalReserve": true
+  },
+  "wb": {
+   "burnGal": 4,
+   "rows": {
+    "empty": {
+     "weight": 2015,
+     "moment": 155400
+    },
+    "front": {
+     "weight": 320,
+     "moment": 27200
+    },
+    "rear": {
+     "weight": 175,
+     "moment": 21175
+    },
+    "baggage": {
+     "weight": 70,
+     "moment": 9800
+    },
+    "fuelMain": {
+     "weight": 264,
+     "moment": 19800
+    }
+   },
+   "takeoff": {
+    "weight": 2844,
+    "moment": 233375,
+    "cg": 82.06,
+    "fwd": 80.96,
+    "aft": 84.95,
+    "ok": true
+   },
+   "landing": {
+    "weight": 2820,
+    "moment": 231575,
+    "cg": 82.12,
+    "fwd": 80.7,
+    "aft": 85.01,
+    "ok": true
+   }
+  },
+  "note": "Worked out by walkaround/src/plan/expect.js (the calculation engine) from the inputs above; walkaround/check-plan.mjs fails if these numbers and the engine ever disagree. Tolerances: planning/data/tolerances.json."
+ },
+ "risk": {
+  "questions": [
+   {
+    "id": "r1",
+    "q": "Maya has told her family you will have them there by noon. Which PAVE item is that?",
+    "choices": [
+     {
+      "id": "P",
+      "text": "Pilot",
+      "why": "The Pilot item is about you: experience, recency, currency and fitness (IMSAFE)."
+     },
+     {
+      "id": "A",
+      "text": "Aircraft",
+      "why": "The Aircraft item is about the airplane: equipment, load, runways, fuel."
+     },
+     {
+      "id": "V",
+      "text": "enVironment",
+      "why": "The enVironment item is weather, terrain, airports, airspace and night."
+     },
+     {
+      "id": "E",
+      "text": "External pressures",
+      "why": "Someone waiting at the destination is an external pressure. The PHAK calls managing external pressure the single most important key to risk management."
+     }
+    ],
+    "answer": "E",
+    "lesson": "risk-pave",
+    "facts": [
+     "pave-e"
+    ],
+    "src": "PHAK 2-9 to 2-10"
+   },
+   {
+    "id": "r2",
+    "q": "The night before the flight you took an allergy pill that contains diphenhydramine. What does the PHAK say?",
+    "choices": [
+     {
+      "id": "a",
+      "text": "It's Illness, and it doesn't matter once you feel better.",
+      "why": "The pill, not the allergy, is the issue here: that's the Medication item."
+     },
+     {
+      "id": "b",
+      "text": "It's Medication: it can make you drowsy for a long time. If you have any doubt, ask an AME before flying.",
+      "why": "Diphenhydramine is known to cause drowsiness and stays in the body a long time (PHAK 17-16). If in doubt, consult an AME before flying (PHAK 17-18)."
+     },
+     {
+      "id": "c",
+      "text": "Over-the-counter medicines are always fine for flying.",
+      "why": "No: 14 CFR 91.17 bars flying on any drug that affects your faculties contrary to safety, prescription or not, and the PHAK names over-the-counter antihistamines among the drugs with side effects."
+     },
+     {
+      "id": "d",
+      "text": "It's Stress, so you decide how much it affects you.",
+      "why": "Stress is a different IMSAFE item. A medicine is the Medication item."
+     }
+    ],
+    "answer": "b",
+    "lesson": "risk-imsafe",
+    "facts": [
+     "med-diphenhydramine",
+     "med-ame",
+     "alcohol-8h"
+    ],
+    "src": "PHAK 17-16, 17-18; 14 CFR 91.17(a)(3)"
+   },
+   {
+    "id": "r3",
+    "q": "You finished two beers at 11:00 PM. Takeoff is at 9:30 AM. Which statement is right?",
+    "choices": [
+     {
+      "id": "a",
+      "text": "You can't fly: 14 CFR 91.17 requires 24 hours.",
+      "why": "The rule is 8 hours, not 24. IMSAFE asks about 24 hours as a question to yourself, not as the rule."
+     },
+     {
+      "id": "b",
+      "text": "More than 8 hours have passed, so you are legal however you feel.",
+      "why": "No. 91.17 also bars flying while under the influence or at 0.04 or more, and the PHAK says a hangover means you are still under the influence."
+     },
+     {
+      "id": "c",
+      "text": "The 8 hours are met, but you must also not be under the influence and be under 0.04. A hangover means you are still under the influence.",
+      "why": "Right: 10½ hours meets the 8-hour part of 14 CFR 91.17, but all of 91.17 applies, and the PHAK says a pilot with a hangover is still under the influence (17-15)."
+     },
+     {
+      "id": "d",
+      "text": "The alcohol rule only applies to commercial pilots.",
+      "why": "No: 91.17 applies to every crewmember of a civil aircraft, including you as a private pilot."
+     }
+    ],
+    "answer": "c",
+    "lesson": "risk-imsafe",
+    "facts": [
+     "alcohol-8h",
+     "alcohol-hangover"
+    ],
+    "src": "14 CFR 91.17(a); PHAK 17-15"
+   },
+   {
+    "id": "r4",
+    "q": "Gusty winds are forecast at Sioux City for your arrival. Which PAVE item is that?",
+    "choices": [
+     {
+      "id": "P",
+      "text": "Pilot",
+      "why": "Your skill with gusts is part of you, but the wind itself is the environment."
+     },
+     {
+      "id": "A",
+      "text": "Aircraft",
+      "why": "The airplane's limits matter, but the wind itself is the environment."
+     },
+     {
+      "id": "V",
+      "text": "enVironment",
+      "why": "Wind and crosswind are weather, under enVironment (PHAK 2-9)."
+     },
+     {
+      "id": "E",
+      "text": "External pressures",
+      "why": "External pressures come from people and plans, not the weather."
+     }
+    ],
+    "answer": "V",
+    "lesson": "risk-pave",
+    "facts": [
+     "pave-v"
+    ],
+    "src": "PHAK 2-9"
+   },
+   {
+    "id": "r5",
+    "q": "With the auxiliary tanks full, the airplane would be over its maximum weight with all three of you aboard. Which PAVE item is that?",
+    "choices": [
+     {
+      "id": "P",
+      "text": "Pilot",
+      "why": "This is about what the airplane can carry, not about you."
+     },
+     {
+      "id": "A",
+      "text": "Aircraft",
+      "why": "Can the aircraft carry the planned load? is an Aircraft question (PHAK 2-8 to 2-9). Step 7 shows the numbers."
+     },
+     {
+      "id": "V",
+      "text": "enVironment",
+      "why": "Weight limits belong to the airplane, not the weather or the airports."
+     },
+     {
+      "id": "E",
+      "text": "External pressures",
+      "why": "The pressure to take everything is external, but the weight limit itself is the Aircraft item."
+     }
+    ],
+    "answer": "A",
+    "lesson": "risk-pave",
+    "facts": [
+     "pave-a"
+    ],
+    "src": "PHAK 2-8 to 2-9"
+   },
+   {
+    "id": "r6",
+    "q": "Suppose the crosswind at Sioux City is 12 knots. Your experience goes up to 10 knots, and the flight manual lists 15 knots. What does the PHAK suggest?",
+    "choices": [
+     {
+      "id": "a",
+      "text": "Go: 12 knots is under the flight manual's 15.",
+      "why": "Legal or possible isn't the same as smart for your experience. The PHAK's example holds the personal limit."
+     },
+     {
+      "id": "b",
+      "text": "Hold your 10-knot limit: wait, use a runway or airport with less crosswind, and build the skill with a CFI.",
+      "why": "The PHAK's own example: a pilot with experience up to 10 knots holds 10 knots as a personal limit until more training with a CFI (2-8)."
+     },
+     {
+      "id": "c",
+      "text": "Go, because personal minimums only apply to student pilots.",
+      "why": "Personal minimums are for every pilot: they are limits unique to your own experience and proficiency."
+     },
+     {
+      "id": "d",
+      "text": "Raise your limit to 12 knots just for today.",
+      "why": "Changing a limit under pressure defeats it. The PHAK says to set minimums on the ground, with no trip pending (2-17)."
+     }
+    ],
+    "answer": "b",
+    "lesson": "risk-minimums",
+    "facts": [
+     "personal-minimums",
+     "legal-vs-smart",
+     "personal-minimums-checklist"
+    ],
+    "src": "PHAK 2-8, 2-17"
+   },
+   {
+    "id": "r7",
+    "q": "In PAVE, which item does the IMSAFE checklist answer?",
+    "choices": [
+     {
+      "id": "P",
+      "text": "Pilot",
+      "why": "The PHAK: the IMSAFE checklist provides the answers to the Pilot item (2-8)."
+     },
+     {
+      "id": "A",
+      "text": "Aircraft",
+      "why": "IMSAFE is about you, not the airplane."
+     },
+     {
+      "id": "V",
+      "text": "enVironment",
+      "why": "IMSAFE is about you, not the weather."
+     },
+     {
+      "id": "E",
+      "text": "External pressures",
+      "why": "IMSAFE checks your own fitness; external pressures come from others and your plans."
+     }
+    ],
+    "answer": "P",
+    "lesson": "risk-pave",
+    "facts": [
+     "ims-in-pilot"
+    ],
+    "src": "PHAK 2-8"
+   },
+   {
+    "id": "r8",
+    "q": "Which plan best manages the 'there by noon' pressure, the way the PHAK describes?",
+    "choices": [
+     {
+      "id": "a",
+      "text": "Leave as planned and decide in the air whether the weather is good enough.",
+      "why": "That leaves the decision to the moment the pressure is strongest."
+     },
+     {
+      "id": "b",
+      "text": "Promise Maya's family you'll make it, so nobody worries.",
+      "why": "A promise adds pressure. The PHAK says to tell people at the destination that you may be late."
+     },
+     {
+      "id": "c",
+      "text": "Tell Maya's family now that you may be late or may not fly, and agree on a backup, such as leaving early enough to drive.",
+      "why": "These are the PHAK's own ways to release the pressure: alternate plans for a late arrival, leaving early enough to drive, telling people you may be delayed (2-10)."
+     },
+     {
+      "id": "d",
+      "text": "Skip the weather briefing so you leave sooner.",
+      "why": "14 CFR 91.103 requires you to become familiar with all available information for the flight, including weather for a flight not in the vicinity of an airport."
+     }
+    ],
+    "answer": "c",
+    "lesson": "risk-pave",
+    "facts": [
+     "pave-e-sops",
+     "pave-e"
+    ],
+    "src": "PHAK 2-10"
+   }
+  ]
+ },
+ "fixIt": {
+  "about": "Out-of-limits loadings to fix with the fewest changes. A change is one person moved to another seat, one bag loaded or left on the ramp, or one tank's fuel changed. People can change seats but nobody stays home, and the pilot flies from the left front seat. par is the fewest changes that work (walkaround/check-plan.mjs and tests/planning-calc.mjs check it with the solver in src/plan/fixit.js). Weights and arms are the FAA sample airplane's (FAA-CT-8080-2H, Figures 32 and 33).",
+  "burnGal": 4,
+  "minMainGal": 10.8,
+  "challenges": [
+   {
+    "id": "fx-aux",
+    "title": "Topped off",
+    "story": "The line service filled the auxiliary tanks too: 19 more gallons than you planned. Everyone and every bag is aboard as planned.",
+    "people": [
+     {
+      "id": "you",
+      "name": "You (pilot)",
+      "weight": 180,
+      "role": "pilot"
+     },
+     {
+      "id": "maya",
+      "name": "Maya",
+      "weight": 140
+     },
+     {
+      "id": "sam",
+      "name": "Sam",
+      "weight": 175
+     }
+    ],
+    "bags": [
+     {
+      "id": "duffel",
+      "name": "Sam’s duffel bag",
+      "weight": 35,
+      "say": "Sam’s duffel bag"
+     },
+     {
+      "id": "carryon",
+      "name": "Maya’s carry-on",
+      "weight": 20,
+      "say": "Maya’s carry-on"
+     },
+     {
+      "id": "backpack",
+      "name": "Your flight bag",
+      "weight": 15,
+      "say": "your flight bag"
+     }
+    ],
+    "start": {
+     "seat": {
+      "you": "pilot",
+      "maya": "front",
+      "sam": "rearL"
+     },
+     "bag": {
+      "duffel": "baggage",
+      "carryon": "baggage",
+      "backpack": "baggage"
+     },
+     "fuel": {
+      "mainGal": 44,
+      "auxGal": 19
+     }
+    },
+    "par": 1,
+    "lesson": "wb-learn-fuel",
+    "facts": [
+     "lb-per-gal",
+     "wb-relocate",
+     "akts-wb-tables"
+    ],
+    "hint": "Fuel is weight: 6 lb a gallon. How many pounds over are you?"
+   },
+   {
+    "id": "fx-q14",
+    "title": "The FAA's question 14",
+    "story": "From the FAA's sample knowledge test: front seat occupants 425 lb, rear seat occupants 300 lb, main tanks full (44 gal), no baggage. The people stay where they are.",
+    "people": [
+     {
+      "id": "fr",
+      "name": "Front seat occupants (2)",
+      "weight": 425,
+      "role": "pilot",
+      "lock": true,
+      "shows": [
+       "pilot",
+       "front"
+      ]
+     },
+     {
+      "id": "rr",
+      "name": "Rear seat occupants (2)",
+      "weight": 300,
+      "lock": true,
+      "shows": [
+       "rearL",
+       "rearR"
+      ]
+     }
+    ],
+    "bags": [],
+    "start": {
+     "seat": {
+      "fr": "pilot",
+      "rr": "rearL"
+     },
+     "bag": {},
+     "fuel": {
+      "mainGal": 44,
+      "auxGal": 0
+     }
+    },
+    "minMainGal": null,
+    "par": 1,
+    "lesson": "wb-learn-limits",
+    "facts": [
+     "par-q14",
+     "akts-wb-tables",
+     "akts-moment-limits"
+    ],
+    "hint": "Work out how far over the maximum weight it is, then turn the pounds into gallons.",
+    "question": {
+     "id": "q14",
+     "q": "Which action can adjust the airplane’s weight to maximum gross weight and the CG within limits for takeoff? (Front seat occupants 425 lb, rear seat occupants 300 lb, fuel in the main tanks 44 gal.)",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Drain 12 gallons of fuel.",
+       "why": "72 lb off gives 2,932 lb: within limits, but under the maximum gross weight the question asks for."
+      },
+      {
+       "id": "b",
+       "text": "Drain 9 gallons of fuel.",
+       "why": "It starts at 3,004 lb, 54 lb over 2,950. Nine gallons is 54 lb: 2,950 lb, moment 243,575 lb-in, CG 82.57 in, inside the 82.1 to 84.7 in limits at 2,950 lb."
+      },
+      {
+       "id": "c",
+       "text": "Transfer 12 gallons of fuel from the main tanks to the auxiliary tanks.",
+       "why": "Moving fuel doesn't change the weight: still 3,004 lb, 54 lb over the maximum."
+      }
+     ],
+     "answer": "b",
+     "lesson": "wb-learn-limits",
+     "src": "FAA sample question 14 (2021), FAA-CT-8080-2H Figures 32 and 33; answer worked out here (the FAA file gives no key)",
+     "acs": "PA.I.F.K2f"
+    }
+   },
+   {
+    "id": "fx-tail",
+    "title": "Tail heavy",
+    "story": "Another day, the same trip: a light pilot, two heavy friends in the back seats, three heavy bags, and 20 gallons in the main tanks.",
+    "people": [
+     {
+      "id": "plt",
+      "name": "Pilot",
+      "weight": 140,
+      "role": "pilot"
+     },
+     {
+      "id": "jordan",
+      "name": "Jordan",
+      "weight": 200
+     },
+     {
+      "id": "alex",
+      "name": "Alex",
+      "weight": 200
+     }
+    ],
+    "bags": [
+     {
+      "id": "duffel",
+      "name": "Duffel bag",
+      "weight": 50,
+      "say": "the duffel bag"
+     },
+     {
+      "id": "carryon",
+      "name": "Carry-on",
+      "weight": 40,
+      "say": "the carry-on"
+     },
+     {
+      "id": "backpack",
+      "name": "Backpack",
+      "weight": 30,
+      "say": "the backpack"
+     }
+    ],
+    "start": {
+     "seat": {
+      "plt": "pilot",
+      "jordan": "rearL",
+      "alex": "rearR"
+     },
+     "bag": {
+      "duffel": "baggage",
+      "carryon": "baggage",
+      "backpack": "baggage"
+     },
+     "fuel": {
+      "mainGal": 20,
+      "auxGal": 0
+     }
+    },
+    "par": 1,
+    "lesson": "wb-learn-cg",
+    "facts": [
+     "wb-relocate",
+     "wb-adverse",
+     "akts-wb-tables"
+    ],
+    "hint": "The PHAK: if an airplane is tail heavy, put heavy passengers in the forward seats."
+   },
+   {
+    "id": "fx-nose",
+    "title": "Nose heavy",
+    "story": "Two heavy people up front, nobody in the back, no bags, and every tank full.",
+    "people": [
+     {
+      "id": "plt2",
+      "name": "Pilot",
+      "weight": 200,
+      "role": "pilot"
+     },
+     {
+      "id": "chris",
+      "name": "Chris",
+      "weight": 200
+     }
+    ],
+    "bags": [],
+    "start": {
+     "seat": {
+      "plt2": "pilot",
+      "chris": "front"
+     },
+     "bag": {},
+     "fuel": {
+      "mainGal": 44,
+      "auxGal": 19
+     }
+    },
+    "par": 1,
+    "lesson": "wb-learn-limits",
+    "facts": [
+     "wb-adverse",
+     "wb-relocate",
+     "akts-wb-tables"
+    ],
+    "hint": "The CG is too far forward. Which seat is behind it?"
+   }
+  ]
+ }
+}

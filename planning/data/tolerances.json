@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "about": "How close an answer must be to count as right. One file for the whole module so a CFI can tune it. The first six are the brief's starting values; the rest are added for answers the brief did not list, sized to agree with them.",
+  "heading": { "tol": 2, "unit": "°", "why": "brief: headings ±2°" },
+  "course": { "tol": 2, "unit": "°", "why": "brief: headings ±2° (a course measured with a plotter)" },
+  "distance": { "tol": 1, "unit": "NM", "why": "brief: distances ±1 NM" },
+  "time": { "tol": 1, "unit": "min", "why": "brief: times ±1 min" },
+  "fuel": { "tol": 0.5, "unit": "gal", "why": "brief: fuel ±0.5 gal" },
+  "weight": { "tol": 5, "unit": "lb", "why": "brief: weights ±5 lb" },
+  "cg": { "tol": 0.2, "unit": "in", "why": "brief: CG ±0.2 in" },
+  "moment": { "tol": 100, "unit": "lb-in", "why": "added: one item's moment. The FAA tables round to the nearest 100 lb-in, so a table value can be 50 lb-in off weight x arm; 100 lb-in accepts both." },
+  "momentTotal": { "tol": 500, "unit": "lb-in", "why": "added: a total moment. 500 lb-in is about 0.2 in of CG at this airplane's weights, matching the CG tolerance, and covers the rounding of up to six table values." },
+  "speed": { "tol": 2, "unit": "kt", "why": "added: groundspeed and true airspeed, the width of a careful E6B reading" },
+  "wind": { "tol": 1, "unit": "kt", "why": "added: headwind and crosswind components" },
+  "altitudePressure": { "tol": 20, "unit": "ft", "why": "added: pressure altitude. The PHAK's table and the formula differ by up to 15 ft." },
+  "altitudeDensity": { "tol": 200, "unit": "ft", "why": "added: density altitude. The formula is an approximation of the PHAK chart (about 100 ft apart in its example)." },
+  "temperature": { "tol": 1, "unit": "°C", "why": "added" }
+}

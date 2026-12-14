@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "about": "Every lesson in the module. cfi starts as \"pending\" (shown on the page as Pending CFI review). When a certificated flight instructor has checked a lesson, change it to \"reviewed\" and fill cfiBy and cfiDate; the badge on the page goes away. No rebuild needed: the page reads this file.",
+  "lessons": [
+    { "id": "brief-mission", "step": 1, "title": "Your mission", "sources": ["scenario-weather", "fig79-sux", "cs-tqe", "fig78-tqe", "fig78-lrj", "cs-lrj"], "acs": ["PA.I.D.S1"], "cfi": "pending" },
+    { "id": "brief-map", "step": 1, "title": "The whole flight on the chart", "sources": ["fig78", "fig78-iso"], "acs": ["PA.I.D.K1", "PA.I.D.S2"], "cfi": "pending" },
+    { "id": "brief-nwkraft", "step": 1, "title": "NWKRAFT: what 14 CFR 91.103 asks before every flight", "sources": ["91-103-text", "nwkraft", "notams-pave", "acs-xc"], "acs": ["PA.I.D.K1", "PA.I.D.S2"], "cfi": "pending" },
+    { "id": "risk-imsafe", "step": 2, "title": "IMSAFE: are you fit to fly?", "sources": ["imsafe", "alcohol-8h", "alcohol-amount", "stress-not-grounding", "fatigue-insidious", "stress-text", "cold-symptoms", "med-diphenhydramine", "med-ame", "alcohol-hangover"], "acs": ["PA.I.D.R1", "PA.I.H.K2", "PA.I.H.K3"], "cfi": "pending" },
+    { "id": "risk-pave", "step": 2, "title": "PAVE: four places risk comes from", "sources": ["pave", "pave-p", "pave-a", "pave-v", "pave-e", "pave-e-sops", "ims-in-pilot", "pave-tfr"], "acs": ["PA.I.D.R1", "PA.I.D.R2", "PA.I.D.R3", "PA.I.D.R4"], "cfi": "pending" },
+    { "id": "risk-minimums", "step": 2, "title": "Your personal minimums", "sources": ["personal-minimums", "personal-minimums-checklist", "legal-vs-smart", "vfr-ceiling-surface", "vfr-vis-surface", "vfr-class-d"], "acs": ["PA.I.H.K4", "PA.I.D.R3"], "cfi": "pending" },
+    { "id": "risk-check", "step": 2, "title": "Check yourself: name the risk", "sources": ["imsafe", "pave", "pave-e", "alcohol-8h", "personal-minimums", "med-diphenhydramine", "med-ame", "alcohol-hangover", "pave-e-sops", "ims-in-pilot", "legal-vs-smart", "pave-a", "pave-v"], "acs": ["PA.I.D.R1", "PA.I.D.R2", "PA.I.D.R3", "PA.I.D.R4", "PA.I.H.K4"], "cfi": "pending" },
+    { "id": "wb-learn-moment", "step": 7, "title": "Weight × arm = moment", "sources": ["wb-terms", "wb-compute", "akts-wb-tables"], "acs": ["PA.I.F.K2f", "PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-learn-cg", "step": 7, "title": "Total moment ÷ total weight = CG", "sources": ["wb-compute", "wb-terms"], "acs": ["PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-learn-limits", "step": 7, "title": "The envelope: maximum weight and the CG limits", "sources": ["akts-wb-tables", "akts-moment-limits", "wb-adverse", "wb-91-9"], "acs": ["PA.I.F.K2e", "PA.I.F.R2", "PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-learn-fuel", "step": 7, "title": "Fuel is weight: 6 pounds a gallon", "sources": ["lb-per-gal", "akts-wb-tables"], "acs": ["PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-learn-landing", "step": 7, "title": "Landing: the CG after the fuel burns", "sources": ["fuel-only-change", "wb-fuel-near-cg", "wb-ramp", "acs-wb"], "acs": ["PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-load", "step": 7, "title": "Load the airplane", "sources": ["akts-wb-tables", "wb-relocate"], "acs": ["PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-work", "step": 7, "title": "Work it yourself: weight, moment and CG", "sources": ["wb-compute", "akts-wb-tables", "akts-moment-limits", "lb-per-gal", "fuel-only-change"], "acs": ["PA.I.F.S1"], "cfi": "pending" },
+    { "id": "wb-fix", "step": 7, "title": "Fix it: out of limits", "sources": ["wb-relocate", "wb-adverse", "par-q14", "akts-wb-tables"], "acs": ["PA.I.F.S1", "PA.I.F.K2e"], "cfi": "pending" }
+  ]
+}

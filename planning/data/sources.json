@@ -1,0 +1,605 @@
+{
+ "v": 1,
+ "about": "Every document this module cites, and every fact, number and chart it uses, with where it comes from. Lessons and scenarios point at these ids; walkaround/check-plan.mjs fails if one is missing. kind: legal (14 CFR, you must), guidance (FAA handbooks, ACS, testing supplement), rule-of-thumb (an approximation or memory aid), scenario (made up for training, labeled as such), chart (read from an FAA chart).",
+ "docs": {
+  "phak": {
+   "title": "Pilot's Handbook of Aeronautical Knowledge",
+   "number": "FAA-H-8083-25C",
+   "edition": "2023",
+   "by": "FAA",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+  },
+  "akts": {
+   "title": "Airman Knowledge Testing Supplement for Sport Pilot, Recreational Pilot, Remote Pilot, and Private Pilot",
+   "number": "FAA-CT-8080-2H",
+   "edition": "2018 (the edition the FAA lists in December 2026)",
+   "by": "FAA",
+   "url": "https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf"
+  },
+  "acs": {
+   "title": "Private Pilot for Airplane Category Airman Certification Standards",
+   "number": "FAA-S-ACS-6C",
+   "edition": "November 2023",
+   "by": "FAA",
+   "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+  },
+  "par": {
+   "title": "Private Pilot Airplane (PAR) sample questions",
+   "number": "PAR",
+   "edition": "August 10, 2021",
+   "by": "FAA",
+   "url": "https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf"
+  },
+  "cfr-91-103": {
+   "title": "14 CFR 91.103, Preflight action",
+   "number": "14 CFR 91.103",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.103"
+  },
+  "cfr-91-151": {
+   "title": "14 CFR 91.151, Fuel requirements for flight in VFR conditions",
+   "number": "14 CFR 91.151",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.151"
+  },
+  "cfr-91-155": {
+   "title": "14 CFR 91.155, Basic VFR weather minimums",
+   "number": "14 CFR 91.155",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.155"
+  },
+  "cfr-91-159": {
+   "title": "14 CFR 91.159, VFR cruising altitude or flight level",
+   "number": "14 CFR 91.159",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.159"
+  },
+  "cfr-91-17": {
+   "title": "14 CFR 91.17, Alcohol or drugs",
+   "number": "14 CFR 91.17",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.17"
+  },
+  "cs-nc": {
+   "title": "Chart Supplement, North Central U.S.",
+   "number": "CS NC",
+   "edition": "effective October 29, 2026",
+   "by": "FAA Aeronautical Information Services",
+   "url": "https://aeronav.faa.gov/Upload_313-d/supplements/CS_NC_20261029.pdf"
+  }
+ },
+ "facts": {
+  "91-103-text": {
+   "kind": "legal",
+   "text": "Before beginning a flight, the pilot in command must become familiar with all available information concerning that flight. For a flight under IFR or not in the vicinity of an airport this includes weather reports and forecasts, fuel requirements, alternatives available if the planned flight cannot be completed, and any known traffic delays ATC has advised. For any flight it includes runway lengths at airports of intended use and takeoff and landing distance information.",
+   "cite": [
+    {
+     "doc": "cfr-91-103",
+     "loc": "91.103(a) and (b)"
+    }
+   ]
+  },
+  "nwkraft": {
+   "kind": "rule-of-thumb",
+   "text": "NWKRAFT (NOTAMs, Weather, Known ATC delays, Runway lengths, Alternatives, Fuel requirements, Takeoff and landing distances) is a memory aid many instructors use for the items of 14 CFR 91.103. The letters are not in the regulation.",
+   "cite": [
+    {
+     "doc": "cfr-91-103",
+     "loc": "91.103"
+    }
+   ],
+   "verify": "VERIFY: NWKRAFT is not FAA wording; it is a common instructor memory aid. The NOTAMs item rests on 91.103's 'all available information' and on the PHAK's advice to check NOTAMs (PHAK 2-9). A CFI should confirm the wording."
+  },
+  "notams-pave": {
+   "kind": "guidance",
+   "text": "Check the NOTAMs for closed runways or airports; look for runway or beacon lights out and nearby towers.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-9 (PAVE, Environment: Airport)"
+    }
+   ]
+  },
+  "acs-xc": {
+   "kind": "guidance",
+   "text": "The private pilot test covers cross-country flight planning: route, altitude, time, course, distance, heading, groundspeed, fuel with reserve, flight plans, and the risks of pilot, aircraft, environment, external pressures and fuel planning.",
+   "cite": [
+    {
+     "doc": "acs",
+     "loc": "Area I, Task D (PA.I.D.K1 to K6, R1 to R7, S1 to S5)"
+    }
+   ]
+  },
+  "imsafe": {
+   "kind": "guidance",
+   "text": "IMSAFE: Illness (am I sick?), Medication (am I taking any medicines that might affect my judgment or make me drowsy?), Stress (am I under psychological pressure from the job; money, health or family problems?), Alcohol (have I been drinking within 8 hours? within 24 hours?), Fatigue (am I tired and not adequately rested?), Emotion (am I emotionally upset?).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "alcohol-8h": {
+   "kind": "legal",
+   "text": "No person may act as a crewmember within 8 hours after drinking any alcoholic beverage, while under the influence of alcohol, while using a drug that affects their faculties contrary to safety, or with an alcohol concentration of 0.04 or greater.",
+   "cite": [
+    {
+     "doc": "cfr-91-17",
+     "loc": "91.17(a)(1) to (4)"
+    }
+   ]
+  },
+  "alcohol-amount": {
+   "kind": "guidance",
+   "text": "As little as one ounce of liquor, one bottle of beer, or four ounces of wine can impair flying skills.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "stress-not-grounding": {
+   "kind": "guidance",
+   "text": "The regulations list medical conditions that require grounding; stress is not among them, so the pilot has to judge its effect on performance.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "fatigue-insidious": {
+   "kind": "guidance",
+   "text": "Fatigue is one of the most insidious hazards to flight safety; it may not be apparent until serious errors are made.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "pave": {
+   "kind": "guidance",
+   "text": "PAVE divides the risks of a flight into four categories: Pilot in command, Aircraft, enVironment and External pressures.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, pp. 2-8 to 2-10 and Figure 2-7"
+    }
+   ]
+  },
+  "pave-p": {
+   "kind": "guidance",
+   "text": "Pilot: am I ready for this trip in terms of experience, recency, currency, physical and emotional condition? The IMSAFE checklist provides the answers.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "pave-a": {
+   "kind": "guidance",
+   "text": "Aircraft: is it the right aircraft, am I familiar and current in it, is it equipped for the flight, can it use the runways with an adequate margin, carry the planned load, operate at the altitudes needed, and does it have enough fuel capacity with reserves?",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, pp. 2-8 to 2-9"
+    }
+   ]
+  },
+  "pave-v": {
+   "kind": "guidance",
+   "text": "Environment: weather (ceiling, visibility, winds and crosswind, thunderstorms, icing), terrain, airports (lighting, NOTAMs, short or obstructed fields), airspace (TFRs along the route) and night.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-9"
+    }
+   ]
+  },
+  "pave-e": {
+   "kind": "guidance",
+   "text": "External pressures: someone waiting at the airport, a passenger the pilot does not want to disappoint, the desire to demonstrate qualifications or impress someone, get-there-itis, and pride. Managing external pressure is the single most important key to risk management because it can make a pilot ignore all the other risk factors.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, pp. 2-9 to 2-10"
+    }
+   ]
+  },
+  "pave-e-sops": {
+   "kind": "guidance",
+   "text": "Personal procedures that release the pressure: allow time for an extra fuel stop or an unexpected landing for weather, have alternate plans for a late arrival, leave early enough to drive if needed, tell people at the destination the arrival may be delayed, manage passengers' expectations.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-10"
+    }
+   ]
+  },
+  "personal-minimums": {
+   "kind": "guidance",
+   "text": "Personal minimums are limits unique to the pilot's current experience and proficiency. Example: the airplane's flight manual may list a 15 knot maximum crosswind, but a pilot with experience up to 10 knots should hold 10 knots as a personal limit until more training with a CFI.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "personal-minimums-checklist": {
+   "kind": "guidance",
+   "text": "Build a personal minimums checklist in a non-flying setting, when there is no pressure to make a specific trip; it then gives a clear reference point for go/no-go and continue/discontinue decisions.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-17"
+    }
+   ]
+  },
+  "legal-vs-smart": {
+   "kind": "guidance",
+   "text": "Know the difference between what is legal under the regulations and what is smart or safe for your experience and proficiency.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "vfr-ceiling-surface": {
+   "kind": "legal",
+   "text": "Under VFR, no one may operate beneath the ceiling within the lateral boundaries of controlled airspace designated to the surface for an airport when the ceiling is less than 1,000 feet.",
+   "cite": [
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(c)"
+    }
+   ]
+  },
+  "vfr-vis-surface": {
+   "kind": "legal",
+   "text": "Under VFR, no one may take off, land or enter the traffic pattern within the surface area of Class B, C, D or E airspace designated for an airport unless ground visibility is at least 3 statute miles (or flight visibility, if ground visibility is not reported).",
+   "cite": [
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(d)"
+    }
+   ]
+  },
+  "vfr-class-d": {
+   "kind": "legal",
+   "text": "Class D and Class E below 10,000 ft MSL: 3 statute miles flight visibility, 500 ft below, 1,000 ft above and 2,000 ft horizontal from clouds.",
+   "cite": [
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(a), table"
+    }
+   ]
+  },
+  "acs-risk": {
+   "kind": "guidance",
+   "text": "Risk management on the test: pilot, aircraft, environment, external pressures, and aeronautical decision-making.",
+   "cite": [
+    {
+     "doc": "acs",
+     "loc": "PA.I.D.R1 to R4; PA.I.H.K4"
+    }
+   ]
+  },
+  "lb-per-gal": {
+   "kind": "guidance",
+   "text": "Gasoline (avgas) weighs 6 pounds per gallon. Thirty gallons of fuel may weigh more than one passenger.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-2"
+    }
+   ]
+  },
+  "fuel-only-change": {
+   "kind": "guidance",
+   "text": "During flight, fuel burn is normally the only weight change.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, pp. 10-2 to 10-3"
+    }
+   ]
+  },
+  "wb-terms": {
+   "kind": "guidance",
+   "text": "Datum: an imaginary vertical plane from which all arms are measured. Arm: the horizontal distance in inches from the datum to an item's CG (plus if aft of the datum). Moment: weight times arm. Center of gravity: the point about which the aircraft would balance. A moment index is a moment divided by a constant such as 100.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, pp. 10-4 to 10-5"
+    }
+   ]
+  },
+  "wb-compute": {
+   "kind": "guidance",
+   "text": "Computational method: list each item's weight and arm, multiply to get its moment, add the weights and the moments, and divide the total moment by the total weight to get the CG. PHAK example: 3,320 lb, 281,430 lb-in, CG 84.8 in, within 78 to 86 in.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-7"
+    }
+   ]
+  },
+  "wb-adverse": {
+   "kind": "guidance",
+   "text": "Nose-heavy loading makes it hard to raise the nose for takeoff and to flare for landing; tail-heavy loading hurts longitudinal stability, makes stall and spin recovery harder and gives very light control forces that make it easy to overstress the airplane. Operating above maximum weight compromises structural integrity and performance.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-3"
+    }
+   ]
+  },
+  "wb-relocate": {
+   "kind": "guidance",
+   "text": "If the CG is not within limits after loading, relocate some items before flight. If an aircraft is tail heavy, place heavy passengers in forward seats. In many airplanes you cannot fill every seat, the baggage area and the fuel tanks and stay within limits; the pilot must often reduce fuel or baggage.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, pp. 10-3 to 10-4"
+    }
+   ]
+  },
+  "wb-91-9": {
+   "kind": "guidance",
+   "text": "Part 91 does not require a written weight and balance before each flight, but 14 CFR 91.9 requires the pilot in command to comply with the operating limits in the approved flight manual, and those include weight and balance.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-4"
+    }
+   ]
+  },
+  "wb-fuel-near-cg": {
+   "kind": "guidance",
+   "text": "Fuel burn can move the CG depending on where the tanks are; in most small airplanes the wing tanks are near the CG, so burning fuel has little effect on the loaded CG.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-3"
+    }
+   ]
+  },
+  "wb-ramp": {
+   "kind": "guidance",
+   "text": "Ramp weight includes the fuel burned during taxi and run-up, so it is greater than the takeoff weight.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 10, p. 10-5 (Maximum ramp weight)"
+    }
+   ]
+  },
+  "acs-wb": {
+   "kind": "guidance",
+   "text": "Compute the weight and balance, correct out-of-CG loading errors and determine if the weight and balance remains within limits during all phases of flight.",
+   "cite": [
+    {
+     "doc": "acs",
+     "loc": "PA.I.F.S1 (also PA.I.F.K2e, K2f)"
+    }
+   ]
+  },
+  "akts-wb-tables": {
+   "kind": "guidance",
+   "text": "The FAA's sample airplane: empty weight 2,015 lb, moment/100 1,554 (oil included); front seats arm 85; rear seats arm 121; baggage or 5th seat occupant arm 140; main wing tanks arm 75 (44 gal usable); auxiliary wing tanks arm 94 (19 gal); CG limits 77.0 to 85.7 in at 2,475 lb or less, 77.5 to 85.7 at 2,525 lb, 82.1 to 84.7 at 2,950 lb (takeoff or landing).",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 32 (p. 2-29)"
+    }
+   ]
+  },
+  "akts-moment-limits": {
+   "kind": "guidance",
+   "text": "Moment limits versus weight, 2,100 to 2,950 lb, as moment/100.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 33 (p. 2-30)"
+    }
+   ]
+  },
+  "akts-cruise": {
+   "kind": "guidance",
+   "text": "Cruise power settings, 65% maximum continuous power: pressure altitude, temperature (ISA -20 °C, standard, ISA +20 °C), RPM, manifold pressure, fuel flow per engine, true airspeed.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 35 (p. 2-32)"
+    }
+   ],
+   "verify": "VERIFY: Figure 35's fuel flow column says 'per engine'. This module's sample training aircraft uses it as its fuel flow, because the testing supplement has no cruise table for the Figure 32 airplane."
+  },
+  "par-q14": {
+   "kind": "guidance",
+   "text": "FAA sample question 14: front seat occupants 425 lb, rear seat occupants 300 lb, main tanks 44 gal; which action brings the airplane to maximum gross weight with the CG in limits for takeoff? Choices: drain 12 gal; drain 9 gal; transfer 12 gal to the auxiliary tanks. (The FAA file gives no answer key; this module works it out: draining 9 gal.)",
+   "cite": [
+    {
+     "doc": "par",
+     "loc": "Question 14 (refers to FAA-CT-8080-2H Figures 32 and 33)"
+    }
+   ]
+  },
+  "fig78": {
+   "kind": "chart",
+   "text": "Sectional chart excerpt, Sioux City area. The FAA notes: chart is not to scale and should not be used for navigation; use the associated scale. Chart date: not printed, not current.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ]
+  },
+  "fig78-iso": {
+   "kind": "chart",
+   "text": "The isogonic line drawn through the Sioux City area on this chart is labeled 3°E.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75), dashed magenta line east of Sioux Gateway"
+    }
+   ]
+  },
+  "fig79-sux": {
+   "kind": "chart",
+   "text": "Sioux Gateway/Col Bud Day Fld (SUX): N42°24.16' W96°23.06', elevation 1,098 ft; runway 13-31 9,002 x 150 ft; runway 17-35 6,600 x 150 ft; Class D service 1200-0330Z, other times Class E; tower 118.7 (1200-0330Z), ground 121.9, ATIS 119.45, UNICOM 122.95, CTAF 118.7, Sioux City Approach 124.6 (1200-0330Z); runway 31 is the calm wind runway.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 79 (p. 2-76)"
+    }
+   ]
+  },
+  "fig78-tqe": {
+   "kind": "chart",
+   "text": "Tekamah (TQE): ASOS 127.275, elevation 1,027 ft, lighted runway, longest 4,000 ft, CTAF 123.0.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ]
+  },
+  "cs-tqe": {
+   "kind": "chart",
+   "text": "Tekamah Muni (TQE): N41°45.81' W96°10.68', 1,027 ft, runway 15-33 4,000 x 75 ft concrete, CTAF/UNICOM 123.0, ASOS 127.275, Omaha Approach/Departure 124.5.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Nebraska, Tekamah"
+    }
+   ]
+  },
+  "fig78-lrj": {
+   "kind": "chart",
+   "text": "Le Mars (LRJ): AWOS-3 125.525, elevation 1,197 ft, lighted runway with limitations, longest 4,600 ft, CTAF 122.8, right traffic runway 18 (RP 18).",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ]
+  },
+  "cs-lrj": {
+   "kind": "chart",
+   "text": "Le Mars Muni (LRJ) today: N42°46.71' W96°11.62', 1,197 ft, runway 18-36 5,056 x 75 ft with 300 ft displaced thresholds, right traffic runway 18, runway 36 calm wind runway, AWOS-3P 120.975, CTAF/UNICOM 122.8, Sioux City Approach 124.6 (1200-0330Z).",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Iowa, Le Mars"
+    }
+   ]
+  },
+  "scenario-weather": {
+   "kind": "scenario",
+   "text": "The weather, NOTAMs and people in this scenario are made up for training. They are written in the FAA formats but are not real reports."
+  },
+  "scenario-taxi-climb": {
+   "kind": "scenario",
+   "text": "Taxi fuel and the climb allowance are scenario values, not FAA data for this airplane. The PHAK says to plan for start and taxi and the higher burn of the climb (p. 16-12), and its worked example adds 5 minutes for the climb (p. 16-20).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-12 and 16-20"
+    }
+   ],
+   "verify": "VERIFY: taxi fuel (1.0 gal) and the 5 minute climb allowance are scenario values; a real airplane's numbers come from its own flight manual."
+  },
+  "cold-symptoms": {
+   "kind": "guidance",
+   "text": "The symptoms of common upper respiratory infections, including the common cold, often suppress a pilot’s desire to fly, and treating the symptoms with a drug that causes adverse side effects only compounds the problem.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 17, p. 17-16"
+    }
+   ]
+  },
+  "med-diphenhydramine": {
+   "kind": "guidance",
+   "text": "Medicines containing diphenhydramine (for example, Benadryl) are known to cause drowsiness and stay in the body for a long time, which lengthens the time the side effects are present.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 17, p. 17-16"
+    }
+   ]
+  },
+  "med-ame": {
+   "kind": "guidance",
+   "text": "The safest rule is not to fly as a crewmember while taking any medication unless the FAA has approved it. If there is any doubt about a medication’s effects, consult an aviation medical examiner (AME) before flying. For any new medication, wait at least 48 hours after the first dose before flying.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 17, p. 17-18"
+    }
+   ]
+  },
+  "alcohol-hangover": {
+   "kind": "guidance",
+   "text": "While experiencing a hangover, a pilot is still under the influence of alcohol. Considerable amounts of alcohol can remain in the body for over 16 hours, so be cautious about flying too soon after drinking.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 17, p. 17-15"
+    }
+   ]
+  },
+  "ims-in-pilot": {
+   "kind": "guidance",
+   "text": "Under PAVE, the Pilot item asks whether you are ready for the trip in experience, recency, currency, and physical and emotional condition; the IMSAFE checklist provides the answers.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "stress-text": {
+   "kind": "guidance",
+   "text": "Stress: am I under psychological pressure from the job? Do I have money, health or family problems? Stress causes concentration and performance problems.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "pave-tfr": {
+   "kind": "guidance",
+   "text": "Under Environment, airspace: are there temporary flight restrictions (TFRs) along the route of flight?",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-9"
+    }
+   ]
+  },
+  "vfr-fuel-reserve": {
+   "kind": "legal",
+   "text": "No one may begin a VFR flight in an airplane unless, considering wind and forecast weather, there is enough fuel to fly to the first point of intended landing and then, at normal cruising speed, for at least 30 minutes by day or 45 minutes at night.",
+   "cite": [
+    {
+     "doc": "cfr-91-151",
+     "loc": "91.151(a)(1) and (2)"
+    }
+   ]
+  }
+ }
+}

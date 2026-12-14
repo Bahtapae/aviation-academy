@@ -23,7 +23,7 @@ export const FW = 1.552, IN = 0.0254;
 export const st2z = (st) => -(FW + st * IN);
 export const z2st = (z) => (-z - FW) / IN;
 
-export function createScene({ onPick, onReady, onError } = {}) {
+export function createScene({ onPick, onReady, onError, bounds } = {}) {
   trackLoads();
   // a stand-in that draws nothing when this browser has no WebGL: the page's worksheet, graphs and questions keep working
   const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
@@ -213,6 +213,8 @@ export function createScene({ onPick, onReady, onError } = {}) {
   let rulerOn = true;
   const free = { x: 0, y: 0, w: 1, h: 1 };
   function freeRect() {
+    // a page that lays out its own open area (Section 11) hands it over as { x, y, w, h }; Section 5 leaves this out
+    if (bounds) { const r = bounds(); if (r && r.w > 40 && r.h > 40) { Object.assign(free, r); return; } }
     const W = innerWidth, H = innerHeight, phone = W <= 760; let x0 = 0, y0 = 0, x1 = W, y1 = H;
     for (const el of [$('#panel'), $('#start'), $('#book')]) {
       if (!el || el.hidden) continue; const r = el.getBoundingClientRect(); if (r.width < 2) continue;
@@ -317,8 +319,10 @@ export function createScene({ onPick, onReady, onError } = {}) {
 
   // ---------------------------------------------------------------- the loop
   const clock = new THREE.Clock(); let t = 0, frames = 0, ready = false;
+  let paused = false;
   function frame() {
     requestAnimationFrame(frame);
+    if (paused) { clock.getDelta(); return; }   // a page that hides the 3D stops drawing it (Section 11); Section 5 never pauses
     const dt = Math.min(clock.getDelta(), 0.1); t += dt;
     if (np) { np.step(dt, t); zoneStep(t); }
     freeRect(); placeCamera(dt);
@@ -344,5 +348,6 @@ export function createScene({ onPick, onReady, onError } = {}) {
     finishCamera() { if (cam.tw) { cam.tw.t = cam.tw.T; placeCamera(0); } },
     project(p) { _v.copy(p).project(nearCam); return { x: (_v.x * 0.5 + 0.5) * innerWidth, y: (-_v.y * 0.5 + 0.5) * innerHeight, on: _v.z < 1 }; },
     pickAt, get time() { return t; },
+    pause(on) { paused = !!on; }, get paused() { return paused; },
   };
 }

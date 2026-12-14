@@ -1,339 +1,426 @@
-// Section 8, Airspace: the 3D "airspace cake". The fictional region of region.json as a slab of land on a plinth in
-// the homepage's dark studio, with every piece of airspace over it as a see-through shell: Class B and C as
-// upside-down wedding cakes, Class D as a dashed cylinder, the Class E floors as sheets that follow the ground with
-// Class G underneath, Class A as a lid at 18,000 ft, special use airspace as hatched boxes, a TFR in red.
-// One unit is one nautical mile on the ground; heights are stretched VEX times (geo.js), land and airspace alike,
-// so every "above the ground" and "MSL" relation stays true. The Cessna is drawn far larger than true scale.
+// Section 8, Airspace: the 3D "airspace cake". The fictional region of region.json as a block of land on a plinth in
+// the homepage's dark studio, with every airspace element over it as a see-through shell: Class B and Class C as
+// upside-down wedding cakes, Class D, the Class E floors, Class G under them, Class A from 18,000 ft, the special use
+// areas and a TFR. Heights are stretched VEX times (geo.js), and the page says so. The Cessna 172S is drawn far larger
+// than true scale, or it could not be seen at all, and it "jumps" from scene to scene along a smooth arc.
 //
-//   const s = await createScene({ canvas, labels });   s.setView('b');   s.highlight('b-shelf1');   s.on('pick', (id) => ...)
+//   const S = await createScene({ canvas, labels, models, onProgress })    (throws Error('nogl') without WebGL 2)
+//   S.setView('b' | { target: [x, y, altFt], az, el, dist })   camera (and airplane) to a piece of region.json
+//   S.highlight(id | group | null), S.setHover(...)              the shell lights up, the others dim
+//   S.setTower(open), S.setTfr(on), S.setLayers({ b, c, d, esfc, e, g, a, veil, sua, tfr }), S.setGround(canvas | null)
+//   S.setPlane({ x, y, alt, hdg } | null, { animate })
+//   S.on('pick' | 'hover', cb) -> off()                          element id (a tag can give a group id: 'b', 'c')
+//   S.project(x, y, altFt) -> { x, y, visible }, S.resize(), S.dispose(), S.state()
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { REGION, BOUNDS, VEX, ftToUnits, heightGrid, eFloorAgl, inShape, STYLE, AIRSPACE, D2R } from './geo.js';
-import { studioEnv } from '../home/stage.js';
-import { loadPlane2 } from '../plane2.js';
+import { REGION, BOUNDS, AIRSPACE, STYLE, ftToUnits, eFloorAgl, inShape, VEX } from './geo.js';
 import { canWebGL } from '../fallback3d.js';
-import { buildLand } from './scene3d-land.js';
-import { buildAirspace } from './scene3d-shells.js';
+import { loadPlane2 } from '../plane2.js';
+import { studio, buildTerrain, landMaterial, paintFeatures, buildBlock } from './scene3d-land.js';
+import { buildAirspace, RO, sayFt } from './scene3d-shells.js';
+import { lineMat, makeLine, setLinePoints } from './scene3d-mat.js';
 
-export const VEX_3D = VEX;                                        // how many times taller than true everything is drawn
-const U = (ft) => ftToUnits(ft, VEX_3D);
+const [X0, Y0, X1, Y1] = BOUNDS;
+const U = (ft) => ftToUnits(ft);
+const D2R = Math.PI / 180;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const srgb = (hex) => { const o = {}; new THREE.Color(hex).getRGB(o, THREE.SRGBColorSpace); return new THREE.Vector3(o.r, o.g, o.b); };
-const [X0, Y0, X1, Y1] = BOUNDS, CX = (X0 + X1) / 2, CY = (Y0 + Y1) / 2;
+const fmt = (ft) => Math.round(ft).toLocaleString('en-US');
 
-// Where the camera stands for each piece of region.json. target: [x east, y north, feet MSL]; az: the compass bearing
-// from the target to the camera (180: the camera is south of it, looking north); el: degrees above level; dist: NM
-// from the target; fit: the narrowest picture (width / height) that shows it all at that distance (the camera backs away on narrower ones).
+// Camera for each piece of region.json: az = compass bearing from the target to the camera, el = degrees above the
+// horizon, top = the highest altitude that must stay in the picture (feet), k = extra distance factor
 export const POSES = {
-  all: { target: [10, -6, 3000], az: 196, el: 33, dist: 222, fit: 1.5 },
-  b:   { target: [36, -6, 5200], az: 218, el: 17, dist: 118, fit: 1.45 },
-  c:   { target: [6, -26, 2800], az: 204, el: 19, dist: 62, fit: 1.4 },
-  d:   { target: [0, 0.6, 2500], az: 208, el: 20, dist: 38, fit: 1.35 },
-  eg:  { target: [-25, -2, 2300], az: 186, el: 13, dist: 60, fit: 1.45 },
-  sua: { target: [-22, -3, 6500], az: 152, el: 27, dist: 150, fit: 1.4 },
-  tfr: { target: [-13.5, -0.4, 4600], az: 118, el: 19, dist: 50, fit: 1.35 },
-  a:   { target: [11, -3, 11500], az: 200, el: 7, dist: 250, fit: 1.6 },
+  all: { az: 196, el: 34, top: 11000, k: 0.98 },
+  b:   { az: 214, el: 21, top: 10000, k: 0.92 },
+  c:   { az: 245, el: 17, top: 5200, k: 0.95 },
+  d:   { az: 28, el: 24, top: 4000, k: 0.74 },
+  eg:  { az: 160, el: 24, top: 2600, k: 0.92 },
+  sua: { az: 152, el: 30, top: 10000, k: 0.95 },
+  tfr: { az: 112, el: 21, top: 8000, k: 0.9 },
+  a:   { az: 200, el: 28, top: 18000, k: 0.98 },
 };
-const LAYERS0 = { b: true, c: true, d: true, esfc: true, e: true, g: true, a: true, veil: true, sua: true, tfr: false };
-// one short tag per group: what it says, the element a click on it picks, where it stands
-const GROUP_TAGS = [
-  { id: 'b', text: 'Class B', pick: 'b-core', kind: 'B', at: () => [40, -6, 10000], up: 0.5 },
-  { id: 'c', text: 'Class C', pick: 'c-core', kind: 'C', at: () => [6, -26, 5200], up: 0.4 },
-  { id: 'd', text: 'Class D', pick: 'd-xyz', kind: 'D', at: () => [0, 0, 4000], up: 0.35 },
-  { id: 'esfc', text: 'Class E to the surface', pick: 'e-sfc-xyn', kind: 'ESFC', at: (g) => [-3, 21, g(-3, 21) + 2600] },
-  { id: 'e', text: 'Class E floor', pick: 'e1200', kind: 'E1200', at: (g) => [-36, 6.5, g(-36, 6.5) + 1200], prio: 3 },
-  { id: 'g', text: 'Class G', pick: 'g', kind: 'G', at: (g) => [-21, -10, g(-21, -10) + 500], prio: 3 },
-  { id: 'a', text: 'Class A', pick: 'a', kind: 'A', at: () => [X0 + 9, Y1 - 4, 18000], prio: 2 },
-  { id: 'veil', text: 'Mode C veil', pick: 'b-veil', kind: 'VEIL', at: (g) => [14, 9, g(14, 9) + 300], prio: 3 },
-  { id: 'r-9001', text: 'Restricted R-9001', pick: 'r-9001', kind: 'R', at: () => [-31, -25, 10000], up: 0.3 },
-  { id: 'p-901', text: 'Prohibited P-901', pick: 'p-901', kind: 'P', at: () => [-10, -20, 5000], up: 0.3 },
-  { id: 'moa-coyote', text: 'Coyote MOA', pick: 'moa-coyote', kind: 'MOA', at: () => [-29, 22, 5000] },
-  { id: 'a-901', text: 'Alert A-901', pick: 'a-901', kind: 'ALERT', at: () => [-7.2, -9.4, 6000], up: 0.3 },
-  { id: 'tfr-fire', text: 'TFR', pick: 'tfr-fire', kind: 'TFR', at: () => [-14, -0.6, 8000], up: 0.3 },
-];
-const TAG_CSS = `:where(.as-tags){position:absolute;inset:0;overflow:hidden;pointer-events:none;font:600 12px/1.2 "Inter Tight","B612",system-ui,sans-serif}
-:where(.as-tag){position:absolute;left:0;top:0;white-space:nowrap;padding:4px 9px 4px 8px;border-radius:7px;background:rgba(9,18,28,.8);color:#e9eff3;border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--c,#8BBDF2);box-shadow:0 6px 18px -10px rgba(0,0,0,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);will-change:transform;transition:opacity .18s}
-:where(.as-tag.is-off){visibility:hidden;opacity:0;pointer-events:none}
-:where(.as-tag-group){pointer-events:auto;cursor:pointer;font-size:12.5px;letter-spacing:.01em}
-:where(.as-tag-group.is-on){background:rgba(16,30,46,.95);border-color:var(--c);color:#fff}
-:where(.as-tag-apt){font-weight:500;font-size:11px;padding:2px 6px;background:rgba(9,18,28,.62);border-left-width:1px;color:#cfd9e1}
-:where(.as-tag-apt b){font-weight:700;color:#fff;margin-right:4px}
-:where(.as-tag-alt){font-size:11px;padding:2px 7px;background:rgba(9,18,28,.9);border-left-width:2px}
-:where(.as-tag-plane){font-size:11px;padding:2px 7px;border-left-color:#fff}
-:where(.as-tag-scale){font-size:10.5px;font-weight:500;padding:1px 6px;background:rgba(9,18,28,.5);border-color:transparent;border-left:1px solid rgba(255,255,255,.5);color:#b9c6d0}`;
+const GROUP_OF_LAYER = { b: ['b'], c: ['c'], d: ['d'], esfc: ['esfc'], e: ['e', 'e700'], g: ['g'], a: ['a'], veil: ['veil'], sua: ['sua'], tfr: ['tfr'] };
 
-export async function createScene({ canvas, labels = null, models = (typeof window !== 'undefined' && window.__AA_MODELS) || 'models/', onProgress = () => {} } = {}) {
+export async function createScene({ canvas, labels, models = (typeof window !== 'undefined' && window.__AA_MODELS) || '../walkaround/models/', onProgress } = {}) {
   if (!canWebGL()) throw new Error('nogl');
-  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = Math.min(innerWidth, innerHeight) < 620 || matchMedia('(pointer: coarse)').matches;
+  const prog = (f, what) => { try { onProgress && onProgress(f, what); } catch { /* ignore */ } };
+  const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = Math.min(innerWidth, innerHeight) < 560;
+  // ---------------------------------------------------------------- renderer, scene, camera
+  let raf = 0, lastT = 0, renderMs = 0, frames = 0, W = 0, H = 0;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch { throw new Error('nogl'); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch (e) { throw new Error('nogl'); }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  canvas.style.touchAction = 'none';
   const scene = new THREE.Scene();
-  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(studioEnv(), 0.02).texture; pm.dispose(); }
-  scene.environmentIntensity = 0.55;
-  const camera = new THREE.PerspectiveCamera(30, 1.5, 1, 5000);
-
-  // ---------------------------------------------------------------- the studio: the homepage's dark room, six times the size
-  const M = { top: '#08131c', hor: '#16293a', glow: '#2f5470', key: '#fff3e2', rim: '#9cc4ff', hemiS: '#b7d3ee', hemiG: '#2a2418' };
-  scene.fog = new THREE.Fog(new THREE.Color(M.hor), 110, 640);
-  const backdrop = new THREE.Mesh(new THREE.SphereGeometry(2400, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false,
-    uniforms: { top: { value: srgb(M.top) }, hor: { value: srgb(M.hor) }, glow: { value: srgb(M.glow) }, glowDir: { value: new THREE.Vector3(0.25, 0.1, -1).normalize() } },
-    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec3 top, hor, glow, glowDir; varying vec3 vD;
-      void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.0); vec3 c = mix(hor, top, smoothstep(0.0, 0.62, y));
-        float g = pow(max(dot(d, glowDir), 0.0), 4.0); c = mix(c, glow, clamp(g, 0.0, 1.0) * smoothstep(0.0, 0.09, y) * (1.0 - smoothstep(0.15, 0.65, y)));
-        gl_FragColor = vec4(c, 1.0); }` }));
-  backdrop.renderOrder = -10; backdrop.position.set(CX, 0, -CY); scene.add(backdrop);
-  const PH = 2.2;                                                  // the plinth's height; its top is sea level
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(1900, 96), new THREE.MeshStandardMaterial({ color: '#0a141c', roughness: 0.62, envMapIntensity: 0.3 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(CX, -PH, -CY); floor.receiveShadow = true; scene.add(floor);
-  const key = new THREE.DirectionalLight(M.key, 3.0); key.position.set(CX - 95, 150, -CY + 105); key.target.position.set(CX, 0, -CY); key.castShadow = true;
-  key.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 : 4096); Object.assign(key.shadow.camera, { left: -86, right: 86, top: 70, bottom: -70, near: 20, far: 420 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.16; key.shadow.radius = 3;
-  scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(M.rim, 1.7); rim.position.set(CX + 84, 54, -CY - 108); rim.target.position.set(CX, 0, -CY); scene.add(rim, rim.target);
-  scene.add(new THREE.HemisphereLight(M.hemiS, M.hemiG, 0.6));
-  {                                                                 // the plinth, with the thin magenta light round its top edge
-    const w = X1 - X0 + 5, d = Y1 - Y0 + 5, body = new THREE.Mesh(new THREE.BoxGeometry(w, PH, d), new THREE.MeshStandardMaterial({ color: '#0d1822', roughness: 0.3, metalness: 0.45, envMapIntensity: 0.6 }));
-    body.material.fog = false; body.position.set(CX, -PH / 2 - 0.004, -CY); body.receiveShadow = true; body.castShadow = true; scene.add(body);
-    const top = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: '#0b151d', roughness: 0.5, metalness: 0.3, envMapIntensity: 0.4 })); top.material.fog = false; top.rotation.x = -Math.PI / 2; top.position.set(CX, -0.002, -CY); top.receiveShadow = true; scene.add(top);
-    const ringM = new THREE.MeshStandardMaterial({ color: '#2a0b1c', emissive: '#e0469a', emissiveIntensity: 1.4, fog: false });
-    for (const [x, z, len, ry] of [[CX, -CY + d / 2, w, 0], [CX, -CY - d / 2, w, 0], [CX + w / 2, -CY, d, Math.PI / 2], [CX - w / 2, -CY, d, Math.PI / 2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(len + 0.2, 0.16, 0.16), ringM); b.position.set(x, -0.2, z); b.rotation.y = ry; scene.add(b); }
-  }
-  onProgress(0.1, 'studio');
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 6000);
+  const lights = studio(renderer, scene, { shadow: small ? 2048 : 4096 });
+  prog(0.1, 'land');
   await new Promise((r) => setTimeout(r, 0));
 
-  // ---------------------------------------------------------------- the land and the airspace
-  const land = buildLand({ U, px: small ? 16 : 24, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); scene.add(land.group);
-  const G = heightGrid(0.25), groundFt = (x, y) => G.sample(x, y);
-  onProgress(0.45, 'land');
+  // ---------------------------------------------------------------- the land
+  const T = buildTerrain(small ? 0.36 : 0.3);
+  const feat = paintFeatures(small ? 2048 : 4096); feat.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const landMat = landMaterial(feat);
+  const land = new THREE.Mesh(T.geo, landMat); land.receiveShadow = true; land.castShadow = true; scene.add(land);
+  const block = buildBlock(T); scene.add(block.group);
+  prog(0.45, 'airspace');
   await new Promise((r) => setTimeout(r, 0));
-  const air = buildAirspace({ U, groundU: land.groundU }); scene.add(air.root);
-  const els = air.els;
-  onProgress(0.7, 'airspace');
 
-  // ---------------------------------------------------------------- tags (HTML over the canvas)
-  if (!labels) { labels = document.createElement('div'); (canvas.parentElement || document.body).appendChild(labels); const cs = getComputedStyle(canvas.parentElement || document.body); if (cs.position === 'static') (canvas.parentElement || document.body).style.position = 'relative'; }
-  labels.classList.add('as-tags');
-  if (!document.getElementById('as-tag-css')) { const st = document.createElement('style'); st.id = 'as-tag-css'; st.textContent = TAG_CSS; document.head.prepend(st); }
-  const tags = [];
-  const mkTag = (cls, html, pos, prio, o = {}) => { const el = document.createElement('div'); el.className = 'as-tag ' + cls; el.innerHTML = html; el.classList.add('is-off'); if (o.color) el.style.setProperty('--c', o.color); if (o.id) el.dataset.id = o.id; labels.appendChild(el);
-    const t = { ...o, el, pos, prio, on: true, off: true, w: 0, h: 0 }; tags.push(t); return t; };
-  const W3 = (x, y, ft) => new THREE.Vector3(x, U(ft), -y);
-  const groupTags = new Map();
-  for (const gt of GROUP_TAGS) { const [x, y, ft] = gt.at(groundFt), t = mkTag('as-tag-group', gt.text, W3(x, y, ft).add(new THREE.Vector3(0, gt.up || 0, 0)), gt.prio || 5, { color: STYLE[gt.kind].glow, id: gt.id, pick: gt.pick, layer: els.get(gt.pick)?.layer });
-    t.el.addEventListener('click', (e) => { e.stopPropagation(); emit('pick', gt.pick, { tag: true, group: gt.id }); }); groupTags.set(gt.id, t); }
-  for (const ap of REGION.airports) mkTag('as-tag-apt', `<b>${ap.id}</b>${ap.name}`, W3(ap.x, ap.y, ap.elev + 150), ap.tower === 'none' ? 1 : 2, { color: ap.tower === 'none' ? STYLE.C.glow : STYLE.B.glow, below: true });
-  const altTags = []; for (const el of els.values()) for (const tg of el.tags) { const t = mkTag('as-tag-alt', tg.text, tg.pos, 8, { color: STYLE[el.kind].glow, owner: el, what: tg.what, hideClosed: el.id === 'd-xyz' && tg.what === 'ceil' }); t.on = false; altTags.push(t); }
-  const scaleTags = [mkTag('as-tag-scale', '18,000 ft MSL', new THREE.Vector3(), 0.5, {}), mkTag('as-tag-scale', '10,000 ft MSL', new THREE.Vector3(), 0.4, {}), mkTag('as-tag-scale', 'Sea level', new THREE.Vector3(), 0.3, {})];
-  const planeTag = mkTag('as-tag-plane', '', new THREE.Vector3(), 7, {}); planeTag.on = false;
+  // ---------------------------------------------------------------- the airspace
+  let towerOpen = true, tfrOn = false;
+  const A = buildAirspace(T, { towerOpen }); scene.add(A.root);
+  const layers = { b: true, c: true, d: true, esfc: true, e: true, g: true, a: true, veil: true, sua: true, tfr: false };
+  const groupVisible = (grp) => { for (const [k, gs] of Object.entries(GROUP_OF_LAYER)) if (gs.includes(grp)) return layers[k]; return true; };
+  const applyLayers = () => { for (const el of A.els.values()) { el.visible = groupVisible(el.group); el.obj.visible = el.visible; } dirty(); };
+  applyLayers();
+  // line widths are in device pixels: scale them with the pixel ratio so lines look the same on every screen
+  const PR = renderer.getPixelRatio();
+  const scaleLine = (m) => { if (m && m.isLineMaterial && !m.userData.scaled) { m.userData.width = (m.userData.width || m.linewidth) * PR; m.linewidth = m.userData.width; m.userData.scaled = true; } };
+  for (const el of A.els.values()) for (const p of el.parts) scaleLine(p.mat);
+  prog(0.7, 'airplane');
 
-  // ---------------------------------------------------------------- the Cessna (far larger than true scale)
-  const plane = { holder: new THREE.Group(), yaw: new THREE.Group(), pitch: new THREE.Group(), roll: new THREE.Group(), np: null, at: null, tw: null, drop: null, ringG: null };
-  plane.holder.add(plane.yaw); plane.yaw.add(plane.pitch); plane.pitch.add(plane.roll); plane.holder.visible = false; scene.add(plane.holder);
-  {
-    const dm = new THREE.LineDashedMaterial({ color: '#ffffff', transparent: true, opacity: 0.75, dashSize: 0.22, gapSize: 0.16, depthWrite: false, toneMapped: false });
-    plane.drop = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -1, 0)]), dm); plane.drop.computeLineDistances(); plane.drop.visible = false; plane.drop.renderOrder = 1500; scene.add(plane.drop);
-    plane.ringG = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 }));
-    plane.ringG.rotation.x = -Math.PI / 2; plane.ringG.visible = false; plane.ringG.renderOrder = 1500; scene.add(plane.ringG);
-  }
-  const planeReady = loadPlane2({ base: models }).then((np) => {
-    plane.np = np; Object.assign(np.T, { master: 1, nav_lights: 1, beacon: 1, strobe: 1 }); Object.assign(np.P, { master: 1, nav_lights: 1, beacon: 1, strobe: 1 });
-    np.eng.ext = (dt) => { np.P.rpm = np.T.rpm = 2300; np.P.prop_angle = (np.P.prop_angle + 2300 * 6 * dt) % 360; };
-    np.group.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
-    np.group.position.set(2.7, -1.25, 0); plane.roll.add(np.group); np.step(0.05, 0); invalidate();
-  }).catch((e) => { console.warn('airspace scene: the airplane model did not load', e); });
-
-  // ---------------------------------------------------------------- camera and controls
+  // ---------------------------------------------------------------- orbit controls
   const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, dampingFactor: 0.09, rotateSpeed: 0.55, zoomSpeed: 0.9, panSpeed: 0.8, screenSpacePanning: false, minDistance: 7, maxDistance: 460, minPolarAngle: 8 * D2R, maxPolarAngle: 86.5 * D2R });
-  const pose = { t: new THREE.Vector3(CX, U(3000), -CY), az: 196, el: 33, dist: 222 };
-  const place = (p) => { const a = p.az * D2R, e = p.el * D2R; camera.position.set(p.t.x + p.dist * Math.cos(e) * Math.sin(a), p.t.y + p.dist * Math.sin(e), p.t.z - p.dist * Math.cos(e) * Math.cos(a)); controls.target.copy(p.t); camera.lookAt(p.t); };
-  const readPose = () => { const d = camera.position.clone().sub(controls.target), dist = d.length(); pose.t.copy(controls.target); pose.dist = dist; pose.el = Math.asin(clamp(d.y / dist, -1, 1)) / D2R; pose.az = (Math.atan2(d.x, -d.z) / D2R + 360) % 360; };
-  let camTw = null, userMoved = false;
-  controls.addEventListener('start', () => { camTw = null; userMoved = true; });
-  controls.addEventListener('change', () => invalidate());
-  const fitDist = (p) => { const asp = camera.aspect, f = p.fit || 1.45; return p.dist * clamp(f / asp, 1, 2.1); };
-  let lastView = 'all';
-  function setView(v, { animate = true } = {}) {
-    let p = v, piece = null;
-    if (typeof v === 'string') { p = POSES[v]; piece = REGION.pieces.find((q) => q.id === v); if (!p) throw new Error('no view ' + v); lastView = v; } else lastView = null;
-    const to = { t: W3(p.target[0], p.target[1], p.target[2] || 0), az: p.az, el: clamp(p.el, 4, 82), dist: fitDist(p) };
-    if (piece && piece.plane) setPlane(piece.plane, { animate }); else if (piece && !piece.plane && typeof v === 'string') setPlane(null);
-    userMoved = false;
-    if (!animate || reduced()) { camTw = null; Object.assign(pose, { az: to.az, el: to.el, dist: to.dist }); pose.t.copy(to.t); place(pose); controls.update(); invalidate(); return; }
-    readPose(); const from = { t: pose.t.clone(), az: pose.az, el: pose.el, dist: pose.dist }; to.az = from.az + ((to.az - from.az + 540) % 360) - 180;
-    camTw = { from, to, t: 0, T: 1.25 }; invalidate();
-  }
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.09, screenSpacePanning: false, minDistance: 4, maxDistance: 330, maxPolarAngle: 84 * D2R, minPolarAngle: 3 * D2R, rotateSpeed: 0.6, zoomSpeed: 0.9, panSpeed: 0.9 });
+  controls.addEventListener('change', () => kick());
 
-  // ---------------------------------------------------------------- state: layers, highlight, tower, TFR
-  const layers = { ...LAYERS0 }; let towerOpen = true, tw = 1, footOn = true, time = 0;
-  const hi = new Set(), hov = new Set();
-  const HI_GAIN = { A: 5.5, VEIL: 3.6, MOA: 2.4, E1200: 3.4, E700: 2.6 };
-  const idsOf = (id) => { if (!id) return []; if (els.has(id)) return [id]; const byGroup = [...els.values()].filter((e) => e.a.group === id); return (byGroup.length ? byGroup : [...els.values()].filter((e) => e.layer === id)).map((e) => e.id); };
-  let gOn = 0, gT = 0;                                              // Class G lit: the sheets above it glow in its color
-  function retarget() {
-    const any = hi.size > 0, gHi = hi.has('g'), gHov = hov.has('g');
-    for (const el of els.values()) {
-      const isSheet = el.kind === 'E700' || el.kind === 'E1200';
-      let t = any ? (hi.has(el.id) || (gHi && isSheet) ? 1 : -1) : 0; if ((hov.has(el.id) || (gHov && isSheet)) && t < 1) t = Math.max(t, 0) + 0.45;
-      el.emT = t;
-      const stack = el.a.group === 'b' || el.a.group === 'c'; el.soloT = stack && hi.has(el.id) && !idsOf(el.a.group).every((i) => hi.has(i)) ? 1 : 0;
+  // ---------------------------------------------------------------- labels (HTML over the canvas)
+  let host = labels;
+  if (!host) { host = document.createElement('div'); host.className = 'as-labels'; host.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden'; (canvas.parentElement || document.body).appendChild(host); }
+  const tags = [];
+  const TAGCSS = {
+    group: 'font:600 12px/1.25 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(9,18,28,.8);padding:3px 8px 3px 7px;border-radius:6px;border-left:3px solid var(--c);box-shadow:0 6px 16px -8px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)',
+    airport: 'font:600 10.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#e3eaf0;background:rgba(9,18,28,.62);padding:2px 6px;border-radius:5px;pointer-events:none',
+    alt: 'font:700 10.5px/1.2 "B612 Mono",ui-monospace,monospace;color:var(--c);background:rgba(6,12,19,.82);padding:2px 6px;border-radius:4px;border:1px solid var(--c);pointer-events:none',
+    ruler: 'font:600 10px/1.2 "Inter Tight",system-ui,sans-serif;color:#a9bccb;padding:1px 4px;pointer-events:none;text-shadow:0 1px 3px #000',
+    plane: 'font:700 11px/1.2 "Inter Tight",system-ui,sans-serif;color:#0b1825;background:#fff;padding:2px 7px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.6)',
+  };
+  // align: where the tag sits relative to its anchor (above, right, left)
+  function addTag({ text, kind = 'group', color = '#fff', at, prio = 5, id = null, align = 'above', dx = 0, occlude = false }) {
+    const d = document.createElement('div'); d.className = 'as-tag as-' + kind + (id ? ' as-tag-' + id : ''); d.textContent = text;
+    d.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;transition:opacity .18s;opacity:0;--c:${color};` + TAGCSS[kind];
+    if (id) { d.dataset.id = id; d.setAttribute('role', 'button'); d.tabIndex = -1; }
+    host.appendChild(d);
+    const t = { d, kind, at, prio, id, align, dx, occlude, w: 0, h: 0, show: true, on: false };
+    tags.push(t); return t;
+  }
+  const removeTag = (t) => { const i = tags.indexOf(t); if (i >= 0) tags.splice(i, 1); t.d.remove(); };
+  host.addEventListener('click', (e) => { const d = e.target.closest && e.target.closest('.as-tag[data-id]'); if (d) emit('pick', d.dataset.id); });
+  host.addEventListener('pointerover', (e) => { const d = e.target.closest && e.target.closest('.as-tag[data-id]'); if (d) { setHoverInt(d.dataset.id); emit('hover', d.dataset.id); } });
+  host.addEventListener('pointerout', (e) => { const d = e.target.closest && e.target.closest('.as-tag[data-id]'); if (d) { setHoverInt(null); emit('hover', null); } });
+
+  // side tags and the height ruler stand at the corner of the block nearest the camera
+  let corner = 0;
+  const cornerXY = () => A.corners[corner];
+  const sideTagAt = (ft) => () => { const [cx, cy] = cornerXY(), nx = cx === X0 ? 1 : -1, ny = cy === Y0 ? 1 : -1, cam = camera.position;
+    // along the side that faces the camera more squarely
+    const alongX = Math.abs(cam.x - (X0 + X1) / 2) / (X1 - X0) < Math.abs(-cam.z - (Y0 + Y1) / 2) / (Y1 - Y0);
+    const x = alongX ? cx + nx * 6 : cx, y = alongX ? cy : cy + ny * 6, g = T.ft(x, y);
+    return [x, y, ft === 'g' ? g + Math.min(600, eFloorAgl(x, y) / 2) : ft]; };
+  function elTags() {
+    for (const el of A.els.values()) {
+      if (el.tagObj) { removeTag(el.tagObj); el.tagObj = null; }
+      if (!el.tag) continue;
+      const pickId = ['b', 'c'].includes(el.group) ? el.group : el.id;
+      const at = el.tag.side !== undefined ? sideTagAt(el.tag.side) : () => el.tag.at;
+      el.tagObj = addTag({ text: el.tag.text, color: el.st.glow, at, prio: el.tag.prio, id: pickId, align: el.tag.side !== undefined ? 'right' : 'above' });
+      el.tagObj.el = el;
     }
-    gT = gHi ? 1 : gHov ? 0.5 : 0;
-    for (const t of altTags) { const o = t.owner, stack = o.a.group === 'b' || o.a.group === 'c'; t.on = hi.has(o.id) && !!layers[o.layer] && (t.what !== 'ceil' || !stack || !!o.soloT || idsOf(o.a.group).at(-1) === o.id); }
-    for (const [id, t] of groupTags) t.el.classList.toggle('is-on', idsOf(id).some((i) => hi.has(i)) || (id === 'e' && [...hi].some((i) => els.get(i)?.kind === 'E700')));
-    invalidate();
   }
-  function highlight(id) { hi.clear(); for (const i of idsOf(id)) hi.add(i); retarget(); }
-  function setHover(id) { hov.clear(); for (const i of idsOf(id)) hov.add(i); retarget(); }
-  function setLayers(o = {}) { Object.assign(layers, o); for (const el of els.values()) el.group.visible = !!layers[el.layer]; for (const t of tags) if (t.layer) t.on = !!layers[t.layer]; retarget(); }
-  const setTfr = (on) => setLayers({ tfr: !!on });
-  function setTower(open) { towerOpen = !!open; const t = groupTags.get('d'); t.el.textContent = towerOpen ? 'Class D' : 'Class E to the surface (tower closed)'; t.el.style.setProperty('--c', STYLE[towerOpen ? 'D' : 'ESFC'].glow); t.w = 0;
-    invalidate(); }
-  function setGround(cv, { footprints = false } = {}) { land.setMap(cv || null); footOn = cv ? !!footprints : true; invalidate(); }
+  elTags();
+  for (const ap of REGION.airports) addTag({ text: `${ap.id} ${ap.name}`, kind: 'airport', at: [ap.x, ap.y, ap.elev + 200], prio: ap.tower === 'none' ? 1 : 2, align: 'below', occlude: true });
+  const rulerTags = [5000, 10000, A.A_FT].map((ft) => addTag({ text: `${fmt(ft)} ft`, kind: 'ruler', at: () => [...cornerXY(), ft], prio: 4, align: 'left' }));
+  rulerTags.push(addTag({ text: `Heights ×${VEX}`, kind: 'ruler', at: () => [...cornerXY(), A.A_FT + 2600], prio: 4, align: 'left' }));
+  // the ruler itself: a vertical line with ticks, at each corner (the nearest one is shown)
+  const rulers = A.corners.map(([cx, cy]) => { const g = new THREE.Group(), m = lineMat({ color: '#a9bccb', width: 1.2, opacity: 0.75 }), gy = U(T.ft(cx, cy));
+    g.add(makeLine([[cx, gy, -cy], [cx, U(A.A_FT + 2600), -cy]], m));
+    for (let ft = 2000; ft <= A.A_FT; ft += 1000) { const big = ft % 5000 === 0 || ft === A.A_FT, L = big ? 0.9 : 0.45; if (U(ft) < gy) continue; g.add(makeLine([[cx - L, U(ft), -cy], [cx + L, U(ft), -cy]], big ? m : lineMat({ color: '#a9bccb', width: 1, opacity: 0.45 }))); }
+    g.traverse((o) => { o.renderOrder = RO.top; if (o.material) scaleLine(o.material); }); g.visible = false; scene.add(g); return g; });
 
-  // every frame that something is changing: ease each element toward its target and write it into its materials
-  function styleStep(dt) {
-    let busy = false; const k = Math.min(1, dt * 9), go = (v, t) => (Math.abs(t - v) < 0.004 ? t : v + (t - v) * k);
-    const tw0 = tw; tw = reduced() ? (towerOpen ? 1 : 0) : go(tw, towerOpen ? 1 : 0); if (tw !== tw0) busy = true;
-    const g0 = gOn; gOn = go(gOn, gT); if (gOn !== g0) busy = true;
-    const pulsing = layers.tfr && !reduced(), pulse = pulsing ? 0.5 + 0.5 * Math.sin(time * 2.4) : 0.5;
-    for (const el of els.values()) {
-      const e0 = el.em, s0 = el.solo; el.em = go(el.em, el.emT); el.solo = go(el.solo, el.soloT); if (el.em !== e0 || el.solo !== s0) busy = true;
-      const em = el.em, hg = HI_GAIN[el.kind] || 2.3, gf = em >= 0 ? 1 + (hg - 1) * Math.min(1, em) : 1 + 0.62 * em, gl = em >= 0 ? 1 : 1 + 0.62 * em, wl = 1 + 0.5 * clamp(em, 0, 1);
+  // altitude tags for what is highlighted
+  let altTags = [];
+  function clearAlt() { for (const t of altTags) removeTag(t); altTags = []; }
+  // an altitude tag stands on the edge nearest the camera, but not where the airplane's own tag already is
+  const nearPlane = (x, y) => P.set && Math.hypot(x - P.x, y - P.y) < 3;
+  function nearestOnLoop(loop) { const c = camera.position; let best = loop[0], bd = 1e18; for (const p of loop) { const d = (p[0] - c.x) ** 2 + (p[1] + c.z) ** 2 + (nearPlane(p[0], p[1]) ? 1e7 : 0); if (d < bd) { bd = d; best = p; } } return best; }
+  function ringPoint(r) { const c = camera.position, a0 = Math.atan2(-c.z - r.cy, c.x - r.cx); for (const da of [0, 0.5, -0.5, 1, -1, 1.5, -1.5]) { const p = [r.cx + Math.cos(a0 + da) * r.r1, r.cy + Math.sin(a0 + da) * r.r1]; if (!nearPlane(p[0], p[1])) return p; } return [r.cx + Math.cos(a0) * r.r1, r.cy + Math.sin(a0) * r.r1]; }
+  function buildAlt(set) {
+    clearAlt(); const seen = new Set();
+    for (const id of set) {
+      const el = A.els.get(id); if (!el || !el.visible) continue; const a = el.def, col = el.st.glow;
+      const add = (text, at) => { const key = ['b', 'c'].includes(el.group) ? text : text + id; if (seen.has(key)) return; seen.add(key); altTags.push(addTag({ text, kind: 'alt', color: col, at, prio: 10, align: 'right' })); };
+      // Class G and the Class E floor are everywhere: their tags stand on the land in the middle of the view
+      const mid = (agl) => () => { const t = controls.target, x = clamp(t.x, X0 + 1, X1 - 1), y = clamp(-t.z, Y0 + 1, Y1 - 1); return [x, y, T.ft(x, y) + agl(x, y)]; };
+      if (el.kind === 'G') { add('Ground up to the Class E floor', mid((x, y) => eFloorAgl(x, y) * 0.45)); continue; }
+      if (el.kind === 'A') { add('From 18,000 ft MSL', () => [...cornerXY(), A.A_FT]); add('up to FL600 (not drawn)', () => [...cornerXY(), A.A_FT + 2400]); continue; }
+      if (el.kind === 'E1200') { add('Floor 1,200 ft AGL', mid(() => 1200)); add('up to 18,000 ft MSL', () => { const p = sideTagAt(0)(); return [p[0], p[1], 16500]; }); continue; }
+      if (el.kind === 'E700') { add('Floor 700 ft AGL', () => { const p = nearestOnLoop(el.loop); return [p[0], p[1], T.ft(p[0], p[1]) + 700]; }); continue; }
+      const pt = () => (el.ring ? ringPoint(el.ring) : nearestOnLoop(el.loop || [[0, 0]]));
+      const fl = a.floor, ce = el.kind === 'ESFC' ? { ft: 17999, ref: 'MSL' } : a.ceil;
+      add(el.kind === 'ESFC' ? 'continues up to 18,000 ft' : sayFt(ce, true), () => { const p = pt(); return [p[0], p[1], el.kind === 'ESFC' ? 7000 : Math.min(ce.ft, 17999)]; });
+      add(sayFt(fl), () => { const p = pt(); return [p[0], p[1], fl.ref === 'SFC' ? T.ft(p[0], p[1]) : fl.ft]; });
+    }
+  }
+
+  // ---------------------------------------------------------------- the airplane
+  const plane = new THREE.Group(); plane.visible = false; scene.add(plane);
+  const planeDrop = makeLine([[0, 0, 0], [0, 1, 0]], lineMat({ color: '#ffffff', width: 1.2, opacity: 0.7, dashed: true, dash: 0.25, gap: 0.18 })); planeDrop.renderOrder = RO.top; planeDrop.visible = false; scaleLine(planeDrop.material); scene.add(planeDrop);
+  const planeRing = makeLine([[0, 0, 0], [1, 0, 0]], lineMat({ color: '#ffffff', width: 1.4, opacity: 0.85 })); planeRing.renderOrder = RO.top; planeRing.visible = false; scaleLine(planeRing.material); scene.add(planeRing);
+  const planeTag = addTag({ text: '', kind: 'plane', at: () => [P.x, P.y, P.alt], prio: 11, align: 'right', dx: 22 }); planeTag.show = false;
+  const P = { x: 0, y: 0, alt: 3000, hdg: 0, set: false };
+  let npLoaded = false;
+  const planeLoad = (async () => {
+    try {
+      const np = await loadPlane2({ base: models });
+      for (const [k, v] of Object.entries({ nav_lights: 0, beacon: 0, strobe: 0 })) np.set(k, v);
+      for (let i = 0; i < 40; i++) np.step(0.25, i * 0.25);
+      const inner = new THREE.Group(); inner.add(np.group); const box = new THREE.Box3().setFromObject(np.group), c = box.getCenter(new THREE.Vector3());
+      np.group.position.sub(c); np.group.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } if (o.isSprite) o.visible = false; });
+      inner.traverse((o) => { o.renderOrder = 40; });
+      plane.add(inner); npLoaded = true; placePlane(); scalePlane(); prog(1, 'ready'); dirty();   // a view set before the model arrived shows it now
+    } catch (e) { console.warn('Section 8: the airplane model did not load', e); prog(1, 'ready'); }
+  })();
+  function placePlane() {
+    if (!P.set) { plane.visible = planeDrop.visible = planeRing.visible = false; planeTag.show = false; return; }
+    const y = U(P.alt), g = U(T.ft(P.x, P.y)); plane.position.set(P.x, y, -P.y);
+    const h = P.hdg * D2R; plane.rotation.set(0, Math.atan2(Math.cos(h), Math.sin(h)), (P.bank || 0) * D2R, 'YXZ');
+    plane.visible = npLoaded; planeDrop.visible = planeRing.visible = true; planeTag.show = true;
+    setLinePoints(planeDrop, [[P.x, y - 0.25, -P.y], [P.x, g + 0.04, -P.y]]);
+    const ring = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2, x = P.x + Math.cos(a) * 0.45, yy = P.y + Math.sin(a) * 0.45; return [x, U(T.ft(x, yy)) + 0.05, -yy]; });
+    setLinePoints(planeRing, ring);
+    planeTag.d.textContent = `${fmt(P.alt)} ft MSL`;
+  }
+  function scalePlane() {
+    if (!plane.visible) return;
+    const d = camera.position.distanceTo(plane.position), span = clamp(d * 0.05, 0.8, 5);   // wingspan in NM on screen-steady terms
+    plane.scale.setScalar(span / 11.0);                                                          // the model is in metres, 11 m span
+  }
+
+  // ---------------------------------------------------------------- highlight and hover
+  let hiId = null, hoverId = null, hoverExt = null;
+  const resolve = (id) => { if (!id) return new Set(); if (A.els.has(id)) return new Set([id]); const s = new Set(); for (const el of A.els.values()) if (el.group === id) s.add(el.id); if (id === 'e') for (const el of A.els.values()) if (el.group === 'e700') s.add(el.id); return s; };
+  let hiSet = new Set(), hoverSet = new Set();
+  function levels() {
+    for (const el of A.els.values()) {
+      el.level = hiSet.has(el.id) ? 'hi' : hoverSet.has(el.id) ? 'hover' : hiSet.size ? 'dim' : 'normal';
+      el.solo = hiSet.size === 1 && hiSet.has(el.id);
+    }
+    // the Class E floors are the ceiling of Class G: they take Class G's colour when it is chosen
+    const g = A.els.get('g'); A.gTint = g ? (g.level === 'hi' ? 1 : g.level === 'hover' ? 0.6 : 0) : 0; A.gLevel = g && g.level;
+    dirty();
+  }
+  function highlight(id) {
+    hiId = id || null; hiSet = resolve(hiId); levels(); buildAlt(hiSet); return hiSet.size > 0;
+  }
+  function setHoverInt(id) { hoverId = id || null; hoverSet = resolve(hoverId); levels(); }
+  function setHover(id) { hoverExt = id || null; setHoverInt(hoverExt); }
+
+  // per-frame easing of every part toward its level
+  const FILL = { normal: 1, hover: 1.9, hi: 2.7, dim: 0.26 }, LINE = { normal: 1, hover: 1.15, hi: 1.3, dim: 0.3 }, WIDTH = { normal: 1, hover: 1.4, hi: 1.85, dim: 0.85 };
+  let tNow = 0;
+  function stepParts(dt) {
+    const k = 1 - Math.exp(-dt * 11); let moving = false;
+    for (const el of A.els.values()) {
+      if (!el.visible) continue;
       for (const p of el.parts) {
-        let vis = (p.solo ? el.solo : 1) * (p.when === 'open' ? tw : p.when === 'closed' ? 1 - tw : 1); if (p.foot && !footOn) vis = 0;
-        p.obj.visible = vis > 0.01; if (!p.obj.visible) continue;
-        if (p.sheet) { const u = p.obj.material.uniforms; u.uGain.value = gf; u.uMix.value = gOn; }
-        else if (p.fill) { const u = p.obj.material.uniforms; u.uGain.value = gf * vis; u.uPulse.value = el.kind === 'TFR' ? 0.3 * (pulse - 0.5) : 0; }
-        else if (p.band) p.obj.material.uniforms.uGain.value = (em >= 0 ? 1 + 0.5 * em : 1 + 0.55 * em) * vis;
-        else if (p.line) { p.obj.material.opacity = clamp(p.base * gl * vis * (p.pulse ? 0.55 + 0.45 * pulse : 1), 0, 1); p.obj.material.linewidth = p.width * wl * (p.pulse ? 0.9 + 0.5 * pulse : 1); }
+        let target, w = null;
+        const lv = el.level;
+        if (p.role === 'internal') target = el.solo ? 1 : 0;
+        else if (p.role === 'fill' || p.role === 'band') target = FILL[lv];
+        else if (p.role === 'sheet') { const gl = A.gLevel && A.gLevel !== 'normal' && A.gLevel !== 'dim' ? A.gLevel : null; target = Math.max(FILL[lv], gl ? FILL[gl] * 0.9 : 0); if (lv === 'dim' && gl) target = FILL[gl] * 0.9; }
+        else if (p.role === 'seam') target = { normal: 1, hover: 1.6, hi: 2.4, dim: 0.3 }[lv];
+        else { target = LINE[lv]; w = WIDTH[lv]; }
+        if (el.pulse && lv !== 'dim') { p.cur = target * (1 + 0.45 * (0.5 + 0.5 * Math.sin(tNow * 2.6))); }
+        else { p.cur += (target - p.cur) * k; if (Math.abs(target - p.cur) > 0.004) moving = true; else p.cur = target; }
+        const m = p.mat;
+        if (p.role === 'internal') { p.obj.visible = p.cur > 0.01; m.uniforms.uOpacity.value = m.userData.base * p.cur; }
+        else if (m.uniforms && m.uniforms.uOpacity) { m.uniforms.uOpacity.value = m.userData.base * p.cur; if (m.uniforms.uBright) m.uniforms.uBright.value = lv === 'hi' ? 1.3 : lv === 'hover' ? 1.12 : 1; if (m.uniforms.uG) { const tg = A.gTint || 0; m.uniforms.uG.value += (tg - m.uniforms.uG.value) * k; if (Math.abs(tg - m.uniforms.uG.value) > 0.004) moving = true; } }
+        else { m.opacity = Math.min(1, m.userData.base * p.cur); if (w !== null) { const tw = m.userData.width * w; m.linewidth += (tw - m.linewidth) * k; } }
       }
     }
-    const any = hi.size > 0, kindsHi = new Set([...hi].map((i) => els.get(i).kind)), cu = air.cutMat.uniforms;
-    const tg = !layers.g ? 0 : kindsHi.has('G') ? 2.3 : any ? 0.5 : 1 + 0.6 * gOn, te = !layers.e ? 0 : (kindsHi.has('E1200') || kindsHi.has('E700')) ? 2.6 : any ? 0.6 : 1, ta = !layers.a ? 0 : kindsHi.has('A') ? 2.6 : any ? 0.7 : 1;
-    for (const [u, t] of [[cu.uG, tg], [cu.uE, te], [cu.uA, ta]]) { const v0 = u.value; u.value = go(u.value, t); if (u.value !== v0) busy = true; }
-    return busy || pulsing;
+    return moving;
   }
 
-  // ---------------------------------------------------------------- the airplane: where it is, and the jump to the next place
-  const hdgYaw = (h) => (90 - h) * D2R;
-  function poseAirplane(x, y, alt, hdg, pitch = 0, bank = 0) { plane.holder.position.set(x, U(alt), -y); plane.yaw.rotation.y = hdgYaw(hdg); plane.pitch.rotation.z = pitch; plane.roll.rotation.x = bank; plane.cur = { x, y, alt, hdg }; }
+  // ---------------------------------------------------------------- camera poses and flights
+  const camState = () => { const t = controls.target, v = camera.position.clone().sub(t), dist = v.length(); return { target: t.clone(), dist, az: (Math.atan2(v.x, -v.z) / D2R + 360) % 360, el: Math.asin(clamp(v.y / dist, -1, 1)) / D2R }; };
+  const camAt = (target, az, el, dist) => { const a = az * D2R, e = el * D2R; return new THREE.Vector3(target.x + dist * Math.cos(e) * Math.sin(a), target.y + dist * Math.sin(e), target.z - dist * Math.cos(e) * Math.cos(a)); };
+  function fitDist(view, az, el, topFt, k = 1) {
+    const [vx0, vy0, vx1, vy1] = view, target = new THREE.Vector3((vx0 + vx1) / 2, U(topFt * 0.32), -(vy0 + vy1) / 2);
+    const pts = []; for (const x of [vx0, vx1]) for (const y of [vy0, vy1]) for (const ft of [1000, topFt]) pts.push(new THREE.Vector3(x, U(ft), -y));
+    const cam = camera.clone(); let lo = 2, hi = 600;
+    const xs = 0.94 * (1 + Math.max(0, 1 - camera.aspect) * 1.4);   // a tall phone view may crop the sides of the box a little, or the airspace would be tiny
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; cam.position.copy(camAt(target, az, el, mid)); cam.lookAt(target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const ok = pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) <= xs && Math.abs(q.y) <= 0.9 && q.z < 1; }); if (ok) hi = mid; else lo = mid; }
+    return { target, dist: hi * k };
+  }
+  const tweens = [];
+  const tween = (dur, fn, done) => { if (reduced || dur <= 0) { fn(1); done && done(); kick(); return; } tweens.push({ t0: performance.now(), dur, fn, done }); kick(); };
+  let viewId = null;
+  function setView(v, { animate = true } = {}) {
+    let pose, piece = null;
+    if (typeof v === 'string') { piece = REGION.pieces.find((p) => p.id === v); if (!piece) return false; const ps = POSES[v] || POSES.all; const f = fitDist(piece.view, ps.az, ps.el, ps.top, ps.k); pose = { target: f.target, az: ps.az, el: ps.el, dist: f.dist }; viewId = v; }
+    else { pose = { target: new THREE.Vector3(v.target[0], U(v.target[2] || 0), -v.target[1]), az: v.az, el: v.el, dist: v.dist }; viewId = null; }
+    const from = camState(); let daz = ((pose.az - from.az + 540) % 360) - 180;
+    tweens.length = 0;
+    tween(animate ? 1250 : 0, (t) => { const e = ease(t), tg = from.target.clone().lerp(pose.target, e);
+      const dist = Math.exp(Math.log(from.dist) + (Math.log(pose.dist) - Math.log(from.dist)) * e);
+      controls.target.copy(tg); camera.position.copy(camAt(tg, from.az + daz * e, from.el + (pose.el - from.el) * e, dist)); camera.lookAt(tg); });
+    if (piece && piece.plane) setPlane(piece.plane, { animate });
+    return true;
+  }
+  let planeTween = null;
   function setPlane(p, { animate = true } = {}) {
-    if (!p) { plane.at = null; plane.tw = null; plane.holder.visible = plane.drop.visible = plane.ringG.visible = false; planeTag.on = false; invalidate(); return; }
-    const from = plane.cur && plane.holder.visible ? { ...plane.cur } : null; plane.at = { ...p }; plane.holder.visible = plane.drop.visible = plane.ringG.visible = true; planeTag.on = true;
-    planeTag.el.textContent = `${Math.round(p.alt).toLocaleString('en-US')} ft MSL`; planeTag.w = 0;
-    if (!animate || reduced() || !from || Math.hypot(from.x - p.x, from.y - p.y) < 0.05) { plane.tw = null; poseAirplane(p.x, p.y, p.alt, p.hdg); invalidate(); return; }
-    const d = Math.hypot(p.x - from.x, p.y - from.y); plane.tw = { from, to: { ...p }, t: 0, T: clamp(0.9 + d / 45, 1.1, 2.4), bump: clamp(d * 110, 600, 5200), course: (Math.atan2(p.x - from.x, p.y - from.y) / D2R + 360) % 360 }; invalidate();
-  }
-  const turn = (a, b, t) => a + (((b - a + 540) % 360) - 180) * t;
-  function planeStep(dt) {
-    if (!plane.holder.visible) return false; let busy = false;
-    if (plane.tw) { const w = plane.tw; w.t = Math.min(1, w.t + dt / w.T); const k = ease(w.t), f = w.from, t = w.to;
-      const hdg = w.t < 0.5 ? turn(f.hdg, w.course, ease(clamp(w.t / 0.28, 0, 1))) : turn(w.course, t.hdg, ease(clamp((w.t - 0.62) / 0.38, 0, 1)));
-      poseAirplane(f.x + (t.x - f.x) * k, f.y + (t.y - f.y) * k, f.alt + (t.alt - f.alt) * k + w.bump * Math.sin(Math.PI * k), hdg, 0.5 * Math.cos(Math.PI * k) * clamp(w.bump / 9000, 0, 0.3), 0);
-      if (w.t >= 1) { plane.tw = null; poseAirplane(t.x, t.y, t.alt, t.hdg); } busy = true; }
-    // a steady size on the screen (clamped), a dashed line down to the ground under it, and a ring there
-    const c = plane.cur, d = camera.position.distanceTo(plane.holder.position), span = clamp(clamp(size.h * 0.085, 40, 74) * 2 * d * Math.tan(camera.fov * D2R / 2) / size.h, 0.5, 9);   // about 60 px of wingspan plane.holder.scale.setScalar(span / 11);
-    const gy = Math.max(land.groundU(clamp(c.x, X0, X1), clamp(c.y, Y0, Y1)), 0) + 0.05, p = plane.holder.position, a = plane.drop.geometry.attributes.position;
-    a.setXYZ(0, p.x, p.y - span * 0.08, p.z); a.setXYZ(1, p.x, gy, p.z); a.needsUpdate = true; plane.drop.computeLineDistances(); plane.drop.geometry.computeBoundingSphere();
-    plane.ringG.position.set(p.x, gy, p.z); plane.ringG.scale.setScalar(span * 0.2);
-    planeTag.pos.set(p.x, p.y + span * 0.2, p.z);
-    if (plane.np) plane.np.step(Math.min(dt, 0.05), time);
-    return busy;
+    if (!p) { P.set = false; placePlane(); dirty(); return; }
+    const to = { x: p.x, y: p.y, alt: p.alt, hdg: p.hdg ?? 0 };
+    if (!P.set || !animate || reduced) { Object.assign(P, to, { set: true, bank: 0 }); placePlane(); dirty(); return; }
+    const from = { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg }, dh = ((to.hdg - from.hdg + 540) % 360) - 180, dist = Math.hypot(to.x - from.x, to.y - from.y), lift = Math.min(9000, dist * 260);
+    if (planeTween) planeTween.dead = true;
+    const tw = { dead: false }; planeTween = tw;
+    tween(1400, (t) => { if (tw.dead) return; const e = ease(t); P.x = from.x + (to.x - from.x) * e; P.y = from.y + (to.y - from.y) * e; P.alt = from.alt + (to.alt - from.alt) * e + Math.sin(Math.PI * e) * lift; P.hdg = from.hdg + dh * e; P.bank = Math.sin(Math.PI * e) * clamp(dh * 0.4, -25, 25); P.set = true; placePlane(); }, () => { if (!tw.dead) { Object.assign(P, to, { bank: 0 }); placePlane(); } });
   }
 
-  // ---------------------------------------------------------------- tags: where each one goes this frame
-  const _v = new THREE.Vector3();
-  function tagStep(w, h) {
-    // the three height marks stand on the far corner of the block
-    let far = null, fd = -1; for (const [x, y] of [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]]) { const d = (camera.position.x - x) ** 2 + (camera.position.z + y) ** 2; if (d > fd) { fd = d; far = [x, y]; } }
-    scaleTags[0].pos.set(far[0], U(18000), -far[1]); scaleTags[1].pos.set(far[0], U(10000), -far[1]); scaleTags[2].pos.set(far[0], 0, -far[1]);
-    scaleTags[0].on = layers.a || layers.e; scaleTags[1].on = layers.e; scaleTags[2].on = false;
-    const shown = [];
-    for (const t of tags) {
-      let on = t.on && !(t.hideClosed && !towerOpen); if (on) { _v.copy(t.pos).project(camera); on = _v.z > -1 && _v.z < 1 && Math.abs(_v.x) < 1.02 && Math.abs(_v.y) < 1.04; }
-      if (!on) { if (!t.off) { t.off = true; t.el.classList.add('is-off'); } continue; }
-      if (!t.w) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
-      const x = (_v.x * 0.5 + 0.5) * w, y = (-_v.y * 0.5 + 0.5) * h; t.sx = x; t.sy = y;
-      t.box = t.below ? [x - t.w / 2, y + 5, x + t.w / 2, y + 5 + t.h] : [x - t.w / 2, y - 8 - t.h, x + t.w / 2, y - 8];
-      t.rank = t.prio + (t.el.classList.contains('is-on') ? 6 : 0); shown.push(t);
-    }
-    shown.sort((a, b) => b.rank - a.rank); const kept = [];
-    for (const t of shown) { const b = t.box; let ok = b[0] > -4 && b[2] < w + 4 && b[1] > -2 && b[3] < h + 2;
-      if (ok) for (const o of kept) { const c = o.box; if (b[0] < c[2] + 3 && b[2] > c[0] - 3 && b[1] < c[3] + 2 && b[3] > c[1] - 2) { ok = false; break; } }
-      if (ok) { kept.push(t); t.el.style.transform = `translate(${Math.round(b[0])}px,${Math.round(b[1])}px)`; if (t.off) { t.off = false; t.el.classList.remove('is-off'); } } else if (!t.off) { t.off = true; t.el.classList.add('is-off'); } }
+  // ---------------------------------------------------------------- picking: shells by ray, the land and the Class E floors by marching the ray
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const SFC_PRIO = ['TFR', 'P', 'R', 'D', 'ESFC', 'B', 'C', 'ALERT'];
+  function groundPick(x, y) {
+    let best = null, bp = 99;
+    for (const el of A.els.values()) { if (!el.visible || el.def.floor.ref !== 'SFC' || !el.def.shape || el.def.shape.type === 'all') continue; const i = SFC_PRIO.indexOf(el.kind); if (i < 0 || i >= bp) continue; if (inShape(el.def.shape, x, y)) { best = el.id; bp = i; } }
+    return best;
   }
-
-  // ---------------------------------------------------------------- the frame: only when something moved
-  let raf = 0, last = 0, size = { w: 1, h: 1 }, frames = 0, lastMs = 0, idleWait = [];
-  const stats = { get frames() { return frames; }, get lastMs() { return lastMs; } };
-  function invalidate() { if (!raf && !dead) raf = requestAnimationFrame(frame); }
-  function frame(now) {
-    raf = 0; const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.016; last = now; time += dt; let busy = false;
-    if (camTw) { const w = camTw; w.t = Math.min(1, w.t + dt / w.T); const k = ease(w.t), lift = Math.sin(Math.PI * k) * clamp(w.from.t.distanceTo(w.to.t) * 0.22, 0, 26);
-      pose.t.lerpVectors(w.from.t, w.to.t, k); pose.az = w.from.az + (w.to.az - w.from.az) * k; pose.el = w.from.el + (w.to.el - w.from.el) * k; pose.dist = w.from.dist + (w.to.dist - w.from.dist) * k + lift; place(pose);
-      if (w.t >= 1) camTw = null; busy = true; controls.update(); }
-    else if (controls.update()) busy = true;
-    // the camera stays over the table and above the ground
-    const tg = controls.target; tg.x = clamp(tg.x, X0 - 4, X1 + 4); tg.z = clamp(tg.z, -Y1 - 4, -Y0 + 4); tg.y = clamp(tg.y, 0, U(16000));
-    const cx = camera.position.x, cy = -camera.position.z; if (cx > X0 && cx < X1 && cy > Y0 && cy < Y1) camera.position.y = Math.max(camera.position.y, land.groundU(cx, cy) + 0.7); else camera.position.y = Math.max(camera.position.y, 0.4);
-    if (planeStep(dt)) busy = true;
-    if (styleStep(dt)) busy = true;
-    for (const m of air.sides) { const c = m.userData.cut; m.visible = _v.copy(camera.position).sub(c.point).dot(c.inward) > 0; }
-    // back to front: the groups farthest from the camera are drawn first
-    const order = [...els.values()].filter((e) => e.centre3).sort((a, b) => b.centre3.distanceToSquared(camera.position) - a.centre3.distanceToSquared(camera.position));
-    order.forEach((e, i) => { if (e.rank !== i) { e.rank = i; for (const p of e.parts) if (p.fill && !p.sheet) p.obj.renderOrder = 100 + i * 10 + (p.order0 - 10); } });
-    const t0 = performance.now(); renderer.render(scene, camera); lastMs = performance.now() - t0; frames++;
-    tagStep(size.w, size.h);
-    if (busy) invalidate(); else { const w = idleWait; idleWait = []; for (const r of w) r(); }
-  }
-  for (const el of els.values()) { const s = el.a.shape; if (el.kind === 'A' || el.kind === 'E1200' || el.kind === 'G') continue; const c = el.centre || [s.cx, s.cy]; el.centre3 = W3(c[0], c[1], 4000); for (const p of el.parts) if (p.fill) p.order0 = p.obj.renderOrder; }
-  // settled: nothing left to animate (the TFR's slow pulse does not count)
-  const idle = () => new Promise((res) => { const chk = () => { if (!camTw && !plane.tw && [...els.values()].every((e) => Math.abs(e.em - e.emT) < 0.01 && Math.abs(e.solo - e.soloT) < 0.01) && Math.abs(tw - (towerOpen ? 1 : 0)) < 0.01) requestAnimationFrame(() => requestAnimationFrame(res)); else { invalidate(); setTimeout(chk, 60); } }; chk(); });
-
-  function resize() { const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1; size = { w, h }; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    if (lastView && !userMoved && !camTw) { const p = POSES[lastView]; pose.dist = fitDist(p); pose.t.copy(W3(p.target[0], p.target[1], p.target[2])); pose.az = p.az; pose.el = p.el; place(pose); controls.update(); }
-    for (const t of tags) t.w = 0; invalidate(); }
-  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null; if (ro) ro.observe(canvas);
-
-  // ---------------------------------------------------------------- picking
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), handlers = { pick: [], hover: [] };
-  const emit = (ev, ...a) => { for (const f of handlers[ev]) f(...a); };
-  const shownObj = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   function pickAt(cx, cy) {
     const r = canvas.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObjects(air.pick, false).filter((h) => shownObj(h.object));
-    const solid = hits.find((h) => !h.object.userData.pri); if (solid) return solid.object.userData.id;
-    // the sheets: walk down the ray to where it meets the Class E floor (or the ground, inside a surface area)
-    if (layers.e) { const o = ray.ray.origin, d = ray.ray.direction; let prev = null;
-      for (let s = 0; s < 900; s += 0.35) { const x = o.x + d.x * s, y = -(o.z + d.z * s), h = o.y + d.y * s; if (h < 0) break; if (x < X0 || x > X1 || y < Y0 || y > Y1) { prev = null; continue; }
-        const f = eFloorAgl(x, y), top = U(groundFt(x, y) + f); if (h <= top) { if (f === 0 || prev === null && h < top - 0.4) break; const a = AIRSPACE.find((q) => q.kind === 'E700' && inShape(q.shape, x, y)); return f === 700 && a ? a.id : 'e1200'; } prev = h; } }
-    const veil = hits.find((h) => h.object.userData.pri === 1); if (veil) return veil.object.userData.id;
-    const side = hits.find((h) => h.object.userData.pri === 2); if (side) { const p = side.point, x = clamp(p.x, X0, X1), y = clamp(-p.z, Y0, Y1), alt = p.y / U(1), g = groundFt(x, y), f = eFloorAgl(x, y); if (alt >= g) return alt >= 18000 ? (layers.a ? 'a' : null) : alt < g + f ? (layers.g ? 'g' : null) : layers.e ? 'e1200' : null; }
-    const lid = hits.find((h) => h.object.userData.pri === 3); return lid ? lid.object.userData.id : null;
+    const objs = []; for (const el of A.els.values()) if (el.visible) for (const o of el.pick) objs.push(o);
+    const hits = ray.intersectObjects(objs, false); const first = hits[0];
+    const o = ray.ray.origin, d = ray.ray.direction, tMax = Math.min(first ? first.distance : 900, 900);
+    const eVis = layers.e; let prevAbove = null, prevSheet = null;
+    for (let t = 0.5; t < tMax; t += 0.1) {
+      const x = o.x + d.x * t, y = -(o.z + d.z * t), py = o.y + d.y * t;
+      if (x < X0 - 0.01 || x > X1 + 0.01 || y < Y0 - 0.01 || y > Y1 + 0.01) { prevSheet = null; continue; }
+      const gy = U(T.ft(x, y));
+      if (py < gy) return groundPick(x, y);
+      if (eVis && py < gy + U(1300)) {
+        const f = eFloorAgl(x, y), sy = gy + U(f), above = py > sy;
+        if (f > 0 && prevSheet !== null && prevAbove !== above) { if (f === 700) { for (const el of A.els.values()) if (el.kind === 'E700' && el.visible && inShape(el.def.shape, x, y)) return el.id; } return 'e1200'; }
+        prevAbove = above; prevSheet = f > 0 ? f : null;
+      } else prevSheet = null;
+    }
+    return first ? first.object.userData.id : null;
   }
-  let down = null, hoverId = null, hoverRaf = 0, lastMove = null;
+  const listeners = { pick: new Set(), hover: new Set() };
+  function emit(name, v) { for (const f of listeners[name]) { try { f(v); } catch (e) { console.error(e); } } }
+  let down = null, hoverT = 0, lastHover;
   const onDown = (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; };
-  const onUp = (e) => { if (!down || down.id !== e.pointerId) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null; if (moved < 7 && dt < 700) emit('pick', pickAt(e.clientX, e.clientY), {}); };
-  const onMove = (e) => { if (e.pointerType !== 'mouse' || e.buttons) return; lastMove = e; if (!hoverRaf) hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; const id = pickAt(lastMove.clientX, lastMove.clientY); if (id !== hoverId) { hoverId = id; canvas.style.cursor = id ? 'pointer' : 'grab'; emit('hover', id); } }); };
-  const onLeave = () => { if (hoverId !== null) { hoverId = null; canvas.style.cursor = 'grab'; emit('hover', null); } };
-  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerleave', onLeave); canvas.style.cursor = 'grab';
+  const onUp = (e) => { if (!down || down.id !== e.pointerId) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved < 6 && dt < 700) emit('pick', pickAt(e.clientX, e.clientY)); };
+  const onMove = (e) => { if (e.pointerType !== 'mouse' || e.buttons) return; const now = performance.now(); if (now - hoverT < 70) return; hoverT = now;
+    const id = pickAt(e.clientX, e.clientY); if (id !== lastHover) { lastHover = id; canvas.style.cursor = id ? 'pointer' : ''; setHoverInt(id || hoverExt); emit('hover', id); } };
+  const onLeave = () => { if (lastHover) { lastHover = null; canvas.style.cursor = ''; setHoverInt(hoverExt); emit('hover', null); } };
+  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerleave', onLeave);
 
-  // ---------------------------------------------------------------- start
-  let dead = false;
-  setLayers({}); resize(); setView('all', { animate: false });
-  renderer.shadowMap.needsUpdate = true; frame(performance.now());
-  onProgress(1, 'ready');
-  function project(x, y, ft = 0) { _v.copy(W3(x, y, ft)).project(camera); return { x: (_v.x * 0.5 + 0.5) * size.w, y: (-_v.y * 0.5 + 0.5) * size.h, visible: _v.z > -1 && _v.z < 1 }; }
-  function dispose() { dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); controls.dispose(); canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerleave', onLeave);
-    for (const t of tags) t.el.remove(); land.dispose(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) for (const m of [].concat(o.material)) m.dispose(); }); renderer.dispose(); }
-  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, project, resize, dispose, idle, planeReady, pickAt, invalidate, stats, vex: VEX_3D, poses: POSES,
-    on(ev, cb) { handlers[ev].push(cb); return () => { handlers[ev] = handlers[ev].filter((f) => f !== cb); }; },
-    get layers() { return { ...layers }; }, get towerOpen() { return towerOpen; }, camera, controls, scene, renderer };
+  // ---------------------------------------------------------------- render on demand
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function dirty() { kick(); }
+  function resize() {
+    const w = canvas.clientWidth || canvas.parentElement?.clientWidth || 800, h = canvas.clientHeight || canvas.parentElement?.clientHeight || 600;
+    if (w === W && h === H) return; W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); for (const t of tags) t.w = 0; kick();
+  }
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null; if (ro) ro.observe(canvas);
+  function keepInside() {
+    const t = controls.target; t.x = clamp(t.x, X0 - 6, X1 + 6); t.z = clamp(t.z, -Y1 - 6, -Y0 + 6); t.y = clamp(t.y, 0, U(20000));
+    const c = camera.position, gx = clamp(c.x, X0, X1), gy = clamp(-c.z, Y0, Y1), floorY = (c.x === gx && -c.z === gy ? U(T.ft(gx, gy)) : 0) + 0.8;
+    if (c.y < floorY) c.y = floorY;
+  }
+  function frame(now) {
+    raf = 0; const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 1 / 60; lastT = now; tNow = now / 1000;
+    let active = false;
+    for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i], t = Math.min(1, (performance.now() - tw.t0) / tw.dur); tw.fn(t); if (t >= 1) { tweens.splice(i, 1); tw.done && tw.done(); } else active = true; }
+    if (!active && controls.update()) active = true;
+    keepInside();
+    if (stepParts(dt)) active = true;
+    const tfr = A.els.get('tfr-fire');
+    // nearest corner: the ruler and the side tags stand there
+    let best = 0, bd = 1e18; A.corners.forEach(([x, y], i) => { const d = (x - camera.position.x) ** 2 + (y + camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } });
+    if (best !== corner) { corner = best; }
+    rulers.forEach((r, i) => { r.visible = i === corner; });
+    scalePlane();
+    const t0 = performance.now(); renderer.render(scene, camera); renderMs = performance.now() - t0; frames++;
+    placeTags();
+    settled = !active;
+    if (active) kick(); else if (tfr && tfr.visible) { lastT = 0; clearTimeout(pulseT); pulseT = setTimeout(kick, 45); } else lastT = 0;
+  }
+  let settled = false, pulseT = 0;
+  // is a point behind the land, seen from the camera? (march the line of sight over the terrain)
+  const c3 = new THREE.Vector3();
+  function hidden(at) {
+    const c = camera.position, tx = at[0], ty = U(at[2]), tz = -at[1], dx = tx - c.x, dy = ty - c.y, dz = tz - c.z, L = Math.hypot(dx, dy, dz), n = Math.min(400, Math.ceil(L / 0.3));
+    for (let i = 1; i < n - 2; i++) { const f = i / n, x = c.x + dx * f, z = c.z + dz * f, y = c.y + dy * f; if (x < X0 || x > X1 || -z < Y0 || -z > Y1) continue; if (y < U(T.ft(x, -z)) - 0.05) return true; }
+    return false;
+  }
+  // tags: project, then place the most important first and drop any that would cover one already placed
+  const v3 = new THREE.Vector3();
+  function placeTags() {
+    const placed = [], list = tags.slice().sort((a, b) => b.prio - a.prio);
+    for (const t of list) {
+      let ok = t.show !== false; const el = t.el;
+      if (el && !el.visible) ok = false;
+      if (ok) { const at = typeof t.at === 'function' ? t.at() : t.at; v3.set(at[0], U(at[2]), -at[1]).project(camera); ok = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02;
+        if (ok) { if (!t.w) { t.w = t.d.offsetWidth; t.h = t.d.offsetHeight; }
+          const px = (v3.x + 1) / 2 * W, py = (1 - v3.y) / 2 * H;
+          if (t.occlude && hidden(at)) ok = false;
+          // altitude tags may move to another side of their point rather than vanish behind a tag already placed
+          const aligns = t.kind === 'alt' ? [t.align, ...['right', 'left', 'above', 'below'].filter((a) => a !== t.align)] : [t.align];
+          let put = null;
+          if (ok) for (const al of aligns) {
+            let x = px, y = py;
+            if (al === 'above') { x -= t.w / 2; y -= t.h + 6; } else if (al === 'below') { x -= t.w / 2; y += 4; } else if (al === 'right') { x += 8 + t.dx; y -= t.h / 2; } else { x -= t.w + 8; y -= t.h / 2; }
+            x = clamp(x, 2, W - t.w - 2); y = clamp(y, 2, H - t.h - 2);
+            const box = [x - 2, y - 1, x + t.w + 2, y + t.h + 1];
+            if (!placed.some((b) => b[0] < box[2] && box[0] < b[2] && b[1] < box[3] && box[1] < b[3])) { put = [x, y, box]; break; }
+          }
+          if (!put) ok = false;
+          else { placed.push(put[2]); t.d.style.transform = `translate(${Math.round(put[0])}px,${Math.round(put[1])}px)`; } } }
+      const dim = ok && el && el.level === 'dim';
+      const op = ok ? (dim ? '0.45' : '1') : '0';
+      if (t.d.style.opacity !== op) t.d.style.opacity = op;
+      t.d.style.visibility = ok ? 'visible' : 'hidden';
+    }
+  }
+
+  // ---------------------------------------------------------------- the rest of the API
+  function setTower(open) {
+    if (!!open === towerOpen) return; towerOpen = !!open;
+    const old = A.els.get('d-xyz'); if (old && old.tagObj) { removeTag(old.tagObj); old.tagObj = null; }
+    const el = A.rebuild('d-xyz', towerOpen ? undefined : 'ESFC'); el.visible = layers.d; el.obj.visible = layers.d; for (const p of el.parts) scaleLine(p.mat);
+    elTags(); levels(); buildAlt(hiSet); dirty();
+  }
+  function setTfr(on) { tfrOn = !!on; layers.tfr = tfrOn; applyLayers(); }
+  function setLayers(o) { for (const k of Object.keys(o || {})) if (k in layers) layers[k] = !!o[k]; tfrOn = layers.tfr; applyLayers(); buildAlt(hiSet); }
+  let groundTex = null;
+  function setGround(cv) {
+    const TU = landMat.userData.TU;
+    if (groundTex) { groundTex.dispose(); groundTex = null; }
+    if (cv) { groundTex = new THREE.CanvasTexture(cv); groundTex.colorSpace = THREE.SRGBColorSpace; groundTex.anisotropy = renderer.capabilities.getMaxAnisotropy(); TU.uGround.value = groundTex; TU.uGroundMix.value = 1; }
+    else { TU.uGround.value = landMat.userData.blank; TU.uGroundMix.value = 0; }
+    dirty();
+  }
+  function project(x, y, altFt) { v3.set(x, U(altFt || 0), -y).project(camera); return { x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, visible: v3.z < 1 && Math.abs(v3.x) <= 1 && Math.abs(v3.y) <= 1 }; }
+  function on(name, cb) { listeners[name].add(cb); return () => listeners[name].delete(cb); }
+  function dispose() {
+    cancelAnimationFrame(raf); raf = 0; clearTimeout(pulseT); ro && ro.disconnect(); controls.dispose();
+    canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerleave', onLeave);
+    scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }); });
+    feat.dispose(); renderer.dispose(); for (const t of tags.slice()) removeTag(t); if (!labels) host.remove();
+  }
+  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState() });
+
+  // first picture: the whole region, the airplane over the valley
+  resize();
+  camera.position.copy(camAt(new THREE.Vector3(11, 2, 3), 196, 34, 200)); controls.target.set(11, 2, 3); camera.lookAt(controls.target);
+  setView('all', { animate: false });
+  { const d0 = REGION.pieces.find((p) => p.id === 'd'); if (d0 && d0.plane) setPlane(d0.plane, { animate: false }); }
+  renderer.shadowMap.needsUpdate = true;
+  kick();
+  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els };
 }

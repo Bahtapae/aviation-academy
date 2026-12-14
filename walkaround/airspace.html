@@ -1,0 +1,111 @@
+<title>Airspace and the Rules of the Air: the 3D airspace and the chart | Section 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-app.css">
+<style>
+/* Section 8, Airspace (Stage 1 preview): the 3D airspace over the fictional region fills the left; the sectional-style
+   chart of the same region and the card for the piece you picked sit on the right. Pick a line on the chart and its
+   shell lights up in 3D, and the other way round. On a phone the 3D view is on top and the chart and card follow. */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--studio-bg);color:var(--ink);font:15px/1.45 "B612",system-ui,sans-serif}
+body{overflow:hidden;--side:clamp(380px,35vw,560px)}
+a{color:var(--blue)}
+button{font:600 13px var(--display);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#view{position:fixed;left:0;top:0;bottom:0;right:var(--side);overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#12263a,#07101a 70%)}
+#stage{position:absolute;inset:0}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#veil{position:absolute;inset:0;display:grid;place-items:center;z-index:3;background:radial-gradient(120% 90% at 50% 35%,#12263a,#07101a 70%);transition:opacity .5s}
+#veil.out{opacity:0;pointer-events:none}
+#veil div{text-align:center;color:var(--muted);font:600 14px var(--display)}
+#veil i{display:block;width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin:12px auto 0;overflow:hidden}
+#veil i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#C93A86,#E0559F);transition:width .2s}
+#top{position:absolute;left:16px;top:14px;right:16px;z-index:4;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}
+#title{padding:10px 14px 11px;border-radius:14px;max-width:440px}
+#title .kick{font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#F48CC4}
+#title h1{margin:2px 0 0;font:600 21px/1.15 var(--display);letter-spacing:-.015em;color:#fff}
+#title p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+#title a.back{font:600 12px var(--display);text-decoration:none;color:var(--muted)}#title a.back:hover{color:#fff}
+#tools{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#tools button{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#tools button[aria-pressed=true]{background:#E9EFF3;color:#0b1825;border-color:#E9EFF3}
+#tools .clock{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#tools .clock button{border:0;background:transparent;min-height:30px;padding:4px 11px;box-shadow:none}
+#tools .clock button[aria-pressed=true]{background:#E9EFF3;color:#0b1825}
+#pieces{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 16px 14px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,transparent,rgba(7,16,26,.85) 60%)}
+#pieces::-webkit-scrollbar{display:none}
+#pieces button{flex:none;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#pieces button[aria-pressed=true]{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff;box-shadow:0 10px 26px -12px rgba(224,85,159,.7)}
+#hint{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:4;font:600 12px var(--display);color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 12px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+#side{position:fixed;top:0;right:0;bottom:0;width:var(--side);overflow-y:auto;padding:14px 14px 22px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);background:linear-gradient(180deg,#0b1724,#081320)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--glass-solid);box-shadow:0 24px 50px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
+#chartcard{padding:8px;position:relative}
+#chartcard .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 6px 8px}
+#chartcard h2,#info h2{margin:0;font:600 15px var(--display);color:#fff;letter-spacing:-.01em}
+#chartcard .head small{color:var(--muted);font-size:11.5px}
+#chart{position:relative;width:100%;aspect-ratio:1.24;border-radius:10px;overflow:hidden;background:#fbf8ef}
+#chart svg{display:block;width:100%;height:100%}
+#info{padding:14px 16px 16px}
+#info .chip{display:inline-flex;align-items:center;gap:7px;font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--c,#fff)}
+#info .chip::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,#fff);box-shadow:0 0 10px var(--c,#fff)}
+#info h2{margin-top:6px;font-size:19px}
+#info p.idea{margin:6px 0 10px;color:#d6e0e7}
+#info dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+#info dt{color:var(--muted);font:600 12px/1.6 var(--display)}
+#info dd{margin:0}
+#info h3{margin:12px 0 4px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#info ul{margin:0;padding-left:18px;font-size:13.5px}
+#info li{margin:3px 0}
+#info .chartsays{font-size:13.5px;margin:0}
+#info .srcs{margin-top:12px;font-size:12px;color:var(--muted)}
+#info .srcs a{margin-right:8px}
+#info .empty p{margin:6px 0 0;color:#d6e0e7}
+#info .empty ul{margin-top:8px}
+#note{font-size:11.5px;color:var(--muted);padding:0 4px;line-height:1.5}
+#fallback{display:none}
+body.no3d #view{display:none}
+body.no3d #side{left:0;width:auto;max-width:980px;margin:0 auto;border:0;background:none}
+body.no3d #fallback{display:block;padding:12px 16px}
+@media (max-width:899px){
+  body{overflow:auto;--side:0px}
+  #view{position:relative;right:auto;width:100%;display:flex;flex-direction:column}
+  #stage{position:relative;inset:auto;height:min(56vh,500px)}
+  #top{order:-1;position:relative;left:auto;right:auto;top:auto;padding:10px 10px 6px;flex-direction:column;gap:8px}
+  #pieces{position:relative;padding:8px 10px 4px;background:none}
+  #tools{margin-left:0;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:100%}
+  #tools::-webkit-scrollbar{display:none}
+  #tools>*{flex:none}
+  #side{position:static;width:auto;border:0;padding:12px 10px 26px;background:none}
+  #title{max-width:none;padding:8px 11px}
+  #title h1{font-size:17px}
+  #title p{display:none}
+  #hint{display:none}
+}
+@media (max-width:560px){
+  #tools button{min-height:34px;padding:5px 11px;font-size:12px}
+}
+</style>
+<div id="view" aria-label="The airspace of the fictional region in 3D">
+  <div id="stage"><canvas id="c"></canvas><div id="labels"></div><div id="veil"><div>Building the airspace…<i><b></b></i></div></div>
+  <div id="hint">Drag to turn · scroll or pinch to zoom · click a shell</div></div>
+  <div id="top">
+    <div id="title" class="placard"><a class="back" href="../#/course/8">‹ Course</a> <span class="kick">Section 08 · Stage 1 preview</span><h1>Airspace and the rules of the air</h1><p>Pick a line on the chart, or a shell in 3D: the same piece lights up in both.</p></div>
+    <div id="tools">
+      <div class="clock" role="group" aria-label="Time of day at Aviationary Field"><button type="button" id="t-day" aria-pressed="true">10 AM tower open</button><button type="button" id="t-night" aria-pressed="false">11 PM closed</button></div>
+      <button type="button" id="tfr" aria-pressed="false">Show the TFR</button>
+      <button type="button" id="drape" aria-pressed="false">Chart on the land</button>
+    </div>
+  </div>
+  <div id="pieces" role="toolbar" aria-label="Pieces of the map"></div>
+</div>
+<aside id="side">
+  <div id="fallback" class="card"><b>This browser can’t draw the 3D view.</b> The chart and the cards still work.</div>
+  <section id="chartcard" class="card paper-wrap"><div class="head"><h2 id="chart-h">The sectional chart</h2><small>Fictional · not for navigation</small></div><div id="chart"></div></section>
+  <section id="info" class="card" aria-live="polite"></section>
+  <p id="note">Everything on this page is fictional and made for training. The 3D heights are stretched 8 times, or the airspace would be too flat to see; the Cessna is drawn far larger than it is. The rules on the cards come from the FAA’s Aeronautical Information Manual (chapter 3) and 14 CFR, opened and read; each card links its sources.</p>
+</aside>
+<script>/*BUNDLE*/</script>

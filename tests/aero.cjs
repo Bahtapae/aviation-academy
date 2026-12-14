@@ -5,7 +5,7 @@ const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
 const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
-const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and aviation rules', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight'];
+const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight'];
 
 // what a student does on each Study step to see its result
 const DO = {

@@ -8,18 +8,30 @@ import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
+// Walls carry aV (0 at their foot, 1 at their top): with uGrad they are a little denser toward the floor and keep a
+// few pixels of glow along their foot and their top edge, like the edges of a pane of glass. uSun gives a glint where
+// the key light glances off them.
+export const SUN = new THREE.Vector3(-80, 66, 62).normalize();
 const SHELL_VERT = `
-varying vec3 vWp; varying vec3 vN; varying vec2 vUv;
-void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz; vN = normalize(mat3(modelMatrix) * normal); vUv = uv; gl_Position = projectionMatrix * viewMatrix * wp; }`;
+attribute float aV;
+varying vec3 vWp; varying vec3 vN; varying vec2 vUv; varying float vV;
+void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz; vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vV = aV; gl_Position = projectionMatrix * viewMatrix * wp; }`;
 const SHELL_FRAG = `
-uniform vec3 uColor; uniform float uOpacity, uEdge, uHatch, uHatchPeriod, uBright, uFadeMin, uDots, uPulse;
+uniform vec3 uColor, uSun; uniform float uOpacity, uEdge, uHatch, uHatchPeriod, uBright, uFadeMin, uDots, uPulse, uGrad, uGlint;
 uniform vec2 uFade;
-varying vec3 vWp; varying vec3 vN; varying vec2 vUv;
+varying vec3 vWp; varying vec3 vN; varying vec2 vUv; varying float vV;
 void main(){
-  vec3 V = normalize(cameraPosition - vWp);
-  float ndv = abs(dot(normalize(vN), V));
+  vec3 V = normalize(cameraPosition - vWp), N = normalize(vN);
+  float ndv = abs(dot(N, V));
   float fr = pow(1.0 - ndv, 2.2);
   float a = uOpacity * (0.55 + uEdge * fr);
+  if (uGrad > 0.0) {
+    a *= mix(1.0 + 0.75 * uGrad, 1.0 - 0.4 * uGrad, smoothstep(0.0, 1.0, vV));
+    float w = max(fwidth(vV), 1e-5);
+    a += ((1.0 - smoothstep(0.0, w * 4.0, vV)) * 1.3 + (1.0 - smoothstep(0.0, w * 3.0, 1.0 - vV))) * uOpacity * 1.5 * uGrad;
+  }
+  float sp = 0.0;
+  if (uGlint > 0.0) { vec3 Nf = dot(N, V) < 0.0 ? -N : N; sp = pow(max(dot(reflect(-V, Nf), uSun), 0.0), 40.0) * uGlint; }
   if (uHatch > 0.0) {
     float s = (vUv.x + vUv.y) / uHatchPeriod, w = fwidth(s);
     float t = abs(fract(s) - 0.5) * 2.0, st = smoothstep(0.78 - w * 1.5, 0.78 + w * 1.5, t);
@@ -33,17 +45,19 @@ void main(){
   }
   if (uFade.y > uFade.x) a *= mix(1.0, uFadeMin, smoothstep(uFade.x, uFade.y, vWp.y));
   a *= 1.0 + uPulse;
-  gl_FragColor = vec4(uColor * (uBright + fr * 0.45), clamp(a, 0.0, 1.0));
+  a += sp * min(1.0, uOpacity * 4.0) * 0.5;
+  gl_FragColor = vec4(uColor * (uBright + fr * 0.45) + sp * 0.6, clamp(a, 0.0, 1.0));
   #include <colorspace_fragment>
 }`;
 
 // opts: color (CSS), opacity, edge (edge brightening), hatch (0/1), period (hatch period, units), fade [y0, y1] (units),
-// fadeMin, dots, side
-export function shellMat({ color = '#ffffff', opacity = 0.1, edge = 1.3, hatch = 0, period = 0.55, fade = null, fadeMin = 0, dots = 0, side = THREE.DoubleSide } = {}) {
+// fadeMin, dots, side, grad (walls: denser toward the foot, glowing edges; 0 = off), glint (0 = off)
+export function shellMat({ color = '#ffffff', opacity = 0.1, edge = 1.3, hatch = 0, period = 0.55, fade = null, fadeMin = 0, dots = 0, side = THREE.DoubleSide, grad = 0, glint = 0 } = {}) {
   const m = new THREE.ShaderMaterial({
     vertexShader: SHELL_VERT, fragmentShader: SHELL_FRAG, transparent: true, depthWrite: false, side, toneMapped: false, fog: false,
     uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity }, uEdge: { value: edge }, uHatch: { value: hatch }, uHatchPeriod: { value: period },
-      uBright: { value: 1 }, uFade: { value: new THREE.Vector2(...(fade || [0, 0])) }, uFadeMin: { value: fadeMin }, uDots: { value: dots }, uPulse: { value: 0 } },
+      uBright: { value: 1 }, uFade: { value: new THREE.Vector2(...(fade || [0, 0])) }, uFadeMin: { value: fadeMin }, uDots: { value: dots }, uPulse: { value: 0 },
+      uGrad: { value: grad }, uGlint: { value: glint }, uSun: { value: SUN } },
     extensions: {},
   });
   m.userData.base = opacity;

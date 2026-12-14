@@ -11,6 +11,24 @@
 //   S.setPlane({ x, y, alt, hdg } | null, { animate })
 //   S.on('pick' | 'hover', cb) -> off()                          element id (a tag can give a group id: 'b', 'c')
 //   S.project(x, y, altFt) -> { x, y, visible }, S.resize(), S.dispose(), S.state()
+//
+// For the Study and Test scenes (all take null to clear; x, y in NM as in region.json, heights in feet MSL):
+//   S.setClouds([{ x, y, r, base, top, label?, marks? }] | null)
+//        r >= 2.5 NM draws a layer (puffs over the whole disc), smaller r a buildup (a column with a cauliflower top).
+//        The base is flat and exactly at `base`, nothing rises above `top` (both stretched VEX times like the airspace).
+//        label: a tag over the cloud; marks: true adds "Base 3,000 ft MSL" and "Tops 8,000 ft MSL" tags. Not pickable.
+//   S.setVis(sm | null)          flight visibility, statute miles: a haze bubble of that radius round the airplane,
+//                                with a dashed ring at its altitude and a "Flight visibility 3 SM" tag (illustrative)
+//   S.setRoute([[x, y], ...] | null)   a magenta course line on the ground, arrowheads the way it is flown, white
+//                                rings at the points, and a faint dashed copy at the airplane's altitude
+//   S.setClearance({ below, above, side } | { clear: true } | null)   round the airplane: dimension lines up, down and
+//                                sideways (feet; side is horizontal feet), a faint cylinder of that size, and tags
+//                                "500 ft below", "1,000 ft above", "2,000 ft horizontal"; { clear: true }: a "Clear of
+//                                clouds" tag. Everything follows the airplane (setPlane), so set the airplane too.
+//                                The airplane is drawn far larger than true; a close camera (dist 8 to 14) reads best.
+//   S.setMood('day' | 'night')   night: moonlight, a darker room, runway, taxiway and town lights, beacons, the
+//                                airplane's navigation lights; the tower cab is lit only while the tower is open
+//                                (setTower). The page calls it for the 11 PM state; setTower does not.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { REGION, BOUNDS, AIRSPACE, STYLE, ftToUnits, eFloorAgl, inShape, VEX } from './geo.js';
@@ -19,6 +37,8 @@ import { loadPlane2 } from '../plane2.js';
 import { studio, buildTerrain, landMaterial, paintFeatures, buildBlock } from './scene3d-land.js';
 import { buildAirspace, RO, sayFt } from './scene3d-shells.js';
 import { lineMat, makeLine, setLinePoints } from './scene3d-mat.js';
+import { buildDress } from './scene3d-dress.js';
+import { buildSky } from './scene3d-sky.js';
 
 const [X0, Y0, X1, Y1] = BOUNDS;
 const U = (ft) => ftToUnits(ft);
@@ -60,17 +80,21 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   await new Promise((r) => setTimeout(r, 0));
 
   // ---------------------------------------------------------------- the land
-  const T = buildTerrain(small ? 0.36 : 0.3);
-  const feat = paintFeatures(small ? 2048 : 4096); feat.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const loadMs = {}, lt0 = performance.now(); let lt = lt0; const lap = (k) => { const n = performance.now(); loadMs[k] = Math.round(n - lt); lt = n; };
+  const T = buildTerrain(small ? 0.32 : 0.25, { fine: true }); lap('terrain');
+  const feat = paintFeatures(small ? 2048 : 4096); feat.anisotropy = renderer.capabilities.getMaxAnisotropy(); lap('paint');
   const landMat = landMaterial(feat);
   const land = new THREE.Mesh(T.geo, landMat); land.receiveShadow = true; land.castShadow = true; scene.add(land);
   const block = buildBlock(T); scene.add(block.group);
-  prog(0.45, 'airspace');
+  prog(0.35, 'towns');
+  await new Promise((r) => setTimeout(r, 0));
+  lt = performance.now(); const dress = buildDress(T, { small }); scene.add(dress.group); lap('dress');
+  prog(0.5, 'airspace');
   await new Promise((r) => setTimeout(r, 0));
 
   // ---------------------------------------------------------------- the airspace
   let towerOpen = true, tfrOn = false;
-  const A = buildAirspace(T, { towerOpen }); scene.add(A.root);
+  lt = performance.now(); const A = buildAirspace(T, { towerOpen }); scene.add(A.root); lap('airspace');
   const layers = { b: true, c: true, d: true, esfc: true, e: true, g: true, a: true, veil: true, sua: true, tfr: false };
   const groupVisible = (grp) => { for (const [k, gs] of Object.entries(GROUP_OF_LAYER)) if (gs.includes(grp)) return layers[k]; return true; };
   const applyLayers = () => { for (const el of A.els.values()) { el.visible = groupVisible(el.group); el.obj.visible = el.visible; } dirty(); };
@@ -96,6 +120,8 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     alt: 'font:700 10.5px/1.2 "B612 Mono",ui-monospace,monospace;color:var(--c);background:rgba(6,12,19,.82);padding:2px 6px;border-radius:4px;border:1px solid var(--c);pointer-events:none',
     ruler: 'font:600 10px/1.2 "Inter Tight",system-ui,sans-serif;color:#a9bccb;padding:1px 4px;pointer-events:none;text-shadow:0 1px 3px #000',
     plane: 'font:700 11px/1.2 "Inter Tight",system-ui,sans-serif;color:#0b1825;background:#fff;padding:2px 7px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.6)',
+    wx: 'font:600 11px/1.2 "Inter Tight",system-ui,sans-serif;color:#0b1825;background:rgba(236,242,247,.94);padding:2px 7px;border-radius:5px;pointer-events:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.6)',
+    dim: 'font:700 10.5px/1.2 "B612 Mono",ui-monospace,monospace;color:#fff;background:rgba(6,12,19,.86);padding:2px 6px;border-radius:4px;border:1px solid rgba(207,230,255,.7);pointer-events:none',
   };
   // align: where the tag sits relative to its anchor (above, right, left)
   function addTag({ text, kind = 'group', color = '#fff', at, prio = 5, id = null, align = 'above', dx = 0, occlude = false }) {
@@ -130,7 +156,11 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     }
   }
   elTags();
-  for (const ap of REGION.airports) addTag({ text: `${ap.id} ${ap.name}`, kind: 'airport', at: [ap.x, ap.y, ap.elev + 200], prio: ap.tower === 'none' ? 1 : 2, align: 'below', occlude: true });
+  // an airport's tag stands just off the near edge of its field (seen from the camera), so it never hides the runways
+  for (const ap of REGION.airports) {
+    const far = Math.max(...ap.runways.map((r) => Math.hypot(r.cx || 0, r.cy || 0) + r.len / 6076.12 / 2)) + 0.3;
+    addTag({ text: `${ap.id} ${ap.name}`, kind: 'airport', at: () => { const a = Math.atan2(-camera.position.z - ap.y, camera.position.x - ap.x); return [ap.x + Math.cos(a) * far, ap.y + Math.sin(a) * far, ap.elev + 100]; }, prio: ap.tower === 'none' ? 1 : 2, align: 'below', occlude: true }).ap = ap;
+  }
   const rulerTags = [5000, 10000, A.A_FT].map((ft) => addTag({ text: `${fmt(ft)} ft`, kind: 'ruler', at: () => [...cornerXY(), ft], prio: 4, align: 'left' }));
   rulerTags.push(addTag({ text: `Heights ×${VEX}`, kind: 'ruler', at: () => [...cornerXY(), A.A_FT + 2600], prio: 4, align: 'left' }));
   // the ruler itself: a vertical line with ticks, at each corner (the nearest one is shown)
@@ -170,6 +200,18 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   const planeRing = makeLine([[0, 0, 0], [1, 0, 0]], lineMat({ color: '#ffffff', width: 1.4, opacity: 0.85 })); planeRing.renderOrder = RO.top; planeRing.visible = false; scaleLine(planeRing.material); scene.add(planeRing);
   const planeTag = addTag({ text: '', kind: 'plane', at: () => [P.x, P.y, P.alt], prio: 11, align: 'right', dx: 22 }); planeTag.show = false;
   const P = { x: 0, y: 0, alt: 3000, hdg: 0, set: false };
+  // a soft shadow on the ground under the airplane (straight below, as a diorama's would be), fainter the higher it flies
+  const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.45, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const planeBlob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.5, color: '#000000', polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }));
+  planeBlob.rotation.x = -Math.PI / 2; planeBlob.renderOrder = 5; planeBlob.visible = false; scene.add(planeBlob);
+  // navigation lights at night: red on the left wingtip, green on the right, white on the tail (model axes: nose +x, right +z)
+  const navMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false, uniforms: { uI: { value: 0 }, uPx: { value: 7 * renderer.getPixelRatio() } },
+    vertexShader: 'attribute vec3 aCol; uniform float uPx; varying vec3 vC; void main(){ vC = aCol; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = uPx; }',
+    fragmentShader: 'uniform float uI; varying vec3 vC; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vC * (exp(-r * r * 3.0) + 0.8 * (1.0 - smoothstep(0.0, 0.35, r))) * uI, 1.0); }' });
+  const navGeo = new THREE.BufferGeometry(); navGeo.setAttribute('position', new THREE.Float32BufferAttribute([0.3, 0.9, -5.4, 0.3, 0.9, 5.4, -4.2, 0.6, 0], 3)); navGeo.setAttribute('aCol', new THREE.Float32BufferAttribute([1, 0.15, 0.12, 0.2, 1, 0.4, 1, 1, 1], 3));
+  const navPts = new THREE.Points(navGeo, navMat); navPts.visible = false; navPts.renderOrder = 41; navPts.frustumCulled = false; plane.add(navPts);
+  const planeMats = [];
+  let planeSpan = 1, sky = null;
   let npLoaded = false;
   const planeLoad = (async () => {
     try {
@@ -178,23 +220,28 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
       for (let i = 0; i < 40; i++) np.step(0.25, i * 0.25);
       const inner = new THREE.Group(); inner.add(np.group); const box = new THREE.Box3().setFromObject(np.group), c = box.getCenter(new THREE.Vector3());
       np.group.position.sub(c); np.group.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } if (o.isSprite) o.visible = false; });
-      inner.traverse((o) => { o.renderOrder = 40; });
+      inner.traverse((o) => { o.renderOrder = 40; if (o.isMesh) for (const m of [].concat(o.material)) if (m.emissive && !planeMats.includes(m)) { m.userData.em0 = m.emissive.clone(); m.userData.ei0 = m.emissiveIntensity; planeMats.push(m); } });
+      setPlaneNight();
       plane.add(inner); npLoaded = true; placePlane(); scalePlane(); prog(1, 'ready'); dirty();   // a view set before the model arrived shows it now
     } catch (e) { console.warn('Section 8: the airplane model did not load', e); prog(1, 'ready'); }
   })();
   function placePlane() {
-    if (!P.set) { plane.visible = planeDrop.visible = planeRing.visible = false; planeTag.show = false; return; }
+    if (!P.set) { plane.visible = planeDrop.visible = planeRing.visible = planeBlob.visible = false; planeTag.show = false; sky && sky.follow(); return; }
     const y = U(P.alt), g = U(T.ft(P.x, P.y)); plane.position.set(P.x, y, -P.y);
     const h = P.hdg * D2R; plane.rotation.set(0, Math.atan2(Math.cos(h), Math.sin(h)), (P.bank || 0) * D2R, 'YXZ');
     plane.visible = npLoaded; planeDrop.visible = planeRing.visible = true; planeTag.show = true;
     setLinePoints(planeDrop, [[P.x, y - 0.25, -P.y], [P.x, g + 0.04, -P.y]]);
-    const ring = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2, x = P.x + Math.cos(a) * 0.45, yy = P.y + Math.sin(a) * 0.45; return [x, U(T.ft(x, yy)) + 0.05, -yy]; });
+    const rr = clamp(planeSpan * 0.16, 0.12, 0.6), ring = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2, x = P.x + Math.cos(a) * rr, yy = P.y + Math.sin(a) * rr; return [x, U(T.ft(x, yy)) + 0.05, -yy]; });
     setLinePoints(planeRing, ring);
+    planeBlob.visible = npLoaded; planeBlob.position.set(P.x, g + 0.03, -P.y); planeBlob.rotation.z = -h;
+    const agl = Math.max(0, P.alt - T.ft(P.x, P.y)); planeBlob.material.opacity = 0.5 * clamp(1.15 - agl / 9000, 0.3, 1); planeBlob.scale.set(planeSpan * 0.95 * (1 + agl / 20000), planeSpan * 0.7 * (1 + agl / 20000), 1);
     planeTag.d.textContent = `${fmt(P.alt)} ft MSL`;
+    sky && sky.follow();
   }
   function scalePlane() {
     if (!plane.visible) return;
-    const d = camera.position.distanceTo(plane.position), span = clamp(d * 0.05, 0.8, 5);   // wingspan in NM on screen-steady terms
+    const d = camera.position.distanceTo(plane.position), span = clamp(d * (sky && sky.small() ? 0.03 : 0.055), 0.16, 7);   // wingspan in NM: about the same size on screen at every distance
+    if (Math.abs(span - planeSpan) > planeSpan * 0.02) { planeSpan = span; placePlane(); }
     plane.scale.setScalar(span / 11.0);                                                          // the model is in metres, 11 m span
   }
 
@@ -232,7 +279,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
         else if (p.role === 'sheet') { const gl = A.gLevel && A.gLevel !== 'normal' && A.gLevel !== 'dim' ? A.gLevel : null; target = Math.max(FILL[lv], gl ? FILL[gl] * 0.9 : 0); if (lv === 'dim' && gl) target = FILL[gl] * 0.9; }
         else if (p.role === 'seam') target = { normal: 1, hover: 1.6, hi: 2.4, dim: 0.3 }[lv];
         else { target = LINE[lv]; w = WIDTH[lv]; }
-        if (el.pulse && lv !== 'dim') { p.cur = target * (1 + 0.45 * (0.5 + 0.5 * Math.sin(tNow * 2.6))); }
+        if (el.pulse && (lv === 'hi' || lv === 'hover')) { p.cur = target * (1 + 0.45 * (0.5 + 0.5 * Math.sin(tNow * 2.6))); }
         else { p.cur += (target - p.cur) * k; if (Math.abs(target - p.cur) > 0.004) moving = true; else p.cur = target; }
         const m = p.mat;
         if (p.role === 'internal') { p.obj.visible = p.cur > 0.01; m.uniforms.uOpacity.value = m.userData.base * p.cur; }
@@ -252,7 +299,8 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     const cam = camera.clone(); let lo = 2, hi = 600;
     const xs = 0.94 * (1 + Math.max(0, 1 - camera.aspect) * 1.4);   // a tall phone view may crop the sides of the box a little, or the airspace would be tiny
     for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; cam.position.copy(camAt(target, az, el, mid)); cam.lookAt(target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-      const ok = pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) <= xs && Math.abs(q.y) <= 0.9 && q.z < 1; }); if (ok) hi = mid; else lo = mid; }
+      const yTop = 0.9 - (H > 0 ? 2 * safeTop / H : 0);   // leave the strip under a title card that sits over the view
+      const ok = pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) <= xs && q.y <= yTop && q.y >= -0.9 && q.z < 1; }); if (ok) hi = mid; else lo = mid; }
     return { target, dist: hi * k };
   }
   const tweens = [];
@@ -324,9 +372,15 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   function dirty() { kick(); }
   function resize() {
     const w = canvas.clientWidth || canvas.parentElement?.clientWidth || 800, h = canvas.clientHeight || canvas.parentElement?.clientHeight || 600;
-    if (w === W && h === H) return; W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); for (const t of tags) t.w = 0; kick();
+    if (w === W && h === H) return; W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h; applyOffset(); camera.updateProjectionMatrix(); for (const t of tags) t.w = 0;
+    dress.resize(h, camera.fov, renderer.getPixelRatio()); kick();
   }
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null; if (ro) ro.observe(canvas);
+  // a band at the top of the view that a card covers (pixels): the picture's centre moves down by half of it, and
+  // fitDist keeps the airspace out of it. Picking and the labels follow, because they read the same projection.
+  let safeTop = 0;
+  function applyOffset() { if (safeTop > 0 && W > 0 && H > 0) camera.setViewOffset(W, H, 0, -Math.round(safeTop / 2), W, H); else camera.clearViewOffset(); }
+  function setSafe(top = 0) { const t = Math.max(0, Math.round(+top || 0)); if (t === safeTop) return; safeTop = t; applyOffset(); for (const tg of tags) tg.w = 0; kick(); }
   function keepInside() {
     const t = controls.target; t.x = clamp(t.x, X0 - 6, X1 + 6); t.z = clamp(t.z, -Y1 - 6, -Y0 + 6); t.y = clamp(t.y, 0, U(20000));
     const c = camera.position, gx = clamp(c.x, X0, X1), gy = clamp(-c.z, Y0, Y1), floorY = (c.x === gx && -c.z === gy ? U(T.ft(gx, gy)) : 0) + 0.8;
@@ -345,10 +399,11 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     if (best !== corner) { corner = best; }
     rulers.forEach((r, i) => { r.visible = i === corner; });
     scalePlane();
+    sky.update();
     const t0 = performance.now(); renderer.render(scene, camera); renderMs = performance.now() - t0; frames++;
     placeTags();
     settled = !active;
-    if (active) kick(); else if (tfr && tfr.visible) { lastT = 0; clearTimeout(pulseT); pulseT = setTimeout(kick, 45); } else lastT = 0;
+    if (active) kick(); else if (tfr && tfr.visible && (tfr.level === 'hi' || tfr.level === 'hover') && !reduced) { lastT = 0; clearTimeout(pulseT); pulseT = setTimeout(kick, 60); } else lastT = 0;
   }
   let settled = false, pulseT = 0;
   // is a point behind the land, seen from the camera? (march the line of sight over the terrain)
@@ -360,27 +415,40 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   }
   // tags: project, then place the most important first and drop any that would cover one already placed
   const v3 = new THREE.Vector3();
+  // Calm labels: the chosen element's tags first, then by priority; a tag never covers another (a little air round each);
+  // airports only near what is chosen, and only the towered ones from far away; at most `budget` area and airport
+  // tags at once (fewer on a small screen)
+  const LEVEL_BOOST = { hi: 20, hover: 10 };
+  const eff = (t) => t.prio + (t.el ? LEVEL_BOOST[t.el.level] || 0 : 0);
+  const airportShown = (ap, far) => {
+    if (hiSet.size) { for (const id of hiSet) { const el = A.els.get(id); if (el && el.def.shape && el.def.shape.type !== 'all' && inShape(el.def.shape, ap.x, ap.y)) return true; } return [...hiSet].some((id) => { const el = A.els.get(id); return el && el.def.shape && el.def.shape.type === 'all'; }) && !far; }
+    return !far || ap.tower !== 'none';
+  };
   function placeTags() {
-    const placed = [], list = tags.slice().sort((a, b) => b.prio - a.prio);
+    const placed = [], list = tags.slice().sort((a, b) => eff(b) - eff(a));
+    const budget = clamp(Math.round(W * H / 30000), 6, 16), far = camera.position.distanceTo(controls.target) > 140; let used = 0;
     for (const t of list) {
       let ok = t.show !== false; const el = t.el;
       if (el && !el.visible) ok = false;
+      if (ok && t.ap && !airportShown(t.ap, far)) ok = false;
+      const counted = t.kind === 'group' || t.kind === 'airport';
+      if (ok && counted && used >= budget) ok = false;
       if (ok) { const at = typeof t.at === 'function' ? t.at() : t.at; v3.set(at[0], U(at[2]), -at[1]).project(camera); ok = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02;
         if (ok) { if (!t.w) { t.w = t.d.offsetWidth; t.h = t.d.offsetHeight; }
           const px = (v3.x + 1) / 2 * W, py = (1 - v3.y) / 2 * H;
           if (t.occlude && hidden(at)) ok = false;
           // altitude tags may move to another side of their point rather than vanish behind a tag already placed
-          const aligns = t.kind === 'alt' ? [t.align, ...['right', 'left', 'above', 'below'].filter((a) => a !== t.align)] : [t.align];
+          const aligns = t.kind === 'alt' || t.kind === 'dim' || t.kind === 'wx' ? [t.align, ...['right', 'left', 'above', 'below'].filter((a) => a !== t.align)] : [t.align];
           let put = null;
           if (ok) for (const al of aligns) {
             let x = px, y = py;
             if (al === 'above') { x -= t.w / 2; y -= t.h + 6; } else if (al === 'below') { x -= t.w / 2; y += 4; } else if (al === 'right') { x += 8 + t.dx; y -= t.h / 2; } else { x -= t.w + 8; y -= t.h / 2; }
             x = clamp(x, 2, W - t.w - 2); y = clamp(y, 2, H - t.h - 2);
-            const box = [x - 2, y - 1, x + t.w + 2, y + t.h + 1];
+            const box = [x - 4, y - 3, x + t.w + 4, y + t.h + 3];
             if (!placed.some((b) => b[0] < box[2] && box[0] < b[2] && b[1] < box[3] && box[1] < b[3])) { put = [x, y, box]; break; }
           }
           if (!put) ok = false;
-          else { placed.push(put[2]); t.d.style.transform = `translate(${Math.round(put[0])}px,${Math.round(put[1])}px)`; } } }
+          else { placed.push(put[2]); if (counted) used++; t.d.style.transform = `translate(${Math.round(put[0])}px,${Math.round(put[1])}px)`; } } }
       const dim = ok && el && el.level === 'dim';
       const op = ok ? (dim ? '0.45' : '1') : '0';
       if (t.d.style.opacity !== op) t.d.style.opacity = op;
@@ -393,7 +461,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     if (!!open === towerOpen) return; towerOpen = !!open;
     const old = A.els.get('d-xyz'); if (old && old.tagObj) { removeTag(old.tagObj); old.tagObj = null; }
     const el = A.rebuild('d-xyz', towerOpen ? undefined : 'ESFC'); el.visible = layers.d; el.obj.visible = layers.d; for (const p of el.parts) scaleLine(p.mat);
-    elTags(); levels(); buildAlt(hiSet); dirty();
+    elTags(); levels(); buildAlt(hiSet); dress.setTower(towerOpen); dirty();
   }
   function setTfr(on) { tfrOn = !!on; layers.tfr = tfrOn; applyLayers(); }
   function setLayers(o) { for (const k of Object.keys(o || {})) if (k in layers) layers[k] = !!o[k]; tfrOn = layers.tfr; applyLayers(); buildAlt(hiSet); }
@@ -403,7 +471,24 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     if (groundTex) { groundTex.dispose(); groundTex = null; }
     if (cv) { groundTex = new THREE.CanvasTexture(cv); groundTex.colorSpace = THREE.SRGBColorSpace; groundTex.anisotropy = renderer.capabilities.getMaxAnisotropy(); TU.uGround.value = groundTex; TU.uGroundMix.value = 1; }
     else { TU.uGround.value = landMat.userData.blank; TU.uGroundMix.value = 0; }
+    dress.group.visible = block.lake.visible = !cv;   // the chart draws its own water, roads, towns and airports
+    renderer.shadowMap.needsUpdate = true;
     dirty();
+  }
+  // ---------------------------------------------------------------- weather, course and clearances; day and night
+  sky = buildSky({ scene, T, sunDir: lights.sunDir, scaleLine, addTag, removeTag, getPlane: () => P, camera });
+  function setClouds(list) { sky.setClouds(list); sky.setNight(moodK); renderer.shadowMap.needsUpdate = true; dirty(); }
+  function setVis(sm) { sky.setVis(sm); dirty(); }
+  function setRoute(pts) { sky.setRoute(pts); dirty(); }
+  function setClearance(o) { sky.setClearance(o); scalePlane(); dirty(); }
+  let mood = 'day', moodK = 0, moodTw = null;
+  function setPlaneNight() { for (const m of planeMats) { m.emissive.copy(m.userData.em0).lerp(new THREE.Color('#7f93ad'), moodK * 0.6); m.emissiveIntensity = m.userData.ei0 + moodK * 0.35; } navMat.uniforms.uI.value = moodK; navPts.visible = moodK > 0.01; }
+  function applyMood(k) { moodK = k; lights.mood(k); dress.setNight(k); sky.setNight(k); setPlaneNight(); }
+  function setMood(m, { animate = true } = {}) {
+    if (m !== 'night' && m !== 'day') return false; if (m === mood) return true; mood = m;
+    const from = moodK, to = m === 'night' ? 1 : 0, tw = {}; moodTw = tw;
+    tween(animate ? 700 : 0, (t) => { if (moodTw === tw) applyMood(from + (to - from) * ease(t)); });
+    return true;
   }
   function project(x, y, altFt) { v3.set(x, U(altFt || 0), -y).project(camera); return { x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, visible: v3.z < 1 && Math.abs(v3.x) <= 1 && Math.abs(v3.y) <= 1 }; }
   function on(name, cb) { listeners[name].add(cb); return () => listeners[name].delete(cb); }
@@ -413,7 +498,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }); });
     feat.dispose(); renderer.dispose(); for (const t of tags.slice()) removeTag(t); if (!labels) host.remove();
   }
-  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState() });
+  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState(), mood, ...sky.state(), dress: dress.counts, loadMs });
 
   // first picture: the whole region, the airplane over the valley
   resize();
@@ -422,5 +507,5 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   { const d0 = REGION.pieces.find((p) => p.id === 'd'); if (d0 && d0.plane) setPlane(d0.plane, { animate: false }); }
   renderer.shadowMap.needsUpdate = true;
   kick();
-  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els };
+  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els };
 }

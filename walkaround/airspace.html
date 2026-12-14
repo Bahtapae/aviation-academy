@@ -3,9 +3,10 @@
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/studio-app.css">
 <style>
-/* Section 8, Airspace (Stage 1 preview): the 3D airspace over the fictional region fills the left; the sectional-style
-   chart of the same region and the card for the piece you picked sit on the right. Pick a line on the chart and its
-   shell lights up in 3D, and the other way round. On a phone the 3D view is on top and the chart and card follow. */
+/* Section 8, Airspace and the rules of the air: the 3D airspace over the fictional region fills the left; the
+   sectional-style chart of the same region sits on the right with a card. Three modes, switched from the title:
+   Explore (a card for the piece you picked), Study (the part you are on, one step at a time) and Test (one question
+   at a time). In Study and Test the card sits above the chart. On a phone the 3D view is on top and the rest follows. */
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--studio-bg);color:var(--ink);font:15px/1.45 "B612",system-ui,sans-serif}
@@ -67,9 +68,145 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 #info .empty ul{margin-top:8px}
 #note{font-size:11.5px;color:var(--muted);padding:0 4px;line-height:1.5}
 #fallback{display:none}
-body.no3d #view{display:none}
-body.no3d #side{left:0;width:auto;max-width:980px;margin:0 auto;border:0;background:none}
+/* no WebGL: the title, the modes and the pieces stay; the chart and the cards carry the page */
+body.no3d{overflow:auto}
+body.no3d #view{position:static;background:none;overflow:visible;max-width:980px;margin:0 auto}
+body.no3d #stage,body.no3d #drape,body.no3d #hint{display:none}
+body.no3d #top{position:static;padding:14px 16px 0;flex-wrap:wrap}
+body.no3d #pieces{position:static;background:none;padding:10px 16px 0;flex-wrap:wrap;overflow:visible}
+body.no3d #side{position:static;width:auto;max-width:980px;margin:0 auto;border:0;background:none;overflow:visible}
 body.no3d #fallback{display:block;padding:12px 16px}
+@media (min-width:900px){
+  body.no3d:not([data-mode=explore]) #side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  body.no3d:not([data-mode=explore]) #side>#fallback,body.no3d:not([data-mode=explore]) #side>#note{grid-column:1/-1}
+}
+/* ---------------------------------------------------------------- modes */
+#modes{display:flex;gap:2px;margin-top:10px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);width:max-content}
+html #modes a{font:600 13px var(--display);color:var(--muted);text-decoration:none;padding:5px 15px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center;transition:background .15s,color .15s}
+html #modes a:hover{color:#fff}
+html #modes a[aria-current=page]{background:var(--mag-btn);color:#fff;box-shadow:0 8px 20px -10px rgba(224,85,159,.8)}
+body:not([data-mode=explore]) #pieces,body:not([data-mode=explore]) #tools .clock,body:not([data-mode=explore]) #tfr{display:none}
+body:not([data-mode=explore]) #hint{bottom:18px}
+/* Study and Test on a computer: the chart docks under the 3D view, so both stay in sight while the card on the right
+   holds the question; in Explore it stays on the right with the card */
+@media (min-width:900px){
+  body:not(.no3d):not([data-mode=explore]){--dock:clamp(240px,40vh,420px)}
+  body:not(.no3d):not([data-mode=explore]) #stage{bottom:var(--dock)}
+  body:not(.no3d):not([data-mode=explore]) #title p{display:none}
+  body:not(.no3d):not([data-mode=explore]) #chartcard{position:fixed;left:0;right:var(--side);bottom:0;height:var(--dock);z-index:5;display:flex;flex-direction:column;border-radius:0;border-width:1px 0 0;padding:6px 12px 10px;background:linear-gradient(180deg,#0c1926,#08131e);box-shadow:0 -20px 40px -26px rgba(0,0,0,.95)}
+  body:not(.no3d):not([data-mode=explore]) #chartcard .head{padding:2px 2px 6px}
+  body:not(.no3d):not([data-mode=explore]) #chart{aspect-ratio:auto;flex:1;height:auto;background:#152230;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------------------------------------------------------------- the Study and Test card */
+#panel{padding:14px 16px 16px}
+#panel .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;min-height:30px}
+#panel .count{font:600 12px var(--display);color:var(--muted);letter-spacing:.02em}
+#panel .crumb{font:600 12.5px var(--display);color:var(--muted);text-decoration:none;padding:4px 0}#panel .crumb:hover{color:#fff}
+#panel .chip{display:inline-block;font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#F48CC4}
+#panel h2{margin:6px 0 8px;font:600 19px/1.25 var(--display);color:#fff;letter-spacing:-.01em}
+#panel h2:focus{outline:none}
+#panel h3{margin:14px 0 6px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#panel p{margin:6px 0}
+#panel .lede,#panel .say,#panel .goal{color:#d6e0e7}
+#panel .goal{font-style:italic;color:var(--muted)}
+#panel .muted{color:var(--muted);font-weight:400}
+#panel button{min-height:40px;padding:8px 16px;background:rgba(255,255,255,.04)}
+#panel button.primary{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff}
+#panel button.ghost{background:transparent;border-style:dashed}
+#panel button.small{min-height:32px;padding:4px 12px;font-size:12px}
+#panel a.btn{display:inline-flex;align-items:center;justify-content:center;font:600 13px var(--display);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;min-height:40px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.04)}
+#panel a.btn:hover{background:rgba(255,255,255,.09)}
+#panel a.btn.primary{background:var(--mag-btn);border-color:var(--mag-btn);color:#fff;box-shadow:0 10px 26px -12px rgba(224,85,159,.7)}
+#panel a.btn.primary:hover{background:var(--mag-btn-h)}
+#panel .pfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+#panel .pfoot>:first-child[data-act=back]{margin-right:auto}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13.5px}
+.facts dt{color:var(--muted);font:600 12px/1.55 var(--display)}
+.facts dd{margin:0}
+#panel h2.ask{font-size:17.5px;margin-top:4px}
+html #panel.qmode .choices-q{display:grid;gap:8px;margin-top:10px}
+html #panel.qmode .choices-q button{text-align:left;font:400 14.5px/1.4 "B612",system-ui,sans-serif;min-height:48px!important;padding:10px 12px!important;display:flex;gap:10px;align-items:center;border-radius:12px;border-width:1.5px;transition:background .12s,border-color .12s}
+html #panel.qmode .choices-q button:not(:disabled):hover{border-color:var(--blue)}
+html #panel.qmode .choices-q button b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12.5px var(--display);background:rgba(255,255,255,.1)}
+html #panel.qmode .choices-q button[aria-pressed=true]{color:var(--ink);border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+html #panel.qmode .choices-q button[aria-pressed=true] b{background:var(--blue);color:#0b1825}
+html #panel.qmode .choices-q button.right{border-color:var(--ok);box-shadow:none}
+html #panel.qmode .choices-q button.right b{background:var(--ok);color:#0b1825}
+html #panel.qmode .choices-q button.wrong{border-color:var(--no);box-shadow:none}
+html #panel.qmode .choices-q button.wrong b{background:var(--no);color:#0b1825}
+html #panel.qmode .choices-q button.dim:disabled{opacity:.55}
+html #panel.qmode .choices-q button:disabled{cursor:default}
+html #panel.qmode .choices-q button em{flex:none;margin-left:auto;padding-left:8px;font:700 11px var(--display);font-style:normal;white-space:nowrap;color:var(--ok)}
+html #panel.qmode .choices-q button.wrong em{color:var(--no)}
+.qresult{margin-top:12px;padding:10px 12px 11px;border-radius:12px;border:1px solid var(--line)}
+.qresult:focus{outline:none}
+.qresult.is-right{border-color:rgba(98,211,150,.45)}
+.qresult.is-wrong{border-color:rgba(242,145,138,.45)}
+#panel .qresult .verdict{margin:0;font:700 15px var(--display)}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.theanswer b{color:var(--ok);font-weight:700}
+.ev{margin-top:10px;padding:8px 11px;border-left:3px solid var(--mag);background:rgba(224,85,159,.08);border-radius:0 10px 10px 0}
+.ev p{margin:3px 0 0!important}
+.evtag{font:700 10.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#F48CC4}
+#panel .src{font-size:12px;color:var(--muted);margin-top:8px}
+.src a{margin-left:4px}
+.dots{display:flex;flex-wrap:wrap;list-style:none;margin:0 0 8px;padding:0}
+#panel .dots button{width:28px;min-height:24px;height:24px;padding:0;border:0;background:transparent;position:relative;border-radius:6px}
+.dots button::before{content:"";position:absolute;left:3px;right:3px;top:9px;height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+.dots button.done::before{background:rgba(98,211,150,.6)}
+.dots button.now::before{background:var(--mag);top:8px;height:8px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:8px 0;font:600 12px var(--display);color:var(--muted)}
+.ticks li{display:flex;align-items:center}
+.ticks i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);margin-right:5px;font:700 10px var(--display);font-style:normal}
+.ticks li.done{color:var(--ink)}
+.ticks li.done i{background:var(--ok);border-color:var(--ok);color:#0b1825}
+.parts{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.part{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.part.done{border-color:rgba(98,211,150,.35)}
+.pt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pn{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#F48CC4}
+#panel .part h3{margin:0;font:600 16px var(--display);color:#fff;text-transform:none;letter-spacing:-.01em}
+#panel .part p{margin:4px 0;font-size:13.5px;color:#d6e0e7}
+#panel .part .btn{margin-top:2px}
+.totest{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:rgba(139,189,242,.08);border:1px solid rgba(139,189,242,.25)}
+#panel .totest h3{margin:0;color:#fff;text-transform:none;letter-spacing:0;font-size:14.5px}
+#panel .totest p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.wsteps{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.wsteps li{padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.wsteps li.now{border-color:rgba(224,85,159,.6);background:rgba(224,85,159,.08)}
+.wn{font:700 10.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#panel .wsteps p{margin:3px 0 0}
+.answerbox{padding:10px 12px;border-radius:12px;background:rgba(98,211,150,.09);border:1px solid rgba(98,211,150,.4)}
+.answerbox .evtag{color:var(--ok)}
+#panel .answerbox p{margin:3px 0 0}
+.clues{margin-top:10px;display:grid;gap:8px;justify-items:start}
+#panel .clue{margin:0;padding:8px 11px;border-radius:10px;background:rgba(242,182,90,.1);border:1px solid rgba(242,182,90,.4);font-size:13.5px;justify-self:stretch}
+.clue b{color:var(--amber);margin-right:6px;font-family:var(--display)}
+.howto{margin:8px 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+#panel .best{font-size:14px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#C93A86,#E0559F);transition:width .4s}
+.score{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.score .bar{flex:1;height:10px;margin:0}
+.score span{font:700 20px var(--display);color:#fff}
+.score.pass .bar i{background:linear-gradient(90deg,#3fae74,#62D396)}
+.missed{list-style:none;padding:0;margin:6px 0;display:grid;gap:8px}
+.missed li{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:rgba(242,145,138,.07);border:1px solid rgba(242,145,138,.3);font-size:14px}
+.study-link{font:600 13px var(--display);padding:4px 0}
+.review{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.review li{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.review li.no{border-color:rgba(242,145,138,.35)}
+.rq{display:flex;gap:8px}
+.rn{font:700 12px/1.45 var(--display);color:var(--muted);min-width:20px}
+#panel .rq p{margin:0;font-weight:700}
+#panel .ra{margin:4px 0 0 28px;font-size:13.5px}
+.mark{display:inline-block;width:16px;font-weight:700;color:var(--no)}
+.review li.ok .mark,.mark.ok{color:var(--ok)}
+#panel .rev{margin:6px 0 8px 28px;font-size:12.5px;color:var(--muted)}
+.review [data-show]{margin-left:28px}
+.review [data-show].on{border-color:var(--mag);border-style:solid;color:#fff}
+@media (prefers-reduced-motion:reduce){.bar i,html #modes a,html #panel.qmode .choices-q button{transition:none}}
 @media (max-width:899px){
   body{overflow:auto;--side:0px}
   #view{position:relative;right:auto;width:100%;display:flex;flex-direction:column}
@@ -84,6 +221,10 @@ body.no3d #fallback{display:block;padding:12px 16px}
   #title h1{font-size:17px}
   #title p{display:none}
   #hint{display:none}
+  #modes{width:100%}
+  html #modes a{flex:1;justify-content:center;min-height:40px}
+  #panel{padding:12px 13px 14px}
+  #panel h2{font-size:17.5px}
 }
 @media (max-width:560px){
   #tools button{min-height:34px;padding:5px 11px;font-size:12px}
@@ -93,7 +234,8 @@ body.no3d #fallback{display:block;padding:12px 16px}
   <div id="stage"><canvas id="c"></canvas><div id="labels"></div><div id="veil"><div>Building the airspace…<i><b></b></i></div></div>
   <div id="hint">Drag to turn · scroll or pinch to zoom · click a shell</div></div>
   <div id="top">
-    <div id="title" class="placard"><a class="back" href="../#/course/8">‹ Course</a> <span class="kick">Section 08 · Stage 1 preview</span><h1>Airspace and the rules of the air</h1><p>Pick a line on the chart, or a shell in 3D: the same piece lights up in both.</p></div>
+    <div id="title" class="placard"><a class="back" href="../#/course/8">‹ Course</a> <span class="kick">Section 08</span><h1>Airspace and the rules of the air</h1><p id="lede">Pick a line on the chart, or a shell in 3D: the same piece lights up in both.</p>
+      <nav id="modes" aria-label="Mode"><a href="#explore" data-mode="explore" aria-current="page">Explore</a><a href="#study" data-mode="study" aria-current="false">Study</a><a href="#test" data-mode="test" aria-current="false">Test</a></nav></div>
     <div id="tools">
       <div class="clock" role="group" aria-label="Time of day at Aviationary Field"><button type="button" id="t-day" aria-pressed="true">10 AM tower open</button><button type="button" id="t-night" aria-pressed="false">11 PM closed</button></div>
       <button type="button" id="tfr" aria-pressed="false">Show the TFR</button>
@@ -104,6 +246,7 @@ body.no3d #fallback{display:block;padding:12px 16px}
 </div>
 <aside id="side">
   <div id="fallback" class="card"><b>This browser can’t draw the 3D view.</b> The chart and the cards still work.</div>
+  <section id="panel" class="card qmode" hidden><div id="panel-body"></div><p id="panel-live" class="sr" aria-live="polite"></p></section>
   <section id="chartcard" class="card paper-wrap"><div class="head"><h2 id="chart-h">The sectional chart</h2><small>Fictional · not for navigation</small></div><div id="chart"></div></section>
   <section id="info" class="card" aria-live="polite"></section>
   <p id="note">Everything on this page is fictional and made for training. The 3D heights are stretched 8 times, or the airspace would be too flat to see; the Cessna is drawn far larger than it is. The rules on the cards come from the FAA’s Aeronautical Information Manual (chapter 3) and 14 CFR, opened and read; each card links its sources.</p>

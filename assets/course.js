@@ -31,7 +31,7 @@ window.AACourse = (() => {
     { id: 'performance', title: 'Weight, balance, and performance', about: 'Loading the airplane and reading takeoff and landing charts.', built: true },
     { id: 'weather', title: 'Weather and weather reports', about: 'How weather works, and how to read reports and forecasts.', built: true },
     { id: 'airports', title: 'Airports and radio communication', about: 'Signs, markings, traffic patterns, and what to say on the radio.', built: true },
-    { id: 'airspace', title: 'Airspace and aviation rules', about: 'Airspace classes, weather minimums, and the regulations pilots follow.' },
+    { id: 'airspace', title: 'Airspace and the rules of the air', about: 'Airspace classes, weather minimums, special use airspace, and the rules that come with them.', built: true },
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.' },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
     { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
@@ -58,7 +58,7 @@ window.AACourse = (() => {
   // the status line of a section, from its own saved progress (the same words in the outline and on the homepage cards)
   function statusOf(s) {
     const pr = s1Progress(), jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : isDev() ? 'Not built yet' : 'Later';
+    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : isDev() ? 'Not built yet' : 'Later';
   }
   const finished = (s) => s.built && (s.id === 'becoming' ? s1Progress().done : !!placeOf(s)?.done);
   function outlineHTML({ compact = false } = {}) {
@@ -83,6 +83,7 @@ window.AACourse = (() => {
       case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
       // Section 7 counts as finished once its Test has a score
       case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
+      case 'airspace': { const f = airspaceProgress(), d = airspaceDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRSPACE_PARTS, line: b != null ? `Best test ${b} of ${AIRSPACE_QS}` : of(d, AIRSPACE_PARTS, 'Study parts done') }; }
       case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Study, a guided flight and the question bank' }; }
       default: return null;
     }
@@ -821,6 +822,39 @@ window.AACourse = (() => {
       ${sectionNav('airports')}
     </div>`;
   }
+  // ---------- SECTION 8: Airspace and the rules of the air, a 3D airspace beside a sectional-style chart (airspace/) ----------
+  function airspaceProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-airspace-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
+  const AIRSPACE_PARTS = 5, AIRSPACE_QS = 30;   // airspace/ counts a Study part done once its "on your own" try is answered
+  const airspaceDone = (f) => Object.values(f.study || {}).filter((x) => x && x.own).length;
+  function airspaceStatus() { const f = airspaceProgress(), d = airspaceDone(f); return f.testBest != null ? `Best test ${f.testBest} of ${AIRSPACE_QS}` : d ? `${d} of ${AIRSPACE_PARTS} parts done` : 'Explore, study and test'; }
+  function renderAirspace($main) {
+    const f = airspaceProgress(), d = airspaceDone(f), best = f.testBest, mid = f.test && !f.test.done ? Object.keys(f.test.answers || {}).length : 0;
+    $main.innerHTML = `<div class="s2">
+      ${secTop('airspace')}
+      <section class="cockpit-card" aria-labelledby="as-h">
+        <div class="ck-body">
+          <h2 id="as-h">See the airspace you can’t see</h2>
+          <p>One fictional region in 3D: Class B, C and D shells stacked over its airports, Class E floors, Class G underneath, restricted and prohibited areas, a MOA and a wildfire TFR. Beside it is the same region on a sectional-style chart. Pick a line on the chart and its shell lights up in 3D, and the other way round. Then decide, scene by scene, whether the Cessna may fly on: go, ask first, or stay out.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="airspace/#study" id="study-airspace">Study</a><small>Five parts: the classes, VFR weather minimums, special use airspace and TFRs, speed limits, cruising altitudes and NOTAMs, and boundary decisions. Each has a worked example, a try with clues and one on your own.</small></div>
+            <div><a class="btn enter-btn" href="airspace/#test" id="test-airspace">Test</a><small>${mid ? `Carry on: ${mid} of ${AIRSPACE_QS} answered. ` : ''}${AIRSPACE_QS} questions on the topics most likely on the FAA knowledge test. Each one is a short scene; after you answer, the airspace that decides it lights up.</small></div>
+            <div><a class="btn enter-btn" href="airspace/#explore" id="explore-airspace">Explore</a><small>Turn the 3D airspace and the chart freely, switch the tower’s clock to night, and show the TFR.</small></div>
+          </div>
+          <p class="ck-count" id="as-status">${best != null ? `Your best Test: ${best} of ${AIRSPACE_QS}. ` : ''}${d ? `You have done ${d} of ${AIRSPACE_PARTS} Study parts. ` : ''}Progress is saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="as-src-h">
+        <h2 id="as-src-h">Where the facts come from</h2>
+        <ul>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Task E (National Airspace System) and Task D (cross-country planning), and the FAA’s published sample questions for the private pilot test.</li>
+          <li><b>Every rule</b> comes from 14 CFR (parts 61, 71, 73 and 91: 91.117, 91.129 to 91.137, 91.155 to 91.159, 91.215, 91.225) and the FAA <i>Aeronautical Information Manual</i>, chapters 3 and 5. Every question and Study step names its source and links to it.</li>
+          <li><b>The FAA does not publish its real test questions.</b> “Most likely” here means the topics the ACS names and the FAA sample questions ask about, written as new questions.</li>
+          <li><b>Everything else is made up for practice.</b> The region, its airports, airspace, hours and frequencies are fictional, and the chart only imitates a sectional. Heights in 3D are stretched 8 times so the shells can be seen. Never use this section to plan a real flight.</li>
+        </ul>
+      </section>
+      ${sectionNav('airspace')}
+    </div>`;
+  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
@@ -834,6 +868,7 @@ window.AACourse = (() => {
     if (sec.id === 'performance') { renderPerformance($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'airspace') { renderAirspace($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<div class="s2">${secTop(sec.id)}
         <section class="cockpit-card is-later" aria-labelledby="cl-h">

@@ -102,7 +102,7 @@ await page.goto(BASE + '#/'); await page.waitForTimeout(300);
 ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open').first())), 'home marks Section 1 complete');
 ok(/Your next section/.test(await text(page.locator('.start-card'))) && /Section 2 of 11/.test(await text(page.locator('.start-card'))) && /Start section 2/.test(await text(page.locator('.start-card'))), 'home now points to the next step: Section 2');
 ok(/Finished: Section 1/.test(await text(page.locator('.start-card'))), 'and says Section 1 is finished');
-await page.goto(BASE + '#/course/8'); await page.waitForTimeout(200);
+await page.goto(BASE + '#/course/9'); await page.waitForTimeout(200);
 ok(/coming later/.test(await text(page.locator('main'))), 'later sections say they are coming next');
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 

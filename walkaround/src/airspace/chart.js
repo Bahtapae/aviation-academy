@@ -6,23 +6,29 @@
 //   toTexture() draws the same chart without its words, for the 3D land: there --u is a length in NM and nothing is
 //   non-scaling, so every line keeps one width across the whole picture.
 // How each kind of airspace is drawn is set in SYM below, in one place, so it is easy to change after the FAA check.
-import { REGION, BOUNDS, STYLE, AIRSPACE, outline, ringInner, heightGrid, isWater, ridgeX, ridgeCrestFt, airport } from './geo.js';
+// The reader can move the chart (wheel or pinch to zoom, drag or two fingers to pan, double-click to zoom in, the
+// buttons); the lesson can draw on it (setRoute, setMark, setPlane). Symbol facts: section8/stage1/facts-chart-symbols.md.
+import { REGION, BOUNDS, STYLE, AIRSPACE, outline, ringInner, heightGrid, isWater, ridgeX, ridgeCrestFt, airport, elevFt } from './geo.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const L = REGION.land;
 const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BLUE = STYLE.B.chart, MAG = STYLE.C.chart, INK = '#1d2328', PAPER = '#fbf8ef';
+const BLUE = STYLE.B.chart, MAG = STYLE.C.chart, INK = '#1d2328', PAPER = '#fbf8ef', ROUTE = '#C93A86';
+const FONT = '"B612",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 
 // ---------------------------------------------------------------- how each kind is drawn (widths in px at --u = 1px)
-// line: solid | dashed | vignette | hatch | none. dash: [on, off] px. hatch: band (px, half shows inside) and ticks.
-// vignette: a band inside the boundary that fades inward, its width in NM (it is printed at a fixed size on the paper).
+// line: band | solid | dashed | vignette | hatch | none. dash: [on, off] px. hatch: band (px, half shows inside) and ticks.
+// band: the wide screened (see-through) line FAA charts use for Class B and C, centred on the boundary, with a thin
+//   core so the edge stays exact. width px, alpha 0..1.
+// vignette: a band inside the boundary that fades inward, its width in NM (it is printed at a fixed size on the paper),
+//   but never wider than maxPx on the screen, so it does not swamp a close view.
 export const SYM = {
-  B:     { color: BLUE, line: 'solid', width: 2.6 },
+  B:     { color: BLUE, line: 'band', width: 1.0, band: { width: 7.5, alpha: 0.4 } },
   VEIL:  { color: MAG, line: 'solid', width: 1.1 },
-  C:     { color: MAG, line: 'solid', width: 2.6 },
+  C:     { color: MAG, line: 'band', width: 1.0, band: { width: 7.5, alpha: 0.4 } },
   D:     { color: BLUE, line: 'dashed', width: 2.0, dash: [7, 4] },
   ESFC:  { color: MAG, line: 'dashed', width: 2.0, dash: [7, 4] },
-  E700:  { color: MAG, line: 'vignette', vignette: { width: 0.85, steps: 16, alpha: 0.044 } },
+  E700:  { color: MAG, line: 'vignette', vignette: { width: 0.85, steps: 16, alpha: 0.044, maxPx: 15 } },
   R:     { color: BLUE, line: 'hatch', width: 1.3, hatch: { band: 11, tick: 1.3, gap: 2.4 } },
   P:     { color: BLUE, line: 'hatch', width: 1.3, hatch: { band: 11, tick: 1.3, gap: 2.4 } },
   W:     { color: BLUE, line: 'hatch', width: 1.3, hatch: { band: 11, tick: 1.3, gap: 2.4 } },
@@ -32,16 +38,23 @@ export const SYM = {
 };
 // airports: towered blue, others magenta. Circle radius in px; runways longer than LONG_RWY are drawn as outlines.
 export const APT = { r: 6.4, LONG_RWY: 8069, fuelTicks: [0, 90, 180, 270], tickLen: 3.2, star: 4.4 };
-// the land: elevation tints (feet MSL, color) in the sectional manner, contour interval, hillshade strength
+// the land: elevation tints (feet MSL, color) in the sectional manner, contour interval, hillshade strength.
+// pxPerNm is the whole-region relief; a close view gets a sharper tile of its own (detail: samples, px cap, when).
 export const LAND = {
   tints: [[0, '#c4dbab'], [1000, '#d8e7bd'], [2000, '#ecebc6'], [3000, '#f2e0bb'], [5000, '#e9cca3'], [7000, '#dcb68a']],
   contour: 500, index: 1000, minContour: 2000, shade: 2.4, pxPerNm: 12,
   water: '#b4d5ee', shore: '#3f83c0', river: '#4b8fc8', road: '#4a4a4a', town: '#f6e27e', townEdge: '#7b6a22', contourInk: '#a07a4c',
+  detail: { samples: 60000, maxPx: 2048, over: 1.35 },
 };
+// obstacles are blue on current FAA charts (IAC 2, section 3.4.5, item 3)
+const OBST = '#1f5f9e';
+// how far the reader may zoom in: the narrowest view across, NM
+const MIN_W = 2.4;
 // level of detail: the fewest pixels per NM at which a kind of label shows
-const LOD = { as: 0, veil: 3, apt: 5, block: 13, city: 3, town: 11, range: 5, spot: 8, pass: 6, obst: 14, lake: 9, river: 15, shield: 9 };
+const LOD = { as: 0, veil: 3, apt: 5, block: 13, city: 3, town: 11, range: 5, spot: 8, pass: 6, obst: 14, lake: 9, river: 15, shield: 9, route: 0, own: 0 };
 const lscale = (ppn) => Math.min(1, Math.max(0.72, 0.6 + ppn * 0.045));   // words and symbols shrink a little on a far view
-const PRIO = { as: 100, veil: 90, block: 80, apt: 80, pass: 66, city: 70, spot: 60, range: 50, town: 45, lake: 40, obst: 38, shield: 30, river: 20 };
+const PRIO = { as: 100, route: 99, own: 98, veil: 90, block: 80, apt: 80, pass: 66, city: 70, spot: 60, range: 50, town: 45, lake: 40, obst: 38, shield: 30, river: 20 };
+const AIRLIKE = new Set(['as', 'veil', 'route', 'own']);   // labels that only have to keep clear of each other
 
 // ---------------------------------------------------------------- small helpers
 const el = (tag, attrs = {}, parent = null) => { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -58,7 +71,7 @@ let UID = 0;
 function css(pre) {
   const k = Object.entries(SYM).map(([kind, s]) => `.${pre} .k-${kind}{--c:${s.color}}`).join('');
   return `${k}
-.${pre}{--u:1px;font-family:"B612",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9e4d4}
+.${pre}{--u:1px;font-family:${FONT};background:#e9e4d4}
 .${pre}.pg .nss{vector-effect:non-scaling-stroke}
 .${pre} .ln{fill:none;stroke:var(--c);stroke-width:calc(var(--u)*var(--w,2));stroke-linejoin:round;transition:stroke-width .2s}
 .${pre} .ln.dash{stroke-dasharray:calc(var(--u)*var(--d1)) calc(var(--u)*var(--d2))}
@@ -66,6 +79,9 @@ function css(pre) {
 .${pre} .area{fill:var(--c);fill-opacity:0;stroke:none;fill-rule:evenodd;transition:fill-opacity .2s}
 .${pre} .hatch{fill:none;stroke:var(--c);stroke-width:calc(var(--u)*var(--hb));stroke-dasharray:calc(var(--u)*var(--ht)) calc(var(--u)*var(--hg))}
 .${pre} .vig{fill:none;stroke:var(--c);stroke-linejoin:round}
+.${pre} .band{fill:none;stroke:var(--c);stroke-opacity:var(--ba,.4);stroke-width:calc(var(--u)*var(--bw,7)*var(--ls,1));stroke-linejoin:round;transition:stroke-opacity .2s}
+.${pre} .inner{opacity:0;transition:opacity .2s}.${pre} .as-el.hl .inner,.${pre} .as-el.hv .inner{opacity:1}
+.${pre} .as-el.hl .band{stroke-opacity:.62}.${pre} .as-el.hv .band{stroke-opacity:.53}
 .${pre} .as-el{transition:opacity .25s}
 .${pre} .as-el.hv .halo{stroke-opacity:.14}.${pre} .as-el.hv .area{fill-opacity:.05}
 .${pre} .as-el.hl .halo{stroke-opacity:.24}.${pre} .as-el.hl .area{fill-opacity:.11}
@@ -85,37 +101,105 @@ function css(pre) {
 .${pre} .contour{fill:none;stroke:${LAND.contourInk};stroke-opacity:.42;stroke-width:calc(var(--u)*.6)}
 .${pre} .contour.ix{stroke-opacity:.55;stroke-width:calc(var(--u)*.95)}
 .${pre} .grat{fill:none;stroke:#5c7b93;stroke-opacity:.16;stroke-width:calc(var(--u)*.8)}
+.${pre} .grat .tk{stroke-opacity:.42;stroke-width:calc(var(--u)*4);stroke-dasharray:calc(var(--u)*1) calc(var(--pp,10px) - var(--u)*1)}
+.${pre} .grat .tk5{stroke-opacity:.5;stroke-width:calc(var(--u)*8);stroke-dasharray:calc(var(--u)*1.2) calc(var(--pp,10px)*5 - var(--u)*1.2)}
+.${pre}.notk .grat .tk,.${pre}.notk5 .grat .tk5{display:none}
+.${pre} .rt-case{fill:none;stroke:#fff;stroke-opacity:.92;stroke-width:calc(var(--u)*6.5);stroke-linejoin:round;stroke-linecap:round}
+.${pre} .rt-line{fill:none;stroke:${ROUTE};stroke-width:calc(var(--u)*3.2);stroke-linejoin:round;stroke-linecap:round}
+.${pre} .mark text{white-space:pre}
+.${pre}.moving .lbl{transition:none}
 .${pre} .neat{fill:none;stroke:#2a2f33;stroke-width:calc(var(--u)*1.2)}
 .${pre} .tfr .ln{stroke-width:calc(var(--u)*2.2)}.${pre} .tfr .area{fill-opacity:.1}.${pre} .tfr.hl .area{fill-opacity:.18}
+.${pre}-grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background-size:96px 96px;box-shadow:inset 0 0 0 1px rgba(29,35,40,.06),inset 0 0 30px rgba(96,74,30,.13)}
+.${pre}-ui button{pointer-events:auto;font:700 13px/1 ${FONT};color:#1d2328;background:rgba(251,248,239,.94);border:1px solid rgba(29,35,40,.28);border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.${pre}-ui button:hover{background:#fff}.${pre}-ui button:focus-visible{outline:2px solid #F2A900;outline-offset:1px}
+.${pre}-ui .as-zoom{position:absolute;right:10px;top:50px;display:flex;flex-direction:column;gap:5px}
+.${pre}-ui .as-zoom button{width:28px;height:28px;display:grid;place-items:center;padding:0}
+.${pre}-ui .as-zoom button[disabled]{opacity:.4;cursor:default;box-shadow:none}
+@media (pointer:coarse){.${pre}-ui .as-zoom{gap:6px}.${pre}-ui .as-zoom button{width:32px;height:32px}.${pre}-ui .as-keybtn{height:32px}}
+.${pre}-ui .as-keybtn{position:absolute;left:10px;top:9px;height:28px;padding:0 10px 0 7px;display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.07em}
+.${pre}-ui .as-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,22,34,.88);color:#fff;font:700 12px/1.35 ${FONT};padding:9px 14px;border-radius:10px;opacity:0;transition:opacity .3s;text-align:center;max-width:78%;pointer-events:none}
+.${pre}-ui .as-hint.on{opacity:1}
+.${pre}-ui .as-key{position:absolute;left:8px;top:8px;bottom:8px;width:min(340px,calc(100% - 16px));overflow:auto;background:rgba(251,248,239,.985);border:1px solid rgba(29,35,40,.25);border-radius:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);pointer-events:auto;color:#1d2328;font:400 11.5px/1.4 ${FONT};padding:0 0 10px;overscroll-behavior:contain;text-align:left}
+.${pre}-ui .as-key[hidden]{display:none}
+.${pre}-ui .as-key h2{position:sticky;top:0;z-index:1;margin:0;padding:11px 44px 9px 12px;font:700 11.5px ${FONT};letter-spacing:.09em;background:#f6f2e6;border-bottom:1px solid rgba(29,35,40,.14)}
+.${pre}-ui .as-key h2 small{display:block;margin-top:2px;font-weight:400;letter-spacing:0;color:#5c6a74;font-size:10.5px}
+.${pre}-ui .as-key .x{position:absolute;right:7px;top:7px;width:28px;height:28px;padding:0;font-size:16px}
+.${pre}-ui .as-key h3{margin:12px 12px 2px;font:700 9.5px ${FONT};letter-spacing:.12em;color:#5c6a74;text-transform:uppercase}
+.${pre}-ui .as-key .row{display:grid;grid-template-columns:54px 1fr;gap:9px;align-items:center;padding:4px 12px}
+.${pre}-ui .as-key svg{display:block;overflow:visible}
 `;
 }
 
 // ---------------------------------------------------------------- the relief: tints and hillshade on a canvas
+// the elevation tint (feet MSL) with a soft step at each band edge (about 30 ft), so the edges are clean but not jagged
+const TINTS = LAND.tints.map(([e, c]) => [e, hex(c)]);
+function tint(e, ss = 30) { const T = TINTS; let i = T.length - 1; while (i > 0 && e < T[i][0]) i--; const c = T[i][1];
+  const nx = T[i + 1]; if (nx && e > nx[0] - ss) { const t = (e - (nx[0] - ss)) / ss; return c.map((v, k) => v + (nx[1][k] - v) * t * 0.5); }
+  if (i > 0 && e < T[i][0] + ss) { const t = (T[i][0] + ss - e) / ss, p = T[i - 1][1]; return c.map((v, k) => v + (p[k] - v) * t * 0.5); }
+  return c; }
+// hillshade: light from the north-west; gx, gy are the slope east and north (feet per NM). 1 on flat ground.
+const LX = -0.55, LY = 0.55, LZ = 0.63, LN = Math.hypot(LX, LY, LZ), EX = LAND.shade / 6076;
+function shade(gx, gy) { gx *= EX; gy *= EX; const nl = Math.hypot(gx, gy, 1), sh = ((-gx * LX - gy * LY + LZ) / nl) / (LZ / LN) / LN;
+  return Math.max(0.62, Math.min(1.1, 1 + (sh - 1) * 0.9)); }
 function makeRelief() {
   const g = heightGrid(), [x0, y0, x1, y1] = BOUNDS, S = LAND.pxPerNm, W = Math.round((x1 - x0) * S), H = Math.round((y1 - y0) * S);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
-  const T = LAND.tints.map(([e, c]) => [e, hex(c)]);
-  const tint = (e) => { let i = T.length - 1; while (i > 0 && e < T[i][0]) i--; const c = T[i][1];
-    // a soft step at each band edge (about 30 ft), so the edges are clean but not jagged
-    const nx = T[i + 1]; if (nx && e > nx[0] - 30) { const t = (e - (nx[0] - 30)) / 30; return c.map((v, k) => v + (nx[1][k] - v) * t * 0.5); }
-    if (i > 0 && e < T[i][0] + 30) { const t = (T[i][0] + 30 - e) / 30, p = T[i - 1][1]; return c.map((v, k) => v + (p[k] - v) * t * 0.5); }
-    return c; };
-  const lx = -0.55, ly = 0.55, lz = 0.63, ln = Math.hypot(lx, ly, lz), dd = 0.18, ex = LAND.shade / 6076;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data, wc = hex(LAND.water), dd = 0.18;
   for (let j = 0; j < H; j++) {
     const y = y1 - (j + 0.5) / S;
     for (let i = 0; i < W; i++) {
       const x = x0 + (i + 0.5) / S, o = (j * W + i) * 4;
-      if (isWater(x, y)) { const c = hex(LAND.water); d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; continue; }
-      const e = g.sample(x, y), gx = (g.sample(x + dd, y) - g.sample(x - dd, y)) / (2 * dd) * ex, gy = (g.sample(x, y + dd) - g.sample(x, y - dd)) / (2 * dd) * ex;
-      const nl = Math.hypot(gx, gy, 1), sh = ((-gx * lx - gy * ly + lz) / nl) / (lz / ln) / ln;
-      const k = Math.max(0.62, Math.min(1.1, 1 + (sh - 1) * 0.9)), c = tint(e);
+      if (isWater(x, y)) { d[o] = wc[0]; d[o + 1] = wc[1]; d[o + 2] = wc[2]; d[o + 3] = 255; continue; }
+      const k = shade((g.sample(x + dd, y) - g.sample(x - dd, y)) / (2 * dd), (g.sample(x, y + dd) - g.sample(x, y - dd)) / (2 * dd)), c = tint(g.sample(x, y));
       d[o] = Math.min(255, c[0] * k); d[o + 1] = Math.min(255, c[1] * k); d[o + 2] = Math.min(255, c[2] * k); d[o + 3] = 255;
     }
   }
   ctx.putImageData(img, 0, 0);
   return cv;
 }
+// A sharper relief for a close view: [x0, y0, x1, y1] NM at res px per NM. The tints come from the same grid as the
+// contour lines (so each band edge sits on its line), the hillshade from the land itself on a finer grid (so ridges and
+// gullies show). Works in slices between frames; alive() false stops it. Resolves to a canvas, or null if stopped.
+async function reliefTile([x0, y0, x1, y1], res, alive) {
+  const g = heightGrid(), W = Math.max(1, Math.round((x1 - x0) * res)), H = Math.max(1, Math.round((y1 - y0) * res));
+  const s = Math.min(0.125, Math.max(1.6 / res, Math.sqrt((x1 - x0) * (y1 - y0) / LAND.detail.samples)));
+  const gx0 = x0 - s, gy0 = y0 - s, nx = Math.ceil((x1 - x0) / s) + 3, ny = Math.ceil((y1 - y0) / s) + 3, h = new Float32Array(nx * ny);
+  let t0 = performance.now();
+  const pause = async () => { if (performance.now() - t0 < 9) return true; await new Promise((r) => setTimeout(r, 0)); t0 = performance.now(); return alive(); };
+  for (let j = 0; j < ny; j++) { for (let i = 0; i < nx; i++) h[j * nx + i] = elevFt(gx0 + i * s, gy0 + j * s); if (!(await pause())) return null; }
+  // the hillshade at each grid point, from its neighbours, then softened a little (so the grid never shows)
+  const k0 = new Float32Array(nx * ny).fill(1), k = new Float32Array(nx * ny).fill(1);
+  for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const o = j * nx + i; k0[o] = shade((h[o + 1] - h[o - 1]) / (2 * s), (h[o + nx] - h[o - nx]) / (2 * s)); }
+  for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const o = j * nx + i;
+    k[o] = (4 * k0[o] + 2 * (k0[o - 1] + k0[o + 1] + k0[o - nx] + k0[o + nx]) + k0[o - nx - 1] + k0[o - nx + 1] + k0[o + nx - 1] + k0[o + nx + 1]) / 16; }
+  // smooth (Catmull-Rom) weights between grid points: the x ones are the same on every row, so they are made once
+  const cr = (t) => [((-t + 2) * t - 1) * t / 2, ((3 * t - 5) * t * t + 2) / 2, ((-3 * t + 4) * t + 1) * t / 2, (t - 1) * t * t / 2];
+  const IX = new Int32Array(W), WX = new Float32Array(W * 4);
+  for (let i = 0; i < W; i++) { const fx = (x0 + (i + 0.5) / res - gx0) / s, ii = Math.min(nx - 3, Math.max(1, Math.floor(fx))), w = cr(Math.min(1, Math.max(0, fx - ii))); IX[i] = ii - 1; WX.set(w, i * 4); }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data, wc = hex(LAND.water);
+  for (let j = 0; j < H; j++) {
+    const y = y1 - (j + 0.5) / res, fy = (y - gy0) / s, jj = Math.min(ny - 3, Math.max(1, Math.floor(fy))), wy = cr(Math.min(1, Math.max(0, fy - jj))), r0 = (jj - 1) * nx;
+    for (let i = 0; i < W; i++) {
+      const x = x0 + (i + 0.5) / res, o = (j * W + i) * 4;
+      if (isWater(x, y)) { d[o] = wc[0]; d[o + 1] = wc[1]; d[o + 2] = wc[2]; d[o + 3] = 255; continue; }
+      let kk = 0; const q = r0 + IX[i], w4 = i * 4;
+      for (let b = 0; b < 4; b++) { const qb = q + b * nx; kk += wy[b] * (WX[w4] * k[qb] + WX[w4 + 1] * k[qb + 1] + WX[w4 + 2] * k[qb + 2] + WX[w4 + 3] * k[qb + 3]); }
+      const c = tint(g.sample(x, y), 12);
+      d[o] = Math.min(255, c[0] * kk); d[o + 1] = Math.min(255, c[1] * kk); d[o + 2] = Math.min(255, c[2] * kk); d[o + 3] = 255;
+    }
+    if (!(await pause())) return null;
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv;
+}
+// a faint paper grain, made once
+let GRAIN = null;
+function grain() {
+  if (GRAIN) return GRAIN; const n = 192, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), r = rng(7);
+  for (let i = 0; i < n * n; i++) { const v = 255 - Math.floor(Math.pow(r(), 3) * 30) - (r() < 0.012 ? 18 : 0); im.data[i * 4] = v; im.data[i * 4 + 1] = v - 2; im.data[i * 4 + 2] = v - 6; im.data[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0); return (GRAIN = c.toDataURL('image/png')); }
 
 // ---------------------------------------------------------------- contours: marching squares on the height grid
 function contours() {
@@ -168,17 +252,19 @@ function summit(pts, within) { const g = heightGrid(); let best = -1, at = null;
 // ================================================================= the chart
 export function createChart(host, opts = {}) {
   const pre = 'asc' + (++UID), [bx0, by0, bx1, by1] = BOUNDS;
-  const listeners = { pick: [], hover: [] }, emit = (ev, v) => listeners[ev].forEach((cb) => cb(v));
+  const listeners = { pick: [], hover: [], view: [] }, emit = (ev, v) => (listeners[ev] || []).forEach((cb) => cb(v));
+  const ZOOM = opts.zoom !== false;                    // the reader may move and zoom the chart
   host.classList.add('as-chart-host');
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   const svg = el('svg', { class: `${pre} pg as-chart`, xmlns: NS, role: 'group', 'aria-label': 'Sectional-style chart of the fictional region (not for navigation)', preserveAspectRatio: 'xMidYMid meet' });
-  svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none';
+  svg.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:${ZOOM ? 'pan-x pan-y' : 'manipulation'};-webkit-tap-highlight-color:transparent;user-select:none`;
   host.appendChild(svg);
   el('style', {}, svg).textContent = css(pre);
   const defs = el('defs', {}, svg);
   { const cp = el('clipPath', { id: `${pre}-region`, clipPathUnits: 'userSpaceOnUse' }, defs); el('rect', { x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0 }, cp); }
   const clip = `url(#${pre}-region)`;
-  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LP = el('g', { class: 'airports' }, svg), LT = el('g', { class: 'labels' }, svg), LH = el('g', { class: 'hits' }, svg), LO = el('g', { class: 'own' }, svg);
+  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LR = el('g', { class: 'route' }, svg), LP = el('g', { class: 'airports' }, svg),
+    LT = el('g', { class: 'labels' }, svg), LH = el('g', { class: 'hits' }, svg), LO = el('g', { class: 'own' }, svg), LM = el('g', { class: 'marks' }, svg);
   const scaled = [];                                   // { g, x, y, rot } groups kept at a steady size on screen
   const labels = [];                                   // { g, x, y, kind, ids, box }
   const sym = (parent, x, y, rot = 0, cls = 'sym') => { const g = el('g', { class: cls }, parent); const s = { g, x, y, rot }; scaled.push(s); return s; };
@@ -189,7 +275,11 @@ export function createChart(host, opts = {}) {
   el('rect', { class: 'paper', x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0, fill: '#e4ddc6' }, L0);
   const rimg = el('image', { class: 'relief', x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0, preserveAspectRatio: 'none' }, L0);
   rimg.setAttribute('href', relief.toDataURL('image/jpeg', 0.9));
-  { const g = el('g', { class: 'grat' }, L0); for (let x = Math.ceil(bx0 / 10) * 10; x <= bx1; x += 10) el('path', { class: 'nss', d: `M${x},${-by0}V${-by1}` }, g); for (let y = Math.ceil(by0 / 10) * 10; y <= by1; y += 10) el('path', { class: 'nss', d: `M${bx0},${-y}H${bx1}` }, g); }
+  const timg = el('image', { class: 'relief tile', preserveAspectRatio: 'none' }, L0); timg.style.display = 'none'; timg.style.transition = 'opacity .35s';
+  // the graticule, every 10 NM, with a tick every NM and a longer one every 5 (like the minute ticks on a sectional)
+  { const g = el('g', { class: 'grat' }, L0), d = [];
+    for (let x = Math.ceil(bx0 / 10) * 10; x <= bx1; x += 10) d.push(`M${x},${-by0}V${-by1}`); for (let y = Math.ceil(by0 / 10) * 10; y <= by1; y += 10) d.push(`M${bx0},${-y}H${bx1}`);
+    for (const q of d) { el('path', { class: 'nss', d: q }, g); el('path', { class: 'nss tk', d: q }, g); el('path', { class: 'nss tk tk5', d: q }, g); } }
   const CT = contours();
   { const g = el('g', { class: 'contours' }, L0); for (const c of CT) el('path', { class: 'contour nss' + (c.lev % LAND.index === 0 ? ' ix' : ''), d: pathD(c.pts, c.closed) }, g); }
   // water: the rivers (thin, a little wider downstream) and the lake with its shoreline
@@ -213,10 +303,16 @@ export function createChart(host, opts = {}) {
     g.style.setProperty('--w', s.width || 2);
     el('path', { class: 'area', d: dRing }, g);
     el('path', { class: 'halo nss', d: dOuter }, g);
-    if (s.line === 'vignette') {
+    if (s.line === 'band') {
+      // B and C: a wide see-through band on the line, a thin core in its middle; an inner edge shows only when picked
+      // (it is the outer edge of the piece inside, so drawing it twice would darken it)
+      g.style.setProperty('--bw', s.band.width); g.style.setProperty('--ba', s.band.alpha);
+      el('path', { class: 'band nss', d: dOuter }, g); el('path', { class: 'ln nss', d: dOuter }, g);
+      if (inner) { const ig = el('g', { class: 'inner' }, g); el('path', { class: 'band nss', d: pathD(inner) }, ig); el('path', { class: 'ln nss', d: pathD(inner) }, ig); }
+    } else if (s.line === 'vignette') {
       const cp = el('clipPath', { id: `${pre}-cp-${a.id}`, clipPathUnits: 'userSpaceOnUse' }, defs); el('path', { d: dOuter }, cp);
       const v = el('g', { 'clip-path': `url(#${pre}-cp-${a.id})` }, g), V = s.vignette;
-      for (let i = 1; i <= V.steps; i++) el('path', { class: 'vig', d: dOuter, 'stroke-width': f(2 * V.width * i / V.steps), 'stroke-opacity': V.alpha }, v);
+      for (let i = 1; i <= V.steps; i++) el('path', { class: 'vig', d: dOuter, style: `stroke-width:calc(var(--vk,1)*${f(2 * V.width * i / V.steps)}px)`, 'stroke-opacity': V.alpha }, v);
       el('path', { class: 'ln nss', d: dOuter, style: '--w:.9;stroke-opacity:.55' }, g);
     } else if (s.line === 'hatch') {
       const cp = el('clipPath', { id: `${pre}-cp-${a.id}`, clipPathUnits: 'userSpaceOnUse' }, defs); el('path', { d: dOuter }, cp);
@@ -239,6 +335,7 @@ export function createChart(host, opts = {}) {
     if (ids) { s.g.setAttribute('data-id', ids[0]); const k = byKind(ids[0]); if (k) s.g.classList.add('k-' + k); }
     build(s.g); labels.push(s); return s; };
   const byKind = (id) => els.get(id)?.a.kind;
+  const label_ = (...a) => label(...a);
   const T = (g, x, y, txt, a = {}) => { const t = el('text', { x, y, 'font-size': a.size || 11, fill: a.fill || INK, 'font-weight': a.weight || 400, 'text-anchor': a.anchor || 'middle', 'font-style': a.italic ? 'italic' : null, 'letter-spacing': a.ls || null }, g); t.textContent = txt; return t; };
   // airspace altitudes: ceiling over floor, in hundreds of feet MSL (Class B and C); the Class D ceiling in a dashed box
   const hund = (lim) => (lim.ref === 'SFC' ? 'SFC' : String(Math.round(lim.ft / 100)));
@@ -273,8 +370,9 @@ export function createChart(host, opts = {}) {
       aptRects.push({ x: ap.x, y: ap.y, w: 2.0, h: 2.0, nm: true, id: ap.id });
     } else {
       if (ap.fuel && !turf) for (const t of APT.fuelTicks) { const b = t * Math.PI / 180, r0 = APT.r - 0.4, r1 = APT.r + APT.tickLen; el('path', { d: `M${f(Math.sin(b) * r0)},${f(-Math.cos(b) * r0)}L${f(Math.sin(b) * r1)},${f(-Math.cos(b) * r1)}`, stroke: c, 'stroke-width': 2.2 }, g); }
-      if (turf) el('circle', { r: APT.r - 0.6, fill: '#fff', 'fill-opacity': 0.6, stroke: c, 'stroke-width': 1.7 }, g);
+      if (turf) { el('circle', { r: APT.r + 0.6, fill: 'none', stroke: PAPER, 'stroke-width': 1.6, 'stroke-opacity': 0.85 }, g); el('circle', { r: APT.r - 0.6, fill: '#fff', 'fill-opacity': 0.7, stroke: c, 'stroke-width': 1.7 }, g); }
       else {
+        el('circle', { r: APT.r + 0.9, fill: PAPER, 'fill-opacity': 0.85 }, g);
         el('circle', { r: APT.r, fill: c }, g);
         const maxLen = Math.max(...ap.runways.map((r) => r.len));
         for (const r of ap.runways) { const b = r.hdg * Math.PI / 180, h = (APT.r - 1.6) * (0.55 + 0.45 * r.len / maxLen), ox = (r.cx || 0) * 3.2, oy = -(r.cy || 0) * 3.2;
@@ -320,8 +418,8 @@ export function createChart(host, opts = {}) {
     label('pass', rx, ry, (g) => { el('path', { d: 'M-6,-6Q0,-1.5 6,-6M-6,6Q0,1.5 6,6', fill: 'none', stroke: INK, 'stroke-width': 1.6 }, g);
       T(g, 9, -1, R.passName.toUpperCase(), { size: 9.5, anchor: 'start', weight: 700, ls: '.4px' }); T(g, 9, 10, String(R.pass), { size: 9.5, anchor: 'start', weight: 700 }); });
     const mid = (R.y0 + R.y1) / 2 - 3.2; label('range', ridgeX(mid) - 2.1, mid, (g) => T(g, 0, 0, R.name.toUpperCase(), { size: 10.5, fill: '#6b4a2a', italic: 1, ls: '3px' }), { rot: -90 }); }
-  for (const o of L.obstacles) label('obst', o.x, o.y, (g) => { el('path', { d: 'M-3.4,4L0,-7L3.4,4', fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g); el('circle', { cy: 4, r: 1.3, fill: INK }, g);
-    T(g, 5, -4, String(o.msl), { size: 9.5, anchor: 'start', weight: 700 }); T(g, 5, 7, `(${o.agl})`, { size: 9, anchor: 'start' }); });
+  for (const o of L.obstacles) label('obst', o.x, o.y, (g) => { el('path', { d: 'M-3.6,4L0,-7.5L3.6,4', fill: 'none', stroke: OBST, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g); el('circle', { cy: 4, r: 1.4, fill: OBST }, g);
+    T(g, 5.5, -4, String(o.msl), { size: 9.5, anchor: 'start', weight: 700, fill: OBST }); T(g, 5.5, 7, `(${o.agl})`, { size: 9, anchor: 'start', fill: OBST }); });
   { const lk = L.lake; label('lake', lk.x, lk.y, (g) => T(g, 0, 3, lk.name, { size: 9.5, fill: '#245f93', italic: 1 })); }
   for (const r of L.rivers) { const i = Math.floor(r.pts.length * 0.55), a = r.pts[i - 1], b = r.pts[i]; let ang = -Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
     label('river', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (g) => T(g, 0, -4, r.name, { size: 9, fill: '#245f93', italic: 1 }), { rot: ang }); }
@@ -331,65 +429,136 @@ export function createChart(host, opts = {}) {
 
   // ---- own ship
   const plane = sym(LO, 0, 0, 0, 'sym own'); plane.g.style.display = 'none';
-  el('path', { d: 'M0,-11 C1.5,-11 1.8,-8 1.8,-5 L1.8,-2 L11,1.5 L11,4 L1.8,2.6 L1.4,7.5 L4.6,9.6 L4.6,11.4 L0,10.3 L-4.6,11.4 L-4.6,9.6 L-1.4,7.5 L-1.8,2.6 L-11,4 L-11,1.5 L-1.8,-2 L-1.8,-5 C-1.8,-8 -1.5,-11 0,-11Z', fill: INK, stroke: '#fff', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, plane.g);
+  el('circle', { r: 19, fill: '#fff', 'fill-opacity': 0.42, stroke: INK, 'stroke-opacity': 0.55, 'stroke-width': 1.2 }, plane.g);
+  el('path', { d: 'M0,-11 C1.5,-11 1.8,-8 1.8,-5 L1.8,-2 L11,1.5 L11,4 L1.8,2.6 L1.4,7.5 L4.6,9.6 L4.6,11.4 L0,10.3 L-4.6,11.4 L-4.6,9.6 L-1.4,7.5 L-1.8,2.6 L-11,4 L-11,1.5 L-1.8,-2 L-1.8,-5 C-1.8,-8 -1.5,-11 0,-11Z', transform: 'scale(1.32)', fill: INK, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, plane.g);
+  // its altitude, upright beside it (placed by declutter, clear of the airspace words)
+  const ptag = label('own', 0, 0, (g) => { el('rect', { class: 'pill-own', x: 0, y: -10, width: 60, height: 19, rx: 9.5, fill: '#fff', stroke: INK, 'stroke-width': 1.2 }, g); const t = T(g, 30, 4, '', { size: 10.5, weight: 700 }); t.style.stroke = 'none'; g.__t = t; });
+  ptag.hidden = true; ptag.g.classList.add('gone');
+  const R0 = 24;   // px from the plane's centre to its tag: right, left, below, above (beside its track first)
+  const PT = { r: { fx: (b) => [R0, -b.y - b.h / 2] }, l: { fx: (b) => [-b.w - R0, -b.y - b.h / 2] }, b: { fx: (b) => [-b.w / 2, -b.y + R0 - 2] }, t: { fx: (b) => [-b.w / 2, -b.y - b.h - R0 + 2] } };
+  ptag.cands = [PT.r, PT.l, PT.b, PT.t];
 
-  // ---- the frame round the chart: scale bar, north arrow, the fictional note (HTML, steady in the corners)
-  const over = document.createElement('div'); over.className = 'as-chart-over';
-  over.style.cssText = 'position:absolute;inset:0;pointer-events:none;font:700 10px/1.2 "B612",system-ui,sans-serif;color:#1d2328';
+  // ---- the frame round the chart: paper grain, scale bar, north arrow, the fictional note, the zoom buttons and the
+  //      key (HTML, steady in the corners)
+  const grainEl = document.createElement('div'); grainEl.className = `${pre}-grain`; grainEl.style.backgroundImage = `url(${grain()})`; host.appendChild(grainEl);
+  const over = document.createElement('div'); over.className = `as-chart-over ${pre}-ui`;
+  over.style.cssText = `position:absolute;inset:0;pointer-events:none;font:700 10px/1.2 ${FONT};color:#1d2328`;
   over.innerHTML = `<div class="as-scale" style="position:absolute;left:10px;bottom:9px;padding:4px 7px 5px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px"><div class="as-sbar" style="height:5px;border:1.4px solid #1d2328;border-top:0;width:60px"></div><div class="as-stxt" style="margin-top:2px">10 NM</div></div>
 <div class="as-north" style="position:absolute;right:10px;top:9px;width:26px;height:34px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px;display:grid;place-items:center"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1L12.5 15H1.5Z" fill="#1d2328"/><text x="7" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2328" font-family="B612,system-ui,sans-serif">N</text></svg></div>
-<div class="as-fict" style="position:absolute;right:10px;bottom:9px;padding:3px 7px;background:rgba(251,248,239,.9);border:1px solid rgba(179,37,122,.45);border-radius:5px;color:#8c1d5f;letter-spacing:.5px;font-size:9.5px">FICTIONAL · NOT FOR NAVIGATION</div>`;
+<div class="as-fict" style="position:absolute;right:10px;bottom:9px;padding:3px 7px;background:rgba(251,248,239,.9);border:1px solid rgba(179,37,122,.45);border-radius:5px;color:#8c1d5f;letter-spacing:.5px;font-size:9.5px">FICTIONAL · NOT FOR NAVIGATION</div>
+<button type="button" class="as-keybtn" aria-expanded="false" aria-label="Chart key: what the symbols mean"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 2h3M1 6h3M1 10h3" stroke="#2468B0" stroke-width="2"/><path d="M6.5 2h8.5M6.5 6h8.5M6.5 10h8.5" stroke="#1d2328" stroke-width="1.3"/></svg>KEY</button>
+${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (scroll, pinch or double-click)"><svg width="12" height="12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg width="12" height="12" aria-hidden="true"><path d="M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="home" aria-label="Back to the lesson's view" title="Back to the lesson's view" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.6A4.6 4.6 0 1 0 4 3.6" fill="none" stroke="#1d2328" stroke-width="1.6"/><path d="M1.6 1.4L4.4 3.8L1.4 5.6Z" fill="#1d2328"/></svg></button></div><div class="as-hint" aria-hidden="true">Use two fingers to move or zoom the chart</div>` : ''}
+<div class="as-key" role="dialog" aria-label="Chart key" hidden></div>`;
   host.appendChild(over);
+  const keyBtn = over.querySelector('.as-keybtn'), keyBox = over.querySelector('.as-key'), hintEl = over.querySelector('.as-hint'), homeBtn = over.querySelector('[data-z=home]');
   const sbar = over.querySelector('.as-sbar'), stxt = over.querySelector('.as-stxt');
-  const small = () => { const w = host.clientWidth; over.style.fontSize = w < 460 ? '8.5px' : '10px'; over.querySelector('.as-fict').style.fontSize = w < 460 ? '8px' : '9.5px'; over.querySelector('.as-fict').textContent = w < 380 ? 'FICTIONAL · NOT FOR NAV' : 'FICTIONAL · NOT FOR NAVIGATION'; };
+  const small = () => { const w = host.clientWidth; over.style.fontSize = w < 460 ? '8.5px' : '10px'; if (hintEl) hintEl.textContent = matchMedia('(pointer: coarse)').matches ? 'Use two fingers to move or zoom the chart' : 'Scroll to zoom, drag to move'; over.querySelector('.as-fict').style.fontSize = w < 460 ? '8px' : '9.5px'; over.querySelector('.as-fict').textContent = w < 380 ? 'FICTIONAL · NOT FOR NAV' : 'FICTIONAL · NOT FOR NAVIGATION'; };
 
   // ---------------------------------------------------------------- view
-  let vb = { x: bx0, y: -by1, w: bx1 - bx0, h: by1 - by0 }, want = [bx0, by0, bx1, by1], anim = 0, ppn = 1;
+  // want: the area the lesson asked for (NM bounds) and its padding; home: the last view the lesson set (the reset)
+  let vb = { x: bx0, y: -by1, w: bx1 - bx0, h: by1 - by0 }, want = [bx0, by0, bx1, by1], wantPad = 0.03, home = want.slice(), anim = 0, ppn = 1, moved = false;
   const size = () => { const r = svg.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
-  function fit(v) {
-    const [W, H] = size(), A = W / H; let [x0, y0, x1, y1] = v; const pad = 0.03 * Math.max(x1 - x0, y1 - y0);
-    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad; let w = x1 - x0, h = y1 - y0; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    if (w / h < A) w = h * A; else h = w / A;
-    let nx0 = cx - w / 2, ny0 = cy - h / 2;
-    const RW = bx1 - bx0, RH = by1 - by0;
-    nx0 = w >= RW ? bx0 - (w - RW) / 2 : Math.min(Math.max(nx0, bx0), bx1 - w);
-    ny0 = h >= RH ? by0 - (h - RH) / 2 : Math.min(Math.max(ny0, by0), by1 - h);
-    return { x: nx0, y: -(ny0 + h), w, h };
+  // keep a view of width w round (cx, cy) inside the region and between the closest and the farthest zoom
+  function clampV(cx, cy, w) {
+    const [W, H] = size(), A = W / H, RW = bx1 - bx0, RH = by1 - by0, far = Math.max(RW, RH * A) * 1.06;
+    w = Math.min(Math.max(w, MIN_W), far); const h = w / A;
+    const x = w >= RW ? bx0 - (w - RW) / 2 : Math.min(Math.max(cx - w / 2, bx0), bx1 - w);
+    const y = h >= RH ? -by1 - (h - RH) / 2 : Math.min(Math.max(cy - h / 2, -by1), -by0 - h);
+    return { x, y, w, h };
   }
+  function fit(v, padK = 0.03) {
+    const [W, H] = size(), A = W / H; let [x0, y0, x1, y1] = v; const pad = padK * Math.max(x1 - x0, y1 - y0);
+    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad; let w = x1 - x0, h = y1 - y0;
+    if (w / h < A) w = h * A;
+    return clampV((x0 + x1) / 2, -(y0 + y1) / 2, w);
+  }
+  const bounds = (v = vb) => [v.x, -(v.y + v.h), v.x + v.w, -v.y];
   function apply(v) {
     vb = v; svg.setAttribute('viewBox', `${f(v.x)} ${f(v.y)} ${f(v.w)} ${f(v.h)}`);
-    const [W] = size(); ppn = W / v.w; const k = lscale(ppn) / ppn;
+    const [W] = size(); ppn = W / v.w; const ls = lscale(ppn), k = ls / ppn;
     for (const s of scaled) { const c = s.cur || s; s.g.setAttribute('transform', `translate(${f(c.x)},${f(-c.y)})${s.rot ? ` rotate(${f(s.rot)})` : ''} scale(${k.toPrecision(4)})${c.dx || c.dy ? ` translate(${f(c.dx || 0)},${f(c.dy || 0)})` : ''}`); }
-    // the scale bar: 5, 10 or 20 NM, whichever is about 50 to 110 px
-    const nm = [2, 5, 10, 20, 40].find((n) => n * ppn >= 46) || 40; sbar.style.width = Math.round(nm * ppn) + 'px'; stxt.textContent = nm + ' NM';
+    // sizes that follow the zoom: the B/C band, the 700 ft vignette (capped on the screen), the NM ticks
+    const V = SYM.E700.vignette;
+    svg.style.setProperty('--ls', ls.toFixed(3)); svg.style.setProperty('--vk', Math.min(1, V.maxPx / (V.width * ppn)).toFixed(3)); svg.style.setProperty('--pp', ppn.toFixed(3) + 'px');
+    svg.classList.toggle('notk', ppn < 9); svg.classList.toggle('notk5', ppn < 1.6);
+    // the scale bar: 2, 5, 10, 20 or 40 NM, whichever is about 50 to 110 px
+    const nm = [1, 2, 5, 10, 20, 40].find((n) => n * ppn >= 46) || 40; sbar.style.width = Math.round(nm * ppn) + 'px'; stxt.textContent = nm + ' NM';
+  }
+  // move to a view: animated in log space (so a big change of scale feels even), or at once
+  function animateTo(to, animate, done) {
+    cancelAnimationFrame(anim);
+    if (!animate || RM || !host.isConnected) { apply(to); settle(); if (done) done(); return; }
+    const from = { ...vb }, t0 = performance.now(), T = 700;
+    const lw0 = Math.log(from.w), lw1 = Math.log(to.w), c0 = [from.x + from.w / 2, from.y + from.h / 2], c1 = [to.x + to.w / 2, to.y + to.h / 2], ar = to.h / to.w;
+    svg.classList.add('moving');
+    const step = (now) => { const t = Math.min(1, (now - t0) / T), e = ease(t), w = Math.exp(lw0 + (lw1 - lw0) * e), h = t < 1 ? w * (from.h / from.w + (ar - from.h / from.w) * e) : to.h;
+      const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
+      apply(t < 1 ? { x: cx - w / 2, y: cy - h / 2, w, h } : to);
+      if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; svg.classList.remove('moving'); settle(); if (done) done(); } };
+    anim = requestAnimationFrame(step);
   }
   function setView(v, { animate = true } = {}) {
     if (typeof v === 'string') v = (REGION.pieces.find((p) => p.id === v) || {}).view || BOUNDS;
-    want = v.slice(); const to = fit(want), from = { ...vb }; cancelAnimationFrame(anim);
-    declutter(to);
-    if (!animate || RM || !host.isConnected) { apply(to); return; }
-    const t0 = performance.now(), T = 700;
-    // zoom in log space so a big change of scale feels even
-    const lw0 = Math.log(from.w), lw1 = Math.log(to.w), c0 = [from.x + from.w / 2, from.y + from.h / 2], c1 = [to.x + to.w / 2, to.y + to.h / 2], ar = to.h / to.w;
-    const step = (now) => { const t = Math.min(1, (now - t0) / T), e = ease(t), w = Math.exp(lw0 + (lw1 - lw0) * e), h = t < 1 ? w * (from.h / from.w + (ar - from.h / from.w) * e) : to.h;
-      // keep the centre moving in screen terms: weight it by the scale so the target does not swing out of view
-      const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
-      apply(t < 1 ? { x: cx - w / 2, y: cy - h / 2, w, h } : to); if (t < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
+    want = v.slice(); wantPad = 0.03; home = want.slice(); moved = false; if (homeBtn) homeBtn.disabled = true;
+    const to = fit(want); declutter(to); animateTo(to, animate);
+  }
+  // after any move: the words, a sharper relief for a close view
+  function settle() { if (!measured) measure(); declutter(vb); apply(vb); wantTile(); }
+
+  // ---- the reader moves the chart
+  let settleT = 0, lastDecl = 0;
+  function readerMove(v, { animate = false } = {}) {
+    if (!ZOOM) return;
+    moved = true; if (homeBtn) homeBtn.disabled = false; closeKey();
+    if (animate) { animateTo(v, true, () => readerDone()); return; }
+    cancelAnimationFrame(anim); anim = 0; apply(v);
+    const now = performance.now(); if (now - lastDecl > 160) { lastDecl = now; declutter(vb); apply(vb); }
+    clearTimeout(settleT); settleT = setTimeout(readerDone, 160);
+  }
+  function readerDone() { clearTimeout(settleT); want = bounds(); wantPad = 0; svg.classList.remove('moving'); settle(); emit('view', { bounds: bounds(), ppn, by: 'reader' }); }
+  // zoom by k about a point on the screen (px from the chart's top left)
+  function zoomAt(px, py, k, animate = false) {
+    const [W, H] = size(), ux = vb.x + px / W * vb.w, uy = vb.y + py / H * vb.h, w = vb.w / k;
+    const t = clampV(ux - (px / W - 0.5) * w, uy - (py / H - 0.5) * (w * H / W), w); readerMove(t, { animate });
+  }
+  function panBy(dx, dy) { const [W] = size(), k = vb.w / W; readerMove(clampV(vb.x + vb.w / 2 - dx * k, vb.y + vb.h / 2 - dy * k, vb.w)); }
+  function resetView() { moved = false; if (homeBtn) homeBtn.disabled = true; want = home.slice(); wantPad = 0.03; animateTo(fit(want), true, () => emit('view', { bounds: bounds(), ppn, by: 'reset' })); }
+
+  // ---- a sharper relief for a close view (made after the view settles, then kept while it still covers the view)
+  let tileJob = 0, tileAt = null, tileUrl = null, tileMs = 0;
+  function wantTile() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), need = ppn * dpr;
+    if (need < LAND.pxPerNm * LAND.detail.over) { timg.style.display = 'none'; tileJob++; return; }
+    const [x0, y0, x1, y1] = bounds(), mx = (x1 - x0) * 0.15, my = (y1 - y0) * 0.15;
+    if (tileAt && tileAt.res >= need * 0.8 && tileAt.res <= need * 2.5 && tileAt.b[0] <= x0 && tileAt.b[1] <= y0 && tileAt.b[2] >= x1 && tileAt.b[3] >= y1) { timg.style.display = ''; return; }
+    const b = [Math.max(bx0, x0 - mx), Math.max(by0, y0 - my), Math.min(bx1, x1 + mx), Math.min(by1, y1 + my)];
+    const res = Math.min(need, LAND.detail.maxPx / (b[2] - b[0]), LAND.detail.maxPx / (b[3] - b[1]));
+    if (tileAt && tileAt.building && tileAt.res === res && tileAt.b.join() === b.join()) return;
+    const job = ++tileJob, t0 = performance.now(); tileAt = { b, res, building: true };
+    reliefTile(b, res, () => job === tileJob && host.isConnected).then((cv) => {
+      if (!cv || job !== tileJob) return; tileMs = Math.round(performance.now() - t0);
+      cv.toBlob((blob) => { if (!blob || job !== tileJob) return; const url = URL.createObjectURL(blob);
+        const done = () => { timg.setAttribute('x', b[0]); timg.setAttribute('y', -b[3]); timg.setAttribute('width', b[2] - b[0]); timg.setAttribute('height', b[3] - b[1]);
+          const was = timg.style.display !== 'none'; timg.setAttribute('href', url);
+          if (!was) { timg.style.opacity = 0; timg.style.display = ''; requestAnimationFrame(() => requestAnimationFrame(() => { timg.style.opacity = 1; })); }
+          if (tileUrl) URL.revokeObjectURL(tileUrl); tileUrl = url; tileAt = { b, res, building: false }; };
+        const im = new Image(); im.onload = done; im.onerror = done; im.src = url; }, 'image/jpeg', 0.92);
+    });
   }
 
   // ---------------------------------------------------------------- labels: measure once, then keep the ones that fit
   let measured = false;
+  function measureOne(s) {
+    const m = s.g.__marks; if (m) { for (const old of s.g.querySelectorAll('.mk')) old.remove();
+      for (const mk of m) { let r; try { r = mk.t.getExtentOfChar(mk.at); } catch { r = null; } if (!r) continue;
+        if (mk.cc) el('circle', { class: 'mk', cx: r.x + r.width / 2, cy: r.y + r.height / 2 + 0.3, r: Math.max(r.width * 0.72, r.height * 0.4), fill: 'none', stroke: s.g.__c, 'stroke-width': 1 }, s.g);
+        else star(s.g, r.x + r.width / 2, r.y + r.height / 2 + 0.5, 4.1, s.g.__c), s.g.lastChild.classList.add('mk'); } }
+    const b = s.g.getBBox(); s.box = { x: b.x, y: b.y, w: b.width, h: b.height };
+  }
   function measure() {
     if (!svg.isConnected || svg.getBoundingClientRect().width < 2) return false;
-    for (const s of labels) {
-      const m = s.g.__marks; if (m) { for (const old of s.g.querySelectorAll('.mk')) old.remove();
-        for (const mk of m) { let r; try { r = mk.t.getExtentOfChar(mk.at); } catch { r = null; } if (!r) continue;
-          if (mk.cc) el('circle', { class: 'mk', cx: r.x + r.width / 2, cy: r.y + r.height / 2 + 0.3, r: Math.max(r.width * 0.72, r.height * 0.4), fill: 'none', stroke: s.g.__c, 'stroke-width': 1 }, s.g);
-          else star(s.g, r.x + r.width / 2, r.y + r.height / 2 + 0.5, 4.1, s.g.__c), s.g.lastChild.classList.add('mk'); } }
-      const b = s.g.getBBox(); s.box = { x: b.x, y: b.y, w: b.width, h: b.height };
-      if (s.ids && s.box.w) { const pill = s.g.querySelector('.pill'); if (pill && s.kind === 'block') { /* none */ } }
-    }
+    for (const s of labels) measureOne(s);
+    for (const m of marks) sizeMark(m);
     measured = true; return true;
   }
   function declutter(v = vb) {
@@ -397,22 +566,37 @@ export function createChart(host, opts = {}) {
     const [W, H] = size(), k = W / v.w, ls = lscale(k), placed = [], asPlaced = [];
     for (const r of aptRects) { if (r.px) placed.push({ x: (r.x - v.x) * k - r.w * ls / 2, y: (-r.y - v.y) * k - (r.h / 2 + 4) * ls, w: r.w * ls, h: r.h * ls, apt: r.id }); else placed.push({ x: (r.x - r.w / 2 - v.x) * k, y: (-r.y - r.h / 2 - v.y) * k, w: r.w * k, h: r.h * k, apt: r.id }); }
     // the scale bar, north arrow and note in the corners
-    const hr = host.getBoundingClientRect(); for (const n of over.children) { const q = n.getBoundingClientRect(); if (q.width) { const r = { x: q.left - hr.left, y: q.top - hr.top, w: q.width, h: q.height }; placed.push(r); asPlaced.push(r); } }
+    const hr = host.getBoundingClientRect(); for (const n of over.children) { if (n === hintEl || n === keyBox) continue; const q = n.getBoundingClientRect(); if (q.width) { const r = { x: q.left - hr.left, y: q.top - hr.top, w: q.width, h: q.height }; placed.push(r); asPlaced.push(r); } }
+    // the own ship: map words keep off it
+    if (plane.g.style.display !== 'none') { const sx = (plane.x - v.x) * k, sy = (-plane.y - v.y) * k, r = 17 * ls; placed.push({ x: sx - r, y: sy - r, w: 2 * r, h: 2 * r }); }
+    // the callouts' points: map words keep off them, and so do the plane's tag and the course labels
+    const markDots = marks.map((m) => { const r = 10 * ls; return { x: (m.x - v.x) * k - r, y: (-m.y - v.y) * k - r, w: 2 * r, h: 2 * r }; }); placed.push(...markDots);
     const order = labels.slice().sort((a, b) => PRIO[b.kind] - PRIO[a.kind]);
+    // the lesson's callouts go after the airspace words and before the rest, in the first corner that fits
+    let marksDone = false;
+    const placeMarks = () => { marksDone = true;
+      for (const m of marks) { const sx = (m.x - v.x) * k, sy = (-m.y - v.y) * k, G = 9, opts = [[G, -G - m.h], [-G - m.w, -G - m.h], [G, G], [-G - m.w, G]];
+        let best = null; for (const [ox, oy] of opts) { const r = { x: sx + ox * ls, y: sy + oy * ls, w: m.w * ls, h: m.h * ls };
+          const inside = r.x >= 2 && r.y >= 2 && r.x + r.w <= W - 2 && r.y + r.h <= H - 2; if (inside && !over2(r, asPlaced) && !over2(r, placed)) { best = [ox, oy, r]; break; } if (!best && inside) best = [ox, oy, r, 1]; }
+        if (!best) best = [opts[0][0], opts[0][1], { x: sx + opts[0][0] * ls, y: sy + opts[0][1] * ls, w: m.w * ls, h: m.h * ls }];
+        const [ox, oy, r] = best; m.box.setAttribute('transform', `translate(${f(ox)},${f(oy)})`);
+        const cx = ox < 0 ? ox + m.w : ox, cy = oy < 0 ? oy + m.h : oy; m.lead.setAttribute('d', `M${f(Math.sign(cx) * 3.2)},${f(Math.sign(cy) * 3.2)}L${f(cx)},${f(cy)}`);
+        placed.push(r); asPlaced.push(r); } };
     const aptShown = new Set(), over2 = (r, list, skip) => list.some((p) => (!p.apt || p.apt !== skip) && r.x < p.x + p.w + 2 && r.x + r.w + 2 > p.x && r.y < p.y + p.h + 2 && r.y + r.h + 2 > p.y);
     for (const s of order) {
+      if (!marksDone && !AIRLIKE.has(s.kind)) placeMarks();
       let ok = !s.hidden && k >= LOD[s.kind];
       const tag = s.apt && 'apt-' + s.apt;
       if (ok && s.kind === 'apt' && aptShown.has(tag)) ok = false;
       if (ok && s.box) {
-        const rot = (s.rot || 0) * Math.PI / 180, cs = Math.cos(rot), sn = Math.sin(rot), ac = Math.abs(cs), as = Math.abs(sn), air = s.kind === 'as' || s.kind === 'veil';
+        const rot = (s.rot || 0) * Math.PI / 180, cs = Math.cos(rot), sn = Math.sin(rot), ac = Math.abs(cs), as = Math.abs(sn), air = AIRLIKE.has(s.kind);
         const fits = (c) => { const [dx, dy] = c.fx ? c.fx(s.box) : [c.dx || 0, c.dy || 0], sx = (c.x - v.x) * k, sy = (-c.y - v.y) * k, bx = (s.box.x + dx + s.box.w / 2) * ls, by = (s.box.y + dy + s.box.h / 2) * ls;
           const cx = sx + bx * cs - by * sn, cy = sy + bx * sn + by * cs, w = (s.box.w * ac + s.box.h * as) * ls, h = (s.box.w * as + s.box.h * ac) * ls, r = { x: cx - w / 2, y: cy - h / 2, w, h };
           const inView = r.x + r.w > 0 && r.y + r.h > 0 && r.x < W && r.y < H;
           if (!inView) return { r, inView, dx, dy };
           // words of the map must sit wholly on the screen and clear of everything placed before them;
           // airspace altitudes only have to stay clear of each other
-          if (air) return over2(r, asPlaced) ? null : { r, inView, dx, dy };
+          if (air) return over2(r, asPlaced) || ((s.kind === 'own' || s.kind === 'route') && over2(r, markDots)) ? null : { r, inView, dx, dy };
           if (r.x < 2 || r.y < 2 || r.x + r.w > W - 2 || r.y + r.h > H - 2) return null;
           return over2(r, placed, s.apt) || over2(r, asPlaced) ? null : { r, inView, dx, dy }; };
         let got = null, pick = null; for (const c of s.cands || [s]) { got = fits(c); if (got) { pick = c; break; } }
@@ -422,6 +606,7 @@ export function createChart(host, opts = {}) {
       if (ok && s.kind === 'block') aptShown.add(tag);
       s.g.classList.toggle('off', !ok);
     }
+    if (!marksDone) placeMarks();
   }
 
   // ---------------------------------------------------------------- highlight and hover
@@ -442,18 +627,188 @@ export function createChart(host, opts = {}) {
   const idAt = (t) => t.closest?.('[data-id]')?.getAttribute('data-id') || null;
   let lastHover;
   const hov = (id) => { if (id === lastHover) return; lastHover = id; emit('hover', id); };
-  svg.addEventListener('click', (e) => emit('pick', idAt(e.target)));
-  svg.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') hov(idAt(e.target)); });
-  svg.addEventListener('pointerleave', () => hov(null));
+  let noPickUntil = 0;                                 // a click that ends a drag is not a pick
+  svg.addEventListener('click', (e) => { if (performance.now() < noPickUntil) return; emit('pick', idAt(e.target)); });
+  svg.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && !drag?.on) hov(idAt(e.target)); });
+  svg.addEventListener('pointerleave', () => { if (!drag?.on) hov(null); });
   svg.addEventListener('focusin', (e) => hov(idAt(e.target)));
   svg.addEventListener('focusout', () => hov(null));
-  svg.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && idAt(e.target)) { e.preventDefault(); emit('pick', idAt(e.target)); } });
+  svg.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && idAt(e.target)) { e.preventDefault(); emit('pick', idAt(e.target)); return; }
+    if (!ZOOM || e.altKey || e.ctrlKey || e.metaKey) return;
+    const [W, H] = size(), step = { ArrowLeft: [W / 5, 0], ArrowRight: [-W / 5, 0], ArrowUp: [0, H / 5], ArrowDown: [0, -H / 5] }[e.key];
+    if (step) { e.preventDefault(); panBy(step[0], step[1]); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(W / 2, H / 2, 1.6, true); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAt(W / 2, H / 2, 1 / 1.6, true); }
+    else if (e.key === '0') { e.preventDefault(); resetView(); }
+  });
+  // mouse and pen: wheel to zoom about the pointer, drag to pan, double-click to zoom in (shift: out)
+  let drag = null, lastTouch = 0;
+  const local = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  if (ZOOM) {
+    svg.addEventListener('wheel', (e) => {
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1), k = Math.exp(-Math.max(-120, Math.min(120, dy)) * (e.ctrlKey ? 0.012 : 0.0024));
+      const [W, H] = size(), far = Math.max(bx1 - bx0, (by1 - by0) * W / H) * 1.06;
+      if ((k < 1 && vb.w >= far * 0.999) || (k > 1 && vb.w <= MIN_W * 1.001)) return;   // at a limit: let the page scroll
+      e.preventDefault(); const [px, py] = local(e); zoomAt(px, py, k);
+    }, { passive: false });
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      const [x, y] = local(e); drag = { id: e.pointerId, x, y, lx: x, ly: y, on: false };
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return; const [x, y] = local(e);
+      if (!drag.on && Math.hypot(x - drag.x, y - drag.y) > 4) { drag.on = true; try { svg.setPointerCapture(e.pointerId); } catch { /* gone */ } svg.style.cursor = 'grabbing'; svg.classList.add('moving'); hov(null); }
+      if (drag.on) { panBy(x - drag.lx, y - drag.ly); drag.lx = x; drag.ly = y; }
+    });
+    const endDrag = (e) => { if (!drag || e.pointerId !== drag.id) return; if (drag.on) { noPickUntil = performance.now() + 350; svg.style.cursor = ''; readerDone(); } drag = null; };
+    svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('dblclick', (e) => { if (performance.now() - lastTouch < 900) return; e.preventDefault(); const [px, py] = local(e); zoomAt(px, py, e.shiftKey ? 0.5 : 2, true); });
+    // touch: one finger scrolls the page (the hint says so), two fingers pan and zoom, a double tap zooms in
+    let pinch = null, tap = null, hintT = 0, oneMoved = false;
+    const two = (t) => { const r = svg.getBoundingClientRect(), a = t[0], b = t[1]; return { c: [(a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top], d: Math.max(10, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)) }; };
+    const showHint = () => { if (!hintEl) return; hintEl.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove('on'), 1500); };
+    svg.addEventListener('touchstart', (e) => {
+      lastTouch = performance.now();
+      if (e.touches.length >= 2) { e.preventDefault(); const q = two(e.touches); pinch = { ...q, v: { ...vb } }; tap = null; svg.classList.add('moving'); if (hintEl) hintEl.classList.remove('on'); return; }
+      oneMoved = false; const t = e.touches[0], r = svg.getBoundingClientRect(); tap = { x: t.clientX - r.left, y: t.clientY - r.top, t: performance.now(), prev: tap };
+    }, { passive: false });
+    svg.addEventListener('touchmove', (e) => {
+      lastTouch = performance.now();
+      if (pinch && e.touches.length >= 2) {
+        e.preventDefault(); const q = two(e.touches), [W, H] = size(), v0 = pinch.v, w = v0.w * pinch.d / q.d;
+        const ux = v0.x + pinch.c[0] / W * v0.w, uy = v0.y + pinch.c[1] / H * v0.h;       // the point first under the fingers stays under them
+        readerMove(clampV(ux - (q.c[0] / W - 0.5) * w, uy - (q.c[1] / H - 0.5) * (w * H / W), w)); return;
+      }
+      if (e.touches.length === 1 && tap && !oneMoved) { const t = e.touches[0], r = svg.getBoundingClientRect(); if (Math.hypot(t.clientX - r.left - tap.x, t.clientY - r.top - tap.y) > 12) { oneMoved = true; tap = null; showHint(); } }
+    }, { passive: false });
+    svg.addEventListener('touchend', (e) => {
+      lastTouch = performance.now();
+      if (pinch) { if (e.touches.length < 2) { pinch = null; noPickUntil = performance.now() + 350; readerDone(); } return; }
+      if (tap && !oneMoved && e.touches.length === 0 && performance.now() - tap.t < 350) {
+        const p0 = tap.prev; if (p0 && tap.t - p0.t < 380 && Math.hypot(tap.x - p0.x, tap.y - p0.y) < 30) { zoomAt(tap.x, tap.y, 2, true); tap = null; }
+      }
+    });
+    svg.addEventListener('touchcancel', () => { if (pinch) { pinch = null; readerDone(); } tap = null; });
+    over.querySelector('[data-z=in]').addEventListener('click', () => { const [W, H] = size(); zoomAt(W / 2, H / 2, 1.8, true); });
+    over.querySelector('[data-z=out]').addEventListener('click', () => { const [W, H] = size(); zoomAt(W / 2, H / 2, 1 / 1.8, true); });
+    homeBtn.addEventListener('click', resetView);
+  }
+
+  // ---------------------------------------------------------------- the key: what the symbols on this chart mean
+  const sw = (inner) => `<svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true">${inner}</svg>`;
+  function keyHtml() {
+    const b = BLUE, m = MAG, txt = (x, y, t, c, s = 9, w = 700) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="middle" font-family='${FONT}'>${t}</text>`;
+    const apt = (c, inner) => `<circle cx="27" cy="15" r="7.4" fill="${PAPER}"/><circle cx="27" cy="15" r="6.4" fill="${c}"/>${inner || '<path d="M22.6 15h8.8" stroke="#fff" stroke-width="1.7"/>'}`;
+    const vig = Array.from({ length: 10 }, (_, i) => `<path d="M2 ${6 + i * 0.95}H52" stroke="${m}" stroke-opacity="${(0.42 - i * 0.04).toFixed(2)}" stroke-width="1.2"/>`).join('');
+    const hatch = (c) => `<path d="M2 8H52" stroke="${c}" stroke-width="1.3"/><path d="M2 11.5H52" stroke="${c}" stroke-width="7" stroke-dasharray="1.3 2.4"/>`;
+    const row = (s, t) => `<div class="row">${sw(s)}<div>${t}</div></div>`;
+    return `<h2>CHART KEY<small>This fictional chart follows FAA sectional symbols.</small><button type="button" class="x" aria-label="Close the key">×</button></h2>
+<h3>Airspace</h3>
+${row(`<path d="M2 14H52" stroke="${b}" stroke-opacity=".4" stroke-width="7.5"/><path d="M2 14H52" stroke="${b}" stroke-width="1"/>`, '<b>Class B</b>: wide blue band. The numbers are top over bottom in hundreds of feet MSL: 100 over 30 means 3,000 to 10,000 ft.')}
+${row(`<path d="M2 14H52" stroke="${m}" stroke-opacity=".4" stroke-width="7.5"/><path d="M2 14H52" stroke="${m}" stroke-width="1"/>`, '<b>Class C</b>: wide magenta band, numbers read the same way. SFC means from the surface.')}
+${row(`<path d="M2 14H52" stroke="${m}" stroke-width="1.1"/>`, '<b>Mode C veil</b>: 30 NM round the Class B airport. Inside it, up to 10,000 ft MSL, you need an altitude-reporting transponder and ADS-B Out (a few exceptions apply).')}
+${row(`<path d="M2 20H52" stroke="${b}" stroke-width="2" stroke-dasharray="7 4"/><rect x="17" y="2" width="20" height="13" fill="none" stroke="${b}" stroke-width="1.2" stroke-dasharray="3 2"/>${txt(27, 12, '40', b, 9)}`, '<b>Class D</b>: blue dashed line. The boxed number is its top in hundreds of feet MSL (40 = 4,000 ft). A minus sign (−40) means up to but not including.')}
+${row(`<path d="M2 14H52" stroke="${m}" stroke-width="2" stroke-dasharray="7 4"/>`, '<b>Class E from the surface</b>: magenta dashed line.')}
+${row(vig + `<path d="M2 6H52" stroke="${m}" stroke-opacity=".55" stroke-width=".9"/>`, '<b>Class E from 700 ft above the ground</b> on the shaded side of the magenta band. Elsewhere on this chart Class E starts at 1,200 ft above the ground.')}
+${row(hatch(b), '<b>Blue hatched border</b>: prohibited (P), restricted (R) and warning (W) areas.')}
+${row(hatch(m), '<b>Magenta hatched border</b>: military operations areas (MOA) and alert areas (A).')}
+${row(`<path d="M2 14H52" stroke="${SYM.TFR.color}" stroke-width="2.2" stroke-dasharray="9 4"/>`, '<b>TFR</b> (shown only when a lesson turns it on). Real charts do not print ordinary TFRs: you find them in NOTAMs.')}
+<h3>Airports</h3>
+${row(apt(b), '<b>Blue</b>: airport with a control tower. <b>Magenta</b>: no tower. The white bar shows the runway direction (hard runway 1,500 to 8,069 ft).')}
+${row(apt(m, `<path d="M22.6 15h8.8" stroke="#fff" stroke-width="1.7"/>${[0, 90, 180, 270].map((t) => { const a = t * Math.PI / 180; return `<path d="M${(27 + Math.sin(a) * 6).toFixed(1)} ${(15 - Math.cos(a) * 6).toFixed(1)}L${(27 + Math.sin(a) * 9.6).toFixed(1)} ${(15 - Math.cos(a) * 9.6).toFixed(1)}" stroke="${m}" stroke-width="2.2"/>`; }).join('')}`), '<b>Ticks</b> round the circle: fuel available, Monday to Friday 10 AM to 4 PM local.')}
+${row(`<path d="M27 2l1.2 3.4h3.6l-2.9 2.1 1.1 3.4-3-2.1-3 2.1 1.1-3.4-2.9-2.1h3.6z" fill="${b}"/><circle cx="27" cy="19" r="6.4" fill="${b}"/><path d="M22.6 19h8.8" stroke="#fff" stroke-width="1.7"/>`, '<b>Star</b> on top: rotating beacon, dusk to dawn.')}
+${row(`<rect x="12" y="11" width="30" height="5" fill="#fff" stroke="${b}" stroke-width="1.3"/><rect x="24" y="4" width="5" height="20" fill="#fff" stroke="${b}" stroke-width="1.3" transform="rotate(35 26.5 14)"/>`, '<b>Runway outlines</b>: runways longer than 8,069 ft (and some groups of runways), drawn to shape.')}
+${row(`<circle cx="27" cy="14" r="5.8" fill="#fff" stroke="${m}" stroke-width="1.7"/>`, '<b>Open circle</b>: soft runway, or a hard one under 1,500 ft.')}
+<div class="row"><div></div><div><b>Words by the airport</b>, top to bottom: name (ID); CT - 118.3 is the tower frequency, ★ means part-time, Ⓒ marks the CTAF; ATIS or AWOS frequency; then elevation, lighting (*L: limits, see the Chart Supplement), longest runway in hundreds of feet, UNICOM. RP 33: right-hand traffic for runway 33.</div></div>
+<h3>Land and obstacles</h3>
+${row(`<path d="M23 21L27 8L31 21" fill="none" stroke="${OBST}" stroke-width="1.4"/><circle cx="27" cy="21" r="1.4" fill="${OBST}"/>`, '<b>Obstacle</b>: top in feet MSL, with its height above the ground in parentheses below.')}
+${row(`<circle cx="18" cy="14" r="2.2" fill="${INK}"/>${txt(36, 17, '5800', INK, 9)}`, '<b>Spot elevation</b> in feet MSL. <b>)(</b> marks a mountain pass, with its height.')}
+${row(`<rect x="4" y="5" width="18" height="16" rx="7" fill="${LAND.town}" stroke="${LAND.townEdge}" stroke-width=".8"/><path d="M26 19C34 9 42 21 52 9" fill="none" stroke="${LAND.river}" stroke-width="1.6"/><path d="M26 25H52" stroke="${LAND.road}" stroke-width="1.3"/>`, 'Yellow: towns. Blue: lakes and rivers. Black: roads. Colours from green to brown: higher ground, with a contour line every 500 ft.')}
+<h3>Drawn for the lesson</h3>
+${row(`<g transform="translate(27 14) scale(.82)"><circle r="16" fill="#fff" fill-opacity=".42" stroke="${INK}" stroke-opacity=".55"/><path d="M0,-11 C1.5,-11 1.8,-8 1.8,-5 L1.8,-2 L11,1.5 L11,4 L1.8,2.6 L1.4,7.5 L4.6,9.6 L4.6,11.4 L0,10.3 L-4.6,11.4 L-4.6,9.6 L-1.4,7.5 L-1.8,2.6 L-11,4 L-11,1.5 L-1.8,-2 L-1.8,-5 C-1.8,-8 -1.5,-11 0,-11Z" fill="${INK}"/></g>`, '<b>Your airplane</b>, with its altitude when the lesson gives one.')}
+${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M3 14H51" stroke="${ROUTE}" stroke-width="3.2" stroke-linecap="round"/><path d="M33 14l-8 -5.5v11z" fill="${ROUTE}" stroke="#fff" stroke-width="1.2"/>`, '<b>Course line</b> with its direction, and the magnetic course when shown (MC). Magnetic variation here is 0°.')}
+<p style="margin:10px 12px 0;color:#5c6a74;font-size:10.5px">Fictional, for training only. Not for navigation.</p>`;
+  }
+  let keyOpen = false;
+  function showKey(on = !keyOpen) {
+    keyOpen = !!on; if (keyOpen && !keyBox.firstChild) { keyBox.innerHTML = keyHtml(); keyBox.querySelector('.x').addEventListener('click', () => showKey(false)); }
+    keyBox.hidden = !keyOpen; keyBtn.setAttribute('aria-expanded', keyOpen);
+    if (keyOpen) keyBox.querySelector('.x').focus({ preventScroll: true }); else if (keyBox.contains(document.activeElement)) keyBtn.focus({ preventScroll: true });
+  }
+  function closeKey() { if (keyOpen) showKey(false); }
+  keyBtn.addEventListener('click', () => showKey());
+  keyBox.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); showKey(false); } });
+  keyBox.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
 
   // ---------------------------------------------------------------- TFR, own ship
   function setTfr(on) {
     if (!tfrA) return; const e = els.get(tfrA.id); e.drawn = !!on; e.g.style.display = on ? '' : 'none'; e.hit.style.display = on ? '' : 'none'; e.hit.setAttribute('tabindex', on ? 0 : -1);
     tfrTag.hidden = !on; tfrTag.g.classList.toggle('gone', !on); declutter(); if (hlId) highlight(hlId); }
-  function setPlane(p) { if (!p) { plane.g.style.display = 'none'; return; } plane.x = p.x; plane.y = p.y; plane.rot = p.hdg || 0; plane.g.style.display = ''; apply(vb); }
+  // the own ship: { x, y, hdg, alt (feet MSL), label (words instead of the altitude) } or null
+  function setPlane(p) {
+    if (!p) { plane.g.style.display = 'none'; ptag.hidden = true; ptag.g.classList.add('gone'); declutter(); return; }
+    plane.x = p.x; plane.y = p.y; plane.rot = p.hdg || 0; plane.g.style.display = '';
+    const txt = p.label != null ? String(p.label) : Number.isFinite(p.alt) ? `${Math.round(p.alt).toLocaleString('en-US')} ft MSL` : '';
+    const ew = Math.abs(Math.sin((p.hdg || 0) * Math.PI / 180)) > 0.6;   // flying mostly east or west: the tag goes below or above
+    ptag.cands = ew ? [PT.b, PT.t, PT.r, PT.l] : [PT.r, PT.l, PT.b, PT.t];
+    ptag.x = p.x; ptag.y = p.y; for (const c of ptag.cands) { c.x = p.x; c.y = p.y; }
+    if (txt) { const t = ptag.g.__t; t.textContent = txt; let w = 0; try { w = t.getComputedTextLength(); } catch { /* not drawn */ } if (!w) w = txt.length * 6.6;
+      const rc = ptag.g.querySelector('.pill-own'); rc.setAttribute('width', f(w + 16)); t.setAttribute('x', f(8 + w / 2)); measureOne(ptag); ptag.hidden = false; ptag.g.classList.remove('gone'); }
+    else { ptag.hidden = true; ptag.g.classList.add('gone'); }
+    declutter(); apply(vb);
+  }
+
+  // ---------------------------------------------------------------- the lesson's course line and callouts
+  const brg = (a, b) => ((Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI) + 360) % 360;
+  const deg3 = (d) => String(Math.round(d) % 360 || 360).padStart(3, '0') + '°';
+  let routeSyms = [], routeLabels = [];
+  const unscale = (list) => { for (const q of list) { const i = scaled.indexOf(q); if (i >= 0) scaled.splice(i, 1); const j = labels.indexOf(q); if (j >= 0) labels.splice(j, 1); q.g.remove(); } };
+  // pts: [[x, y], ...] NM. label: true (each leg's magnetic course; variation here is 0), a string (on the longest
+  // leg), or an array with one string (or null) per leg
+  function setRoute(pts, { label = null } = {}) {
+    unscale(routeSyms); unscale(routeLabels); routeSyms = []; routeLabels = []; LR.textContent = '';
+    if (!pts || pts.length < 2) { declutter(); apply(vb); return; }
+    const d = pathD(pts, false); el('path', { class: 'rt-case nss', d }, LR); el('path', { class: 'rt-line nss', d }, LR);
+    const legs = []; for (let i = 1; i < pts.length; i++) legs.push({ a: pts[i - 1], b: pts[i], len: Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), brg: brg(pts[i - 1], pts[i]) });
+    const longest = legs.reduce((m, l, i) => (l.len > legs[m].len ? i : m), 0);
+    legs.forEach((l, i) => {
+      if (l.len < 0.2) return;
+      const at = (t) => [l.a[0] + (l.b[0] - l.a[0]) * t, l.a[1] + (l.b[1] - l.a[1]) * t];
+      const s = sym(LR, ...at(0.5), l.brg, 'sym rt-arrow'); routeSyms.push(s);
+      el('path', { d: 'M0,-7.5L6,4.5L0,1.6L-6,4.5Z', fill: ROUTE, stroke: '#fff', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, s.g);
+      const txt = label === true ? 'MC ' + deg3(l.brg) : Array.isArray(label) ? label[i] : (typeof label === 'string' && i === longest ? label : null);
+      if (!txt) return;
+      const rot = ((l.brg - 90 + 540) % 360) - 180, up = rot > 90 ? rot - 180 : rot < -90 ? rot + 180 : rot;   // along the line, never upside down
+      const lb = label_('route', ...at(0.5), (g) => { const t = T(g, 0, 0, txt, { size: 11, weight: 700, fill: ROUTE, ls: '.3px' }); t.setAttribute('dominant-baseline', 'central'); }, { rot: up });
+      // beside the line, either side, a little either way along it
+      lb.cands = [[0.5, -1], [0.5, 1], [0.32, -1], [0.68, -1], [0.32, 1], [0.68, 1]].map(([t, side]) => { const [x, y] = at(t); return { x, y, fx: (b) => [0, side * (b.h / 2 + 7)] }; });
+      measureOne(lb); routeLabels.push(lb);
+    });
+    declutter(); apply(vb);
+  }
+  // callouts: { x, y, text, tone: 'ink' | 'warn' | 'good' } or a list of them, or null. text may have several lines.
+  const TONE = { ink: '#13212e', warn: '#B3261E', good: '#1F7A4D' };
+  let marks = [];
+  function sizeMark(m) {
+    let w = 0, h = 0; try { const b = m.txt.getBBox(); w = b.width; h = b.height; } catch { /* not drawn */ }
+    if (!w) { w = Math.max(...m.lines.map((q) => q.length)) * 6.6; h = m.lines.length * 13.5; }
+    m.w = w + 16; m.h = h + 9; m.rect.setAttribute('width', f(m.w)); m.rect.setAttribute('height', f(m.h));
+  }
+  function setMark(list) {
+    unscale(marks.map((m) => m.s)); marks = [];
+    for (const q of [].concat(list || [])) {
+      if (!q || !Number.isFinite(q.x) || !Number.isFinite(q.y)) continue;
+      const c = TONE[q.tone] || TONE.ink, s = sym(LM, q.x, q.y, 0, 'sym mark'), lines = String(q.text ?? '').split('\n');
+      el('circle', { r: 9, fill: c, 'fill-opacity': 0.14, stroke: c, 'stroke-opacity': 0.5, 'stroke-width': 1.2 }, s.g);
+      el('circle', { r: 3.6, fill: c, stroke: '#fff', 'stroke-width': 1.6 }, s.g);
+      const lead = el('path', { d: 'M0,0', stroke: c, 'stroke-width': 1.5, fill: 'none' }, s.g), box = el('g', {}, s.g);
+      const rect = el('rect', { x: 0, y: 0, width: 10, height: 10, rx: 5, fill: c, stroke: '#fff', 'stroke-width': 1.3 }, box);
+      const txt = el('g', {}, box); lines.forEach((ln, i) => { const t = el('text', { x: 8, y: 16 + i * 13.5, 'font-size': i ? 10.5 : 11, 'font-weight': i ? 400 : 700, fill: '#fff' }, txt); t.textContent = ln; });
+      const m = { s, x: q.x, y: q.y, lines, box, rect, lead, txt, w: 10, h: 10 }; sizeMark(m); marks.push(m);
+    }
+    declutter(); apply(vb);
+  }
 
   // ---------------------------------------------------------------- for the 3D land: the chart without its words
   async function toTexture(width = 4096, { line = 1.6 } = {}) {
@@ -461,7 +816,7 @@ export function createChart(host, opts = {}) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
     ctx.imageSmoothingQuality = 'high'; ctx.drawImage(relief, 0, 0, W, H);
     const k = svg.cloneNode(true);
-    for (const n of k.querySelectorAll('.labels,.hits,.own,.relief,.paper,.grat,.neat,.tfr,image')) n.remove();
+    for (const n of k.querySelectorAll('.labels,.hits,.own,.route,.marks,.relief,.paper,.grat,.neat,.tfr,image')) n.remove();
     for (const n of k.querySelectorAll('.hl,.hv')) n.classList.remove('hl', 'hv');
     k.classList.remove('pg', 'hl-on'); k.removeAttribute('style');
     k.setAttribute('viewBox', `${bx0} ${-by1} ${bx1 - bx0} ${by1 - by0}`); k.setAttribute('width', W); k.setAttribute('height', H);
@@ -477,15 +832,17 @@ export function createChart(host, opts = {}) {
   }
 
   // ---------------------------------------------------------------- start
-  const ro = new ResizeObserver(() => { cancelAnimationFrame(anim); small(); const v = fit(want); if (!measured) measure(); declutter(v); apply(v); });
+  let tileT = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(anim); anim = 0; small(); const v = fit(want, wantPad); if (!measured) measure(); declutter(v); apply(v); clearTimeout(tileT); tileT = setTimeout(wantTile, 250); });
   ro.observe(host);
   apply(fit(want)); measure(); declutter();
   if (document.fonts?.ready) document.fonts.ready.then(() => { measured = false; measure(); declutter(); });
   const buildMs = Math.round(performance.now() - t0);
   return {
-    el: svg, setView, highlight, setHover, setTfr, setPlane, toTexture,
+    el: svg, setView, highlight, setHover, setTfr, setPlane, setRoute, setMark, toTexture, showKey, resetView,
+    zoom: (k = 2) => { const [W, H] = size(); zoomAt(W / 2, H / 2, k, true); },
     on: (ev, cb) => { (listeners[ev] || (listeners[ev] = [])).push(cb); return () => { listeners[ev] = listeners[ev].filter((q) => q !== cb); }; },
-    get ppn() { return ppn; }, get view() { return { ...vb }; }, buildMs, relief,
-    dispose() { ro.disconnect(); cancelAnimationFrame(anim); svg.remove(); over.remove(); },
+    get ppn() { return ppn; }, get view() { return { ...vb }; }, get bounds() { return bounds(); }, get moved() { return moved; }, get tileMs() { return tileMs; }, buildMs, relief,
+    dispose() { ro.disconnect(); cancelAnimationFrame(anim); clearTimeout(settleT); clearTimeout(tileT); tileJob++; if (tileUrl) URL.revokeObjectURL(tileUrl); svg.remove(); over.remove(); grainEl.remove(); },
   };
 }

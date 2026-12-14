@@ -41,10 +41,10 @@ function clipRuns(loop) {
   return runs;
 }
 function wallGeo(pts, bot, top, closed = true) {
-  const P = closed ? [...pts, pts[0]] : pts, pos = [], uv = [], idx = []; let run = 0;
-  P.forEach(([x, y], i) => { if (i) run += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]); const b = bot(x, y), t = top(x, y); pos.push(x, b, -y, x, t, -y); uv.push(run, b, run, t); });
+  const P = closed ? [...pts, pts[0]] : pts, pos = [], uv = [], av = [], idx = []; let run = 0;
+  P.forEach(([x, y], i) => { if (i) run += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]); const b = bot(x, y), t = top(x, y); pos.push(x, b, -y, x, t, -y); uv.push(run, b, run, t); av.push(0, 1); });
   for (let i = 0; i < P.length - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aV', new THREE.Float32BufferAttribute(av, 1)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
 function capGeo(loop, hole, y) {
@@ -95,9 +95,9 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
       if (floorU !== null) el.add(fillMesh(capGeo(outer, inner, floorU), { color: col, opacity: 0.17, edge: 0.4, dots: 1.6 }), 'fill', RO.cake);
       el.add(fillMesh(capGeo(outer, inner, ceil), { color: col, opacity: 0.075, edge: 0.4 }), 'fill', RO.cake);
       const wallTop = next ? U(next.floor.ft) : ceil;
-      el.add(fillMesh(wallGeo(outer, bot, () => wallTop), { color: col, opacity: 0.13, edge: 1.6 }), 'fill', RO.cake);
-      if (next) el.add(fillMesh(wallGeo(outer, () => wallTop, () => ceil), { color: col, opacity: 0.12, edge: 1.2 }), 'internal', RO.internal);
-      if (inner) el.add(fillMesh(wallGeo(inner, bot, () => ceil), { color: col, opacity: 0.12, edge: 1.2 }), 'internal', RO.internal);
+      el.add(fillMesh(wallGeo(outer, bot, () => wallTop), { color: col, opacity: 0.12, edge: 1.6, grad: 1, glint: 0.8 }), 'fill', RO.cake);
+      if (next) el.add(fillMesh(wallGeo(outer, () => wallTop, () => ceil), { color: col, opacity: 0.11, edge: 1.2, grad: 0.6 }), 'internal', RO.internal);
+      if (inner) el.add(fillMesh(wallGeo(inner, bot, () => ceil), { color: col, opacity: 0.11, edge: 1.2, grad: 0.6 }), 'internal', RO.internal);
       if (floorU !== null) { el.add(line(atY(outer, floorU), { color: col, width: 1.5, opacity: 0.95 }, true), 'line', RO.line); el.add(line(atY(inner, floorU), { color: col, width: 1.5, opacity: 0.95 }, true), 'line', RO.line); }
       el.add(line(atY(outer, ceil), { color: col, width: next ? 1 : 1.5, opacity: next ? 0.32 : 0.95 }, true), next ? 'seam' : 'line', RO.line);
       el.add(line(atY(outer, wallTop), { color: col, width: 1.5, opacity: 0.95 }, true), 'line', RO.line);
@@ -118,7 +118,7 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
     const ro = kind === 'TFR' ? RO.tfr : hatch ? RO.sua : kind === 'VEIL' ? RO.veil : RO.solid;
     const op = { D: 0.1, ESFC: 0.16, VEIL: 0.022, TFR: 0.13, R: 0.1, P: 0.12, MOA: 0.085, ALERT: 0.085 }[kind] ?? 0.1;
     const fade = isE ? [groundU(s.cx ?? loop[0][0], s.cy ?? loop[0][1]) + 0.3, ceil] : kind === 'VEIL' ? [U(2000), U(10000)] : null;
-    el.add(fillMesh(wallGeo(loop, bot, () => ceil), { color: col, opacity: op, edge: kind === 'VEIL' ? 2.5 : 1.5, hatch, period: 0.42, fade, fadeMin: kind === 'VEIL' ? 0.35 : 0 }), 'fill', ro);
+    el.add(fillMesh(wallGeo(loop, bot, () => ceil), { color: col, opacity: op, edge: kind === 'VEIL' ? 2.5 : 1.5, hatch, period: 0.42, fade, fadeMin: kind === 'VEIL' ? 0.35 : 0, grad: isE || kind === 'VEIL' ? 0 : hatch ? 0.5 : 1, glint: kind === 'VEIL' ? 0 : 0.6 }), 'fill', ro);
     if (!isE && kind !== 'VEIL') {
       el.add(fillMesh(capGeo(loop, null, ceil), { color: col, opacity: kind === 'MOA' ? 0.05 : 0.07, edge: 0.4 }), 'fill', ro);
       el.add(line(atY(loop, ceil), { color: col, width: 1.5, opacity: 0.95, dashed, dash: 0.42, gap: 0.3 }, true), 'line', RO.line);
@@ -138,8 +138,8 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
     register(el); return el;
   }
   function wallGeoRuns(runs, bot, top) { const geos = runs.map((r) => wallGeo(r, bot, top, false)); return geos.length === 1 ? geos[0] : mergeSimple(geos); }
-  function mergeSimple(geos) { const pos = [], uv = [], idx = []; let off = 0; for (const g of geos) { const p = g.attributes.position.array, u = g.attributes.uv.array, ix = g.index.array; pos.push(...p); uv.push(...u); for (const i of ix) idx.push(i + off); off += p.length / 3; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+  function mergeSimple(geos) { const pos = [], uv = [], av = [], idx = []; let off = 0; for (const g of geos) { const p = g.attributes.position.array, u = g.attributes.uv.array, v = g.attributes.aV.array, ix = g.index.array; pos.push(...p); uv.push(...u); av.push(...v); for (const i of ix) idx.push(i + off); off += p.length / 3; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aV', new THREE.Float32BufferAttribute(av, 1)); g.setIndex(idx); g.computeVertexNormals(); return g; }
 
   // ---- Class E transition areas (700 ft floor): a sheet 700 ft above the ground inside, a ribbon up to 1,200 ft at the edge
   function e700(a) {
@@ -149,7 +149,7 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
       sheetMat({ color: col, gColor: STYLE.G.glow, opacity: 0.09, mode: 1, surf: surfaces, e7: [e7spec(s)] }));
     el.add(sheet, 'sheet', RO.sheet);
     const edge = densify(loop, 0.12);
-    el.add(fillMesh(wallGeo(edge, (x, y) => U(T.ft(x, y) + 700), (x, y) => U(T.ft(x, y) + 1200)), { color: col, opacity: 0.2, edge: 0.8 }), 'fill', RO.sheet + 1);
+    el.add(fillMesh(wallGeo(edge, (x, y) => U(T.ft(x, y) + 700), (x, y) => U(T.ft(x, y) + 1200)), { color: col, opacity: 0.16, edge: 0.8, grad: 0.7 }), 'fill', RO.sheet + 1);
     el.add(line(edge.map(([x, y]) => [x, U(T.ft(x, y) + 700), -y]), { color: col, width: 1.3, opacity: 0.75 }, true), 'line', RO.line);
     el.add(line(drape(edge), { color: col, width: 1.1, opacity: 0.55 }, true), 'foot', RO.foot);
     el.sheet = { mode: 1, test: (x, y) => inShape(s, x, y) };
@@ -159,7 +159,7 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
   }
   // ---- Class E from 1,200 ft AGL everywhere else, Class G under it, Class A from 18,000 ft: sheets, a lid and the cut faces
   const corners = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]];
-  const sides = [[[X0, Y0], [X1, Y0], [0, 1]], [[X1, Y0], [X1, Y1], [1, 0]], [[X1, Y1], [X0, Y1], [0, -1]], [[X0, Y1], [X0, Y0], [-1, 0]]];   // [from, to, outward (east, north)]
+  const sides = [[[X0, Y0], [X1, Y0], [0, -1]], [[X1, Y0], [X1, Y1], [1, 0]], [[X1, Y1], [X0, Y1], [0, 1]], [[X0, Y1], [X0, Y0], [-1, 0]]];   // [from, to, outward (east, north)]: the bands face out, like the cut faces of a cake
   const sidePts = (s) => densify([s[0], s[1]], 0.3, false);
   const outward = (geo, out) => { const p = geo.attributes.position, ix = geo.index.array, a = new THREE.Vector3().fromBufferAttribute(p, ix[0]), b = new THREE.Vector3().fromBufferAttribute(p, ix[1]), c = new THREE.Vector3().fromBufferAttribute(p, ix[2]);
     if (b.clone().sub(a).cross(c.clone().sub(a)).dot(new THREE.Vector3(out[0], 0, -out[1])) < 0) { for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } geo.index.needsUpdate = true; geo.computeVertexNormals(); } return geo; };
@@ -170,14 +170,15 @@ export function buildAirspace(T, { towerOpen = true } = {}) {
     e.add(sheet, 'sheet', RO.sheet); e.sheet = { mode: 0 };
     for (const s of sides) {
       const pts = sidePts(s);
-      gg.add(fillMesh(outward(wallGeo(pts, (x, y) => groundU(x, y) + 0.01, efloor, false), s[2]), { color: STYLE.G.glow, opacity: 0.2, edge: 0.3, side: THREE.FrontSide }), 'band', RO.band);
-      e.add(fillMesh(outward(wallGeo(pts, efloor, () => U(A_FT), false), s[2]), { color: STYLE.E1200.glow, opacity: 0.07, edge: 0.2, side: THREE.FrontSide, fade: [U(3000), U(A_FT)], fadeMin: 0.25 }), 'band', RO.band);
-      aa.add(fillMesh(outward(wallGeo(pts, () => U(A_FT), () => U(A_FT) + 2.6, false), s[2]), { color: STYLE.A.glow, opacity: 0.09, edge: 0.2, side: THREE.FrontSide, fade: [U(A_FT), U(A_FT) + 2.6], fadeMin: 0 }), 'band', RO.band);
+      gg.add(fillMesh(outward(wallGeo(pts, (x, y) => groundU(x, y) + 0.01, efloor, false), s[2]), { color: STYLE.G.glow, opacity: 0.2, edge: 0.3, side: THREE.FrontSide, grad: 0.5 }), 'band', RO.band);
+      e.add(fillMesh(outward(wallGeo(pts, efloor, () => U(A_FT), false), s[2]), { color: STYLE.E1200.glow, opacity: 0.085, edge: 0.2, side: THREE.FrontSide, fade: [U(2600), U(12500)], fadeMin: 0.06 }), 'band', RO.band);
+      e.pick.pop();   // the Class E band is a faint veil over a whole side of the block: clicks go through it (the floor sheet and the tag pick Class E)
+      aa.add(fillMesh(outward(wallGeo(pts, () => U(A_FT), () => U(A_FT) + 2.6, false), s[2]), { color: STYLE.A.glow, opacity: 0.075, edge: 0.4, side: THREE.FrontSide, fade: [U(A_FT), U(A_FT) + 2.6], fadeMin: 0.25, grad: 0.8 }), 'band', RO.band);
     }
     const perim = densify(corners, 0.3, true);
     e.add(line(perim.map(([x, y]) => [x, efloor(x, y), -y]), { color: STYLE.E1200.glow, width: 1.2, opacity: 0.6 }, true), 'line', RO.line);
-    aa.add(line(atY(corners, U(A_FT)), { color: STYLE.A.glow, width: 1.3, opacity: 0.45 }, true), 'line', RO.line);
-    const lid = new THREE.Mesh(capGeo(corners, null, U(A_FT)), shellMat({ color: STYLE.A.glow, opacity: 0.018, edge: 0, dots: 1.2 })); aa.add(lid, 'fill', RO.band); aa.pick.pop();   // the lid is not picked: it covers everything
+    aa.add(line(atY(corners, U(A_FT)), { color: STYLE.A.glow, width: 1.2, opacity: 0.3 }, true), 'line', RO.line);
+    const lid = new THREE.Mesh(capGeo(corners, null, U(A_FT)), shellMat({ color: STYLE.A.glow, opacity: 0.022, edge: 0, dots: 1.2 })); aa.add(lid, 'fill', RO.band); aa.pick.pop();   // the lid is not picked: it covers everything
     e.tag = { text: 'Class E', side: 9000, prio: 6 }; gg.tag = { text: 'Class G', side: 'g', prio: 6 }; aa.tag = { text: 'Class A', side: A_FT + 1400, prio: 6 };
     register(e); register(gg); register(aa);
   }

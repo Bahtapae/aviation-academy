@@ -18,6 +18,13 @@ export class Sounds {
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0008, at + dur);
     o.connect(g).connect(this.out); o.start(at); o.stop(at + dur + 0.02);
   }
+  // a plain steady tone with soft edges (Section 9: a VOR's Morse identifier, 1020 Hz)
+  beep({ t = 0, dur = 0.1, freq = 1020, gain = 0.12 }) {
+    if (!this.on || !this.ensure()) return; const c = this.ctx, at = c.currentTime + t, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, at);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain, at + 0.006); g.gain.setValueAtTime(gain, at + Math.max(0.007, dur - 0.006)); g.gain.linearRampToValueAtTime(0, at + dur);
+    o.connect(g).connect(this.out); o.start(at); o.stop(at + dur + 0.02);
+  }
   latch() { this.burst({ freq: 2600, q: 5, gain: 0.32, dur: 0.01 }); this.burst({ t: 0.045, freq: 1700, q: 4, gain: 0.22, dur: 0.018 }); this.tone({ t: 0.045, dur: 0.05, f0: 520, f1: 380, gain: 0.04, type: 'triangle' }); }
   thunk(soft = 1) { this.tone({ dur: 0.14, f0: 140, f1: 60, gain: 0.22 * soft }); this.burst({ freq: 420, q: 1.2, gain: 0.16 * soft, dur: 0.07, type: 'lowpass' }); }
   close() { this.thunk(1.2); this.burst({ t: 0.03, freq: 2300, q: 5, gain: 0.25, dur: 0.012 }); }

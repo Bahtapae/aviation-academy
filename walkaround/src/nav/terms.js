@@ -24,6 +24,8 @@ export const TERMS = {
   isogonic: { label: 'Isogonic line', def: 'A line on the chart joining places that have the same variation. On a sectional it is a dashed magenta line with its value, like 10°W.', src: [g('Isogonic lines'), p16(6)] },
   agonic: { label: 'Agonic line', def: 'The line where the variation is zero: true north and magnetic north are in the same direction there.', src: [g('Agonic line'), p16(7)] },
   radial: { label: 'Radial', def: 'A line of magnetic bearing going outward from a VOR station. The 090 radial runs east from the station.', src: [{ label: 'PHAK 16-22', url: `${PHAK16}#page=22` }] },
+  vor: { label: 'VOR (VHF omnidirectional range)', def: 'A radio station on the ground. The VOR receiver in the airplane uses its signal to show the radial you are on: the line from the station, measured in degrees clockwise from magnetic north.', src: [g('Very-high frequency omnidirectional range (VOR)'), p16(22)] },
+  cdi: { label: 'CDI (course deviation indicator)', def: 'The needle on the VOR instrument. It shows whether the course set on the OBS is to your left or right, and by how much, whatever way the nose points.', src: [g('CDI'), p16(24)] },
   bearing: { label: 'Bearing', def: 'The direction to or from a point, measured clockwise in degrees from true north, magnetic north or another reference.', src: [{ label: 'Pilot/Controller Glossary: Bearing', url: PCG_B }] },
   checkpoint: { label: 'Checkpoint', def: 'A landmark you pick on the chart to check where you are as you fly: big, one of a kind, easy to see from your altitude.', src: [p16(12)] },
   pilotage: { label: 'Pilotage', def: 'Navigating by looking out at landmarks and matching them to the chart.', src: [g('Pilotage'), p16(12)] },

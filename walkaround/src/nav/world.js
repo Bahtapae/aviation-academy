@@ -65,6 +65,17 @@ export function createWorld(S, { onPick } = {}) {
     else if (m.kind === 'landmark') put(grainElevator(m), m.x, m.y, 'lm:' + m.id);
     else if (m.kind === 'farm') put(farm(m), m.x, m.y, 'lm:' + m.id);
   }
+  // the VOR station on the field (Stage 3): a white round building with a cone on top, as VORs often look. Drawn wider
+  // than true, like the other small things.
+  function vorStation() {
+    const g = new THREE.Group(), w = std('#f3f5f7', { roughness: 0.5 }), grey = std('#aeb6bd'), r = 0.02 * W, h = U(14);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), w); base.position.y = h / 2; g.add(base);
+    const roof = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.25, r * 1.25, U(2), 24), grey); roof.position.y = h + U(1); g.add(roof);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(r * 0.55, U(16), 18), w); cone.position.y = h + U(2) + U(8); g.add(cone);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.9, 0.0025, 6, 40), grey); ring.rotation.x = Math.PI / 2; ring.position.y = h + U(1); g.add(ring);
+    return g;
+  }
+  for (const n of REGION.navaids || []) put(vorStation(), n.x, n.y, 'nav:' + n.id);
   // the other charted towers (Section 8 has them on the chart only): plain masts
   for (const o of L.obstacles) if (o.id !== 'twr-ridge') put(radioTower(o), o.x, o.y, 'obst:' + o.id);
 
@@ -169,9 +180,36 @@ export function createWorld(S, { onPick } = {}) {
   const syncTags = () => { for (const t of lmTags) t.show = lmOn && !(hl && hl.id === t.fid); S.kick(); };
   const showLandmarkTags = (on) => { lmOn = !!on; syncTags(); };
 
+  // ---------------------------------------------------------------- Part 6: smoke from the wildfire on the Ridge (under
+  // the TFR), a leaning column of soft grey puffs drifting downwind (the wind from about 320°T carries it south-east)
+  let smoke = null, puffTex = null;
+  function setSmoke(on) {
+    if (!!on === !!smoke) return;
+    if (!on) { root.remove(smoke); smoke.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); smoke = null; S.kick(); return; }
+    if (!puffTex) {                                   // one soft round puff, drawn once
+      const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+      puffTex = new THREE.CanvasTexture(c); puffTex.colorSpace = THREE.SRGBColorSpace;
+    }
+    const tfr = REGION.airspace.find((a) => a.id === 'tfr-fire'), cx = tfr.shape.cx + 0.3, cy = tfr.shape.cy + 1.2, g = new THREE.Group(), base = gy(cx, cy);
+    const down = 140 * D2R, dx = Math.sin(down), dy = Math.cos(down), n = 46;
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let i = 0; i < n; i++) {
+      const f = i / (n - 1), drift = f * f * 6 + rnd() * 0.6, h = U(300 + f * 8200);
+      const col = new THREE.Color().lerpColors(new THREE.Color('#5c534c'), new THREE.Color('#c9c4bd'), Math.min(1, f * 1.6));
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: col, transparent: true, opacity: 0.62 - f * 0.34, depthWrite: false, fog: false }));
+      const sc = 0.9 + f * 3.4 + rnd() * 0.6; m.scale.set(sc, sc * 0.85, 1);
+      m.position.set(cx + dx * drift + (rnd() - 0.5) * (0.4 + f), base + h, -(cy + dy * drift + (rnd() - 0.5) * (0.4 + f))); m.renderOrder = -2; g.add(m);
+    }
+    // the fire itself: a few orange glows on the slope
+    for (let i = 0; i < 5; i++) { const gx = cx + (i - 2) * 0.35, gyy = cy + Math.sin(i * 1.9) * 0.3, m = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: i % 2 ? '#ff8a2a' : '#ffb347', transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      m.scale.set(0.55, 0.4, 1); m.position.set(gx, gy(gx, gyy) + 0.08, -gyy); m.renderOrder = -2; g.add(m); }
+    smoke = g; root.add(g); S.kick();
+  }
+
   S.kick();
-  return { highlight, clear: clearHl, flyTo: (id, o) => { const f = FEATS.get(id); if (f) flyTo(f, o); }, lookFrom, pickAt, groundFeature, showLandmarkTags, get highlighted() { return hl ? hl.id : null; }, root,
-    dispose() { clearHl(); scene.remove(root); canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointerup', onUp); } };
+  return { highlight, clear: clearHl, setSmoke, flyTo: (id, o) => { const f = FEATS.get(id); if (f) flyTo(f, o); }, lookFrom, pickAt, groundFeature, showLandmarkTags, get highlighted() { return hl ? hl.id : null; }, root,
+    dispose() { clearHl(); setSmoke(false); puffTex?.dispose(); scene.remove(root); canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointerup', onUp); } };
 }
 
 function chaikin(pts) { if (pts.length < 3) return pts; const o = [pts[0]]; for (let i = 0; i < pts.length - 1; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1]; o.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25], [ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]); } o.push(pts.at(-1)); return o; }

@@ -19,18 +19,20 @@ import { PART3 } from './part3.js';
 import { terms, wireTerms } from './terms.js';
 import { WIDGETS } from './widgets.js';
 import { newSeed, sdiff } from './navmath.js';
+import { PART4 } from './part4.js';
+import { PART5 } from './part5.js';
+import { PART6 } from './part6.js';
+import { ACTS } from './acts.js';
 
 // the six parts of the brief; 2 to 6 come in later stages
 export const PARTS = [
-  PART1, PART2, PART3,
-  { id: '4', title: 'Fly the leg', soon: 'Stage 3', goal: 'Pilotage and dead reckoning: fly the leg in 3D, check off the checkpoints and answer “Where am I?”.' },
-  { id: '5', title: 'VOR, GPS and getting help', soon: 'Stage 3', goal: 'Tune and identify the VOR, read a radial, use GPS as a cross-check and know who to call.' },
-  { id: '6', title: 'Divert and lost', soon: 'Stage 3', goal: 'Divert around a TFR or weather, and the steps to take when you are not sure where you are.' },
+  PART1, PART2, PART3, PART4, PART5, PART6,
 ];
-const NAME = { predict: 'Predict first', look: 'Look', worked: 'Worked example', measure: 'Measure', calc: 'Try it', rank: 'Checkpoints', real: 'Real chart', checkride: 'Checkride corner', end: 'Done' };
+const NAME = { predict: 'Predict first', look: 'Look', worked: 'Worked example', measure: 'Measure', calc: 'Try it', rank: 'Checkpoints', real: 'Real chart', checkride: 'Checkride corner', act: 'Try it', end: 'Done' };
 // what a part's progress ticks are made of: one per kind of step it has
-const KLABEL = { looks: 'Looks', worked: 'Worked', guided: 'With clues', own: 'On your own', rank: 'Checkpoints', real: 'Real chart', oral: 'Checkride' };
-const keyOf = (x) => (x.kind === 'look' ? 'looks' : x.kind === 'worked' ? 'worked' : x.kind === 'measure' || x.kind === 'calc' ? x.mode : x.kind === 'rank' ? 'rank' : x.kind === 'real' ? 'real' : x.kind === 'checkride' ? 'oral' : null);
+const KLABEL = { looks: 'Looks', worked: 'Worked', guided: 'With clues', own: 'On your own', spin: 'Predict', gps: 'GPS', flight: 'The flight', where: 'Where am I?', haze: 'Haze day', morse: 'Identify', needle: 'Fly the Needle', track: 'Intercept and track', fix: 'VOR fix', rank: 'Checkpoints', real: 'Real chart', oral: 'Checkride' };
+// an activity step ('act', acts.js) has its own tick (s.tick), or counts as the guided / own try (s.mode)
+const keyOf = (x) => (x.kind === 'look' ? 'looks' : x.kind === 'worked' ? 'worked' : x.kind === 'measure' || x.kind === 'calc' ? x.mode : x.kind === 'act' ? (x.mode || x.tick) : x.kind === 'rank' ? 'rank' : x.kind === 'real' ? 'real' : x.kind === 'checkride' ? 'oral' : null);
 const kindsOf = (P) => Object.keys(KLABEL).filter((k) => P.steps.some((x) => keyOf(x) === k));
 const needOf = (P) => P.steps.find((x) => x.mode === 'own')?.need || 1;
 const ownN = (pr) => pr.own ? (pr.own.n ?? (pr.own.right ? 1 : 0)) : 0;
@@ -40,7 +42,15 @@ export function createStudy(ctx) {
   const { body, live, store } = ctx;
   const prog = (id) => (store.data.study[id] ||= {});
   const partOf = (n) => PARTS.find((p) => String(p.id) === String(n) && !p.soon);
-  const cur = { part: null, step: 0, shown: 0, clues: 0, picks: new Set(), found: [], tries: 0, notes: null, input: { tc: '', nm: '' }, showMe: false, pick: null, calcIn: {}, prob: null, widget: {} };
+  const cur = { part: null, step: 0, shown: 0, clues: 0, picks: new Set(), found: [], tries: 0, notes: null, input: { tc: '', nm: '' }, showMe: false, pick: null, calcIn: {}, prob: null, widget: {}, act: null };
+  // an activity step's helpers (acts.js): its progress, saving, the card, the live region, a named mistake
+  const actApi = (s) => ({ s, ctx, store, body, get P() { return cur.part; }, get pr() { return prog(cur.part.id); },
+    save: () => store.save(), redraw: () => { if (cur.part && S_() === s) draw(); }, live: (t) => { live.textContent = t; }, strip, reveal, esc,
+    focus: (sel) => focusQuiet(typeof sel === 'string' ? body.querySelector(sel) : sel),
+    miss: (k) => { const m = prog(cur.part.id).missed ||= {}; m[k] = (m[k] || 0) + 1; },
+    navlog: () => ctx.done?.(cur.part, { done: { navlog: 'p4' } }, prog(cur.part.id)),
+    isCurrent: () => !!cur.part && S_() === s });
+  const stopAct = () => { if (cur.act) { try { cur.act.stop?.(); } catch (e) { console.warn('activity stop', e); } cur.act = null; } };
   let POOL = null; const pool = () => (POOL ||= legPool());
 
   // ---------------------------------------------------------------- minutes: time spent on a part, while someone is there
@@ -61,12 +71,13 @@ export function createStudy(ctx) {
 
   // ---------------------------------------------------------------- home
   const doneOf = (P, pr) => { const all = { looks: !!pr.looks, worked: !!pr.worked, guided: !!pr.guided?.right, own: ownN(pr) >= needOf(P), rank: !!pr.rank?.checked, real: pr.real?.pick != null, oral: !!pr.oral?.shown };
+    for (const x of P.steps) if (x.kind === 'act' && x.tick) all[x.tick] = !!pr.acts?.[x.tick]?.done;
     const d = {}; for (const k of kindsOf(P)) d[k] = all[k]; return d; };
   const isDone = (P, pr) => Object.values(doneOf(P, pr)).every(Boolean);
   const ticks = (P, pr) => { const d = doneOf(P, pr), need = needOf(P);
     return `<ul class="ticks" aria-label="Progress">${kindsOf(P).map((k) => `<li class="${d[k] ? 'done' : ''}"><i aria-hidden="true">${d[k] ? '✓' : ''}</i>${KLABEL[k]}${k === 'own' && need > 1 ? ` <span class="muted">${Math.min(need, ownN(pr))}/${need}</span>` : ''}<span class="sr">${d[k] ? ', done' : ', not yet'}</span></li>`).join('')}</ul>`; };
   function home() {
-    cur.part = null; ctx.tools?.step(null, null, {});
+    stopAct(); cur.part = null; ctx.tools?.step(null, null, {});
     ctx.scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' }, plotter: null });
     const live1 = PARTS.filter((p) => !p.soon), done = live1.filter((P) => isDone(P, prog(P.id))).length;
     body.innerHTML = `<div class="phead"><span class="chip">Study</span><span class="count">${done} of ${PARTS.length} parts done</span></div>
@@ -100,6 +111,7 @@ export function createStudy(ctx) {
   const legOf = (s, pr) => (s.leg === 'gen' ? ownLeg(pr) : { ...LEGS[s.leg], from: { name: 'Aviationary Field (KXYZ)' }, to: { name: 'Cedar Flats (KXYW)' } });
   function enter({ animate = true } = {}) {
     const P = cur.part, s = S_(), pr = prog(P.id);
+    stopAct(); if (s.kind === 'act') cur.act = ACTS[s.act](actApi(s));
     pr.step = cur.step; if (s.kind === 'look' && cur.step === looksIdx().at(-1)) pr.looks = true; store.save();
     cur.shown = s.kind === 'worked' && pr.worked ? s.steps.length + 1 : 0; cur.clues = 0; cur.tries = 0; cur.notes = null; cur.showMe = false;
     cur.picks = new Set(s.kind === 'predict' && pr.predict ? pr.predict.picks : []);
@@ -114,7 +126,8 @@ export function createStudy(ctx) {
   // the scene of a step, with what the step has already shown (a worked example done, a predict revealed)
   function applyStep({ animate = true } = {}) {
     const s = S_(), pr = prog(cur.part.id), P = cur.part;
-    const tool = (spec) => ctx.tools?.step(P, s, spec || {}, { animate });
+    // a tool that stops (the wind view) takes its airplane away: put the scene's own airplane back after it
+    const tool = (spec) => { ctx.tools?.step(P, s, spec || {}, { animate }); ctx.scenePlane?.(); };
     if (s.kind === 'predict' && pr.predict?.shown) { ctx.scene(merge(s.scene, s.reveal), { animate }); tool({ ...(s.revealTool || s.tool), replay: false }); return; }
     if (s.kind === 'measure') {
       const L = legOf(s, pr), sc = { ...s.scene, chart: { view: viewOf([L.a, L.b], 5), ...s.scene.chart, route: [L.a, L.b], mark: s.leg === 'gen' ? [{ x: L.a[0], y: L.a[1], text: 'From' }, { x: L.b[0], y: L.b[1], text: 'To' }] : null } };
@@ -126,7 +139,8 @@ export function createStudy(ctx) {
       for (let i = 0; i < Math.min(cur.shown, s.steps.length); i++) act(s.steps[i].act, { animate: false });
       return;
     }
-    if (s.kind === 'calc') { ctx.scene({ ...s.scene, plotter: null }, { animate }); tool(calcTool(s, pr)); return; }
+    if (s.kind === 'calc') { ctx.scene({ ...(cur.prob?.scene || s.scene), plotter: null }, { animate }); tool(calcTool(s, pr)); return; }
+    if (s.kind === 'act') { ctx.scene({ ...s.scene, plotter: null }, { animate }); tool(s.tool); cur.act?.enter?.({ animate }); return; }
     ctx.scene({ ...s.scene, plotter: null }, { animate }); tool(s.tool);
   }
   // the tools of a number problem: the step's own, with the problem's ladder and 3D (they change once it is right)
@@ -266,7 +280,7 @@ export function createStudy(ctx) {
       main = `<span class="chip">${s.mode === 'guided' ? (p.blanks ? 'Fill in the blanks' : 'Try it, with clues') : 'On your own'}</span><h2 tabindex="-1">${esc(s.ask)}</h2>
         ${s.mode === 'own' && need > 1 ? `<p class="muted">${Math.min(need, ownN(pr))} of ${need} done${ownN(pr) > need ? ` (${ownN(pr)} in all)` : ''}. Each one is new.</p>` : ''}
         <dl class="facts">${p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}
-        <p class="paperfirst">Work it on paper first, then write your answers here.${s.tool?.compassBtn ? ' <button type="button" class="small" data-act="cockpit">Deviation card</button>' : ''} <button type="button" class="small" data-act="e6b">E6B</button></p>
+        <p class="paperfirst">Work it on paper first, then write your answers here.${s.tool?.compassBtn ? ' <button type="button" class="small" data-act="cockpit">Deviation card</button>' : ''} <button type="button" class="small" data-act="e6b">E6B</button>${p.leg ? ` <button type="button" class="small" data-act="plotter" aria-pressed="${ctx.plotter.state.open}">Plotter</button>` : ''}</p>
         ${fields}
         ${right ? `<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Right.</p><p>${p.explain}</p>${p.trap ? `<p class="trap">${p.trap}</p>` : ''}${a.tries > 1 ? `<p class="muted">On try ${a.tries}.</p>` : ''}</div>`
           : notes ? `<div class="qresult is-wrong" tabindex="-1"><p class="verdict no">${Object.values(notes.ok).filter(Boolean).length ? `${Object.values(notes.ok).filter(Boolean).length} of ${p.fields.length} right.` : 'Not quite.'}</p>
@@ -287,6 +301,10 @@ export function createStudy(ctx) {
           ${r.pick === s.answer ? '' : `<p class="theanswer"><b>The right answer:</b> ${esc(s.choices[s.answer][0])}</p>`}${s.evidence ? `<div class="ev"><span class="evtag">${esc(s.evidence.tag)}</span><p>${s.evidence.html}</p></div>` : ''}${srcs(s.src)}</div>` : ''}
         <p class="acs">ACS ${esc(s.acs)}</p>`;
       foot = `${back}${checked ? `<button type="button" data-act="unreal">Try again</button>${next()}` : `<button type="button" class="primary" data-act="realcheck" data-primary ${picked == null ? 'disabled' : ''}>Check</button>`}`;
+    } else if (s.kind === 'act') {
+      const A = cur.act, done = stepDone(s, pr);
+      main = `<span class="chip">${esc(s.chip || NAME.act)}</span><h2 tabindex="-1">${esc(s.ask)}</h2>${s.intro ? `<p class="say">${s.intro}</p>` : ''}${A.html()}${srcs(s.src)}${s.acs ? `<p class="acs">ACS ${esc(s.acs)}</p>` : ''}`;
+      foot = `${back}${A.foot ? A.foot() : ''}${A.hideNext?.() ? '' : next(done ? 'Next' : 'Skip for now', done && !A.busy?.())}`;
     } else if (s.kind === 'checkride') {
       const o = pr.oral || {};
       main = `<span class="chip">Checkride corner</span><h2 tabindex="-1">${esc(s.ask)}</h2>
@@ -304,6 +322,7 @@ export function createStudy(ctx) {
     }
     body.innerHTML = terms(`${head}<div class="pmain">${main}</div><div class="pfoot">${foot}</div>`);
     if (s.kind === 'look' && s.widget && WIDGETS[s.widget]) WIDGETS[s.widget].mount(body, { onChange: (v) => { cur.widget = v; ctx.tools?.widget?.(s.widget, v); } });
+    if (s.kind === 'act') cur.act.mount?.(body);
     ctx.sheetTitle?.(`Part ${P.id} · ${s.kind === 'look' ? s.name : s.name || NAME[s.kind]}`, minsLeft());
   }
   function stepDone(x, pr) {
@@ -314,6 +333,7 @@ export function createStudy(ctx) {
     if (x.kind === 'rank') return !!pr.rank?.checked;
     if (x.kind === 'real') return pr.real?.pick != null;
     if (x.kind === 'checkride') return !!pr.oral?.shown;
+    if (x.kind === 'act') return x.mode === 'own' ? ownN(pr) >= (x.need || 1) : x.mode === 'guided' ? !!pr.guided?.right : !!pr.acts?.[x.tick]?.done;
     if (x.kind === 'end') return isDone(cur.part, pr);
     return !!pr.looks;
   }
@@ -394,7 +414,7 @@ export function createStudy(ctx) {
   function calcAnother() {
     const s = S_(), pr = prog(cur.part.id); let k = newSeed(); if (k === pr.ownSeed) k = newSeed();
     pr.ownSeed = k; store.save(); cur.prob = s.gen(k); cur.calcIn = {}; cur.notes = null; cur.tries = 0; cur.showMe = false; cur.clues = 0;
-    applyCalcTool(); draw(); focusQuiet(body.querySelector('h2'));
+    if (cur.prob.scene) ctx.scene({ ...cur.prob.scene, plotter: null }); applyCalcTool(); draw(); focusQuiet(body.querySelector('h2'));
     live.textContent = 'A new problem. ' + cur.prob.facts.map(([a, b]) => `${a}: ${strip(b)}.`).join(' ');
   }
   const num = (v) => { const t = String(v ?? '').trim().replace(/[°tT\s]|nm|NM/g, '').replace(',', '.'); if (!t) return null; const x = Number(t); return Number.isFinite(x) ? x : NaN; };
@@ -439,9 +459,9 @@ export function createStudy(ctx) {
   }
   function togglePlotter() {
     const s = S_(); if (ctx.plotter.state.open) { ctx.plotter.close(); draw(); return; }
-    const L = legOf(s, prog(cur.part.id));
+    const L = s.kind === 'calc' && cur.prob?.leg ? cur.prob.leg : legOf(s, prog(cur.part.id));
     // starts beside the line, turned a little: placing it is the student's job
-    const at = s.scene.plotter && s.leg === 'practice' ? s.scene.plotter : { hole: [L.mid[0] + 3.5, L.mid[1] - 4.5], brg: (L.grid + 35) % 360 };
+    const at = s.scene?.plotter && s.leg === 'practice' ? s.scene.plotter : { hole: [L.mid[0] + 3.5, L.mid[1] - 4.5], brg: (L.grid + 35) % 360 };
     ctx.plotter.open(at); ctx.showChart?.(); draw();
     focusQuiet(ctx.plotter.el);
   }
@@ -460,6 +480,7 @@ export function createStudy(ctx) {
   body.addEventListener('click', (e) => {
     if (ctx.mode() !== 'study' || !cur.part) return;
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.a && cur.act) { cur.act.click?.(b, e); return; }
     if (b.dataset.go != null) return go(+b.dataset.go);
     if (b.dataset.choice != null) { cur.picked = +b.dataset.choice; draw(); focusQuiet(body.querySelector(`[data-choice="${b.dataset.choice}"]`)); return; }
     if (b.dataset.see) return see(b.dataset.see);
@@ -494,6 +515,7 @@ export function createStudy(ctx) {
   // a symbol picked on the chart or in 3D: the "find three" look counts it
   function feature(id) {
     if (!cur.part || ctx.mode() !== 'study') return;
+    if (cur.act?.feature?.(id)) return;
     const s = S_(); if (!s.task || !id || cur.found.includes(id)) return;
     if (cur.found.length >= s.task.need) return;
     cur.found.push(id); const pr = prog(cur.part.id); pr.found = cur.found.slice(); store.save();
@@ -504,12 +526,14 @@ export function createStudy(ctx) {
   function key(e) {
     if (!cur.part) return false;
     const s = S_();
+    if (cur.act?.key?.(e)) return true;
     if (s.kind === 'real' && !prog(cur.part.id).real) { const k = e.key.toLowerCase(), pos = ['1', '2', '3'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c'].indexOf(k);
       if (pos >= 0) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]`); if (b) { b.click(); return true; } } }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }
   const state = () => { if (!cur.part) return { home: true }; const s = S_(), pr = prog(cur.part.id); return { part: cur.part.id, step: cur.step, steps: cur.part.steps.length, kind: s.kind, name: s.name, mode: s.mode || null, shown: cur.shown, clues: cur.clues, tries: cur.tries, notes: cur.notes ? cur.notes.notes.map((q) => q.kind) : null, found: cur.found.slice(), order: cur.order ? cur.order.slice() : null, pick: cur.pick, saved: JSON.parse(JSON.stringify(pr)), leg: s.kind === 'measure' ? (({ a, b, tc, nm, sm, name }) => ({ a, b, tc, nm, sm, name }))(legOf(s, pr)) : null,
+    act: cur.act ? cur.act.state?.() || {} : null,
     calc: s.kind === 'calc' ? { seed: cur.prob.seed, kind: cur.prob.kind, fields: cur.prob.fields.map((f) => f.k), answer: { ...cur.prob.answer }, input: { ...cur.calcIn }, right: isRight(s, pr), ok: cur.notes ? { ...cur.notes.ok } : null } : null }; };
-  return { home, open, key, state, feature, calcCheck, redraw: () => { if (cur.part) draw(); }, quiz, isDone: (id) => { const P = partOf(id); return P ? isDone(P, prog(P.id)) : false; }, doneOf: (id) => { const P = partOf(id); return P ? doneOf(P, prog(P.id)) : null; }, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, check, clue, another, showMe, togglePlotter, reveal: reveal_, rankCheck, move, see, get part() { return cur.part; }, plotterOn, PARTS, leg: mkLeg };
+  return { home, open, key, state, feature, stop: stopAct, get act() { return cur.act; }, calcCheck, redraw: () => { if (cur.part) draw(); }, quiz, isDone: (id) => { const P = partOf(id); return P ? isDone(P, prog(P.id)) : false; }, doneOf: (id) => { const P = partOf(id); return P ? doneOf(P, prog(P.id)) : null; }, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, check, clue, another, showMe, togglePlotter, reveal: reveal_, rankCheck, move, see, get part() { return cur.part; }, plotterOn, PARTS, leg: mkLeg };
 }

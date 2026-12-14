@@ -52,6 +52,7 @@ function scene(sc = {}, { animate = true } = {}) {
   chart.setMark(c.mark || null);
   chart.setPlane(c.plane || null);
   chart.highlightFeature(c.feature || null);
+  chart.setTfr(!!c.tfr);
   if (sc.plotter === null) plotter.close(); else if (sc.plotter) plotter.open(sc.plotter);
   applyWorld(sc, { animate: anim });
 }
@@ -59,6 +60,8 @@ function applyWorld(sc, { animate = true } = {}) {
   const S = st.S, W = st.W, w = sc.world || {}; if (!S || !W) return;
   S.resize?.();
   S.setRoute?.(route3d());
+  S.setTfr?.(!!(sc.chart?.tfr || w.tfr)); W.setSmoke?.(!!w.smoke);
+  if (w.plane) { S.setPlane(w.plane, { animate: false }); st.wPlane = true; } else if (st.wPlane) { S.setPlane(null, { animate: false }); st.wPlane = false; }
   setDrape(w.drape ?? st.userDrape);
   W.showLandmarkTags(w.tags !== false);
   if (w.feature) W.highlight(w.feature, { fly: w.fly !== false && !w.pose, animate }); else W.clear();
@@ -77,6 +80,7 @@ $('#drape').onclick = () => { st.userDrape = !st.drape; setDrape(st.userDrape); 
 
 // ---------------------------------------------------------------- symbol <-> world
 function pick(id, from) {
+  if (st.lockPick) return;                                  // a "Where am I?" drop: picking would give the answer away
   st.sel = id || null;
   chart.highlightFeature(st.sel);
   if (st.W) st.W.highlight(st.sel, { fly: from !== '3d' });
@@ -223,12 +227,16 @@ function see(feat, from, alt) {
 const study = createStudy({
   body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld,
   featureAt: (id) => FEATS.get(id) || null, see, tools,
+  get S() { return st.S; }, get W() { return st.W; }, get V() { return st.V; }, world: $('#world'), stage: $('#stage'), navlogUI: () => navlog,
+  showPanel: () => { if (phone()) setSheet(true); },
+  scenePlane: () => { const w = st.sc?.world; if (w?.plane && st.S) st.S.setPlane(w.plane, { animate: false }); },
+  lockPick: (on) => { st.lockPick = !!on; document.body.classList.toggle('pick-locked', !!on); }, setDrape: (on) => setDrape(on ?? st.userDrape),
   done: (P, s) => { if (s.done?.navlog) { navlog.sync(); store.save(); $('#navlog-btn').classList.add('new'); $('#panel-live').textContent += ' Your nav log has new numbers.'; } }, route: (pts) => { chart.setRoute(pts || null, { label: null }); st.S?.setRoute?.(pts || null); }, highlight: (id, o) => { chart.highlightFeature(id); st.W?.highlight(id, o); },
 });
 
 // ---------------------------------------------------------------- modes and the address
 function setMode(m) {
-  if (st.mode === m) return; st.mode = m; document.body.dataset.mode = m;
+  if (st.mode === m) return; if (st.mode === 'study' && m !== 'study') study.stop(); st.mode = m; document.body.dataset.mode = m;
   for (const a of document.querySelectorAll('#modes a')) a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false');
   st.sel = null;
   if (m === 'explore') { tools.step(null, null, {}); plotter.close(); scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } }); renderExplore(); }

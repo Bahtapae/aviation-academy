@@ -9,7 +9,7 @@
 // The reader can move the chart (wheel or pinch to zoom, drag or two fingers to pan, double-click to zoom in, the
 // buttons); the lesson can draw on it (setRoute, setMark, setPlane). Symbol facts: section8/stage1/facts-chart-symbols.md.
 import { REGION, BOUNDS, STYLE, AIRSPACE, outline, ringInner, heightGrid, isWater, ridgeX, ridgeCrestFt, airport, elevFt,
-  GEO, VARIATION, toLatLon, fromLatLon, trueCourse, trueToMag, NAVAIDS, LANDMARKS, features } from './geo.js';
+  GEO, VARIATION, VAR_W, meridianLean, toLatLon, fromLatLon, trueCourse, trueToMag, NAVAIDS, LANDMARKS, features } from './geo.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const L = REGION.land;
@@ -59,6 +59,9 @@ const PRIO = { as: 100, route: 99, own: 98, veil: 90, block: 80, apt: 80, pass: 
 const AIRLIKE = new Set(['as', 'veil', 'route', 'own']);   // labels that only have to keep clear of each other
 
 // ---------------------------------------------------------------- small helpers
+// Section 9: International Morse Code for a NAVAID's identifier (printed in its box on a sectional)
+const MORSE_ = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+const morseCode = (id) => String(id).toUpperCase().split('').map((c) => MORSE_[c] || '').join(' ');
 const el = (tag, attrs = {}, parent = null) => { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const f = (v) => (Math.round(v * 1000) / 1000).toString();
 const P = ([x, y]) => `${f(x)},${f(-y)}`;
@@ -110,6 +113,8 @@ function css(pre) {
 .${pre} .grat .tkm{stroke-opacity:.55;stroke-width:calc(var(--u)*5);stroke-dasharray:calc(var(--u)*1) calc(var(--pp,10px)*var(--k,1) - var(--u)*1)}
 .${pre} .grat .tkm10{stroke-opacity:.62;stroke-width:calc(var(--u)*11);stroke-dasharray:calc(var(--u)*1.3) calc(var(--pp,10px)*var(--k,1)*10 - var(--u)*1.3)}
 .${pre}.notk .grat .tkm,.${pre}.notk5 .grat .tkm10{display:none}
+.${pre}.novor .vor-num{display:none}
+.${pre} .vor-sym{cursor:pointer}
 .${pre} .iso{fill:none;stroke:${MAG};stroke-opacity:.9;stroke-width:calc(var(--u)*1.5);stroke-dasharray:calc(var(--u)*10) calc(var(--u)*6)}
 .${pre} [data-feat]{cursor:pointer}
 .${pre} .fhit{fill:none;stroke:#000;stroke-opacity:0;stroke-width:16px;pointer-events:stroke;cursor:pointer;outline:none}
@@ -284,7 +289,7 @@ export function createChart(host, opts = {}) {
   const defs = el('defs', {}, svg);
   { const cp = el('clipPath', { id: `${pre}-region`, clipPathUnits: 'userSpaceOnUse' }, defs); el('rect', { x: bx0, y: -by1, width: bx1 - bx0, height: by1 - by0 }, cp); }
   const clip = `url(#${pre}-region)`;
-  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LF = el('g', { class: 'fhl' }, svg), LR = el('g', { class: 'route' }, svg), LP = el('g', { class: 'airports' }, svg),
+  const L0 = el('g', { class: 'land', 'clip-path': clip }, svg), LA = el('g', { class: 'airspace', 'clip-path': clip }, svg), LV = el('g', { class: 'vor', 'clip-path': clip }, svg), LF = el('g', { class: 'fhl' }, svg), LR = el('g', { class: 'route' }, svg), LP = el('g', { class: 'airports' }, svg),
     LT = el('g', { class: 'labels' }, svg), LH = el('g', { class: 'hits' }, svg), LO = el('g', { class: 'own' }, svg), LM = el('g', { class: 'marks' }, svg), LX = el('g', { class: 'tools' }, svg);
   // Section 9 (opts.nav): the XYZ VOR with its compass rose, the route landmarks, and every named feature clickable
   // (emits 'feature' with a geo.js features() id). Section 8 leaves it off and its chart reads as before.
@@ -510,6 +515,35 @@ export function createChart(host, opts = {}) {
     for (const m of opts.mef || []) label('mef', m.at[0], m.at[1], (g) => { const t = el('text', { x: 0, y: 9, 'font-size': 27, 'font-weight': 700, fill: MEFC, 'text-anchor': 'middle', 'letter-spacing': '-.5px' }, g);
       const a = el('tspan', {}, t); a.textContent = String(Math.floor(m.ft / 1000)); const b = el('tspan', { 'font-size': 19 }, t); b.textContent = String(Math.round((m.ft % 1000) / 100)); });
     for (const r of L.roads) el('path', { class: 'fhit nss', d: pathD(chaikin(r.pts, false), false), 'data-feat': 'road:' + r.name }, LH);
+    // the VOR (FAA Chart Users' Guide p.25): on an airport it is an open circle; its compass rose is oriented to magnetic
+    // north (an arrow at 0), ticks every 5°, numbers every 30° in tens of degrees; the NAVAID box has the type on top,
+    // the name, the frequency, the identifier and its Morse code
+    for (const n of NAVAIDS) {
+      const R = 5.4, lean = meridianLean(n.x, n.y), gOf = (m) => (m - VAR_W + lean) * Math.PI / 180, at = (m, r) => [n.x + Math.sin(gOf(m)) * r, n.y + Math.cos(gOf(m)) * r];
+      const rose = el('g', { class: 'vor-rose' }, LV), tk = [];
+      for (let m = 0; m < 360; m += 5) { const L0_ = m % 30 === 0 ? 0.62 : m % 10 === 0 ? 0.42 : 0.24, [x0, y0] = at(m, R), [x1, y1] = at(m, R - L0_); tk.push(`M${f(x0)},${f(-y0)}L${f(x1)},${f(-y1)}`); }
+      el('circle', { class: 'nss', cx: f(n.x), cy: f(-n.y), r: R, fill: 'none', stroke: BLUE, 'stroke-width': 1.1, 'stroke-opacity': 0.9 }, rose);
+      el('path', { class: 'nss', d: tk.join(''), stroke: BLUE, 'stroke-width': 1, fill: 'none', 'stroke-opacity': 0.9 }, rose);
+      { const [x1, y1] = at(0, R - 0.1); el('path', { class: 'nss', d: `M${f(n.x)},${f(-n.y)}L${f(x1)},${f(-y1)}`, stroke: BLUE, 'stroke-width': 1.1, fill: 'none' }, rose); }
+      { const s = sym(LV, ...at(0, R + 0.02), (0 - VAR_W + lean), 'sym vor-arrow'); el('path', { d: 'M0,-7L3.6,1.5L-3.6,1.5Z', fill: BLUE }, s.g); }
+      for (let m = 0; m < 360; m += 30) { const s = sym(LV, ...at(m, R - 1.05), m - VAR_W + lean, 'sym vor-num'); const t = el('text', { x: 0, y: 3.4, 'font-size': 9.5, 'font-weight': 700, fill: BLUE, 'text-anchor': 'middle' }, s.g); t.textContent = String(m / 10); }
+      const dot = sym(LV, n.x, n.y, 0, 'sym vor-sym'); el('circle', { r: 3.2, fill: PAPER, stroke: BLUE, 'stroke-width': 1.6 }, dot.g); el('circle', { r: 0.9, fill: BLUE }, dot.g);
+      featTag(dot.g, 'nav:' + n.id);
+      const mo = (n.morse || morseCode(n.id));
+      const bx = label('navbox', n.x, n.y, (g) => {
+        const t0 = T(g, 0, -13, n.type, { size: 8.5, weight: 700, fill: BLUE }), t1 = T(g, 0, -1.5, n.name, { size: 10, weight: 700, fill: BLUE, ls: '.3px' }), t2 = T(g, 0, 11, `${n.freq} ${n.id}`, { size: 10, weight: 700, fill: BLUE, anchor: 'start' });
+        let w2 = 0; try { w2 = t2.getComputedTextLength(); } catch { /* not drawn */ } if (!w2) w2 = (n.freq.length + n.id.length + 1) * 6.2;
+        // the Morse code after the identifier: dots and dashes, a little gap between letters
+        const mg = el('g', {}, g); let x = 0; for (const ch of mo.split(' ')) { for (const c of ch) { if (c === '-') { el('rect', { x: f(x), y: 6.2, width: 4.4, height: 1.7, fill: BLUE }, mg); x += 6; } else { el('circle', { cx: f(x + 0.9), cy: 7.05, r: 1, fill: BLUE }, mg); x += 3.2; } } x += 3.4; }
+        const total = w2 + 7 + x, x0 = -total / 2; t2.setAttribute('x', f(x0)); mg.setAttribute('transform', `translate(${f(x0 + w2 + 7)},0)`);
+        let w1 = 0; try { w1 = Math.max(t1.getComputedTextLength(), t0.getComputedTextLength()); } catch { /* not drawn */ } if (!w1) w1 = n.name.length * 6.6;
+        const W = Math.max(total, w1) + 12, box = el('rect', { x: f(-W / 2), y: -10.5, width: f(W), height: 26, fill: PAPER, 'fill-opacity': 0.88, stroke: BLUE, 'stroke-width': 1.1, rx: 1 }); g.insertBefore(box, g.firstChild);
+        // the type sits on the box's top line, on a paper gap (Chart Users' Guide p.25: "type of NAVAID shown in top of box")
+        g.insertBefore(el('rect', { x: -9, y: -17, width: 18, height: 7, fill: PAPER }), t0);
+      }, { feat: 'nav:' + n.id });
+      // the box: up and to the right of the station by default, else the other corners
+      bx.cands = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => ({ x: n.x, y: n.y, fx: (b) => [sx > 0 ? 30 : -b.w - 30, sy < 0 ? -b.y - b.h - 30 : -b.y + 30] }));
+    }
   }
 
   // ---- own ship
@@ -565,7 +599,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
     // sizes that follow the zoom: the B/C band, the 700 ft vignette (capped on the screen), the NM ticks
     const V = SYM.E700.vignette;
     svg.style.setProperty('--ls', ls.toFixed(3)); svg.style.setProperty('--vk', Math.min(1, V.maxPx / (V.width * ppn)).toFixed(3)); svg.style.setProperty('--pp', ppn.toFixed(3) + 'px');
-    svg.classList.toggle('notk', ppn < 9); svg.classList.toggle('notk5', ppn < 1.6);
+    svg.classList.toggle('notk', ppn < 9); svg.classList.toggle('notk5', ppn < 1.6); svg.classList.toggle('novor', ppn < 4.2);
     // the scale bar: 2, 5, 10, 20 or 40 NM, whichever is about 50 to 110 px
     const nm = [1, 2, 5, 10, 20, 40].find((n) => n * ppn >= 46) || 40; sbar.style.width = Math.round(nm * ppn) + 'px'; stxt.textContent = nm + ' NM';
     if (listeners.frame.length) emit('frame', { view: vb, ppn });

@@ -6,6 +6,9 @@
 // by keys (arrows move, Shift + arrows turn 1°) and by its nudge buttons; every plotter mistake gets its message
 // (reciprocal, statute miles, far meridian, edge off the line, magnetic); Part 1 from start to finish, saved; a reload
 // carries on where the student stopped; reduced motion; a phone (sheet, swap, plotter, no sideways scroll); no WebGL.
+// Stage 3: Part 4's flight (calls, the two questions and their named mistakes, the nav log's actual times), "Where am
+// I?" by a tap on the chart and on a haze day, the VOR (predict, Fly the Needle, which airplane, Morse, GPS), Part 6's
+// diversion (named mistakes, one of your own) and the VOR fix, a reload, and reduced motion (the flight jumps, the track).
 const { open, report } = require('./guided-lib.cjs');
 const res = [], errs = [];
 const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
@@ -140,7 +143,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok('test' in sv && 'testBest' in sv && 'navlog' in sv && 'practice' in sv, 'the saved record has the shape the brief gives (study, test, testBest, navlog, practice)');
     // home lists the part as done; a reload in the middle carries on
     await p.evaluate(() => { location.hash = 'study'; }); await p.waitForTimeout(300);
-    ok(/Go over it again/.test(await p.textContent('.part:first-child .btn')) && await p.locator('.part.soon').count() === 3, 'Study home: Part 1 done, Parts 2 and 3 open, Parts 4 to 6 marked as coming');
+    ok(/Go over it again/.test(await p.textContent('.part:first-child .btn')) && await p.locator('.part.soon').count() === 0 && await p.locator('.part').count() === 6, 'Study home: Part 1 done, Parts 2 to 6 open (none marked as coming since Stage 3)');
     await p.evaluate(() => { __nav.store.data.study['1'] = { step: 5, looks: false, secs: 300 }; __nav.store.save(); });   // through the page's own store, which also saves when the page closes
     await p.reload(); await ready(p);
     ok(/Continue/.test(await p.textContent('.part:first-child .btn')) && /step 6/.test(await p.textContent('.part:first-child')), 'after a reload, the home offers to continue at step 6');
@@ -249,7 +252,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(await p.evaluate(() => document.querySelector('#navlog').hidden), 'Escape closes the nav log');
     // Study home, the words, and a reload in the middle of Part 2
     await p.evaluate(() => { location.hash = 'study'; }); await p.waitForTimeout(300);
-    ok(await p.locator('.part.soon').count() === 3, 'Study home: Parts 4 to 6 are still marked as coming');
+    ok(await p.locator('.part.soon').count() === 0 && await p.locator('.part').count() === 6, 'Study home: all six parts are open');
     await p.evaluate(() => { location.hash = 'words'; }); await p.waitForTimeout(300);
     ok(await p.locator('.gloss > div').count() >= 16 && await p.locator('.gloss a[href^="https://www.faa.gov"]').count() >= 16, 'the word list: every word with its FAA page');
     await p.evaluate(() => { __nav.store.data.study['2'].step = 7; __nav.store.save(); });
@@ -289,6 +292,128 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(await p.evaluate(() => __nav.wind.state().see && __nav.wind.state().streaks), 'See the wind: streaks and cloud shadows on');
     await p.click('#wind-btn'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => !__nav.wind.state().see), 'and off again');
+    await b.close(); errs.push(...e);
+  }
+
+  { // ------------------------------------------------------------ Stage 3: Parts 4 to 6
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study/4' });
+    await ready(p);
+    const act = (f, a) => p.evaluate(([f, a]) => { const A = __nav.study.act; return A && (typeof A[f] === 'function' ? A[f](...(a || [])) : A[f]); }, [f, a || []]);
+    const ast = () => p.evaluate(() => __nav.study.act && __nav.study.act.state());
+    const idx = (pid, f) => p.evaluate(([pid, f]) => __nav.PARTS.find((P) => P.id === pid).steps.findIndex(new Function('s', 'return ' + f)), [pid, f]);
+    const part = async (pid) => { await p.evaluate((pid) => { location.hash = 'study/' + pid; }, pid); await p.waitForTimeout(500); };
+    const fillQ = async (o) => { for (const [k, v] of Object.entries(o)) await p.fill(`#fq-${k}`, String(v)); await p.click('[data-a=check]'); await p.waitForTimeout(200); return ast(); };
+    // ---- Part 4: the flight
+    await go(p, await idx('4', "s.act === 'flight'")); await p.waitForTimeout(400);
+    await p.click('[data-a=takeoff]'); await p.waitForTimeout(600);
+    let f = await ast(); ok(f.phase === 'fly1' && f.m > 0 && await p.isVisible('.fhud'), `Part 4 flight: takeoff, the clock runs (${f.m.toFixed(2)} min), the controls show over the 3D view`);
+    await p.click('.fhud [data-h=abeam]'); await p.waitForTimeout(150);
+    f = await ast(); ok(f.phase === 'fly1' && !(f.calls || []).length && /Not abeam yet/.test(await p.textContent('.fhud')), 'a call far before the pass is refused ("not abeam yet")');
+    await act('seek', [f.trueAbeam[0].m - 0.03]); await p.click('.fhud [data-h=abeam]'); await p.waitForTimeout(300);
+    f = await ast(); const c0 = f.calls[0];
+    ok(f.phase === 'q1' && Math.abs(c0.m - f.trueAbeam[0].m) < 0.1 && c0.off > 1.5 && c0.off < 2.5, `abeam Ridge Pass at ${c0.m.toFixed(2)} min, ${c0.off.toFixed(2)} NM left of the course`);
+    const off = Math.round(c0.off * 10) / 10, a = Math.round(60 * off / 13.2);
+    f = await fillQ({ off, ang: (60 * off / 27.1).toFixed(1), ih: 297 + 2 * a, nh: 297 + a });
+    ok(!f.q1 && f.notes && f.notes.includes('whole-leg'), 'the angle worked over the whole leg is named ("whole-leg")');
+    f = await fillQ({ ang: a, ih: 297, nh: 297 + a }); ok(f.notes && f.notes.includes('old-heading') || f.notes.some((k) => /heading|intercept|steep|shallow/.test(k)), `a "get back" heading that is the old heading is named (${f.notes.join(',')})`);
+    f = await fillQ({ ih: 297 + 2 * a }); ok(f.q1 && f.q1.right && f.ih === 297 + 2 * a && f.nh === 297 + a, `q1 right: ${a}° off, MH ${297 + 2 * a} to get back, ${297 + a} to hold`);
+    await p.click('[data-a=flyon]'); await p.waitForTimeout(400); f = await ast();
+    ok(f.phase === 'fly2' && f.trueAbeam[1] && f.back, `the airplane turns and flies back to the line (back on it at ${f.back && f.back.m.toFixed(1)} min)`);
+    await act('seek', [f.trueAbeam[1].m - 0.03]); await p.click('.fhud [data-h=abeam]'); await p.waitForTimeout(300);
+    f = await ast(); const c1 = f.calls[1], ate = c1.m - c0.m, gs = 11.6 / ate * 60, dep = 14 * 60 + 5, eta = dep + c1.m + 2.3 / gs * 60;
+    const clk = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60) % 60).padStart(2, '0')}`;
+    ok(f.phase === 'q2' && Math.abs(c1.off) < 1, `abeam the grain elevator at ${c1.m.toFixed(2)} min, ${Math.abs(c1.off).toFixed(2)} NM from the line`);
+    f = await fillQ({ ate: ate.toFixed(2), gs: (11.6 / ate).toFixed(2), eta: clk(eta) }); ok(!f.q2 && f.notes.includes('hours'), 'NM per minute for knots is named ("hours")');
+    f = await fillQ({ gs: gs.toFixed(1) }); ok(f.q2 && f.q2.right, `q2 right: ${ate.toFixed(2)} min between, ${gs.toFixed(1)} kt, new ETA ${clk(eta)}`);
+    await p.click('[data-a=flyon]'); await p.waitForTimeout(300); f = await ast();
+    await act('seek', [f.endM - 0.02]); await p.waitForFunction(() => __nav.study.act.state().phase === 'end', null, { timeout: 60000 }).catch(() => {});
+    f = await ast(); let sv = await saved(p), fl = sv.study['4'].acts.flight;
+    ok(f.phase === 'end' && fl.done && fl.toc > 8 && fl.toc < 10, `over Cedar Flats at ${f.end && f.end.toFixed(1)} min: the flight is saved (top of climb ${fl.toc && fl.toc.toFixed(1)} min)`);
+    const nl = sv.navlog; ok(nl && nl.filled.p4 && nl.rows.find((r) => r.id === 'elevator').gsAct && nl.rows.find((r) => r.id === 'apt:KXYW').ata && nl.actual.ete, `the nav log has the actual times: ATA ${nl.rows.map((r) => r.ata).join(' / ')}`);
+    // ---- Part 4: "Where am I?", by a tap on the chart, then the haze day
+    for (const tick of ['where', 'haze']) {
+      await go(p, await idx('4', `s.act === '${tick}'`)); await p.waitForTimeout(800);
+      let w = await ast(); ok(w.drop && w.hintList.length >= 2 && await p.evaluate(() => document.body.classList.contains('where-on')), `"${tick}": a drop near the course, ${w.hintList.length} hints, names hidden in 3D`);
+      if (tick === 'haze') ok(w.haze, 'haze day: the mist is in the 3D view');
+      const xy = await p.evaluate((d) => { const r = __nav.chart.el.getBoundingClientRect(), q = __nav.chart.toPx(d.x + 0.4, d.y); return [r.left + q[0], r.top + q[1]]; }, w.drop);
+      await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(400); w = await ast();
+      ok(w.result && w.result.nm < 1 && /Spot on/.test(await p.textContent('#panel-body')), `"${tick}": a tap on the chart 0.4 NM from the drop is "Spot on" (${w.result && w.result.nm.toFixed(2)} NM)`);
+      const n0 = w.n; await p.click('[data-a=next]'); await p.waitForTimeout(400); w = await ast(); ok(!w.result && w.drop && w.n >= n0, `"${tick}": the next drop`);
+    }
+    // ---- Part 5: the needle, which airplane, Morse, GPS
+    await part('5');
+    await go(p, await idx('5', "s.act === 'spin'")); await p.waitForTimeout(400);
+    await p.click('label:has([data-spin=stays])'); await p.click('[data-a=lock]'); await p.waitForTimeout(500);
+    let v = await ast(); ok(v.done && v.pick === 'stays', 'Part 5 predict: "the needle stays" is locked in and saved');
+    await go(p, await idx('5', "s.act === 'needle'")); await p.waitForTimeout(500);
+    await act('setObs', [287]); await act('put', [287, 12]); v = await ast(); ok(v.cdi.flag === 'FROM' && Math.abs(v.cdi.dev) < 1 && v.tasks.from, 'Fly the Needle: on the 287 radial with 287 set: FROM, centered');
+    await act('put', [107, 6]); v = await ast(); ok(v.cdi.flag === 'TO' && Math.abs(v.cdi.dev) < 1 && v.tasks.to, 'on the 107 radial with 287 set: TO, centered');
+    const dev0 = v.cdi.dev; for (let k = 0; k < 7; k++) await p.click('[data-a=tr]'); v = await ast();
+    ok(v.done && v.tasks.turn && Math.abs(v.cdi.dev - dev0) < 1e-9, 'turning the airplane all the way round does not move the needle');
+    const dragFrom = await p.evaluate(() => { const g = document.querySelector('.np-plane'); const r = g.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    const p0 = (await ast()).p; await p.mouse.move(...dragFrom); await p.mouse.down(); await p.mouse.move(dragFrom[0] + 60, dragFrom[1] + 20, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(200);
+    v = await ast(); ok(Math.hypot(v.p[0] - p0[0], v.p[1] - p0[1]) > 0.5, `dragging the airplane on the chart moves it (${Math.hypot(v.p[0] - p0[0], v.p[1] - p0[1]).toFixed(1)} NM)`);
+    await go(p, await idx('5', "s.act === 'which' && s.mode === 'guided'")); await p.waitForTimeout(400);
+    v = await ast(); const wrong = (v.answer + 1) % 4; await p.click(`[data-a=pick][data-k="${wrong}"]`); await p.waitForTimeout(150);
+    v = await ast(); ok(!v.right, 'which airplane: a wrong pick is not right');
+    await p.click(`[data-a=pick][data-k="${v.answer}"]`); await p.waitForTimeout(150); v = await ast(); ok(v.right, `which airplane: ${v.letters[v.answer].letter} is right (${v.shown.flag})`);
+    await go(p, await idx('5', "s.act === 'morse'")); await p.waitForTimeout(400);
+    const clips = await p.$$eval('[data-a=use][data-v="1"]', (a) => a.map((x) => x.dataset.id));
+    await p.click('[data-a=play][data-id=c1]'); await p.waitForTimeout(250); v = await ast();
+    ok(v.playing === 'c1' && await p.locator('[data-mo=c1] i').count() === 12, 'Morse: Day 1 plays (12 marks for X Y Z)');
+    await p.click('[data-a=use][data-id=c2][data-v="1"]'); v = await ast(); ok(v.picks.c2 === true && !v.done, 'Morse: "use it" for TEST is not right');
+    for (const id of clips) await p.click(`[data-a=use][data-id="${id}"][data-v="${id === 'c1' ? 1 : 0}"]`);
+    v = await ast(); ok(v.done && Object.keys(v.picks).length === 4, `Morse: use only XYZ; not TEST, silence or XZY (${clips.join(', ')})`);
+    await go(p, await idx('5', "s.act === 'gps'")); await p.waitForTimeout(500);
+    ok(await p.isVisible('.gpsmap') && await p.evaluate(() => __nav.chart.el.querySelector('[class*=tfr]') !== null), 'GPS: the moving map shows over the 3D view; the chart shows the TFR');
+    await p.click('[data-a=fly]'); await p.waitForFunction(() => __nav.study.act.state().flown, null, { timeout: 60000 }).catch(() => {});
+    v = await ast(); ok(v.flown, 'GPS: the magenta line flies to the edge of the TFR (the unit shows no TFR)');
+    // ---- Part 6: predict, the guided diversion with its named mistakes, one of your own, the VOR fix
+    await part('6');
+    await go(p, 0); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => __nav.S.state().tfr && !!__nav.S.state().plane), 'Part 6 predict: the TFR and the airplane are in the 3D view');
+    await p.click('[data-pick1="divert"]'); await p.click('[data-act=reveal]'); await p.waitForTimeout(300);
+    let s6 = await st(p); ok(s6.saved.predict && s6.saved.predict.pick === 'divert', 'Part 6 predict: divert is picked and saved');
+    await go(p, await idx('6', "s.kind === 'calc' && s.mode === 'guided'")); await p.waitForTimeout(300);
+    const fillC = async (o) => { for (const [k, v2] of Object.entries(o)) await p.fill(`#c-${k}`, String(v2)); await p.click('[data-act=calccheck]'); await p.waitForTimeout(200); return st(p); };
+    s6 = await fillC({ tc: 197, nm: 24.2, mh: 40, min: 0.22, gal: 121 });
+    ok(['reciprocal', 'sm', 'hours'].every((k) => s6.notes.includes(k)), `the guided diversion names the mistakes: ${s6.notes.join(', ')}`);
+    s6 = await fillC({ tc: 17, nm: 21, mh: 40, min: 13.3, gal: 2 }); ok(s6.notes.includes('wca-sign'), 'the wind correction the wrong way is named');
+    s6 = await fillC({ mh: 14 }); ok(s6.saved.guided && s6.saved.guided.right, 'the guided diversion: 017°T, 21 NM, 014°M, 13.3 min, 2.0 gal');
+    ok(await p.locator('[data-act=plotter]').count() === 1, 'the diversion step offers the plotter');
+    await go(p, await idx('6', "s.kind === 'calc' && s.mode === 'own'")); await p.waitForTimeout(300);
+    const ans = await p.evaluate(() => { const c = __nav.study.state().calc; return c && c.answer; });
+    if (ans) { s6 = await fillC(ans); ok(s6.saved.own && s6.saved.own.right, `a diversion of your own, answered: ${JSON.stringify(ans)}`); }
+    else ok(false, 'a diversion of your own: the problem is in the study state');
+    await go(p, await idx('6', "s.act === 'fix'")); await p.waitForTimeout(800);
+    let x = await ast(); const rad = Math.round(x.radialHere ?? 0) % 360 || 360;
+    ok(x.drop && x.radialHere != null && await p.isVisible('.wa-cdi'), `VOR fix: a drop on the ${rad} radial, the VOR instrument shown`);
+    await act('setObs', [rad]); await p.click('[data-a=radial]'); await p.waitForTimeout(200);
+    x = await ast(); ok(x.drawn && x.drawn.flag === 'FROM' && Math.abs(x.drawn.dev) <= 2 && await p.evaluate(() => getComputedStyle(document.querySelector('.wa-radial')).display !== 'none'), `VOR fix: the ${rad} radial (FROM, centered) is drawn on the chart`);
+    await act('answer', [[x.drop.x, x.drop.y]]); x = await ast(); ok(x.result && x.result.nm < 0.1, 'VOR fix: the answer on the radial is spot on');
+    // ---- reload: the saved progress comes back
+    await p.reload(); await ready(p); await part('4'); await go(p, await idx('4', "s.act === 'flight'")); await p.waitForTimeout(500);
+    f = await ast(); sv = await saved(p);
+    ok(f.phase === 'end' && sv.study['4'].acts.flight.done && sv.study['5'].acts.needle.done && sv.study['6'].guided.right, 'after a reload: the flight, Fly the Needle and the diversion are still done');
+    await b.close(); errs.push(...e);
+  }
+
+  { // ------------------------------------------------------------ Stage 3: reduced motion (the flight jumps; the track flies at once)
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'navigation/#study/4', reduced: true });
+    await ready(p);
+    const ast = () => p.evaluate(() => __nav.study.act && __nav.study.act.state());
+    const i4 = await p.evaluate(() => __nav.PARTS.find((P) => P.id === '4').steps.findIndex((s) => s.act === 'flight'));
+    await go(p, i4); await p.waitForTimeout(300); await p.click('[data-a=takeoff]'); await p.waitForTimeout(300);
+    let f = await ast(); ok(f.phase === 'fly1' && f.paused && /Jump to the next/.test(await p.textContent('[data-a=flyon]')), 'reduced motion: after takeoff the flight waits, with "Jump to the next checkpoint"');
+    await p.click('[data-a=flyon]'); await p.waitForTimeout(300);
+    f = await ast(); ok(f.phase === 'q1' && Math.abs(f.calls[0].m - f.trueAbeam[0].m) < 1e-6, 'reduced motion: it jumps to the pass, called at the true abeam time');
+    await p.evaluate(() => { location.hash = 'study/5'; }); await p.waitForTimeout(400);
+    const i5 = await p.evaluate(() => __nav.PARTS.find((P) => P.id === '5').steps.findIndex((s) => s.act === 'track'));
+    await go(p, i5); await p.waitForTimeout(300);
+    await p.click('[data-a=int][data-h="257"]'); await p.waitForTimeout(150); let t = await ast(); ok(t.phase === 'pick', 'track: 257°M turns away from the radial and is refused');
+    await p.click('[data-a=int][data-h="317"]'); await p.waitForTimeout(300); t = await ast(); ok(t.phase === 'turn', `track: a 30° intercept (317°M) centers the needle (${t.m.toFixed(1)} min)`);
+    await p.click('[data-a=trk][data-h="303"]'); await p.waitForTimeout(300); t = await ast();
+    ok(t.done && Math.abs(t.cdi.dev) <= 2, `track: MH 303°M (16° right for the wind) holds the needle centered for 3 min (${t.cdi.dev.toFixed(2)}°)`);
     await b.close(); errs.push(...e);
   }
 
@@ -350,4 +475,4 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await b.close(); errs.push(...e.filter((x) => !/WebGL|webgl/.test(x)));
   }
   process.exit(report(res, errs) || errs.length ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => { console.error(e); report(res, errs); process.exit(1); });

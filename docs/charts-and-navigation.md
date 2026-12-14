@@ -160,6 +160,7 @@ Stored in `localStorage['aviation-academy-navigation-v1'].navlog`. It is worked 
       "gsAct": null
     }
   ],
+  "actual": null,
   "totals": {
     "ete": 19.3,
     "gal": 4.62,
@@ -177,8 +178,37 @@ Stored in `localStorage['aviation-academy-navigation-v1'].navlog`. It is worked 
 
 - `filled`: which Study parts have filled the log (`p4` is the leg flown in Part 4, Stage 3).
 - `tc`, `nm`: the student's own Part 1 plotter answers. `wca` to `ch`, `gs`: the Part 2 ladder. `totals`: the student's own Part 3 answers (strings turned into numbers, or null).
-- `rows`: in flying order. `legNm`/`remNm` NM, `ete`/`cum` minutes, `eta` local "hh:mm" from `dep`, `gal` gallons on that row; `ate`, `ata`, `gsAct` stay null until Part 4.
+- `rows`: in flying order. `legNm`/`remNm` NM, `ete`/`cum` minutes, `eta` local "hh:mm" from `dep`, `gal` gallons on that row.
+- Once the leg is flown in Part 4 (`filled.p4`): `ate` (minutes from the row before), `ata` (clock time), `gsAct` (on the grain elevator row: the student's own groundspeed between the two checkpoints), and `actual` = { `ete` minutes takeoff to Cedar Flats, `gs`, `offAtPass` NM (positive = left of the line), `ih` and `nh` the student's headings back to the line and to hold it }. Before Part 4 they are null. With no departure time set, the flight's 14:05 is used for both.
 - The region and the airplane are fictional; Section 11 should keep the "not for navigation" label.
+
+## Part 4: the leg as flown
+
+The flight flies the whole-degree heading from Part 2 (287°T, MH 297°M) in a real wind of 330°T at 40 kt (fictional), stronger than the 320°T 30 kt forecast.
+
+| Checkpoint | NM from Aviationary | Minutes after takeoff | Off the course line |
+|---|---|---|---|
+| Highway 26 through Ridge Pass | 13.2 | 10.41 | 2.00 NM left |
+| The grain elevator (after the correction) | 24.8 | 19.16 | 0.44 NM right |
+| Cedar Flats | 27.1 | 20.86 | |
+
+Abeam the pass, 2.0 NM off after 13.2 NM: the 1-in-60 rule (PHAK 16-27) gives 9.1°, about 9° (the true angle is 8.6°). The lesson's answer: MH 315°M back to the line (twice the angle: more than the angle off, no more than 90°, as the PHAK says), back on it at 15.6 min, then MH 306°M (the old heading plus the angle). Between the two checkpoints the groundspeed is about 79 kt against the 90 kt planned. (The test's airplane is called abeam at the exact minute; a student's call a little early or late changes these by a little.)
+
+## Part 5: the VOR
+
+AVIATIONARY VOR XYZ, 112.7 MHz (fictional), 0.9 NM east and 0.7 NM south of KXYZ. Radials are magnetic (10° West here). Cedar Flats is on the 287 radial, 28.1 NM out; the Ridge tower on the 263 radial, 8.7 NM out.
+
+The needle (IFH 9-11): the edge of the center circle is 2° off, each dot 2° more, full scale 12° or more. Intercept and track: the 287 radial in the real wind needs MH 303°M at 114 KTAS (a 16.3° correction, groundspeed 85 kt). Only one VOR is used: the brief makes a second one optional, and it was not added.
+
+## Part 6: the diversion to Northfork
+
+The smoke from the fire TFR (3 NM round, surface to 7,500 ft MSL, over Ridge Pass) drops the visibility to 2 SM (fictional), under the 3 SM Class E minimum. The diversion starts 9.2 NM along the leg, over Highway 26.
+
+| True course | Magnetic course | NM | Altitude | KTAS / GPH | WCA | True heading | Magnetic heading | Groundspeed | Minutes | Gallons |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 017°T | 027°M | 21 (20.97) | 5,500 ft | 114 / 9.1 | -13° (-12.74) | 004°T | 014°M | 95 kt | 13.3 | 2.01 |
+
+Forecast wind 320°T at 30 kt. 5,500 ft follows 14 CFR 91.159 (magnetic course 0° to 179°: odd thousands + 500). Highest ground on the line: 2,532 ft. Northfork (KXYN, fictional): elevation 1,620 ft, CTAF 123.0. KTAS and GPH come from the cruise table between 4,000 and 6,000 ft at 2,500 RPM.
 
 ## Sources
 
@@ -189,8 +219,13 @@ Stored in `localStorage['aviation-academy-navigation-v1'].navlog`. It is worked 
 - PHAK chapter 8 (true airspeed, the magnetic compass): https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
 - AIM 7-1-5 (winds aloft, true) and 7-1-10 (ATIS wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html
 - AIM 4-3-6 (tower wind, magnetic): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html
-- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 22, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
+- Airman Knowledge Testing Supplement FAA-CT-8080-2H (Figures 22, 26, 35 and 58): https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf
+- AIM 1-1 (VOR identifier, the tone, GPS: 1-1-3, 1-1-7, 1-1-17): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html
+- AIM 4-1-15 (radar traffic information service, flight following): https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html
+- Instrument Flying Handbook FAA-H-8083-15B, 9-11 (CDI dots): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf#page=254
+- Airplane Flying Handbook chapter 18 (precautionary landing): https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf
+- 14 CFR 91.159 (VFR cruising altitudes): https://www.ecfr.gov/current/title-14/section-91.159
 
 ## Checks
 
-`node check-nav.mjs`: 139 passed, 0 failed when this file was written.
+`node check-nav.mjs`: 211 passed, 0 failed when this file was written.

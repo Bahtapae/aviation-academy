@@ -9,6 +9,12 @@ import { createPlotter } from './plotter.js';
 import { BOUNDS, mefs, feature, features, LEGS, toLatLon, fmtLat, fmtLon, elevFt, VARIATION } from './navgeo.js';
 import { POSE, S as SRC } from './part1.js';
 import { createStudy, PARTS } from './study.js';
+import { createLadder } from './ladder.js';
+import { createE6B } from './e6b.js';
+import { createNavlog } from './navlog.js';
+import { createCompassPanel } from './compass.js';
+import { glossaryHtml, TERMS, wireTerms } from './terms.js';
+import { TRIP, windTri } from './navmath.js';
 
 const $ = (s) => document.querySelector(s);
 const KEY = 'aviation-academy-navigation-v1';
@@ -18,6 +24,9 @@ function createStore() {
   return { get data() { return d; }, save() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* private mode: this visit only */ } } };
 }
 const store = createStore();
+// the nav log is worked out from the progress each time it is saved, so Section 11 always reads the latest
+let navlog = null;
+{ const save0 = store.save; store.save = () => { try { navlog?.sync(); } catch (e) { console.warn('nav log', e); } save0(); navlog?.render(); }; }
 const st = { mode: null, sc: null, S: null, W: null, drape: false, userDrape: false, sel: null, tex: null };
 
 // ---------------------------------------------------------------- the chart and the plotter
@@ -49,7 +58,7 @@ function scene(sc = {}, { animate = true } = {}) {
 function applyWorld(sc, { animate = true } = {}) {
   const S = st.S, W = st.W, w = sc.world || {}; if (!S || !W) return;
   S.resize?.();
-  S.setRoute?.(sc.chart?.route || null);
+  S.setRoute?.(route3d());
   setDrape(w.drape ?? st.userDrape);
   W.showLandmarkTags(w.tags !== false);
   if (w.feature) W.highlight(w.feature, { fly: w.fly !== false && !w.pose, animate }); else W.clear();
@@ -136,6 +145,71 @@ function sheetTitle(t, s) { $('#sheet-t').textContent = t; $('#sheet-s').dataset
 function showChart() { if (!phone()) return; if (!document.body.classList.contains('swapped')) { document.body.classList.add('swapped'); setTimeout(() => st.S?.resize?.(), 30); } setSheet(false); }
 function showWorld() { if (!phone()) return; if (document.body.classList.contains('swapped')) { document.body.classList.remove('swapped'); setTimeout(() => st.S?.resize?.(), 30); } setSheet(false); }
 
+// ---------------------------------------------------------------- the tool tray: ladder, See the wind, cockpit compass, E6B, nav log
+const ladder = createLadder($('#ladder'));
+const e6b = createE6B($('#e6b'), { live: $('#panel-live'), onChange: (s) => { $('#e6b-btn').setAttribute('aria-pressed', String(s.open)); document.body.classList.toggle('e6b-open', s.open); } });
+navlog = createNavlog($('#navlog'), { store, live: $('#panel-live') });
+navlog.sync();
+$('#e6b-btn').onclick = () => { if (e6b.isOpen) { e6b.close(); st.e6bByStep = false; } else openE6B({}); };
+$('#navlog-btn').onclick = () => { $('#navlog-btn').classList.remove('new'); navlog.open(); };
+function openE6B(o, byStep = false) {
+  e6b.open({ face: o.face, mode: o.mode, calc: o.calc, inp: o.inp });
+  if (o.disk) e6b.setDisk(o.disk);
+  if (o.cursor) e6b.setCursorAtOuter(o.cursor);
+  st.e6bByStep = byStep;
+  if (!byStep) showChart();
+}
+// the cockpit and its compass, over the 3D view
+let cp = null;
+function setCompass(on) {
+  if (on && !cp) {
+    $('#cockpit').hidden = false;
+    cp = createCompassPanel($('#cockpit'), { base: window.__AA_MODELS || '../walkaround/models/', live: $('#panel-live'), onClose: () => { setCompass(false); study.redraw?.(); } });
+    document.body.classList.add('cockpit-open');
+  } else if (!on && cp) { cp.dispose(); cp = null; $('#cockpit').hidden = true; document.body.classList.remove('cockpit-open'); st.S?.kick?.(); }
+}
+// See the wind: the step's wind, or the student's own toggle
+function syncWindBtn() { const on = !!st.V?.seeing; $('#wind-btn').setAttribute('aria-pressed', String(on)); }
+// the magenta route in 3D is hidden while the wind view flies or holds the airplane (its own course, heading and track lines say it)
+const route3d = () => (st.windSpec && (st.windSpec.fly || st.windSpec.hold) ? null : st.sc?.chart?.route || null);
+function applyWind(w, { animate = true } = {}) {
+  st.windSpec = w || null;
+  st.S?.setRoute?.(route3d());
+  const V = st.V; if (!V) return;
+  if (!w) { V.stop(); V.see(!!st.userSee); syncWindBtn(); return; }
+  if (w.wind) V.setWind(w.wind);
+  if (w.fly) V.fly({ ...w.fly, animate });
+  else if (w.hold) V.hold(w.hold);
+  else if (w.stop) V.stop();
+  V.see(w.see !== false || !!st.userSee); syncWindBtn();
+}
+$('#wind-btn').onclick = () => {
+  const V = st.V; if (!V) return;
+  st.userSee = !V.seeing; if (!V.state().wind) V.setWind(TRIP.wind);
+  V.see(st.userSee); syncWindBtn();
+  $('#panel-live').textContent = st.userSee ? `See the wind: on. The air moves from ${TRIP.wind.dir} degrees true at ${TRIP.wind.spd} knots.` : 'See the wind: off.';
+};
+const tools = {
+  // a step's tools; merge: only what the spec names (a worked example's next step), else the rest goes away
+  step(P, s, spec = {}, { animate = true, merge = false } = {}) {
+    if (spec.ladder !== undefined) { if (spec.ladder) { ladder.show(spec.ladder); if (spec.ladder.collapsed || phone()) ladder.setOpen(false); } else ladder.hide(); }
+    else if (!merge && !P?.ladder) ladder.hide();
+    if (spec.wind !== undefined) applyWind(spec.wind, { animate }); else if (!merge) applyWind(null);
+    if (spec.compass !== undefined) setCompass(!!spec.compass); else if (!merge) setCompass(false);
+    if (spec.e6b) { if (!phone()) openE6B(spec.e6b, true); }
+    else if ((spec.e6b === false || !merge) && st.e6bByStep) { e6b.close(); st.e6bByStep = false; }
+  },
+  // the wind triangle picture: the 3D Cessna crabs to the student's wind
+  widget(name, v) {
+    if (name !== 'triangle' || !st.V) return;
+    const L = TRIP.L, w = { dir: v.dir || 360, spd: v.spd }, W = windTri(L.tc, TRIP.tas, w);
+    st.V.hold({ start: L.a, tc: L.tc, hdg: W ? W.th : L.tc, tas: TRIP.tas, wind: w, alt: TRIP.alt, len: L.nm, at: 0.42, corrected: !!W, showCourse: true });
+    st.V.see(true); syncWindBtn();
+  },
+  toggleCompass() { setCompass(!cp); }, compassOpen: () => !!cp,
+  openE6B: (o = {}) => openE6B(o), openNavlog: () => navlog.open(),
+};
+
 // ---------------------------------------------------------------- Study
 function top() { const p = $('#side'); if (p && !phone()) p.scrollTo({ top: 0, behavior: RM() ? 'auto' : 'smooth' }); else if (p) p.scrollTop = 0; }
 function see(feat, from, alt) {
@@ -147,8 +221,9 @@ function see(feat, from, alt) {
   showWorld();
 }
 const study = createStudy({
-  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart,
-  featureAt: (id) => FEATS.get(id) || null, see, route: (pts) => { chart.setRoute(pts || null, { label: null }); st.S?.setRoute?.(pts || null); }, highlight: (id, o) => { chart.highlightFeature(id); st.W?.highlight(id, o); },
+  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld,
+  featureAt: (id) => FEATS.get(id) || null, see, tools,
+  done: (P, s) => { if (s.done?.navlog) { navlog.sync(); store.save(); $('#navlog-btn').classList.add('new'); $('#panel-live').textContent += ' Your nav log has new numbers.'; } }, route: (pts) => { chart.setRoute(pts || null, { label: null }); st.S?.setRoute?.(pts || null); }, highlight: (id, o) => { chart.highlightFeature(id); st.W?.highlight(id, o); },
 });
 
 // ---------------------------------------------------------------- modes and the address
@@ -156,11 +231,19 @@ function setMode(m) {
   if (st.mode === m) return; st.mode = m; document.body.dataset.mode = m;
   for (const a of document.querySelectorAll('#modes a')) a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false');
   st.sel = null;
-  if (m === 'explore') { plotter.close(); scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } }); renderExplore(); }
+  if (m === 'explore') { tools.step(null, null, {}); plotter.close(); scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } }); renderExplore(); }
+}
+function renderWords(key) {
+  tools.step(null, null, {});
+  $('#panel-body').innerHTML = `<div class="phead"><a class="crumb" href="#study">‹ All parts</a><span class="chip">Words</span></div><h2 tabindex="-1">The words of navigation</h2>
+    <p class="lede">Short definitions, each with the FAA page it was checked against. In the lessons, an underlined word opens its definition.</p>${glossaryHtml()}`;
+  sheetTitle('Words', 'Definitions');
+  const el = key && $('#g-' + key); if (el) { el.classList.add('hl'); el.scrollIntoView({ block: 'center' }); } else focusQuiet($('#panel-body h2'));
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'explore') { setMode('explore'); focusQuiet($('#panel-body h2')); return; }
+  if (h === 'words' || h.startsWith('words/')) { setMode('study'); study.home({ quiet: true }); renderWords(h.split('/')[1]); return; }
   setMode('study');
   const n = h.startsWith('study/') ? h.split('/')[1] : null;
   if (n && PARTS.some((p) => p.id === n && !p.soon)) study.open(n); else study.home();
@@ -169,7 +252,7 @@ window.addEventListener('hashchange', route);
 document.addEventListener('keydown', (e) => {
   if (st.mode !== 'study' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
-  if (t.closest?.('input,textarea,select,[contenteditable],.plotter')) return;
+  if (t.closest?.('input,textarea,select,[contenteditable],.plotter,.e6b,#cockpit,.navlog')) return;
   if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
   if (e.key !== 'Enter' && t.closest?.('#chart')) return;
   if (study.key(e)) e.preventDefault();
@@ -186,6 +269,10 @@ async function start3d() {
     S.setPlane(null, { animate: false });
     st.S = S; st.W = createWorld(S, { onPick: (id) => { if (id) pick(id, '3d'); } });
     if (st.sc) applyWorld(st.sc, { animate: false });
+    const { createWindViz } = await import('./windviz.js');
+    st.V = createWindViz(S, { onState: () => syncWindBtn(), clockEl: $('#wclock') });
+    if (st.windSpec) applyWind(st.windSpec, { animate: false });
+    $('#wind-btn').disabled = false;
     if (st.sel) st.W.highlight(st.sel, { fly: false });
     $('#veil').classList.add('out'); setTimeout(() => $('#veil')?.remove(), 600);
     window.__nav.ready = true;
@@ -196,8 +283,10 @@ async function start3d() {
 }
 window.__nav = {
   ready: false, no3d: null, chart, plotter, store, st, study, pick, scene, PARTS, MEF, VARIATION, LEGS, featureOf: (id) => FEATS.get(id) || null,
+  e6b, ladder, navlog, tools, TRIP, get compass() { return cp; }, get wind() { return st.V; },
   get S() { return st.S; }, get W() { return st.W; }, get mode() { return st.mode; },
-  state: () => ({ mode: st.mode, sel: st.sel, drape: st.drape, plotter: plotter.state, study: study.state(), world: st.S ? st.S.state() : null, chartFeature: chart.featureId }),
+  state: () => ({ mode: st.mode, sel: st.sel, drape: st.drape, plotter: plotter.state, study: study.state(), world: st.S ? st.S.state() : null, chartFeature: chart.featureId,
+    ladder: ladder.state, e6b: e6b.state(), wind: st.V ? st.V.state() : null, compass: cp ? cp.state() : null, navlog: { open: navlog.isOpen } }),
 };
 document.body.dataset.mode = 'study';
 if (phone()) setSheet(true);

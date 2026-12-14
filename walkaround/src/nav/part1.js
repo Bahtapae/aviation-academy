@@ -58,6 +58,7 @@ export const PART1 = {
   goal: 'Read a sectional as a picture of the ground: scale, latitude and longitude, terrain, obstacles and landmarks. Then measure a true course and a distance with a plotter, and choose good checkpoints.',
   skills: ['Chart scale, NM and SM', 'Latitude and longitude', 'Terrain, MEF and obstacles', 'Plotter: true course and distance', 'Choosing checkpoints'],
   acs: ['PA.I.D.K1', 'PA.I.D.K3a', 'PA.VI.A.K3', 'PA.VI.A.K4c', 'PA.VI.A.K5'],
+  endSay: 'You can read the chart as a picture of the ground, measure a true course and a distance with a plotter, and choose checkpoints.',
   steps: [
     // ---- predict first
     { kind: 'predict', name: 'Predict first',
@@ -68,6 +69,8 @@ export const PART1 = {
         { id: 'tower', label: 'The 305 ft radio tower', see: false, feat: 'obst:twr-ridge', why: 'A mast is thin. The PHAK warns that some structures, such as antennas, may be difficult to see (16-12). In 3D it is drawn wider than true, and still it is hard to find.' },
         { id: 'farmroad', label: 'A farm road', see: false, feat: null, why: 'Small roads are not on the chart: it shows mainly the well-travelled roads (PHAK 16-12). Even if you saw one, you could not match it to the chart.' },
       ],
+      hint: 'Tick each one you think you could see. Then the 3D view flies 20 NM out to check.',
+      after: 'From 20 NM at 6,500 ft, the lake and the highway stand out. The tower is a thin line, even drawn wider than true.',
       src: [S.phak(12), S.phak(18)],
       scene: { chart: { view: [-14, -8, 12, 6], route: null }, world: { pose: { target: [-1, 0, 2200], az: 160, el: 33, dist: 24 } } },
       reveal: { world: { lookFrom: [[13.5, -14.5], 6500, [-1.5, -1.2]] }, chart: { view: [-14, -18, 18, 6], mark: [{ x: 13.5, y: -14.5, text: 'You: 6,500 ft, 20 NM out' }] } } },
@@ -166,6 +169,7 @@ export const PART1 = {
         ['4,251 ft is the highest elevation in the quadrant, and 247 is its frequency.', 'The quadrant’s maximum elevation figure is the big blue 66 (6,600 ft MSL). Obstacle numbers are heights, not frequencies.'],
       ],
       answer: 0, acs: 'PA.I.D.K2',
+      evidence: { tag: 'The same on this chart', html: 'The tower south of your course is printed the same way: top in feet MSL, height above the ground in parentheses. It is lit up on the chart and in 3D.' },
       src: [S.cug(11), S.akts(22, 55)],
       scene: { chart: { view: [-12, -7, -3, 1], route: ROUTE, feature: 'obst:twr-ridge' }, world: { feature: 'obst:twr-ridge', fly: false } } },
 

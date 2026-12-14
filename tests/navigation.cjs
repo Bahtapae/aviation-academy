@@ -1,5 +1,6 @@
-// Section 9, Charts and navigation (navigation/), Stage 1: the chart and the 3D land side by side, joined, the plotter,
-// and Study Part 1. CHROME=/usr/bin/google-chrome node tests/navigation.cjs   (no server: request routing)
+// Section 9, Charts and navigation (navigation/). Stage 1: the chart and the 3D land side by side, joined, the plotter,
+// and Study Part 1. Stage 2: Parts 2 and 3 (wind and heading; time, speed and fuel), the heading ladder, the E6B (both
+// sides, both ways), See the wind, the cockpit compass, the nav log (filled, ETA, print), the word list. CHROME=/usr/bin/google-chrome node tests/navigation.cjs   (no server: request routing)
 // Checks: the page and its 3D view load without errors; a symbol picked on the chart lights the same thing in 3D, and
 // a click in 3D lights the symbol on the chart; the chart by keyboard; the plotter by mouse (drag, turn by a handle),
 // by keys (arrows move, Shift + arrows turn 1°) and by its nudge buttons; every plotter mistake gets its message
@@ -139,12 +140,155 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok('test' in sv && 'testBest' in sv && 'navlog' in sv && 'practice' in sv, 'the saved record has the shape the brief gives (study, test, testBest, navlog, practice)');
     // home lists the part as done; a reload in the middle carries on
     await p.evaluate(() => { location.hash = 'study'; }); await p.waitForTimeout(300);
-    ok(/Go over it again/.test(await p.textContent('.part:first-child .btn')) && await p.locator('.part.soon').count() === 5, 'Study home: Part 1 done, Parts 2 to 6 marked as coming');
+    ok(/Go over it again/.test(await p.textContent('.part:first-child .btn')) && await p.locator('.part.soon').count() === 3, 'Study home: Part 1 done, Parts 2 and 3 open, Parts 4 to 6 marked as coming');
     await p.evaluate(() => { __nav.store.data.study['1'] = { step: 5, looks: false, secs: 300 }; __nav.store.save(); });   // through the page's own store, which also saves when the page closes
     await p.reload(); await ready(p);
     ok(/Continue/.test(await p.textContent('.part:first-child .btn')) && /step 6/.test(await p.textContent('.part:first-child')), 'after a reload, the home offers to continue at step 6');
     await p.click('.part:first-child .btn'); await p.waitForTimeout(300);
     ok((await st(p)).step === 5, 'Continue opens step 6');
+    await b.close(); errs.push(...e);
+  }
+
+
+  { // ------------------------------------------------------------ Stage 2: Parts 2 and 3 start to finish, the ladder, the nav log
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#study/2' });
+    await ready(p);
+    const fillCalc = async (ans, kind) => {
+      for (const [k, v] of Object.entries(ans)) {
+        if (k === 'wca') { await p.fill('#c-wca', String(Math.abs(v))); if (v) await p.click(`[data-side="${v < 0 ? 'L' : 'R'}"]`); }
+        else await p.fill(`#c-${k}`, String(kind === 'ladder' ? v : Math.round(v * 100) / 100));
+      }
+      await p.click('[data-act=calccheck]'); await p.waitForTimeout(200); return st(p);
+    };
+    for (const pid of ['2', '3']) {
+      if (pid === '3') { await p.evaluate(() => { location.hash = 'study/3'; }); await p.waitForTimeout(500); }
+      const steps = await p.evaluate((pid) => __nav.PARTS.find((P) => P.id === pid).steps.map((s) => ({ kind: s.kind, mode: s.mode, name: s.name, choose: !!s.choose, right: s.options ? s.options.find((o) => o.right)?.id : null,
+        quiz: s.quiz ? s.quiz.map((q) => [q.id, q.answer]) : null, e6b: !!s.e6b, widget: s.widget || null, cockpit: !!(s.tool && s.tool.compass), need: s.need || null })), pid);
+      for (let i = 0; i < steps.length; i++) {
+        const s = steps[i]; await go(p, i); await p.waitForTimeout(150);
+        if (s.kind === 'predict') {
+          await p.click(`[data-pick1="${s.right}"]`); await p.click('[data-act=reveal]'); await p.waitForTimeout(300);
+          const r = await st(p); ok(r.saved.predict && r.saved.predict.shown && r.saved.predict.pick === s.right, `Part ${pid} predict: picked, revealed and saved`);
+          const w = await p.evaluate(() => __nav.wind.state());
+          ok(w.flight && w.see && w.streaks, `Part ${pid} predict: the airplane flies with the wind drawn (track ${w.flight && w.flight.track.toFixed(1)}°T)`);
+          if (pid === '3') { await p.waitForTimeout(2500); ok(/min flown/.test(await p.textContent('#wclock')) && await p.isVisible('#wclock'), 'Part 3 predict: the flight clock runs'); }
+        }
+        if (s.quiz) {
+          for (const [id, a] of s.quiz) await p.click(`[data-quiz="${id}"][data-qk="${a}"]`);
+          const q = (await st(p)).saved.quiz || {}; ok(s.quiz.every(([id, a]) => q[id] === a), `Part ${pid} ${s.name}: ${s.quiz.length} quick question(s) answered and saved`);
+        }
+        if (s.kind === 'look' && await p.locator('[data-act=e6bstep]').count()) {
+          await p.click('[data-act=e6bstep]'); await p.waitForTimeout(150);
+          ok(await p.evaluate(() => __nav.e6b.state().open), `Part ${pid} ${s.name}: "On the E6B" opens it`);
+        }
+        if (s.kind === 'look' && s.name === 'Wind triangle') {
+          const a = await p.evaluate(() => __nav.wind.state().flight.hdg);
+          await p.evaluate(() => { const r = document.querySelector('[data-tri=spd]'); r.value = '45'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+          await p.waitForTimeout(200); const b2 = await p.evaluate(() => __nav.wind.state().flight.hdg);
+          ok(Math.abs(b2 - a) > 2, `wind triangle: a stronger wind turns the 3D Cessna further into it (${a.toFixed(1)} -> ${b2.toFixed(1)}°T)`);
+        }
+        if (s.kind === 'look' && /Compass/.test(s.name)) {
+          if (!(await p.evaluate(() => __nav.tools.compassOpen()))) await p.click('[data-act=cockpit]').catch(() => {});
+          await p.waitForTimeout(3000);
+          const c = await p.evaluate(() => __nav.compass && __nav.compass.state());
+          ok(c && c.ok3d !== undefined, `compass errors: the cockpit compass is open (3D ${c && c.ok3d})`);
+          if (c) {
+            await p.click('[data-cp-set="0"]'); await p.waitForTimeout(300); await p.click('[data-cp="right"]'); await p.waitForTimeout(2200);
+            const c2 = await p.evaluate(() => __nav.compass.state());
+            ok(c2.bank > 5 && (c2.card > 300 || c2.card < c2.hdg - 3), `turning right from north, the compass lags (heading ${c2.hdg.toFixed(0)}°M, card ${c2.card.toFixed(0)}°)`);
+          }
+        }
+        if (s.kind === 'worked') {
+          for (let k = 0; k < 12 && await p.locator('[data-act=more]').count(); k++) { await p.click('[data-act=more]'); await p.waitForTimeout(80); }
+          ok((await st(p)).saved.worked, `Part ${pid} worked example: every step, then the answer`);
+          if (pid === '2') { const L = await p.evaluate(() => __nav.ladder.state); const T = await p.evaluate(() => __nav.TRIP.lad);
+            ok(L && L.known && L.known.length === 7 && L.v.ch === T.ch && L.v.th === T.th, `the heading ladder fills rung by rung to ${T.ch}°C`); }
+        }
+        if (s.kind === 'calc' && s.mode === 'guided') {
+          let r = await st(p); const A = r.calc.answer;
+          if (r.calc.kind === 'ladder') {
+            r = await fillCalc({ wca: A.wca, th: A.th, mh: (A.th - (A.mh - A.th) + 360) % 360 || 360, ch: A.ch }, 'ladder');
+            ok(r.notes && r.notes.includes('var-way'), `Part 2 guided: variation the wrong way is named (${r.notes})`);
+          } else {
+            const G = await p.evaluate(() => [__nav.TRIP.gs, __nav.TRIP.tas]); r = await fillCalc({ cmin: A.cmin * G[0] / G[1], cgal: '', tmin: '', tgal: '' }, 'trip').catch(() => st(p));
+            ok(r.notes && r.notes.includes('tas-gs'), `Part 3 guided: true airspeed for groundspeed is named (${r.notes})`);
+          }
+          r = await fillCalc(A, r.calc.kind);
+          ok(r.saved.guided && r.saved.guided.right, `Part ${pid} guided: the right answer is accepted`);
+        }
+        if (s.kind === 'calc' && s.mode === 'own') {
+          let n = 0;
+          for (let k = 0; k < (s.need || 2); k++) {
+            if (k) { await p.click('[data-act=another]'); await p.waitForTimeout(150); }
+            const r0 = await st(p); const r = await fillCalc(r0.calc.answer, r0.calc.kind); if (r.saved.own && r.saved.own.right) n = r.saved.own.n;
+          }
+          ok(n >= (s.need || 2), `Part ${pid} on your own: ${n} problems right, new numbers each time`);
+        }
+        if (s.kind === 'real') { const k = await p.evaluate(() => document.querySelector('.choices-q button[data-choice="0"]').dataset.k); await p.click(`.choices-q button[data-k="${k}"]`); await p.click('[data-act=realcheck]');
+          ok((await st(p)).saved.real.right && /faa\.gov/.test(await p.getAttribute('.figure a', 'href')), `Part ${pid} real chart question answered, the FAA figure linked`); }
+        if (s.kind === 'checkride') { await p.fill('#oral', 'Wind first, then variation, then deviation.'); await p.click('[data-act=model]'); ok(await p.locator('.model li').count() >= 3, `Part ${pid} checkride corner: a model answer`); }
+        if (s.kind !== 'end') ok(await p.locator('#panel .src a[href^="https://www.faa.gov"], #panel .figure a[href^="https://www.faa.gov"]').count() > 0, `Part ${pid} ${s.name}: FAA source linked`);
+      }
+      ok(new RegExp(`You finished Part ${pid}`).test(await p.textContent('#panel h2')), `the end step says Part ${pid} is finished`);
+    }
+    // the nav log: filled by Parts 2 and 3, departure time -> ETA, print
+    const T = await p.evaluate(() => __nav.TRIP);
+    await p.click('#navlog-btn'); await p.waitForTimeout(300);
+    ok(await p.isVisible('#navlog .nl-card'), 'the nav log opens');
+    let n = await p.evaluate(() => __nav.navlog.state().data);
+    ok(n.filled.p2 && n.filled.p3 && n.ch === T.lad.ch && n.rows.every((r) => r.ete != null) && n.totals && n.totals.ete != null, `the nav log carries the Part 2 headings (${n.ch}°C) and the Part 3 times`);
+    await p.fill('#nl-dep', '14:05'); await p.waitForTimeout(200);
+    n = await p.evaluate(() => __nav.navlog.state().data);
+    const last = n.rows[n.rows.length - 1], want = 14 * 60 + 5 + last.cum;
+    ok(last.eta === `${String(Math.floor(want / 60)).padStart(2, '0')}:${String(Math.round(want % 60)).padStart(2, '0')}`, `departure 14:05 gives the ETA at Cedar Flats (${last.eta})`);
+    const sv = await saved(p); ok(sv.navlog && sv.navlog.dep === '14:05' && sv.navlog.rows.length === n.rows.length, 'the nav log is saved with the progress');
+    await p.emulateMedia({ media: 'print' });
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('#app')).display === 'none' && getComputedStyle(document.querySelector('#navlog')).display === 'block' && getComputedStyle(document.querySelector('.nl-card')).backgroundColor === 'rgb(255, 255, 255)'), 'print: only the nav log, on white');
+    await p.emulateMedia({ media: 'screen' });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => document.querySelector('#navlog').hidden), 'Escape closes the nav log');
+    // Study home, the words, and a reload in the middle of Part 2
+    await p.evaluate(() => { location.hash = 'study'; }); await p.waitForTimeout(300);
+    ok(await p.locator('.part.soon').count() === 3, 'Study home: Parts 4 to 6 are still marked as coming');
+    await p.evaluate(() => { location.hash = 'words'; }); await p.waitForTimeout(300);
+    ok(await p.locator('.gloss > div').count() >= 16 && await p.locator('.gloss a[href^="https://www.faa.gov"]').count() >= 16, 'the word list: every word with its FAA page');
+    await p.evaluate(() => { __nav.store.data.study['2'].step = 7; __nav.store.save(); });
+    await p.reload(); await ready(p); await p.evaluate(() => { location.hash = 'study'; }); await p.waitForTimeout(300);
+    await p.click('.part:nth-child(2) .btn'); await p.waitForTimeout(300);
+    const r = await st(p); ok(r.part === '2' && r.step === 7, `after a reload, Part 2 carries on at step 8 (${r.part}:${r.step + 1})`);
+    await b.close(); errs.push(...e);
+  }
+
+  { // ------------------------------------------------------------ Stage 2: the E6B, both sides, both ways
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'navigation/#explore' });
+    await ready(p);
+    await p.click('#e6b-btn'); await p.waitForTimeout(200);
+    let s = await p.evaluate(() => __nav.e6b.state());
+    ok(s.open && s.face === 'calc' && s.mode === 'wheel' && await p.isVisible('#e6b svg'), 'the E6B opens on the computer side, as the wheel');
+    const TR = await p.evaluate(() => ({ gs: __nav.TRIP.gs, nm: __nav.TRIP.nm }));
+    await p.evaluate((TR) => { __nav.e6b.setDisk(TR.gs); __nav.e6b.setCursorAtOuter(TR.nm); }, TR); s = await p.evaluate(() => __nav.e6b.state());
+    ok(near(s.inner, TR.nm / TR.gs * 60, 0.15), `wheel: ▲ under ${TR.gs}, over ${TR.nm} the inner scale reads ${s.inner.toFixed(2)} (${(TR.nm / TR.gs * 60).toFixed(2)} min)`);
+    const d0 = s.disk; await p.click('#e6b [data-n="disk:1"]').catch(async () => p.click('#e6b [data-n^="disk:"]')); s = await p.evaluate(() => __nav.e6b.state());
+    ok(Math.abs(s.disk - d0) > 0.1, 'the turn buttons turn the disk');
+    await p.click('#e6b [data-mode=steps]'); await p.click('#e6b [data-calc=time]').catch(() => {});
+    await p.fill('#e6b [data-in=d]', String(TR.nm)); await p.fill('#e6b [data-in=gs]', String(TR.gs)); await p.waitForTimeout(100);
+    ok((await p.textContent('#e6b .e-out')).includes((TR.nm / TR.gs * 60).toFixed(1)), `step by step: ${TR.nm} NM at ${TR.gs} kt = ${(await p.textContent('#e6b .e-out')).trim().replace(/\s+/g, ' ').slice(0, 70)}`);
+    await p.click('#e6b [data-calc=fuel]').catch(() => {}); await p.waitForTimeout(100);
+    ok(/gal/.test(await p.textContent('#e6b .e-out')), 'step by step: the fuel sum shows gallons');
+    await p.click('#e6b [data-face=wind]'); await p.waitForTimeout(100);
+    ok(/WCA|correction/i.test(await p.textContent('#e6b .e-out')) && new RegExp(`= ${TR.gs} kt`).test(await p.textContent('#e6b .e-out')), `wind side, step by step: ${(await p.textContent('#e6b .e-out')).trim().replace(/\s+/g, ' ').slice(0, 90)}`);
+    await p.click('#e6b [data-mode=wheel]'); await p.waitForTimeout(100);
+    // the wind side as the wheel: wind 320 at 30 marked, the course under the index, the dot slid onto the 114 arc
+    const w = await p.evaluate(() => { const E = __nav.e6b; E.setRing(320); E.setSlide(100); E.markDot(30); E.setRing(276); let lo = 40, hi = 220;
+      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; E.setSlide(m); if (E.state().wind.arc > 114) hi = m; else lo = m; } return E.state().wind; });
+    const T = await p.evaluate(() => __nav.TRIP.lad);
+    ok(w && near(Math.abs(w.ang), T.exact.wca, 0.6) && w.ang > 0 && near(w.gs, T.exact.gs, 1.2), `wind side, the wheel: ${Math.abs(w.ang).toFixed(1)}° right and ${w.gs.toFixed(1)} kt (the triangle: ${T.exact.wca.toFixed(1)}°, ${T.exact.gs.toFixed(1)} kt)`);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+    // See the wind, from the 3D pane's button
+    await p.click('#wind-btn'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => __nav.wind.state().see && __nav.wind.state().streaks), 'See the wind: streaks and cloud shadows on');
+    await p.click('#wind-btn'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => !__nav.wind.state().see), 'and off again');
     await b.close(); errs.push(...e);
   }
 
@@ -155,6 +299,11 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     for (let k = 0; k < 3; k++) await p.click('[data-act=more]');
     const s = await p.evaluate(() => { const L = __nav.LEGS.worked, to = __nav.study.plotterOn(L, 'cross'), P = __nav.plotter.state; return { d: Math.hypot(P.hole[0] - to.hole[0], P.hole[1] - to.hole[1]), b: Math.abs(P.brg - to.brg) }; });
     ok(s.d < 1e-6 && s.b < 1e-6, 'reduced motion: the plotter jumps to its place, no animation');
+    await p.evaluate(() => { location.hash = 'study/2'; }); await p.waitForTimeout(400); await go(p, 0);
+    await p.click('[data-pick1="south"]').catch(async () => { const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.click(`[data-pick1="${ids[ids.length - 1]}"]`); });
+    await p.click('[data-act=reveal]'); await p.waitForTimeout(100);
+    const w = await p.evaluate(() => __nav.wind.state());
+    ok(w.flight && w.flight.done && !w.flight.moving, 'reduced motion: the wind flight jumps to its end, no animation');
     await b.close(); errs.push(...e);
   }
 
@@ -177,6 +326,12 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(near(P1.hole[0] - P0.hole[0], 0.1) && near(angd(P1.brg, P0.brg), 1, 1e-6), 'nudge buttons by touch move and turn it');
     ok(await p.evaluate(() => { const r = document.querySelector('.pl-bar').getBoundingClientRect(); return r.right <= innerWidth + 1 && r.left >= -1 && r.height < 70; }), 'the nudge bar fits on one row');
     ok(await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
+    await p.evaluate(() => { location.hash = 'study/2'; }); await p.waitForTimeout(400); await go(p, 0); await p.waitForTimeout(200);
+    if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
+    const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.tap(`[data-pick1="${ids[0]}"]`); await p.tap('[data-act=reveal]'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !document.body.classList.contains('sheet-open') && !document.body.classList.contains('swapped')), 'phone: after Predict, the sheet lowers so the 3D flight shows');
+    await p.tap('#navlog-btn'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => { const c = document.querySelector('.nl-card').getBoundingClientRect(); return c.left >= -1 && c.right <= innerWidth + 1 && document.scrollingElement.scrollWidth <= innerWidth + 1; }), 'phone: the nav log fits the width (its table scrolls inside)');
     await b.close(); errs.push(...e);
   }
 

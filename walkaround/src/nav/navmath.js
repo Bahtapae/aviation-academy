@@ -38,7 +38,7 @@ export const varText = (v) => `${v.deg}°${v.dir}`;
 // correction is worked out in proportion (PHAK 16-8: "interpolate mentally").
 export const DEVCARD = { reg: 'N172AV', fictional: true,
   for: [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330],
-  steer: [359, 28, 58, 88, 119, 151, 182, 213, 243, 272, 302, 331] };
+  steer: [359, 29, 61, 91, 119, 151, 182, 213, 243, 272, 302, 331] };   // N to 120 as printed on the 3D model's placard (c172s.glb, lbl_deviation)
 export const cardDev = (card = DEVCARD) => card.for.map((f, i) => sdiff(card.steer[i], f));
 export function devAt(mh, card = DEVCARD) {
   const dv = cardDev(card), m = norm360(mh), i = Math.floor(m / 30) % 12, j = (i + 1) % 12, f = (m - i * 30) / 30;

@@ -41,7 +41,7 @@ Forecast wind at 6,500 ft 320°T at 30 kt (fictional), 114 KTAS, 10° West, N172
 |---|---|---|---|---|---|---|---|
 | 276°T | +11° (10.53) | 287°T | +10° (W) | 297°M | +2° | 299°C | 90 kt (90.50) |
 
-The deviation card of N172AV (fictional): for 360 steer 359; for 030 steer 028; for 060 steer 058; for 090 steer 088; for 120 steer 119; for 150 steer 151; for 180 steer 182; for 210 steer 213; for 240 steer 243; for 270 steer 272; for 300 steer 302; for 330 steer 331.
+The deviation card of N172AV (fictional): for 360 steer 359; for 030 steer 029; for 060 steer 061; for 090 steer 091; for 120 steer 119; for 150 steer 151; for 180 steer 182; for 210 steer 213; for 240 steer 243; for 270 steer 272; for 300 steer 302; for 330 steer 331.
 
 ## Part 3: time and fuel of the practice leg
 
@@ -193,4 +193,4 @@ Stored in `localStorage['aviation-academy-navigation-v1'].navlog`. It is worked 
 
 ## Checks
 
-`node check-nav.mjs`: 138 passed, 0 failed when this file was written.
+`node check-nav.mjs`: 139 passed, 0 failed when this file was written.

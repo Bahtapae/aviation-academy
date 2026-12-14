@@ -250,6 +250,7 @@ out.push('', '10. Part 2: the wind triangle and the heading ladder');
   const rr = ladderCheck(g, right); ok(rr.notes.length === 0 && Object.values(rr.ok).every(Boolean), 'the right ladder gets no mistake notes');
   // deviation card: fictional, small, and the same card everywhere
   const devs = CARD.for.map((f, i) => CARD.steer[i] - f).map((d) => (d > 180 ? d - 360 : d < -180 ? d + 360 : d));
+  ok([359, 29, 61, 91, 119].every((v, i) => CARD.steer[i] === v), 'the card agrees with the placard on the 3D Cessna (N 359, 30 29, 60 61, E 91, 120 119)', CARD.steer.slice(0, 5).join(' '));
   ok(CARD.fictional && devs.every((d) => Math.abs(d) <= 4) && CARD.for.length === 12, `N172AV's deviation card: 12 entries every 30°, at most 4°, marked fictional`, devs.join(' '));
   const t2 = JSON.stringify(PART2);
   ok([d3(L.th), d3(L.mh), d3(L.ch)].every((x) => t2.includes(x)) && t2.includes(`${L.wca}`), 'Part 2 text carries the computed headings', `${d3(L.th)} ${d3(L.mh)} ${d3(L.ch)}`);

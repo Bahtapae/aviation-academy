@@ -14,15 +14,16 @@ export function envScales(ac, w, h) {
 /**
  * pts: [{ key, weight, cg, ok, label, hollow }]; burn: [from, to] draws the fuel-burn line between two of them.
  * band: a weight at which to draw the forward and aft limits as a bar.
+ * numbers: false leaves out the scale numbers (the video demo mode shows a number only when the narration says it).
  */
-export function envelopeSVG(ac, { pts = [], burn = null, band = null, w = 380, h = 300, title = 'CG envelope', desc = '', id = 'env' } = {}) {
+export function envelopeSVG(ac, { pts = [], burn = null, band = null, w = 380, h = 300, title = 'CG envelope', desc = '', id = 'env', numbers = true } = {}) {
   const { X, Y, c } = envScales(ac, w, h), env = ac.envelope;
   // the forward line ends at max weight, the aft line starts there: the polygon goes up the front, across the top, down the back
   const fwdPts = [[c.wMin, env.fwd[0][1]], ...env.fwd], aftPts = [...env.aft].reverse().concat([[c.wMin, env.aft[0][1]]]);
   const path = [...fwdPts, ...aftPts].map(([wt, cg], i) => `${i ? 'L' : 'M'}${X(cg).toFixed(1)},${Y(wt).toFixed(1)}`).join(' ') + 'Z';
   let g = '';
-  for (let cg = Math.ceil(c.cgMin); cg <= c.cgMax; cg++) g += `<line x1="${X(cg)}" x2="${X(cg)}" y1="${M.t}" y2="${h - M.b}" class="gl ${cg % 2 ? '' : 'gm'}"/>${cg % 2 ? '' : `<text x="${X(cg)}" y="${h - M.b + 15}" class="ax" text-anchor="middle">${cg}</text>`}`;
-  for (let wt = c.wMin; wt <= c.wMax; wt += 100) g += `<line y1="${Y(wt)}" y2="${Y(wt)}" x1="${M.l}" x2="${w - M.r}" class="gl ${wt % 500 ? '' : 'gm'}"/>${wt % 200 ? '' : `<text x="${M.l - 6}" y="${Y(wt) + 4}" class="ax" text-anchor="end">${fmt(wt)}</text>`}`;
+  for (let cg = Math.ceil(c.cgMin); cg <= c.cgMax; cg++) g += `<line x1="${X(cg)}" x2="${X(cg)}" y1="${M.t}" y2="${h - M.b}" class="gl ${cg % 2 ? '' : 'gm'}"/>${cg % 2 || !numbers ? '' : `<text x="${X(cg)}" y="${h - M.b + 15}" class="ax" text-anchor="middle">${cg}</text>`}`;
+  for (let wt = c.wMin; wt <= c.wMax; wt += 100) g += `<line y1="${Y(wt)}" y2="${Y(wt)}" x1="${M.l}" x2="${w - M.r}" class="gl ${wt % 500 ? '' : 'gm'}"/>${wt % 200 || !numbers ? '' : `<text x="${M.l - 6}" y="${Y(wt) + 4}" class="ax" text-anchor="end">${fmt(wt)}</text>`}`;
   const mx = Y(env.maxWeight);
   let bandS = '';
   if (band != null && Number.isFinite(band)) {
@@ -50,7 +51,7 @@ export function envelopeSVG(ac, { pts = [], burn = null, band = null, w = 380, h
     <rect x="${M.l}" y="${M.t}" width="${w - M.l - M.r}" height="${h - M.t - M.b}" class="plot"/>
     ${g}
     <path d="${path}" class="envp"/>
-    <line x1="${M.l}" x2="${w - M.r}" y1="${mx}" y2="${mx}" class="maxw"/><text x="${M.l + 6}" y="${mx - 5}" class="maxt" text-anchor="start">Maximum ${fmt(env.maxWeight)} lb</text>
+    <line x1="${M.l}" x2="${w - M.r}" y1="${mx}" y2="${mx}" class="maxw"/><text x="${M.l + 6}" y="${mx - 5}" class="maxt" text-anchor="start">${numbers ? `Maximum ${fmt(env.maxWeight)} lb` : 'Maximum weight'}</text>
     ${bandS}${burnS}${pts.map(P).join('')}
     <text x="${(M.l + w - M.r) / 2}" y="${h - 6}" class="axt" text-anchor="middle">CG, inches aft of datum</text>
     <text transform="translate(13,${(M.t + h - M.b) / 2}) rotate(-90)" class="axt" text-anchor="middle">Weight, lb</text>

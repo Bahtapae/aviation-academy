@@ -1,0 +1,59 @@
+<title>Demo mode · Plan a Complete Flight · Aviationary</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--display:"Inter Tight","B612",system-ui,sans-serif;--ui:"B612",system-ui,sans-serif;--bg:#07101a;--paper:#0d1a26;--ink:#E9EFF3;--muted:#A3B4C0;--mag:#E0559F;--mag-k:#F48CC4;--blue:#8BBDF2;--ok:#62D396;--no:#F05A4F;--no-ink:#F2918A;--amber:#F2B65A;--line2:rgba(255,255,255,.2)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui)}
+#bar{display:flex;align-items:center;gap:14px;height:56px;padding:0 16px;font:600 15px var(--display)}
+#bar a{color:var(--blue)}#bar button{font:600 15px var(--display);color:#fff;background:#C93A86;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#wrap{position:relative;margin:0 auto;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+html.rec #bar{display:none}html.rec #wrap{width:1920px!important;height:1080px!important}html.rec #stage{transform:none!important}
+#list{padding:24px}#list a{color:var(--blue)}.err{color:var(--no-ink);padding:24px}
+/* the stage: Aviationary's colours and fonts (assets/studio-app.css) */
+.dm{position:absolute;inset:0;background:radial-gradient(1100px 680px at 26% 18%,rgba(29,95,168,.28),transparent 62%),radial-gradient(900px 600px at 88% 92%,rgba(201,58,134,.12),transparent 60%),linear-gradient(180deg,#0b1724,#07101a)}
+.dm-push{position:absolute;inset:0;transform-origin:42% 40%}
+.dm-head{position:absolute;left:120px;top:80px}
+.dm-kick{margin:0;font:700 26px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mag-k)}
+.dm-title{margin:6px 0 0;font:700 76px/1.02 var(--display);letter-spacing:-.02em;color:#fff}
+.dm-sub{margin:10px 0 0;font:400 30px var(--ui);color:var(--muted)}
+.dm-train{position:absolute;right:96px;top:64px;margin:0;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(242,182,90,.13);border:1.5px solid rgba(242,182,90,.45);font:600 24px var(--display);color:#F7D98A}
+.dm-train::before{content:"⚠";font-size:26px}
+/* the envelope, from wbviz.js, drawn big enough to read on a phone */
+.dm-env{position:absolute;left:96px;top:250px;width:900px}
+.cgdemo svg.env{width:100%;height:auto;display:block;overflow:visible}
+.cgdemo .env .plot{fill:#0a1621;stroke:var(--line2)}
+.cgdemo .env .gl{stroke:rgba(255,255,255,.05)}.cgdemo .env .gl.gm{stroke:rgba(255,255,255,.11)}
+.cgdemo .env .envp{fill:rgba(98,211,150,.15);stroke:#62D396;stroke-width:2.6}
+.cgdemo .env .maxw{stroke:#F2918A;stroke-width:2;stroke-dasharray:7 5}
+.cgdemo .env .maxt{font:600 17px var(--display);fill:#F2B3AC}
+.cgdemo .env .axt{font:600 19px var(--display);fill:#B6C4CE}
+.cgdemo .dm-in{font:700 21px var(--display);fill:#9BE8BE;opacity:.85}
+.cgdemo .dm-trail{fill:none;stroke:var(--mag);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 7}
+.cgdemo .dm-dot circle{fill:#62D396;stroke:#07101a;stroke-width:3.5}
+.cgdemo .dm-dot.out circle{fill:var(--no)}
+.cgdemo .dm-out{font:700 25px var(--display);fill:#FF8A80;paint-order:stroke;stroke:#0a1621;stroke-width:5px}
+.cgdemo .dm-lead{stroke:#FF8A80;stroke-width:2;stroke-dasharray:4 4}
+/* the loading list */
+.dm-load{position:absolute;left:1120px;top:282px;width:700px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.dm-load li{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:18px;align-items:center;padding:14px 20px;border-radius:18px;border:1.5px solid rgba(255,255,255,.08);background:rgba(13,26,38,.72);opacity:.55;transition:none}
+.dm-load li.on{opacity:1}
+.dm-load li.now{opacity:1;border-color:var(--mag);background:rgba(224,85,159,.14)}
+.dm-load .ic{grid-row:1/3;width:44px;height:44px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);display:grid;place-items:center;font:700 24px var(--display);color:#07101a}
+.dm-load li.on .ic{background:#62D396;border-color:#62D396}
+.dm-load b{font:600 34px/1.1 var(--display);color:#fff}
+.dm-load small{font:400 24px var(--ui);color:var(--muted)}
+/* the end card */
+.endcard{display:grid;place-items:center}
+.ec-in{display:grid;justify-items:center;gap:6px;transform-origin:50% 50%}
+.ec-mark{width:132px;height:132px;border-radius:50%;border:26px solid var(--mag);box-shadow:inset 0 0 0 18px #07101a,inset 0 0 0 50px var(--blue);margin-bottom:28px}
+.ec-name{margin:0;font:700 120px/1 var(--display);letter-spacing:-.025em;color:#fff}
+.ec-sub{margin:18px 0 0;font:400 36px var(--ui);color:var(--muted);letter-spacing:.02em}
+</style>
+<div id="bar"><a href="../">← Plan a Complete Flight</a><span>Demo mode (for the module videos)</span><button id="replay" type="button">Replay</button></div>
+<div id="list" hidden></div>
+<div id="wrap"><div id="stage"></div></div>
+<script>/*BUNDLE*/</script>

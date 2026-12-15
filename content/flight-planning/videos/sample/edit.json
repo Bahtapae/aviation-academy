@@ -1,0 +1,50 @@
+{
+ "out": "fp-sample-v1.mp4",
+ "fps": 30,
+ "xfade": 0.5,
+ "audio": "audio/mix.wav",
+ "burn_captions": true,
+ "shots": [
+  {
+   "kind": "SCENE",
+   "file": "clips/scene1.mp4",
+   "from": 0.3,
+   "len": 6.25,
+   "placeholder": "cards/sceneA.png"
+  },
+  {
+   "kind": "TEACH",
+   "file": "teach/teach-cg.mp4",
+   "len": 7.5
+  },
+  {
+   "kind": "SCENE",
+   "file": "clips/scene2.mp4",
+   "from": 0.3,
+   "len": 5.5,
+   "placeholder": "cards/sceneC.png"
+  },
+  {
+   "kind": "END",
+   "file": "teach/endcard.mp4",
+   "len": 2.25
+  }
+ ],
+ "captions": [
+  {
+   "png": "cards/cap1.png",
+   "start": 0.7,
+   "end": 5.4
+  },
+  {
+   "png": "cards/cap2.png",
+   "start": 6.38,
+   "end": 10.78
+  },
+  {
+   "png": "cards/cap3.png",
+   "start": 12.55,
+   "end": 17.93
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+// Records a demo-mode sequence (planning/demo/?demo=<id>&rec=1) frame by frame into an MP4, or stills.
+//   node record-demo.cjs <demo-id> <out.mp4> [--base http://127.0.0.1:8765/] [--fps 30] [--crf 12]
+//   node record-demo.cjs <demo-id> --stills t1,t2,... <outdir>
+// One frame = window.__demo.seek(t) then a 1920x1080 screenshot, so the timing is exact (no screen capture).
+// Needs a static server over the repo root (python3 -m http.server 8765 --bind 127.0.0.1) and ffmpeg.
+// CHROME=/path/to/chrome picks the browser (default: Playwright's own).
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const fs = require('fs');
+const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
+const id = args[0], base = opt('base', 'http://127.0.0.1:8765/'), fps = +opt('fps', 30), crf = opt('crf', '12');
+(async () => {
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto(`${base}planning/demo/?demo=${id}&rec=1`);
+  await p.waitForFunction(() => window.__demoReady || window.__demoError, null, { timeout: 30000 });
+  const err = await p.evaluate(() => window.__demoError); if (err) throw new Error(err);
+  const dur = await p.evaluate(() => window.__demo.duration), info = await p.evaluate(() => window.__demo.info());
+  const stills = opt('stills');
+  if (stills) {
+    const dir = args[args.indexOf('--stills') + 2]; fs.mkdirSync(dir, { recursive: true });
+    for (const t of stills.split(',').map(Number)) { await p.evaluate((t) => window.__demo.seek(t), t); await p.screenshot({ path: `${dir}/${id}-${t.toFixed(2)}.png` }); }
+  } else {
+    const out = args[1], n = Math.round(dur * fps);
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let f = 0; f < n; f++) {
+      await p.evaluate((t) => window.__demo.seek(t), f / fps);
+      const png = await p.screenshot({ type: 'png' });
+      if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
+    }
+    ff.stdin.end(); await new Promise((r) => ff.on('close', r));
+    console.log(`recorded ${id}: ${n} frames, ${dur} s -> ${out}`);
+  }
+  console.log(JSON.stringify({ id, duration: dur, info, errors: errs }));
+  await b.close();
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -136,9 +136,11 @@ the TAF at the ETA, not the METAR.
 
 ## notams and tfrs (Stage 3)
 
-- A NOTAM: `raw` in the AIM 5-1-3 shape (`!LOC LOC CLASS ... YYMMDDHHMM-YYMMDDHHMM`), `plain` (plain English),
-  `affects` (does it touch this trip), `why` (the reason shown after the student sorts it). The one with
-  `gotcha: true` also carries `reaction` (what a pilot does about it) and must be active at the ETA.
+- A NOTAM: `raw` in the AIM 5-1-3 shape (`!LOC LOC CLASS ... YYMMDDHHMM-YYMMDDHHMM`), `plain` (plain English; the
+  page uses it as the timeline's screen-reader label), `affects` (does it touch this trip), `why` (shown in Step 9's
+  check when a student picks this NOTAM as the one that changes the plan). The one with `gotcha: true` also carries
+  `reaction` (what a pilot does about it) and must be active at the ETA. `affects` and `reaction` are kept for review;
+  the page does not show them (the check's own choices carry the reaction).
 - A TFR: `kind` (the 14 CFR 91.137 paragraph it is modeled on), `fictional: true`, `center` (chart pixels),
   `radiusNM`, `floor`, `top`, `times`, `text` (what the page prints).
 

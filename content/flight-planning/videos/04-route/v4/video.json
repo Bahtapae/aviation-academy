@@ -19,7 +19,7 @@
      {
       "t": 0,
       "view": null,
-      "spot": null,
+      "spot": ".rside h2.step",
       "move": 0.01
      },
      {
@@ -60,7 +60,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}"
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}.rside>.kicker{visibility:hidden}"
    },
    "lines": [
     {
@@ -150,6 +150,12 @@
        {
         "type": "click",
         "sel": "button[data-act=show-dist]"
+       },
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"tc\"]",
+        "value": "347",
+        "typing": 0
        }
       ]
      },
@@ -291,7 +297,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}.cands p.why{visibility:hidden}.cands p.why b{visibility:visible}",
     "store": {
      "v": 1,
      "scenario": "practice-tqe-sux",
@@ -428,7 +434,7 @@
       "move": 1.0
      },
      {
-      "t": "@w6>Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course is about {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred}-0.2",
+      "t": "@w6>Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course: {347|three four seven} true, minus {3|three} east, is {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred}-0.2",
       "view": {
        "sel": "figure.prof",
        "pad": 14,
@@ -444,7 +450,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}figure.prof svg text{visibility:hidden}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag{display:none}",
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}figure.prof svg text{visibility:hidden}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag,#lesson-route-altitude [data-spot=mc] .small{display:none}",
     "store": {
      "v": 1,
      "scenario": "practice-tqe-sux",
@@ -462,7 +468,7 @@
    "lines": [
     {
      "id": "w6",
-     "text": "Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course is about {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred} feet clears everything and fits the rule.",
+     "text": "Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course: {347|three four seven} true, minus {3|three} east, is {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred} feet clears everything and fits the rule.",
      "cite": [
       "cug-12",
       "cfr-91-159",

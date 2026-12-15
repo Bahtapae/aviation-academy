@@ -3,9 +3,12 @@
 // blurred and dimmed, so no number shows that the narration does not say), and fills in or clicks the page's own
 // controls at set times. Everything on screen is the page itself, with the scenario's real numbers.
 //
-// cfg: { page: '#/7/work', vw: 1600, vh: 900, duration,
-//        keys: [{ t, view: { sel, pad, max } | null, spot: sel | null, move, do: [{ type: 'value'|'slide'|'click'|'class'|'change', sel, value, typing, from, to, dur, cls, on }] }] }
+// cfg: { page: '#/7/work', vw: 1600, vh: 900, duration, store,
+//        keys: [{ t, view: { sel, pad, max } | null, spot: sel | null, move, do: [{ type: 'value'|'slide'|'click'|'class'|'change'|'focus'|'chart', sel, value, typing, from, to, dur, cls, on, box }] }] }
 // view null = the whole page as it is. Times are seconds into the shot.
+// store: the module's saved progress (aviation-academy-planning-v1) written before the page loads, so a shot can start from a
+//   given plan (a log with a mistake in it, say). focus: the element's focus event (the page's own highlight on focus).
+// chart: Step 4's chart view moves to a box of chart pixels [x0, y0, x1, y1] over dur seconds (zooming evenly).
 import { ease, seg, lerp } from './anim.js';
 
 const FRAME = { x: 70, y: 128, w: 1780, h: 730 };   // where a zoomed part may sit: clear of the label and the captions
@@ -15,6 +18,7 @@ export const tour = {
   id: 'tour', title: 'TEACH: a tour of the real page', duration: 10, kind: '2d',
   async setup(stage, D, cfg) {
     this.duration = cfg.duration || this.duration;
+    if (cfg.store) localStorage.setItem('aviation-academy-planning-v1', JSON.stringify(cfg.store));
     const vw = cfg.vw || 1600, vh = cfg.vh || 900, base = 1920 / vw;
     stage.innerHTML = `<div class="dm tour"><div class="tv"><iframe title="page" src="../${cfg.page || '#/1'}" style="width:${vw}px;height:${vh}px"></iframe></div>
       <div class="veil"><i></i><i></i><i></i><i></i><b class="ring"></b></div><p class="dm-train">${TRAIN}</p></div>`;
@@ -47,7 +51,15 @@ export const tour = {
     }
     let lastRing = null, ringNow = null;
     let cur = whole(), from = cur, to = cur, k0 = -1, moveT = 0, moveD = 1.2, spot = null, spotFrom = null, spotT = -9, applied = new Set();
+    const chartFrom = new Map();
     function act(a, t, k) {
+      if (a.type === 'chart') {
+        const cv = W.__plan?.route?.cv; if (!cv) throw new Error('tour: no route chart on this page');
+        if (!chartFrom.has(a)) { const v0 = { ...cv.v }; cv.fit(a.box, a.pad ?? 0.02); chartFrom.set(a, [v0, { ...cv.v }]); Object.assign(cv.v, v0); }
+        const [p, q2] = chartFrom.get(a), e = ease(seg(t, k.t, k.t + (a.dur || 1.5)));
+        cv.v.k = Math.exp(Math.log(p.k) + (Math.log(q2.k) - Math.log(p.k)) * e); cv.v.cx = p.cx + (q2.cx - p.cx) * e; cv.v.cy = p.cy + (q2.cy - p.cy) * e; cv.apply();
+        return e >= 1;
+      }
       const el = q(a.sel);
       if (!el) throw new Error('tour: no element ' + a.sel);
       if (a.type === 'value') {
@@ -64,6 +76,7 @@ export const tour = {
       if (a.type === 'click') { el.click(); return true; }
       if (a.type === 'class') { el.classList.toggle(a.cls, a.on !== false); return true; }
       if (a.type === 'change') { el.dispatchEvent(new W.Event('change', { bubbles: true })); return true; }
+      if (a.type === 'focus') { el.dispatchEvent(new W.FocusEvent('focus')); return true; }
       return true;
     }
     this.seek = (t) => {
@@ -94,7 +107,8 @@ export const tour = {
         if (spotFrom && lastRing) { const m = ease(seg(t, spotT, spotT + 0.6)); [L, T, R, B] = [lerp(lastRing[0], L, m), lerp(lastRing[1], T, m), lerp(lastRing[2], R, m), lerp(lastRing[3], B, m)]; }
         else lastRing = null;
         if (!spotFrom || seg(t, spotT, spotT + 0.6) >= 1) ringNow = [L, T, R, B];
-        const op = spotFrom ? 1 : a;
+        // a spotlight set by the opening key is on from the first frame: a fade-in would show the whole page, numbers and all, during the dissolve into the shot
+        const op = spotFrom || spotT <= 0 ? 1 : a;
         panes[0].style.cssText = `left:0;top:0;width:1920px;height:${Math.max(0, T)}px`;
         panes[1].style.cssText = `left:0;top:${B}px;width:1920px;height:${Math.max(0, 1080 - B)}px`;
         panes[2].style.cssText = `left:0;top:${T}px;width:${Math.max(0, L)}px;height:${B - T}px`;

@@ -6,7 +6,7 @@
 - Module 2, video 3 of 5: How it works
 - Title: IMSAFE, PAVE, the rules and the attitudes
 - Target length: 2:00
-- Made: 2:01.467 (121.467 s), 249 words of narration as spoken (237 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
+- Made: 2:01.833 (121.833 s), 249 words of narration as spoken (237 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
 
 ## Narration
 
@@ -36,10 +36,10 @@ SCENE shots are 3D renders of the site's own Cessna model (models/c172s.glb) and
 | 2 | TEACH | 7.82 s | 23.02 s | Board: IMSAFE, each letter with its PHAK question | "IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress: pressure from work, money or family? Alcohol: have I been drinking within 8 hours? Within 24? Fatigue: am I rested? Emotion: am I upset?" |
 | 3 | TEACH | 30.34 s | 21.10 s | Board: 14 CFR 91.17(a), its four parts, then the hangover note; each number shows as the voice says it | "The rule behind the A is 91.17: no flying within 8 hours of a drink, while under the influence, on a drug that affects your faculties against safety, or at 0.04 or more. And a hangover still counts as under the influence." |
 | 4 | TEACH | 50.94 s | 17.96 s | Board: 14 CFR 61.53(a) in plain words | "Medical conditions are covered by 61.53: don't act as pilot in command if you know of a condition, or take a medication for one, that would keep you from meeting your medical certificate's requirements." |
-| 5 | TEACH | 68.40 s | 12.12 s | The real PAVE quadrants, lit in turn | "PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft; the environment, from weather to NOTAMs; and external pressures." |
-| 6 | TEACH | 80.02 s | 14.52 s | Board: Perceive, Process, Perform | "To use it all, the FAA's 3P model. Perceive the hazards. Process their effect on safety. Perform the best course of action. And keep doing it, the whole flight." |
-| 7 | TEACH | 94.04 s | 25.66 s | Board: the five hazardous attitudes with their antidotes, word for word from the PHAK | "Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability: it could happen to me. Macho: taking chances is foolish. Resignation: I'm not helpless, I can make a difference." |
-| 8 | END | 119.20 s | 2.25 s | The Aviationary end card | (none) |
+| 5 | TEACH | 68.40 s | 12.50 s | The real PAVE quadrants, lit in turn | "PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft; the environment, from weather to NOTAMs; and external pressures." |
+| 6 | TEACH | 80.40 s | 14.52 s | Board: Perceive, Process, Perform | "To use it all, the FAA's 3P model. Perceive the hazards. Process their effect on safety. Perform the best course of action. And keep doing it, the whole flight." |
+| 7 | TEACH | 94.42 s | 25.66 s | Board: the five hazardous attitudes with their antidotes, word for word from the PHAK | "Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability: it could happen to me. Macho: taking chances is foolish. Resignation: I'm not helpless, I can make a difference." |
+| 8 | END | 119.58 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -72,7 +72,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 5: TEACH, demo `tour`
 
 ```json
-{"page": "#/2/pave", "keys": [{"t": 0, "view": {"sel": ".paveq", "pad": 16}, "spot": ".paveq", "move": 0.01}, {"t": 3.26, "spot": ".pq-P"}, {"t": 6.36, "spot": ".pq-A"}, {"t": 7.74, "spot": ".pq-V"}, {"t": 11.4, "spot": ".pq-E"}], "css": ".cite{visibility:hidden}.pq .here{visibility:hidden}.pq-E .here{visibility:visible}.sgi .why{visibility:hidden}", "duration": 12.47}
+{"page": "#/2/pave", "keys": [{"t": 0, "view": {"sel": ".paveq", "pad": 16}, "spot": ".paveq", "move": 0.01}, {"t": 3.26, "spot": ".pq-P"}, {"t": 6.36, "spot": ".pq-A"}, {"t": 7.74, "spot": ".pq-V"}, {"t": 11.4, "spot": ".pq-E"}], "css": ".cite{visibility:hidden}.pq .here{visibility:hidden}.pq-E .here{visibility:visible}.sgi .why{visibility:hidden}", "duration": 12.85}
 ```
 
 ### Shot 6: TEACH, demo `board`

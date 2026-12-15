@@ -301,9 +301,12 @@ export function render(host, ctx) {
         live.textContent = 'Plotter zero mark on Tekamah, edge along the course line. Read the nautical-mile scale at each checkpoint.';
       });
       const form = panel.querySelector('#meas');
+      // typed-but-unchecked measurements survive a redraw of the panel (Show me, plotter, redraw)
+      for (const [k, v] of Object.entries(ui.draft || {})) if (form.elements[k]) form.elements[k].value = v;
+      form.addEventListener('input', (e) => { if (e.target.name) (ui.draft ||= {})[e.target.name] = e.target.value; });
       wireHints(panel, 4, ctx);
       form.addEventListener('submit', (e) => {
-        e.preventDefault(); const fd = new FormData(form), entries = {}; for (const [k, v] of fd) entries[k] = String(v).trim();
+        e.preventDefault(); ui.draft = null; const fd = new FormData(form), entries = {}; for (const [k, v] of fd) entries[k] = String(v).trim();
         ctx.store.setStep(4, { entries, measured: Date.now() }); panel.querySelector('#measres').innerHTML = resultHtml(); fillCost(panel, 4, ctx.store); drawTabs(); checkDone();
         panel.querySelector('#measres .score')?.setAttribute('tabindex', '-1'); panel.querySelector('#measres .score')?.focus();
       });

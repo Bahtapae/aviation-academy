@@ -88,7 +88,7 @@
    "demo": "board",
    "cfg": {
     "kicker": "Fuel planning · How it works",
-    "title": "14 CFR 91.151",
+    "title": "Section 91.151",
     "layout": "list",
     "cols": 2,
     "items": [
@@ -226,15 +226,19 @@
      {
       "t": "@h3>What goes into the plan? Start and taxi. The climb, which burns more than cruise. Each leg, from the navigation log. Then the reserve",
       "view": {
-       "sel": "#fdesk",
-       "pad": 14,
-       "max": 1.2
+       "sel": "#fbars",
+       "pad": 16,
+       "max": 1.6
       },
-      "spot": "#fdesk",
+      "spot": "#fbars tbody.sum tr:nth-child(2)",
       "move": 1.0
+     },
+     {
+      "t": "@h3>What goes into the plan? Start and taxi. The climb, which burns more than cruise. Each leg, from the navigation log. Then the reserve on top. And only usable fuel-0.2",
+      "spot": "#fbars tbody.sum tr:nth-child(4)"
      }
     ],
-    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#fdesk p.small:has(a[href=\"#/2/minimums\"]){visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fbars tbody.sum tr:nth-child(4) small{visibility:visible!important}"
    },
    "lines": [
     {

@@ -62,7 +62,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 2: TEACH, demo `tour`
 
 ```json
-{"page": "#/7/work", "keys": [{"t": 0, "view": {"sel": "table.wst", "pad": 14, "max": 1.7}, "move": 0.01, "spot": "table.wst tbody tr:nth-child(5)"}, {"t": 3.9, "do": [{"type": "value", "sel": "#ws-w_fuelMain", "value": "44", "typing": 0.3}]}, {"t": 19.73, "do": [{"type": "value", "sel": "#ws-w_fuelMain", "value": "", "typing": 0}, {"type": "value", "sel": "#ws-w_fuelMain", "value": "264", "typing": 0.4}]}], "duration": 27.16}
+{"page": "#/7/work", "keys": [{"t": 0, "view": {"sel": "table.wst", "pad": 14, "max": 1.7}, "move": 0.01, "spot": "table.wst tbody tr:nth-child(5)"}, {"t": 3.9, "do": [{"type": "value", "sel": "#ws-w_fuelMain", "value": "44", "typing": 0.3}]}, {"t": 19.73, "do": [{"type": "value", "sel": "#ws-w_fuelMain", "value": "", "typing": 0}, {"type": "value", "sel": "#ws-w_fuelMain", "value": "264", "typing": 0.4}]}], "css": ".cite{visibility:hidden}table.wst td,table.wst input{font-family:var(--display)!important;font-variant-numeric:tabular-nums}table.wst tbody tr:nth-child(5) td:nth-child(3){color:transparent}", "duration": 27.16}
 ```
 
 ### Shot 3: TEACH, demo `plane3d`
@@ -74,7 +74,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 4: TEACH, demo `envelope`
 
 ```json
-{"kicker": "Weight and balance · Mistakes", "title": "Inside the CG range, over the weight", "points": [{"t": 3.66, "from": "fx-aux", "label": "Topped off"}], "band": {"t": 3.66, "from": "fx-aux"}, "items": [{"t": 3.66, "head": "Topped off: 19 more gallons", "body": "The CG is between the limits", "num": "2,958 lb: over the 2,950 maximum", "tn": 12.76, "tone": "no"}, {"t": 17.65, "head": "Catch it", "body": "Check the total weight against the maximum first, then the CG", "tone": "ok"}], "duration": 30.46}
+{"kicker": "Weight and balance · Mistakes", "title": "Inside the CG range, over the weight", "numbers": false, "points": [{"t": 3.66, "from": "fx-aux", "label": "Topped off"}], "band": {"t": 3.66, "from": "fx-aux"}, "items": [{"t": 3.66, "head": "Topped off: auxiliary tanks full", "body": "The CG is between the limits", "num": "2,958 lb: over the 2,950 maximum", "tn": 12.76, "tone": "no"}, {"t": 17.65, "head": "Catch it", "body": "Check the total weight against the maximum first, then the CG", "tone": "ok"}], "duration": 30.46}
 ```
 
 ### Shot 5: TEACH, demo `board`

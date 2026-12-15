@@ -4,8 +4,8 @@
 // cfg: {
 //   duration,
 //   place: { x, z, h, hdg }            where the airplane is in the Section 3 world (default: the tie-down on the ramp)
-//   fly:   { v, climb, turn, acc, start }  moving: metres a second along the heading, metres a second up, radians a second;
-//          acc speeds it up (m/s2) from start (s)
+//   fly:   { v, climb, turn, acc, start, drift }  moving: metres a second along the heading, metres a second up, radians a second;
+//          acc speeds it up (m/s2) from start (s); drift: [vx, vz] world metres a second added (a crosswind carrying it sideways)
 //   load:  { seats: { pilot, front, rearL, rearR }, bags: [{ id, at }], fuelGal }   the loading at t = 0
 //   fades: [{ who: 'rearL', t: [t0, t1], to: 1 }]                                     people fading in or out
 //   moves: [{ bag: 'duffel', to: 'b1', t: [t0, t1] }]                                bags carried (an arc)
@@ -104,7 +104,8 @@ export const plane3d = {
         const L = fly.lift, h = place.h + (fly.climb || 0) * tf + (L && t > L.t ? (L.rate || 2) * Math.pow(t - L.t, L.pow || 1.5) : 0);
         const dx = Math.abs(w) < 1e-6 ? Math.cos(h0) * d : (sp / w) * (Math.sin(hdg) - Math.sin(h0));
         const dz = Math.abs(w) < 1e-6 ? Math.sin(h0) * d : (sp / w) * (Math.cos(h0) - Math.cos(hdg));
-        Object.assign(v.sim, { x: place.x + dx, z: place.z + dz, h, hdg });
+        const dr = fly.drift || [0, 0];
+        Object.assign(v.sim, { x: place.x + dx + dr[0] * tf, z: place.z + dz + dr[1] * tf, h, hdg });
         const pitch = (fly.pitch || 0) + (fly.rot ? (fly.rot.deg * Math.PI / 180) * ease(seg(t, fly.rot.t[0], fly.rot.t[1])) : 0);
         v.craft.rotation.set(fly.bank || 0, 0, pitch);
         // on the ground the airplane turns about its main wheels

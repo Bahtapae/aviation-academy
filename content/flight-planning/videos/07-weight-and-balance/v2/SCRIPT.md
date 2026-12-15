@@ -75,7 +75,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 4: TEACH, demo `tour`
 
 ```json
-{"page": "#/7/learn", "css": "#env-l .pt,#env-l .band{visibility:hidden}", "keys": [{"t": 0, "view": {"sel": "#lesson-wb-learn-limits .envcard", "pad": 16}, "move": 0.01, "spot": "#env-l"}], "duration": 9.605}
+{"page": "#/7/learn", "css": "#env-l .pt,#env-l .band{visibility:hidden}.cite{visibility:hidden}.envcard svg text.ax,.envcard svg text.maxt{visibility:hidden}", "keys": [{"t": 0, "view": {"sel": "#lesson-wb-learn-limits .envcard", "pad": 16}, "move": 0.01, "spot": "#env-l"}], "duration": 9.605}
 ```
 
 ### Shot 5: TEACH, demo `board`
@@ -87,7 +87,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 6: TEACH, demo `board`
 
 ```json
-{"kicker": "Weight and balance · Key terms", "title": "Moment index", "layout": "list", "items": [{"t": 0.523, "head": "Moment index", "body": "A moment divided by 100 (or 1,000), to keep the numbers small"}], "duration": 11.165}
+{"kicker": "Weight and balance · Key terms", "title": "Moment index", "layout": "list", "items": [{"t": 0.523, "head": "Moment index", "body": "A moment divided by a number like 100, to keep the numbers small"}], "duration": 11.165}
 ```
 
 ### Shot 7: TEACH, demo `board`

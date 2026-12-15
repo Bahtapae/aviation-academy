@@ -1,7 +1,7 @@
 // Demo "envelope": the site's CG envelope (wbviz.js envelopeSVG, with its scale) beside cards. Points are worked out
 // here by the calc engine from the scenario's own loadings, never typed in: 'planned' is the practice loading
 // (scenario.load), or the id of a Fix-it challenge (its starting loading, e.g. 'fx-aux', the topped-off tanks).
-// cfg: { duration, kicker, title, points: [{ t, from, label, burn }], band: { t, from }, items: [board-style cards] }
+// cfg: { duration, kicker, title, numbers (false: no scale numbers), points: [{ t, from, label, burn }], band: { t, from }, items: [board-style cards] }
 import { envelopeSVG } from '../wbviz.js';
 import { loadTotals, checkEnvelope, galToLb } from '../calc.js';
 import { ease, seg } from './anim.js';
@@ -49,7 +49,7 @@ export const envelope = {
       const key = on.length + ':' + band;
       if (key !== last) {
         last = key;
-        host.innerHTML = envelopeSVG(ac, { w: 760, h: 560, id: 'evx', title: 'CG envelope', band, pts: on.map((p) => ({ key: p.from, weight: p.weight, cg: p.cg, ok: p.ok, label: p.label })) });
+        host.innerHTML = envelopeSVG(ac, { w: 760, h: 560, id: 'evx', title: 'CG envelope', numbers: cfg.numbers !== false, band, pts: on.map((p) => ({ key: p.from, weight: p.weight, cg: p.cg, ok: p.ok, label: p.label })) });
       }
       for (const it of items) {
         const el = cards[it.i], a = ease(seg(t, it.t - 0.05, it.t + 0.35)); el.style.opacity = a.toFixed(3);

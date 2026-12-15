@@ -317,7 +317,7 @@
   {
    "kind": "TEACH",
    "chapter": "Altitude",
-   "about": "The real side view, then the cruising altitude rule on the page",
+   "about": "The real side view: the route over the ground",
    "demo": "tour",
    "cfg": {
     "page": "#/4/altitude",
@@ -331,16 +331,6 @@
       },
       "spot": "figure.prof svg",
       "move": 0.01
-     },
-     {
-      "t": "@h7>Then-0.2",
-      "view": {
-       "sel": "#lesson-route-altitude [data-spot=rule]",
-       "pad": 24,
-       "max": 1.8
-      },
-      "spot": "#lesson-route-altitude [data-spot=rule]",
-      "move": 1.2
      }
     ],
     "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}figure.prof svg text{visibility:hidden}",
@@ -365,7 +355,40 @@
      "cite": [
       "cfr-91-119"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The cruising rule",
+   "about": "Board: the VFR cruising altitude rule, each part as the voice says it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Route on the sectional · How it works",
+    "title": "The cruising rule",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h7>Then, more than",
+      "head": "More than 3,000 ft above the surface",
+      "body": "Use the cruising rule"
+     },
+     {
+      "t": "@h7>Then, more than {3,000|three thousand} feet above the surface, use the cruising rule. Magnetic course zero",
+      "head": "0° to 179° magnetic",
+      "body": "Odd thousands + 500 ft",
+      "tone": "amber"
+     },
+     {
+      "t": "@h7>Then, more than {3,000|three thousand} feet above the surface, use the cruising rule. Magnetic course zero to one seventy-nine: odd thousands plus five hundred. One eighty",
+      "head": "180° to 359° magnetic",
+      "body": "Even thousands + 500 ft",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
     {
      "id": "h7",
      "text": "Then, more than {3,000|three thousand} feet above the surface, use the cruising rule. Magnetic course zero to one seventy-nine: odd thousands plus five hundred. One eighty to three fifty-nine: even thousands plus five hundred.",

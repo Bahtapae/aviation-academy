@@ -289,7 +289,17 @@
       ]
      },
      {
-      "t": "@q8>Fuel is weight too. Avgas weighs six pounds a gallon, and oil seven and a half. Our",
+      "t": "@q8>Fuel is weight too. Avgas weighs six pounds-0.3",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "f6"
+       }
+      ]
+     },
+     {
+      "t": "@q8>Fuel is weight too. Avgas weighs six pounds a gallon, so thirty gallons may weigh more than one passenger. Oil weighs seven and a half. Our",
       "do": [
        {
         "type": "slide",
@@ -297,16 +307,33 @@
         "from": 0,
         "to": 44,
         "dur": 1.6
+       },
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "fs"
+       }
+      ]
+     },
+     {
+      "t": "@q8>Fuel is weight too. Avgas weighs six pounds a gallon, so thirty gallons may weigh more than one passenger. Oil weighs seven and a half. Our {44|forty-four} gallons weigh {264|two hundred sixty-four} pounds: more than Sam-0.2",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "fr"
        }
       ]
      }
-    ]
+    ],
+    "css": ".cite{visibility:hidden}body:not(.fs) #fuel-o{visibility:hidden}body:not(.fr) #fuel-ro{visibility:hidden}body:not(.f6) .fuelcard p:has(.kind){visibility:hidden}"
    },
    "lines": [
     {
      "id": "q8",
-     "text": "Fuel is weight too. Avgas weighs six pounds a gallon, and oil seven and a half. Our {44|forty-four} gallons weigh {264|two hundred sixty-four} pounds: more than Sam, at {175|one seventy-five}.",
+     "text": "Fuel is weight too. Avgas weighs six pounds a gallon, so thirty gallons may weigh more than one passenger. Oil weighs seven and a half. Our {44|forty-four} gallons weigh {264|two hundred sixty-four} pounds: more than Sam, at {175|one seventy-five}.",
      "cite": [
+      "phak-10-2",
       "phak-10-4",
       "scenario-wb"
      ]
@@ -330,7 +357,8 @@
       "move": 0.01,
       "spot": "#env-b"
      }
-    ]
+    ],
+    "css": ".cite{visibility:hidden}.envcard svg text.ax,.envcard svg text.maxt{visibility:hidden}"
    },
    "lines": [
     {
@@ -355,8 +383,7 @@
     "items": [
      {
       "t": "@q10>Moving weight doesn't change the total, but it moves the CG. The FAA's formula",
-      "head": "Weight shifted ÷ total weight = CG change ÷ distance moved",
-      "tag": "PHAK 10-11"
+      "head": "Weight shifted ÷ total weight = CG change ÷ distance moved"
      },
      {
       "t": "@q11",

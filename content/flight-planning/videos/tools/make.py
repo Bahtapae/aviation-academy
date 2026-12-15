@@ -94,6 +94,20 @@ def layout(V, lines, k=1.0):
     total = round(t0 + END, 3)
     return total
 
+HOLD = 1.1   # seconds a shot's last item or step stays up before the cut (the 0.5 s dissolve is centred on the cut)
+
+def last_event(raw, cfg):
+    """When the last board item, label or tour step of a shot has finished (typing, slides, moves included);
+    steps timed from the shot's end (@end) are left out, so a shot never grows to chase them"""
+    ends = []
+    for key in ('items', 'keys', 'labels'):
+        for r, c in zip(raw.get(key, []) if isinstance(raw, dict) else [], cfg.get(key, []) if isinstance(cfg, dict) else []):
+            if not isinstance(c, dict) or not isinstance(c.get('t'), (int, float)): continue
+            if isinstance(r.get('t'), str) and r['t'].startswith('@end'): continue
+            d = max([c.get('move', 0) or 0] + [max(a.get('typing', 0) or 0, a.get('dur', 0) or 0) for a in c.get('do', []) if isinstance(a, dict)])
+            ends.append(c['t'] + d)
+    return max(ends) if ends else None
+
 def fit(V, lines):
     # stretch or shrink the pauses (before, between and after the lines) so the video lands inside 1:55-2:05
     lo, hi, best = 0.45, 1.9, None
@@ -169,6 +183,16 @@ def main():
     said = sum(len(re.findall(r"[A-Za-z0-9']+", narrate.MARK.sub(lambda m: m.group(2), L['text']))) for L in lines.values())
     # 2. timing
     total, k = fit(V, lines)
+    # a board item or a tour step that starts near the end of its shot is lost in the dissolve (fp-02-v2: "Emotion"
+    # showed for 0.1 s): lengthen such a shot so the last one stays on screen HOLD s after it finishes, then fit again
+    for _ in range(5):
+        grew = False
+        for s in V['shots']:
+            last = last_event(s.get('cfg', {}), resolve(s.get('cfg', {}), s, lines))
+            if last is not None and last + HOLD > s['len'] + 0.01:
+                s['min'] = round(max(s.get('min', 0), last + HOLD), 3); grew = True
+        if not grew: break
+        total, k = fit(V, lines)
     speech = sum(L['sec'] for L in lines.values())
     report = {'id': V['id'], 'words': words, 'said': said, 'speech_s': round(speech, 1), 'wpm': round(words / speech * 60, 1), 'total': total, 'pause_scale': round(k, 3),
               'shots': [(i + 1, s['kind'], s.get('demo'), s['len']) for i, s in enumerate(V['shots'])]}

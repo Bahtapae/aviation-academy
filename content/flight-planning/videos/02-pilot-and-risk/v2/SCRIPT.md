@@ -6,7 +6,7 @@
 - Module 2, video 2 of 5: Key terms
 - Title: Pilot and risk check: the key terms
 - Target length: 2:00
-- Made: 2:01.300 (121.3 s), 233 words of narration as spoken (228 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
+- Made: 2:02.867 (122.867 s), 233 words of narration as spoken (228 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
 
 ## Narration
 
@@ -37,13 +37,13 @@ SCENE shots are 3D renders of the site's own Cessna model (models/c172s.glb) and
 |---|---|---|---|---|---|
 | 1 | SCENE | 0.00 s | 5.43 s | 3D: the airplane on the ramp, empty, a slow arc around the tail | "Seven terms carry this whole step. Here they are, plain words first." |
 | 2 | TEACH | 4.93 s | 37.11 s | Board: ADM and risk management, plain words then the FAA wording | "Aeronautical decision-making, or ADM: thinking a decision through, the same careful way every time. The FAA calls it a systematic approach to the mental process pilots use to consistently determine the best course of action." "Risk management: spotting what could go wrong, and making it smaller. Its goal is to proactively identify safety-related hazards and mitigate the associated risks. Like checking the forecast and packing a jacket." |
-| 3 | TEACH | 41.54 s | 14.05 s | Board: the six IMSAFE letters | "IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol, fatigue, emotion." |
-| 4 | TEACH | 55.09 s | 13.41 s | Board: the four PAVE letters | "PAVE: four places risk comes from. Pilot, aircraft, environment, external pressures. It gives you a simple way to remember where to look for risk before each flight." |
-| 5 | TEACH | 68.00 s | 11.85 s | Board: personal minimums and the icy road comparison | "Personal minimums: your own limits, set for your experience, and stricter than the legal ones. Like choosing a slower speed than the limit on an icy road." |
-| 6 | TEACH | 79.35 s | 20.23 s | Board: the five hazardous attitudes named | "Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability, macho and resignation. Each one has an antidote, a thought that counters it, and the FAA says to memorize them." |
-| 7 | TEACH | 99.08 s | 11.57 s | 3D: the pilot on the ramp, the phone buzzing in the corner; the label External pressure | "External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis." |
-| 8 | TEACH | 110.15 s | 9.39 s | Board: all seven terms lit in turn | "ADM. Risk management. IMSAFE. PAVE. Personal minimums. Hazardous attitudes. External pressures." |
-| 9 | END | 119.04 s | 2.25 s | The Aviationary end card | (none) |
+| 3 | TEACH | 41.54 s | 14.78 s | Board: the six IMSAFE letters | "IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol, fatigue, emotion." |
+| 4 | TEACH | 55.82 s | 13.41 s | Board: the four PAVE letters | "PAVE: four places risk comes from. Pilot, aircraft, environment, external pressures. It gives you a simple way to remember where to look for risk before each flight." |
+| 5 | TEACH | 68.73 s | 11.85 s | Board: personal minimums and the icy road comparison | "Personal minimums: your own limits, set for your experience, and stricter than the legal ones. Like choosing a slower speed than the limit on an icy road." |
+| 6 | TEACH | 80.08 s | 20.23 s | Board: the five hazardous attitudes named | "Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability, macho and resignation. Each one has an antidote, a thought that counters it, and the FAA says to memorize them." |
+| 7 | TEACH | 99.81 s | 11.57 s | 3D: the pilot on the ramp, the phone buzzing in the corner; the label External pressure | "External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis." |
+| 8 | TEACH | 110.88 s | 10.22 s | Board: all seven terms lit in turn | "ADM. Risk management. IMSAFE. PAVE. Personal minimums. Hazardous attitudes. External pressures." |
+| 9 | END | 120.60 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -64,7 +64,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 3: TEACH, demo `board`
 
 ```json
-{"kicker": "Pilot and risk check · Key terms", "title": "IMSAFE", "layout": "letters", "cols": 3, "items": [{"t": 9.02, "head": "Illness", "big": "I"}, {"t": 10.18, "head": "Medication", "big": "M"}, {"t": 10.88, "head": "Stress", "big": "S"}, {"t": 12.04, "head": "Alcohol", "big": "A"}, {"t": 12.78, "head": "Fatigue", "big": "F"}, {"t": 13.68, "head": "Emotion", "big": "E"}], "duration": 14.4}
+{"kicker": "Pilot and risk check · Key terms", "title": "IMSAFE", "layout": "letters", "cols": 3, "items": [{"t": 9.02, "head": "Illness", "big": "I"}, {"t": 10.18, "head": "Medication", "big": "M"}, {"t": 10.88, "head": "Stress", "big": "S"}, {"t": 12.04, "head": "Alcohol", "big": "A"}, {"t": 12.78, "head": "Fatigue", "big": "F"}, {"t": 13.68, "head": "Emotion", "big": "E"}], "duration": 15.13}
 ```
 
 ### Shot 4: TEACH, demo `board`
@@ -94,6 +94,6 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 8: TEACH, demo `board`
 
 ```json
-{"kicker": "Pilot and risk check · Key terms", "title": "All seven", "layout": "grid", "cols": 2, "items": [{"t": 1.16, "head": "Aeronautical decision-making (ADM)"}, {"t": 2.8, "head": "Risk management"}, {"t": 3.46, "head": "IMSAFE"}, {"t": 3.94, "head": "PAVE"}, {"t": 5.7, "head": "Personal minimums"}, {"t": 7.66, "head": "Hazardous attitudes"}, {"t": 9.12, "head": "External pressures"}], "duration": 9.74}
+{"kicker": "Pilot and risk check · Key terms", "title": "All seven", "layout": "grid", "cols": 2, "items": [{"t": 1.16, "head": "Aeronautical decision-making (ADM)"}, {"t": 2.8, "head": "Risk management"}, {"t": 3.46, "head": "IMSAFE"}, {"t": 3.94, "head": "PAVE"}, {"t": 5.7, "head": "Personal minimums"}, {"t": 7.66, "head": "Hazardous attitudes"}, {"t": 9.12, "head": "External pressures"}], "duration": 10.57}
 ```
 

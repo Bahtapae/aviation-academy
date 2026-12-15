@@ -86,11 +86,11 @@
      {
       "t": 0,
       "view": {
-       "sel": "#fdesk",
-       "pad": 14,
-       "max": 1.2
+       "sel": "#ftank",
+       "pad": 18,
+       "max": 1.7
       },
-      "spot": "#fdesk",
+      "spot": "#ftank",
       "move": 0.01
      },
      {
@@ -101,34 +101,76 @@
        "max": 1.6
       },
       "spot": "#fbars tbody tr:nth-child(1)",
-      "move": 1.0
+      "move": 1.0,
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g1"
+       }
+      ]
      },
      {
       "t": "@w1>First, start and taxi: {1|one} gallon. Then the climb-0.2",
-      "spot": "#fbars tbody tr:nth-child(2)"
+      "spot": "#fbars tbody tr:nth-child(2)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g2"
+       }
+      ]
      },
      {
       "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur-0.3",
-      "spot": "#fbars tbody tr:nth-child(3)"
+      "spot": "#fbars tbody tr:nth-child(3)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g3"
+       }
+      ]
      },
      {
       "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport-0.3",
-      "spot": "#fbars tbody tr:nth-child(4)"
+      "spot": "#fbars tbody tr:nth-child(4)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g4"
+       }
+      ]
      },
      {
       "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport {1.2|one point two}. Sergeant Bluff-0.3",
-      "spot": "#fbars tbody tr:nth-child(5)"
+      "spot": "#fbars tbody tr:nth-child(5)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g5"
+       }
+      ]
      },
      {
       "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport {1.2|one point two}. Sergeant Bluff {0.5|half a gallon}. And Sioux Gateway-0.3",
-      "spot": "#fbars tbody tr:nth-child(6)"
+      "spot": "#fbars tbody tr:nth-child(6)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "g6"
+       }
+      ]
      },
      {
       "t": "@w3",
       "spot": "#fbars"
      }
     ],
-    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fbars tbody.sum{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#fdesk p.small:has(a[href=\"#/2/minimums\"]){visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fbars tbody.sum{visibility:hidden}body.g1 #fbars tbody:not(.sum) tr:nth-child(1) td.g{visibility:visible!important}body.g2 #fbars tbody:not(.sum) tr:nth-child(2) td.g{visibility:visible!important}body.g3 #fbars tbody:not(.sum) tr:nth-child(3) td.g{visibility:visible!important}body.g4 #fbars tbody:not(.sum) tr:nth-child(4) td.g{visibility:visible!important}body.g5 #fbars tbody:not(.sum) tr:nth-child(5) td.g{visibility:visible!important}body.g6 #fbars tbody:not(.sum) tr:nth-child(6) td.g{visibility:visible!important}"
    },
    "lines": [
     {
@@ -253,7 +295,7 @@
       "view": {
        "sel": "#fdesk",
        "pad": 14,
-       "max": 1.2
+       "max": 1.6
       },
       "spot": "#fdesk",
       "move": 0.01
@@ -309,7 +351,7 @@
       "spot": "#fdesk"
      }
     ],
-    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fstat{visibility:visible!important}#hwv,#obv{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#fdesk p.small:has(a[href=\"#/2/minimums\"]){visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fstat{visibility:visible!important}#hwv,#obv{visibility:hidden}#fbars{display:none}"
    },
    "lines": [
     {

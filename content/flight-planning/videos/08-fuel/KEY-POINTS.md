@@ -17,6 +17,7 @@ Step 8 tank gauge shows.
 | Fuel exhaustion | No fuel left on board | "fuel exhaustion (no fuel on board the aircraft)". AC 20-105C 6.1 |
 | Fuel starvation | Fuel on board, but not reaching the engine | "Fuel starvation (fuel on board the aircraft but not supplied to the engine)". AC 20-105C 6.1; the AFH notes power can often come back by selecting another tank (Airplane Flying Handbook FAA-H-8083-3C, 13-34) |
 | Mixture | The fuel-to-air setting of the engine | "Leaning the mixture decreases fuel flow, which compensates for the decreased air density at high altitude." PHAK 7-9 |
+| Fuel sump and drains | The low points of the fuel system, where water and dirt settle | "Fuel samples should be drained and checked visually for water and contaminants"; "Never take off until all water and contaminants have been removed." PHAK 7-27. Not taught on the site's Step 8 page; the video adds it (see Must know 10) |
 
 ## Must know
 

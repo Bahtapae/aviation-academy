@@ -295,6 +295,9 @@ async function fillSheet(p, E) {
     ok(Math.abs(dist.nm - dist.d) < 1, 'Step 4: the plotter’s NM scale reads the distance within 1 NM of the engine', `${dist.nm.toFixed(2)} vs ${dist.d.toFixed(2)}`);
     await p.check('[data-act=aid]'); await p.waitForTimeout(150);
     ok(/Protractor at the north end of a meridian: 3\d\d\.\d°/.test(await p.textContent('#aid')), 'Step 4: the reading aid reads the plotter');
+    // typed-but-unchecked entries survive the panel redraw that “Show me” does
+    await p.fill('#meas [name=tc]', '123'); await p.click('[data-act=show-dist]'); await p.waitForTimeout(400);
+    ok(await p.inputValue('#meas [name=tc]') === '123', 'Step 4: a typed true course stays in its box after “Show me: distance” redraws the panel');
     // the measurements: a reciprocal course first, then the right numbers
     const rt = await truthOf(p, 'route');
     await p.fill('#meas [name=tc]', String(Math.round(rt.tc + 180) % 360));

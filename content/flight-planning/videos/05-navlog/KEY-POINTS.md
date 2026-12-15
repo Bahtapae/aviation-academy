@@ -14,7 +14,7 @@ true airspeed and fuel burn come from the testing supplement's sample airplane.
 | Groundspeed (GS) | How fast it moves over the ground | One side of the wind triangle: track and groundspeed over the ground. PHAK 16-13 to 16-15 |
 | Wind correction angle (WCA) | How far you point into the wind | "the angle between the desired track and the heading" needed to stay on it. PHAK glossary; 16-16 |
 | True heading (TH) | Where the nose points, from true north | TC ± WCA = TH. PHAK 16-20 |
-| Magnetic variation | The difference between true north and magnetic north | "the angle between TN and magnetic north (MN)"; isogonic lines join equal variation. PHAK 16-6 |
+| Variation | The difference between true north and magnetic north | "the angle between TN and magnetic north (MN)"; isogonic lines join equal variation. PHAK 16-6 |
 | Magnetic heading (MH) | The heading from magnetic north | TH ± variation = MH. PHAK 16-20 |
 | Deviation | The compass's own error in this airplane | Error from the airplane's own magnetic fields, different on each heading, on the deviation card. PHAK 16-8 |
 | Compass heading (CH) | The number you fly on the compass | MH ± deviation = CH. PHAK 16-20 |
@@ -64,3 +64,4 @@ true airspeed and fuel burn come from the testing supplement's sample airplane.
 - The climb allowance and taxi fuel are scenario values (the testing supplement has no climb or taxi data).
 - The practice airplane's deviation is 0° on every heading; a real card is different on each heading.
 - The river comparison is ours, not FAA wording.
+- VERIFY: the heading chain uses the PHAK's worked example (PHAK 16-20). The site's note (planning/data/sources.json, PHAK worked example): "the PHAK reads the variation as 6.30°E and then uses 7°E"; the video, like the site's #/5/chain, copies the PHAK's own numbers.

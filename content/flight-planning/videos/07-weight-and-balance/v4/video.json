@@ -299,7 +299,7 @@
        "max": 1.7
       },
       "move": 0.01,
-      "spot": "table.wst"
+      "spot": "table.wst tbody tr:nth-child(2)"
      },
      {
       "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}",
@@ -310,7 +310,8 @@
         "value": "27200",
         "typing": 0.5
        }
-      ]
+      ],
+      "spot": "table.wst tbody tr:nth-child(2)"
      },
      {
       "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}",
@@ -321,7 +322,8 @@
         "value": "21175",
         "typing": 0.5
        }
-      ]
+      ],
+      "spot": "table.wst tbody tr:nth-child(3)"
      },
      {
       "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}. Baggage, {9,800|ninety-eight hundred}",
@@ -332,7 +334,8 @@
         "value": "9800",
         "typing": 0.4
        }
-      ]
+      ],
+      "spot": "table.wst tbody tr:nth-child(4)"
      },
      {
       "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}. Baggage, {9,800|ninety-eight hundred}. Fuel, {264|two sixty-four}",
@@ -343,7 +346,8 @@
         "value": "264",
         "typing": 0.3
        }
-      ]
+      ],
+      "spot": "table.wst tbody tr:nth-child(5)"
      },
      {
       "t": "@w5$-0.6",
@@ -356,7 +360,8 @@
        }
       ]
      }
-    ]
+    ],
+    "css": ".cite{visibility:hidden}table.wst td,table.wst input{font-family:var(--display)!important;font-variant-numeric:tabular-nums}"
    },
    "lines": [
     {
@@ -415,7 +420,7 @@
       ]
      },
      {
-      "t": "@w6>Step three, add. {2,844|Two thousand eight hundred forty-four}",
+      "t": "@w6>Step three, add, empty weight included. {2,844|Two thousand eight hundred forty-four}",
       "do": [
        {
         "type": "value",
@@ -426,7 +431,7 @@
       ]
      },
      {
-      "t": "@w6>Step three, add. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five}",
+      "t": "@w6>Step three, add, empty weight included. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five}",
       "do": [
        {
         "type": "value",
@@ -447,12 +452,13 @@
        }
       ]
      }
-    ]
+    ],
+    "css": ".cite{visibility:hidden}table.wst td,table.wst input{font-family:var(--display)!important;font-variant-numeric:tabular-nums}"
    },
    "lines": [
     {
      "id": "w6",
-     "text": "Step three, add. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five} pound-inches.",
+     "text": "Step three, add, empty weight included. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five} pound-inches.",
      "cite": [
       "phak-10-7c",
       "scenario-wb",
@@ -597,7 +603,8 @@
       "move": 1.0,
       "spot": "#env-w"
      }
-    ]
+    ],
+    "css": ".cite{visibility:hidden}table.wst td,table.wst input{font-family:var(--display)!important;font-variant-numeric:tabular-nums}.envcard svg text.ax,.envcard svg text.maxt{visibility:hidden}"
    },
    "lines": [
     {

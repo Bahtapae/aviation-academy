@@ -14,7 +14,8 @@ import * as store from './store.js';
 const BASE = '../content/flight-planning/videos/';
 let indexP = null;
 const index = () => (indexP ||= fetch(BASE + 'index.json').then((r) => { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }));
-const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+// round the whole length first: 119.9 s is 2:00, not 1:60
+const mmss = (s) => { const t = Math.round(Math.max(0, s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEEDS = [1, 1.25, 1.5];
 

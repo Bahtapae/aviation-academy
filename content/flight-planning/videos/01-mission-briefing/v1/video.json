@@ -306,6 +306,16 @@
       "move": 0.01
      },
      {
+      "t": "@c1>That's what this module is about. In Step {1|one}, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "nm"
+       }
+      ]
+     },
+     {
       "t": "@c2",
       "spot": ".mission .loads>div:nth-child(1)"
      },
@@ -318,7 +328,7 @@
       "spot": ".mission .press"
      }
     ],
-    "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}"
+    "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}.mission .facts{visibility:hidden}body:not(.nm) .mission .strip .leg small{visibility:hidden}"
    },
    "lines": [
     {

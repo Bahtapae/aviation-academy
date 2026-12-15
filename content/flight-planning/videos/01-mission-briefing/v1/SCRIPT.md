@@ -6,7 +6,7 @@
 - Module 1, video 1 of 5: Why it matters
 - Title: Why the planning comes first
 - Target length: 2:00
-- Made: 1:58.367 (118.367 s), 274 words of narration as spoken (266 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.9 dBTP
+- Made: 1:59.100 (119.1 s), 274 words of narration as spoken (266 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -1.9 dBTP
 
 ## Narration
 
@@ -21,7 +21,7 @@ Each line with its sources. Words in captions match the voice word for word.
   _Source: PHAK, FAA-H-8083-25C (2023), ch. 2, p. 2-13 (the 5 Ps: the easiest point to cancel a flight)_
 - So the best place to find a problem is on the ground, before the engine starts.  
   _Source: PHAK, FAA-H-8083-25C (2023), ch. 2, p. 2-13 (the 5 Ps: the easiest point to cancel a flight)_
-- That's what this module is about. In Step one, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about 39 nautical miles, with Le Mars as the alternate.  
+- That's what this module is about. In Step 1, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about 39 nautical miles, with Le Mars as the alternate.  
   _Source: Practice scenario, Tekamah to Sioux City (planning/data/scenarios/practice-tqe-sux.json): made up for training_
 - On board: you, Maya and Sam, and three bags. And there's a catch. Maya has told her family you'll be there by noon.  
   _Source: Practice scenario, Tekamah to Sioux City (planning/data/scenarios/practice-tqe-sux.json): made up for training_
@@ -39,13 +39,13 @@ SCENE shots are 3D renders of the site's own Cessna model (models/c172s.glb) and
 | # | Kind | Starts | Length | Shows | Narration |
 |---|---|---|---|---|---|
 | 1 | SCENE | 0.00 s | 18.51 s | 3D: the airplane full on the ramp at Tekamah, the prop turning; it starts to roll. Then the picture rewinds: doors open, the people and bags go back out | "Saturday morning in Tekamah. Three people on board, bags in the back, a clear blue sky, and a pilot who looks completely calm as the airplane starts to roll." "How can they be that calm? Let's rewind, to before anyone got in." |
-| 2 | TEACH | 18.01 s | 11.86 s | Board: the five things the pilot planned on the ground, each appearing as the voice names it | "Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags, the fuel, and the runways at both ends." |
-| 3 | TEACH | 29.37 s | 19.79 s | Board: the PHAK's sentence on the easiest point to cancel a flight, then the module's rule of thumb | "The FAA's handbook puts it plainly. The easiest point to cancel a flight due to bad weather is before the pilot and passengers walk out the door and load the aircraft." "So the best place to find a problem is on the ground, before the engine starts." |
-| 4 | TEACH | 48.66 s | 26.03 s | The real Step 1 page: the mission card, lit part by part (route strip, the people, the bags, the pressure); numbers the voice does not say are hidden | "That's what this module is about. In Step one, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about 39 nautical miles, with Le Mars as the alternate." "On board: you, Maya and Sam, and three bags. And there's a catch. Maya has told her family you'll be there by noon." |
-| 5 | TEACH | 74.19 s | 25.53 s | The real Step 1 page: the 91.103 text, then the seven NWKRAFT tiles | "Then the rule behind all of it. 14 CFR 91.103, preflight action, says the pilot in command must become familiar with all available information concerning the flight." "Pilots remember what that covers with NWKRAFT: seven items, and each one is a step in your plan." |
-| 6 | TEACH | 99.22 s | 7.66 s | The real page's NWKRAFT tracker on the left, zoomed in; the letters tick one by one | "The tracker on the left starts at 0 of 7, and ticks each letter as you finish its step." |
-| 7 | SCENE | 106.38 s | 10.22 s | 3D: the airplane in cruise over the river valley, a slow move along its side | "Next: the key terms, then the rule itself, letter by letter. Plan it on the ground, and you take off already knowing what's ahead." |
-| 8 | END | 116.10 s | 2.25 s | The Aviationary end card | (none) |
+| 2 | TEACH | 18.01 s | 12.32 s | Board: the five things the pilot planned on the ground, each appearing as the voice names it | "Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags, the fuel, and the runways at both ends." |
+| 3 | TEACH | 29.83 s | 19.79 s | Board: the PHAK's sentence on the easiest point to cancel a flight, then the module's rule of thumb | "The FAA's handbook puts it plainly. The easiest point to cancel a flight due to bad weather is before the pilot and passengers walk out the door and load the aircraft." "So the best place to find a problem is on the ground, before the engine starts." |
+| 4 | TEACH | 49.12 s | 26.03 s | The real Step 1 page: the mission card, lit part by part (route strip, the people, the bags, the pressure); numbers the voice does not say are hidden | "That's what this module is about. In Step 1, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about 39 nautical miles, with Le Mars as the alternate." "On board: you, Maya and Sam, and three bags. And there's a catch. Maya has told her family you'll be there by noon." |
+| 5 | TEACH | 74.65 s | 25.53 s | The real Step 1 page: the 91.103 text, then the seven NWKRAFT tiles | "Then the rule behind all of it. 14 CFR 91.103, preflight action, says the pilot in command must become familiar with all available information concerning the flight." "Pilots remember what that covers with NWKRAFT: seven items, and each one is a step in your plan." |
+| 6 | TEACH | 99.68 s | 7.94 s | The real page's NWKRAFT tracker on the left, zoomed in; the letters tick one by one | "The tracker on the left starts at 0 of 7, and ticks each letter as you finish its step." |
+| 7 | SCENE | 107.12 s | 10.22 s | 3D: the airplane in cruise over the river valley, a slow move along its side | "Next: the key terms, then the rule itself, letter by letter. Plan it on the ground, and you take off already knowing what's ahead." |
+| 8 | END | 116.84 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -60,7 +60,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 2: TEACH, demo `board`
 
 ```json
-{"kicker": "Mission briefing · Why it matters", "title": "Planned on the ground", "layout": "list", "cols": 2, "items": [{"t": 5.7, "head": "The route"}, {"t": 6.46, "head": "The weather"}, {"t": 8.12, "head": "The people and the bags"}, {"t": 8.82, "head": "The fuel"}, {"t": 11.22, "head": "The runways at both ends"}], "duration": 12.21}
+{"kicker": "Mission briefing · Why it matters", "title": "Planned on the ground", "layout": "list", "cols": 2, "items": [{"t": 5.7, "head": "The route"}, {"t": 6.46, "head": "The weather"}, {"t": 8.12, "head": "The people and the bags"}, {"t": 8.82, "head": "The fuel"}, {"t": 11.22, "head": "The runways at both ends"}], "duration": 12.67}
 ```
 
 ### Shot 3: TEACH, demo `board`
@@ -72,7 +72,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 4: TEACH, demo `tour`
 
 ```json
-{"page": "#/1", "keys": [{"t": 0, "view": {"sel": ".mission.card", "pad": 18}, "spot": ".mission .strip", "move": 0.01}, {"t": 16.95, "spot": ".mission .loads>div:nth-child(1)"}, {"t": 20.05, "spot": ".mission .loads>div:nth-child(2)"}, {"t": 22.79, "spot": ".mission .press"}], "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}", "duration": 26.38}
+{"page": "#/1", "keys": [{"t": 0, "view": {"sel": ".mission.card", "pad": 18}, "spot": ".mission .strip", "move": 0.01}, {"t": 11.56, "do": [{"type": "class", "sel": "body", "cls": "nm"}]}, {"t": 16.95, "spot": ".mission .loads>div:nth-child(1)"}, {"t": 20.05, "spot": ".mission .loads>div:nth-child(2)"}, {"t": 22.79, "spot": ".mission .press"}], "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}.mission .facts{visibility:hidden}body:not(.nm) .mission .strip .leg small{visibility:hidden}", "duration": 26.38}
 ```
 
 ### Shot 5: TEACH, demo `tour`
@@ -84,7 +84,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 6: TEACH, demo `tour`
 
 ```json
-{"page": "#/1", "keys": [{"t": 0, "view": {"sel": "#nwk", "pad": 16, "max": 2.0}, "spot": "#nwk", "move": 0.01}, {"t": 5.34, "do": [{"type": "class", "sel": "#nwk li:nth-child(1)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k1"}]}, {"t": 5.59, "do": [{"type": "class", "sel": "#nwk li:nth-child(2)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k2"}]}, {"t": 5.84, "do": [{"type": "class", "sel": "#nwk li:nth-child(3)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k3"}]}, {"t": 6.09, "do": [{"type": "class", "sel": "#nwk li:nth-child(4)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k4"}]}, {"t": 6.34, "do": [{"type": "class", "sel": "#nwk li:nth-child(5)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k5"}]}, {"t": 6.59, "do": [{"type": "class", "sel": "#nwk li:nth-child(6)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k6"}]}, {"t": 6.84, "do": [{"type": "class", "sel": "#nwk li:nth-child(7)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k7"}]}], "css": "#nwk li a{visibility:hidden}#rail>:not(#nwk){display:none!important}#nwk-h small[class*=k]{font-size:0}#nwk-h small.k1::after{content:\"1 of 7\";font:600 10.5px var(--display)}#nwk-h small.k2::after{content:\"2 of 7\";font:600 10.5px var(--display)}#nwk-h small.k3::after{content:\"3 of 7\";font:600 10.5px var(--display)}#nwk-h small.k4::after{content:\"4 of 7\";font:600 10.5px var(--display)}#nwk-h small.k5::after{content:\"5 of 7\";font:600 10.5px var(--display)}#nwk-h small.k6::after{content:\"6 of 7\";font:600 10.5px var(--display)}#nwk-h small.k7::after{content:\"7 of 7\";font:600 10.5px var(--display)}", "duration": 8.01}
+{"page": "#/1", "keys": [{"t": 0, "view": {"sel": "#nwk", "pad": 16, "max": 2.0}, "spot": "#nwk", "move": 0.01}, {"t": 5.34, "do": [{"type": "class", "sel": "#nwk li:nth-child(1)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k1"}]}, {"t": 5.59, "do": [{"type": "class", "sel": "#nwk li:nth-child(2)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k2"}]}, {"t": 5.84, "do": [{"type": "class", "sel": "#nwk li:nth-child(3)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k3"}]}, {"t": 6.09, "do": [{"type": "class", "sel": "#nwk li:nth-child(4)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k4"}]}, {"t": 6.34, "do": [{"type": "class", "sel": "#nwk li:nth-child(5)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k5"}]}, {"t": 6.59, "do": [{"type": "class", "sel": "#nwk li:nth-child(6)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k6"}]}, {"t": 6.84, "do": [{"type": "class", "sel": "#nwk li:nth-child(7)", "cls": "on"}, {"type": "class", "sel": "#nwk-h small", "cls": "k7"}]}], "css": "#nwk li a{visibility:hidden}#rail>:not(#nwk){display:none!important}#nwk-h small[class*=k]{font-size:0}#nwk-h small.k1::after{content:\"1 of 7\";font:600 10.5px var(--display)}#nwk-h small.k2::after{content:\"2 of 7\";font:600 10.5px var(--display)}#nwk-h small.k3::after{content:\"3 of 7\";font:600 10.5px var(--display)}#nwk-h small.k4::after{content:\"4 of 7\";font:600 10.5px var(--display)}#nwk-h small.k5::after{content:\"5 of 7\";font:600 10.5px var(--display)}#nwk-h small.k6::after{content:\"6 of 7\";font:600 10.5px var(--display)}#nwk-h small.k7::after{content:\"7 of 7\";font:600 10.5px var(--display)}", "duration": 8.29}
 ```
 
 ### Shot 7: SCENE, demo `plane3d`

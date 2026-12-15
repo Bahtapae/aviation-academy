@@ -25,9 +25,43 @@
       },
       "spot": "#nlform",
       "move": 0.01
+     },
+     {
+      "t": "@w0>Let's fill in the first leg of our navigation log: Tekamah to Decatur and the Missouri River bridge. The given numbers are already in-0.2",
+      "spot": "#nlform tbody tr:nth-child(3)"
+     },
+     {
+      "t": "@w0>Let's fill in the first leg of our navigation log: Tekamah to Decatur and the Missouri River bridge. The given numbers are already in:+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "ga"
+       }
+      ]
+     },
+     {
+      "t": "@w0>Let's fill in the first leg of our navigation log: Tekamah to Decatur and the Missouri River bridge. The given numbers are already in: {4,500|four thousand five hundred} feet, wind+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "gw"
+       }
+      ]
+     },
+     {
+      "t": "@w0>Let's fill in the first leg of our navigation log: Tekamah to Decatur and the Missouri River bridge. The given numbers are already in: {4,500|four thousand five hundred} feet, wind {305|three zero five} at {13|thirteen}, true airspeed+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "gt"
+       }
+      ]
      }
     ],
-    "css": ".cite{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#nlform tr.climb td.giv,#nlform tr.climb th small{visibility:hidden}table.nl caption{visibility:hidden}table.nl caption .tonly{visibility:visible}#nlform tbody tr:nth-child(3)>td:nth-child(4) small{visibility:hidden}body:not(.nv) #nlform tbody tr:nth-child(3)>td:nth-child(8),body:not(.nv) #nlform tbody tr:nth-child(3)>td:nth-child(8) *{color:transparent!important}body:not(.nd) #nlform tbody tr:nth-child(3)>td:nth-child(10),body:not(.nd) #nlform tbody tr:nth-child(3)>td:nth-child(10) *{color:transparent!important}body:not(.ga) #nlform tbody tr:nth-child(3)>td:nth-child(3),body:not(.ga) #nlform tbody tr:nth-child(3)>td:nth-child(3) *{color:transparent!important}body:not(.gw) #nlform tbody tr:nth-child(3)>td:nth-child(4),body:not(.gw) #nlform tbody tr:nth-child(3)>td:nth-child(4) *{color:transparent!important}body:not(.gt) #nlform tbody tr:nth-child(3)>td:nth-child(5),body:not(.gt) #nlform tbody tr:nth-child(3)>td:nth-child(5) *{color:transparent!important}"
    },
    "lines": [
     {
@@ -54,7 +88,7 @@
        "pad": 14,
        "max": 1.3
       },
-      "spot": "#nlform tr:nth-child(2)",
+      "spot": "#nlform tbody tr:nth-child(3)",
       "move": 0.01
      },
      {
@@ -94,6 +128,17 @@
       ]
      },
      {
+      "t": "@w2>Variation is-0.1",
+      "spot": "#nlform tbody tr:nth-child(3)>td:nth-child(8)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "nv"
+       }
+      ]
+     },
+     {
       "t": "@w2>Variation is {3|three} degrees east. East is least: subtract. Magnetic heading+0.2",
       "spot": "#nlform input[name=mh]",
       "do": [
@@ -102,6 +147,17 @@
         "sel": "#nlform input[name=mh]",
         "value": "341",
         "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w2>Variation is {3|three} degrees east. East is least: subtract. Magnetic heading {341|three four one}. Deviation is-0.1",
+      "spot": "#nlform tbody tr:nth-child(3)>td:nth-child(10)",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "nd"
        }
       ]
      },
@@ -118,7 +174,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#nlform tr.climb td.giv,#nlform tr.climb th small{visibility:hidden}table.nl caption{visibility:hidden}table.nl caption .tonly{visibility:visible}#nlform tbody tr:nth-child(3)>td:nth-child(4) small{visibility:hidden}body:not(.nv) #nlform tbody tr:nth-child(3)>td:nth-child(8),body:not(.nv) #nlform tbody tr:nth-child(3)>td:nth-child(8) *{color:transparent!important}body:not(.nd) #nlform tbody tr:nth-child(3)>td:nth-child(10),body:not(.nd) #nlform tbody tr:nth-child(3)>td:nth-child(10) *{color:transparent!important}"
    },
    "lines": [
     {
@@ -154,7 +210,7 @@
        "pad": 14,
        "max": 1.3
       },
-      "spot": "#nlform tr:nth-child(2)",
+      "spot": "#nlform tbody tr:nth-child(3)",
       "move": 0.01
      },
      {
@@ -206,7 +262,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}"
+    "css": ".cite{visibility:hidden}table.nl caption{visibility:hidden}table.nl caption .tonly{visibility:visible}#nlform tbody tr:nth-child(3)>td:nth-child(4) small{visibility:hidden}#nlform tr.climb td.giv,#nlform tr.climb th small{visibility:hidden}"
    },
    "lines": [
     {
@@ -354,7 +410,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}"
+    "css": ".cite{visibility:hidden}table.nl caption{visibility:hidden}table.nl caption .tonly{visibility:visible}#nlform tbody tr:nth-child(3)>td:nth-child(4) small{visibility:hidden}#nlform tr.climb td.giv,#nlform tr.climb th small{visibility:hidden}"
    },
    "lines": [
     {

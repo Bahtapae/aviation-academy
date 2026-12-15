@@ -154,11 +154,11 @@
      {
       "t": 0,
       "view": {
-       "sel": "#lesson-route-altitude [data-spot=rule]",
-       "pad": 24,
-       "max": 1.8
+       "sel": "figure.prof",
+       "pad": 14,
+       "max": 1.5
       },
-      "spot": "#lesson-route-altitude [data-spot=rule]",
+      "spot": "figure.prof svg",
       "move": 0.01
      },
      {
@@ -172,7 +172,7 @@
       "move": 1.0
      }
     ],
-    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag{display:none}",
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}figure.prof svg text{visibility:hidden}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag,#lesson-route-altitude [data-spot=mc] .small{display:none}",
     "store": {
      "v": 1,
      "scenario": "practice-tqe-sux",
@@ -190,7 +190,7 @@
    "lines": [
     {
      "id": "m3",
-     "text": "Mistake three: true course in the altitude rule. The rule uses the magnetic course. Here, {347|three four seven} true is {344|three four four} magnetic, and both are even, but near north or south they can differ. Catch it: apply the variation first.",
+     "text": "Mistake three: true course in the altitude rule. The rule uses the magnetic course. Here, {347|three four seven} true, minus {3|three} east, is {344|three four four} magnetic, and both are even, but near north or south they can differ. Catch it: apply the variation first.",
      "cite": [
       "cfr-91-159",
       "phak-16-6"

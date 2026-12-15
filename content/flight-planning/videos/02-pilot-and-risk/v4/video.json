@@ -92,7 +92,7 @@
        "sel": "ol.ims",
        "pad": 16
       },
-      "spot": null,
+      "spot": "ol.ims",
       "move": 0.01
      },
      {
@@ -130,10 +130,17 @@
        "max": 1.7
       },
       "spot": ".imc:nth-child(5)",
-      "move": 1.0
+      "move": 1.0,
+      "do": [
+       {
+        "type": "class",
+        "sel": ".imc:nth-child(5)",
+        "cls": "vx"
+       }
+      ]
      }
     ],
-    "css": ".cite{visibility:hidden}.imc .take{visibility:hidden}.imc:nth-child(4) .phq{visibility:hidden}.imc:nth-child(4):not(.vx) .ex{visibility:hidden}"
+    "css": ".cite{visibility:hidden}.imc .take{visibility:hidden}.imc:nth-child(4) .phq{visibility:hidden}.imc:nth-child(4):not(.vx) .ex,.imc:nth-child(5):not(.vx) .ex{visibility:hidden}"
    },
    "lines": [
     {
@@ -423,7 +430,7 @@
       ]
      }
     ],
-    "css": ".cite{visibility:hidden}#mins .mf.res{visibility:hidden}#mins>p.small{visibility:hidden}#m-xwindKt-d,#m-windKt-d{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#mins .mf.res{visibility:hidden}#mins>p.small{visibility:hidden}#m-xwindKt-d,#m-windKt-d,#m-ceilingFt-d,#m-visSM-d{visibility:hidden}"
    },
    "lines": [
     {

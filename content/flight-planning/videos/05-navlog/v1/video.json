@@ -290,18 +290,74 @@
       "do": [
        {
         "type": "class",
-        "sel": "#wt",
-        "cls": "vshow",
-        "on": true
+        "sel": "body",
+        "cls": "vs"
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "ww"
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "wc"
        }
       ]
      },
      {
       "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left",
-      "spot": "#wtread"
+      "spot": "#wtread",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "wr"
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left, at+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "wh"
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left, at {344|three four four}. And the groundspeed drops from+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "wt"
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left, at {344|three four four}. And the groundspeed drops from {158|one fifty-eight} to+0.1",
+      "do": [
+       {
+        "type": "class",
+        "sel": "body",
+        "cls": "wg"
+       }
+      ]
      }
     ],
-    "css": ".cite{visibility:hidden}#wt text,#wtread{visibility:hidden}#wt.vshow text,#wt.vshow~#wtread{visibility:visible}#wtread{transition:none}"
+    "css": ".cite{visibility:hidden}#wt text,#wtread{visibility:hidden}#wtread{transition:none}body.vs #wt text.d{visibility:visible}body:not(.ww) #wt .wt-dial>text:last-of-type{visibility:hidden}body.ww #wt text.w{visibility:visible}body.wc #wt text.c,body.wc #wt text.g{visibility:visible}body:not(.wg) #wt text.g tspan:nth-child(2){visibility:hidden}body.wh #wt text.h{visibility:visible}body:not(.wt) #wt text.h tspan:nth-child(2){visibility:hidden}body.wr #wtread{visibility:visible}#wtread .wtread>div:nth-child(n+4){visibility:hidden}body:not(.wh) #wtread .wtread>div:nth-child(2){visibility:hidden}body:not(.wg) #wtread .wtread>div:nth-child(3){visibility:hidden}"
    },
    "lines": [
     {
@@ -385,13 +441,8 @@
     "keys": [
      {
       "t": 0,
-      "view": {
-       "sel": ".page.navlog",
-       "pad": 10,
-       "top": 10,
-       "max": 1.25
-      },
-      "spot": null,
+      "view": null,
+      "spot": ".page.navlog h2.step",
       "move": 0.01
      },
      {
@@ -413,7 +464,7 @@
       "spot": "#ntabs nav.tabs a:nth-child(3)"
      }
     ],
-    "css": ".cite{visibility:hidden}#wt text{visibility:hidden}#wtread{visibility:hidden}"
+    "css": ".cite{visibility:hidden}#wt text{visibility:hidden}#wtread{visibility:hidden}.page.navlog .kicker{visibility:hidden}"
    },
    "lines": [
     {

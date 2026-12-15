@@ -1,0 +1,63 @@
+{
+ "v": 1,
+ "about": "What each airspace class asks of a VFR flight, for the route step's \"airspace along the route\" panel. radio: two-way radio contact before entering. clearance: an ATC clearance before entering. transponder and adsb: required by 14 CFR 91.215 and 91.225 inside it (the rules also name other places, such as the Mode C veil and 10,000 ft MSL and above).",
+ "classes": {
+  "B": {
+   "name": "Class B",
+   "radio": true,
+   "clearance": true,
+   "transponder": true,
+   "adsb": true,
+   "facts": [
+    "class-b-clearance",
+    "transponder-where",
+    "adsb-where"
+   ]
+  },
+  "C": {
+   "name": "Class C",
+   "radio": true,
+   "clearance": false,
+   "transponder": true,
+   "adsb": true,
+   "facts": [
+    "class-c-radio",
+    "transponder-where",
+    "adsb-where"
+   ]
+  },
+  "D": {
+   "name": "Class D",
+   "radio": true,
+   "clearance": false,
+   "transponder": false,
+   "adsb": false,
+   "facts": [
+    "class-d-radio",
+    "class-d-equip"
+   ]
+  },
+  "E": {
+   "name": "Class E",
+   "radio": false,
+   "clearance": false,
+   "transponder": false,
+   "adsb": false,
+   "facts": [
+    "class-e-vfr",
+    "class-e-floors"
+   ],
+   "note": "Below 10,000 ft MSL and outside a Mode C veil."
+  },
+  "G": {
+   "name": "Class G",
+   "radio": false,
+   "clearance": false,
+   "transponder": false,
+   "adsb": false,
+   "facts": [
+    "class-g"
+   ]
+  }
+ }
+}

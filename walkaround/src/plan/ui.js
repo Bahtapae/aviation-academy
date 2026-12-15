@@ -7,7 +7,8 @@ export const fmt = (n, d = 0) => (Number.isFinite(n) ? n.toLocaleString('en-US',
 export const KIND = { legal: 'Legal', guidance: 'Guidance', 'rule-of-thumb': 'Rule of thumb', scenario: 'Scenario', chart: 'Chart' };
 export const kindTag = (k) => `<span class="kind k-${esc(k)}" title="${esc(KIND_WHY[k] || '')}">${esc(KIND[k] || k)}</span>`;
 const KIND_WHY = { legal: '14 CFR: you must.', guidance: 'FAA handbook, ACS or testing supplement: recommended practice and the test standard.', 'rule-of-thumb': 'A memory aid or approximation, not a requirement.', scenario: 'Made up for this training scenario.', chart: 'Read from an FAA chart or Chart Supplement.' };
-export const lessonUrl = (id) => { const l = D.lessonById[id]; return l ? `#/${l.step}/${LESSON_PAGE[id] || ''}?l=${id}`.replace('/?', '?') : '#/'; };
+/** the address of a lesson, and of one spot inside it (a data-spot element the page lights up) */
+export const lessonUrl = (id, spot) => { const l = D.lessonById[id]; return l ? `#/${l.step}/${l.page || LESSON_PAGE[id] || ''}?l=${id}${spot ? '&s=' + spot : ''}`.replace('/?', '?') : '#/'; };
 // which sub-page of a step holds a lesson (steps without sub-pages leave it out)
 const LESSON_PAGE = { 'risk-imsafe': 'imsafe', 'risk-pave': 'pave', 'risk-minimums': 'minimums', 'risk-check': 'check', 'wb-learn-moment': 'learn', 'wb-learn-cg': 'learn', 'wb-learn-limits': 'learn', 'wb-learn-fuel': 'learn', 'wb-learn-landing': 'learn', 'wb-load': 'load', 'wb-work': 'work', 'wb-fix': 'fix' };
 export const lessonTitle = (id) => D.lessonById[id]?.title || id;
@@ -65,16 +66,19 @@ export function feedback(q, picked) {
 export function results(g, fmtv = (v) => String(v)) {
   return `<ul class="res">${g.results.map((r) => {
     if (r.ok) return `<li class="ok"><span class="ic" aria-label="right">✓</span><span><b>${esc(r.label)}</b>: ${esc(fmtv(r.entered, r))}${r.carried ? `<br><span class="carried">Right from your own earlier numbers. The correct value from the correct numbers is ${esc(fmtv(r.expected, r))}.</span>` : ''}</span></li>`;
-    return `<li class="no"><span class="ic" aria-label="wrong">✗</span><span class="why"><b>${esc(r.label)}</b>: you entered ${r.blank ? 'nothing' : esc(fmtv(r.entered, r))}; expected ${esc(fmtv(r.expected, r))}${r.carried === false && r.expectedOwn !== r.expected && Number.isFinite(r.expectedOwn) && Math.abs(r.expectedOwn - r.expected) > 1e-6 ? ` (${esc(fmtv(r.expectedOwn, r))} from your own numbers)` : ''}${r.tol ? ` ±${r.tol} ${esc(r.unit)}` : ''}.<br>${esc(r.cause?.text || '')} <a class="go" href="${lessonUrl(r.cause?.lesson || r.lesson)}">Lesson: ${esc(lessonTitle(r.cause?.lesson || r.lesson))}</a></span></li>`;
+    return `<li class="no"><span class="ic" aria-label="wrong">✗</span><span class="why"><b>${esc(r.label)}</b>: you entered ${r.blank ? 'nothing' : esc(fmtv(r.entered, r))}; expected ${esc(fmtv(r.expected, r))}${r.carried === false && r.expectedOwn !== r.expected && Number.isFinite(r.expectedOwn) && Math.abs(r.expectedOwn - r.expected) > 1e-6 ? ` (${esc(fmtv(r.expectedOwn, r))} from your own numbers)` : ''}${r.tol ? ` ±${r.tol}${r.unit === '°' ? '' : ' '}${esc(r.unit)}` : ''}.<br>${esc(r.cause?.text || '')} <a class="go" href="${lessonUrl(r.cause?.lesson || r.lesson, r.cause?.spot || r.spot)}">Lesson: ${esc(lessonTitle(r.cause?.lesson || r.lesson))}</a></span></li>`;
   }).join('')}</ul>`;
 }
 
 /** after a route change: scroll a lesson into view and light it for a moment */
-export function highlightLesson(id) {
+export function highlightLesson(id, spot) {
   const el = document.getElementById('lesson-' + id); if (!el) return false;
-  el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 2600);
-  const h = el.querySelector('h2,h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  // the exact spot a mistake points at (a data-spot element inside the lesson), else the whole lesson
+  const sp = spot ? el.querySelector(`[data-spot="${CSS.escape(spot)}"]`) : null, tgt = sp || el;
+  if (sp) { const d = sp.closest('details'); if (d) d.open = true; }
+  tgt.scrollIntoView({ block: sp ? 'center' : 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  tgt.classList.add('hl'); setTimeout(() => tgt.classList.remove('hl'), 3200);
+  const h = sp || el.querySelector('h2,h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   return true;
 }
 

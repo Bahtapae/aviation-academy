@@ -71,6 +71,62 @@
    "edition": "effective October 29, 2026",
    "by": "FAA Aeronautical Information Services",
    "url": "https://aeronav.faa.gov/Upload_313-d/supplements/CS_NC_20261029.pdf"
+  },
+  "cfr-91-119": {
+   "title": "14 CFR 91.119, Minimum safe altitudes: General",
+   "number": "14 CFR 91.119",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.119"
+  },
+  "cfr-91-129": {
+   "title": "14 CFR 91.129, Operations in Class D airspace",
+   "number": "14 CFR 91.129",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.129"
+  },
+  "cfr-91-130": {
+   "title": "14 CFR 91.130, Operations in Class C airspace",
+   "number": "14 CFR 91.130",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.130"
+  },
+  "cfr-91-131": {
+   "title": "14 CFR 91.131, Operations in Class B airspace",
+   "number": "14 CFR 91.131",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.131"
+  },
+  "cfr-91-215": {
+   "title": "14 CFR 91.215, ATC transponder and altitude reporting equipment and use",
+   "number": "14 CFR 91.215",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.215"
+  },
+  "cfr-91-225": {
+   "title": "14 CFR 91.225, Automatic Dependent Surveillance-Broadcast (ADS-B) Out equipment and use",
+   "number": "14 CFR 91.225",
+   "edition": "eCFR, current as of December 14, 2026",
+   "by": "FAA (Code of Federal Regulations)",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.225"
+  },
+  "aim": {
+   "title": "Aeronautical Information Manual, Chapter 3 (Airspace)",
+   "number": "AIM",
+   "edition": "current edition, read December 2026 (Section 8 of this course read the same pages)",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+  },
+  "cug": {
+   "title": "Aeronautical Chart Users' Guide",
+   "number": "Chart Users' Guide",
+   "edition": "July 9, 2026",
+   "by": "FAA Aeronautical Information Services",
+   "url": "https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf"
   }
  },
  "facts": {
@@ -512,11 +568,11 @@
   },
   "scenario-taxi-climb": {
    "kind": "scenario",
-   "text": "Taxi fuel and the climb allowance are scenario values, not FAA data for this airplane. The PHAK says to plan for start and taxi and the higher burn of the climb (p. 16-12), and its worked example adds 5 minutes for the climb (p. 16-20).",
+   "text": "Taxi fuel and the climb allowance are scenario values, not FAA data for this airplane. The PHAK says to plan for start and taxi and the higher burn of the climb (p. 16-12), and its worked example adds 5 minutes for the climb (p. 16-21).",
    "cite": [
     {
      "doc": "phak",
-     "loc": "Chapter 16, pp. 16-12 and 16-20"
+     "loc": "Chapter 16, pp. 16-12 and 16-21"
     }
    ],
    "verify": "VERIFY: taxi fuel (1.0 gal) and the 5 minute climb allowance are scenario values; a real airplane's numbers come from its own flight manual."
@@ -598,6 +654,471 @@
     {
      "doc": "cfr-91-151",
      "loc": "91.151(a)(1) and (2)"
+    }
+   ]
+  },
+  "course-line": {
+   "kind": "guidance",
+   "text": "To show a course, draw a line on the chart from the departure point to the destination and measure the angle it makes with a meridian. Because meridians converge toward the poles, measure at a meridian near the middle of the course. That angle, clockwise from true north, is the true course (TC).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-5"
+    }
+   ]
+  },
+  "reciprocal": {
+   "kind": "guidance",
+   "text": "The return trip along the same line is the reciprocal course: the PHAK’s example is 065° out and 245° back (180° apart).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-5"
+    }
+   ]
+  },
+  "plotter": {
+   "kind": "guidance",
+   "text": "A plotter is a protractor and a ruler. Most have a ruler in nautical and statute miles with a sectional chart scale. If you use a plotter, follow the directions printed on it.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-12 and 16-20"
+    }
+   ]
+  },
+  "sectional-scale": {
+   "kind": "chart",
+   "text": "A sectional chart is drawn at 1:500,000: 1 inch is 8 statute miles or 6.86 nautical miles. Figure 78 prints its own scale bar in nautical miles, statute miles and kilometers.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-12"
+    },
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75), scale bar"
+    }
+   ]
+  },
+  "fig78-graticule": {
+   "kind": "chart",
+   "text": "Figure 78 prints the 96°30′ W meridian and the 42°00′ N parallel as ticked lines. The course from Tekamah to Sioux Gateway crosses the 42°00′ parallel just south of Decatur but crosses no printed meridian.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ],
+   "verify": "VERIFY: line positions read by eye from the FAA figure; the page’s helper meridians are drawn parallel to the printed 96°30′ W line."
+  },
+  "checkpoints-prominent": {
+   "kind": "guidance",
+   "text": "Checkpoints should be prominent features common to the area: roads, rivers, railroad tracks, lakes and power lines. Never rely completely on any single checkpoint; choose ample checkpoints so that if one is missed you can look for the next.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-12"
+    }
+   ]
+  },
+  "checkpoints-towns": {
+   "kind": "guidance",
+   "text": "Good checkpoints are easy to find: large towns, large lakes and rivers, or combinations such as towns with an airport, or towns with a network of highways and railroads entering and leaving. Normally choose only towns shown by splashes of yellow, not towns shown by a small circle: those may be only a half-dozen houses.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-18"
+    }
+   ]
+  },
+  "checkpoints-example": {
+   "kind": "guidance",
+   "text": "In the PHAK’s sample trip the checkpoints include a tower identified by a highway and railroad, an airport flown right over, and a private non-surfaced airport identified by the railroad and highway beside it. They are 10 to 13 NM apart.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-18 and 16-20, Figure 16-26"
+    }
+   ]
+  },
+  "airspace-check": {
+   "kind": "guidance",
+   "text": "Check the course and the areas on either side of it for any airspace that concerns the flight.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-18"
+    }
+   ]
+  },
+  "fig78-route-airspace": {
+   "kind": "chart",
+   "text": "Along the course on Figure 78: Tekamah sits inside a magenta vignette (Class E from 700 ft above the ground). North of it no vignette is drawn, so the en route Class E begins 1,200 ft above the ground. About 7 NM before Sioux Gateway the course enters a magenta dashed Class E surface extension, then about 4.3 NM out the blue dashed Class D, whose ceiling box reads 36 (3,600 ft MSL).",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ],
+   "verify": "VERIFY: boundary crossings read by eye from the FAA figure (about 0.3 NM). A pilot checks a current sectional."
+  },
+  "class-d-radio": {
+   "kind": "legal",
+   "text": "Arriving at or flying through Class D, you must establish two-way radio communication with the ATC facility before entering, and keep it while inside.",
+   "cite": [
+    {
+     "doc": "cfr-91-129",
+     "loc": "91.129(c)(1)"
+    }
+   ]
+  },
+  "class-d-equip": {
+   "kind": "guidance",
+   "text": "Class D needs no particular pilot certificate. It needs an operable two-way radio; the AIM’s Class D paragraph names no transponder or ADS-B requirement.",
+   "cite": [
+    {
+     "doc": "aim",
+     "loc": "3-2-5, Pilot Certification and Equipment"
+    }
+   ]
+  },
+  "class-c-radio": {
+   "kind": "legal",
+   "text": "Class C: two-way radio communication with ATC before entering, kept while inside, and the transponder and ADS-B Out of 91.215 and 91.225.",
+   "cite": [
+    {
+     "doc": "cfr-91-130",
+     "loc": "91.130(c)(1) and (d)"
+    }
+   ]
+  },
+  "class-b-clearance": {
+   "kind": "legal",
+   "text": "Class B: you must receive an ATC clearance before operating in it.",
+   "cite": [
+    {
+     "doc": "cfr-91-131",
+     "loc": "91.131(a)(1)"
+    }
+   ]
+  },
+  "class-e-vfr": {
+   "kind": "guidance",
+   "text": "Class E is controlled airspace, but for VFR it has no specific entry or radio requirement. A Class E surface area extension imposes no VFR communications requirement either.",
+   "cite": [
+    {
+     "doc": "aim",
+     "loc": "3-2-6, Operating Rules and Extension to a surface area"
+    }
+   ]
+  },
+  "class-e-floors": {
+   "kind": "guidance",
+   "text": "Class E transition areas begin 700 ft above the ground (magenta vignette) or 1,200 ft above the ground (blue vignette). En route domestic Class E begins 1,200 ft above the surface.",
+   "cite": [
+    {
+     "doc": "cug",
+     "loc": "Controlled airspace, p. 17"
+    },
+    {
+     "doc": "aim",
+     "loc": "3-2-6, Airspace used for transition"
+    }
+   ]
+  },
+  "class-g": {
+   "kind": "guidance",
+   "text": "Class G is uncontrolled airspace. It runs from the surface up to the base of the overlying Class E.",
+   "cite": [
+    {
+     "doc": "aim",
+     "loc": "3-3-1"
+    },
+    {
+     "doc": "phak",
+     "loc": "Chapter 15"
+    }
+   ]
+  },
+  "transponder-where": {
+   "kind": "legal",
+   "text": "A transponder with altitude reporting is required in Class A, B and C, within 30 NM of the listed Class B airports (the Mode C veil), above Class B and C areas up to 10,000 ft, and at and above 10,000 ft MSL (except at or below 2,500 ft above the surface).",
+   "cite": [
+    {
+     "doc": "cfr-91-215",
+     "loc": "91.215(b)(1) to (5)"
+    }
+   ]
+  },
+  "adsb-where": {
+   "kind": "legal",
+   "text": "ADS-B Out is required in about the same places: Class A, B and C, the Mode C veil, above Class B and C up to 10,000 ft, and Class E at and above 10,000 ft MSL (except at or below 2,500 ft above the surface).",
+   "cite": [
+    {
+     "doc": "cfr-91-225",
+     "loc": "91.225(d)(1) to (4)"
+    }
+   ]
+  },
+  "sux-classd-hours": {
+   "kind": "chart",
+   "text": "Sioux Gateway’s Class D is in effect 1200-0330Z; at other times the surface area is Class E. This flight arrives at about 1450Z, inside the tower’s hours.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Sioux Gateway/Col Bud Day Fld, Airspace"
+    }
+   ]
+  },
+  "mef-def": {
+   "kind": "chart",
+   "text": "The maximum elevation figure (MEF) is the highest elevation in a quadrangle, terrain or obstacles (towers, trees) included, bounded by the ticked lines every 30 minutes of latitude and longitude. It is rounded up to the next 100 ft and printed without the last two digits: 24 means 2,400 ft MSL.",
+   "cite": [
+    {
+     "doc": "cug",
+     "loc": "VFR Terms and Symbols, p. 12"
+    }
+   ]
+  },
+  "mef-use": {
+   "kind": "guidance",
+   "text": "Use maximum elevation figures and other easily obtained data to lower the chance of hitting terrain or obstacles; work out safe altitudes in advance from the altitudes on VFR and IFR charts.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-9"
+    }
+   ]
+  },
+  "fig78-mefs": {
+   "kind": "chart",
+   "text": "Figure 78 prints 19 (1,900 ft) in the quadrangle from 41°30′ to 42°00′ N and 24 (2,400 ft) in the one from 42°00′ to 42°30′ N, both between 96°00′ and 96°30′ W. The course runs through both.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ],
+   "verify": "VERIFY: MEF digits and quadrangle edges read by eye from the FAA figure."
+  },
+  "obstacle-symbols": {
+   "kind": "chart",
+   "text": "Sectionals show man-made obstacles more than 200 ft above the ground. The blue number is the top of the obstacle in feet MSL; the number in parentheses below it is the height above the ground, shown when it is known and when there is room. A group symbol shows only the highest of several obstacles.",
+   "cite": [
+    {
+     "doc": "cug",
+     "loc": "VFR Terms and Symbols, pp. 11 and 12"
+    }
+   ]
+  },
+  "airspace-symbols": {
+   "kind": "chart",
+   "text": "On a sectional, Class D is a blue dashed line with its ceiling in a blue dashed box (a minus means up to but not including); a Class E surface area is a magenta dashed line; a magenta vignette marks a Class E floor of 700 ft above the ground; elsewhere Class E begins 1,200 ft above the ground unless the chart shows otherwise.",
+   "cite": [
+    {
+     "doc": "cug",
+     "loc": "Controlled airspace, pp. 16 and 17"
+    }
+   ]
+  },
+  "fig78-obstacles": {
+   "kind": "chart",
+   "text": "Obstacles within 2 NM of the course on Figure 78: 1,453 ft MSL (270 AGL) near Tekamah, 1,500 (308) at Decatur, 1,548 (height not printed) and the 1,479 (400) stacks before Sioux Gateway, and 1,308 (height not printed) east of Sergeant Bluff.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 78 (p. 2-75)"
+    }
+   ],
+   "verify": "VERIFY: obstacle numbers and positions read by eye from the FAA figure; heights above ground are printed for three of the five."
+  },
+  "vfr-cruise-rule": {
+   "kind": "legal",
+   "text": "In level VFR cruise more than 3,000 ft above the surface (below 18,000 ft MSL): on a magnetic course of 0° to 179° fly odd thousands plus 500 ft (3,500, 5,500, 7,500); on 180° to 359° fly even thousands plus 500 ft (4,500, 6,500, 8,500).",
+   "cite": [
+    {
+     "doc": "cfr-91-159",
+     "loc": "91.159(a)"
+    }
+   ]
+  },
+  "min-safe-alt": {
+   "kind": "legal",
+   "text": "Minimum safe altitudes: over a congested area, 1,000 ft above the highest obstacle within 2,000 ft; elsewhere 500 ft above the surface (over open water or sparsely populated areas, no closer than 500 ft to any person, vessel, vehicle or structure).",
+   "cite": [
+    {
+     "doc": "cfr-91-119",
+     "loc": "91.119(b) and (c)"
+    }
+   ]
+  },
+  "altitude-example": {
+   "kind": "guidance",
+   "text": "In the PHAK’s sample trip the pilot picks 5,500 ft: it stays above the Class C and D airspace on the way, clears all obstructions, and follows the part 91 odd-thousands-plus-500 rule for a magnetic course of 0° to 179°.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-20"
+    }
+   ]
+  },
+  "wind-triangle": {
+   "kind": "guidance",
+   "text": "The wind triangle shows how wind changes the airplane’s path: one side is the airplane’s heading and true airspeed, one is the wind’s direction and speed, and the third is the track and groundspeed over the ground. A flight computer or a protractor solves it.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-13 to 16-15"
+    }
+   ]
+  },
+  "wca-def": {
+   "kind": "guidance",
+   "text": "Wind correction angle (WCA): the angle between the desired track and the heading needed to stay on that track. Turn into the wind: wind from the right, add the WCA; from the left, subtract it.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Glossary, Wind correction angle; Chapter 16, p. 16-16"
+    }
+   ]
+  },
+  "heading-formula": {
+   "kind": "guidance",
+   "text": "TC ± WCA = TH ± V = MH ± D = CH: true course plus or minus the wind correction angle gives true heading; variation turns it into magnetic heading; deviation into compass heading.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-20"
+    }
+   ]
+  },
+  "phak-chain-example": {
+   "kind": "guidance",
+   "text": "The PHAK’s worked example: TC 031°; a wind of 360° at 10 knots gives a WCA of 3° left, so TH 028°; variation 7°E is subtracted, so MH 021°; the deviation card says add 2°, so CH 023°.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-20"
+    }
+   ],
+   "verify": "VERIFY: the PHAK reads the variation as 6.30°E and then uses 7°E; this page copies the PHAK’s own numbers."
+  },
+  "variation-def": {
+   "kind": "guidance",
+   "text": "Variation is the angle between true north and magnetic north. Isogonic lines on the chart join places with the same variation.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-6; Glossary, Isogonic lines"
+    }
+   ]
+  },
+  "east-least": {
+   "kind": "rule-of-thumb",
+   "text": "“East is least (subtract) and west is best (add)”: from true to magnetic, subtract east variation and add west variation.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-8"
+    }
+   ]
+  },
+  "deviation-def": {
+   "kind": "guidance",
+   "text": "Deviation is compass error from the airplane’s own magnetic fields. It is different on each heading and is written on the deviation card in the airplane.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-8; Glossary, Deviation"
+    }
+   ]
+  },
+  "scenario-deviation": {
+   "kind": "scenario",
+   "text": "This practice scenario uses a deviation of 0° on every heading, so CH = MH. A real airplane’s deviation card is mounted near its compass."
+  },
+  "time-speed-distance": {
+   "kind": "guidance",
+   "text": "Time = distance ÷ groundspeed: 400 NM at 100 knots takes 4 hours. Fuel = time × the rate of burn.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-12"
+    }
+   ]
+  },
+  "navlog-form": {
+   "kind": "guidance",
+   "text": "The PHAK’s visual flight log lists each checkpoint with its distance from the last one, the time between them, and the course, headings, groundspeed and fuel, then the totals.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-20 and 16-21, Figure 16-26"
+    }
+   ]
+  },
+  "flight-computer": {
+   "kind": "guidance",
+   "text": "A flight computer (the E6B or an electronic one) works time, speed, distance and fuel on its calculator side and the wind triangle on its wind side.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-11 and 16-12"
+    }
+   ]
+  },
+  "tas-rule": {
+   "kind": "rule-of-thumb",
+   "text": "True airspeed rises about 2% per 1,000 ft of altitude above the indicated airspeed; a flight computer gives the exact figure from pressure altitude and temperature.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 8, p. 8-9"
+    }
+   ]
+  },
+  "scenario-winds": {
+   "kind": "scenario",
+   "text": "The plan’s wind at 4,500 ft, 305° at 13 knots and 15 °C, comes from the made-up winds aloft forecast for this trip. Step 3 (build stage 3) teaches reading and interpolating it."
+  },
+  "fuel-plan-parts": {
+   "kind": "guidance",
+   "text": "Plan fuel for engine start and taxi and for the higher burn of the climb, then the cruise legs, then the reserve. Fuel burn is about the same at a given true airspeed, so time decides the fuel.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-12"
+    }
+   ]
+  },
+  "fuel-wind": {
+   "kind": "legal",
+   "text": "The 91.151 fuel rule counts the wind and forecast weather: the fuel must reach the first point of intended landing with the reserve left, at normal cruising speed.",
+   "cite": [
+    {
+     "doc": "cfr-91-151",
+     "loc": "91.151(a)"
+    }
+   ]
+  },
+  "fuel-personal": {
+   "kind": "guidance",
+   "text": "A personal reserve is one of your personal minimums: a limit set above the legal one for your own experience.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "fuel-usable": {
+   "kind": "guidance",
+   "text": "The testing supplement’s usable fuel table for the sample airplane’s main wing tanks (arm 75) runs to 44 gallons; this plan fills them.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 32 (p. 2-29), Usable fuel"
     }
    ]
   }

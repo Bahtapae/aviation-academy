@@ -10,6 +10,7 @@ import { wbResult } from '../expect.js';
 import { wbSpec } from '../wbspec.js';
 import { gradeChain } from '../grade.js';
 import { checkEnvelope } from '../calc.js';
+import { gl } from '../glossary.js';
 import { toLoad, copyL, emptyL, changes, status, solve, SEATS, SEAT_NAME } from '../fixit.js';
 
 const SUBS = ['learn', 'load', 'work', 'fix'];
@@ -80,6 +81,7 @@ function learn(el, ctx) {
   el.innerHTML = `
     ${lesson('wb-learn-moment', `<div class="learn2"><div>
       <p>${fact('wb-terms')}</p>
+      <p class="small">Terms: ${gl('datum')} · ${gl('arm')} · ${gl('moment')} · ${gl('cg', 'CG')} · ${gl('useful-load')}</p>
       <div class="card beamcard"><div id="beam1"></div>
         <label class="slide" for="box-arm">Slide a 100 lb box along the airplane: arm <output id="box-arm-o">121</output> in</label>
         <input type="range" id="box-arm" min="70" max="145" step="1" value="121">
@@ -101,7 +103,7 @@ function learn(el, ctx) {
     ${lesson('wb-learn-landing', `<div class="learn2"><div class="card envcard">${envelopeSVG(ac, { pts: [{ key: 'to', weight: plan.takeoff.weight, cg: plan.takeoff.cg, ok: plan.takeoff.ok, label: 'Takeoff' }, { key: 'ld', weight: plan.landing.weight, cg: plan.landing.cg, ok: plan.landing.ok, label: 'Landing', hollow: true }], burn: ['to', 'ld'], id: 'env-b', title: 'The fuel-burn line', desc: `Burning ${fmt(plan.burnGal, 1)} gal moves the planned loading from ${fmt(plan.takeoff.weight)} lb at ${fmt(plan.takeoff.cg, 2)} in to ${fmt(plan.landing.weight)} lb at ${fmt(plan.landing.cg, 2)} in.` })}
         <button type="button" class="btn ghost playb" id="play-b">▶ Burn the fuel</button></div>
       <div><p>${fact('fuel-only-change')}</p><p>${fact('wb-fuel-near-cg')}</p>
-      <p>On this trip about ${fmt(plan.burnGal, 1)} gal (${fmt(plan.burnGal * 6)} lb) burns from the main tanks, whose arm (${S.fuelMain.arm} in) is forward of the CG, so the CG moves a little aft as the airplane gets lighter: ${fmt(plan.takeoff.cg, 2)} in at takeoff, ${fmt(plan.landing.cg, 2)} in at landing. Both have to be inside the envelope.</p>
+      <p>On this trip about ${fmt(plan.burnGal, 1)} gal (${fmt(plan.burnGal * 6)} lb) burns from the main tanks, whose ${gl('arm')} (${S.fuelMain.arm} in) is forward of the CG, so the CG moves a little aft as the airplane gets lighter: ${fmt(plan.takeoff.cg, 2)} in at takeoff, ${fmt(plan.landing.cg, 2)} in at landing. Both have to be inside the envelope.</p>
       <p class="small">${fact('wb-ramp')}</p><p class="small">${fact('acs-wb', { short: true })} ${factCites(['acs-wb'])}</p></div></div>`)}
     <div class="next"><a class="btn ghost" href="#/2">‹ Step 2</a><a class="btn" href="#/7/load">Load the airplane ›</a></div>`;
   // the 100 lb box

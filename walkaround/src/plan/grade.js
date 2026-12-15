@@ -31,7 +31,8 @@ export function num(v) { if (v == null) return null; const s = String(v).trim().
 export function gradeChain(spec, entries, tols, ctx = {}) {
   const truth = {}, own = {}, results = [];
   for (const f of spec.fields) {
-    const expTrue = f.compute(truth, ctx), expOwn = f.compute(own, ctx);
+    // ownCompute: a field whose own value comes from another step (the student's own earlier answer there)
+    const expTrue = f.compute(truth, ctx), oc = f.ownCompute?.(own, ctx), expOwn = oc != null && Number.isFinite(oc) ? oc : f.compute(own, ctx);
     truth[f.id] = expTrue;
     const raw = entries[f.id];
     if (f.given) { own[f.id] = expTrue; continue; }
@@ -49,9 +50,9 @@ export function gradeChain(spec, entries, tols, ctx = {}) {
       // have had from their own numbers, so one blank doesn't spoil the rest
       own[f.id] = e == null || Number.isNaN(e) ? expOwn : e;
     }
-    r.id = f.id; r.label = f.label; r.entered = raw == null ? '' : raw; r.expected = expTrue; r.expectedOwn = expOwn; r.lesson = f.lesson; r.blank = raw == null || raw === '';
+    r.id = f.id; r.label = f.label; r.entered = raw == null ? '' : raw; r.expected = expTrue; r.expectedOwn = expOwn; r.lesson = f.lesson; r.spot = f.spot; r.blank = raw == null || raw === '';
     if (!r.ok && !r.blank) r.cause = likelyCause(f, raw, own, truth, ctx, tols);
-    if (!r.ok && r.blank) r.cause = { id: 'blank', text: 'No answer yet.', lesson: f.lesson };
+    if (!r.ok && r.blank) r.cause = { id: 'blank', text: 'No answer yet.', lesson: f.lesson, spot: f.spot };
     results.push(r);
   }
   const graded = results;
@@ -61,16 +62,16 @@ export function gradeChain(spec, entries, tols, ctx = {}) {
 /** which named wrong method gives the student's number? (checked against their own earlier numbers, then the true ones) */
 function likelyCause(f, raw, own, truth, ctx, tols) {
   if (f.kind === 'choice') {
-    for (const c of f.causes || []) { const v = c.compute(own, ctx); if (v === raw) return { id: c.id, text: c.text, lesson: c.lesson || f.lesson }; }
-    return { id: 'other', text: f.otherText || 'Not the answer the numbers give.', lesson: f.lesson };
+    for (const c of f.causes || []) { const v = c.compute(own, ctx); if (v === raw) return { id: c.id, text: c.text, lesson: c.lesson || f.lesson, spot: c.spot || f.spot }; }
+    return { id: 'other', text: f.otherText || 'Not the answer the numbers give.', lesson: f.lesson, spot: f.spot };
   }
-  const e = num(raw); if (Number.isNaN(e)) return { id: 'nan', text: 'That isn’t a number this answer can use.', lesson: f.lesson };
+  const e = num(raw); if (Number.isNaN(e)) return { id: 'nan', text: 'That isn’t a number this answer can use.', lesson: f.lesson, spot: f.spot };
   const tol = tols[f.kind].tol;
   for (const base of [own, truth]) for (const c of f.causes || []) {
     let v; try { v = c.compute(base, ctx); } catch { continue; }
-    if (Number.isFinite(v) && within(e, v, c.tol != null ? c.tol : tol, f.circular).ok) return { id: c.id, text: c.text, lesson: c.lesson || f.lesson };
+    if (Number.isFinite(v) && within(e, v, c.tol != null ? c.tol : tol, f.circular).ok) return { id: c.id, text: c.text, lesson: c.lesson || f.lesson, spot: c.spot || f.spot };
   }
-  return { id: 'other', text: f.otherText || 'This doesn’t match the method. Work it again from the numbers above.', lesson: f.lesson };
+  return { id: 'other', text: f.otherText || 'This doesn’t match the method. Work it again from the numbers above.', lesson: f.lesson, spot: f.spot };
 }
 
 /** a multiple-choice question: { answer, choices: [{ id, text, why }] } */

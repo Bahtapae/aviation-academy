@@ -88,6 +88,7 @@
  "chart": {
   "fact": "fig78",
   "image": "img/fig78.jpg",
+  "full": "img/fig78-full.jpg",
   "small": "img/fig78-900.jpg",
   "w": 1942,
   "h": 2591,
@@ -306,7 +307,255 @@
     "fromChart": true
    }
   ],
-  "verify": "VERIFY: checkpoint positions are read off Figure 78 with the fit above (about 0.5 NM); Stage 2 checks them again when the route lesson is built."
+  "verify": "VERIFY: checkpoint positions read off Figure 78 by eye (about 0.3 NM). Rechecked in build stage 2 on the full-size picture: Decatur and Sergeant Bluff sit on the course line, Lakeport about 2.2 NM right of it.",
+  "plotter": {
+   "pxPerNM": 37.87,
+   "north": -0.3,
+   "how": "pxPerNM: Figure 78's own nautical-mile scale bar measured on the full-size picture (0, 10, 20 and 30 NM at 436, 814.5, 1193.5 and 1572 px). north: the printed 96°30′ W meridian leans 0.30° to the left of straight up on the picture (x 656 at y 760, 662 at y 1900); helper meridians are drawn parallel to it.",
+   "verify": "VERIFY: the plotter scale and the north line come from measuring the FAA picture. A plotter on this picture reads the course about 0.4° less and the distance about 1% longer than the engine's numbers from the airports' coordinates; both stay inside the grading tolerances (±2°, ±1 NM)."
+  },
+  "candidates": [
+   {
+    "id": "decatur",
+    "checkpoint": "decatur",
+    "name": "Decatur and the Missouri River bridge",
+    "chart": {
+     "x": 1075,
+     "y": 1847
+    },
+    "good": true,
+    "why": "A town shown in yellow, with the highway bridge across the Missouri River, right on the course line: a combination you can't mistake.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   },
+   {
+    "id": "macy",
+    "name": "Macy",
+    "chart": {
+     "x": 905,
+     "y": 1610
+    },
+    "good": false,
+    "why": "A small circle on the chart, about 3 NM left of the course. The PHAK warns that small-circle towns may be only a half-dozen houses.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   },
+   {
+    "id": "albaton",
+    "name": "Albaton",
+    "chart": {
+     "x": 950,
+     "y": 1390
+    },
+    "good": false,
+    "why": "On the course line, but only a small circle: maybe a few houses. Use the river bend there as a hint, not the town.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   },
+   {
+    "id": "lakeport",
+    "checkpoint": "lakeport",
+    "name": "Lakeport private airport, at the river bend",
+    "chart": {
+     "x": 1009,
+     "y": 1237
+    },
+    "good": true,
+    "why": "A private airport about 2 NM right of course, identified by the Missouri River bend beside it. The PHAK's own sample trip uses a private airport identified by the features next to it.",
+    "facts": [
+     "checkpoints-example",
+     "checkpoints-prominent"
+    ]
+   },
+   {
+    "id": "salix",
+    "name": "Salix",
+    "chart": {
+     "x": 1015,
+     "y": 1120
+    },
+    "good": false,
+    "why": "A small circle about 3 NM right of course. The SALIX radio beacon is there, but a radio beacon is not something you see out the window.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   },
+   {
+    "id": "homer",
+    "name": "Homer",
+    "chart": {
+     "x": 675,
+     "y": 1120
+    },
+    "good": false,
+    "why": "A small circle more than 5 NM left of course, across the river: hard to see and far from your line.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   },
+   {
+    "id": "sergeant-bluff",
+    "checkpoint": "sergeant-bluff",
+    "name": "Sergeant Bluff",
+    "chart": {
+     "x": 871,
+     "y": 1036
+    },
+    "good": true,
+    "why": "A town on the course line with Interstate 29, the railroad and the river beside it, about 3 NM before the airport. The PHAK names towns with highways and railroads entering and leaving as good checkpoints.",
+    "facts": [
+     "checkpoints-towns"
+    ]
+   }
+  ],
+  "candidatesVerify": "VERIFY: towns read off Figure 78 (yellow patch or small circle) by eye; Sergeant Bluff's label sits over its roads, and no yellow patch is visible at the figure's resolution.",
+  "airspace": [
+   {
+    "id": "tqe-vignette",
+    "toChart": {
+     "x": 1159,
+     "y": 2183
+    },
+    "cls": "G",
+    "above": "E",
+    "floorAGL": 700,
+    "text": "Class G up to 700 ft above the ground, Class E above it: the magenta vignette around Tekamah.",
+    "facts": [
+     "fig78-route-airspace",
+     "class-e-floors",
+     "class-g"
+    ]
+   },
+   {
+    "id": "enroute",
+    "toChart": {
+     "x": 913,
+     "y": 1195
+    },
+    "cls": "G",
+    "above": "E",
+    "floorAGL": 1200,
+    "text": "Class G up to 1,200 ft above the ground, Class E above it: no vignette is drawn here.",
+    "facts": [
+     "fig78-route-airspace",
+     "class-e-floors",
+     "class-g"
+    ]
+   },
+   {
+    "id": "sux-ext",
+    "toChart": {
+     "x": 880,
+     "y": 1100
+    },
+    "cls": "E",
+    "floorAGL": 0,
+    "text": "Class E from the surface: Sioux Gateway's surface area extension (magenta dashed).",
+    "facts": [
+     "fig78-route-airspace",
+     "class-e-vfr",
+     "airspace-symbols"
+    ]
+   },
+   {
+    "id": "sux-d",
+    "toChart": {
+     "x": 845,
+     "y": 934
+    },
+    "cls": "D",
+    "floorAGL": 0,
+    "ceilingMSL": 3600,
+    "text": "Class D from the surface to 3,600 ft MSL, 1200-0330Z (the box on the chart reads 36). Above it, Class E.",
+    "facts": [
+     "fig78-route-airspace",
+     "class-d-radio",
+     "sux-classd-hours",
+     "airspace-symbols"
+    ]
+   }
+  ],
+  "airspaceVerify": "VERIFY: each boundary crossing (toChart) read by eye from Figure 78; distances along the route are worked out from them.",
+  "terrain": {
+   "mefs": [
+    {
+     "ft": 1900,
+     "quad": "41°30′ to 42°00′ N, 96°00′ to 96°30′ W",
+     "toLat": 42,
+     "chart": {
+      "x": 945,
+      "y": 2440
+     }
+    },
+    {
+     "ft": 2400,
+     "quad": "42°00′ to 42°30′ N, 96°00′ to 96°30′ W",
+     "toLat": 42.5,
+     "chart": {
+      "x": 1170,
+      "y": 1195
+     }
+    }
+   ],
+   "obstacles": [
+    {
+     "id": "o1453",
+     "msl": 1453,
+     "agl": 270,
+     "chart": {
+      "x": 1138,
+      "y": 2338
+     }
+    },
+    {
+     "id": "o1500",
+     "msl": 1500,
+     "agl": 308,
+     "chart": {
+      "x": 1063,
+      "y": 1840
+     }
+    },
+    {
+     "id": "o1548",
+     "msl": 1548,
+     "agl": null,
+     "chart": {
+      "x": 892,
+      "y": 1178
+     }
+    },
+    {
+     "id": "o1479",
+     "msl": 1479,
+     "agl": 400,
+     "chart": {
+      "x": 870,
+      "y": 1100
+     },
+     "note": "stacks"
+    },
+    {
+     "id": "o1308",
+     "msl": 1308,
+     "agl": null,
+     "chart": {
+      "x": 932,
+      "y": 1075
+     }
+    }
+   ],
+   "facts": [
+    "fig78-mefs",
+    "fig78-obstacles",
+    "mef-def",
+    "obstacle-symbols"
+   ],
+   "note": "Ground heights are known only at the two airports and under the three obstacles whose height above the ground is printed (top minus height). The chart gives no continuous ground profile, so the side view joins those points with a dashed line and says so."
+  }
  },
  "cruise": {
   "altitude": 4500,
@@ -316,7 +565,16 @@
    "kt": 13
   },
   "tempC": 15,
-  "how": "Wind and temperature at 4,500 ft interpolated from the winds aloft forecast below (Stage 2 teaches the interpolation)."
+  "how": "Wind and temperature at 4,500 ft interpolated from the winds aloft forecast below (Step 3, in build stage 3, teaches the interpolation).",
+  "options": [
+   3500,
+   4500,
+   5500,
+   6500,
+   7500,
+   8500
+  ],
+  "optionsNote": "Thousand-plus-500 altitudes from 3,500 to 8,500 ft. Whole thousands are left out: at 4,000 ft the airplane is less than 3,000 ft above the marked ground, so the rule would turn on the exact ground height, which the chart does not give."
  },
  "load": {
   "seats": {
@@ -423,6 +681,7 @@
  ],
  "tfrs": [],
  "expected": {
+  "note": "Worked out by walkaround/src/plan/expect.js (the calculation engine) from the inputs above; walkaround/check-plan.mjs fails if these numbers and the engine ever disagree. Tolerances: planning/data/tolerances.json.",
   "nav": {
    "tc": 346.6,
    "distNM": 39.4,
@@ -486,7 +745,85 @@
     "ok": true
    }
   },
-  "note": "Worked out by walkaround/src/plan/expect.js (the calculation engine) from the inputs above; walkaround/check-plan.mjs fails if these numbers and the engine ever disagree. Tolerances: planning/data/tolerances.json."
+  "route": {
+   "tc": 346.6,
+   "distNM": 39.4,
+   "legs": [
+    {
+     "to": "decatur",
+     "distNM": 14.8,
+     "cumNM": 14.8
+    },
+    {
+     "to": "lakeport",
+     "distNM": 16,
+     "cumNM": 30.8
+    },
+    {
+     "to": "sergeant-bluff",
+     "distNM": 5.9,
+     "cumNM": 36.7
+    },
+    {
+     "to": "SUX",
+     "distNM": 2.8,
+     "cumNM": 39.4
+    }
+   ],
+   "goodCheckpoints": [
+    "decatur",
+    "lakeport",
+    "sergeant-bluff"
+   ],
+   "altitudesOk": [
+    3500,
+    4500,
+    6500,
+    8500
+   ]
+  },
+  "navlog": {
+   "gs": 148,
+   "legs": [
+    {
+     "to": "decatur",
+     "timeMin": 6,
+     "fuelGal": 1.2
+    },
+    {
+     "to": "lakeport",
+     "timeMin": 6.5,
+     "fuelGal": 1.2
+    },
+    {
+     "to": "sergeant-bluff",
+     "timeMin": 2.4,
+     "fuelGal": 0.5
+    },
+    {
+     "to": "SUX",
+     "timeMin": 1.1,
+     "fuelGal": 0.2
+    }
+   ],
+   "climbMin": 5,
+   "climbGal": 1,
+   "totalNM": 39.4,
+   "totalMin": 21,
+   "flightGal": 4
+  },
+  "fuelPlan": {
+   "taxiGal": 1,
+   "flightGal": 4,
+   "tripGal": 5,
+   "reserveMin": 30,
+   "reserveGal": 5.8,
+   "requiredGal": 10.8,
+   "onboardGal": 44,
+   "leftGal": 39,
+   "legal": true,
+   "stop": false
+  }
  },
  "risk": {
   "questions": [

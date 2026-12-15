@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import * as C from '../walkaround/src/plan/calc.js';
 import { gradeChain, within, num } from '../walkaround/src/plan/grade.js';
 import { wbSpec } from '../walkaround/src/plan/wbspec.js';
-import { expectedFor, wbResult } from '../walkaround/src/plan/expect.js';
+import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan } from '../walkaround/src/plan/expect.js';
+import { routeSpec, navlogSpec, fuelSpec } from '../walkaround/src/plan/navspec.js';
 import { solve, status, changes, toLoad, copyL, emptyL, rulesBroken } from '../walkaround/src/plan/fixit.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,6 +138,66 @@ ok(SC.expected.nav.cruiseAltOk && near(SC.expected.nav.mc, 343.6, 0.1), 'practic
 ok(SC.expected.wb.takeoff.ok && SC.expected.wb.landing.ok && SC.expected.wb.takeoff.weight === 2844, 'practice: 2,844 lb at takeoff, in limits at takeoff and landing');
 const over = wbResult(AC, { ...SC.load, fuel: { mainGal: 44, auxGal: 19 } }, 4);
 ok(!over.takeoff.ok && over.takeoff.reasons.includes('over') && near(over.takeoff.weight, 2958, 1e-9), 'practice what-if: topping off the aux tanks too -> 2,958 lb, 8 lb over');
+
+// ------------------------------------------------------------------------------------------------ build stage 2: route, navlog, fuel
+// the chart: lat/lon <-> chart pixels through the scenario's fit to Figure 78's printed graticule
+const G0 = SC.chart.georef;
+let rt = 0; for (const a of Object.values(SC.airports)) { const q = C.toChart(G0, a.lat, a.lon), b = C.fromChart(G0, q.x, q.y); rt = Math.max(rt, Math.abs(b.lat - a.lat) * 60, Math.abs(b.lon - a.lon) * 60 * Math.cos(a.lat * Math.PI / 180)); }
+ok(rt < 0.001, 'chart: lat/lon -> chart pixels -> lat/lon comes back within 0.001 NM', rt.toExponential(2));
+for (const a of Object.values(SC.airports)) { const q = C.toChart(G0, a.lat, a.lon); if (Math.hypot(q.x - a.chart.x, q.y - a.chart.y) > 25) ok(false, `chart: ${a.id} sits where the chart draws it`, `${q.x.toFixed(0)},${q.y.toFixed(0)} vs ${a.chart.x},${a.chart.y}`); }
+ok(true, 'chart: every airport’s lat/lon lands within 25 px (0.7 NM) of where Figure 78 draws it');
+// along and across a course: 1 NM east of a northbound line is +1 NM (right), 30 NM along
+const ac1 = C.alongCross({ lat: 42, lon: -96 }, { lat: 43, lon: -96 }, { lat: 42.5, lon: -96 + 1 / (60 * Math.cos(42.5 * Math.PI / 180)) });
+ok(near(ac1.along, 30, 0.05) && near(ac1.cross, 1, 0.01), 'along/across: a point 1 NM east of a northbound course is 30 NM along and +1 NM (right)', `${ac1.along.toFixed(3)} / ${ac1.cross.toFixed(3)}`);
+const ac2 = C.alongCross({ lat: 42, lon: -96 }, { lat: 43, lon: -96 }, { lat: 42.5, lon: -96 - 1 / (60 * Math.cos(42.5 * Math.PI / 180)) });
+ok(near(ac2.cross, -1, 0.01), 'along/across: 1 NM west of it is −1 NM (left)', ac2.cross.toFixed(3));
+ok(near(C.screenAngle({ x: 0, y: 0 }, { x: 0, y: -10 }), 0, 1e-9) && near(C.screenAngle({ x: 0, y: 0 }, { x: 10, y: 0 }), 90, 1e-9), 'chart angle: up the page is 0°, right is 90°');
+// the practice route on Figure 78
+const RG = routeGeo(SC);
+ok(near(RG.legs.reduce((s2, l) => s2 + l.distNM, 0), RG.distNM, 1e-9) && RG.legs.every((l) => l.distNM > 0), 'route: the legs add up to the whole course, each forward of the last');
+ok(near(RG.tc, SC.expected.nav.tc, 0.05) && near(RG.distNM, SC.expected.nav.distNM, 0.05), 'route: the route geometry agrees with Stage 1’s course and distance');
+ok(RG.airspace[0].fromNM === 0 && near(RG.airspace[RG.airspace.length - 1].toNM, RG.distNM, 1e-9) && RG.airspace.every((a, i) => i === 0 || near(a.fromNM, RG.airspace[i - 1].toNM, 1e-9)), 'route: the airspace parts cover the course end to end without gaps');
+ok(RG.candidates.filter((c) => c.good).map((c) => c.id).join() === SC.expected.route.goodCheckpoints.join(), 'route: the good checkpoints are the stored ones');
+// cruise altitude checks on this route (MC 343.6: even thousands + 500 above 3,000 ft AGL)
+const AL = Object.fromEntries(altitudeChecks(SC).map((a) => [a.alt, a]));
+ok(AL[4500].ok && AL[6500].ok && !AL[5500].ok && !AL[7500].ok, 'cruise: 4,500 and 6,500 fit a magnetic course of 344°; 5,500 and 7,500 break 91.159');
+ok(AL[3500].ok && !AL[3500].rule.applies, 'cruise: 3,500 ft is at most 3,000 ft above the marked ground, so 91.159 does not apply');
+ok(AL[3500].inClassD && !AL[4500].inClassD, 'cruise: 3,500 ft is inside Sioux Gateway’s Class D (to 3,600), 4,500 ft above it');
+ok(SC.expected.route.altitudesOk.join() === '3500,4500,6500,8500', 'cruise: the acceptable altitudes are 3,500, 4,500, 6,500 and 8,500');
+const ccW = C.cruiseChecks({ mc: 200, altMSL: 4500, groundMin: 1000, groundMax: 1200, mefMax: 2400, obstacleMax: 1600 }), ccE = C.cruiseChecks({ mc: 20, altMSL: 4500, groundMin: 1000, groundMax: 1200, mefMax: 2400, obstacleMax: 1600 });
+ok(ccW.ok && !ccE.ok && ccE.rule.applies, 'cruise: 4,500 ft suits a westerly course, not an easterly one (3,500 ft above the ground)');
+ok(C.cruiseChecks({ mc: 200, altMSL: 2500, groundMin: 1000, groundMax: 1200, mefMax: 2400, obstacleMax: 1600 }).ok && !C.cruiseChecks({ mc: 200, altMSL: 2300, groundMin: 1000, groundMax: 1200, mefMax: 2400, obstacleMax: 1600 }).ok, 'cruise: 100 ft above the highest MEF passes the terrain check, 100 ft below it fails');
+// the navigation log and the fuel plan
+const NL = navLegs(SC, AC);
+ok(near(NL.flightGal, SC.expected.fuel.flightGal, 0.05) && near(NL.totalMin, SC.expected.nav.timeMin, 0.15), 'navlog: leg by leg it gives Stage 1’s flight fuel (4.0 gal) and time', `${NL.flightGal.toFixed(2)} gal, ${NL.totalMin.toFixed(2)} min`);
+ok(NL.rows.every((r) => near(r.timeMin, (r.distNM / NL.gs) * 60, 1e-9) && near(r.fuelGal, (r.timeMin / 60) * NL.n.gph, 1e-9)), 'navlog: each leg is distance ÷ groundspeed × 60 minutes and minutes ÷ 60 × GPH gallons (PHAK 16-12)');
+const FP = fuelPlan(SC, AC);
+ok(near(FP.leftGal, 39.0, 0.05) && FP.legal && !FP.stop && near(FP.requiredGal, 10.8, 0.05), 'fuel: full tanks leave 39.0 gal at landing; 10.8 gal required (taxi 1 + flight 4.0 + reserve 5.75); legal, no stop', `${FP.leftGal.toFixed(2)} left, ${FP.requiredGal.toFixed(2)} required`);
+ok(fuelPlan(SC, AC, { onboardGal: FP.requiredGal }).legal && !fuelPlan(SC, AC, { onboardGal: 10.8, extraHeadwind: 5 }).legal, 'fuel: exactly the fuel required is legal; 5 kt more headwind with 10.8 gal is not (91.151 counts the wind)');
+ok(near(fuelPlan(SC, AC, { extraHeadwind: 20 }).L.gs, NL.gs - 20, 1e-9), 'fuel what-if: a headwind straight down the course slows the groundspeed by the same knots');
+ok(near(fuelPlan(SC, AC, { personalReserveMin: 60 }).personalGal, 11.5, 1e-9) && fuelPlan(SC, AC, { personalReserveMin: 60 }).personal, 'fuel: a 60-minute personal reserve is 11.5 gal at 11.5 GPH, met with full tanks');
+// grading with carry-forward: the route, the log and the fuel plan
+const RS = routeSpec(SC), tr = {}; for (const f of RS.fields) tr[f.id] = f.compute(tr);
+let g2 = gradeChain(RS, { ...Object.fromEntries(Object.entries(tr).map(([k, v]) => [k, String(Math.round(v * 10) / 10)])), tc: String(Math.round(C.norm360(tr.tc + 180))) }, TOL);
+ok(g2.results.find((r) => r.id === 'tc').cause?.id === 'recip' && g2.score.right === g2.score.total - 1, 'grading Step 4: the reciprocal course is named, the distances still count');
+g2 = gradeChain(RS, { d_SUX: String(Math.round(C.nmToSm(tr.d_SUX))) }, TOL);
+ok(g2.results.find((r) => r.id === 'd_SUX').cause?.id === 'sm', 'grading Step 4: a distance read on the statute-mile scale is named');
+const NS = navlogSpec(SC, AC), tn = {}; for (const f of NS.fields) tn[f.id] = f.compute(tn);
+const en = Object.fromEntries(Object.entries(tn).map(([k, v]) => [k, String(Math.round(v * 10) / 10)]));
+let g3 = gradeChain(NS, en, TOL);
+ok(g3.score.right === g3.score.total, 'grading Step 5: the engine’s own log scores every cell', `${g3.score.right}/${g3.score.total}`);
+g3 = gradeChain(NS, { ...en, wca: String(-tn.wca), th: String(tn.tc - tn.wca), mh: String(tn.tc - tn.wca - 3), ch: String(tn.tc - tn.wca - 3) }, TOL);
+const w3 = g3.results.filter((r) => !r.ok).map((r) => r.id), c3 = g3.results.filter((r) => r.carried).map((r) => r.id);
+ok(w3.join() === 'wca' && ['th', 'mh', 'ch'].every((k) => c3.includes(k)), 'grading Step 5: a flipped WCA is the one mistake; the headings from it carry forward', `wrong ${w3} carried ${c3}`);
+g3 = gradeChain(NS, { ...en, mh: String(Math.round(tn.th + 3)) }, TOL);
+ok(['east-add', 'var-twice'].includes(g3.results.find((r) => r.id === 'mh').cause?.id), 'grading Step 5: adding east variation is named (east is least)', g3.results.find((r) => r.id === 'mh').cause?.id);
+const FS = fuelSpec(SC, AC), tf = {}; for (const f of FS.fields) tf[f.id] = f.compute(tf);
+let g4 = gradeChain(FS, { flight: '5.0', reserve: '8.6', required: '14.6', met: 'yes', stop: 'no' }, TOL, { navGal: 5 });
+const r4 = Object.fromEntries(g4.results.map((r) => [r.id, r]));
+ok(r4.flight.ok && r4.flight.carried && !r4.reserve.ok && r4.reserve.cause.id === 'night' && r4.required.ok && r4.required.carried, 'grading Step 8: the student’s own navlog total carries forward; a 45-minute reserve is named as the night rule');
+g4 = gradeChain(FS, { flight: String(tf.flight), reserve: String(tf.reserve), required: String(tf.required - 1), met: 'yes', stop: 'no' }, TOL);
+ok(g4.results.find((r) => r.id === 'required').cause?.id === 'notaxi', 'grading Step 8: leaving out the taxi fuel is named');
+ok(tf.met === 'yes' && tf.stop === 'no', 'grading Step 8: with full tanks the reserve is met and no fuel stop is needed');
 
 // ------------------------------------------------------------------------------------------------ the grading engine
 ok(within('093', 91.5, 2, true).ok && within('001', 359.5, 2, true).ok && !within('004', 0.5, 2, true).ok, 'headings compare around 360');

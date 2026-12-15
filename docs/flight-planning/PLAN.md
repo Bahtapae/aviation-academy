@@ -70,11 +70,22 @@ Steps 1 to 6 and 8 to 10 never download three.js or the airplane; Step 7 imports
 - `wb3d.js`: the lazy 3D driver for Step 7 (imports three.js and `../wb/scene.js`; mount, unmount, show a loading,
   glow the drop spots, project a seat to the screen, find the seat under the pointer). Without WebGL it hosts the 2D
   seat map from `walkaround/src/fallback3d.js`.
+- Build stage 2: `steps/route.js` (Module 4: the chart, the course line, the plotter, the graded measurements,
+  checkpoints, airspace along the line, the side view and the cruising altitude), `steps/navlog.js` (Module 5: the
+  wind triangle with a close-up of its tip, the heading chain on the PHAK's worked example, the paper navigation log,
+  the E6B), `steps/fuel.js` (Module 8: the tank gauge, the legal and personal reserve lines, the what-if sliders, the
+  graded fuel plan). Shared by them: `chartview.js` (the sectional as one pan-and-zoom SVG in the FAA picture's own
+  pixels; the full-size picture loads when zoomed in), `plotter.js` (a plotter drawn at chart scale: NM ruler and a
+  full-circle protractor read at a meridian's north end), `navspec.js` (what Steps 4, 5 and 8 grade, field by field,
+  with the likely causes and the exact lesson spot each one links to), `glossary.js` (tap or hover cards for terms),
+  `e6b.js` and `e6bmath.js` (Section 9's E6B, imports switched, starting on this trip's numbers).
+  Mistake links: every graded field and cause names a lesson and a `data-spot` inside it; `#/n/page?l=lesson&s=spot`
+  scrolls to that spot and lights it. The browser test opens every one of them.
 - `fixit.js`: the Fix it model. A loading is `{seat:{person:'pilot'|'front'|'rearL'|'rearR'|'off'}, bag:{id:'baggage'|'off'},
   fuel:{mainGal, auxGal}}`; one change = one person moved, one bag in or out, or one tank changed. `solve()` lists every
   fix with the fewest changes (fuel in whole gallons, grouped into ranges), so each challenge's par is checked, not typed.
-  Later stages add `steps/weather.js`, `route.js`, `navlog.js`, `perf.js`, `fuel.js`, `airports.js`, `fly.js`, the
-  capstones, checkride, kneeboard and logbook.
+  Later stages add `steps/weather.js`, `perf.js`, `airports.js`, `fly.js`, the capstones, checkride, kneeboard and
+  logbook.
 
 `planning/data/`
 - `sources.json`: every document, chapter or page, edition and link. Every fact in the module points at an id here.
@@ -84,6 +95,9 @@ Steps 1 to 6 and 8 to 10 never download three.js or the airplane; Step 7 imports
 - `aircraft/akts-sample.json`: the "Sample training aircraft".
 - `scenarios/practice-tqe-sux.json`: the practice scenario. Format in `SCENARIO-FORMAT.md`.
 - `risk.json`: Module 2's IMSAFE and PAVE cards, the sorting items, the minimums fields and their legal floors.
+- `glossary.json` (stage 2): every term card: `{term, def, lesson, cite[], aka?}`; each `lesson` must exist.
+- `airspace.json` (stage 2): what each class asks of a VFR pilot (radio contact, clearance, transponder, ADS-B Out),
+  each with its 14 CFR or AIM fact.
 
 ## The sample aircraft (and why it is a composite)
 
@@ -125,7 +139,7 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
 
 1. **Stage 1:** this plan, shell and routing for all 10 steps, notice, sources, CFI flags, scenario format and the
    practice scenario, full calc engine and tests, grading engine, Modules 1, 2 and 7.
-2. **Stage 2:** Modules 4 (route), 5 (navlog and E6B), 8 (fuel), glossary cards, mistake-to-lesson links.
+2. **Stage 2 (built):** Modules 4 (route), 5 (navlog and E6B), 8 (fuel), glossary cards, mistake-to-lesson links.
 3. **Stage 3:** Modules 3 (weather, cockpit view), 6 (performance), 9 (airports, NOTAMs, airspace, the gotcha), hint
    ladder.
 4. **Stage 4:** Module 10 (file and fly, replay, diversion), four capstones, randomization, results, checkride mode,
@@ -146,5 +160,10 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
 5. **A heavier airplane on a 172 picture.** The sample airplane's maximum weight is 2,950 lb with arms like 121 and 140
    in; a 172 is smaller. The page says the model is a stage and keeps the 172's station ruler hidden.
 6. **The vault on saz's computer was not read** (standing rule); the repo copy was.
-7. **Reading figures by eye.** Where a value comes from reading an FAA chart (not a table), the expected answer uses a
+7. **The plotter on a picture.** Figure 78 is a scan with its own small distortions. A plotter on the picture reads
+   the course about 0.4° less and the distance about 1% longer than the engine's numbers from the airports'
+   coordinates. Grading uses the engine's numbers with the brief's tolerances (±2°, ±1 NM), which a careful reading on
+   the picture meets. The protractor is a full circle numbered so the meridian's north end reads the course directly;
+   a real plotter uses a half circle with two rows of numbers (the lesson says so).
+8. **Reading figures by eye.** Where a value comes from reading an FAA chart (not a table), the expected answer uses a
    tolerance wide enough for a careful reader, and the lesson says the value was read from the chart.

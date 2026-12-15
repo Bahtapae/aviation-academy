@@ -7,17 +7,21 @@ import { esc, highlightLesson } from './ui.js';
 import * as brief from './steps/brief.js';
 import * as risk from './steps/risk.js';
 import * as wb from './steps/wb.js';
+import * as routeStep from './steps/route.js';
+import * as navlog from './steps/navlog.js';
+import * as fuel from './steps/fuel.js';
 import * as later from './steps/later.js';
+import './glossary.js';
 
 export const STEPS = [
   { n: 1, id: 'brief', title: 'Mission briefing', stage: 1, mod: brief },
   { n: 2, id: 'risk', title: 'Pilot and risk check', stage: 1, mod: risk },
   { n: 3, id: 'weather', title: 'Weather', stage: 3 },
-  { n: 4, id: 'route', title: 'Route on the sectional', stage: 2 },
-  { n: 5, id: 'navlog', title: 'Navigation log and E6B', stage: 2 },
+  { n: 4, id: 'route', title: 'Route on the sectional', stage: 2, mod: routeStep },
+  { n: 5, id: 'navlog', title: 'Navigation log and E6B', stage: 2, mod: navlog },
   { n: 6, id: 'performance', title: 'Performance', stage: 3 },
   { n: 7, id: 'wb', title: 'Weight and balance', stage: 1, mod: wb },
-  { n: 8, id: 'fuel', title: 'Fuel planning', stage: 2 },
+  { n: 8, id: 'fuel', title: 'Fuel planning', stage: 2, mod: fuel },
   { n: 9, id: 'airports', title: 'Airports, NOTAMs and airspace', stage: 3 },
   { n: 10, id: 'fly', title: 'File and fly', stage: 4 },
 ];
@@ -33,9 +37,9 @@ let cur = null;   // { n, sub, api }
 const api = window.__plan = { ready: false, STEPS, NWKRAFT, store, D, get cur() { return cur; } };
 
 function route() {
-  const m = location.hash.match(/^#\/(\d+)(?:\/([\w-]+))?(?:\?l=([\w-]+))?/);
+  const m = location.hash.match(/^#\/(\d+)(?:\/([\w-]+))?(?:\?l=([\w-]+)(?:&s=([\w-]+))?)?/);
   const n = m ? Math.min(10, Math.max(1, +m[1])) : 1;
-  return { n, sub: m?.[2] || '', l: m?.[3] || '' };
+  return { n, sub: m?.[2] || '', l: m?.[3] || '', s: m?.[4] || '' };
 }
 export const go = (n, sub = '') => { location.hash = `#/${n}${sub ? '/' + sub : ''}`; };
 
@@ -64,7 +68,7 @@ function show() {
     const mod = s.mod || later;
     cur = { n: r.n, api: mod.render(view, ctx) || {} };
   }
-  if (r.l) requestAnimationFrame(() => setTimeout(() => highlightLesson(r.l), 60));
+  if (r.l) requestAnimationFrame(() => setTimeout(() => highlightLesson(r.l, r.s), 60));
   else if (api.ready) { const h = view.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 

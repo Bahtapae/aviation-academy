@@ -33,7 +33,7 @@ Rules that apply to every field:
 | `chart` | object | The sectional excerpt (below). |
 | `airports` | object | Keyed by identifier: departure, destination, alternate (below). |
 | `route` | object | Course, variation, checkpoints (below). |
-| `cruise` | object | `altitude` (ft MSL), `altimeter` (in Hg), `wind {dir, kt}` (true, knots), `tempC`, `how` (how they were found). |
+| `cruise` | object | `altitude` (ft MSL), `altimeter` (in Hg), `wind {dir, kt}` (true, knots), `tempC`, `how` (how they were found), and (stage 2) `options[]` (the altitudes Step 4 offers, thousands plus 500) and `optionsNote`. |
 | `load` | object | The planned loading (below). |
 | `fuelPlan` | object | `taxiGal`, `climbMin`, `fact`, `verify` (scenario values when the FAA source has none). |
 | `weather` | object | Frozen package: `metars[]`, `tafs[]`, `windsAloft {levels[], note}`, `airmets[]`, `sigmets[]`, `pireps[]`, each item `{station?, raw}`; `fictional: true`, `fact`, `verify`. |
@@ -53,7 +53,8 @@ start), plus:
 
 ## chart
 
-`fact` (source id), `image` and `small` (paths under `planning/`), `w`, `h` (pixels of `image`), `dateLabel` (must
+`fact` (source id), `image` and `small` (paths under `planning/`), `full` (stage 2: the full-size picture the chart
+view loads when zoomed in, same coordinates), `w`, `h` (pixels of the coordinate space), `dateLabel` (must
 contain "not current"), `scale {pxPerNM, note}` (from the chart's own scale bar), `georef {ax, ay, how}`
 (straight-line fit from longitude and latitude to picture pixels: `x = ax[0]*lon + ax[1]*lat + ax[2]`, same for `y` with `ay`; checked on the three airport symbols).
 
@@ -69,6 +70,16 @@ and optional `note`, `dateNote`, `verify`.
 `deviation` (degrees, from the scenario's compass card), `checkpoints[] {id, name, lat, lon, latText, lonText,
 chart {x, y}, desc, fromChart}`, `verify`.
 
+Stage 2 adds:
+- `plotter {pxPerNM, north, how, verify}`: the plotter's scale (from the chart's printed NM scale bar) and the tilt of
+  the printed meridians (degrees, clockwise from straight up).
+- `candidates[] {id, name, chart {x, y}, good, why, facts[], checkpoint?}`: the numbered places offered as
+  checkpoints; `good` ones carry the `checkpoint` they match. `candidatesVerify`.
+- `airspace[] {id, cls, floorAGL, ceilingMSL?, toChart {x, y}?, text, facts[]}`: the airspace along the course in
+  order; `toChart` is where each part ends on the chart (the last part runs to the destination). `airspaceVerify`.
+- `terrain {mefs[] {ft, toLat, chart}, obstacles[] {id, msl, agl?, chart}, facts[], note}`: the MEFs (each to the
+  latitude where its quadrangle ends) and the obstacles within 2 NM of the course.
+
 ## load
 
 - `seats`: `{pilot|front|rearL|rearR: {who, weight}}` (`who` is a `mission.people` id).
@@ -82,6 +93,9 @@ chart {x, y}, desc, fromChart}`, `verify`.
 - `fuel`: `flightGal`, `tripGal`, `reserveGal`, `requiredGal`, `legalReserve`.
 - `wb`: `burnGal`; `rows {empty, front, rear, baggage, fuelMain, fuelAux?: {weight, moment}}`;
   `takeoff` and `landing`: `{weight, moment, cg, fwd, aft, ok}` (`fwd` and `aft` are the CG limits at that weight).
+- Stage 2: `route {tc, distNM, legs[] {to, distNM, cumNM}, goodCheckpoints[], altitudesOk[]}`, `navlog {gs, legs[] {to,
+  timeMin, fuelGal}, climbMin, climbGal, totalNM, totalMin, flightGal}`, `fuelPlan {taxiGal, flightGal, tripGal,
+  reserveMin, reserveGal, requiredGal, onboardGal, leftGal, legal, stop}`.
 
 ## risk.questions[]
 
@@ -111,3 +125,10 @@ frequencies, pattern and sources; at least two checkpoints with coordinates; a f
 fictional; at least one gotcha NOTAM; the chart labeled "not current"; difficulty and ACS codes; `expected` equal to
 the engine's; at least six risk questions with an answer among the choices, a reason for each choice, a lesson and
 sources; Fix it tied to the trip's fuel; and each challenge out of limits at the start with par equal to the solver's.
+Stage 2 adds: checkpoints in order along the course and legs that add up to it; each candidate's "left/right/on the
+line" wording matches where the chart puts it; at least three good candidates; airspace parts that cover the course,
+the last one Class D to its ceiling; obstacles within 2 NM and every height named in the facts; MEFs that cover the
+course; altitude options that are thousands plus 500, the plan's altitude passing every check and the wrong ones
+breaking 91.159; the plotter scale within 1.5% of the airports' spacing and its angle within 1° of the engine; the
+navigation log's fuel equal to Stage 1's; the fuel what-if; every glossary term's lesson and source; every airspace
+class's requirements with a fact.

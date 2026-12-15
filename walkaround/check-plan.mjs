@@ -6,13 +6,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as C from './src/plan/calc.js';
-import { expectedFor, wbResult } from './src/plan/expect.js';
+import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan } from './src/plan/expect.js';
 import { solve, status, toLoad } from './src/plan/fixit.js';
 
 const D = '../planning/data/', J = (p) => JSON.parse(fs.readFileSync(D + p, 'utf8'));
 const res = [], verify = [];
 const ok = (c, m, d) => res.push((c ? 'ok   ' : 'FAIL ') + m + (!c && d != null ? `  (${d})` : ''));
-const SRC = J('sources.json'), LES = J('lessons.json'), TOL = J('tolerances.json'), AC = J('aircraft/akts-sample.json'), RISK = J('risk.json');
+const SRC = J('sources.json'), LES = J('lessons.json'), TOL = J('tolerances.json'), AC = J('aircraft/akts-sample.json'), RISK = J('risk.json'), GLO = J('glossary.json'), AIRSP = J('airspace.json');
 const scen = fs.readdirSync(D + 'scenarios').filter((f) => f.endsWith('.json')).map((f) => ({ f, s: J('scenarios/' + f) }));
 
 // sources
@@ -39,7 +39,7 @@ let worst = 0; for (const [w, lo, hi] of AC.tables.momentLimits) { const L = C.c
 ok(worst <= 0.5 + 1e-6, `aircraft: envelope vs Figure 33, ${AC.tables.momentLimits.length} rows, worst ${worst.toFixed(2)} (moment/100)`);
 if (AC.cruise.verify) verify.push({ where: 'planning/data/aircraft/akts-sample.json cruise', text: AC.cruise.verify });
 // scenarios
-const walk = (o, p, out) => { if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'verify' && typeof v === 'string') out.push({ where: p, text: v }); else walk(v, p + '.' + k, out); } } };
+const walk = (o, p, out) => { if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (/verify$/i.test(k) && typeof v === 'string') out.push({ where: p, text: v }); else walk(v, p + '.' + k, out); } } };
 for (const { f, s } of scen) {
   ok(s.trainingOnly === 'Training only. Not for actual flight planning or navigation.', `${f}: training-only notice`);
   ok(s.facts.every((x) => facts[x]), `${f}: its facts exist`, s.facts.filter((x) => !facts[x]).join(', '));
@@ -82,6 +82,44 @@ for (const { f, s } of scen) {
       ok(q.answer === 'b' && a9.weight === AC.envelope.maxWeight && a9.ok && a12.ok && a12.weight < AC.envelope.maxWeight && !tr.ok, `${f}: ${c.id} FAA question: drain 9 gal gives ${a9.weight} lb at CG ${a9.cg.toFixed(2)} (max gross, in limits); drain 12 gives ${a12.weight} lb; transfer stays ${tr.weight} lb`);
     }
   }
+}
+// Stage 2: glossary, airspace classes, the route on the chart, the navigation log and the fuel plan
+for (const [id, t] of Object.entries(GLO.terms)) ok(t.term && t.def && t.def.length <= 220 && lessonIds.has(t.lesson) && t.cite.length && t.cite.every((c) => docs[c.doc] && c.loc), `glossary ${id}: term, a one-line definition, a lesson and an FAA source`, t.def?.length);
+for (const [k, c] of Object.entries(AIRSP.classes)) ok(['radio', 'clearance', 'transponder', 'adsb'].every((x) => typeof c[x] === 'boolean') && c.facts.every((x) => facts[x]), `airspace class ${k}: four requirements and sources`);
+ok(AIRSP.classes.B.clearance && !AIRSP.classes.C.clearance && AIRSP.classes.C.transponder && AIRSP.classes.D.radio && !AIRSP.classes.D.transponder && !AIRSP.classes.E.radio && !AIRSP.classes.G.radio, 'airspace: B needs a clearance, C a transponder, D radio contact; E and G nothing for VFR (91.129, 91.130, 91.131, 91.215, AIM 3-2-6)');
+for (const l of LES.lessons.filter((x) => [4, 5, 8].includes(x.step))) ok(l.page, `lesson ${l.id}: names its page`);
+for (const { f, s } of scen) {
+  if (!s.route.terrain) continue;
+  const r = routeGeo(s), cpIds = s.route.checkpoints.map((c) => c.id);
+  ok(r.checkpoints.every((c) => c.along > 0 && c.along < r.distNM && Math.abs(c.cross) < 3), `${f}: checkpoints lie along the course (${r.checkpoints.map((c) => `${c.id} ${c.along.toFixed(1)} NM, ${c.cross.toFixed(1)} to the side`).join('; ')})`);
+  ok(r.legs.every((l, i) => i === 0 || l.cumNM > r.legs[i - 1].cumNM) && Math.abs(r.legs.reduce((a, l) => a + l.distNM, 0) - r.distNM) < 1e-6, `${f}: legs run in order and add up to the course (${r.distNM.toFixed(2)} NM)`);
+  // a checkpoint's description and its candidate's reason match where it is
+  const side = (t) => { const m = t.match(/(more than |about )?(\d+(?:\.\d)?) NM (left|right)/); return m ? { more: m[1] === 'more than ', nm: +m[2], dir: m[3] } : null; };
+  for (const c of r.candidates) {
+    ok(c.why && c.facts.every((x) => facts[x]) && (!c.checkpoint || cpIds.includes(c.checkpoint)) && (!!c.checkpoint === !!c.good), `${f}: checkpoint choice ${c.id} has a reason and sources; good ones are the plan's checkpoints`);
+    const sd = side(c.why);
+    if (sd) ok((sd.dir === 'right') === (c.cross > 0) && (sd.more ? Math.abs(c.cross) > sd.nm : Math.abs(Math.abs(c.cross) - sd.nm) <= 0.6), `${f}: ${c.id} "${sd.more ? 'more than ' : 'about '}${sd.nm} NM ${sd.dir}" matches the chart (${c.cross.toFixed(2)} NM)`);
+    if (/on the course line/.test(c.why)) ok(Math.abs(c.cross) < 0.5, `${f}: ${c.id} "on the course line" matches the chart (${c.cross.toFixed(2)} NM)`);
+  }
+  const lk = s.route.checkpoints.find((c) => c.id === 'lakeport'); if (lk) { const sd = side(lk.desc); ok(sd && Math.abs(Math.abs(r.checkpoints.find((c) => c.id === 'lakeport').cross) - sd.nm) <= 0.6, `${f}: Lakeport's description "${sd?.nm} NM ${sd?.dir}" matches the chart`); }
+  ok(r.candidates.filter((c) => c.good).length >= 3 && r.candidates.some((c) => !c.good), `${f}: at least three good checkpoint choices and some poor ones`);
+  ok(r.airspace.length && r.airspace.every((a, i) => AIRSP.classes[a.cls] && a.facts.every((x) => facts[x]) && a.toNM > a.fromNM && (i === 0 || Math.abs(a.fromNM - r.airspace[i - 1].toNM) < 1e-9)), `${f}: airspace segments cover the course in order (${r.airspace.map((a) => `${a.id} to ${a.toNM.toFixed(1)}`).join(', ')})`);
+  ok(Math.abs(r.airspace.at(-1).toNM - r.distNM) < 1e-9 && r.airspace.at(-1).cls === 'D' && r.airspace.at(-1).ceilingMSL === 3600, `${f}: the last segment is Sioux Gateway's Class D to 3,600 ft`);
+  ok(r.obstacles.every((o) => Math.abs(o.cross) <= 2 && o.along > 0 && o.along < r.distNM) && facts['fig78-obstacles'].text.includes('within 2 NM'), `${f}: every listed obstacle is within 2 NM of the course, as the fact says`);
+  ok(r.obstacles.every((o) => facts['fig78-obstacles'].text.includes(o.msl.toLocaleString('en-US'))) && r.mefs.every((m) => facts['fig78-mefs'].text.includes(m.ft.toLocaleString('en-US'))), `${f}: the obstacle and MEF facts name every number the side view draws`);
+  ok(r.mefs.length && r.mefs.at(-1).toNM === r.distNM && r.mefs.every((m) => m.toNM > m.fromNM), `${f}: MEF quadrangles cover the course (${r.mefs.map((m) => `${m.ft} to ${m.toNM.toFixed(1)} NM`).join(', ')})`);
+  const alts = altitudeChecks(s);
+  ok(s.cruise.options.every((a) => (a - 500) % 1000 === 0) && alts.find((a) => a.alt === s.cruise.altitude)?.ok, `${f}: altitude choices are thousands plus 500, and the plan's ${s.cruise.altitude} ft passes every check`);
+  ok(alts.filter((a) => !a.ok).every((a) => !a.rule.ok), `${f}: the altitudes marked wrong break 14 CFR 91.159 (${alts.filter((a) => !a.ok).map((a) => a.alt).join(', ')})`);
+  ok(alts.every((a) => a.rule.applies === (a.aglMax > 3000)) && alts.every((a) => a.aglMin > 3000 || a.aglMax <= 3000), `${f}: at every offered altitude 91.159 applies over the whole route or nowhere (no altitude depends on unknown ground)`);
+  const pl = s.route.plotter, a = s.airports[s.route.from], b = s.airports[s.route.to], pxNM = Math.hypot(a.chart.x - b.chart.x, a.chart.y - b.chart.y) / r.distNM;
+  ok(pl && Math.abs(pxNM / pl.pxPerNM - 1) < 0.015, `${f}: plotter scale ${pl?.pxPerNM} px/NM vs the airports' spacing ${pxNM.toFixed(2)} px/NM (within 1.5%)`);
+  const ang = C.screenAngle(a.chart, b.chart) - pl.north;
+  ok(Math.abs(C.angDiff(ang, r.tc)) <= 1, `${f}: a plotter on the picture reads ${ang.toFixed(1)}° against the engine's ${r.tc.toFixed(1)}° (within 1°)`);
+  const L = navLegs(s, AC), F0 = fuelPlan(s, AC);
+  ok(Math.abs(L.flightGal - s.expected.fuel.flightGal) < 0.05 && Math.abs(F0.requiredGal - s.expected.fuel.requiredGal) < 0.05, `${f}: the navigation log's legs add up to Stage 1's fuel (${L.flightGal.toFixed(2)} gal flight, ${F0.requiredGal.toFixed(2)} required)`);
+  const F1 = fuelPlan(s, AC, { onboardGal: s.expected.fuelPlan.requiredGal, extraHeadwind: 10 });
+  ok(F0.legal && !F0.stop && !F1.legal, `${f}: fuel what-if: full tanks are legal; with only the required fuel, 10 knots more headwind eats into the reserve (${F1.leftMin.toFixed(1)} min left)`);
 }
 // code VERIFY notes
 const srcDir = 'src/plan';

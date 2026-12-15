@@ -196,3 +196,40 @@ export function cruisePerf(rows, pa, isaDev = 0) {
   const byT = (c0) => { const lo = dev < 0 ? col(c0) : col(c0 + 1), hi = dev < 0 ? col(c0 + 1) : col(c0 + 2), t = dev < 0 ? (dev + 20) / 20 : dev / 20; return lo + (hi - lo) * t; };
   return { tas: byT(1), gph: byT(4), edge: clampP !== pa || dev !== isaDev };
 }
+
+// ---------------------------------------------------------------- the chart picture (Stage 2)
+/** a chart's straight-line fit from longitude/latitude to picture pixels: x = ax0 lon + ax1 lat + ax2 (same for y) */
+export const toChart = (g, lat, lon) => ({ x: g.ax[0] * lon + g.ax[1] * lat + g.ax[2], y: g.ay[0] * lon + g.ay[1] * lat + g.ay[2] });
+/** the same fit backwards: picture pixels to latitude and longitude */
+export function fromChart(g, x, y) {
+  const [a, b, c] = g.ax, [d, e, f] = g.ay, det = a * e - b * d, X = x - c, Y = y - f;
+  return { lon: (e * X - b * Y) / det, lat: (-d * X + a * Y) / det };
+}
+/**
+ * where a point sits relative to the great circle from a to b: distance along it from a and to the side of it
+ * (NM; cross > 0 is right of the course). Used for checkpoints abeam the line and for airspace and obstacles.
+ */
+export function alongCross(a, b, p) {
+  const ab = courseDistance(a, b), ap = courseDistance(a, p), d = (ap.nm / 60) * D2R;
+  const xt = Math.asin(Math.sin(d) * Math.sin((ap.tc - ab.tc) * D2R));
+  const at = Math.acos(Math.max(-1, Math.min(1, Math.cos(d) / Math.cos(xt))));
+  const sign = Math.cos((ap.tc - ab.tc) * D2R) < 0 ? -1 : 1;   // a point behind the start has a negative distance
+  return { along: (sign * at / D2R) * 60, cross: (xt / D2R) * 60 };
+}
+/** a picture's angle (degrees clockwise from straight up) of the line from p to q */
+export const screenAngle = (p, q) => norm360(Math.atan2(q.x - p.x, -(q.y - p.y)) / D2R);
+
+// ---------------------------------------------------------------- cruising altitude (Stage 2)
+/**
+ * Checks of a VFR cruising altitude over a route: 14 CFR 91.159 (applies wherever the airplane is more than 3,000 ft
+ * above the surface, so it is judged over the lowest marked ground), clearance over the highest MEF and the highest
+ * obstacle, and whether the altitude is inside a Class D ceiling at the destination.
+ * { mc, altMSL, groundMin, groundMax, mefMax, obstacleMax, classDCeiling }
+ */
+export function cruiseChecks({ mc, altMSL, groundMin, groundMax, mefMax, obstacleMax, classDCeiling }) {
+  const aglMax = altMSL - groundMin, aglMin = altMSL - groundMax;
+  const rule = vfrCruise({ mc, altMSL, agl: aglMax });
+  const aboveMef = altMSL - mefMax, aboveObs = altMSL - obstacleMax;
+  const inD = classDCeiling != null && altMSL < classDCeiling;
+  return { rule, aglMin, aglMax, aboveMef, aboveObs, inClassD: inD, ok: rule.ok && aboveMef > 0 };
+}

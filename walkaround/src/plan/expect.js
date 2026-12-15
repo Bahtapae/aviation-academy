@@ -50,5 +50,69 @@ export function expectedFor(sc, ac) {
       takeoff: { weight: r1(w.takeoff.weight), moment: r0(w.takeoff.moment), cg: Math.round(w.takeoff.cg * 100) / 100, fwd: Math.round(w.takeoff.fwd * 100) / 100, aft: Math.round(w.takeoff.aft * 100) / 100, ok: w.takeoff.ok },
       landing: { weight: r1(w.landing.weight), moment: r0(w.landing.moment), cg: Math.round(w.landing.cg * 100) / 100, fwd: Math.round(w.landing.fwd * 100) / 100, aft: Math.round(w.landing.aft * 100) / 100, ok: w.landing.ok },
     },
+    ...(sc.route.terrain ? expectedStage2(sc, ac) : {}),
+  };
+}
+
+// ---------------------------------------------------------------- Stage 2: the route, the navigation log, fuel
+/**
+ * The route on the chart, all from the scenario's own positions: each checkpoint's distance along the course and to
+ * its side, the legs between them, where each airspace begins and ends, the obstacles and MEF quadrangles along the
+ * course and the ground heights the chart gives.
+ */
+export function routeGeo(sc) {
+  const ap = sc.airports, A = ap[sc.route.from], B = ap[sc.route.to], g = sc.chart.georef, cd = C.courseDistance(A, B);
+  const at = (p) => C.alongCross(A, B, p.lat != null ? p : C.fromChart(g, p.x, p.y));
+  const cps = sc.route.checkpoints.map((c) => ({ ...c, ...at(c) }));
+  const pts = [{ id: A.id, name: A.name, along: 0, cross: 0 }, ...cps.map((c) => ({ id: c.id, name: c.name, along: c.along, cross: c.cross })), { id: B.id, name: B.name, along: cd.nm, cross: 0 }];
+  const legs = pts.slice(1).map((p, i) => ({ from: pts[i].id, to: p.id, fromName: pts[i].name, toName: p.name, distNM: p.along - pts[i].along, cumNM: p.along, cross: p.cross }));
+  let prev = 0;
+  const airspace = (sc.route.airspace || []).map((s) => { const to = s.toChart ? at(s.toChart).along : cd.nm, r = { ...s, fromNM: prev, toNM: Math.min(cd.nm, to) }; prev = r.toNM; return r; });
+  const T = sc.route.terrain || { mefs: [], obstacles: [] };
+  const obstacles = T.obstacles.map((o) => ({ ...o, ...at(o.chart), base: o.agl != null ? o.msl - o.agl : null }));
+  // where the course crosses each quadrangle's top latitude (a straight-line interpolation between the airports)
+  const latAt = (lat) => ((lat - A.lat) / (B.lat - A.lat)) * cd.nm;
+  let m0 = 0;
+  const mefs = T.mefs.map((m) => { const to = Math.min(cd.nm, Math.max(0, latAt(m.toLat))), r = { ...m, fromNM: m0, toNM: to }; m0 = to; return r; });
+  const ground = [{ along: 0, ft: A.elev, what: `${A.name} elevation` }, ...obstacles.filter((o) => o.base != null).map((o) => ({ along: o.along, ft: o.base, what: `under the ${o.msl.toLocaleString('en-US')} ft obstacle (${o.msl.toLocaleString('en-US')} minus ${o.agl})` })), { along: cd.nm, ft: B.elev, what: `${B.name} elevation` }].sort((a, b) => a.along - b.along);
+  const candidates = (sc.route.candidates || []).map((c) => ({ ...c, ...at(c.chart) }));
+  return { tc: cd.tc, distNM: cd.nm, checkpoints: cps, legs, airspace, obstacles, mefs, ground, candidates };
+}
+
+/** the altitudes the cruise picker offers, each checked (14 CFR 91.159, MEF, obstacles, the Class D ceiling) */
+export function altitudeChecks(sc, mcIn) {
+  const r = routeGeo(sc), mc = mcIn != null ? mcIn : C.toMagnetic(r.tc, sc.route.variation);
+  const gMin = Math.min(...r.ground.map((x) => x.ft)), gMax = Math.max(...r.ground.map((x) => x.ft));
+  const mefMax = Math.max(...r.mefs.map((m) => m.ft)), obsMax = Math.max(...r.obstacles.map((o) => o.msl));
+  const d = r.airspace.find((s) => s.cls === 'D');
+  return sc.cruise.options.map((alt) => ({ alt, ...C.cruiseChecks({ mc, altMSL: alt, groundMin: gMin, groundMax: gMax, mefMax, obstacleMax: obsMax, classDCeiling: d?.ceilingMSL }) }));
+}
+
+/** the navigation log: one row per leg, at the plan's cruise numbers, plus the climb allowance */
+export function navLegs(sc, ac, { extraHeadwind = 0 } = {}) {
+  const n = navResult(sc, ac), r = routeGeo(sc), gs = n.gs - extraHeadwind;
+  const rows = r.legs.map((l) => { const min = C.minutes(l.distNM, gs); return { ...l, gs, timeMin: min, fuelGal: (min / 60) * n.gph }; });
+  const climbMin = sc.fuelPlan.climbMin, climbGal = (climbMin / 60) * n.gph;
+  const cruiseMin = rows.reduce((s, x) => s + x.timeMin, 0), cruiseGal = rows.reduce((s, x) => s + x.fuelGal, 0);
+  return { n, rows, climbMin, climbGal, gs, totalNM: r.distNM, totalMin: cruiseMin + climbMin, flightGal: cruiseGal + climbGal };
+}
+
+/** the fuel plan: taxi, climb, legs, reserve against the fuel on board. onboardGal defaults to the planned loading */
+export function fuelPlan(sc, ac, { extraHeadwind = 0, onboardGal, personalReserveMin } = {}) {
+  const L = navLegs(sc, ac, { extraHeadwind }), gph = L.n.gph, taxi = sc.fuelPlan.taxiGal;
+  const onboard = onboardGal != null ? onboardGal : sc.load.fuel.mainGal + sc.load.fuel.auxGal;
+  const chk = C.fuelCheck({ tripGal: L.flightGal, gph, night: sc.mission.night, usableGal: onboard - taxi, personalReserveMin });
+  const tripGal = taxi + L.flightGal, requiredGal = tripGal + chk.reserveGal, leftGal = onboard - tripGal;
+  return { L, gph, taxi, onboard, tripGal, reserveGal: chk.reserveGal, reserveMin: C.reserveMinutes(sc.mission.night), requiredGal, leftGal, leftMin: (leftGal / gph) * 60, legal: chk.legal, personal: chk.personal, personalGal: chk.personalGal, stop: !chk.legal };
+}
+
+/** Stage 2's expected answers, rounded the way the scenario file stores them */
+export function expectedStage2(sc, ac) {
+  const r = routeGeo(sc), L = navLegs(sc, ac), f = fuelPlan(sc, ac), r1 = (x) => Math.round(x * 10) / 10;
+  const alts = altitudeChecks(sc);
+  return {
+    route: { tc: r1(r.tc), distNM: r1(r.distNM), legs: r.legs.map((l) => ({ to: l.to, distNM: r1(l.distNM), cumNM: r1(l.cumNM) })), goodCheckpoints: r.candidates.filter((c) => c.good).map((c) => c.id), altitudesOk: alts.filter((a) => a.ok).map((a) => a.alt) },
+    navlog: { gs: Math.round(L.gs), legs: L.rows.map((x) => ({ to: x.to, timeMin: r1(x.timeMin), fuelGal: r1(x.fuelGal) })), climbMin: L.climbMin, climbGal: r1(L.climbGal), totalNM: r1(L.totalNM), totalMin: r1(L.totalMin), flightGal: r1(L.flightGal) },
+    fuelPlan: { taxiGal: f.taxi, flightGal: r1(L.flightGal), tripGal: r1(f.tripGal), reserveMin: f.reserveMin, reserveGal: r1(f.reserveGal), requiredGal: r1(f.requiredGal), onboardGal: f.onboard, leftGal: r1(f.leftGal), legal: f.legal, stop: f.stop },
   };
 }

@@ -14,5 +14,11 @@
   "wind": { "tol": 1, "unit": "kt", "why": "added: headwind and crosswind components" },
   "altitudePressure": { "tol": 20, "unit": "ft", "why": "added: pressure altitude. The PHAK's table and the formula differ by up to 15 ft." },
   "altitudeDensity": { "tol": 200, "unit": "ft", "why": "added: density altitude. The formula is an approximation of the PHAK chart (about 100 ft apart in its example)." },
-  "temperature": { "tol": 1, "unit": "°C", "why": "added" }
+  "temperature": { "tol": 1, "unit": "°C", "why": "added" },
+  "perfDistance": { "tol": 75, "unit": "ft", "why": "added: a distance read off a performance graph (Figures 40 and 37). The FAA's own red example line on Figure 37 lands about 30 ft from its printed answer; 75 ft covers a careful reading by eye." },
+  "windDir": { "tol": 5, "unit": "°", "why": "added: a wind direction interpolated from the winds aloft forecast (forecasts are given to 10°)" },
+  "tempAloft": { "tol": 3, "unit": "°C", "why": "added: the temperature at the cruise altitude. The 3,000 ft level has no temperature, so +12 °C (the 6,000 ft value) and +15 °C (with the standard lapse rate) both pass." },
+  "minVis": { "tol": 0, "unit": "SM", "why": "added: a VFR visibility minimum from 14 CFR 91.155, exact" },
+  "minDist": { "tol": 0, "unit": "ft", "why": "added: a VFR cloud-clearance minimum from 14 CFR 91.155, exact" },
+  "freq": { "tol": 0.001, "unit": "MHz", "why": "added: a radio frequency, exact" }
 }

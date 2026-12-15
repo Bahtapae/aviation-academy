@@ -6,13 +6,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as C from './src/plan/calc.js';
-import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan } from './src/plan/expect.js';
+import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan, VFR_DEFAULT, weatherFacts, airportFacts } from './src/plan/expect.js';
+import { decodeMetar, decodeTaf, decodeFbGroup, decodePirep, decodeNotam, notamActive } from './src/plan/wxdecode.js';
 import { solve, status, toLoad } from './src/plan/fixit.js';
 
 const D = '../planning/data/', J = (p) => JSON.parse(fs.readFileSync(D + p, 'utf8'));
 const res = [], verify = [];
 const ok = (c, m, d) => res.push((c ? 'ok   ' : 'FAIL ') + m + (!c && d != null ? `  (${d})` : ''));
 const SRC = J('sources.json'), LES = J('lessons.json'), TOL = J('tolerances.json'), AC = J('aircraft/akts-sample.json'), RISK = J('risk.json'), GLO = J('glossary.json'), AIRSP = J('airspace.json');
+const VFR = J('vfrmins.json'), CS = J('supplement.json'), HINTS = J('hints.json');
 const scen = fs.readdirSync(D + 'scenarios').filter((f) => f.endsWith('.json')).map((f) => ({ f, s: J('scenarios/' + f) }));
 
 // sources
@@ -49,7 +51,8 @@ for (const { f, s } of scen) {
   ok(s.notams.some((n) => n.gotcha), `${f}: at least one gotcha NOTAM`);
   ok(/not current/i.test(s.chart.dateLabel), `${f}: chart labeled "not current"`);
   ok(s.difficulty && s.acs.length, `${f}: difficulty and ACS items`);
-  const ex = expectedFor(s, AC), st = { ...s.expected }; delete st.note;
+  const CH = J(s.performance?.charts || 'charts/perf-akts.json');
+  const ex = expectedFor(s, AC, CH), st = { ...s.expected }; delete st.note;
   const a = JSON.stringify(ex), b = JSON.stringify(st);
   ok(a === b, `${f}: stored expected answers = the engine's`, a === b ? '' : `engine ${a.slice(0, 200)} vs file ${b.slice(0, 200)}`);
   walk(s, `planning/data/scenarios/${f}`, verify);
@@ -120,6 +123,50 @@ for (const { f, s } of scen) {
   ok(Math.abs(L.flightGal - s.expected.fuel.flightGal) < 0.05 && Math.abs(F0.requiredGal - s.expected.fuel.requiredGal) < 0.05, `${f}: the navigation log's legs add up to Stage 1's fuel (${L.flightGal.toFixed(2)} gal flight, ${F0.requiredGal.toFixed(2)} required)`);
   const F1 = fuelPlan(s, AC, { onboardGal: s.expected.fuelPlan.requiredGal, extraHeadwind: 10 });
   ok(F0.legal && !F0.stop && !F1.legal, `${f}: fuel what-if: full tanks are legal; with only the required fuel, 10 knots more headwind eats into the reserve (${F1.leftMin.toFixed(1)} min left)`);
+}
+// ---------------------------------------------------------------- Stage 3: weather, performance, airports, hints
+// the 91.155 table in vfrmins.json agrees with the engine's built-in fallback
+for (const r of VFR_DEFAULT.rows) { const row = VFR.rows.find((x) => x.id === r.id); ok(row && row.vis === r.vis && row.below === r.below && row.above === r.above && (r.horizFt == null || row.horizFt === r.horizFt), `vfrmins: row ${r.id} matches the engine (${r.vis} SM, ${r.below}/${r.above}${r.horizFt ? '/' + r.horizFt : ''})`); }
+ok(VFR.surface.ceilingFt === 1000 && VFR.surface.visSM === 3, 'vfrmins: surface area 1,000 ft ceiling and 3 SM (91.155(c), (d))');
+ok(VFR.rows.every((r) => r.facts?.every((x) => facts[x]) ?? true), 'vfrmins: every row\'s sources exist');
+// the Chart Supplement decoder data
+for (const a of CS.airports) {
+  ok(facts[a.fact] && a.lines.length >= 5 && a.lines.every((l) => l.every((t) => typeof t === 'string' || (t.length === 2 && t[0] && t[1]))), `supplement: ${a.ap} has its source, ${a.lines.length} lines, every item explained`);
+}
+ok(CS.facts.every((x) => facts[x]), 'supplement: its facts exist');
+// the hint ladder: three levels for every graded step, with sources
+for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) { const h = HINTS.steps[String(n)]; ok(h && h.levels.length === 3 && h.levels.every((t) => t.length > 20) && h.facts.every((x) => facts[x]), `hints: Step ${n} has a nudge, the idea and a worked example, with sources`); }
+ok(HINTS.cost > 0, `hints: each level costs ${HINTS.cost} point`);
+for (const { f, s } of scen) {
+  const CH = J(s.performance?.charts || 'charts/perf-akts.json'), W = s.weather;
+  // every report decodes, group by group, with nothing left unexplained
+  for (const m of W.metars) { const d = decodeMetar(m.raw, { elev: s.airports[m.station.slice(1)]?.elev }); ok(d.length > 5 && d.every((g) => g.x && !/not decoded|unknown/i.test(g.x)), `${f}: METAR ${m.station} decodes every group`); }
+  for (const t of W.tafs) { const d = decodeTaf(t.raw, {}); ok(d.length > 8 && d.every((g) => g.x && !/not decoded|unknown/i.test(g.x)), `${f}: TAF ${t.station || ''} decodes every group`); }
+  ok(W.windsAloft.levels.every((l) => decodeFbGroup(l.raw, l.ft)?.x), `${f}: winds aloft groups decode`);
+  ok((W.pireps || []).every((p) => decodePirep(p.raw).every((g) => g.x)), `${f}: PIREPs decode`);
+  ok(W.gairmets.every((g) => g.snaps.length >= 2 && g.fact && facts[g.fact]), `${f}: G-AIRMET snapshots with a source`);
+  // NOTAMs: AIM 5-1-3 shape, exactly one gotcha, in effect when you arrive, closing the runway Step 6 planned
+  const NOTAM = /^![A-Z0-9]{3,4} [A-Z0-9]{3,4} (RWY|TWY|APRON|AD|OBST|NAV|COM|SVC|AIRSPACE) .+ \d{10}-(\d{10}|PERM)$/;
+  for (const n of s.notams) ok(NOTAM.test(n.raw) && n.plain && n.why && decodeNotam(n.raw).every((g) => g.x), `${f}: NOTAM ${n.id} in the AIM 5-1-3 shape, decoded, with plain words and why`);
+  const gs = s.notams.filter((n) => n.gotcha), g = gs[0], day = g?.raw.match(/(\d{6})\d{4}-/)?.[1];
+  ok(gs.length === 1, `${f}: exactly one gotcha NOTAM`);
+  ok(g && notamActive(g.raw, day + W.eta.replace('Z', '')) && g.raw.includes(s.performance.landing.runway), `${f}: the gotcha (${g?.id}) is in effect at ${W.eta} and closes runway ${s.performance.landing.runway}, the one Step 6 plans`);
+  const to = s.airports[s.route.to], nr = to.runways.find((r) => r.id.split('-').includes(s.gotcha.newRunway));
+  ok(nr && nr.length === s.gotcha.newLengthFt && Math.abs(s.gotcha.newRunwayHdg - (+s.gotcha.newRunway) * 10) <= 10, `${f}: the re-plan runway ${s.gotcha.newRunway} exists (${nr?.length} ft) and its heading ${s.gotcha.newRunwayHdg}° fits its number`);
+  const A2 = airportFacts(s, AC, CH);
+  ok(A2.gotcha.enough && A2.gotcha.margin > 0 && A2.gotcha.total > s.expected.performance.landing.total, `${f}: runway ${s.gotcha.newRunway} works (${Math.round(A2.gotcha.total)} ft needed of ${s.gotcha.newLengthFt}), with a longer landing distance than the planned runway (less headwind)`);
+  // the TFR: off the route, made up, and its distance matches the stored answer
+  for (const t of s.tfrs || []) ok(t.fictional && /made up/i.test(t.text) && t.center.x > 0 && t.center.x < s.chart.w && t.center.y > 0 && t.center.y < s.chart.h, `${f}: TFR ${t.id} is labeled made up and sits on the chart`);
+  ok(!A2.tfr.onRoute && A2.tfr.clearNM > 3, `${f}: the TFR stays clear of the route (${A2.tfr.clearNM.toFixed(1)} NM)`);
+  // the frequency card: every frequency is printed in that airport's Chart Supplement entry
+  for (const c of s.freqCard) { const a = CS.airports.find((x) => x.ap === c.ap), txt = JSON.stringify(a?.lines || ''); ok(a && txt.includes(c.mhz), `${f}: frequency card ${c.id} ${c.mhz} is in the ${c.ap} Chart Supplement entry`); }
+  // the pattern: left traffic unless the Chart Supplement says Rgt tfc; altitude 1,000 ft above the field
+  const PD = s.airports[s.route.from].patternData, csFrom = JSON.stringify(CS.airports.find((x) => x.ap === s.route.from)?.lines || '');
+  ok(PD && PD.side === (new RegExp(`Rgt tfc[^"]*${PD.runway}|${PD.runway}[^"]*Rgt tfc`, 'i').test(csFrom) ? 'right' : 'left'), `${f}: ${s.route.from} runway ${PD?.runway} is ${PD?.side} traffic, as its Chart Supplement entry says`);
+  ok(PD.tpa === s.airports[s.route.from].elev + PD.altitudeAGL && PD.downwindMag === (PD.heading + 180) % 360 && PD.entryMag === (PD.side === 'left' ? PD.downwindMag - 45 : PD.downwindMag + 45), `${f}: pattern numbers: ${PD.tpa} ft MSL, downwind ${PD.downwindMag}°, 45° entry ${PD.entryMag}°`);
+  // the go/no-go: the reports beat the legal minimums
+  const WF = weatherFacts(s, VFR);
+  ok(WF.legalOk && WF.aloft.dir === s.cruise.wind.dir && WF.aloft.kt === s.cruise.wind.kt, `${f}: the weather is legal VFR and the interpolated wind aloft (${WF.aloft.dir}°/${WF.aloft.kt} kt) is the wind the navigation log uses`);
 }
 // code VERIFY notes
 const srcDir = 'src/plan';

@@ -1,0 +1,104 @@
+{
+ "v": 1,
+ "about": "The hint ladder: three levels per graded step (a nudge, the concept, a worked example with different numbers). Each level opened costs 1 point off that step's score. The worked examples use made-up numbers, worked with the module's own formulas.",
+ "cost": 1,
+ "steps": {
+  "2": {
+   "levels": [
+    "Read each choice against the four PAVE letters: Pilot, Aircraft, enVironment, External pressures.",
+    "PAVE sorts risks by where they come from: you (P), the airplane (A), weather, terrain, airports and airspace (V), and pressure from outside the cockpit, like people waiting (E). IMSAFE is the Pilot check.",
+    "Different cases: a passenger must be at a wedding by 3 PM: External pressure (E). Gusty crosswind forecast at the destination: enVironment (V). A landing light out before a night flight: Aircraft (A). Four hours of sleep: Pilot (P), the F of IMSAFE."
+   ],
+   "facts": [
+    "pave",
+    "imsafe"
+   ]
+  },
+  "3": {
+   "levels": [
+    "Find the TAF group in force at your arrival time (1451Z). For the winds aloft, find the two forecast levels around your cruise altitude.",
+    "A ceiling is the lowest BKN, OVC or VV layer; FEW and SCT are not ceilings. Between two forecast levels, interpolate. Class E below 10,000 ft MSL: 3 SM, 500 ft below, 1,000 above, 2,000 horizontal. Go only when the weather beats both the legal minimums and your own.",
+    "Different numbers: cruise at 7,500 ft between 6,000 ft \"2615+08\" and 9,000 ft \"2725+02\". Halfway: (260° + 270°) ÷ 2 = 265°, (15 + 25) ÷ 2 = 20 knots, (+8 + +2) ÷ 2 = +5 °C. A TAF group \"FM161500 24010KT P6SM BKN035\" at a 1600Z arrival: ceiling 3,500 ft, more than 6 SM: VFR."
+   ],
+   "facts": [
+    "fb-key",
+    "fb-interpolate",
+    "ceiling-def",
+    "vfr-91-155"
+   ]
+  },
+  "4": {
+   "levels": [
+    "Measure the course at a meridian near the middle of the line, and the distance with the sectional scale in nautical miles.",
+    "True course is the angle from true north, measured at a meridian near the middle of the course. For the cruise altitude, 14 CFR 91.159 uses the MAGNETIC course: 0° to 179° odd thousands plus 500 ft, 180° to 359° even thousands plus 500 ft, when more than 3,000 ft above the surface.",
+    "Different numbers: a line that measures 128° true with 4°E variation is 124° magnetic, so 3,500, 5,500 or 7,500 ft (odd plus 500) if they clear the terrain by more than 3,000 ft. A 25 NM leg at 100 knots groundspeed takes 15 minutes."
+   ],
+   "facts": [
+    "course-line",
+    "vfr-cruise-rule",
+    "east-least"
+   ]
+  },
+  "5": {
+   "levels": [
+    "Work the log left to right: TC, wind correction, TH, variation, MH, deviation, CH; then groundspeed, time and fuel.",
+    "TC ± WCA = TH ± V = MH ± D = CH. Correct into the wind: a wind from the left means a left (−) correction. East variation is least: subtract it. Time = distance ÷ groundspeed; fuel = time × burn rate.",
+    "The PHAK's own example: TC 031°, wind 360° at 10 knots, WCA 3° left, TH 028°; variation 7°E, MH 021°; deviation +2°, CH 023°."
+   ],
+   "facts": [
+    "heading-formula",
+    "phak-chain-example",
+    "east-least",
+    "time-speed-distance"
+   ]
+  },
+  "6": {
+   "levels": [
+    "Pressure altitude first: the field elevation corrected for the altimeter setting. Then follow the chart one section at a time.",
+    "Pressure altitude ≈ elevation + (29.92 − altimeter) × 1,000 ft. Headwind component = wind × cosine of the angle to the runway; crosswind = wind × sine. On the takeoff and landing graphs, follow the guide lines in the weight, wind and obstacle sections; never go straight across.",
+    "Different numbers: elevation 2,000 ft, altimeter 29.82: 2,000 + (29.92 − 29.82) × 1,000 = 2,100 ft. Runway 01 (010° magnetic), wind 040° magnetic at 20 knots: a 30° angle, headwind 20 × 0.87 = 17 knots, crosswind 20 × 0.5 = 10 knots."
+   ],
+   "facts": [
+    "pa-formula",
+    "xwind-components",
+    "akts-perf-graphs"
+   ]
+  },
+  "7": {
+   "levels": [
+    "Multiply each weight by its arm. Then add up the weights and the moments.",
+    "Moment = weight × arm. CG = total moment ÷ total weight, and it must sit inside the envelope at that weight. For landing, take the burned fuel out: 6 lb per gallon at the fuel's arm.",
+    "Different numbers: 1,500 lb at 38 in = 57,000 lb-in; 340 lb at 37 in = 12,580; 120 lb at 73 in = 8,760. Total 1,960 lb and 78,340 lb-in: CG = 78,340 ÷ 1,960 = 39.97 in."
+   ],
+   "facts": [
+    "wb-compute",
+    "wb-terms",
+    "lb-per-gal"
+   ]
+  },
+  "8": {
+   "levels": [
+    "Add taxi, climb and cruise fuel, then the reserve at the cruise burn rate.",
+    "14 CFR 91.151: enough fuel to reach the first landing point and then fly 30 minutes by day (45 at night) at normal cruising speed. Fuel = time × burn rate.",
+    "Different numbers: taxi 1.4 gal, climb 2.0 gal, 50 minutes of cruise at 9 gph = 7.5 gal, reserve 30 minutes × 9 gph = 4.5 gal: 15.4 gal in all."
+   ],
+   "facts": [
+    "vfr-fuel-reserve",
+    "fuel-plan-parts",
+    "time-speed-distance"
+   ]
+  },
+  "9": {
+   "levels": [
+    "Read each NOTAM's place and times against your arrival time, then ask: does it touch the runway you planned?",
+    "A closed runway means a new runway: work its wind components and the landing distance again for that runway's length. Frequencies come from the COMMUNICATIONS lines of the Chart Supplement; check the tower's hours (‡ means one hour earlier in daylight saving time).",
+    "Different numbers: \"!ABC ABC RWY 09/27 CLSD 1806161200-1806161800\" with a 1500Z arrival: closed. The other runway is 18 (180°); wind 220° at 15 knots: a 40° angle, headwind 15 × 0.77 = 11.5 knots, crosswind 15 × 0.64 = 9.6 knots."
+   ],
+   "facts": [
+    "notam-system",
+    "xwind-components",
+    "cs-comms"
+   ]
+  }
+ }
+}

@@ -2,6 +2,7 @@
 // each), a PAVE sorting game, the personal minimums builder (saved for the weather step) and eight graded scenario
 // questions. Four parts, one tab each: #/2/imsafe, #/2/pave, #/2/minimums, #/2/check.
 import { esc, fmt, lesson, fact, kindTag, mcq, feedback, tabs, factCites } from '../ui.js';
+import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 
 const ICON = {
   thermo: '<path d="M10 4.5a2 2 0 0 1 4 0v9.2a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17" r="2.1" fill="currentColor"/><path d="M12 9v7" stroke="currentColor" stroke-width="1.8"/>',
@@ -94,8 +95,9 @@ const PARTS = {
     const qs = ctx.D.scenario.risk.questions, a = ctx.store.step(2).answers || {}, n = qs.filter((q) => a[q.id] != null).length, right = qs.filter((q) => a[q.id] === q.answer).length;
     return lesson('risk-check', `<p class="intro">Eight questions about this trip. Pick an answer to see why it is right or wrong, the FAA source, and the lesson to go back to. Your first answer counts.</p>
       ${ctx.store.minimums() ? '' : '<p class="note">Save your <a href="#/2/minimums">personal minimums</a> too: this step is done when they are saved and every question is answered.</p>'}
+      ${hintLadder(2)}
       <div class="qs">${qs.map((q, i) => mcq(q, i + 1, a[q.id] ?? null)).join('')}</div>
-      <p class="score" id="q-score" aria-live="polite">${n ? `${right} of ${qs.length} right on the first try${n < qs.length ? ` (${qs.length - n} still to answer)` : ''}.` : ''}</p>`);
+      <p class="score" id="q-score" aria-live="polite">${n ? `${right} of ${qs.length} right on the first try${n < qs.length ? ` (${qs.length - n} still to answer)` : ''}.` : ''}</p><p class="small">${costSpan(2, n ? right : "", qs.length)}</p>`);
   },
 };
 function sortItem(it, got) {
@@ -176,8 +178,10 @@ const WIRE = {
       box.querySelector('.fbw').innerHTML = feedback(q, r.value);
       const n = qs.filter((x) => answers[x.id] != null).length, right = qs.filter((x) => answers[x.id] === x.answer).length;
       el.querySelector('#q-score').textContent = `${right} of ${qs.length} right on the first try${n < qs.length ? ` (${qs.length - n} still to answer)` : ''}.`;
+      const hc = el.querySelector('[data-hc="2"]'); if (hc) { hc.dataset.r = right; fillCost(el, 2, ctx.store); }
       maybeDone(ctx);
     })));
+    wireHints(el, 2, ctx);
     // answered questions stay locked
     const a = ctx.store.step(2).answers || {};
     el.querySelectorAll('.q').forEach((box) => { if (a[box.dataset.q] != null) box.querySelectorAll('input').forEach((i) => { i.disabled = true; }); });

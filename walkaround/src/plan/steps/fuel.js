@@ -6,6 +6,7 @@
 //   #/8/check  the graded check (navspec.js fuelSpec): fuel for the flight (carried forward from the student's own
 //              navigation log), the legal reserve, the fuel required, reserve met yes or no, fuel stop yes or no
 import { esc, fmt, lesson, fact, kindTag, verifyNote, results, tabs, reduced } from '../ui.js';
+import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 import { gl } from '../glossary.js';
 import { gradeChain, num } from '../grade.js';
 import { fuelPlan } from '../expect.js';
@@ -180,6 +181,7 @@ export function render(host, ctx) {
           <div data-spot="stop">${yn('stop')}</div>
         </form>
         <div class="wsact"><button type="button" class="btn" id="fc-check">Check my fuel plan</button><button type="button" class="btn ghost" id="fc-clear">Clear</button></div>
+        ${hintLadder(8)}
         <div id="fc-res" aria-live="polite">${g ? resHtml(g) : ''}</div>`);
     },
   };
@@ -191,7 +193,7 @@ export function render(host, ctx) {
   function resHtml(g) {
     const fv = (v, r) => (v === '' || v == null ? '' : r.id === 'met' || r.id === 'stop' ? (v === 'yes' ? 'Yes' : 'No') : Number.isFinite(+v) ? f1(+v) + ' gal' : String(v));
     const wrong = g.results.filter((r) => !r.ok);
-    return `<p class="score" tabindex="-1">${g.score.right} of ${g.score.total} right${g.results.some((r) => r.carried) ? ` (${g.results.filter((r) => r.carried).length} right from your own earlier numbers)` : ''}</p>${wrong.length ? results({ results: wrong }, fv) : '<p class="ok">Your fuel plan checks out. Fuel requirements, the F of NWKRAFT, is done.</p>'}`;
+    return `<p class="score" tabindex="-1">${g.score.right} of ${g.score.total} right${g.results.some((r) => r.carried) ? ` (${g.results.filter((r) => r.carried).length} right from your own earlier numbers)` : ''}${costSpan(8, g.score.right, g.score.total)}</p>${wrong.length ? results({ results: wrong }, fv) : '<p class="ok">Your fuel plan checks out. Fuel requirements, the F of NWKRAFT, is done.</p>'}`;
   }
 
   // ---------------------------------------------------------------- wiring
@@ -226,6 +228,7 @@ export function render(host, ctx) {
     },
     check: () => {
       const form = host.querySelector('#fcform');
+      wireHints(host, 8, ctx);
       const save = () => { const en = {}; form.querySelectorAll('[data-f]').forEach((x) => { if (x.tagName === 'INPUT') { if (x.value.trim() !== '') en[x.dataset.f] = x.value.trim(); } else { const c = x.querySelector('input:checked'); if (c) en[x.dataset.f] = c.value; } }); ctx.store.setStep(8, { entries: en }); };
       form.addEventListener('input', save); form.addEventListener('change', save);
       form.addEventListener('submit', (e) => e.preventDefault());

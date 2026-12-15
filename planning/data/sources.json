@@ -127,6 +127,41 @@
    "edition": "July 9, 2026",
    "by": "FAA Aeronautical Information Services",
    "url": "https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf"
+  },
+  "aim-7-1": {
+   "title": "Aeronautical Information Manual, Chapter 7, Section 1 (Meteorology)",
+   "number": "AIM 7-1",
+   "edition": "current edition, read December 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+  },
+  "aim-4-3": {
+   "title": "Aeronautical Information Manual, Chapter 4, Section 3 (Airport Operations)",
+   "number": "AIM 4-3",
+   "edition": "current edition, read December 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+  },
+  "dtpp": {
+   "title": "FAA airport diagrams (Terminal Procedures Publication): Tekamah Muni (AL-6589) and Sioux Gateway (AL-395)",
+   "number": "d-TPP",
+   "edition": "cycle 2612, effective November 26, 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/"
+  },
+  "aim-5-1": {
+   "title": "Aeronautical Information Manual, Chapter 5, Section 1 (Preflight)",
+   "number": "AIM 5-1",
+   "edition": "current edition, read December 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+  },
+  "cfr-91-137": {
+   "title": "14 CFR 91.137, Temporary flight restrictions in the vicinity of disaster/hazard areas",
+   "number": "14 CFR 91.137",
+   "edition": "eCFR, read December 2026",
+   "by": "FAA",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B/subject-group-ECFR4a3d1b8d4c4f8a4/section-91.137"
   }
  },
  "facts": {
@@ -1119,6 +1154,554 @@
     {
      "doc": "akts",
      "loc": "Figure 32 (p. 2-29), Usable fuel"
+    }
+   ]
+  },
+  "isa-standard": {
+   "kind": "guidance",
+   "text": "The standard atmosphere at sea level: 15 °C (59 °F) and 29.92 \"Hg. The standard temperature lapse rate is about 2 °C (3.5 °F) per 1,000 ft.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-2"
+    }
+   ]
+  },
+  "pa-def": {
+   "kind": "guidance",
+   "text": "Pressure altitude is the altitude shown when the altimeter is set to 29.92 \"Hg. It can also be found by applying a correction factor to the field elevation for the reported altimeter setting (a table like Figure 11-3), or with a flight computer.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-3"
+    }
+   ]
+  },
+  "pa-formula": {
+   "kind": "rule-of-thumb",
+   "text": "Pressure altitude ≈ field elevation + (29.92 − altimeter setting) × 1,000 ft: about 1,000 ft for each inch of mercury, the standard pressure lapse rate. The FAA table gives almost the same numbers (within about 15 ft here).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, pp. 11-2 to 11-3"
+    }
+   ]
+  },
+  "da-def": {
+   "kind": "guidance",
+   "text": "Density altitude is pressure altitude corrected for nonstandard temperature. Whatever the altimeter shows, the airplane performs as though it were at the density altitude. Heat, high elevation, low pressure and humidity raise it.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, pp. 11-3 to 11-4"
+    }
+   ]
+  },
+  "da-example": {
+   "kind": "guidance",
+   "text": "The PHAK example: at a pressure altitude of 5,000 ft a ground run of 790 ft on a standard day may be closer to 1,000 ft when the temperature is 20 °C above standard (density altitude above 7,000 ft).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-4"
+    }
+   ]
+  },
+  "da-rule": {
+   "kind": "rule-of-thumb",
+   "text": "Density altitude ≈ pressure altitude + 120 ft for every °C the temperature is above standard. This module also reads the FAA chart (Figure 8); the two agree within about 200 ft at these altitudes.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 8 (p. 2-8)"
+    }
+   ],
+   "verify": "VERIFY: the 120 ft per °C approximation comes from this module's brief; the FAA handbooks show the chart (PHAK Figure 11-4, testing supplement Figure 8), not this formula. A CFI should confirm that teaching it as a cross-check is acceptable."
+  },
+  "akts-fig8": {
+   "kind": "chart",
+   "text": "Figure 8, Density Altitude Chart: lines of pressure altitude against outside air temperature, read across to approximate density altitude, and a table that turns the altimeter setting into a pressure altitude conversion factor (29.92: 0; 30.0: −73 ft; 30.1: −165 ft).",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 8 (p. 2-8)"
+    }
+   ]
+  },
+  "akts-perf-graphs": {
+   "kind": "chart",
+   "text": "Figure 40 (takeoff distance) and Figure 37 (landing distance): read up from the outside air temperature to the pressure altitude, across to a reference line, along the guide lines to the weight, across to the next reference line, along the headwind or tailwind lines to the wind component, across to the last reference line (the ground roll), then along the guide lines to 50 ft (the total distance over a 50 ft obstacle). Weights 2,200 to 2,950 lb.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 40 (p. 2-37), Figure 37 (p. 2-34)"
+    }
+   ]
+  },
+  "akts-fig40-example": {
+   "kind": "chart",
+   "text": "Figure 40's own example: 15 °C, pressure altitude 5,650 ft, 2,950 lb, 9.0 knots headwind: ground roll 1,375 ft, total over a 50 ft obstacle 2,300 ft; lift-off 66 knots, 72 knots at 50 ft.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 40 (p. 2-37)"
+    }
+   ]
+  },
+  "akts-fig37-example": {
+   "kind": "chart",
+   "text": "Figure 37's own example: 25 °C, pressure altitude 3,965 ft, 2,814 lb, 9.0 knots headwind: ground roll 1,080 ft, total over a 50 ft obstacle 1,700 ft; approach speed 68 knots.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 37 (p. 2-34)"
+    }
+   ],
+   "verify": "VERIFY: following the printed curves of Figure 37 gives 1,115 ft and 1,763 ft for this example, 35 and 63 ft more than the printed answer. The FAA's own red example line leaves the temperature section about 30 ft below the 4,000 ft curve at 25 °C (measured at 1,298 ft on the distance scale); from that point the weight, wind and obstacle sections give 1,089 and 1,716 ft, within 20 ft of the printed answer. The module grades chart readings with ±75 ft."
+  },
+  "perf-adverse": {
+   "kind": "guidance",
+   "text": "Use values that reflect slightly more adverse conditions (a little warmer, a little heavier, a little less headwind): it gives a reasonable estimate and a slight margin of safety.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-20"
+    }
+   ]
+  },
+  "perf-wind-effect": {
+   "kind": "guidance",
+   "text": "A headwind of 10 percent of the takeoff airspeed cuts the takeoff distance by about 19 percent; a tailwind of 10 percent of the takeoff airspeed adds about 21 percent. Wind affects the landing distance the same way.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-15"
+    }
+   ]
+  },
+  "xwind-components": {
+   "kind": "guidance",
+   "text": "Headwind component = wind speed × cosine of the angle between the wind and the runway; crosswind component = wind speed × sine of that angle. The PHAK example: runway 17, wind 140° at 25 knots, a 30° angle: 22 knots headwind, 13 knots crosswind.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, pp. 11-25 to 11-26"
+    }
+   ]
+  },
+  "akts-fig36": {
+   "kind": "chart",
+   "text": "Figure 36, Crosswind Component Graph: example 40 knots at a 30° angle: 35 knots headwind component, 20 knots crosswind component.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 36 (p. 2-33)"
+    }
+   ]
+  },
+  "xwind-cert": {
+   "kind": "guidance",
+   "text": "Every airplane is tested in 90° crosswinds up to 0.2 VS0 (two tenths of its power-off stall speed with gear and flaps down). The maximum demonstrated crosswind component is published in the airplane's flight manual (AFM/POH).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-25"
+    }
+   ]
+  },
+  "xwind-sample-none": {
+   "kind": "scenario",
+   "text": "The FAA testing supplement gives no stall speed and no demonstrated crosswind for its sample training aircraft, so this module cannot show one. It compares the crosswind with your own personal limit from Step 2 instead; in a real airplane, check its flight manual too.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figures 32 to 40 (the sample airplane data; no demonstrated crosswind is printed)"
+    }
+   ],
+   "verify": "VERIFY: no demonstrated crosswind exists in the FAA sample data (Figures 32 to 40 checked). The brief asked for a comparison with the sample aircraft's demonstrated crosswind; this module shows the personal limit instead and says why."
+  },
+  "wind-true-metar": {
+   "kind": "guidance",
+   "text": "In a METAR or TAF the wind direction is in degrees from true north. ATIS and the ASOS and AWOS voice broadcasts give it from magnetic north, like the runway numbers.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-29 (METAR wind) and 7-1-10 (voice broadcasts)"
+    }
+   ]
+  },
+  "runway-number": {
+   "kind": "guidance",
+   "text": "The runway number is the whole number nearest one-tenth of the magnetic direction of the runway centerline, seen from the approach: runway 33 points about 330° magnetic.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 14, p. 14-8"
+    }
+   ]
+  },
+  "ad-tqe": {
+   "kind": "chart",
+   "text": "Tekamah Muni airport diagram: runway 15-33, 4,000 × 75 ft, magnetic headings 151° and 331°, taxiway A with A1 to A4, field elevation 1,027 ft.",
+   "cite": [
+    {
+     "doc": "dtpp",
+     "loc": "AL-6589, Tekamah Muni (TQE)"
+    }
+   ]
+  },
+  "ad-sux": {
+   "kind": "chart",
+   "text": "Sioux Gateway airport diagram (today): runway 13-31, 9,002 × 150 ft, and runway 18-36, 6,401 × 100 ft. The 2018 testing supplement (Figure 79) lists the second runway as 17-35, 6,600 × 150 ft; this practice flight keeps the testing supplement's numbers, which is one reason a pilot always uses current publications.",
+   "cite": [
+    {
+     "doc": "dtpp",
+     "loc": "AL-395, Sioux Gateway (SUX)"
+    },
+    {
+     "doc": "akts",
+     "loc": "Figure 79 (p. 2-76)"
+    }
+   ]
+  },
+  "scenario-perf": {
+   "kind": "scenario",
+   "text": "For this practice flight: takeoff from Tekamah runway 33 with the Tekamah METAR; landing at Sioux Gateway runway 31 planned with the TAF wind for the arrival time and the Sioux Gateway METAR temperature and altimeter; weights from Step 7. The charts are the testing supplement's; the airplane is the sample training aircraft.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figures 37 and 40"
+    }
+   ]
+  },
+  "runway-enough": {
+   "kind": "guidance",
+   "text": "A runway is long enough when the distance the chart gives (over a 50 ft obstacle, for a takeoff or a landing) fits in the runway with room to spare; the margin is runway length minus that distance. Personal minimums can add a margin of your own.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-20"
+    },
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-8"
+    }
+   ]
+  },
+  "metar-key": {
+   "kind": "guidance",
+   "text": "METAR groups in order: report type, station, day and time (UTC, \"Z\"), AUTO for an automated report with no human intervention, wind (true direction to the nearest 10°, speed in knots, G and the gust), prevailing visibility in statute miles, weather, sky cover (FEW more than 0/8 to 2/8, SCT 3/8 to 4/8, BKN 5/8 to 7/8, OVC 8/8; height in hundreds of feet; CLR in automated reports means clear below 12,000 ft), temperature/dew point in °C, altimeter (A and inches of mercury), then RMK and remarks.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-28, Key to TAF and METAR"
+    },
+    {
+     "doc": "phak",
+     "loc": "Chapter 13, pp. 13-6 to 13-7"
+    }
+   ]
+  },
+  "metar-ao2": {
+   "kind": "guidance",
+   "text": "In the remarks, AO1 marks an automated station without a precipitation discriminator and AO2 one with it (it can tell rain from snow).",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 13, p. 13-6"
+    }
+   ]
+  },
+  "taf-key": {
+   "kind": "guidance",
+   "text": "A TAF gives the issue time, the valid period (day and hour to day and hour, UTC), then the forecast wind, visibility (P6SM: more than 6 statute miles), weather and sky. FM (FroM) starts a new forecast at the day, hour and minute given. Confirm the date and time: FM100000 is 0000Z on the 10th.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-28, Key to TAF and METAR"
+    }
+   ]
+  },
+  "ceiling-def": {
+   "kind": "guidance",
+   "text": "A ceiling is the height above ground of the lowest layer reported as broken (BKN), overcast (OVC) or an obscuration (VV). FEW and SCT layers are not ceilings. Ceilings are always above ground level.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-14, Reporting of Cloud Heights"
+    },
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-28, note: ceiling defined"
+    }
+   ]
+  },
+  "vis-prevailing": {
+   "kind": "guidance",
+   "text": "Prevailing visibility is the greatest visibility equaled or exceeded throughout at least half of the horizon circle. Below 7 miles the report names what restricts it (haze, mist, smoke...).",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-15, Reporting Prevailing Visibility"
+    }
+   ]
+  },
+  "flight-categories": {
+   "kind": "guidance",
+   "text": "VFR: ceiling above 3,000 ft and visibility above 5 miles. Marginal VFR (MVFR): ceiling 1,000 to 3,000 ft and/or visibility 3 to 5 miles. IFR: ceiling 500 to below 1,000 ft and/or visibility 1 to below 3 miles. Low IFR: ceiling below 500 ft and/or visibility below 1 mile.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-7, Categorical Ceiling and Visibility Conditions"
+    }
+   ]
+  },
+  "fb-key": {
+   "kind": "guidance",
+   "text": "Winds and temperatures aloft (FB): a four-digit group is the wind (direction from true north, then speed in knots: 2714 is 270° at 14 knots); a six-digit group adds the temperature in °C. No winds are forecast within 1,500 ft of the station elevation and no temperatures within 2,500 ft of it, so the 3,000 ft column has no temperature. 9900 means light and variable.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 13, pp. 13-12 to 13-13, Figure 13-9"
+    },
+    {
+     "doc": "akts",
+     "loc": "Figure 17 (p. 2-16)"
+    }
+   ]
+  },
+  "fb-interpolate": {
+   "kind": "rule-of-thumb",
+   "text": "For a cruise altitude between two forecast levels, interpolate: 4,500 ft is halfway between 3,000 and 6,000 ft, so take the halfway direction, speed and temperature. Where a level has no temperature, use the nearest forecast one and the standard lapse rate of about 2 °C per 1,000 ft.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 11, p. 11-2 (standard lapse rate)"
+    },
+    {
+     "doc": "phak",
+     "loc": "Chapter 13, p. 13-12"
+    }
+   ],
+   "verify": "VERIFY: the PHAK and AIM describe the FB groups but do not print a worked interpolation; halfway interpolation is the common practice taught with the E6B and should be confirmed by a CFI."
+  },
+  "pirep-key": {
+   "kind": "guidance",
+   "text": "A PIREP (UA routine, UUA urgent) lists the station, /OV location, /TM time UTC, /FL altitude, /TP aircraft type, then /SK sky, /WX weather, /TA temperature °C, /WV wind (degrees MAGNETIC and knots), /TB turbulence, /IC icing, /RM remarks. Pilots give heights above MSL.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-18, TBL 7-1-18 PIREP Element Code Chart"
+    },
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-14 (PIREP heights are MSL)"
+    }
+   ]
+  },
+  "turb-light": {
+   "kind": "guidance",
+   "text": "Light turbulence: momentary slight, erratic changes in altitude or attitude; occupants may feel a slight strain against seat belts.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-21, Turbulence Reporting Criteria Table"
+    }
+   ]
+  },
+  "airmet": {
+   "kind": "guidance",
+   "text": "AIRMETs warn of weather that may affect safety at lower intensities than a SIGMET: IFR conditions, mountain obscuration, moderate turbulence, moderate icing, low-level wind shear, strong surface winds. Over the contiguous U.S. they are graphical (G-AIRMET), issued at 0245, 0845, 1445 and 2045Z and valid at discrete times up to 12 hours ahead. Between two snapshots, assume the hazard may start right after the earlier one.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-6, Inflight Aviation Weather Advisories (AIRMET)"
+    }
+   ]
+  },
+  "sigmet": {
+   "kind": "guidance",
+   "text": "SIGMETs (non-convective) are issued for severe icing, severe or extreme turbulence, dust or sandstorms below 3 miles, and volcanic ash; valid 4 hours. Convective SIGMETs cover severe thunderstorms, lines of thunderstorms and embedded thunderstorms.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-6 (SIGMET, Convective SIGMET)"
+    }
+   ]
+  },
+  "vfr-91-155": {
+   "kind": "legal",
+   "text": "14 CFR 91.155(a): the basic VFR flight visibility and distance-from-cloud minimums for each class of airspace and altitude, airplanes (helicopter rows not shown). Class B: 3 SM, clear of clouds. Classes C, D and E below 10,000 ft MSL: 3 SM, 500 ft below, 1,000 ft above, 2,000 ft horizontal. Class E at or above 10,000 ft MSL: 5 SM, 1,000 below, 1,000 above, 1 SM horizontal. Class G: see the table.",
+   "cite": [
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(a) table"
+    }
+   ]
+  },
+  "vfr-g-night-pattern": {
+   "kind": "legal",
+   "text": "91.155(b)(2): at night in Class G below 1,200 ft above the surface, an airplane in a traffic pattern within 1/2 mile of the runway may fly clear of clouds with at least 1 SM visibility.",
+   "cite": [
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(b)(2)"
+    }
+   ]
+  },
+  "scenario-gairmet": {
+   "kind": "scenario",
+   "text": "The G-AIRMET, the PIREP and the winds aloft forecast of this practice flight are made up for training, written in the FAA formats. Real FB forecasts are issued for a fixed list of stations; this practice forecast is shown as a Sioux City row without checking that list.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-6 (G-AIRMET) and 7-1-18 (PIREP), the formats followed"
+    },
+    {
+     "doc": "phak",
+     "loc": "13-12 (winds and temperatures aloft format)"
+    }
+   ]
+  },
+  "gonogo": {
+   "kind": "guidance",
+   "text": "The go/no-go decision compares the reports and forecasts for the whole flight (departure, en route, destination, arrival time) with the legal minimums and with your own personal minimums, whichever is higher. Personal minimums are set before the trip, not changed for it.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, pp. 2-8 and 2-17"
+    },
+    {
+     "doc": "cfr-91-155",
+     "loc": "91.155(c) and (d)"
+    }
+   ]
+  },
+  "cs-legend": {
+   "kind": "chart",
+   "text": "Chart Supplement legend: the elevation; B = rotating beacon (sunset to sunrise); H = hard surface, then length × width in feet and the surface (CONC concrete, ASPH asphalt, GRVD grooved, PFC porous friction course); S-, D- = weight bearing in thousands of pounds; MIRL/HIRL = medium/high intensity runway lights; REIL = runway end identifier lights; PAPI(P4L) = 4-light PAPI on the left; GA glide angle; TCH threshold crossing height; an obstruction (Tree, Pole, Road) by the runway end; Rgt tfc = right traffic; ‡ = during daylight saving time the hours are one hour earlier; ® after a facility = radar. S1 to S8 = servicing (S4: major airframe and major powerplant repairs).",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Airport/Facility Directory Legend, items 11 to 30"
+    }
+   ]
+  },
+  "cs-comms": {
+   "kind": "chart",
+   "text": "Chart Supplement COMMUNICATIONS: CTAF, UNICOM and ATIS first (CTAF/UNICOM when they share a frequency), then approach/departure and tower with their hours, then ground. T or R after a frequency: transmit or receive only.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Airport/Facility Directory Legend, item 29 (Communications)"
+    }
+   ]
+  },
+  "cs-airspace": {
+   "kind": "chart",
+   "text": "Chart Supplement AIRSPACE: CLASS D svc (times) other times CLASS E means the Class D surface area is in effect only during the tower's hours; the rest of the time the surface area is Class E.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Airport/Facility Directory Legend, item 30 (Airspace)"
+    }
+   ]
+  },
+  "pattern-alt": {
+   "kind": "guidance",
+   "text": "Propeller-driven aircraft enter the traffic pattern at 1,000 ft above ground level unless the Chart Supplement gives another pattern altitude. All turns are to the left unless right traffic is indicated (RP on the chart, Rgt tfc in the Chart Supplement).",
+   "cite": [
+    {
+     "doc": "aim-4-3",
+     "loc": "4-3-3, Traffic Patterns"
+    }
+   ]
+  },
+  "pattern-45": {
+   "kind": "guidance",
+   "text": "Enter the pattern in level flight, abeam the midpoint of the runway, at pattern altitude (the AIM figure shows a 45° entry to the downwind leg). Keep pattern altitude until abeam the approach end on the downwind leg; complete the turn to final at least 1/4 mile from the runway. A pilot may vary the size of the pattern for the airplane.",
+   "cite": [
+    {
+     "doc": "aim-4-3",
+     "loc": "4-3-3, FIG 4-3-3 and its key"
+    }
+   ]
+  },
+  "pattern-legs": {
+   "kind": "guidance",
+   "text": "Pattern legs: departure and upwind along the runway, crosswind at right angles off the takeoff end, downwind parallel to the runway opposite the landing direction, base at right angles off the approach end, final along the extended centerline.",
+   "cite": [
+    {
+     "doc": "aim-4-3",
+     "loc": "4-3-2, FIG 4-3-2 (pattern terminology)"
+    }
+   ]
+  },
+  "notam-system": {
+   "kind": "guidance",
+   "text": "NOTAMs give time-critical information: closed runways, taxiways, lights, NAVAIDs, obstacles, airspace and TFRs. 14 CFR 91.103 requires a pilot to become familiar with all available information, including NOTAMs, before a flight. NOTAM (D) text begins with ! and the location, then a keyword (RWY, TWY, APRON, AD, OBST, NAV, COM, SVC, AIRSPACE) and ends with the start and end times as YYMMDDHHMM-YYMMDDHHMM (UTC).",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-3, NOTAM System, and its keyword table"
+    }
+   ]
+  },
+  "notam-contractions": {
+   "kind": "guidance",
+   "text": "Common NOTAM contractions: CLSD closed; U/S unserviceable; ABN aerodrome beacon; AP airport; RWY runway; TWY taxiway; OBST obstacle; AGL above ground level; SFC surface.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-3, Contractions Commonly Found in NOTAMs"
+    }
+   ]
+  },
+  "tfr-91-137": {
+   "kind": "legal",
+   "text": "14 CFR 91.137: a NOTAM can create a temporary flight restriction around a disaster or hazard area; under (a)(2), to keep a safe space for disaster relief aircraft, no one may fly in it unless one of the listed exceptions applies.",
+   "cite": [
+    {
+     "doc": "cfr-91-137",
+     "loc": "91.137(a)(2) and (c)"
+    }
+   ]
+  },
+  "tfr-check": {
+   "kind": "guidance",
+   "text": "TFRs come as FDC NOTAMs; online preflight resources give graphics and plain-language versions. Check whether your route or altitude enters one, and check again before departure.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-3 (FDC NOTAMs: TFRs)"
+    },
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-9"
+    }
+   ]
+  },
+  "scenario-notams": {
+   "kind": "scenario",
+   "text": "The NOTAMs and the TFR of this practice flight are made up for training, written in the AIM format without NOTAM numbers. Real NOTAMs for a flight come from the FAA NOTAM Search or Flight Service.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-1 and 5-1-3 (where NOTAMs come from, the format followed)"
+    }
+   ]
+  },
+  "freq-card": {
+   "kind": "guidance",
+   "text": "Before the flight, write down the frequencies you will need: the weather broadcast (ATIS, ASOS or AWOS), clearance or ground, tower or CTAF, and approach or departure control.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Airport/Facility Directory Legend, items 28 and 29"
+    },
+    {
+     "doc": "aim-4-3",
+     "loc": "4-3-2 (call the tower about 15 miles out)"
     }
    ]
   }

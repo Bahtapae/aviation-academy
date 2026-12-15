@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url';
 import * as C from '../walkaround/src/plan/calc.js';
 import { gradeChain, within, num } from '../walkaround/src/plan/grade.js';
 import { wbSpec } from '../walkaround/src/plan/wbspec.js';
-import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan } from '../walkaround/src/plan/expect.js';
+import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan, paFactor, daChart, metarBasics, goNoGo, weatherFacts, airportFacts, perfCase } from '../walkaround/src/plan/expect.js';
+import { readChart, follow } from '../walkaround/src/plan/perfcharts.js';
+import * as WX from '../walkaround/src/plan/wxdecode.js';
+import { weatherSpec, airportSpec } from '../walkaround/src/plan/wxspec.js';
 import { routeSpec, navlogSpec, fuelSpec } from '../walkaround/src/plan/navspec.js';
 import { solve, status, changes, toLoad, copyL, emptyL, rulesBroken } from '../walkaround/src/plan/fixit.js';
 
@@ -132,7 +135,8 @@ ok(!cf.legal && near(cf.reserveGal, 7.5, 1e-9), '91.151 at night: 6 gal left at 
 
 // ------------------------------------------------------------------------------------------------ the practice scenario
 const SC = J('planning/data/scenarios/practice-tqe-sux.json');
-const ex = expectedFor(SC, AC), stored = { ...SC.expected }; delete stored.note;
+const CH = J('planning/data/charts/perf-akts.json'), VFR = J('planning/data/vfrmins.json');
+const ex = expectedFor(SC, AC, CH), stored = { ...SC.expected }; delete stored.note;
 ok(JSON.stringify(ex) === JSON.stringify(stored), 'practice scenario: stored expected answers = the engine’s');
 ok(SC.expected.nav.cruiseAltOk && near(SC.expected.nav.mc, 343.6, 0.1), 'practice: magnetic course 344 (3°E), 4,500 ft suits it (91.159 even + 500)');
 ok(SC.expected.wb.takeoff.ok && SC.expected.wb.landing.ok && SC.expected.wb.takeoff.weight === 2844, 'practice: 2,844 lb at takeoff, in limits at takeoff and landing');
@@ -262,6 +266,93 @@ ok(TOL.heading.tol === 2 && TOL.distance.tol === 1 && TOL.time.tol === 1 && TOL.
   ok(s14.takeoff.weight === 3004 && Math.abs(s14.takeoff.cg - 247625 / 3004) < 1e-9, 'FAA question 14 as loaded: 3,004 lb, CG 82.43 in (Figures 32 and 33)');
   const L9 = copyL(q14.start); L9.fuel.mainGal = 35; const s9 = status(AC, d14, L9);
   ok(s9.takeoff.weight === 2950 && s9.takeoff.ok && near(s9.takeoff.cg, 82.57, 0.005) && near(s9.takeoff.fwd, 82.1, 1e-9) && near(s9.takeoff.aft, 84.7, 1e-9), 'drain 9 gal: 2,950 lb, CG 82.57 in, limits 82.1 to 84.7 in');
+}
+
+// ------------------------------------------------------------------------------------------------ build stage 3: performance charts
+// the testing supplement's own worked examples, read through the digitized curves
+{
+  const m40 = CH.fig40.m || CH.fig40, m37 = CH.fig37.m || CH.fig37, e40 = m40.example, e37 = m37.example;
+  const r40 = readChart(m40, e40);
+  ok(r40.ok && near(r40.groundRoll, 1375, 25) && near(r40.total, 2300, 25), `AKTS Figure 40 example (15 °C, 5,650 ft, 2,950 lb, 9 kt head): ground roll 1,375, total 2,300 within 25 ft`, `${r40.groundRoll?.toFixed(0)} / ${r40.total?.toFixed(0)}`);
+  const r37 = readChart(m37, e37);
+  ok(r37.ok && near(r37.groundRoll, 1080, 75) && near(r37.total, 1700, 75), `AKTS Figure 37 example (25 °C, 3,965 ft, 2,814 lb, 9 kt head): within the ±75 ft grading tolerance of 1,080 / 1,700`, `${r37.groundRoll?.toFixed(0)} / ${r37.total?.toFixed(0)}`);
+  const w2 = follow(m37.weight, m37.maxW, e37.weight, 1298), w3 = follow(m37.head, 0, e37.wind, w2.d), w4 = follow(m37.obst, 0, m37.obstacle, w3.d);
+  ok(near(w3.d, 1080, 20) && near(w4.d, 1700, 20), 'AKTS Figure 37: from the point where the FAA\'s own example line leaves the temperature section (1,298 ft, measured), the curves give 1,080 / 1,700 within 20 ft', `${w3.d.toFixed(0)} / ${w4.d.toFixed(0)}`);
+  const tail = readChart(m40, { ...e40, wind: -e40.wind });
+  ok(tail.ok && tail.total > r40.total + 300, 'Figure 40: the same 9 knots as a tailwind makes the distance much longer, not shorter', `${tail.total?.toFixed(0)}`);
+  const f8 = CH.fig8, pa = 5883 + paFactor(f8.table, 30.10), daC = daChart(f8, C.fToC(70), pa);
+  ok(near(daC, 7700, 200), 'PHAK 11-4 sample problem 1 (5,883 ft, 30.10, 70 °F) on Figure 8: about 7,700 ft density altitude', daC.toFixed(0));
+  const f36 = C.windComponents({ rwyHdg: 360, wd: 30, ws: 40 });
+  ok(near(f36.headwind, 35, 0.6) && near(f36.crosswind, 20, 0.6), 'AKTS Figure 36 example: 40 kt at 30° -> 35 kt headwind, 20 kt crosswind', `${f36.headwind.toFixed(1)} / ${f36.crosswind.toFixed(1)}`);
+  const P = SC.expected.performance;
+  ok(P.takeoff.enough && P.landing.enough && P.takeoff.total < P.takeoff.lengthFt && near(P.takeoff.margin, P.takeoff.lengthFt - P.takeoff.total, 1), `practice: takeoff ${P.takeoff.total} ft of runway 33's ${P.takeoff.lengthFt}; landing ${P.landing.total} ft of runway 31's ${P.landing.lengthFt}`);
+}
+// ------------------------------------------------------------------------------------------------ build stage 3: weather
+{
+  const fb = (g, ft) => WX.fbGroup(g, ft);
+  let v = fb('731960', 39000); ok(v && v.dir === 230 && v.kt === 119 && v.tempC === -60, 'PHAK 13-12: "731960" is 230° at 119 kt, -60 °C', JSON.stringify(v));
+  v = fb('7799', 30000); ok(v && v.dir === 270 && v.kt === 199, 'PHAK 13-12: "7799" is 270° at 199 kt or more', JSON.stringify(v));
+  v = fb('9900', 3000); ok(v && v.lv, 'PHAK 13-12: "9900" is light and variable', JSON.stringify(v));
+  v = fb('3116+12', 6000); ok(v && v.dir === 310 && v.kt === 16 && v.tempC === 12, '"3116+12" at 6,000 ft: 310° true, 16 kt, +12 °C', JSON.stringify(v));
+  v = fb('3010', 3000); ok(v && v.dir === 300 && v.kt === 10 && v.tempC == null, '"3010" at 3,000 ft: no temperature (none forecast within 2,500 ft of the station, PHAK 13-12)', JSON.stringify(v));
+  const ia = WX.interpolateAloft(SC.weather.windsAloft.levels, 4500);
+  ok(Math.round(ia.dir) === 305 && Math.round(ia.kt) === 13 && Math.round(ia.tempC) === 15, 'practice: 4,500 ft halfway between 3,000 and 6,000 -> 305° at 13 kt, +15 °C (6,000 ft temperature + 2 °C per 1,000 ft; rule of thumb, VERIFY in the data)', JSON.stringify(ia));
+  const i75 = WX.interpolateAloft(SC.weather.windsAloft.levels, 7500);
+  ok(Math.round(i75.dir) === 310 && Math.round(i75.kt) === 18 && Math.round(i75.tempC) === 9, 'practice: 7,500 ft halfway between 6,000 and 9,000 -> 310° at 18 kt, +9 °C', JSON.stringify(i75));
+  // AIM 7-1-7 flight categories (ceiling and visibility)
+  const cat = WX.category;
+  ok(cat(null, 10) === 'VFR' && cat(3100, 6) === 'VFR' && cat(3000, 10) === 'MVFR' && cat(5000, 5) === 'MVFR' && cat(999, 10) === 'IFR' && cat(5000, 2.5) === 'IFR' && cat(499, 10) === 'LIFR' && cat(null, 0.75) === 'LIFR', 'AIM 7-1-7: VFR above 3,000 and 5; MVFR 1,000 to 3,000 or 3 to 5; IFR 500 to below 1,000 or 1 to below 3; LIFR below 500 or below 1');
+  // METAR, TAF, PIREP, NOTAM decoding (AIM 7-1-28, 7-1-18, 5-1-3 formats)
+  const mv = WX.metarValues('METAR KSUX 161352Z 31010KT 10SM FEW050 22/11 A3003 RMK AO2'), mb = metarBasics('METAR KSUX 161352Z 31010KT 10SM FEW050 22/11 A3003 RMK AO2');
+  ok(mv.wind.dir === 310 && mv.wind.kt === 10 && mv.visSM === 10 && mv.ceilingFt == null && mb.temp === 22 && near(mb.altimeter, 30.03, 1e-9), 'METAR: 31010KT 10SM FEW050 22/11 A3003 -> 310°/10 kt, 10 SM, no ceiling (FEW), 22 °C, 30.03', JSON.stringify(mv));
+  const bkn = WX.metarValues('METAR KXYZ 161352Z 24015G25KT 3SM BR SCT008 BKN015 OVC030 18/16 A2990');
+  ok(bkn.ceilingFt === 1500 && bkn.visSM === 3 && bkn.wind.gust === 25, 'AIM 7-1-14: the ceiling is the lowest BKN or OVC layer (BKN015 -> 1,500 ft), not SCT008', JSON.stringify(bkn));
+  ok(WX.decodeMetar('METAR KSUX 161352Z 31010KT 10SM FEW050 22/11 A3003 RMK AO2', { elev: 1098 }).every((g) => g.x && g.k !== 'unknown'), 'METAR: every group of the practice METAR has an explanation');
+  const tf = WX.tafAt(SC.weather.tafs[0].raw, '2200Z');
+  ok(tf && tf.wind.dir === 310 && tf.wind.kt === 12 && tf.wind.gust === 18, 'TAF: at 2200Z the FM161800 group is in force (310° at 12 kt, gusts 18)', JSON.stringify(tf));
+  const t15 = WX.tafAt(SC.weather.tafs[0].raw, '1451Z');
+  ok(t15 && t15.wind.dir === 300 && t15.wind.kt === 8, 'TAF: at 1451Z the first forecast is in force (300° at 8 kt)', JSON.stringify(t15));
+  const pr = WX.decodePirep(SC.weather.pireps[0].raw);
+  ok(pr.some((g) => /magnetic/i.test(g.x)) && pr.some((g) => /light/i.test(g.x)), 'PIREP: /WV reads as magnetic (AIM 7-1-18) and /TB LGT as light turbulence');
+  const nt = WX.decodeNotam('!BNA BNA RWY 18/36 CLSD 1806161300-1806162200');
+  ok(nt.length === 6 && nt[2].t === 'RWY' && /closed/i.test(nt[4].x) && /16 June 2018 at 1300Z/.test(nt[5].x), 'AIM 5-1-3: "!BNA BNA RWY 18/36 CLSD start-end" decodes to file, location, keyword, runway, closed and times', nt.map((g) => g.t).join(' | '));
+  ok(WX.notamActive('!SUX SUX RWY 13/31 CLSD 1806161300-1806162200', '1806161451') === true && WX.notamActive('!SUX SUX RWY 13/31 CLSD 1806161300-1806162200', '1806162201') === false, 'NOTAM times: in effect at 1451Z, over at 2201Z');
+  // go/no-go: the legal minimums and the student's personal minimums
+  ok(goNoGo(SC, null, VFR).go, 'practice go/no-go: with no personal minimums, the legal ones decide: go');
+  ok(goNoGo(SC, { ceilingFt: 3000, visSM: 5, windKt: 15 }, VFR).go, 'practice go/no-go: personal minimums 3,000 ft, 5 SM, 15 kt: go');
+  const ng = goNoGo(SC, { ceilingFt: 3000, visSM: 10, windKt: 8 }, VFR);
+  ok(!ng.go && ng.fails.includes('vis') && ng.fails.includes('wind'), 'practice go/no-go: personal minimums 10 SM and 8 kt: no-go (the TAF says P6SM and the SUX wind is 10 kt)', JSON.stringify(ng.fails));
+  const wf = weatherFacts(SC, VFR);
+  ok(wf.cruiseMins.vis === 3 && wf.cruiseMins.below === 500 && wf.cruiseMins.above === 1000 && wf.cruiseMins.horizFt === 2000, '91.155: cruise at 4,500 ft MSL in Class E below 10,000 ft: 3 SM, 500 below, 1,000 above, 2,000 horizontal');
+  ok(!wf.airmet.onTrip && wf.airmet.onReturn, 'practice: the turbulence G-AIRMET reaches the route only for the flight home');
+  // the weather check's grading: the wind aloft with the variation applied (true vs magnetic) is caught by name
+  const ws = weatherSpec(SC, VFR, null), gW = gradeChain(ws, { adir: 302, akt: 13 }, TOL, { entries: {} });
+  ok(gW.results.find((r) => r.id === 'adir').ok, 'weather check: 302° is within the 5° tolerance of 305°');
+  const gM = gradeChain(ws, { adir: 290, akt: 13 }, TOL, { entries: {} }), rM = gM.results.find((r) => r.id === 'adir');
+  ok(!rM.ok, 'weather check: 290° is wrong', JSON.stringify(rM.cause));
+}
+// ------------------------------------------------------------------------------------------------ build stage 3: airports
+{
+  const A = airportFacts(SC, AC, CH), G = A.gotcha;
+  ok(G.runway === '35' && near(G.hw, 4.8, 0.05) && near(G.xw, 6.4, 0.05) && G.xFrom === 'left', 'practice gotcha: runway 35 with the TAF wind 300° true (297° magnetic) at 8 kt: 4.8 kt headwind, 6.4 kt crosswind from the left');
+  ok(near(G.total, 1626, 1) && near(G.margin, 6600 - G.total, 1e-6) && G.enough, `practice gotcha: about ${Math.round(G.total)} ft over 50 ft on runway 35's 6,600 ft`);
+  const sp = airportSpec(SC, AC, CH);
+  const en = { gotcha: 'sux-rwy', react: 'rwy', nhw: 4.8, nxw: 6.4, ntot: 1626, nmar: 4974, nok: 'yes', tfr: 'no', ...Object.fromEntries(SC.freqCard.map((f) => ['f-' + f.id, f.mhz])) };
+  const g1 = gradeChain(sp, en, TOL, { entries: en });
+  ok(g1.score.right === g1.score.total, `airport check: a correct sheet scores ${g1.score.total} of ${g1.score.total}`, `${g1.score.right}`);
+  const g2 = gradeChain(sp, { ...en, nhw: 7.8, 'f-sux-twr': '121.9', gotcha: 'sux-ils' }, TOL, { entries: en });
+  const why = (id) => g2.results.find((r) => r.id === id)?.cause?.id;
+  ok(why('nhw') === 'old' && why('f-sux-twr') === 'mix-sux-gnd' && why('gotcha') === 'sux-ils', 'airport check: the old runway\'s headwind, the ground frequency in the tower box and the wrong NOTAM are each caught by name', `${why('nhw')} ${why('f-sux-twr')} ${why('gotcha')}`);
+  const g3 = gradeChain(sp, { ...en, ntot: 1700, nmar: 4900 }, TOL, { entries: { ...en, ntot: 1700, nmar: 4900 } });
+  ok(g3.results.find((r) => r.id === 'nmar').ok, 'airport check: a margin worked from the student\'s own landing distance counts as right (carry-forward)');
+}
+// a broken decoder must fail the FAA examples
+{
+  const fbNo100 = (s) => { const m = String(s).match(/^(\d{2})(\d{2})/); return { dir: +m[1] * 10, kt: +m[2] }; };
+  const v = fbNo100('731960');
+  ok(!(v.dir === 230 && v.kt === 119), 'a broken FB decoder (no "subtract 50, add 100") fails the PHAK 731960 example', JSON.stringify(v));
+  const catWrong = (c, vis) => (c != null && c <= 3000) || vis <= 5 ? 'MVFR' : 'VFR';
+  ok(catWrong(800, 10) !== 'IFR', 'a broken category rule (everything below 3,000 ft is MVFR) fails AIM 7-1-7 (800 ft is IFR)');
 }
 
 // ------------------------------------------------------------------------------------------------ broken engines must fail

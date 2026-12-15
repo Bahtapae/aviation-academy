@@ -7,6 +7,7 @@
 // engine (expect.js routeGeo / altitudeChecks); the answers are graded by navspec.js routeSpec.
 import * as C from '../calc.js';
 import { esc, fmt, lesson, fact, kindTag, factCites, verifyNote, results, tabs, lessonUrl, lessonTitle, reduced } from '../ui.js';
+import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 import { gl } from '../glossary.js';
 import { gradeChain } from '../grade.js';
 import { routeGeo, altitudeChecks } from '../expect.js';
@@ -147,6 +148,7 @@ export function render(host, ctx) {
           ${G.legs.map((l) => `<label><span>${esc(A.id)} to ${esc(l.toName)}${Math.abs(l.cross) > 0.5 ? ' (abeam)' : ''}</span><input name="d_${esc(l.to)}" inputmode="decimal" value="${esc(e['d_' + l.to] ?? '')}" autocomplete="off"><i>NM</i></label>`).join('')}
           <button type="submit" class="btn">Check my measurements</button>
         </form>
+        ${hintLadder(4)}
         <div id="measres" aria-live="polite">${s.measured ? resultHtml() : ''}</div>`);
     },
     // ---------------------------------------------------------------- 2. checkpoints
@@ -198,7 +200,7 @@ export function render(host, ctx) {
   function resultHtml() {
     const g = gradeChain(routeSpec(sc), st().entries || {}, ctx.D.tolerances, {});
     const fmtv = (v, r) => (r.id === 'tc' ? (Number.isFinite(+v) && v !== '' ? `${f1(+v)}°` : String(v)) : Number.isFinite(+v) && v !== '' ? `${f1(+v)} NM` : String(v));
-    return `<p class="score">${g.score.right} of ${g.score.total} right</p>${results(g, (v, r) => fmtv(v, r)).replace(/ ±(\d+(?:\.\d+)?) ?(°|NM)\./g, (m, n, u) => ` (±${n}${u === '°' ? '' : ' '}${u}).`)}`;
+    return `<p class="score">${g.score.right} of ${g.score.total} right${costSpan(4, g.score.right, g.score.total)}</p>${results(g, (v, r) => fmtv(v, r)).replace(/ ±(\d+(?:\.\d+)?) ?(°|NM)\./g, (m, n, u) => ` (±${n}${u === '°' ? '' : ' '}${u}).`)}`;
   }
   function ownMc() {
     const e = st().entries || {}, tc = Number(String(e.tc ?? '').replace(',', '.'));
@@ -299,9 +301,10 @@ export function render(host, ctx) {
         live.textContent = 'Plotter zero mark on Tekamah, edge along the course line. Read the nautical-mile scale at each checkpoint.';
       });
       const form = panel.querySelector('#meas');
+      wireHints(panel, 4, ctx);
       form.addEventListener('submit', (e) => {
         e.preventDefault(); const fd = new FormData(form), entries = {}; for (const [k, v] of fd) entries[k] = String(v).trim();
-        ctx.store.setStep(4, { entries, measured: Date.now() }); panel.querySelector('#measres').innerHTML = resultHtml(); drawTabs(); checkDone();
+        ctx.store.setStep(4, { entries, measured: Date.now() }); panel.querySelector('#measres').innerHTML = resultHtml(); fillCost(panel, 4, ctx.store); drawTabs(); checkDone();
         panel.querySelector('#measres .score')?.setAttribute('tabindex', '-1'); panel.querySelector('#measres .score')?.focus();
       });
       aid();

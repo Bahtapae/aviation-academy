@@ -5,6 +5,7 @@
 //   #/7/fix    four out-of-limits loadings to fix with the fewest changes
 // Every number is the FAA sample airplane's (testing supplement Figures 32 and 33). The 3D Cessna 172 is only a stage.
 import { esc, fmt, lesson, lessonHead, fact, kindTag, mcq, feedback, results, tabs, factCites, reduced } from '../ui.js';
+import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 import { envelopeSVG, playBurn, beamSVG, loadTable, verdict } from '../wbviz.js';
 import { wbResult } from '../expect.js';
 import { wbSpec } from '../wbspec.js';
@@ -166,7 +167,8 @@ function work(el, ctx) {
         <tr class="cgrow"><th scope="row">CG at landing <small>landing moment ÷ landing weight, in</small></th><td></td>${cell('cg_land')}<td></td></tr></tbody></table>
       ${yn('ok_landing')}
     </div>
-    <div class="wsact"><button type="button" class="btn" id="ws-check">Check my worksheet</button><button type="button" class="btn ghost" id="ws-clear">Clear</button><span class="score" id="ws-score" aria-live="polite"></span></div>
+    <div class="wsact"><button type="button" class="btn" id="ws-check">Check my worksheet</button><button type="button" class="btn ghost" id="ws-clear">Clear</button><span class="score" id="ws-score" aria-live="polite"></span>${costSpan(7)}</div>
+    ${hintLadder(7)}
     <div id="ws-res"></div>`);
   const save = () => { const entries = {}; el.querySelectorAll('[data-f]').forEach((x) => { if (x.tagName === 'INPUT') { if (x.value.trim() !== '') entries[x.dataset.f] = x.value.trim(); } else { const c = x.querySelector('input:checked'); if (c) entries[x.dataset.f] = c.value; } }); ctx.store.setStep(7, { work: { ...(ctx.store.step(7).work || {}), key: keyOf(load), entries } }); return entries; };
   el.querySelectorAll('input').forEach((i) => i.addEventListener('input', save));
@@ -177,6 +179,7 @@ function work(el, ctx) {
     for (const r of g.results) { const box = el.querySelector(`[data-f="${r.id}"]`); const td = box?.tagName === 'INPUT' ? box.closest('td') : box; if (!td) continue; td.classList.toggle('ok', r.ok); td.classList.toggle('no', !r.ok); td.querySelector('.mk').textContent = r.ok ? '✓' : '✗'; }
     const blanks = g.results.filter((r) => r.blank).length;
     el.querySelector('#ws-score').textContent = `${g.score.right} of ${g.score.total} right${blanks ? `, ${blanks} blank` : ''}.`;
+    const hc = el.querySelector('[data-hc="7"]'); if (hc) { hc.dataset.r = g.score.right; hc.dataset.t = g.score.total; fillCost(el, 7, ctx.store); }
     const ent = (id) => Number(String(entries[id] ?? '').replace(/,/g, ''));
     const mineTo = { key: 'mto', weight: ent('w_total'), cg: ent('cg'), ok: entries.ok_takeoff === 'yes', label: 'Yours', hollow: true };
     const to = { weight: truthV.w_total, cg: truthV.cg }, ld = { weight: truthV.w_land, cg: truthV.cg_land };
@@ -186,6 +189,7 @@ function work(el, ctx) {
     if (!blanks && !ctx.store.step(7).done) ctx.done({ score: g.score });
     else ctx.redrawRail();
   };
+  wireHints(el, 7, ctx);
   el.querySelector('#ws-check').addEventListener('click', () => { check(); el.querySelector('#ws-res .res')?.focus({ preventScroll: false }); });
   el.querySelector('#ws-clear').addEventListener('click', () => { el.querySelectorAll('input[data-f]').forEach((i) => { i.value = ''; }); el.querySelectorAll('input[type=radio]').forEach((i) => { i.checked = false; }); el.querySelectorAll('.ok,.no').forEach((x) => x.classList.remove('ok', 'no')); el.querySelectorAll('.mk').forEach((m) => { m.textContent = ''; }); el.querySelector('#ws-res').innerHTML = ''; el.querySelector('#ws-score').textContent = ''; save(); });
   if (saved.checked) check(false);

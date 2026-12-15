@@ -7,6 +7,7 @@
 //              (navspec.js navlogSpec); the optional E6B (a copy of Section 9's) opens beside it
 import * as C from '../calc.js';
 import { esc, fmt, lesson, fact, kindTag, verifyNote, results, tabs, lessonUrl, reduced } from '../ui.js';
+import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 import { gl } from '../glossary.js';
 import { gradeChain, num } from '../grade.js';
 import { navLegs } from '../expect.js';
@@ -105,13 +106,18 @@ export function render(host, ctx) {
   }
   const spec = navlogSpec(sc, ac), labelOf = (id) => spec.fields.find((x) => x.id === id)?.label || id;
   const fmtExp = (r) => (Number.isFinite(r.expected) ? (Math.abs(r.expected) < 100 ? f1(r.expected) : f0(r.expected)) : String(r.expected));
+  // the wind column: the forecast wind at the cruise altitude, which the student works out in Step 3
+  function windCell() {
+    const a = ctx.store.step(3).aloft, w = `${C.hdg3(cr.wind.dir)}/${cr.wind.kt}`;
+    return a ? `${w} <small class="from3" title="Your Step 3 answer was ${C.hdg3(a.dir)}° at ${a.kt} kt, within the tolerance of this wind">✓ Step 3</small>` : `${w} <small><a href="#/3/aloft">from Step 3</a></small>`;
+  }
   function logTable(g) {
     const giv = (t, cls = '') => `<td class="giv ${cls}">${t}</td>`, ditto = '<td class="dit" aria-label="same as above">〃</td>';
     const head = `<thead><tr><th scope="col" class="cp">Check point</th><th scope="col" data-spot="col-tc">Course<br><small>TC</small></th><th scope="col">Alt</th><th scope="col">Wind<br><small>dir/kt</small></th><th scope="col">TAS</th><th scope="col">WCA<br><small>±</small></th><th scope="col">TH</th><th scope="col">Var<br><small>±</small></th><th scope="col">MH</th><th scope="col">Dev<br><small>±</small></th><th scope="col">CH</th><th scope="col" data-spot="leg-dist">Dist<br><small>NM</small></th><th scope="col">GS<br><small>kt</small></th><th scope="col" data-spot="leg-time">Time<br><small>min</small></th><th scope="col" data-spot="leg-fuel">Fuel<br><small>gal</small></th></tr></thead>`;
     let rows = `<tr class="dep"><th scope="row" class="cp">${esc(sc.airports[sc.route.from].name)} <small>departure</small></th>${'<td></td>'.repeat(14)}</tr>`;
     rows += `<tr class="climb" data-spot="climb"><th scope="row" class="cp">Climb allowance <small>scenario: 5 min</small></th>${'<td></td>'.repeat(11)}<td></td>${giv(L.climbMin)}${cell('cf', g)}</tr>`;
     legs.forEach((l, i) => {
-      rows += `<tr><th scope="row" class="cp">${esc(l.toName)}${Math.abs(l.cross) > 0.5 ? ' <small>abeam</small>' : ''}</th>${i === 0 ? cell('tc', g) + giv(f0(cr.altitude)) + giv(`${C.hdg3(cr.wind.dir)}/${cr.wind.kt}`) + giv(f0(n.tas)) + cell('wca', g) + cell('th', g) + giv('−3 <small>(3°E)</small>') + cell('mh', g) + giv('0') + cell('ch', g) : ditto.repeat(10)}${cell('d_' + l.to, g)}${i === 0 ? cell('gs', g) : ditto}${cell('t_' + l.to, g)}${cell('f_' + l.to, g)}</tr>`;
+      rows += `<tr><th scope="row" class="cp">${esc(l.toName)}${Math.abs(l.cross) > 0.5 ? ' <small>abeam</small>' : ''}</th>${i === 0 ? cell('tc', g) + giv(f0(cr.altitude)) + giv(windCell()) + giv(f0(n.tas)) + cell('wca', g) + cell('th', g) + giv('−3 <small>(3°E)</small>') + cell('mh', g) + giv('0') + cell('ch', g) : ditto.repeat(10)}${cell('d_' + l.to, g)}${i === 0 ? cell('gs', g) : ditto}${cell('t_' + l.to, g)}${cell('f_' + l.to, g)}</tr>`;
     });
     rows += `<tr class="tot" data-spot="totals"><th scope="row" class="cp">Totals</th>${'<td></td>'.repeat(10)}${cell('totNM', g)}<td></td>${cell('totMin', g)}${cell('totGal', g)}</tr>`;
     return `<div class="nlwrap" tabindex="0" role="region" aria-label="Navigation log, scrolls sideways"><table class="nl"><caption>VFR navigation log · ${esc(sc.airports[sc.route.from].id)} to ${esc(sc.airports[sc.route.to].id)} · ${esc(sc.mission.date)} · <span class="tonly">Training only</span></caption>${head}<tbody>${rows}</tbody></table></div>`;
@@ -155,6 +161,7 @@ export function render(host, ctx) {
         <form id="nlform" novalidate>${logTable(g)}
           <div class="row"><button type="submit" class="btn">Check my log</button><button type="button" class="btn ghost" data-act="e6b" aria-pressed="${!!e6?.isOpen}">E6B</button><button type="button" class="linkish" data-act="clear">Clear my log</button></div></form>
         <div class="e6host" id="e6host"></div>
+        ${hintLadder(5)}
         <div id="nlres" aria-live="polite">${g ? resHtml(g) : ''}</div>`)
         + lesson('nav-e6b', `<p>${fact('flight-computer', { short: true })} <span class="cite">PHAK 16-11, 16-12</span> ${gl('e6b', 'The E6B')} button above opens one with both sides: the wind side and the calculator side. It is optional: many flight schools teach it, others use an electronic computer or the formulas.</p>
         <p class="small">${fact('tas-rule', { short: true })} <span class="cite">PHAK 8-9</span></p>`, { cls: 'e6lesson' });
@@ -165,7 +172,7 @@ export function render(host, ctx) {
     const unit = (r) => ({ course: '°', heading: '°', distance: ' NM', time: ' min', fuel: ' gal', speed: ' kt' }[spec.fields.find((x) => x.id === r.id)?.kind] || '');
     const fv = (v, r) => (v === '' || v == null ? '' : Number.isFinite(+v) ? (Math.abs(+v) < 100 ? f1(+v) : f0(+v)) + unit(r) : String(v));
     const wrong = { results: g.results.filter((r) => !r.ok) };
-    return `<p class="score">${g.score.right} of ${g.score.total} cells right${g.results.some((r) => r.carried) ? ` (${g.results.filter((r) => r.carried).length} right from your own earlier numbers)` : ''}</p>${wrong.results.length ? results(wrong, fv) : '<p class="ok">Every cell checks out.</p>'}`;
+    return `<p class="score">${g.score.right} of ${g.score.total} cells right${g.results.some((r) => r.carried) ? ` (${g.results.filter((r) => r.carried).length} right from your own earlier numbers)` : ''}${costSpan(5, g.score.right, g.score.total)}</p>${wrong.results.length ? results(wrong, fv) : '<p class="ok">Every cell checks out.</p>'}`;
   }
 
   // ---------------------------------------------------------------- wiring
@@ -197,6 +204,7 @@ export function render(host, ctx) {
     },
     log: () => {
       const form = host.querySelector('#nlform');
+      wireHints(host, 5, ctx);
       form.addEventListener('input', (e) => { if (e.target.name) { const en = { ...ent(), [e.target.name]: e.target.value.trim() }; ctx.store.setStep(5, { entries: en }); } });
       form.addEventListener('submit', (e) => {
         e.preventDefault(); const g = grade(); ctx.store.setStep(5, { graded: Date.now(), score: g.score });

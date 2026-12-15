@@ -84,8 +84,19 @@ Steps 1 to 6 and 8 to 10 never download three.js or the airplane; Step 7 imports
 - `fixit.js`: the Fix it model. A loading is `{seat:{person:'pilot'|'front'|'rearL'|'rearR'|'off'}, bag:{id:'baggage'|'off'},
   fuel:{mainGal, auxGal}}`; one change = one person moved, one bag in or out, or one tank changed. `solve()` lists every
   fix with the fewest changes (fuel in whole gallons, grouped into ranges), so each challenge's par is checked, not typed.
-  Later stages add `steps/weather.js`, `perf.js`, `airports.js`, `fly.js`, the capstones, checkride, kneeboard and
-  logbook.
+- Build stage 3: `steps/weather.js` (Module 3: METAR and TAF tap decoders with the TAF on a timeline, the cockpit view,
+  the 91.155 box, winds aloft interpolated into the navigation log, the G-AIRMET and PIREP on the route map, the graded
+  go/no-go), `steps/perf.js` (Module 6: pressure and density altitude with Figure 8, wind components, the Figure 40 and
+  37 chart reader, the graded check), `steps/airports.js` (Module 9: the Chart Supplement decoder for the three airports,
+  Tekamah's diagram inside the pattern with the 45° entry flown, the frequency card, NOTAMs on a timeline, the TFR on
+  the map, the graded check with the gotcha and the runway 35 re-plan). Shared by them: `wxdecode.js` (pure decoders:
+  METAR, TAF and its periods, FB groups and interpolation, PIREP, NOTAM, AIM 7-1-7 categories), `wxspec.js` (what Steps 3
+  and 9 grade, with causes and lesson spots), `cockpit.js` (the per-pixel cockpit picture: perspective ground and cloud
+  deck, haze by Koschmieder's relation, distance marks, landmarks drawn 4 times their size), `perfcharts.js` (the FAA
+  graphs digitized as curves; `readChart` follows them like a pencil), `perfspec.js`, `chartreader.js` (the draggable
+  reader on the FAA picture), `worksheet.js` (the shared paper worksheet), `hints.js` (the hint ladder: three levels per
+  graded step, each costs a point, saved with the step).
+  Stage 4 adds `fly.js`, the capstones, checkride, kneeboard (it prints Step 9's frequency card) and logbook.
 
 `planning/data/`
 - `sources.json`: every document, chapter or page, edition and link. Every fact in the module points at an id here.
@@ -98,6 +109,14 @@ Steps 1 to 6 and 8 to 10 never download three.js or the airplane; Step 7 imports
 - `glossary.json` (stage 2): every term card: `{term, def, lesson, cite[], aka?}`; each `lesson` must exist.
 - `airspace.json` (stage 2): what each class asks of a VFR pilot (radio contact, clearance, transponder, ADS-B Out),
   each with its 14 CFR or AIM fact.
+- `vfrmins.json` (stage 3): the 14 CFR 91.155(a) table for airplanes (rows by class and altitude, day and night) and the
+  surface-area floor; Step 3 draws and grades from it. `check-plan.mjs` checks it against the engine's fallback.
+- `supplement.json` (stage 3): the Chart Supplement entries for TQE and LRJ (current Chart Supplement North Central,
+  Oct 29 to Dec 24, 2026) and SUX (testing supplement Figure 79, 2018), each item with its plain-English meaning.
+- `hints.json` (stage 3): for Steps 2 to 9, a nudge, the idea and a worked example with different numbers, plus the
+  cost per level.
+- `charts/perf-akts.json` (stage 3): Figures 40 and 37 digitized (curves, reference lines, the FAA example) and Figure 8
+  (density altitude) with its altimeter table. Pictures in `planning/img/`.
 
 ## The sample aircraft (and why it is a composite)
 
@@ -140,8 +159,8 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
 1. **Stage 1:** this plan, shell and routing for all 10 steps, notice, sources, CFI flags, scenario format and the
    practice scenario, full calc engine and tests, grading engine, Modules 1, 2 and 7.
 2. **Stage 2 (built):** Modules 4 (route), 5 (navlog and E6B), 8 (fuel), glossary cards, mistake-to-lesson links.
-3. **Stage 3:** Modules 3 (weather, cockpit view), 6 (performance), 9 (airports, NOTAMs, airspace, the gotcha), hint
-   ladder.
+3. **Stage 3 (built):** Modules 3 (weather, cockpit view), 6 (performance), 9 (airports, NOTAMs, airspace, the
+   gotcha), hint ladder.
 4. **Stage 4:** Module 10 (file and fly, replay, diversion), four capstones, randomization, results, checkride mode,
    kneeboard, logbook, night look, motion, final QA, Section 11 on the course page.
 
@@ -167,3 +186,15 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
    a real plotter uses a half circle with two rows of numbers (the lesson says so).
 8. **Reading figures by eye.** Where a value comes from reading an FAA chart (not a table), the expected answer uses a
    tolerance wide enough for a careful reader, and the lesson says the value was read from the chart.
+9. **No demonstrated crosswind in the FAA sample data** (Figures 32 to 40 checked). The brief asked to compare the
+   crosswind with it; Step 6 compares it with the student's personal limit instead and says why (`VERIFY:` note).
+10. **Figure 37's own example** does not quite follow its printed curves (1,115 / 1,763 ft by the curves against the
+   printed 1,080 / 1,700). Grading uses ±75 ft for chart readings; the test checks the example both ways.
+11. **Made-up weather, NOTAMs and TFR.** They follow the AIM and PHAK formats and say "made up" on every page. Real FB
+   forecasts come for a fixed list of stations; the practice one is shown for Sioux City without checking that list.
+   Interpolating winds aloft halfway between levels is common practice but not printed in the PHAK or AIM (`VERIFY:`).
+12. **Two Chart Supplement editions.** TQE and LRJ come from today's Chart Supplement (the testing supplement has no
+   page for them); SUX comes from the 2018 Figure 79, because Figure 78 and the rest of the trip are 2018. Today's SUX
+   diagram shows runway 18-36 where 2018 had 17-35; the page says so.
+13. **The cockpit view is a drawing.** Haze follows Koschmieder's relation (physics, labeled as such, not an FAA rule);
+   the landmarks are drawn four times their size so they can be seen fading, and the page says so.

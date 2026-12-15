@@ -36,12 +36,16 @@ Rules that apply to every field:
 | `cruise` | object | `altitude` (ft MSL), `altimeter` (in Hg), `wind {dir, kt}` (true, knots), `tempC`, `how` (how they were found), and (stage 2) `options[]` (the altitudes Step 4 offers, thousands plus 500) and `optionsNote`. |
 | `load` | object | The planned loading (below). |
 | `fuelPlan` | object | `taxiGal`, `climbMin`, `fact`, `verify` (scenario values when the FAA source has none). |
-| `weather` | object | Frozen package: `metars[]`, `tafs[]`, `windsAloft {levels[], note}`, `airmets[]`, `sigmets[]`, `pireps[]`, each item `{station?, raw}`; `fictional: true`, `fact`, `verify`. |
-| `notams` | object[] | `{id, raw, plain, reaction, gotcha?, verify?}`. At least one has `gotcha: true`. |
-| `tfrs` | object[] | Same shape as NOTAMs; may be empty. |
-| `expected` | object | Engine answers: `nav`, `fuel`, `wb`, plus a `note`. |
+| `weather` | object | Frozen package (below): `metars[]`, `tafs[]`, `windsAloft`, `gairmets[]`, `sigmets[]`, `pireps[]`, `eta`; `fictional: true`, `fact`, `verify`. |
+| `notams` | object[] | `{id, raw, plain, affects, why, fact, gotcha?, reaction?, verify?}` (below). Exactly one has `gotcha: true`. |
+| `tfrs` | object[] | `{id, kind, fictional: true, center {x, y}, radiusNM, floor, top, times, text, fact}` (below); may be empty. |
+| `expected` | object | Engine answers: `nav`, `fuel`, `wb`, `route`, `navlog`, `fuelPlan`, `performance`, `weather`, `airports`, plus a `note`. |
 | `risk` | object | `questions[]` for Step 2 (below). |
 | `fixIt` | object | Step 7's Fix it challenges (below). |
+| `performance` | object | Stage 3, Step 6: which runway and weather each chart reading uses (below). |
+| `supplement` | string | Stage 3: file name in `planning/data/` holding the Chart Supplement entries (`supplement.json`). |
+| `freqCard` | object[] | Stage 3, Step 9: the frequency card rows `{id, ap, use, mhz}`; `mhz` is a string as printed ("127.275"). |
+| `gotcha` | object | Stage 3, Step 9: `{notam, newRunway, newRunwayHdg, newLengthFt, fact}`: the NOTAM id that closes the planned runway and the runway the student re-plans for. |
 
 ## mission
 
@@ -63,6 +67,14 @@ contain "not current"), `scale {pxPerNM, note}` (from the chart's own scale bar)
 `id`, `name`, `city`, `lat`, `lon` (decimal degrees), `latText`, `lonText`, `elev` (ft MSL), `chart {x, y}`,
 `runways[] {id, length, width, surface, lights}`, `freqs[] {use, mhz}`, `pattern`, `airspace`, `facts[]`,
 and optional `note`, `dateNote`, `verify`.
+
+Stage 3 adds, where the airport has them:
+- `diagram {fact, image, box [x0, y0, x1, y1], label, note?, runways}`: the FAA airport diagram picture under
+  `planning/`, the crop box (points on the 1x page), and for each runway either `{ends {id: [x, y]}, lengthFt,
+  widthPt}` (TQE, used to draw the pattern) or just the runway names (SUX, where the re-plan marks 13-31 closed).
+- `patternData {runway, heading, side, altitudeAGL, tpa, downwindMag, entryMag, note, fact}` (TQE): the pattern Step 9
+  draws. `heading` is the runway's magnetic heading; `downwindMag` and `entryMag` (the 45° entry) follow from it.
+- `airspaceNote`: one line on the airspace above the field.
 
 ## route
 
@@ -93,9 +105,42 @@ Stage 2 adds:
 - `fuel`: `flightGal`, `tripGal`, `reserveGal`, `requiredGal`, `legalReserve`.
 - `wb`: `burnGal`; `rows {empty, front, rear, baggage, fuelMain, fuelAux?: {weight, moment}}`;
   `takeoff` and `landing`: `{weight, moment, cg, fwd, aft, ok}` (`fwd` and `aft` are the CG limits at that weight).
+- Stage 3: `performance {takeoff, landing}`, each `{pa, isa, da, hw, xw, weight, groundRoll, total, lengthFt, margin,
+  enough}`; `weather {aloft {dir, kt, tempC}, eta, depCategory, destCategory, destCeiling, cruiseMins {row, vis,
+  below, above, horizFt}, airmetOnTrip, airmetOnReturn, legalOk}`; `airports {freqs {cardId: mhz}, gotcha,
+  newRunway, hw, xw, groundRoll, total, margin, enough, tfrOnRoute, tfrClearNM}`.
 - Stage 2: `route {tc, distNM, legs[] {to, distNM, cumNM}, goodCheckpoints[], altitudesOk[]}`, `navlog {gs, legs[] {to,
   timeMin, fuelGal}, climbMin, climbGal, totalNM, totalMin, flightGal}`, `fuelPlan {taxiGal, flightGal, tripGal,
   reserveMin, reserveGal, requiredGal, onboardGal, leftGal, legal, stop}`.
+
+## weather (Stage 3)
+
+All of it is made up for the scenario date and labeled so on screen.
+- `metars[]`, `tafs[]`: `{station, raw}`. `raw` is a full report in the AIM 7-1 format; the page decodes it with
+  `walkaround/src/plan/wxdecode.js`, and the data check decodes it too.
+- `windsAloft {header[], station, levels[] {ft, raw}, cruiseFt, note}`: an FB product row. `raw` is the FB group
+  (`3116+12`); the levels must bracket `cruiseFt` so the engine can interpolate.
+- `pireps[]`: `{raw, chart {x, y}, vor {x, y}, fact}`; `chart` is where the report sits on the sectional and `vor` the
+  navaid it is measured from.
+- `gairmets[]`: `{id, name, hazard, issued, snaps[] {valid, area}, fact}`. `area` is a polygon in chart pixels, or
+  `null` when that snapshot does not touch the chart. The page draws each snapshot.
+- `sigmets[]` and `sigmetNote` (what the empty list means), `eta` (the arrival time the weather check uses, `HHMMZ`).
+
+## performance (Stage 3)
+
+`fact`, `charts` (file under `planning/data/`, here `charts/perf-akts.json`: the digitized AKTS Figures 37 and 40),
+`takeoff {airport, runway, rwyHdg, lengthFt, metar, weight}`, `landing {airport, runway, rwyHdg, lengthFt, metar,
+windFrom, taf, weight}` and `days {cool, hot} {name, pa, oat}` (the two "same airplane, different day" readings).
+`weight` names the W&B result to use (`takeoff` or `landing`); `windFrom: "taf"` means the landing wind comes from
+the TAF at the ETA, not the METAR.
+
+## notams and tfrs (Stage 3)
+
+- A NOTAM: `raw` in the AIM 5-1-3 shape (`!LOC LOC CLASS ... YYMMDDHHMM-YYMMDDHHMM`), `plain` (plain English),
+  `affects` (does it touch this trip), `why` (the reason shown after the student sorts it). The one with
+  `gotcha: true` also carries `reaction` (what a pilot does about it) and must be active at the ETA.
+- A TFR: `kind` (the 14 CFR 91.137 paragraph it is modeled on), `fictional: true`, `center` (chart pixels),
+  `radiusNM`, `floor`, `top`, `times`, `text` (what the page prints).
 
 ## risk.questions[]
 
@@ -132,3 +177,9 @@ course; altitude options that are thousands plus 500, the plan's altitude passin
 breaking 91.159; the plotter scale within 1.5% of the airports' spacing and its angle within 1° of the engine; the
 navigation log's fuel equal to Stage 1's; the fuel what-if; every glossary term's lesson and source; every airspace
 class's requirements with a fact.
+Stage 3 adds: the VFR minimums table equal to the engine's 91.155 rows; every Chart Supplement item explained; hints
+for Steps 2 to 9; every METAR, TAF, FB row and PIREP decodes; each NOTAM in the AIM 5-1-3 shape; exactly one gotcha,
+active at the ETA and closing the planned runway; the re-plan runway exists and the airplane fits on it; the TFR
+labeled made up and clear of the course; every frequency card entry printed in the Chart Supplement entry; the
+pattern side matching the supplement ("Rgt tfc" or not) and its numbers adding up; the weather legal and the winds
+aloft at the cruise altitude equal to the plan's cruise wind.

@@ -10,19 +10,22 @@ import * as wb from './steps/wb.js';
 import * as routeStep from './steps/route.js';
 import * as navlog from './steps/navlog.js';
 import * as fuel from './steps/fuel.js';
+import * as perf from './steps/perf.js';
+import * as weather from './steps/weather.js';
+import * as airports from './steps/airports.js';
 import * as later from './steps/later.js';
 import './glossary.js';
 
 export const STEPS = [
   { n: 1, id: 'brief', title: 'Mission briefing', stage: 1, mod: brief },
   { n: 2, id: 'risk', title: 'Pilot and risk check', stage: 1, mod: risk },
-  { n: 3, id: 'weather', title: 'Weather', stage: 3 },
+  { n: 3, id: 'weather', title: 'Weather', stage: 3, mod: weather },
   { n: 4, id: 'route', title: 'Route on the sectional', stage: 2, mod: routeStep },
   { n: 5, id: 'navlog', title: 'Navigation log and E6B', stage: 2, mod: navlog },
-  { n: 6, id: 'performance', title: 'Performance', stage: 3 },
+  { n: 6, id: 'performance', title: 'Performance', stage: 3, mod: perf },
   { n: 7, id: 'wb', title: 'Weight and balance', stage: 1, mod: wb },
   { n: 8, id: 'fuel', title: 'Fuel planning', stage: 2, mod: fuel },
-  { n: 9, id: 'airports', title: 'Airports, NOTAMs and airspace', stage: 3 },
+  { n: 9, id: 'airports', title: 'Airports, NOTAMs and airspace', stage: 3, mod: airports },
   { n: 10, id: 'fly', title: 'File and fly', stage: 4 },
 ];
 // 14 CFR 91.103's items as the NWKRAFT memory aid, and the step that ticks each one

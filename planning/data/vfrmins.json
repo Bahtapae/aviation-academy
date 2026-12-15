@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "fact": "vfr-91-155",
+ "about": "14 CFR 91.155(a) for airplanes, one row per airspace class and altitude band. Distances in feet unless horizSM is given. Helicopter rows are left out (this module is about airplanes).",
+ "rows": [
+  {
+   "id": "B",
+   "cls": "B",
+   "band": "Any altitude",
+   "vis": 3,
+   "clear": true
+  },
+  {
+   "id": "C",
+   "cls": "C",
+   "band": "Any altitude",
+   "vis": 3,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000
+  },
+  {
+   "id": "D",
+   "cls": "D",
+   "band": "Any altitude",
+   "vis": 3,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000
+  },
+  {
+   "id": "E-lo",
+   "cls": "E",
+   "band": "Below 10,000 ft MSL",
+   "vis": 3,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000
+  },
+  {
+   "id": "E-hi",
+   "cls": "E",
+   "band": "At or above 10,000 ft MSL",
+   "vis": 5,
+   "below": 1000,
+   "above": 1000,
+   "horizSM": 1
+  },
+  {
+   "id": "G-lo-day",
+   "cls": "G",
+   "band": "1,200 ft or less above the surface",
+   "time": "day",
+   "vis": 1,
+   "clear": true
+  },
+  {
+   "id": "G-lo-night",
+   "cls": "G",
+   "band": "1,200 ft or less above the surface",
+   "time": "night",
+   "vis": 3,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000,
+   "note": "91.155(b)(2): in a traffic pattern within 1/2 mile of the runway, 1 SM and clear of clouds."
+  },
+  {
+   "id": "G-mid-day",
+   "cls": "G",
+   "band": "More than 1,200 ft above the surface, below 10,000 ft MSL",
+   "time": "day",
+   "vis": 1,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000
+  },
+  {
+   "id": "G-mid-night",
+   "cls": "G",
+   "band": "More than 1,200 ft above the surface, below 10,000 ft MSL",
+   "time": "night",
+   "vis": 3,
+   "below": 500,
+   "above": 1000,
+   "horizFt": 2000
+  },
+  {
+   "id": "G-hi",
+   "cls": "G",
+   "band": "More than 1,200 ft above the surface, at or above 10,000 ft MSL",
+   "vis": 5,
+   "below": 1000,
+   "above": 1000,
+   "horizSM": 1
+  }
+ ],
+ "surface": {
+  "ceilingFt": 1000,
+  "visSM": 3,
+  "text": "91.155(c) and (d): in the surface area of Class B, C, D or E airspace, no VFR beneath a ceiling below 1,000 ft, and 3 SM ground visibility to take off, land or enter the pattern."
+ }
+}

@@ -82,7 +82,9 @@
     "say": "your flight bag"
    }
   ],
-  "fuel": "Main tanks full (44 gal). Auxiliary tanks empty unless you ask for fuel."
+  "fuel": "Main tanks full (44 gal). Auxiliary tanks empty unless you ask for fuel.",
+  "returnLocal": "5:00 PM CDT",
+  "returnUtc": "2200Z"
  },
  "aircraft": "akts-sample",
  "chart": {
@@ -155,7 +157,45 @@
     "cs-tqe"
    ],
    "note": "Runway numbers, width and the approach frequency come from the current Chart Supplement (October 2026), because the testing supplement has no Chart Supplement page for Tekamah; everything Figure 78 prints for Tekamah matches it.",
-   "verify": "VERIFY: Class G at the surface for Tekamah is read from the chart (no Class E surface area symbol around TQE on Figure 78); confirm in Stage 3 with the airspace lesson."
+   "diagram": {
+    "fact": "ad-tqe",
+    "image": "img/ad-tqe.jpg",
+    "box": [
+     24,
+     58,
+     366,
+     530
+    ],
+    "label": "FAA airport diagram AL-6589, cycle 2612 (Nov 26, 2026)",
+    "runways": {
+     "15-33": {
+      "ends": {
+       "15": [
+        100.6,
+        154.5
+       ],
+       "33": [
+        271.8,
+        498.7
+       ]
+      },
+      "lengthFt": 4000,
+      "widthPt": 7
+     }
+    }
+   },
+   "patternData": {
+    "runway": "33",
+    "heading": 331,
+    "side": "left",
+    "altitudeAGL": 1000,
+    "tpa": 2027,
+    "downwindMag": 151,
+    "entryMag": 106,
+    "note": "Left traffic: the Chart Supplement shows no Rgt tfc for runway 15 or 33. Pattern altitude 1,000 ft above the field (2,027 ft MSL): no other altitude is published. The pattern is drawn about 3/4 NM from the runway; the AIM lets a pilot size it for the airplane.",
+    "fact": "pattern-alt"
+   },
+   "airspaceNote": "Class G at the surface: Figure 78 shows no Class E surface area around Tekamah (a magenta vignette: Class E from 700 ft above the ground)."
   },
   "SUX": {
    "id": "SUX",
@@ -212,7 +252,35 @@
    "airspace": "Class D 1200-0330Z, Class E at other times.",
    "facts": [
     "fig79-sux"
-   ]
+   ],
+   "diagram": {
+    "fact": "ad-sux",
+    "image": "img/ad-sux.jpg",
+    "box": [
+     20,
+     58,
+     368,
+     530
+    ],
+    "label": "FAA airport diagram AL-395, cycle 2612 (Nov 26, 2026)",
+    "note": "Today's diagram shows runway 18-36 (6,401 × 100 ft) where the 2018 testing supplement had 17-35 (6,600 × 150 ft). This practice flight uses the testing supplement's numbers.",
+    "runways": {
+     "13-31": {
+      "ends": {
+       "13": [
+        54.5,
+        197.1
+       ],
+       "31": [
+        316.2,
+        465.25
+       ]
+      },
+      "lengthFt": 9002,
+      "widthPt": 6.2
+     }
+    }
+   }
   },
   "LRJ": {
    "id": "LRJ",
@@ -644,6 +712,12 @@
    }
   ],
   "windsAloft": {
+   "header": [
+    "FB WBC 161340",
+    "DATA BASED ON 161200Z",
+    "VALID 161800Z FOR USE 1400-2100Z. TEMPS NEG ABV 24000"
+   ],
+   "station": "SUX",
    "levels": [
     {
      "ft": 3000,
@@ -658,30 +732,147 @@
      "raw": "3120+06"
     }
    ],
-   "note": "Fictional forecast for the route."
+   "cruiseFt": 4500,
+   "note": "Fictional forecast for the route, shown as a Sioux City row."
   },
-  "airmets": [],
   "sigmets": [],
   "pireps": [
    {
-    "raw": "UA /OV SUX180010/TM 1420/FL045/TP BE36/SK FEW050/TB NEG"
+    "raw": "SUX UA /OV SUX180010/TM 1405/FL045/TP BE36/SK FEW060/TA 15/WV 302013/TB LGT",
+    "chart": {
+     "x": 930,
+     "y": 1446
+    },
+    "vor": {
+     "x": 950,
+     "y": 1069
+    },
+    "fact": "scenario-gairmet"
    }
   ],
-  "verify": "VERIFY: report formats follow the FAA formats as Section 6 taught them; Stage 3 checks every group against the Aviation Weather Handbook and the AIM when the decoder is built."
+  "verify": "VERIFY: the made-up reports follow the formats in AIM 7-1-28 (METAR, TAF), AIM 7-1-18 (PIREP), AIM 7-1-6 (G-AIRMET) and PHAK Figure 13-9 (FB); a CFI should confirm the practice package reads as realistic.",
+  "gairmets": [
+   {
+    "id": "tango",
+    "name": "G-AIRMET Tango",
+    "hazard": "Moderate turbulence, surface to 8,000 ft MSL",
+    "issued": "0845Z",
+    "snaps": [
+     {
+      "valid": "1500Z",
+      "area": null
+     },
+     {
+      "valid": "1800Z",
+      "area": [
+       [
+        0,
+        0
+       ],
+       [
+        1942,
+        0
+       ],
+       [
+        1942,
+        1150
+       ],
+       [
+        0,
+        1450
+       ]
+      ]
+     },
+     {
+      "valid": "2100Z",
+      "area": [
+       [
+        0,
+        0
+       ],
+       [
+        1942,
+        0
+       ],
+       [
+        1942,
+        2050
+       ],
+       [
+        0,
+        2350
+       ]
+      ]
+     }
+    ],
+    "fact": "scenario-gairmet"
+   }
+  ],
+  "sigmetNote": "No SIGMETs or convective SIGMETs are in effect for the route (scenario).",
+  "eta": "1451Z"
  },
  "notams": [
   {
+   "id": "tqe-abn",
+   "raw": "!TQE TQE AD AP ABN U/S 1806100000-1806202359",
+   "plain": "Tekamah's rotating beacon is out of service from June 10 to June 20.",
+   "affects": false,
+   "why": "A beacon runs from sunset to sunrise; this is a day flight. Note it for the return if you are late.",
+   "fact": "scenario-notams"
+  },
+  {
    "id": "sux-rwy",
-   "raw": "!SUX 06/012 SUX RWY 13/31 CLSD 1806161300-1806162200",
-   "gotcha": true,
+   "raw": "!SUX SUX RWY 13/31 CLSD 1806161300-1806162200",
    "plain": "Runway 13-31 at Sioux Gateway is closed from 1300Z to 2200Z on June 16: your whole visit.",
-   "reaction": "Plan to land on runway 17-35 (6,600 ft). Work out the crosswind for runway 35 with the forecast wind, and check your landing distance on the shorter runway.",
-   "verify": "VERIFY: NOTAM text format to be checked against the current FAA NOTAM format (AIM 5-1-3) in Stage 3."
+   "affects": true,
+   "gotcha": true,
+   "why": "Your landing runway (31, planned in Step 6) is closed when you arrive at about 1451Z.",
+   "reaction": "Plan to land on runway 35 (runway 17-35, 6,600 ft). Work out the crosswind for runway 35 with the forecast wind, and check your landing distance on the shorter runway.",
+   "fact": "scenario-notams"
+  },
+  {
+   "id": "sux-twy",
+   "raw": "!SUX SUX TWY F CLSD 1806150000-1806172359",
+   "plain": "Taxiway F at Sioux Gateway is closed June 15 to 17.",
+   "affects": false,
+   "why": "Ground control gives your taxi route; read back the instructions and look for the closure on the diagram. No change to the flight plan.",
+   "fact": "scenario-notams"
+  },
+  {
+   "id": "sux-ils",
+   "raw": "!SUX SUX NAV ILS RWY 31 U/S 1806151200-1806172359",
+   "plain": "The instrument landing system for runway 31 is out of service.",
+   "affects": false,
+   "why": "A VFR flight does not use the ILS (and runway 31 is closed anyway).",
+   "fact": "scenario-notams"
+  },
+  {
+   "id": "lrj-obst",
+   "raw": "!LRJ LRJ OBST CRANE 1290FT (95FT AGL) 0.5NM S AP 1806150000-1806202359",
+   "plain": "A crane 95 ft tall (1,290 ft MSL) half a mile south of Le Mars airport.",
+   "affects": false,
+   "why": "It matters only if you divert to Le Mars: a crane on the approach to runway 36. Note it for the alternate.",
+   "fact": "scenario-notams"
   }
  ],
- "tfrs": [],
+ "tfrs": [
+  {
+   "id": "fire",
+   "kind": "14 CFR 91.137(a)(2)",
+   "fictional": true,
+   "center": {
+    "x": 1330,
+    "y": 1237
+   },
+   "radiusNM": 3,
+   "floor": "Surface",
+   "top": "4,000 ft MSL",
+   "times": "1300Z to 2300Z June 16",
+   "text": "TFR (made up for training): firefighting aircraft over a grass fire, 3 NM radius, surface to 4,000 ft MSL, 1300Z to 2300Z June 16, about 10 NM east of the course line, beside the north half of the route.",
+   "fact": "scenario-notams"
+  }
+ ],
  "expected": {
-  "note": "Worked out by walkaround/src/plan/expect.js (the calculation engine) from the inputs above; walkaround/check-plan.mjs fails if these numbers and the engine ever disagree. Tolerances: planning/data/tolerances.json.",
   "nav": {
    "tc": 346.6,
    "distNM": 39.4,
@@ -823,7 +1014,78 @@
    "leftGal": 39,
    "legal": true,
    "stop": false
-  }
+  },
+  "performance": {
+   "takeoff": {
+    "pa": 907,
+    "isa": 13.2,
+    "da": 1845,
+    "hw": 6.7,
+    "xw": 4.4,
+    "weight": 2844,
+    "groundRoll": 866,
+    "total": 1415,
+    "lengthFt": 4000,
+    "margin": 2585,
+    "enough": true
+   },
+   "landing": {
+    "pa": 988,
+    "isa": 13,
+    "da": 2065,
+    "hw": 7.8,
+    "xw": 1.8,
+    "weight": 2820,
+    "groundRoll": 995,
+    "total": 1535,
+    "lengthFt": 9002,
+    "margin": 7467,
+    "enough": true
+   }
+  },
+  "weather": {
+   "aloft": {
+    "dir": 305,
+    "kt": 13,
+    "tempC": 15
+   },
+   "eta": "1451Z",
+   "depCategory": "VFR",
+   "destCategory": "VFR",
+   "destCeiling": null,
+   "cruiseMins": {
+    "row": "E-lo",
+    "vis": 3,
+    "below": 500,
+    "above": 1000,
+    "horizFt": 2000
+   },
+   "airmetOnTrip": false,
+   "airmetOnReturn": true,
+   "legalOk": true
+  },
+  "airports": {
+   "freqs": {
+    "tqe-wx": "127.275",
+    "tqe-ctaf": "123.0",
+    "sux-atis": "119.45",
+    "sux-app": "124.6",
+    "sux-twr": "118.7",
+    "sux-gnd": "121.9",
+    "lrj-ctaf": "122.8"
+   },
+   "gotcha": "sux-rwy",
+   "newRunway": "35",
+   "hw": 4.8,
+   "xw": 6.4,
+   "groundRoll": 1043,
+   "total": 1626,
+   "margin": 4974,
+   "enough": true,
+   "tfrOnRoute": false,
+   "tfrClearNM": 7.5
+  },
+  "note": "Worked out by walkaround/src/plan/expect.js (the calculation engine) from the inputs above; walkaround/check-plan.mjs fails if these numbers and the engine ever disagree. Tolerances: planning/data/tolerances.json."
  },
  "risk": {
   "questions": [
@@ -1343,5 +1605,91 @@
     "hint": "The CG is too far forward. Which seat is behind it?"
    }
   ]
+ },
+ "performance": {
+  "fact": "scenario-perf",
+  "charts": "charts/perf-akts.json",
+  "takeoff": {
+   "airport": "TQE",
+   "runway": "33",
+   "rwyHdg": 330,
+   "lengthFt": 4000,
+   "metar": "KTQE",
+   "weight": "takeoff"
+  },
+  "landing": {
+   "airport": "SUX",
+   "runway": "31",
+   "rwyHdg": 310,
+   "lengthFt": 9002,
+   "metar": "KSUX",
+   "windFrom": "taf",
+   "taf": "KSUX",
+   "weight": "landing"
+  },
+  "days": {
+   "cool": {
+    "name": "A cool day at a sea-level airport",
+    "pa": 0,
+    "oat": 10
+   },
+   "hot": {
+    "name": "A hot day at a 5,000 ft airport",
+    "pa": 5000,
+    "oat": 30
+   }
+  }
+ },
+ "supplement": "supplement.json",
+ "freqCard": [
+  {
+   "id": "tqe-wx",
+   "ap": "TQE",
+   "use": "Weather (ASOS)",
+   "mhz": "127.275"
+  },
+  {
+   "id": "tqe-ctaf",
+   "ap": "TQE",
+   "use": "CTAF",
+   "mhz": "123.0"
+  },
+  {
+   "id": "sux-atis",
+   "ap": "SUX",
+   "use": "ATIS",
+   "mhz": "119.45"
+  },
+  {
+   "id": "sux-app",
+   "ap": "SUX",
+   "use": "Sioux City Approach",
+   "mhz": "124.6"
+  },
+  {
+   "id": "sux-twr",
+   "ap": "SUX",
+   "use": "Tower",
+   "mhz": "118.7"
+  },
+  {
+   "id": "sux-gnd",
+   "ap": "SUX",
+   "use": "Ground",
+   "mhz": "121.9"
+  },
+  {
+   "id": "lrj-ctaf",
+   "ap": "LRJ",
+   "use": "Le Mars CTAF (alternate)",
+   "mhz": "122.8"
+  }
+ ],
+ "gotcha": {
+  "notam": "sux-rwy",
+  "newRunway": "35",
+  "newRunwayHdg": 350,
+  "newLengthFt": 6600,
+  "fact": "scenario-notams"
  }
 }

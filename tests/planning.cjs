@@ -8,8 +8,12 @@
 // measurements, checkpoints, airspace, the side view and the altitude), Step 5 (the wind triangle, the heading chain,
 // the graded paper navigation log with carry-forward, the E6B), Step 8 (the tank gauge, the reserve lines, the what-if
 // sliders, the graded fuel check), the glossary cards and the mistake-to-lesson links (every one opens its exact spot).
-// CHROME=/usr/bin/google-chrome node tests/planning.cjs      (no server: request routing; about 9 minutes)
-// ONLY=desktop,phone,keys,rm,nogl,route,navlog,fuel,links,gloss,phone2,keys2,rm2 runs just those blocks.
+// Build stage 3 adds Step 3 (weather: the decoders, the cockpit view, the 91.155 box, winds aloft into the log, hazards on
+// the map, the graded go/no-go), Step 6 (performance: density altitude, wind components, the chart reader, the graded
+// check), Step 9 (airports: the Chart Supplement decoder, the pattern with the 45° entry, the frequency card, NOTAMs,
+// the TFR, the gotcha re-plan) and the hint ladder on every graded step.
+// CHROME=/usr/bin/google-chrome node tests/planning.cjs      (no server: request routing; about 14 minutes)
+// ONLY=desktop,phone,keys,rm,nogl,route,navlog,fuel,links,gloss,phone2,keys2,rm2,weather,perf,airports,hints,links3,phone3,keys3,rm3 runs just those blocks.
 const { open, report } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errs = [];
@@ -21,7 +25,7 @@ const ready3d = (p) => p.waitForFunction(() => __plan.wb && __plan.wb.W3 && __pl
 const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-planning-v1') || 'null'));
 const step = async (p, n) => (await saved(p))?.scenarios?.['practice-tqe-sux']?.steps?.[n] || {};
 const go = async (p, h, wait = 450) => { await p.evaluate((h) => { location.hash = h; }, h); await p.waitForTimeout(wait); };
-const ROUTES = ['#/1', '#/2/imsafe', '#/2/pave', '#/2/minimums', '#/2/check', '#/3', '#/4', '#/4/checkpoints', '#/4/airspace', '#/4/altitude', '#/5', '#/5/chain', '#/5/log', '#/6', '#/7/learn', '#/7/work', '#/8', '#/8/check', '#/9', '#/10'];
+const ROUTES = ['#/1', '#/2/imsafe', '#/2/pave', '#/2/minimums', '#/2/check', '#/3', '#/4', '#/4/checkpoints', '#/4/airspace', '#/4/altitude', '#/5', '#/5/chain', '#/5/log', '#/6', '#/7/learn', '#/7/work', '#/8', '#/8/check', '#/9', '#/10', '#/3/cockpit', '#/3/minimums', '#/3/aloft', '#/3/hazards', '#/3/check', '#/6/wind', '#/6/takeoff', '#/6/landing', '#/6/check', '#/9/pattern', '#/9/freqs', '#/9/notams', '#/9/tfr', '#/9/check'];
 // drag a chip from the tray to a place on the 3D airplane (or to an element), the way a student does with a mouse
 async function dragTo(p, id, target) {
   if (/^[.\[#]/.test(target)) await p.locator(target).scrollIntoViewIfNeeded();
@@ -57,7 +61,7 @@ async function fillSheet(p, E) {
     ok(allNotice, 'the training-only notice shows on every step and part');
     ok(allCfi, 'every lesson on every page carries Pending CFI review and a Sources button');
     ok(heads.every((h) => { const [r, , cur] = [h.split(' ')[0], 0, h.split(' ').pop()]; return cur === '#/' + r.match(/#\/(\d+)/)[1]; }), 'routing: each address opens its step and marks it on the rail', heads.join(' | '));
-    await go(p, '#/3'); ok(/build stage 3 of 4/.test(await p.textContent('#view')), 'a step that a later stage builds says so and lists what it will do');
+    await go(p, '#/10'); ok(/build stage 4 of 4/.test(await p.textContent('#view')), 'a step that a later stage builds says so and lists what it will do');
     // Step 1
     await go(p, '#/1'); await p.click('[data-ap=SUX]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.activeElement?.id === 'ap-SUX'), 'Step 1: an airport on the chart opens its card');
@@ -519,6 +523,187 @@ async function fillSheet(p, E) {
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('.fbar i')).transitionDuration === '0s'), 'reduced motion: the fuel bars jump instead of sliding');
     await go(p, '#/4/draw', 600); await p.click('[data-act=draw]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('.ov-apt.pick')).animationName === 'none'), 'reduced motion: the airport targets do not pulse');
+    errs.push(...e); await b.close();
+  }
+  const fillWs = async (p, prefix, E) => { for (const [k, v] of Object.entries(E)) { const inp = await p.$(`#${prefix}-${k}`); if (inp) await inp.fill(String(v)); else { const r = await p.$(`input[name="${prefix}-${k}"][value="${v}"]`); if (r) await r.check(); else throw new Error('no field ' + prefix + '-' + k); } } };
+  const spOf = (p, w) => p.evaluate((w) => { const x = __plan[w]; const sp = typeof x.spec === 'function' ? x.spec() : x.spec; return sp.fields.map((f) => [f.lesson, f.spot, ...(f.causes || []).map((c) => [c.lesson || f.lesson, c.spot || f.spot])]); }, w);
+
+  if (want('weather')) { // ------------------------------------------------------------ Step 3
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/3/reports' });
+    await ready(p); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => document.querySelectorAll('.wxreps .wxrep').length === 3 && document.querySelectorAll('.catb').length >= 3), 'Step 3: three METARs, each with its flight category');
+    await p.click('.dec[data-dec=mSUX] .tok[data-i="5"]'); await p.waitForTimeout(150);
+    ok(/FEW050/.test(await p.textContent('#dx-mSUX')) && /ceiling/i.test(await p.textContent('#dx-mSUX')) && !!(await p.$('#dx-mSUX .cite')), 'Step 3: tapping FEW050 explains it (not a ceiling) with its source');
+    await p.focus('.dec[data-dec=mSUX] .tok[data-i="5"]'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => document.activeElement?.dataset.i === '6' && document.activeElement.classList.contains('on')), 'Step 3: the arrow keys walk through the groups');
+    ok(await p.evaluate(() => document.querySelectorAll('svg.ttl .tt-p').length === 3 && document.querySelectorAll('svg.ttl .tt-m').length === 3), 'Step 3: the TAF timeline shows three forecast periods and the departure, arrival and return');
+    await go(p, '#/3/cockpit', 900);
+    const px = () => p.evaluate(() => { const c = document.querySelector('#seat'), g = c.getContext('2d'); const a = g.getImageData(Math.round(c.width / 2), Math.round(c.height * 0.3), 1, 1).data, z = g.getImageData(Math.round(c.width / 2), Math.round(c.height * 0.62), 1, 1).data; return [[...a].slice(0, 3), [...z].slice(0, 3)]; });
+    const p0 = await px();
+    ok(p0[0].reduce((x, y) => x + y) > 300 && p0[1].reduce((x, y) => x + y) > 150 && p0[0].join() !== p0[1].join(), 'Step 3: the cockpit view draws a sky and the ground (no black frame)', JSON.stringify(p0));
+    ok(/pick out/.test(await p.textContent('#seatsay')), 'Step 3: the words say which landmarks you can see');
+    await p.click('[data-pre=floor]'); await p.waitForTimeout(400);
+    ok(/does not fit/.test(await p.textContent('#seatsay')) && (await p.evaluate(() => __plan.weather.view.eye)) === 500, 'Step 3: at OVC010 the picture starts at 500 ft and says a 1,000 ft pattern does not fit under it');
+    await p.click('[data-eye="1000"]'); await p.waitForTimeout(400);
+    const p1 = await px();
+    ok(/in the cloud/.test(await p.textContent('#seatsay')) && Math.abs(p1[0][0] - p1[1][0]) < 30, 'Step 3: climbing to 1,000 ft puts you in the cloud: the picture goes grey', JSON.stringify(p1));
+    await go(p, '#/3/minimums', 600);
+    const t0 = await p.textContent('.minbox');
+    await p.click('[data-mcls=G]'); await p.waitForTimeout(250);
+    ok(t0 !== await p.textContent('.minbox') && /clear of clouds|1 SM/i.test(await p.textContent('#lesson-wx-mins')), 'Step 3: the 91.155 box redraws for Class G');
+    await go(p, '#/3/aloft', 600);
+    await p.evaluate(() => { const s = document.querySelector('#al-alt'); s.value = 7500; s.dispatchEvent(new Event('input')); }); await p.waitForTimeout(250);
+    ok(/310° 18 kt/.test(await p.textContent('svg.aloft')), 'Step 3: at 7,500 ft the interpolated wind is 310° at 18 kt');
+    await go(p, '#/3/hazards', 1200);
+    ok(await p.evaluate(() => document.querySelectorAll('.cv-over .hz-airmet').length === 1 && !!document.querySelector('.cv-over .hz-pirep')), 'Step 3: the G-AIRMET area and the PIREP pin are on the route map at 1800Z');
+    await p.click('[data-snap="0"]'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('.cv-over .hz-airmet').length === 0), 'Step 3: at 1500Z there is no G-AIRMET area');
+    await go(p, '#/3/check', 700);
+    await fillWs(p, 'wc', { adir: 305, akt: 13, atemp: 15, mvis: 3, mbelow: 500, mabove: 1000, mhoriz: 2000, ceil: 'none', cat: 'VFR', airmet: 'return', go: 'go', why: 'ok' });
+    await p.click('#wc-check'); await p.waitForTimeout(400);
+    ok(/12 of 12 right/.test(await p.textContent('#wc-res')) && (await step(p, 3)).aloft?.dir === 305, 'Step 3: a correct weather check scores 12 of 12 and keeps the wind aloft');
+    ok(await p.evaluate(() => [...document.querySelectorAll('#nwk li')].some((l) => /Weather/.test(l.textContent) && l.classList.contains('on'))), 'Step 3: the W of NWKRAFT ticks');
+    await go(p, '#/5/log', 800);
+    ok(/✓ Step 3/.test(await p.textContent('.nl')), 'Step 3: the navigation log marks the wind column with the Step 3 answer');
+    await go(p, '#/3/check', 700);
+    await fillWs(p, 'wc', { mbelow: 1000, ceil: '5000', why: 'pressure' });
+    await p.click('#wc-check'); await p.waitForTimeout(400);
+    const r3 = await p.textContent('#wc-res');
+    ok(/9 of 12 right/.test(r3) && /distance above clouds/.test(r3) && /FEW is not a ceiling/.test(r3) && /PAVE/.test(r3), 'Step 3: three mistakes, each caught by name with its lesson');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('perf')) { // ------------------------------------------------------------ Step 6
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/6/density' });
+    await ready(p); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => !!document.querySelector('#lesson-perf-pa') && !!document.querySelector('#lesson-perf-da')), 'Step 6: pressure and density altitude lessons');
+    await go(p, '#/6/takeoff', 1200);
+    ok(await p.evaluate(() => !!__plan.perf.reader && document.querySelectorAll('.cr-stages li').length === 5), 'Step 6: the Figure 40 reader opens with its five sections');
+    await p.focus('.cr-box'); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => /°C/.test(document.querySelector('.cr-stages li[data-i="0"] .v')?.textContent || '')), 'Step 6: the arrow keys move the marker along the temperature scale');
+    await go(p, '#/6/check', 800);
+    const E6 = { pa: 907, isa: 13.2, da: 1843, thw: 6.7, txw: 4.4, tgr: 866, ttot: 1416, tmar: 2584, tok: 'yes', lhw: 7.8, lxw: 1.8, lgr: 995, ltot: 1534, lmar: 7468, lok: 'yes' };
+    await fillWs(p, 'pc', E6); await p.click('#pc-check'); await p.waitForTimeout(400);
+    ok(/15 of 15 right/.test(await p.textContent('#pc-res')), 'Step 6: a correct performance check scores 15 of 15', (await p.textContent('#pc-res')).slice(0, 120));
+    await fillWs(p, 'pc', { lhw: 5.1, ttot: 866 }); await p.click('#pc-check'); await p.waitForTimeout(400);
+    const r6 = await p.textContent('#pc-res');
+    ok(/13 of 15 right/.test(r6) && /ground roll/i.test(r6), 'Step 6: the ground roll entered as the total is caught by name', r6.slice(0, 200));
+    errs.push(...e); await b.close();
+  }
+
+  if (want('airports')) { // ------------------------------------------------------------ Step 9
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/9/supplement' });
+    await ready(p); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => document.querySelectorAll('.cscard .csline').length >= 8), 'Step 9: the Tekamah Chart Supplement entry, line by line');
+    await p.click('[data-dec=csTQE2] .tok[data-i="1"]'); await p.waitForTimeout(150);
+    ok(/4,000 ft long/.test(await p.textContent('#dx-csTQE2')), 'Step 9: tapping H4000X75 explains it');
+    await p.click('[data-csap=SUX]'); await p.waitForTimeout(250);
+    ok(/Sioux Gateway/.test(await p.textContent('.cscard h4')) && /118\.7/.test(await p.textContent('.cscard')), 'Step 9: the Sioux Gateway entry shows the tower frequency');
+    await go(p, '#/9/pattern', 900);
+    const t1 = await p.evaluate(() => document.querySelector('#ptplane').getAttribute('transform'));
+    ok(await p.evaluate(() => !!document.querySelector('.patsvg image') && document.querySelectorAll('[data-leg]').length === 4 && /106°/.test(document.querySelector('#ptsay').textContent)), 'Step 9: the diagram inside the pattern, four legs, the 45° entry heading 106°');
+    await p.click('#ptplay'); await p.waitForTimeout(1500);
+    ok(t1 !== await p.evaluate(() => document.querySelector('#ptplane').getAttribute('transform')), 'Step 9: Fly the arrival moves the airplane along the entry');
+    await p.click('[data-leg="2"]'); await p.waitForTimeout(200);
+    ok(/061°/.test(await p.textContent('#ptsay')) && (await p.getAttribute('[data-leg="2"]', 'aria-pressed')) === 'true', 'Step 9: the base leg for left traffic on runway 33 is 061°');
+    await go(p, '#/9/freqs', 600);
+    const F = { 'tqe-wx': '127.275', 'tqe-ctaf': '123.0', 'sux-atis': '119.45', 'sux-app': '124.6', 'sux-twr': '118.7', 'sux-gnd': '121.9', 'lrj-ctaf': '122.8' };
+    for (const [k, v] of Object.entries(F)) await p.fill(`[data-fc="${k}"]`, v);
+    await p.waitForTimeout(400);
+    ok(Object.keys((await step(p, 9)).card || {}).length === 7, 'Step 9: the frequency card saves as you type');
+    await go(p, '#/9/notams', 600);
+    ok(await p.evaluate(() => document.querySelectorAll('.ntcard').length === 5 && document.querySelectorAll('.ntcard svg.ntl .nt-bar').length === 5), 'Step 9: five NOTAMs, each decoded and on a timeline');
+    await go(p, '#/9/tfr', 1200);
+    ok(await p.evaluate(() => !!document.querySelector('.cv-over .ap-tfr') && /7\.5 NM/.test(document.querySelector('.cv-over').textContent)), 'Step 9: the TFR is a shape on the route map, 7.5 NM from the course line');
+    await go(p, '#/9/check', 700);
+    await fillWs(p, 'ac', { gotcha: 'sux-rwy', react: 'rwy', nhw: 4.8, nxw: 6.4, ntot: 1626, nmar: 4974, nok: 'yes', tfr: 'no' });
+    await p.click('#ac-check'); await p.waitForTimeout(400);
+    ok(/15 of 15 right/.test(await p.textContent('#ac-res')) && !!(await p.$('.replan .rp-x')), 'Step 9: the frequency card and the re-plan score 15 of 15, and the closed runway is crossed out');
+    ok(await p.evaluate(() => ['NOTAMs', 'Runway lengths'].every((t) => [...document.querySelectorAll('#nwk li')].some((l) => l.textContent.includes(t) && l.classList.contains('on')))), 'Step 9: the N and R of NWKRAFT tick');
+    await p.evaluate(() => { document.querySelector('#r35').open = true; }); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => !!__plan.airports.reader && !!document.querySelector('#r35 .cr-box')), 'Step 9: the Figure 37 reader opens for runway 35');
+    await fillWs(p, 'ac', { nhw: 7.8, gotcha: 'sux-ils' }); await p.click('#ac-check'); await p.waitForTimeout(400);
+    const r9 = await p.textContent('#ac-res');
+    ok(/13 of 15 right/.test(r9) && /runway 31's headwind/.test(r9) && /Not this one/.test(r9) && !(await p.$('.replan')), 'Step 9: the old runway\'s headwind and the wrong NOTAM are caught by name; no re-plan until the gotcha is caught', r9.slice(0, 200));
+    errs.push(...e); await b.close();
+  }
+
+  if (want('hints')) { // ------------------------------------------------------------ the hint ladder
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/2/check' });
+    await ready(p); await p.waitForTimeout(400);
+    const where = { 2: '#/2/check', 3: '#/3/check', 4: '#/4/draw', 5: '#/5/log', 6: '#/6/check', 7: '#/7/work', 8: '#/8/check', 9: '#/9/check' };
+    const miss = [];
+    for (const [n, h] of Object.entries(where)) { await go(p, h, 900); if (!(await p.$(`[data-hints="${n}"] .hb-more`))) miss.push(n); }
+    ok(!miss.length, 'hints: every graded step (2 to 9) has the ladder', miss.join(','));
+    await go(p, '#/8/check', 700);
+    for (let i = 0; i < 3; i++) { await p.click('[data-hints="8"] .hb-more'); await p.waitForTimeout(150); }
+    const h = await p.evaluate(() => ({ n: document.querySelectorAll('[data-hints="8"] .hb-l li').length, more: !!document.querySelector('[data-hints="8"] .hb-more'), cite: document.querySelector('[data-hints="8"] .cite')?.textContent || '', focus: document.activeElement?.closest('.hb-l') != null }));
+    ok(h.n === 3 && !h.more && h.cite.length > 5 && h.focus, 'hints: three levels (nudge, the idea, a worked example), then the sources; focus moves to each new hint', JSON.stringify(h));
+    ok(/different numbers/i.test(await p.textContent('[data-hints="8"] .hl3')), 'hints: the third level is a worked example with different numbers');
+    await p.click('#fc-check'); await p.waitForTimeout(400);
+    ok(/hints used: −3 points/.test(await p.textContent('#fc-res')), 'hints: the score shows the 3 points the hints cost');
+    await p.reload(); await ready(p); await p.waitForTimeout(600);
+    ok((await step(p, 8)).hint === 3 && (await p.$$('[data-hints="8"] .hb-l li')).length === 3, 'hints: a reload keeps the hints used (they are not free again)');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('links3')) { // ------------------------------------------------------------ mistake links on Steps 3, 6, 9
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/3/check' });
+    await ready(p); await p.waitForTimeout(500);
+    const pairs = new Map();
+    const add = (rows) => { for (const r of rows) { const [l, s, ...cs] = r; if (l && s) pairs.set(l + '|' + s, [l, s]); for (const [cl, cs2] of cs) if (cl && cs2) pairs.set(cl + '|' + cs2, [cl, cs2]); } };
+    add(await spOf(p, 'weather')); await go(p, '#/6/check', 700); add(await spOf(p, 'perf')); await go(p, '#/9/check', 700); add(await spOf(p, 'airports'));
+    const miss = [];
+    for (const [l, s] of pairs.values()) {
+      const url = await p.evaluate(([l, s]) => { const d = __plan.D.lessonById[l]; return `#/${d.step}/${d.page || ''}?l=${l}&s=${s}`.replace('/?', '?'); }, [l, s]);
+      await go(p, url, 900);
+      const hit = await p.evaluate(([l, s]) => { const el = document.querySelector(`#lesson-${l} [data-spot="${s}"]`); if (!el) return 'missing'; const r = el.getBoundingClientRect(); return el.classList.contains('hl') && r.bottom > 0 && r.top < innerHeight ? 'ok' : 'not lit or off screen'; }, [l, s]);
+      if (hit !== 'ok') miss.push(`${l}/${s}: ${hit}`);
+    }
+    ok(!miss.length && pairs.size >= 15, `mistake links: all ${pairs.size} lesson spots named by the Step 3, 6 and 9 grading exist, scroll into view and light up`, miss.join('; '));
+    errs.push(...e); await b.close();
+  }
+
+  if (want('phone3')) { // ------------------------------------------------------------ Steps 3, 6, 9 on a phone
+    const { b, p, errs: e } = await open({ w: 375, h: 812, url: 'planning/#/3/reports', touch: true });
+    await ready(p); await p.waitForTimeout(500);
+    const wide = [];
+    for (const r of ['#/3/reports', '#/3/cockpit', '#/3/minimums', '#/3/aloft', '#/3/hazards', '#/3/check', '#/6/density', '#/6/wind', '#/6/takeoff', '#/6/landing', '#/6/check', '#/9/supplement', '#/9/pattern', '#/9/freqs', '#/9/notams', '#/9/tfr', '#/9/check']) {
+      await go(p, r, 900);
+      const w = await p.evaluate(() => [document.documentElement.scrollWidth, document.querySelector('#view').scrollWidth, document.querySelector('#view').clientWidth, getComputedStyle(document.querySelector('#notice')).display]);
+      if (w[0] > 375 || w[1] > w[2] + 1 || w[3] === 'none') wide.push(r + ' ' + w.join('/'));
+    }
+    ok(!wide.length, 'phone: no sideways scrolling and the notice on every Step 3, 6 and 9 page', wide.join(', '));
+    await go(p, '#/3/cockpit', 900);
+    ok(await p.evaluate(() => { const c = document.querySelector('#seat').getBoundingClientRect(); return c.width >= 320 && c.width <= 375 && c.height > 150; }), 'phone: the cockpit view fills the width');
+    await go(p, '#/9/freqs', 700);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.fct td.w')).display === 'none' && getComputedStyle(document.querySelector('.fct .w2')).display === 'block'), 'phone: the frequency card folds the "when" words under each name');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('keys3')) { // ------------------------------------------------------------ the keyboard on Steps 3, 6, 9
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/3/cockpit' });
+    await ready(p); await p.waitForTimeout(700);
+    await p.focus('#s-vis'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => __plan.weather.view.vis < 10), 'keys: the visibility slider moves with the arrows');
+    await go(p, '#/9/pattern', 700);
+    await p.focus('[data-leg="3"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    ok(/331°/.test(await p.textContent('#ptsay')), 'keys: Enter on a leg button shows that leg');
+    await go(p, '#/9/check', 700);
+    await p.focus('#ac-nhw'); await p.keyboard.type('4.8'); await p.keyboard.press('Tab');
+    ok(await p.evaluate(() => document.activeElement?.id === 'ac-nxw'), 'keys: Tab moves through the airport check in order');
+    await go(p, '#/9/supplement', 600);
+    await p.focus('[data-dec=csTQE0] .tok[data-i="0"]'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => document.activeElement?.dataset.i === '1' && document.activeElement.classList.contains('on')), 'keys: the arrow keys walk through the Chart Supplement items');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('rm3')) { // ------------------------------------------------------------ reduced motion on Steps 3 and 9
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/9/pattern', reduced: true });
+    await ready(p); await p.waitForTimeout(600);
+    ok(/Next leg/.test(await p.textContent('#ptplay')), 'reduced motion: the pattern offers Next leg instead of an animation');
+    await p.click('#ptplay'); await p.waitForTimeout(200);
+    ok(/Downwind/.test(await p.textContent('#ptsay')) && !(await p.evaluate(() => /Pause/.test(document.querySelector('#ptplay').textContent))), 'reduced motion: Next leg jumps to the downwind without moving the airplane along the way');
     errs.push(...e); await b.close();
   }
   process.exit(report(res, errs) || errs.length ? 1 : 0);

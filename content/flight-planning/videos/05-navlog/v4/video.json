@@ -1,0 +1,480 @@
+{
+ "id": "fp-05-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "One leg of the navigation log, Tekamah to Decatur",
+ "music": 1,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Setup",
+   "about": "The real navigation log form, the given numbers lit",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/log",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nlform",
+       "pad": 14,
+       "max": 1.3
+      },
+      "spot": "#nlform",
+      "move": 0.01
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Let's fill in the first leg of our navigation log: Tekamah to Decatur and the Missouri River bridge. The given numbers are already in: {4,500|four thousand five hundred} feet, wind {305|three zero five} at {13|thirteen}, true airspeed {158|one fifty-eight}.",
+     "cite": [
+      "scenario-nav"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Headings",
+   "about": "The real log: the heading cells typed in as the voice says each number",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/log",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nlform",
+       "pad": 14,
+       "max": 1.3
+      },
+      "spot": "#nlform tr:nth-child(2)",
+      "move": 0.01
+     },
+     {
+      "t": "@w1>True course from the chart+0.2",
+      "spot": "#nlform input[name=tc]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=tc]",
+        "value": "347",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w1>True course from the chart: {347|three four seven}. The wind from the left front needs about {3|three} degrees left: minus three-0.3",
+      "spot": "#nlform input[name=wca]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=wca]",
+        "value": "-3",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w1>True course from the chart: {347|three four seven}. The wind from the left front needs about {3|three} degrees left: minus three. True heading+0.2",
+      "spot": "#nlform input[name=th]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=th]",
+        "value": "344",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w2>Variation is {3|three} degrees east. East is least: subtract. Magnetic heading+0.2",
+      "spot": "#nlform input[name=mh]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=mh]",
+        "value": "341",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w2>Variation is {3|three} degrees east. East is least: subtract. Magnetic heading {341|three four one}. Deviation is zero in this practice airplane, so compass heading+0.1",
+      "spot": "#nlform input[name=ch]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=ch]",
+        "value": "341",
+        "typing": 0.4
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "True course from the chart: {347|three four seven}. The wind from the left front needs about {3|three} degrees left: minus three. True heading {344|three four four}.",
+     "cite": [
+      "scenario-route",
+      "phak-16-16"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Variation is {3|three} degrees east. East is least: subtract. Magnetic heading {341|three four one}. Deviation is zero in this practice airplane, so compass heading is {341|three four one} too.",
+     "cite": [
+      "phak-16-8",
+      "akts-78"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Time and fuel",
+   "about": "The real log: distance, groundspeed, time and fuel for the first leg",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/log",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nlform",
+       "pad": 14,
+       "max": 1.3
+      },
+      "spot": "#nlform tr:nth-child(2)",
+      "move": 0.01
+     },
+     {
+      "t": "@w3>Distance to Decatur+0.3",
+      "spot": "#nlform input[name=d_decatur]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=d_decatur]",
+        "value": "14.8",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Distance to Decatur: {14.8|fourteen point eight} miles. Groundspeed from the wind triangle: {148|one forty-eight} knots-0.3",
+      "spot": "#nlform input[name=gs]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=gs]",
+        "value": "148",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Distance to Decatur: {14.8|fourteen point eight} miles. Groundspeed from the wind triangle: {148|one forty-eight} knots. Time: {14.8|fourteen point eight} divided by {148|one forty-eight}, times sixty: {6|six} minutes-0.3",
+      "spot": "#nlform input[name=t_decatur]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=t_decatur]",
+        "value": "6",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Distance to Decatur: {14.8|fourteen point eight} miles. Groundspeed from the wind triangle: {148|one forty-eight} knots. Time: {14.8|fourteen point eight} divided by {148|one forty-eight}, times sixty: {6|six} minutes. Fuel: {6|six} minutes at {11.5|eleven point five} gallons an hour, {1.2|one point two}-0.4",
+      "spot": "#nlform input[name=f_decatur]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=f_decatur]",
+        "value": "1.2",
+        "typing": 0.4
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w3",
+     "text": "Distance to Decatur: {14.8|fourteen point eight} miles. Groundspeed from the wind triangle: {148|one forty-eight} knots. Time: {14.8|fourteen point eight} divided by {148|one forty-eight}, times sixty: {6|six} minutes. Fuel: {6|six} minutes at {11.5|eleven point five} gallons an hour, {1.2|one point two} gallons.",
+     "cite": [
+      "scenario-nav",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The other legs",
+   "about": "The real log: the time and fuel for the other three legs typed in as the voice says them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/log",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nlform",
+       "pad": 14,
+       "max": 1.3
+      },
+      "spot": "#nlform",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=tc]",
+        "value": "347",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=wca]",
+        "value": "-3",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=th]",
+        "value": "344",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=mh]",
+        "value": "341",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=ch]",
+        "value": "341",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=d_decatur]",
+        "value": "14.8",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=gs]",
+        "value": "148",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=t_decatur]",
+        "value": "6",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#nlform input[name=f_decatur]",
+        "value": "1.2",
+        "typing": 0
+       }
+      ]
+     },
+     {
+      "t": "@w3b>Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes-0.3",
+      "spot": "#nlform input[name=t_lakeport]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=t_lakeport]",
+        "value": "6.5",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3b>Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes, {1.2|one point two} gallons-0.3",
+      "spot": "#nlform input[name=f_lakeport]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=f_lakeport]",
+        "value": "1.2",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3b>Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes, {1.2|one point two} gallons. Sergeant Bluff: {5.9|five point nine} miles, {2.4|two point four} minutes-0.3",
+      "spot": "#nlform input[name=\"t_sergeant-bluff\"]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=t_sergeant-bluff]",
+        "value": "2.4",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3b>Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes, {1.2|one point two} gallons. Sergeant Bluff: {5.9|five point nine} miles, {2.4|two point four} minutes, {0.5|half a} gallon-0.3",
+      "spot": "#nlform input[name=\"f_sergeant-bluff\"]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=f_sergeant-bluff]",
+        "value": "0.5",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3b>Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes, {1.2|one point two} gallons. Sergeant Bluff: {5.9|five point nine} miles, {2.4|two point four} minutes, {0.5|half a} gallon. And Sioux Gateway: {2.8|two point eight} miles, {1.1|one point one} minutes-0.3",
+      "spot": "#nlform input[name=t_SUX]",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#nlform input[name=t_SUX]",
+        "value": "1.1",
+        "typing": 0.4
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w3b",
+     "text": "Then Lakeport: {16|sixteen} miles, {6.5|six and a half} minutes, {1.2|one point two} gallons. Sergeant Bluff: {5.9|five point nine} miles, {2.4|two point four} minutes, {0.5|half a} gallon. And Sioux Gateway: {2.8|two point eight} miles, {1.1|one point one} minutes.",
+     "cite": [
+      "scenario-nav",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The whole log",
+   "about": "Board: the whole trip",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · Watch it done",
+    "title": "The whole trip",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w4>With the {5|five} minute climb, the whole trip is about {21|twenty-one} minutes-0.2",
+      "head": "About 21 minutes",
+      "body": "Climb included"
+     },
+     {
+      "t": "@w4>With the {5|five} minute climb, the whole trip is about {21|twenty-one} minutes and {4|four} gallons-0.2",
+      "head": "About 4 gallons"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "With the {5|five} minute climb, the whole trip is about {21|twenty-one} minutes and {4|four} gallons.",
+     "cite": [
+      "scenario-nav"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "In flight",
+   "about": "3D: the airplane cruising toward the river valley and a small town",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": 400,
+     "z": 3350,
+     "h": 520,
+     "hdg": 0
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       6.5,
+       -21
+      ],
+      "at": [
+       -10,
+       -38,
+       150
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -2.5,
+       7.5,
+       -19
+      ],
+      "at": [
+       -14,
+       -40,
+       150
+      ],
+      "fov": 50
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "In flight, write the real time at each checkpoint. If Decatur shows up a minute late, the wind is stronger than forecast: work out the new groundspeed, and revise the times and the fuel ahead.",
+     "cite": [
+      "phak-16-21",
+      "acs-nav"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

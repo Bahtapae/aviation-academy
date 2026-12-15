@@ -1,0 +1,493 @@
+{
+ "id": "fp-04-v2",
+ "module": 4,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Route on the sectional: the key terms",
+ "music": 0,
+ "poster": 30,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Thirteen terms",
+   "about": "3D: the airplane cruising toward the river valley",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": 400,
+     "z": 3350,
+     "h": 520,
+     "hdg": 0
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       6.5,
+       -21
+      ],
+      "at": [
+       -10,
+       -38,
+       150
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -2.5,
+       7.5,
+       -19
+      ],
+      "at": [
+       -14,
+       -40,
+       150
+      ],
+      "fov": 50
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "k0",
+     "text": "Thirteen terms help you read the chart. Here they are, in the order you use them.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The chart",
+   "about": "The real Figure 78 chart excerpt in Step 4: the whole chart, then its scale bar, then the helper meridians",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01
+     },
+     {
+      "t": "@k1>Sectional chart: the pilot's map for flying by what you see. It's drawn at one to {500,000|five hundred thousand}: one inch-0.3",
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         560,
+         2380,
+         1460,
+         2591
+        ],
+        "dur": 1.6
+       }
+      ]
+     },
+     {
+      "t": "@k2>Latitude and longitude-0.2",
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         700,
+         1500,
+         1700,
+         2100
+        ],
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}"
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Sectional chart: the pilot's map for flying by what you see. It's drawn at one to {500,000|five hundred thousand}: one inch is about {6.86|six point eight six} nautical miles.",
+     "cite": [
+      "phak-16-12"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "Latitude and longitude: the grid that pins down any point. Lines of latitude run east and west. Meridians, the lines of longitude, run from pole to pole and point to true north.",
+     "cite": [
+      "phak-16-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "True course and plotter",
+   "about": "The real plotter laid on the course line at a meridian",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "click",
+        "sel": "#lesson-route-draw button[data-act=draw]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=TQE]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=SUX]"
+       }
+      ]
+     },
+     {
+      "t": "@k3>True course: the direction of your line, measured clockwise from true north at a meridian. You measure it-0.3",
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-act=show-course]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}"
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "True course: the direction of your line, measured clockwise from true north at a meridian. You measure it with a plotter: a protractor and a ruler in one.",
+     "cite": [
+      "phak-16-5",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Checkpoints",
+   "about": "The real checkpoints part: the numbered places along the line",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/checkpoints",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01
+     },
+     {
+      "t": "@k4>Checkpoint: a landmark you plan to see on the way. Pilotage-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=decatur]"
+       },
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=lakeport]"
+       },
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=sergeant-bluff]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "Checkpoint: a landmark you plan to see on the way. Pilotage: finding your way by those landmarks. Dead reckoning: finding your way by heading, speed and time.",
+     "cite": [
+      "phak-16-12",
+      "phak-16-13"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Airspace",
+   "about": "The real airspace part: the route coloured by class",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/airspace",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01
+     },
+     {
+      "t": "@k5>Airspace classes: blocks of sky with their own entry rules. Classes A to E-0.2",
+      "view": {
+       "sel": "#lesson-route-airspace .astrip",
+       "pad": 60,
+       "max": 1.6
+      },
+      "spot": "#lesson-route-airspace .astrip",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Airspace classes: blocks of sky with their own entry rules. Classes A to E are controlled; Class G is not. Special use airspace: areas set aside for things like military training.",
+     "cite": [
+      "aim-3-2-1",
+      "aim-3-3-1",
+      "aim-3-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Maximum elevation figure",
+   "about": "The real chart: zoom onto a maximum elevation figure",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         700,
+         850,
+         1360,
+         2480
+        ],
+        "dur": 0.1
+       }
+      ]
+     },
+     {
+      "t": "@k6>Maximum elevation figure: the big number-0.3",
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         939,
+         961,
+         1399,
+         1421
+        ],
+        "dur": 2.2
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}.ov-tick,.ov-crs{display:none}"
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "Maximum elevation figure: the big number in each box of the chart, the highest terrain or obstacle in it, rounded up. {24|Twenty-four} means {2,400|two thousand four hundred} feet.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Isogonic line and cruising altitude",
+   "about": "Board: isogonic line and VFR cruising altitude",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Route on the sectional · Key terms",
+    "title": "Two more",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k7>Isogonic line",
+      "head": "Isogonic line",
+      "body": "Magenta dashed; joins places with the same variation",
+      "tone": "amber"
+     },
+     {
+      "t": "@k7>Isogonic line: a magenta dashed line joining places with the same variation, the angle between true and magnetic north. VFR cruising altitude",
+      "head": "VFR cruising altitude",
+      "body": "The altitude rule for your direction of flight"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "Isogonic line: a magenta dashed line joining places with the same variation, the angle between true and magnetic north. VFR cruising altitude: the altitude rule for your direction of flight.",
+     "cite": [
+      "phak-16-6",
+      "cfr-91-159"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All thirteen",
+   "about": "Board: all thirteen terms lit in turn",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Route on the sectional · Key terms",
+    "title": "All thirteen",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k8>Sectional",
+      "head": "Sectional chart"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude",
+      "head": "Latitude and longitude"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian",
+      "head": "Meridian"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course",
+      "head": "True course (TC)"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter",
+      "head": "Plotter"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint",
+      "head": "Checkpoint"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage",
+      "head": "Pilotage"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning",
+      "head": "Dead reckoning"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes",
+      "head": "Airspace classes"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes, special use",
+      "head": "Special use airspace"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes, special use airspace, MEF",
+      "head": "Maximum elevation figure (MEF)"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes, special use airspace, MEF, isogonic",
+      "head": "Isogonic line"
+     },
+     {
+      "t": "@k8>Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes, special use airspace, MEF, isogonic line, and cruising altitude",
+      "head": "VFR cruising altitude"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "Sectional, latitude and longitude, meridian, true course, plotter, checkpoint, pilotage, dead reckoning, airspace classes, special use airspace, MEF, isogonic line, and cruising altitude.",
+     "cite": []
+    }
+   ]
+  }
+ ]
+}

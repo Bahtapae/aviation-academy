@@ -1,0 +1,419 @@
+{
+ "id": "fp-02-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why the pilot is checked first",
+ "music": 3,
+ "poster": 5,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A perfect morning",
+   "about": "3D: the airplane on the ramp under a wide sky, the pilot in the left seat, door open; a phone in the corner buzzes three times (shapes only on its screen, no text)",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "phone": [
+     {
+      "t": [
+       "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing-0.9",
+       "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing+0.2"
+      ]
+     },
+     {
+      "t": [
+       "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing. Everyone at the other end is waiting-0.4",
+       "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing. Everyone at the other end is waiting+0.7"
+      ]
+     },
+     {
+      "t": [
+       "@a2>Today it's Maya's family. She told them you'd all be there by noon. Nothing on that screen is about the weather or the airplane. But it can still change the flight-0.6",
+       "@a2>Today it's Maya's family. She told them you'd all be there by noon. Nothing on that screen is about the weather or the airplane. But it can still change the flight+0.5"
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.0,
+       0.55,
+       5.5
+      ],
+      "at": [
+       0,
+       2.4,
+       -2.5
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.4,
+       0.75,
+       3.2
+      ],
+      "at": [
+       0.1,
+       1.9,
+       -2.6
+      ],
+      "fov": 44
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing. Everyone at the other end is waiting.",
+     "cite": [
+      "scenario-risk"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Today it's Maya's family. She told them you'd all be there by noon. Nothing on that screen is about the weather or the airplane. But it can still change the flight.",
+     "cite": [
+      "scenario-risk"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    },
+    {
+     "name": "buzz",
+     "at": "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing-0.9",
+     "gain_db": -15
+    },
+    {
+     "name": "buzz",
+     "at": "@a1>A perfect morning. Clear sky, light wind, the airplane ready. And the phone keeps buzzing. Everyone at the other end is waiting-0.4",
+     "gain_db": -15
+    },
+    {
+     "name": "buzz",
+     "at": "@a2>Today it's Maya's family. She told them you'd all be there by noon. Nothing on that screen is about the weather or the airplane. But it can still change the flight-0.6",
+     "gain_db": -15
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The problem",
+   "about": "Board: external pressure, the PHAK's definition, then why managing it matters most",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Why it matters",
+    "title": "External pressure",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b0>Here's why that matters. The FAA estimates that about {80|eighty}",
+      "head": "About 80 percent",
+      "body": "of aviation accidents are related to human factors",
+      "tone": "no"
+     },
+     {
+      "t": "@b1>The FAA has a name for that pull: an external pressure",
+      "head": "External pressure",
+      "body": "An influence from outside the flight that creates pressure to complete it, often at the expense of safety",
+      "tone": "amber"
+     },
+     {
+      "t": "@b2>And the handbook calls managing external pressure the single most important key",
+      "head": "The single most important key to risk management",
+      "body": "It can make a pilot ignore all the other risks",
+      "tone": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b0",
+     "text": "Here's why that matters. The FAA estimates that about {80|eighty} percent of all aviation accidents are related to human factors: the pilot's side of the flight, not the machine's.",
+     "cite": [
+      "phak-2-1"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "The FAA has a name for that pull: an external pressure. It's an influence from outside the flight that creates pressure to complete it, often at the expense of safety.",
+     "cite": [
+      "phak-2-9"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "And the handbook calls managing external pressure the single most important key to risk management, because it's the one risk that can make a pilot ignore all the others.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 2 page: its title, its opening line and the four tabs",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".page.risk",
+       "pad": 10,
+       "top": 10
+      },
+      "spot": null,
+      "move": 0.01
+     },
+     {
+      "t": "@c1>That's why Step {2|two}, Pilot and risk check",
+      "view": {
+       "sel": ".page.risk .tabs",
+       "pad": 30,
+       "max": 2.0
+      },
+      "spot": ".page.risk .tabs",
+      "move": 1.3
+     }
+    ],
+    "css": ".cite{visibility:hidden}.imc .ex,.imc .phq,.imc .take{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "That's why Step {2|two}, Pilot and risk check, comes before the weather, the route or the airplane. It starts with you.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real IMSAFE cards, each lit as the voice names it",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "ol.ims",
+       "pad": 16
+      },
+      "spot": "ol.ims",
+      "move": 0.01
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness",
+      "spot": ".imc:nth-child(1)"
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness, medication",
+      "spot": ".imc:nth-child(2)"
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness, medication, stress",
+      "spot": ".imc:nth-child(3)"
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness, medication, stress, alcohol",
+      "spot": ".imc:nth-child(4)"
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness, medication, stress, alcohol, fatigue",
+      "spot": ".imc:nth-child(5)"
+     },
+     {
+      "t": "@c2>IMSAFE checks you, the pilot: illness, medication, stress, alcohol, fatigue and emotion",
+      "spot": ".imc:nth-child(6)"
+     }
+    ],
+    "css": ".cite{visibility:hidden}.imc .ex,.imc .phq,.imc .take{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "IMSAFE checks you, the pilot: illness, medication, stress, alcohol, fatigue and emotion.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real PAVE quadrants, lit in turn; the external pressures card stays lit",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2/pave",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".paveq",
+       "pad": 16
+      },
+      "spot": ".paveq",
+      "move": 0.01
+     },
+     {
+      "t": "@c3>PAVE sorts every risk of the trip into four places: the pilot",
+      "spot": ".pq-P"
+     },
+     {
+      "t": "@c3>PAVE sorts every risk of the trip into four places: the pilot, the aircraft",
+      "spot": ".pq-A"
+     },
+     {
+      "t": "@c3>PAVE sorts every risk of the trip into four places: the pilot, the aircraft, the environment",
+      "spot": ".pq-V"
+     },
+     {
+      "t": "@c3>PAVE sorts every risk of the trip into four places: the pilot, the aircraft, the environment, and external pressures",
+      "spot": ".pq-E"
+     }
+    ],
+    "css": ".cite{visibility:hidden}.pq .here{visibility:hidden}.pq-E .here{visibility:visible}.sgi .why{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c3",
+     "text": "PAVE sorts every risk of the trip into four places: the pilot, the aircraft, the environment, and external pressures, like that buzzing phone.",
+     "cite": [
+      "phak-2-8",
+      "phak-2-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real personal minimums form: the first two scales",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2/minimums",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#mins",
+       "pad": 10,
+       "top": 10,
+       "max": 1.3
+      },
+      "spot": "#mins",
+      "move": 0.01
+     }
+    ],
+    "css": ".cite{visibility:hidden}#mins .mf p.small,#mins>p.small{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c4",
+     "text": "And personal minimums are the limits you set for yourself, calmly, before there's a trip to want. Step {3|three}'s weather check holds the forecast up against them.",
+     "cite": [
+      "phak-2-17"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What's next",
+   "about": "3D: the airplane on the ramp, the camera rising slowly over the wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.7,
+       -1.8
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       7.5,
+       3.2,
+       1.2
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Next, the key terms. Then we'll run these checks on our own pilot, the one with the buzzing phone.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ]
+}

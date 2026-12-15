@@ -1,0 +1,433 @@
+{
+ "id": "fp-07-v3",
+ "module": 7,
+ "n": 3,
+ "type": "How it works",
+ "title": "How weight and balance works",
+ "music": 2,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The question",
+   "about": "3D: the loaded airplane on the ramp from low behind the tail, the camera rising slowly",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.5,
+       0.7,
+       -12.5
+      ],
+      "at": [
+       0,
+       1.1,
+       -3.0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       6.5,
+       3.0,
+       -11.0
+      ],
+      "at": [
+       0,
+       1.0,
+       -3.0
+      ],
+      "fov": 38
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ],
+   "lines": [
+    {
+     "id": "q1",
+     "text": "You can't hang a loaded airplane from a hook to find its balance point. So how do you find it before you fly? With simple arithmetic.",
+     "cite": [
+      "phak-10-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four steps",
+   "about": "Board: the FAA's computational method, one step at a time",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · How it works",
+    "title": "The FAA's four steps",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@q2>The FAA's method has four steps. One",
+      "big": "1",
+      "head": "List each item's weight and arm"
+     },
+     {
+      "t": "@q3",
+      "big": "2",
+      "head": "Weight × arm = moment"
+     },
+     {
+      "t": "@q4",
+      "big": "3",
+      "head": "Add the weights; add the moments"
+     },
+     {
+      "t": "@q5",
+      "big": "4",
+      "head": "CG = total moment ÷ total weight",
+      "body": "Inches from the datum"
+     }
+    ],
+    "out": "@q5$+0.3"
+   },
+   "lines": [
+    {
+     "id": "q2",
+     "text": "The FAA's method has four steps. One: list the weight and arm of everything aboard.",
+     "cite": [
+      "phak-10-7c"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Two: multiply each weight by its arm to get its moment.",
+     "cite": [
+      "phak-10-7c"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "Three: add up all the weights, and all the moments.",
+     "cite": [
+      "phak-10-7c"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "Four: divide the total moment by the total weight. That's the CG, in inches from the datum.",
+     "cite": [
+      "phak-10-7c"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why the limits",
+   "about": "3D in flight over farmland: the label Forward CG at the nose, then Aft CG at the tail",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2400,
+     "z": 2600,
+     "h": 1050,
+     "hdg": 0.6
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       11.5,
+       1.4,
+       -1.5
+      ],
+      "at": [
+       0,
+       1.0,
+       -2.6
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@end",
+      "pos": [
+       11.0,
+       2.0,
+       -4.6
+      ],
+      "at": [
+       0,
+       1.0,
+       -3.4
+      ],
+      "fov": 34
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@q6>Why the limits? With the CG too far forward",
+       "@q7-0.2"
+      ],
+      "text": "Forward CG: higher stall speed, heavier controls",
+      "at": {
+       "st": -20,
+       "y": 2.3
+      },
+      "dx": 120
+     },
+     {
+      "t": [
+       "@q7",
+       "@end"
+      ],
+      "text": "Aft CG: less stable, harder stall and spin recovery",
+      "at": {
+       "st": 160,
+       "y": 2.4
+      },
+      "dx": -100,
+      "kind": "no"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ],
+   "lines": [
+    {
+     "id": "q6",
+     "text": "Why the limits? With the CG too far forward, the airplane stalls at a higher speed, needs more elevator force, and may be hard to flare.",
+     "cite": [
+      "phak-5-43",
+      "phak-10-3"
+     ]
+    },
+    {
+     "id": "q7",
+     "text": "Too far aft, it becomes less stable, and stall and spin recovery get harder, or even impossible.",
+     "cite": [
+      "phak-5-43",
+      "phak-10-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fuel and oil",
+   "about": "The real Learn page: the fuel slider moves from 0 to 44 gallons and the readout gives the pounds",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/learn",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#lesson-wb-learn-fuel .fuelcard",
+       "pad": 18,
+       "max": 1.9
+      },
+      "move": 0.01,
+      "spot": "#lesson-wb-learn-fuel .fuelcard",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#fuel-g",
+        "value": "0"
+       }
+      ]
+     },
+     {
+      "t": "@q8>Fuel is weight too. Avgas weighs six pounds a gallon, and oil seven and a half. Our",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#fuel-g",
+        "from": 0,
+        "to": 44,
+        "dur": 1.6
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q8",
+     "text": "Fuel is weight too. Avgas weighs six pounds a gallon, and oil seven and a half. Our {44|forty-four} gallons weigh {264|two hundred sixty-four} pounds: more than Sam, at {175|one seventy-five}.",
+     "cite": [
+      "phak-10-4",
+      "scenario-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fuel burns",
+   "about": "The real Learn page: the fuel-burn line on the envelope from Takeoff to Landing",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/learn",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#lesson-wb-learn-landing .envcard",
+       "pad": 16
+      },
+      "move": 0.01,
+      "spot": "#env-b"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q9",
+     "text": "As fuel burns, the airplane gets lighter and the CG moves, so check it at landing as well as takeoff. In most small airplanes the tanks sit near the CG, so the move is small.",
+     "cite": [
+      "phak-10-3",
+      "acs-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Shifting weight",
+   "about": "Board: the FAA's weight-shift formula and its worked example (PHAK 10-11)",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · How it works",
+    "title": "Moving weight moves the CG",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@q10>Moving weight doesn't change the total, but it moves the CG. The FAA's formula",
+      "head": "Weight shifted ÷ total weight = CG change ÷ distance moved",
+      "tag": "PHAK 10-11"
+     },
+     {
+      "t": "@q11",
+      "head": "The FAA's example",
+      "body": "100 lb moved 120 in, airplane 8,000 lb",
+      "num": "CG moves 1.5 in",
+      "tn": "@q11>In the FAA's example, {100|a hundred} pounds moved {120|a hundred and twenty} inches in an {8,000|eight thousand}-pound airplane moves the CG"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q10",
+     "text": "Moving weight doesn't change the total, but it moves the CG. The FAA's formula: weight shifted over total weight equals the CG change over the distance moved.",
+     "cite": [
+      "phak-10-10"
+     ]
+    },
+    {
+     "id": "q11",
+     "text": "In the FAA's example, {100|a hundred} pounds moved {120|a hundred and twenty} inches in an {8,000|eight thousand}-pound airplane moves the CG {1.5|one and a half} inches.",
+     "cite": [
+      "phak-10-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: how it works in four lines",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · Recap",
+    "title": "How it works",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@q12>So: weight times arm is moment",
+      "head": "Weight × arm = moment",
+      "tone": "ok"
+     },
+     {
+      "t": "@q12>So: weight times arm is moment. Total moment over total weight is the CG",
+      "head": "Total moment ÷ total weight = CG",
+      "tone": "ok"
+     },
+     {
+      "t": "@q12>So: weight times arm is moment. Total moment over total weight is the CG. Keep it inside the limits",
+      "head": "Inside the limits at takeoff and landing",
+      "tone": "ok"
+     },
+     {
+      "t": "@q12>So: weight times arm is moment. Total moment over total weight is the CG. Keep it inside the limits at takeoff and landing. And to move the CG",
+      "head": "Move weight to move the CG",
+      "tone": "ok"
+     }
+    ],
+    "out": "@q12$+0.4"
+   },
+   "post": 0.9,
+   "lines": [
+    {
+     "id": "q12",
+     "text": "So: weight times arm is moment. Total moment over total weight is the CG. Keep it inside the limits at takeoff and landing. And to move the CG, move weight.",
+     "cite": [
+      "phak-10-7c",
+      "phak-10-10"
+     ]
+    }
+   ]
+  }
+ ]
+}

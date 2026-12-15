@@ -1,0 +1,387 @@
+{
+ "id": "fp-08-v1",
+ "module": 8,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why fuel planning matters",
+ "music": 0,
+ "poster": 8,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Sunrise check",
+   "about": "3D: the airplane on the ramp at sunrise, the camera over the left wing; the wing tanks glow as the voice says \"looks inside\"; label Look in each tank",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cutaway": [
+     {
+      "t": "@a1>Sunrise at Tekamah. Before anyone climbs in, the pilot does something simple: looks inside-0.6",
+      "on": true
+     }
+    ],
+    "zones": [
+     {
+      "t": "@a1>Sunrise at Tekamah. Before anyone climbs in, the pilot does something simple: looks inside-0.4",
+      "st": "fuel"
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@a1>Sunrise at Tekamah. Before anyone climbs in, the pilot does something simple: looks inside each fuel tank-0.3",
+       "@a2>Why not-0.2"
+      ],
+      "text": "Look in each tank",
+      "at": [
+       2.1,
+       2.95,
+       -2.75
+      ],
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@a2>Why not just trust the gauges? Because the FAA says not to depend on them alone. Certification rules only require a fuel gauge to be accurate when it reads empty, and gauge accuracy varies widely, especially in small airplanes. So look, and if the tanks aren't full, measure: a calibrated dipstick-0.5",
+       "@end"
+      ],
+      "text": "Measure what is really there",
+      "at": [
+       2.1,
+       2.95,
+       -2.75
+      ],
+      "kind": "ok"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       7.5,
+       4.6,
+       2.5
+      ],
+      "at": [
+       1.6,
+       2.4,
+       -2.6
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       5.4,
+       4.9,
+       -0.6
+      ],
+      "at": [
+       1.8,
+       2.5,
+       -2.8
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.12) sepia(.22) brightness(.93) hue-rotate(-6deg)"
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sunrise at Tekamah. Before anyone climbs in, the pilot does something simple: looks inside each fuel tank, with their own eyes.",
+     "cite": [
+      "phak-7-26"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Why not just trust the gauges? Because the FAA says not to depend on them alone. Certification rules only require a fuel gauge to be accurate when it reads empty, and gauge accuracy varies widely, especially in small airplanes. So look, and if the tanks aren't full, measure: a calibrated dipstick tells you what's really there.",
+     "cite": [
+      "phak-7-26",
+      "ac-20-105c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why it matters",
+   "about": "Board: more than half of engine power-loss accidents; both preventable",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Why it matters",
+    "title": "Fuel and engine power loss",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b1>Running out of fuel sounds like something that happens to other pilots. But the FAA says fuel exhaustion and fuel starvation together account for more than half",
+      "head": "More than half",
+      "body": "of engine power-loss accidents: fuel exhaustion and fuel starvation together",
+      "tone": "no"
+     },
+     {
+      "t": "@b2>And both can be prevented",
+      "head": "Both can be prevented",
+      "body": "It starts on the ground, with a plan",
+      "tone": "ok"
+     },
+     {
+      "t": "@b2>And both can be prevented. The safest course, the FAA says, is to depart with each tank full",
+      "head": "The safest course",
+      "body": "Depart with each tank full",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Running out of fuel sounds like something that happens to other pilots. But the FAA says fuel exhaustion and fuel starvation together account for more than half of all engine power-loss accidents.",
+     "cite": [
+      "ac-20-105c"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "And both can be prevented. The safest course, the FAA says, is to depart with each tank full. And it all starts on the ground, with a plan.",
+     "cite": [
+      "ac-20-105c"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The tank",
+   "about": "The real Step 8 tank gauge: the burn pieces lit top to bottom, then the reserve line (no numbers yet)",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/plan",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#ftank",
+       "pad": 18,
+       "max": 1.7
+      },
+      "spot": "#ftank",
+      "move": 0.01
+     },
+     {
+      "t": "@c2>What must still be in the tank when you land is the reserve",
+      "spot": "#ftank"
+     },
+     {
+      "t": "@c3>If anything takes longer than planned, a stronger headwind-0.3",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#hw",
+        "from": 0,
+        "to": 25,
+        "dur": 2.0
+       }
+      ]
+     },
+     {
+      "t": "@c3>If anything takes longer than planned, a stronger headwind or a longer route, the pieces grow, and the reserve is what gets used up+0.6",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#hw",
+        "from": 25,
+        "to": 0,
+        "dur": 1.2
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Here's this trip's plan, drawn as a tank. The fuel burns off the top, piece by piece: start and taxi, the climb, then each leg to Sioux City.",
+     "cite": [
+      "scenario-fuel",
+      "phak-16-12"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "What must still be in the tank when you land is the reserve, the red line.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "If anything takes longer than planned, a stronger headwind or a longer route, the pieces grow, and the reserve is what gets used up.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 8 page: its title and its two tabs",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/plan",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".page.fuel",
+       "pad": 10,
+       "top": 10,
+       "max": 1.25
+      },
+      "spot": null,
+      "move": 0.01
+     },
+     {
+      "t": "@d1>That's Step {8|eight}, Fuel planning",
+      "view": {
+       "sel": "#ftabs",
+       "pad": 30,
+       "max": 2.0
+      },
+      "spot": "#ftabs",
+      "move": 1.2
+     }
+    ],
+    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "That's Step {8|eight}, Fuel planning. You'll add up the fuel leg by leg, check the legal reserve, and test the plan against a stronger headwind than forecast.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you'll learn",
+   "about": "Board: three things this module teaches",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · In this module",
+    "title": "What you'll learn",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@d2>In this module: the reserve rule",
+      "head": "The reserve rule",
+      "body": "14 CFR 91.151"
+     },
+     {
+      "t": "@d2>In this module: the reserve rule, why only usable fuel counts",
+      "head": "Only usable fuel counts"
+     },
+     {
+      "t": "@d2>In this module: the reserve rule, why only usable fuel counts, and what to watch in flight",
+      "head": "What to watch in flight",
+      "body": "Fuel used against the plan, at every checkpoint"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "In this module: the reserve rule, why only usable fuel counts, and what to watch in flight, so the tank never surprises you.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What's next",
+   "about": "3D: the airplane on the ramp at sunrise, the camera rising slowly over the wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.7,
+       -1.8
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       7.5,
+       3.2,
+       1.2
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.12) sepia(.22) brightness(.93) hue-rotate(-6deg)"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Next, the key terms.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ]
+}

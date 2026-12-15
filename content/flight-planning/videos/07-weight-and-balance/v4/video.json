@@ -1,0 +1,805 @@
+{
+ "id": "fp-07-v4",
+ "module": 7,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "The practice load, start to finish",
+ "music": 3,
+ "poster": 20,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The question",
+   "about": "3D: the practice loading in the cutaway airplane, seen from the left; the question",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "cutaway": true,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.2,
+       2.6,
+       -8.6
+      ],
+      "at": [
+       0,
+       1.1,
+       -3.4
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       8.6,
+       1.8,
+       -5.2
+      ],
+      "at": [
+       0,
+       1.1,
+       -3.3
+      ],
+      "fov": 36
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Here's the practice load: you, Maya and Sam, three bags, and full main tanks. Is it inside the limits at takeoff, and at landing?",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 1: load it",
+   "about": "3D side cutaway: each station's weight and arm appears as the voice says it",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cutaway": true,
+    "fades": [
+     {
+      "who": "pilot",
+      "t": [
+       "@w1>Step one, load it. You",
+       "@w1>Step one, load it. You+0.5"
+      ],
+      "to": 1
+     },
+     {
+      "who": "front",
+      "t": [
+       "@w1>Step one, load it. You and Maya",
+       "@w1>Step one, load it. You and Maya+0.5"
+      ],
+      "to": 1
+     },
+     {
+      "who": "rearL",
+      "t": [
+       "@w2",
+       "@w2+0.5"
+      ],
+      "to": 1
+     }
+    ],
+    "moves": [
+     {
+      "bag": "duffel",
+      "to": "b1",
+      "t": [
+       "@w3",
+       "@w3+0.9"
+      ],
+      "arc": 0.4
+     },
+     {
+      "bag": "carryon",
+      "to": "b1",
+      "t": [
+       "@w3+0.3",
+       "@w3+1.2"
+      ],
+      "arc": 0.4
+     },
+     {
+      "bag": "backpack",
+      "to": "b1",
+      "t": [
+       "@w3+0.6",
+       "@w3+1.5"
+      ],
+      "arc": 0.4
+     }
+    ],
+    "zones": [
+     {
+      "t": "@w1",
+      "st": "front"
+     },
+     {
+      "t": "@w2",
+      "st": "rear"
+     },
+     {
+      "t": "@w3",
+      "st": "b1"
+     },
+     {
+      "t": "@w4",
+      "st": "fuel"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       10.2,
+       1.7,
+       -3.2
+      ],
+      "at": [
+       0,
+       1.25,
+       -3.2
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       9.8,
+       1.8,
+       -3.0
+      ],
+      "at": [
+       0,
+       1.25,
+       -3.1
+      ],
+      "fov": 36
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@w1>Step one, load it. You and Maya in front: {320|three hundred twenty} pounds",
+       "@end"
+      ],
+      "text": "320 lb at 85 in",
+      "at": {
+       "st": 85,
+       "y": 2.5
+      }
+     },
+     {
+      "t": [
+       "@w2>Sam behind you: {175|a hundred seventy-five}",
+       "@end"
+      ],
+      "text": "175 lb at 121 in",
+      "at": {
+       "st": 121,
+       "y": 0.35
+      }
+     },
+     {
+      "t": [
+       "@w3>The bags: {70|seventy} pounds",
+       "@end"
+      ],
+      "text": "70 lb at 140 in",
+      "at": {
+       "st": 160,
+       "y": 2.5
+      }
+     },
+     {
+      "t": [
+       "@w4>And {44|forty-four} gallons of fuel: {264|two hundred sixty-four} pounds",
+       "@end"
+      ],
+      "text": "264 lb at 75 in",
+      "at": {
+       "st": 60,
+       "y": 3.05
+      },
+      "kind": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Step one, load it. You and Maya in front: {320|three hundred twenty} pounds at {85|eighty-five} inches.",
+     "cite": [
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Sam behind you: {175|a hundred seventy-five} at {121|a hundred twenty-one}.",
+     "cite": [
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "The bags: {70|seventy} pounds at {140|a hundred forty}.",
+     "cite": [
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w4",
+     "text": "And {44|forty-four} gallons of fuel: {264|two hundred sixty-four} pounds at {75|seventy-five}.",
+     "cite": [
+      "scenario-wb",
+      "phak-10-4",
+      "akts-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 2: the moments",
+   "about": "The real worksheet (Step 7, Work it yourself): the moments typed in as the voice says them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/work",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "table.wst",
+       "pad": 14,
+       "max": 1.7
+      },
+      "move": 0.01,
+      "spot": "table.wst"
+     },
+     {
+      "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_front",
+        "value": "27200",
+        "typing": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_rear",
+        "value": "21175",
+        "typing": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}. Baggage, {9,800|ninety-eight hundred}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_baggage",
+        "value": "9800",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w5>Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}. Baggage, {9,800|ninety-eight hundred}. Fuel, {264|two sixty-four}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "264",
+        "typing": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@w5$-0.6",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_fuelMain",
+        "value": "19800",
+        "typing": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "Step two, multiply. Front seats, {27,200|twenty-seven thousand two hundred}. Rear, {21,175|twenty-one thousand, one seventy-five}. Baggage, {9,800|ninety-eight hundred}. Fuel, {264|two sixty-four} times {75|seventy-five}: {19,800|nineteen thousand eight hundred}.",
+     "cite": [
+      "phak-10-7c",
+      "scenario-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 3: add and divide",
+   "about": "The real worksheet: takeoff totals and the CG typed in",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/work",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "table.wst",
+       "pad": 14,
+       "max": 1.7
+      },
+      "move": 0.01,
+      "spot": "table.wst tbody.tots",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_front",
+        "value": "27200"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_rear",
+        "value": "21175"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_baggage",
+        "value": "9800"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "264"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_fuelMain",
+        "value": "19800"
+       }
+      ]
+     },
+     {
+      "t": "@w6>Step three, add. {2,844|Two thousand eight hundred forty-four}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-w_total",
+        "value": "2844",
+        "typing": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@w6>Step three, add. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_total",
+        "value": "233375",
+        "typing": 0.6
+       }
+      ]
+     },
+     {
+      "t": "@w7>Divide: the takeoff CG is {82.06|eighty-two point oh six}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-cg",
+        "value": "82.06",
+        "typing": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w6",
+     "text": "Step three, add. {2,844|Two thousand eight hundred forty-four} pounds, under the {2,950|twenty-nine fifty} maximum, and {233,375|two hundred thirty-three thousand, three seventy-five} pound-inches.",
+     "cite": [
+      "phak-10-7c",
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w7",
+     "text": "Divide: the takeoff CG is {82.06|eighty-two point oh six} inches.",
+     "cite": [
+      "phak-10-7c",
+      "scenario-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 4: landing",
+   "about": "The real worksheet: the fuel burn and the landing CG; then Check my worksheet and the envelope",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/work",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "table.wst.land",
+       "pad": 14,
+       "max": 1.7
+      },
+      "move": 0.01,
+      "spot": "table.wst.land",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_front",
+        "value": "27200"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_rear",
+        "value": "21175"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_baggage",
+        "value": "9800"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "264"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_fuelMain",
+        "value": "19800"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-w_total",
+        "value": "2844"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-m_total",
+        "value": "233375"
+       },
+       {
+        "type": "value",
+        "sel": "#ws-cg",
+        "value": "82.06"
+       },
+       {
+        "type": "click",
+        "sel": "#ws-ok_takeoff-yes"
+       }
+      ]
+     },
+     {
+      "t": "@w8>Step four, landing. Four gallons burn, {24|twenty-four}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-burn_lb",
+        "value": "24",
+        "typing": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@w8>Step four, landing. Four gallons burn, {24|twenty-four} pounds, leaving {2,820|twenty-eight twenty}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-w_land",
+        "value": "2820",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w8>Step four, landing. Four gallons burn, {24|twenty-four} pounds, leaving {2,820|twenty-eight twenty} pounds, {231,575|two thirty-one thousand, five seventy-five}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-m_land",
+        "value": "231575",
+        "typing": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@w8>Step four, landing. Four gallons burn, {24|twenty-four} pounds, leaving {2,820|twenty-eight twenty} pounds, {231,575|two thirty-one thousand, five seventy-five}, and a CG of {82.12|eighty-two point one two}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-cg_land",
+        "value": "82.12",
+        "typing": 0.4
+       },
+       {
+        "type": "click",
+        "sel": "#ws-ok_landing-yes"
+       }
+      ]
+     },
+     {
+      "t": "@w9",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#ws-check"
+       }
+      ],
+      "view": {
+       "sel": "#env-w",
+       "pad": 18,
+       "max": 1.6
+      },
+      "move": 1.0,
+      "spot": "#env-w"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "Step four, landing. Four gallons burn, {24|twenty-four} pounds, leaving {2,820|twenty-eight twenty} pounds, {231,575|two thirty-one thousand, five seventy-five}, and a CG of {82.12|eighty-two point one two}.",
+     "cite": [
+      "scenario-wb",
+      "phak-10-3"
+     ]
+    },
+    {
+     "id": "w9",
+     "text": "Both points are inside the envelope: good to go.",
+     "cite": [
+      "akts-32",
+      "akts-33"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fix a bad load",
+   "about": "3D cutaway: Fix it's tail-heavy load; the CG marker sits behind the aft limit, then Alex moves to the front seat and the CG slides inside",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 1,
+      "rearR": 1
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 20
+    },
+    "cutaway": true,
+    "fades": [
+     {
+      "who": "rearR",
+      "t": [
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex",
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex+0.6"
+      ],
+      "to": 0
+     },
+     {
+      "who": "front",
+      "t": [
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex+0.4",
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex+1.0"
+      ],
+      "to": 1
+     }
+    ],
+    "zones": [
+     {
+      "t": "@w10",
+      "st": "rear",
+      "soft": [
+       "b1"
+      ]
+     },
+     {
+      "t": "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex",
+      "st": "front"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       10.0,
+       1.4,
+       -3.4
+      ],
+      "at": [
+       0,
+       1.15,
+       -3.4
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@end",
+      "pos": [
+       9.4,
+       1.35,
+       -3.3
+      ],
+      "at": [
+       0,
+       1.1,
+       -3.3
+      ],
+      "fov": 34
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@w10>Now a load that fails, from Fix it: two {200|two hundred}-pound friends in back put the CG at {86.40|eighty-six point four}",
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex"
+      ],
+      "text": "CG 86.40 in",
+      "at": {
+       "st": 86.4,
+       "y": 0.42
+      },
+      "kind": "pivot no"
+     },
+     {
+      "t": [
+       "@w10>Now a load that fails, from Fix it: two {200|two hundred}-pound friends in back put the CG at {86.40|eighty-six point four}, behind the aft limit of {85.06|eighty-five point oh six}",
+       "@end"
+      ],
+      "text": "Aft limit 85.06 in",
+      "at": {
+       "st": 85.06,
+       "y": 2.45
+      },
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@w11>The PHAK's fix: put a heavy passenger in front. Move Alex up, and the CG comes to {83.83|eighty-three point eight three}",
+       "@end"
+      ],
+      "text": "CG 83.83 in",
+      "at": {
+       "st": 83.83,
+       "y": 0.42
+      },
+      "kind": "pivot ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w10",
+     "text": "Now a load that fails, from Fix it: two {200|two hundred}-pound friends in back put the CG at {86.40|eighty-six point four}, behind the aft limit of {85.06|eighty-five point oh six}.",
+     "cite": [
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w11",
+     "text": "The PHAK's fix: put a heavy passenger in front. Move Alex up, and the CG comes to {83.83|eighty-three point eight three}, inside.",
+     "cite": [
+      "phak-10-3",
+      "scenario-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Double-check",
+   "about": "Board: two quick checks of any weight and balance answer",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · Watch it done",
+    "title": "Double-check",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@w12>Double-check two things: weight under the maximum",
+      "head": "Weight under the maximum",
+      "tone": "ok"
+     },
+     {
+      "t": "@w12>Double-check two things: weight under the maximum, and the CG",
+      "head": "CG inside the limits, takeoff and landing",
+      "tone": "ok"
+     }
+    ]
+   },
+   "post": 0.9,
+   "lines": [
+    {
+     "id": "w12",
+     "text": "Double-check two things: weight under the maximum, and the CG inside the limits at both ends of the flight.",
+     "cite": [
+      "phak-10-7",
+      "acs-wb"
+     ]
+    }
+   ]
+  }
+ ]
+}

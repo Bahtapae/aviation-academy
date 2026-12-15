@@ -33,3 +33,10 @@ export function addLog(e) { logbook().push(e); save(); }
 export function checkride() { return (S.checkride ||= {}); }
 export function setCheckride(patch) { Object.assign(checkride(), patch); save(); }
 export function resetCheckride(rec) { S.checkride = { ...rec }; save(); }
+
+// ---------------------------------------------------------------- the module videos
+// videos: { [videoId]: { watched } }, videoPrefs: { speed, folded } (the same key, so watching counts as progress)
+export function video(id) { return ((S.videos ||= {})[id] ||= {}); }
+export function setVideo(id, patch) { Object.assign(video(id), patch); save(); }
+export function videoPrefs() { return (S.videoPrefs ||= {}); }
+export function setVideoPrefs(patch) { Object.assign(videoPrefs(), patch); save(); }

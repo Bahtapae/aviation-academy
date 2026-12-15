@@ -1,21 +1,20 @@
 # Aviationary video style (STYLE.md)
 
-Version 1, Dec 15 2026. Status: **draft until saz approves the 20-second style sample** (`sample/`). Once approved,
-this file is locked: every one of the 50 "Plan a Complete Flight" videos follows it, and any change makes a new version
-of this file and is listed in the next stage report.
-
-The sample shows everything below except the SCENE look, which needs the AI clips from `sample/PROMPTS.md`.
+Version 2, Dec 15 2026. Version 1 went with the 20-second style sample. saz approved the sample on Dec 15 2026
+(08:45Z) with two changes: every shot with an airplane uses the site's own 3D airplane model, and the videos are 3D.
+Version 2 makes those changes (section 4 is new) and is the version every video follows. "Changes from version 1" at
+the end lists every difference. Any later change makes version 3 and goes in that stage's report.
 
 ## 1. Format
 
 | Item | Setting |
 |---|---|
-| Picture | 1920×1080, 30 fps constant, H.264 High profile, yuv420p, CRF 18, `-preset slow`, `+faststart` |
+| Picture | 1920×1080, 30 fps constant, H.264 High profile, yuv420p, CRF 27, `-preset slow`, `+faststart` (about 11 MB for 2 minutes) |
 | Sound | AAC 192 kb/s, 48 kHz stereo |
 | Length | 1:55 to 2:05, including the 2-second end card |
 | Narration | 260 to 290 words; about 140 words a minute counting the pauses |
 | Safe area | Nothing important within 96 px of the left and right edges or 64 px of the top. The bottom 200 px belong to the captions while a caption shows. |
-| Files | `<module>/v<n>/fp-<mm>-v<n>.mp4`, `.vtt`, `-transcript.md`, `-poster.jpg` |
+| Files | `<module>/v<n>/`: `fp-<mm>-v<n>.mp4`, `fp-<mm>-v<n>.vtt`, `transcript.txt`, `poster.jpg`, `SCRIPT.md` (the script with sources), `meta.json` (lengths, chapters, loudness), `video.json` (the edit, which `tools/make.py` builds from) |
 
 ## 2. Colours
 
@@ -50,84 +49,59 @@ TEACH text sizes at 1080p: titles 76 px, values and row names 34 px or more, not
 student must read is 34 px or more, about 14 px tall on a phone held sideways. On a phone held upright only titles and
 captions are readable, so the narration and the captions always carry the point too.
 
-## 4. SCENE shots (AI-generated)
+## 4. SCENE shots (our own 3D)
 
-SCENE shots set the mood and tell the story. They never teach a fact, and they never show readable text, numbers,
-letters, instruments, gauges, screens, charts, maps, checklists or paperwork, because AI video makes those look
-plausible but wrong.
+SCENE shots set the mood and tell the story. They never teach a fact. Since version 2 they are **3D renders of the
+site's own models**, not AI video: the Blender Cessna 172S the course already uses (`models/c172s.glb`), with Section 5's
+people, bags and fuel (`models/c172s-loading.glb`), on the Section 3 airport (ramp, runway 18-36, grass, farmland). saz
+asked for this on Dec 15 2026: "use the plane model we already have ... the vids better be 3d". The AI prompts of
+version 1 are kept in the sample folder for the record only; no AI clip is used.
 
-Every SCENE prompt is built from the blocks below, pasted word for word, in this order:
-STYLE, then the references the shot uses (AIRPLANE, PILOT, PASSENGERS, BAGS, a SETTING), then the shot, then AVOID.
+Rules:
+- **The same airplane in every video**: the site's 172S model, white with the magenta stripe. The tail registration is
+  hidden in video (it is a made-up number and would read as a real one). The livery's "AVIATIONARY" name stays: it is
+  the course's own name.
+- **No readable facts in a SCENE**: no numbers, instruments, charts or paperwork in shot. A phone, when the story needs
+  one, shows shapes only (`phone`), never text.
+- **Camera**: slow, eased moves only (a push-in, a slow arc, a rise over the wing). Ramp shots at 38 to 46 degrees of
+  field of view from 2 to 8 m away. Shots of the airplane moving on the runway use a long lens from beside the runway
+  that keeps the wingspan at a set share of the frame (`fit` 0.24 to 0.46), so the airplane never gets small.
+- **Light**: the Section 3 morning sun; ramp scenes get a warmer morning look (`grade`: `saturate(1.05) sepia(.05)`).
+- **A rewind** (going back to before the flight) plays the shot's own time backwards with a cooler, flatter picture and a
+  plain "◀◀" mark, no words (`remap` + `rewind`), with the rewind sound.
+- **Render**: three.js through the site's own scene code, recorded frame by frame (`tools/record-demo.cjs plane3d`) at
+  0.75 of 1080p (1440×810) and scaled up to 1920×1080. This keeps a 3D shot to about 1.2 s a frame on the build machine;
+  the picture is slightly softer than a native 1080p render.
 
-**STYLE**
-> Stylized 3D animated illustration, clean and simple, not photorealistic. Smooth rounded shapes, soft matte materials,
-> soft lighting with gentle gradients, gentle depth of field, calm cinematic framing. Limited palette: deep navy
-> (#07101A, #0D1A26) shadows, magenta (#E0559F) and soft pink (#F48CC4) accents, warm amber (#F2B65A) light, sky blue
-> (#8BBDF2), teal (#5FC9D6) and off-white (#E9EFF3). Slow, smooth camera motion only.
+### Making a SCENE shot
 
-**AIRPLANE** (the same airplane in all 50 videos)
-> A small generic single-engine high-wing training airplane with four seats: white body with one thin magenta stripe
-> along each side, a straight wing on top of the cabin with one diagonal strut under each wing, fixed tricycle landing
-> gear with small rounded wheel fairings, a two-blade propeller with a rounded white spinner, a wide band of cabin
-> windows, a simple swept vertical tail. Clean, slightly toy-like proportions with softly rounded edges. No lettering,
-> no registration number, no logos, no brand markings anywhere on the airplane.
+A SCENE shot is a settings block in the video's `video.json`, played by the `plane3d` demo
+(`walkaround/src/plan/demo/plane3d.js`; its header lists every setting):
 
-**PILOT**
-> An adult pilot in the same simple stylized look: minimal facial features (small dark dot eyes, a simple soft mouth,
-> no detailed nose), short dark hair, navy blue jacket over a light grey shirt, khaki trousers, dark shoes, a simple
-> dark over-ear headset resting around the neck. Calm, friendly, unhurried body language.
-
-**PASSENGERS**
-> Two adult passengers in the same simple stylized look with minimal facial features: one in a teal sweater and dark
-> trousers, one in an amber jacket and jeans.
-
-**BAGS** (the three bags of the weight and balance lessons)
-> A navy duffel bag, a small grey carry-on suitcase with a short handle, and a magenta backpack. Plain, with no labels,
-> tags or writing.
-
-**SETTING: RAMP AT SUNRISE**
-> A small rural airport ramp at sunrise in flat farmland: smooth grey concrete apron, one low simple hangar with plain
-> walls and no signs, short grass at the edges, fields reaching a flat horizon, a clear sky fading from navy at the top
-> to magenta and warm amber at the horizon, long soft shadows, light morning haze.
-
-**SETTING: RUNWAY AND CLIMB-OUT**
-> A long straight runway through flat green and golden farmland under a clear blue morning sky, a few small rounded
-> trees, soft haze at the horizon. The runway has only plain dashed centre line stripes: no numbers, letters or signs.
-
-**SETTING: CRUISE OVER FARMLAND**
-> Seen from the air on a clear morning: a patchwork of green and golden fields, a wide slow river with gentle bends, a
-> few small towns as simple clusters of roofs, soft haze toward a flat horizon.
-
-**AVOID** (end of every prompt)
-> Avoid: readable text, letters, numbers, logos, registration marks, signs, instrument panels, gauges, screens, phone
-> screens, charts, maps, checklists, paperwork; photorealism; fast motion; camera shake; quick cuts; extra people;
-> distorted hands or faces; extra wings, struts or propellers.
-
-New settings for later modules (for example clouds building ahead) are written in the same way, added here, and
-listed in that stage's report.
-
-### Making a SCENE clip (Higgsfield)
-
-| Step | Model | Settings |
-|---|---|---|
-| Reference images, made once for all 50 videos and kept in `refs/` | Nano Banana 2.1 (`nano_banana_2_1`) | resolution `2k`, aspect `16:9`, thinking_level `high`, fixed seed per image (in `sample/PROMPTS.md`) |
-| Each clip | Seedance 2.5 (`seedance_2_5`) | mode `omni_reference`, the shot's reference images as `image_references`, resolution `1080p`, aspect `16:9`, `generate_audio` **false** (all sound is ours), bitrate_mode `high`, duration = the shot length + 0.5 s, rounded up to a whole second |
-
-Seedance has no seed setting, so make two or three takes, keep the best, and note its job id next to the prompt.
-To save credits, try takes as 480p drafts (`draft` true) and finalize the chosen one at 1080p with `draft_job_id`.
-Clips go in the video's `clips/` folder as `scene<n>.mp4`; the edit uses each clip from 0.3 s in.
+| Setting | What it does |
+|---|---|
+| `place` / `world` | where the airplane stands in the Section 3 world (default: the Tekamah tie-down on the ramp) |
+| `load`, `fades`, `moves`, `rig` | who sits where, bags, fuel; people fading in, bags carried to a station, doors |
+| `fly`, `prop`, `propStart` | taxi, takeoff roll, rotation and climb; the propeller |
+| `cam` | camera keys in the airplane's frame (or the world's), with `fov` or `fit` |
+| `labels`, `zones`, `datum`, `cutaway` | TEACH-only extras: words tied to the airplane, glowing stations, the datum plane, the cabin cut open |
+| `grade`, `remap`, `rewind`, `phone` | the look, a rewind, a buzzing phone |
 
 ## 5. TEACH shots (recorded from the site)
 
 TEACH shots are the site's real components in a demo mode (`planning/demo/?demo=<id>`, source
 `walkaround/src/plan/demo/`), driven by the practice scenario data, recorded frame by frame with
-`tools/record-demo.cjs`. Rules:
+`tools/record-demo.cjs`. There are four kinds: `tour` (the real planning page, zoomed and lit part by part, with clicks
+and slider moves played as the voice names them), `board` (a title and items that appear on cue), the demo components
+(the envelope, the seesaw, the beam) and `plane3d` with labels (the 3D airplane teaching a point, such as the datum or
+a station). Rules:
 
 - Layout: kicker, title and subtitle at top left (left 120 px, top 80 px); the label
   **"Training only. Not for actual flight planning or navigation."** in amber at top right (right 96 px, top 64 px);
   the component on the left two-thirds; the list or values on the right.
 - A number appears on screen only while or after the narration says it. Scale numbers are hidden in video
-  (`envelopeSVG(..., {numbers: false})`).
+  (`envelopeSVG(..., {numbers: false})`). On page tours, a stylesheet hides what the voice does not say: source
+  lines, worked examples and any number not yet narrated. The envelope keeps its axis tick marks (no numbers on them).
 - One highlight colour (magenta) for the thing being explained; green and red only for within and outside limits.
 - Motion: the whole shot pushes in slowly from 1.000 to 1.035; an item moves in 0.9 s with ease-in-out; a label
   fades in over 0.35 s. Nothing snaps or flashes.
@@ -230,7 +204,7 @@ phonemizer makes of it (I cannot listen to audio, so this is a phonetic check, n
 
 | Item | Value |
 |---|---|
-| Piece | Original, written for Aviationary (`tools/music.py` writes the MIDI): D major, 60 beats a minute, a slow warm progression (Dmaj9, Dmaj9/F#, Bm9, Gmaj9, Em9, A7sus4, Dmaj9) |
+| Piece | Original, written for Aviationary (`tools/music.py` writes the MIDI; `tools/bed.py` lays it under a whole video in one of four chord orders, all ending on the same chord under the end card): D major, 60 beats a minute, a slow warm progression (Dmaj9, Dmaj9/F#, Bm9, Gmaj9, Em9, A7sus4, Dmaj9) |
 | Instruments | Warm pad, soft acoustic bass, a slow piano arpeggio, strings that swell under a liftoff or the end card |
 | Render | `fluidsynth -ni -q -g 0.5 -r 48000 -F music.wav FluidR3_GM.sf2 music.mid` (FluidSynth 2.3.4) |
 | Level | About 12 dB under the voice, ducked a further 7 dB while the voice speaks |
@@ -238,12 +212,15 @@ phonemizer makes of it (I cannot listen to audio, so this is a phonetic check, n
 
 ## 10. Sound effects
 
-All synthesized by `tools/sfx.py` (original, no recordings), 48 kHz:
+All synthesized by `tools/sfx.py` and `tools/sfxlib.py` (original, no recordings), 48 kHz:
 
 | Sound | Use | Level in the mix |
 |---|---|---|
-| Wind | Soft outdoor air under ramp and ground SCENE shots | −14 dB, ducked 4 dB under the voice |
+| Wind | Soft outdoor air under ramp and ground SCENE shots | −16 or −17 dB, ducked 4 dB under the voice |
 | Click | A value locks in or a bag lands in its station | −14 dB |
+| Taxi | The same engine at taxi power (1,000 RPM) under a taxi shot | −20 dB, ducked 6 dB under the voice |
+| Phone buzz | Two short buzzes (a 172 Hz tone with a rattle) when the story's phone buzzes | −15 dB |
+| Rewind | A rising whoosh, 1.4 s, under a rewind | −14 dB |
 | Engine | The one airplane: 4-cylinder at 2,400 RPM (80 firing pulses a second), two-blade propeller; full level at liftoff, about 9 dB quieter as it climbs away | −9 dB, ducked 6 dB under the voice |
 
 The engine always comes from the same generator with the same settings, so it is the same airplane in every video.
@@ -281,4 +258,18 @@ fades in. No sound effect; the music resolves under it. Identical in all 50 vide
 | Sound effects | Synthesized by `tools/sfx.py` | Ours | No third-party recordings |
 | Fonts | Inter Tight, B612 | SIL OFL 1.1 | Allowed in video and commercial work |
 | TEACH shots | The site's own code and FAA public-domain data | Ours / public domain | FAA documents are US government works |
-| SCENE clips and reference images | Higgsfield (Nano Banana 2.1, Seedance 2.5) | **VERIFY:** the commercial-use terms of the Higgsfield plan used | Record the plan and date here before the first real video ships |
+| 3D airplane, people and bags | The site's own Blender models (`models/c172s.glb`, `models/c172s-loading.glb`), made for this course | Ours | Used since version 2 for every SCENE shot |
+| 3D airport | The site's own Section 3 world (code-built ground, runway, sky) | Ours | |
+| 3D engine | three.js (r170 bundle in the site) | MIT | |
+| SCENE clips from AI | Not used (version 1 planned Higgsfield clips; version 2 replaced them with our own 3D) | n/a | Nothing from Higgsfield is in any video |
+
+## Changes from version 1
+
+| Item | Version 1 | Version 2 | Why |
+|---|---|---|---|
+| SCENE shots | AI video (Higgsfield) from prompts | Our own 3D: the site's Cessna 172S model on the Section 3 airport | saz, Dec 15 2026: use the plane model we have; the videos must be 3D |
+| Tail registration | (AI airplane had no markings) | Hidden in video | A made-up number would read as a real one |
+| Video quality | CRF 18 | CRF 27 | 50 videos at CRF 18 would be about 1.5 GB in the site; CRF 27 is about 11 MB a video |
+| 3D render size | n/a | 1440×810 scaled to 1080p | about 1.2 s a frame on the build machine |
+| Sounds | wind, click, engine | plus taxi, phone buzz, rewind | new story beats |
+| Builder | assemble.py by hand | `tools/make.py <video folder>` builds narration, music, sounds, shots and the final files from `video.json` | one command per video, cached shots |

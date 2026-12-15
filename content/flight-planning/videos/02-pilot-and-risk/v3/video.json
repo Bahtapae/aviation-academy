@@ -1,0 +1,359 @@
+{
+ "id": "fp-02-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "IMSAFE, PAVE, the rules and the attitudes",
+ "music": 2,
+ "poster": 30,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The question",
+   "about": "3D: the pilot alone in the airplane, the camera drifting in from the front",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       1.5,
+       1.7,
+       8.0
+      ],
+      "at": [
+       0,
+       1.2,
+       -1.6
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       1.1,
+       1.55,
+       5.4
+      ],
+      "at": [
+       0.1,
+       1.2,
+       -1.8
+      ],
+      "fov": 38
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "How do you know you're fit to fly, and that the trip is worth the risk? There's a method, and it starts with you.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "IMSAFE",
+   "about": "Board: IMSAFE, each letter with its PHAK question",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · How it works",
+    "title": "IMSAFE",
+    "layout": "letters",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness",
+      "head": "Illness",
+      "body": "Am I sick?",
+      "big": "I"
+     },
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness: am I sick? Medication",
+      "head": "Medication",
+      "body": "Anything that could make me drowsy?",
+      "big": "M"
+     },
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress",
+      "head": "Stress",
+      "body": "Work, money or family pressure?",
+      "big": "S"
+     },
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress: pressure from work, money or family? Alcohol",
+      "head": "Alcohol",
+      "body": "Drinking within 8 hours? Within 24?",
+      "big": "A"
+     },
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress: pressure from work, money or family? Alcohol: have I been drinking within {8|eight} hours? Within {24|twenty-four}? Fatigue",
+      "head": "Fatigue",
+      "body": "Am I rested?",
+      "big": "F"
+     },
+     {
+      "t": "@q1>IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress: pressure from work, money or family? Alcohol: have I been drinking within {8|eight} hours? Within {24|twenty-four}? Fatigue: am I rested? Emotion",
+      "head": "Emotion",
+      "body": "Am I upset?",
+      "big": "E"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q1",
+     "text": "IMSAFE, one question per letter. Illness: am I sick? Medication: could anything I took make me drowsy? Stress: pressure from work, money or family? Alcohol: have I been drinking within {8|eight} hours? Within {24|twenty-four}? Fatigue: am I rested? Emotion: am I upset?",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The rules",
+   "about": "Board: 14 CFR 91.17(a), its four parts, then the hangover note; each number shows as the voice says it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · How it works",
+    "title": "Alcohol and drugs",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@q2>The rule behind the A is {91.17|ninety-one point one seven}: no flying within",
+      "head": "Within 8 hours of a drink",
+      "num": "14 CFR 91.17(a)",
+      "tn": "@q2>The rule behind the A is {91.17|ninety-one point one seven}",
+      "tone": "no"
+     },
+     {
+      "t": "@q2>The rule behind the A is {91.17|ninety-one point one seven}: no flying within {8|eight} hours of a drink, while under the influence",
+      "head": "While under the influence",
+      "tone": "no"
+     },
+     {
+      "t": "@q2>The rule behind the A is {91.17|ninety-one point one seven}: no flying within {8|eight} hours of a drink, while under the influence, on a drug",
+      "head": "On a drug that affects your faculties against safety",
+      "tone": "no"
+     },
+     {
+      "t": "@q2>The rule behind the A is {91.17|ninety-one point one seven}: no flying within {8|eight} hours of a drink, while under the influence, on a drug that affects your faculties against safety, or at",
+      "head": "At 0.04 or more",
+      "tone": "no"
+     },
+     {
+      "t": "@q2>The rule behind the A is {91.17|ninety-one point one seven}: no flying within {8|eight} hours of a drink, while under the influence, on a drug that affects your faculties against safety, or at {0.04|point oh four} or more. And a hangover",
+      "head": "A hangover still counts as under the influence",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q2",
+     "text": "The rule behind the A is {91.17|ninety-one point one seven}: no flying within {8|eight} hours of a drink, while under the influence, on a drug that affects your faculties against safety, or at {0.04|point oh four} or more. And a hangover still counts as under the influence.",
+     "cite": [
+      "cfr-91-17",
+      "phak-17-15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The rules",
+   "about": "Board: 14 CFR 61.53(a) in plain words",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · How it works",
+    "title": "Medical conditions",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@q3>Medical conditions are covered by {61.53|sixty-one point five three}: don't act",
+      "head": "Don't act as pilot in command",
+      "body": "with a condition, or a medication for one, that would keep you from meeting your medical certificate's requirements",
+      "num": "14 CFR 61.53(a)",
+      "tn": "@q3>Medical conditions are covered by {61.53|sixty-one point five three}",
+      "tone": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q3",
+     "text": "Medical conditions are covered by {61.53|sixty-one point five three}: don't act as pilot in command if you know of a condition, or take a medication for one, that would keep you from meeting your medical certificate's requirements.",
+     "cite": [
+      "cfr-61-53"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "PAVE",
+   "about": "The real PAVE quadrants, lit in turn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2/pave",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".paveq",
+       "pad": 16
+      },
+      "spot": ".paveq",
+      "move": 0.01
+     },
+     {
+      "t": "@q4>PAVE widens the view: the pilot",
+      "spot": ".pq-P"
+     },
+     {
+      "t": "@q4>PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft",
+      "spot": ".pq-A"
+     },
+     {
+      "t": "@q4>PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft; the environment",
+      "spot": ".pq-V"
+     },
+     {
+      "t": "@q4>PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft; the environment, from weather to NOTAMs; and external pressures",
+      "spot": ".pq-E"
+     }
+    ],
+    "css": ".cite{visibility:hidden}.pq .here{visibility:hidden}.pq-E .here{visibility:visible}.sgi .why{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "q4",
+     "text": "PAVE widens the view: the pilot, where IMSAFE gives the answers; the aircraft; the environment, from weather to NOTAMs; and external pressures.",
+     "cite": [
+      "phak-2-8",
+      "phak-2-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "3P",
+   "about": "Board: Perceive, Process, Perform",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · How it works",
+    "title": "The 3P model",
+    "layout": "letters",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@q5>To use it all, the FAA's 3P model. Perceive",
+      "head": "Perceive",
+      "body": "the hazards (PAVE helps)",
+      "big": "1"
+     },
+     {
+      "t": "@q5>To use it all, the FAA's 3P model. Perceive the hazards. Process",
+      "head": "Process",
+      "body": "their effect on safety",
+      "big": "2"
+     },
+     {
+      "t": "@q5>To use it all, the FAA's 3P model. Perceive the hazards. Process their effect on safety. Perform",
+      "head": "Perform",
+      "body": "the best course of action",
+      "big": "3"
+     },
+     {
+      "t": "@q5>To use it all, the FAA's 3P model. Perceive the hazards. Process their effect on safety. Perform the best course of action. And keep doing it",
+      "head": "Again and again",
+      "body": "the whole flight",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q5",
+     "text": "To use it all, the FAA's 3P model. Perceive the hazards. Process their effect on safety. Perform the best course of action. And keep doing it, the whole flight.",
+     "cite": [
+      "phak-2-15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hazardous attitudes",
+   "about": "Board: the five hazardous attitudes with their antidotes, word for word from the PHAK",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · How it works",
+    "title": "Attitudes and antidotes",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@q6>Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority",
+      "head": "Anti-authority",
+      "body": "Follow the rules. They are usually right."
+     },
+     {
+      "t": "@q6>Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity",
+      "head": "Impulsivity",
+      "body": "Not so fast. Think first."
+     },
+     {
+      "t": "@q6>Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability",
+      "head": "Invulnerability",
+      "body": "It could happen to me."
+     },
+     {
+      "t": "@q6>Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability: it could happen to me. Macho",
+      "head": "Macho",
+      "body": "Taking chances is foolish."
+     },
+     {
+      "t": "@q6>Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability: it could happen to me. Macho: taking chances is foolish. Resignation",
+      "head": "Resignation",
+      "body": "I'm not helpless. I can make a difference."
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q6",
+     "text": "Last, your own thinking. Each hazardous attitude has an antidote. Anti-authority: follow the rules, they are usually right. Impulsivity: not so fast, think first. Invulnerability: it could happen to me. Macho: taking chances is foolish. Resignation: I'm not helpless, I can make a difference.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ]
+  }
+ ]
+}

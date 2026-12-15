@@ -1,0 +1,472 @@
+{
+ "id": "fp-04-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Route on the sectional: five mistakes and a recap",
+ "music": 2,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Five mistakes",
+   "about": "3D: the airplane cruising toward the river valley",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": 400,
+     "z": 3350,
+     "h": 520,
+     "hdg": 0
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       6.5,
+       -21
+      ],
+      "at": [
+       -10,
+       -38,
+       150
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -2.5,
+       7.5,
+       -19
+      ],
+      "at": [
+       -14,
+       -40,
+       150
+      ],
+      "fov": 50
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m0",
+     "text": "Five route mistakes, and how to catch each one on the ground, before they catch you in the air.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistakes 1 and 2",
+   "about": "The real plotter on the course line at the middle meridian",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "click",
+        "sel": "#lesson-route-draw button[data-act=draw]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=TQE]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=SUX]"
+       }
+      ]
+     },
+     {
+      "t": "@m1>Mistake one: reading the reciprocal. Point the plotter-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-act=show-course]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}"
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Mistake one: reading the reciprocal. Point the plotter the wrong way, and {347|three four seven} becomes {167|one six seven}: the way home. Catch it: a course toward the north-north-west should read in the three hundreds.",
+     "cite": [
+      "phak-16-5"
+     ]
+    },
+    {
+     "id": "m2",
+     "text": "Mistake two: measuring at the wrong place. Meridians come together toward the poles, so measure near the middle of the route, not at one end.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 3",
+   "about": "The real altitude part: the cruising rule, then the magnetic course line",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/altitude",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#lesson-route-altitude [data-spot=rule]",
+       "pad": 24,
+       "max": 1.8
+      },
+      "spot": "#lesson-route-altitude [data-spot=rule]",
+      "move": 0.01
+     },
+     {
+      "t": "@m3>Mistake three: true course in the altitude rule. The rule uses the magnetic course. Here,-0.2",
+      "view": {
+       "sel": "#lesson-route-altitude [data-spot=mc]",
+       "pad": 24,
+       "max": 1.7
+      },
+      "spot": "#lesson-route-altitude [data-spot=mc]",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag{display:none}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Mistake three: true course in the altitude rule. The rule uses the magnetic course. Here, {347|three four seven} true is {344|three four four} magnetic, and both are even, but near north or south they can differ. Catch it: apply the variation first.",
+     "cite": [
+      "cfr-91-159",
+      "phak-16-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 4",
+   "about": "The real chart: a small circle town off the line, then Decatur with its bridge",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/checkpoints",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         675,
+         1380,
+         1135,
+         1840
+        ],
+        "dur": 0.1
+       }
+      ]
+     },
+     {
+      "t": "@m4>Mistake four: a checkpoint that is easy to confuse, like a small circle town with nothing beside it. Catch it-0.2",
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         845,
+         1617,
+         1305,
+         2077
+        ],
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Mistake four: a checkpoint that is easy to confuse, like a small circle town with nothing beside it. Catch it: pick towns with a bridge, a river, a highway or a railroad, and never rely on any single checkpoint. If you miss one, hold your heading and look for the next.",
+     "cite": [
+      "phak-16-18",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 5",
+   "about": "The real airspace part: the Class D stretch lit at the end of the line",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/airspace",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "chart",
+        "box": [
+         700,
+         850,
+         1360,
+         2480
+        ],
+        "dur": 0.1
+       }
+      ]
+     },
+     {
+      "t": "@m5>Mistake five: missing a boundary. Sioux Gateway's Class D-0.2",
+      "do": [
+       {
+        "type": "focus",
+        "sel": "li.seg[data-seg=sux-d]"
+       },
+       {
+        "type": "chart",
+        "box": [
+         515,
+         604,
+         1175,
+         1264
+        ],
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Mistake five: missing a boundary. Sioux Gateway's Class D starts before you reach the field. Catch it: follow the whole line, note where the Class D begins, and plan the call to the tower before you get there.",
+     "cite": [
+      "cfr-91-129"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the five steps of the route",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Route on the sectional · Recap",
+    "title": "The route in five steps",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m6>Recap. Draw the line",
+      "head": "Draw the line"
+     },
+     {
+      "t": "@m6>Recap. Draw the line. Measure the true course",
+      "head": "True course at a middle meridian"
+     },
+     {
+      "t": "@m6>Recap. Draw the line. Measure the true course at a middle meridian, and the distance",
+      "head": "Distance in nautical miles"
+     },
+     {
+      "t": "@m6>Recap. Draw the line. Measure the true course at a middle meridian, and the distance in nautical miles. Pick checkpoints",
+      "head": "Checkpoints that stand out"
+     },
+     {
+      "t": "@m6>Recap. Draw the line. Measure the true course at a middle meridian, and the distance in nautical miles. Pick checkpoints that stand out. Check every block",
+      "head": "Every block of airspace"
+     },
+     {
+      "t": "@m6>Recap. Draw the line. Measure the true course at a middle meridian, and the distance in nautical miles. Pick checkpoints that stand out. Check every block of airspace. Pick an altitude",
+      "head": "Clears the ground, fits the rule"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m6",
+     "text": "Recap. Draw the line. Measure the true course at a middle meridian, and the distance in nautical miles. Pick checkpoints that stand out. Check every block of airspace. Pick an altitude that clears the ground and fits the rule.",
+     "cite": [
+      "phak-16-5",
+      "phak-16-18",
+      "cfr-91-159"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the airplane in cruise high over farmland",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -6000,
+     "z": 600,
+     "h": 900,
+     "hdg": 0.05
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -6,
+       3.0,
+       -16
+      ],
+      "at": [
+       0,
+       1.0,
+       2
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -9,
+       4.0,
+       -13
+      ],
+      "at": [
+       0,
+       1.0,
+       2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m7",
+     "text": "Now open Step {4|four} and plot it yourself.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

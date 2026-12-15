@@ -1,0 +1,500 @@
+{
+ "id": "fp-01-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Turning the mission card into a NWKRAFT checklist",
+ "music": 0,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The mission",
+   "about": "3D: the loaded airplane on the ramp at Tekamah, seen from above the left wing, the camera settling toward the cabin",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       3.2,
+       5.8,
+       4.2
+      ],
+      "at": [
+       0,
+       0.9,
+       -2.4
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       5.2,
+       2.6,
+       1.6
+      ],
+      "at": [
+       0,
+       1.1,
+       -2.6
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Let's turn the practice mission card into a NWKRAFT checklist, so nothing in the rule gets missed.",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Setup",
+   "about": "The real Step 1 page from the top, then in on the mission card",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": null,
+      "spot": null
+     },
+     {
+      "t": "@w0b>Open Step {1|one}, Mission briefing, and read the card",
+      "view": {
+       "sel": ".mission.card",
+       "pad": 18
+      },
+      "move": 1.4
+     }
+    ],
+    "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w0b",
+     "text": "Open Step {1|one}, Mission briefing, and read the card first.",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Read the card",
+   "about": "The real mission card, lit part by part; the date and time show as the voice reads them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".mission.card",
+       "pad": 18
+      },
+      "spot": ".mission .strip",
+      "move": 0.01
+     },
+     {
+      "t": "@w1>Tekamah to Sioux City, about {39|thirty-nine} nautical miles, with Le Mars as the alternate. Saturday",
+      "spot": ".mission .facts>div:first-child"
+     },
+     {
+      "t": "@w2",
+      "spot": ".mission .loads>div:nth-child(1)"
+     },
+     {
+      "t": "@w2>You, Maya and Sam, three bags",
+      "spot": ".mission .loads>div:nth-child(2)"
+     },
+     {
+      "t": "@w2>You, Maya and Sam, three bags, and the main tanks",
+      "spot": ".mission .loads>div:nth-child(3)"
+     },
+     {
+      "t": "@w2>You, Maya and Sam, three bags, and the main tanks full. And one pressure",
+      "spot": ".mission .press"
+     }
+    ],
+    "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .loads>div:nth-child(3) li b{font-size:0}.mission .loads>div:nth-child(3) li b::after{content:\"Main tanks full\";font-size:15px}"
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Tekamah to Sioux City, about {39|thirty-nine} nautical miles, with Le Mars as the alternate. Saturday, June {16|sixteenth}, at {9:30|nine thirty} in the morning, in daylight.",
+     "cite": [
+      "scenario"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "You, Maya and Sam, three bags, and the main tanks full. And one pressure: Maya's family expects you by noon. Remember that for Step {2|two}.",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Letter by letter",
+   "about": "The real NWKRAFT tiles, each lit with its step as the voice names it",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".nwk-tiles",
+       "pad": 20
+      },
+      "spot": ".nwk-tiles",
+      "move": 0.01
+     },
+     {
+      "t": "@w3>Now the checklist, letter by letter, with the step that covers each one. N, NOTAMs",
+      "spot": ".nwk-tiles li:nth-child(1)"
+     },
+     {
+      "t": "@w3>Now the checklist, letter by letter, with the step that covers each one. N, NOTAMs, and R, runway",
+      "spot": ".nwk-tiles li:nth-child(4)"
+     },
+     {
+      "t": "@w4",
+      "spot": ".nwk-tiles li:nth-child(2)"
+     },
+     {
+      "t": "@w5",
+      "spot": ".nwk-tiles li:nth-child(3)"
+     },
+     {
+      "t": "@w5>K, known ATC delays, and A, alternatives",
+      "spot": ".nwk-tiles li:nth-child(5)"
+     },
+     {
+      "t": "@w6",
+      "spot": ".nwk-tiles li:nth-child(6)"
+     },
+     {
+      "t": "@w6>F, fuel requirements: Step {8|eight}, the fuel for the trip plus the reserve. And T",
+      "spot": ".nwk-tiles li:nth-child(7)"
+     }
+    ],
+    "css": ".nwk-tiles li:nth-child(1) a{visibility:hidden}.nwk-tiles li:nth-child(2) a{visibility:hidden}.nwk-tiles li:nth-child(3) a{visibility:hidden}.nwk-tiles li:nth-child(4) a{visibility:hidden}.nwk-tiles li:nth-child(5) a{visibility:hidden}.nwk-tiles li:nth-child(6) a{visibility:hidden}.nwk-tiles li:nth-child(7) a{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w3",
+     "text": "Now the checklist, letter by letter, with the step that covers each one. N, NOTAMs, and R, runway lengths: both in Step {9|nine}, Airports, NOTAMs and airspace, where you read the NOTAMs and the Chart Supplement for all three airports.",
+     "cite": [
+      "nwkraft"
+     ]
+    },
+    {
+     "id": "w4",
+     "text": "W, weather: Step {3|three}, the reports and forecasts for the route and both ends.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    },
+    {
+     "id": "w5",
+     "text": "K, known ATC delays, and A, alternatives: Step {10|ten}, File and fly, where you file the flight plan and plan a diversion.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    },
+    {
+     "id": "w6",
+     "text": "F, fuel requirements: Step {8|eight}, the fuel for the trip plus the reserve. And T, takeoff and landing distances: Step {6|six}, Performance, worked out for today's weight and temperature.",
+     "cite": [
+      "cfr-91-103",
+      "cfr-91-151"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The checklist",
+   "about": "Board: the finished checklist, letter, item and step, each step number showing as the voice says it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Watch it done",
+    "title": "Your NWKRAFT checklist",
+    "layout": "letters",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w7>Now lay it out as a checklist.",
+      "head": "NOTAMs",
+      "big": "N",
+      "num": "Step 9",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.1",
+      "head": "Weather",
+      "big": "W",
+      "num": "Step 3",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.2",
+      "head": "Known ATC delays",
+      "big": "K",
+      "num": "Step 10",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.3",
+      "head": "Runway lengths",
+      "big": "R",
+      "num": "Step 9",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}. R, {9|nine}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.4",
+      "head": "Alternatives",
+      "big": "A",
+      "num": "Step 10",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}. R, {9|nine}. A, {10|ten}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.5",
+      "head": "Fuel requirements",
+      "big": "F",
+      "num": "Step 8",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}. R, {9|nine}. A, {10|ten}. F, {8|eight}"
+     },
+     {
+      "t": "@w7>Now lay it out as a checklist.+0.6",
+      "head": "Takeoff and landing distances",
+      "big": "T",
+      "num": "Step 6",
+      "tn": "@w7>Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}. R, {9|nine}. A, {10|ten}. F, {8|eight}. T, {6|six}"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "Now lay it out as a checklist. N, Step {9|nine}. W, {3|three}. K, {10|ten}. R, {9|nine}. A, {10|ten}. F, {8|eight}. T, {6|six}. Seven letters, five steps.",
+     "cite": [
+      "nwkraft"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Double-check",
+   "about": "The real page's tracker, zoomed in: the seven letters tick one by one",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nwk",
+       "pad": 16,
+       "max": 2.0
+      },
+      "spot": "#nwk ol",
+      "move": 0.01
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(1)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k1"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+0.3",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(2)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k2"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+0.6",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(3)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k3"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+0.9",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(4)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k4"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+1.2",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(5)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k5"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+1.5",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(6)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k6"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters+1.8",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(7)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k7"
+       }
+      ]
+     },
+     {
+      "t": "@w8>To double-check, count: seven letters, and each one has a step. Before you fly, the tracker should read",
+      "spot": "#nwk"
+     }
+    ],
+    "css": "#nwk li a{visibility:hidden}#rail>:not(#nwk){display:none!important}#nwk-h small[class*=k]{font-size:0}#nwk-h small.k1::after{content:\"1 of 7\";font:600 10.5px var(--display)}#nwk-h small.k2::after{content:\"2 of 7\";font:600 10.5px var(--display)}#nwk-h small.k3::after{content:\"3 of 7\";font:600 10.5px var(--display)}#nwk-h small.k4::after{content:\"4 of 7\";font:600 10.5px var(--display)}#nwk-h small.k5::after{content:\"5 of 7\";font:600 10.5px var(--display)}#nwk-h small.k6::after{content:\"6 of 7\";font:600 10.5px var(--display)}#nwk-h small.k7::after{content:\"7 of 7\";font:600 10.5px var(--display)}#nwk-h small:not(.k7){visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "To double-check, count: seven letters, and each one has a step. Before you fly, the tracker should read {7 of 7|seven of seven}. If a letter isn't ticked, that item isn't planned yet, and the flight isn't ready.",
+     "cite": [
+      "nwkraft"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "at": "@w8>To double-check, count: seven letters",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@w8>To double-check, count: seven letters+0.6",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@w8>To double-check, count: seven letters+1.2",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@w8>To double-check, count: seven letters+1.8",
+     "gain_db": -24
+    }
+   ]
+  }
+ ]
+}

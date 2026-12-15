@@ -1,0 +1,373 @@
+{
+ "id": "fp-08-v4",
+ "module": 8,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Fuel for the Tekamah to Sioux City trip, leg by leg",
+ "music": 1,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Full tanks",
+   "about": "3D: the airplane on the ramp in the morning, seen from behind the left wing, the camera drifting in over the wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.2,
+       4.6,
+       -8.5
+      ],
+      "at": [
+       0.8,
+       2.0,
+       -2.8
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.8,
+       5.0,
+       -6.4
+      ],
+      "at": [
+       0.8,
+       2.1,
+       -2.8
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.12) sepia(.22) brightness(.93) hue-rotate(-6deg)"
+   },
+   "lines": [
+    {
+     "id": "w00",
+     "text": "Morning at Tekamah. The main tanks are full, and you've checked them with your own eyes. Now the numbers: how much of that fuel this trip will burn.",
+     "cite": [
+      "scenario-fuel",
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Leg by leg",
+   "about": "The real Step 8 parts table: each part and its gallons lit as the voice says them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/plan",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#fdesk",
+       "pad": 14,
+       "max": 1.2
+      },
+      "spot": "#fdesk",
+      "move": 0.01
+     },
+     {
+      "t": "@w1>First, start and taxi-0.3",
+      "view": {
+       "sel": "#fbars",
+       "pad": 16,
+       "max": 1.6
+      },
+      "spot": "#fbars tbody tr:nth-child(1)",
+      "move": 1.0
+     },
+     {
+      "t": "@w1>First, start and taxi: {1|one} gallon. Then the climb-0.2",
+      "spot": "#fbars tbody tr:nth-child(2)"
+     },
+     {
+      "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur-0.3",
+      "spot": "#fbars tbody tr:nth-child(3)"
+     },
+     {
+      "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport-0.3",
+      "spot": "#fbars tbody tr:nth-child(4)"
+     },
+     {
+      "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport {1.2|one point two}. Sergeant Bluff-0.3",
+      "spot": "#fbars tbody tr:nth-child(5)"
+     },
+     {
+      "t": "@w2>Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport {1.2|one point two}. Sergeant Bluff {0.5|half a gallon}. And Sioux Gateway-0.3",
+      "spot": "#fbars tbody tr:nth-child(6)"
+     },
+     {
+      "t": "@w3",
+      "spot": "#fbars"
+     }
+    ],
+    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fbars tbody.sum{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Let's do the fuel for our trip, Tekamah to Sioux City, on the tank gauge in Step {8|eight}. Full main tanks: {44|forty-four} gallons usable.",
+     "cite": [
+      "scenario-fuel",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "w1",
+     "text": "First, start and taxi: {1|one} gallon. Then the climb: {5|five} minutes, about {1|one} gallon more. Both are this scenario's allowances.",
+     "cite": [
+      "scenario-fuel",
+      "phak-16-21"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Then the legs from the navigation log, at {11.5|eleven point five} gallons an hour: Decatur {1.2|one point two}. Lakeport {1.2|one point two}. Sergeant Bluff {0.5|half a gallon}. And Sioux Gateway {0.2|two tenths}.",
+     "cite": [
+      "scenario-nav",
+      "phak-16-12"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "The trip burns about {5|five} gallons.",
+     "cite": [
+      "scenario-fuel"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The reserve",
+   "about": "The real Check your fuel plan worksheet, filled in as the voice says each number",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/check",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#fcform",
+       "pad": 16,
+       "max": 1.5
+      },
+      "spot": "#fcform",
+      "move": 0.01
+     },
+     {
+      "t": "@w4>On the worksheet: the flight, climb included, about {4|four}-0.3",
+      "spot": "#fc-flight",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#fc-flight",
+        "value": "4",
+        "typing": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@w4>On the worksheet: the flight, climb included, about {4|four} gallons. The day reserve: {30|thirty} minutes at {11.5|eleven point five} gallons an hour is {5.8|five point eight}-0.3",
+      "spot": "#fc-reserve",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#fc-reserve",
+        "value": "5.8",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w4>On the worksheet: the flight, climb included, about {4|four} gallons. The day reserve: {30|thirty} minutes at {11.5|eleven point five} gallons an hour is {5.8|five point eight} gallons. Add it to the trip: {10.8|ten point eight} gallons required-0.6",
+      "spot": "#fc-required",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#fc-required",
+        "value": "10.8",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w4>On the worksheet: the flight, climb included, about {4|four} gallons. The day reserve: {30|thirty} minutes at {11.5|eleven point five} gallons an hour is {5.8|five point eight} gallons. Add it to the trip: {10.8|ten point eight} gallons required. We have {44|forty-four}, so about {39|thirty-nine} are left at landing",
+      "spot": "#fcform fieldset.yn"
+     },
+     {
+      "t": "@w4>On the worksheet: the flight, climb included, about {4|four} gallons. The day reserve: {30|thirty} minutes at {11.5|eleven point five} gallons an hour is {5.8|five point eight} gallons. Add it to the trip: {10.8|ten point eight} gallons required. We have {44|forty-four}, so about {39|thirty-nine} are left at landing. No fuel stop-0.2",
+      "spot": "#fcform [data-spot=stop]"
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "On the worksheet: the flight, climb included, about {4|four} gallons. The day reserve: {30|thirty} minutes at {11.5|eleven point five} gallons an hour is {5.8|five point eight} gallons. Add it to the trip: {10.8|ten point eight} gallons required. We have {44|forty-four}, so about {39|thirty-nine} are left at landing. No fuel stop needed.",
+     "cite": [
+      "cfr-91-151",
+      "scenario-fuel"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What if",
+   "about": "The real what-if sliders: +20 kt with full tanks, then only the fuel required with +5 kt; the status turns red",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/plan",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#fdesk",
+       "pad": 14,
+       "max": 1.2
+      },
+      "spot": "#fdesk",
+      "move": 0.01
+     },
+     {
+      "t": "@w5>Now the what-if. Twenty knots-0.3",
+      "spot": ".whatif",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#hw",
+        "from": 0,
+        "to": 20,
+        "dur": 1.6
+       }
+      ]
+     },
+     {
+      "t": "@w5>Now the what-if. Twenty knots more headwind on every leg: the trip grows to about {5.5|five and a half}-0.2",
+      "spot": "#ftank"
+     },
+     {
+      "t": "@w6>But suppose you'd loaded only the {10.8|ten point eight} gallons-0.4",
+      "spot": ".whatif",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#hw",
+        "from": 20,
+        "to": 0,
+        "dur": 0.8
+       },
+       {
+        "type": "click",
+        "sel": ".whatif [data-ob]:nth-of-type(2)"
+       }
+      ]
+     },
+     {
+      "t": "@w6>But suppose you'd loaded only the {10.8|ten point eight} gallons required. Just five knots more headwind-0.4",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#hw",
+        "from": 0,
+        "to": 5,
+        "dur": 0.8
+       }
+      ]
+     },
+     {
+      "t": "@w6>But suppose you'd loaded only the {10.8|ten point eight} gallons required. Just five knots more headwind, and you'd land with less than the reserve. The gauge turns red-0.2",
+      "spot": "#fdesk"
+     }
+    ],
+    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}#fstat{visibility:visible!important}#hwv,#obv{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "Now the what-if. Twenty knots more headwind on every leg: the trip grows to about {5.5|five and a half} gallons. With full tanks, that's no problem.",
+     "cite": [
+      "cfr-91-151",
+      "scenario-fuel"
+     ]
+    },
+    {
+     "id": "w6",
+     "text": "But suppose you'd loaded only the {10.8|ten point eight} gallons required. Just five knots more headwind, and you'd land with less than the reserve. The gauge turns red: not legal to start that way.",
+     "cite": [
+      "cfr-91-151",
+      "scenario-fuel"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The plan",
+   "about": "Board: the fuel plan in four lines",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Watch it done",
+    "title": "The fuel plan",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w7>So the plan: full tanks",
+      "head": "Full main tanks",
+      "body": "44 gal usable"
+     },
+     {
+      "t": "@w7>So the plan: full tanks, about {39|thirty-nine} gallons left",
+      "head": "About 39 gal at landing",
+      "body": "Reserve 5.8 gal: met",
+      "tone": "ok"
+     },
+     {
+      "t": "@w7>So the plan: full tanks, about {39|thirty-nine} gallons left, legal by a wide margin, and a fuel check",
+      "head": "Fuel check at every checkpoint",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "So the plan: full tanks, about {39|thirty-nine} gallons left, legal by a wide margin, and a fuel check at every checkpoint on the way.",
+     "cite": [
+      "scenario-fuel"
+     ]
+    }
+   ]
+  }
+ ]
+}

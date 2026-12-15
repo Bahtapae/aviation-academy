@@ -1,0 +1,476 @@
+{
+ "id": "fp-07-v5",
+ "module": 7,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Weight and balance: mistakes to avoid, and a recap",
+ "music": 0,
+ "poster": 30,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three traps",
+   "about": "3D: the airplane at the tie-down, the camera low by the main wheel, drifting along the fuselage",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.6,
+       0.55,
+       -1.4
+      ],
+      "at": [
+       0.4,
+       1.0,
+       -4.5
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.0,
+       0.75,
+       -3.4
+      ],
+      "at": [
+       0.2,
+       1.05,
+       -6.2
+      ],
+      "fov": 44
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ],
+   "lines": [
+    {
+     "id": "m0",
+     "text": "Weight and balance goes wrong in the same few ways, again and again. Here are three traps, and how to catch each one.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 1: fuel",
+   "about": "The real worksheet: 44 typed as the fuel weight, flagged, then corrected to 264",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/work",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "table.wst",
+       "pad": 14,
+       "max": 1.7
+      },
+      "move": 0.01,
+      "spot": "table.wst tbody tr:nth-child(5)"
+     },
+     {
+      "t": "@m1>Trap one: the fuel. People write {44|forty-four}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "44",
+        "typing": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@m2>Catch it: fuel is weight. Avgas is six pounds a gallon, so {44|forty-four} gallons is {264|two hundred sixty-four}",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "",
+        "typing": 0
+       },
+       {
+        "type": "value",
+        "sel": "#ws-w_fuelMain",
+        "value": "264",
+        "typing": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Trap one: the fuel. People write {44|forty-four}, the gallons, in the weight column, or leave the fuel out, or use the wrong pounds per gallon.",
+     "cite": [
+      "phak-10-4"
+     ]
+    },
+    {
+     "id": "m2",
+     "text": "Catch it: fuel is weight. Avgas is six pounds a gallon, so {44|forty-four} gallons is {264|two hundred sixty-four} pounds. Oil is seven and a half; in our airplane it's already in the empty weight.",
+     "cite": [
+      "phak-10-4",
+      "akts-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 2: only takeoff",
+   "about": "3D in flight: the fuel tanks glow as the fuel burns; the label The CG moves",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": 1800,
+     "z": -2400,
+     "h": 1100,
+     "hdg": 2.2
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "zones": [
+     {
+      "t": "@m3>Trap two: checking only the takeoff",
+      "st": "fuel"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -7.5,
+       3.4,
+       -6.5
+      ],
+      "at": [
+       0,
+       1.4,
+       -2.6
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -9.0,
+       2.6,
+       -2.0
+      ],
+      "at": [
+       0,
+       1.3,
+       -2.8
+      ],
+      "fov": 38
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@m3>Trap two: checking only the takeoff. Fuel burns",
+       "@end"
+      ],
+      "text": "Fuel burns: the CG moves",
+      "at": {
+       "st": 75,
+       "y": 2.55
+      }
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ],
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Trap two: checking only the takeoff. Fuel burns, the airplane gets lighter, and the CG moves, and it can move out of the envelope. Catch it: work the landing line too, and make sure both points are inside.",
+     "cite": [
+      "phak-10-3",
+      "acs-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 3: over the weight",
+   "about": "The envelope: Fix it's topped-off load sits between the CG limits but above the maximum weight",
+   "demo": "envelope",
+   "cfg": {
+    "kicker": "Weight and balance · Mistakes",
+    "title": "Inside the CG range, over the weight",
+    "points": [
+     {
+      "t": "@m4>Trap three: a CG inside the range",
+      "from": "fx-aux",
+      "label": "Topped off"
+     }
+    ],
+    "band": {
+     "t": "@m4>Trap three: a CG inside the range",
+     "from": "fx-aux"
+    },
+    "items": [
+     {
+      "t": "@m4>Trap three: a CG inside the range",
+      "head": "Topped off: 19 more gallons",
+      "body": "The CG is between the limits",
+      "num": "2,958 lb: over the 2,950 maximum",
+      "tn": "@m4>Trap three: a CG inside the range, on an airplane that's too heavy. Top off the auxiliary tanks, and the load comes to {2,958|two thousand nine hundred fifty-eight}",
+      "tone": "no"
+     },
+     {
+      "t": "@m5",
+      "head": "Catch it",
+      "body": "Check the total weight against the maximum first, then the CG",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Trap three: a CG inside the range, on an airplane that's too heavy. Top off the auxiliary tanks, and the load comes to {2,958|two thousand nine hundred fifty-eight} pounds, over the {2,950|two thousand nine hundred fifty} maximum.",
+     "cite": [
+      "phak-10-7",
+      "scenario-wb",
+      "akts-32"
+     ]
+    },
+    {
+     "id": "m5",
+     "text": "Catch it: check the total weight against the maximum first, then the CG. A CG inside the range doesn't make an overweight airplane safe, or legal.",
+     "cite": [
+      "phak-10-7",
+      "cfr-91-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Remember",
+   "about": "Board: the seesaw memory aid, then the five things to remember in the lesson titles' own words",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · Remember",
+    "title": "Five things to remember",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@m6a",
+      "head": "The seesaw",
+      "body": "Heavier, and farther from the middle, tips harder",
+      "tone": "amber"
+     },
+     {
+      "t": "@m6>Five things to remember. Weight times arm equals moment",
+      "big": "1",
+      "head": "Weight × arm = moment",
+      "page": 1
+     },
+     {
+      "t": "@m6>Five things to remember. Weight times arm equals moment. Total moment divided by total weight equals CG",
+      "big": "2",
+      "head": "Total moment ÷ total weight = CG",
+      "page": 1
+     },
+     {
+      "t": "@m7",
+      "big": "3",
+      "head": "The envelope: maximum weight and the CG limits",
+      "page": 1
+     },
+     {
+      "t": "@m8",
+      "big": "4",
+      "head": "Fuel is weight: 6 pounds a gallon",
+      "page": 1
+     },
+     {
+      "t": "@m9",
+      "big": "5",
+      "head": "Landing: the CG after the fuel burns",
+      "page": 1
+     }
+    ],
+    "out": "@m9$+0.3"
+   },
+   "lines": [
+    {
+     "id": "m6a",
+     "text": "One picture to keep: the seesaw. The heavier the load, and the farther it sits from the middle, the harder it tips.",
+     "cite": [
+      "phak-10-6"
+     ]
+    },
+    {
+     "id": "m6",
+     "text": "Five things to remember. Weight times arm equals moment. Total moment divided by total weight equals CG.",
+     "cite": [
+      "phak-10-7c"
+     ]
+    },
+    {
+     "id": "m7",
+     "text": "The envelope: maximum weight, and the CG limits.",
+     "cite": [
+      "akts-32"
+     ]
+    },
+    {
+     "id": "m8",
+     "text": "Fuel is weight: six pounds a gallon.",
+     "cite": [
+      "phak-10-4"
+     ]
+    },
+    {
+     "id": "m9",
+     "text": "And landing: the CG after the fuel burns.",
+     "cite": [
+      "phak-10-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the loaded airplane with the doors closing, the camera pulling back",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "rig": [
+     {
+      "k": "door_L",
+      "t": [
+       0,
+       0
+      ],
+      "to": 1
+     },
+     {
+      "k": "door_L",
+      "t": [
+       "@m10",
+       "@m10+1.6"
+      ],
+      "to": 0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.7,
+       -1.8
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       8.0,
+       2.4,
+       1.6
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ],
+   "post": 1.0,
+   "lines": [
+    {
+     "id": "m10",
+     "text": "Now try it yourself. Load the airplane, work the numbers, and fix whatever falls outside the lines.",
+     "cite": []
+    }
+   ]
+  }
+ ]
+}

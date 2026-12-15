@@ -443,7 +443,7 @@ function draw3d(host, ctx, sub, alive) {
   const start3d = () => {
     if (!alive()) return;
     W3 = W3M.mount({ host: freeEl, bounds, alt: seatMap, onPick: (p) => { const id = p.kind === 'seat' ? def.people.find((x) => L.seat[x.id] === p.id)?.id : p.kind === 'bag' ? p.id : null; const sel = id && tray.querySelector(`#wh-${id}`); if (sel) { sel.focus(); say(`${sel.closest('.chip').querySelector('.cn b').textContent}: use the menu to move.`); } },
-      onReady: () => { if (!alive()) return; $('#ld3d')?.remove(); W3.view(curView); update(true); } });
+      onReady: () => { if (!alive() || !W3) return; $('#ld3d')?.remove(); W3.view(curView); update(true); } });
     W3.view(curView); update(true);
     if (W3.ready) $('#ld3d')?.remove();
   };

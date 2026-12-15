@@ -1,0 +1,500 @@
+{
+ "id": "fp-05-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why the wind changes your heading",
+ "music": 3,
+ "poster": 6,
+ "verify": [
+  "Drift with no wind correction is computed, not quoted: crosswind 13 kt x sin(346.6 - 305 = 41.6 deg) = 8.6 kt, over the 16 min of cruise legs = 2.3 NM (the scenario wind is made up; the climb is left out)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Pointing one way",
+   "about": "3D: from high behind, the airplane flies along the runway with its nose turned into a crosswind (a crab); labels Points here, Moves here",
+   "demo": "plane3d",
+   "cfg": {
+    "world": true,
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 45,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "fly": {
+     "v": 40.0,
+     "drift": [
+      0,
+      -13.716
+     ]
+    },
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1752.0,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -1682.0,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 10,
+      "pos": [
+       -1376.25,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -1306.25,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 20,
+      "pos": [
+       -1000.5,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -930.5,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 30,
+      "pos": [
+       -624.75,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -554.75,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 40,
+      "pos": [
+       -249.0,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -179.0,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 50,
+      "pos": [
+       126.75,
+       75.0,
+       0.0
+      ],
+      "at": [
+       196.75,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 60,
+      "pos": [
+       502.49,
+       75.0,
+       0.0
+      ],
+      "at": [
+       572.49,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 70,
+      "pos": [
+       878.24,
+       75.0,
+       0.0
+      ],
+      "at": [
+       948.24,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 80,
+      "pos": [
+       1253.99,
+       75.0,
+       0.0
+      ],
+      "at": [
+       1323.99,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@a1>Watch this airplane. Its nose points one way-0.3",
+       "@a2>That is-0.2"
+      ],
+      "text": "Points here",
+      "at": [
+       0,
+       1.2,
+       30
+      ],
+      "dx": 150,
+      "kind": "amber"
+     },
+     {
+      "t": [
+       "@a1>Watch this airplane. Its nose points one way, but it moves another-0.3",
+       "@a2>That is-0.2"
+      ],
+      "text": "Moves here",
+      "at": [
+       10.29,
+       0.4,
+       28.18
+      ],
+      "dx": -60,
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@a3>To hold a line over the ground, you turn the nose partly into the wind-0.3",
+       "@end"
+      ],
+      "text": "Nose into the wind",
+      "at": [
+       0,
+       1.2,
+       30
+      ],
+      "kind": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Watch this airplane. Its nose points one way, but it moves another, sliding along the runway like a boat crossing a river.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "That is the wind at work. The airplane flies through the air, and the whole body of air is moving over the ground.",
+     "cite": [
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "a2b",
+     "text": "Point the nose straight down the course with a wind from the right, and the airplane drifts off to the left.",
+     "cite": [
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "To hold a line over the ground, you turn the nose partly into the wind, just enough that your heading and the wind's push add up to the course you want.",
+     "cite": [
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The triangle",
+   "about": "The real Step 5 wind triangle: its sides lit as the voice names them; the numbers show as they are said",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/wind",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#wt",
+       "pad": 16,
+       "max": 1.6
+      },
+      "spot": "#wt",
+      "move": 0.01
+     },
+     {
+      "t": "@b2>On our trip-0.2",
+      "view": {
+       "sel": "#lesson-nav-wind",
+       "pad": 10,
+       "top": 60,
+       "max": 1.25
+      },
+      "spot": "#wt",
+      "move": 1.2,
+      "do": [
+       {
+        "type": "class",
+        "sel": "#wt",
+        "cls": "vshow",
+        "on": true
+       }
+      ]
+     },
+     {
+      "t": "@b2>On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left",
+      "spot": "#wtread"
+     }
+    ],
+    "css": ".cite{visibility:hidden}#wt text,#wtread{visibility:hidden}#wt.vshow text,#wt.vshow~#wtread{visibility:visible}#wtread{transition:none}"
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Pilots draw it as a triangle: the airplane's heading and true airspeed, plus the wind, give the path over the ground and the groundspeed.",
+     "cite": [
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "On our trip, the wind at {4,500|four thousand five hundred} feet is from {305|three zero five} degrees at {13|thirteen} knots. To hold the course of {347|three four seven}, the nose points {3.2|three point two} degrees left, at {344|three four four}. And the groundspeed drops from {158|one fifty-eight} to {148|one forty-eight} knots.",
+     "cite": [
+      "scenario-nav",
+      "phak-16-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why it matters",
+   "about": "Board: wind ignored, versus a navigation log; what the practical test asks",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · Why it matters",
+    "title": "The wind, ignored or planned",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@c1>Ignore the wind on our trip, and by Sioux Gateway it would push you more than {2|two} nautical miles off",
+      "head": "Ignored",
+      "body": "More than 2 NM off the line by Sioux Gateway",
+      "tone": "no"
+     },
+     {
+      "t": "@c1>Ignore the wind on our trip, and by Sioux Gateway it would push you more than {2|two} nautical miles off the line: far enough to be looking at the wrong town. Fly the numbers",
+      "head": "Planned",
+      "body": "Each checkpoint shows up when you expect it",
+      "tone": "ok"
+     },
+     {
+      "t": "@c3>On the practical test",
+      "head": "The practical test",
+      "body": "Prepare and use a flight log"
+     },
+     {
+      "t": "@c3>On the practical test, you prepare and use a flight log, and reach each checkpoint within {5|five} minutes",
+      "head": "Within 5 minutes",
+      "body": "Of your estimate, at each checkpoint",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Ignore the wind on our trip, and by Sioux Gateway it would push you more than {2|two} nautical miles off the line: far enough to be looking at the wrong town. Fly the numbers from a navigation log, and each checkpoint shows up when you expect it.",
+     "cite": [
+      "scenario-nav",
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "On the practical test, you prepare and use a flight log, and reach each checkpoint within {5|five} minutes of your estimate.",
+     "cite": [
+      "acs-nav"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 5 page: its three tabs lit in turn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/wind",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".page.navlog",
+       "pad": 10,
+       "top": 10,
+       "max": 1.25
+      },
+      "spot": null,
+      "move": 0.01
+     },
+     {
+      "t": "@c2>That's Step {5|five}: the wind triangle-0.3",
+      "view": {
+       "sel": "#ntabs",
+       "pad": 30,
+       "max": 2.2
+      },
+      "spot": "#ntabs nav.tabs a:nth-child(1)",
+      "move": 1.0
+     },
+     {
+      "t": "@c2>That's Step {5|five}: the wind triangle, the heading chain-0.2",
+      "spot": "#ntabs nav.tabs a:nth-child(2)"
+     },
+     {
+      "t": "@c2>That's Step {5|five}: the wind triangle, the heading chain from true course to compass heading, and the navigation log-0.2",
+      "spot": "#ntabs nav.tabs a:nth-child(3)"
+     }
+    ],
+    "css": ".cite{visibility:hidden}#wt text{visibility:hidden}#wtread{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "That's Step {5|five}: the wind triangle, the heading chain from true course to compass heading, and the navigation log, with an E6B if you want one.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What's next",
+   "about": "3D: the airplane in cruise over farmland, seen from behind and above",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -6000,
+     "z": 600,
+     "h": 900,
+     "hdg": 0.05
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -6,
+       3.0,
+       -16
+      ],
+      "at": [
+       0,
+       1.0,
+       2
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -9,
+       4.0,
+       -13
+      ],
+      "at": [
+       0,
+       1.0,
+       2
+      ],
+      "fov": 40
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Next, the eleven key terms behind the log.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

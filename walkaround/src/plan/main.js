@@ -17,6 +17,7 @@ import * as fly from './steps/fly.js';
 import * as later from './steps/later.js';
 import * as extra from './extra.js';
 import './glossary.js';
+import * as videos from './videos.js';
 
 export const STEPS = [
   { n: 1, id: 'brief', title: 'Mission briefing', stage: 1, mod: brief },
@@ -97,6 +98,7 @@ function show() {
     const mod = s.mod || later;
     cur = { n: r.n, api: mod.render(view, ctx) || {} };
   }
+  videos.mount(view, r.n);
   if (r.l) requestAnimationFrame(() => setTimeout(() => highlightLesson(r.l, r.s), 60));
   else if (api.ready) { const h = view.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
@@ -125,6 +127,8 @@ document.querySelector('.skip')?.addEventListener('click', (e) => { e.preventDef
     await loadData(store.all().scenario);
     $('#scn-name').textContent = D.scenario.title.replace(/^Practice flight:\s*/, '');
     addEventListener('hashchange', show);
+    // a step that redraws its own page (a tab, an answer) gets its video strip back; the pages after the steps never do
+    new MutationObserver(() => { const r = route(); if (r.n > 0) videos.mount(view, r.n); }).observe(view, { childList: true });
     show();
     api.ready = true;
   } catch (e) {

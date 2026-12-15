@@ -40,10 +40,36 @@ def main(edit_path):
             filt.append(f"[{cur}][{idx}:v]overlay=0:0:enable='between(t,{c['start']},{c['end']})'[c{j}]"); cur = f'c{j}'
     args += ['-i', P(E['audio'])]; ai = k + (len(E.get('captions', [])) if E.get('burn_captions') else 0)
     args += ['-filter_complex', ';'.join(filt), '-map', f'[{cur}]', '-map', f'{ai}:a', '-t', f'{total:.3f}',
-             '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(fps), '-profile:v', 'high',
+             '-c:v', 'libx264', '-preset', E.get('preset', 'slow'), '-crf', str(E.get('crf', 18)), *(['-tune', E['tune']] if E.get('tune') else []), '-pix_fmt', 'yuv420p', '-r', str(fps), '-profile:v', 'high',
              '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', P(E['out'])]
     subprocess.run(args, check=True)
+    fix_aac_peaks(P(E['out']), P(E['audio']))
     print(json.dumps({'out': E['out'], 'length': round(total, 3), 'shots': used}))
+
+
+def true_peak(f):
+    err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    tail = err[err.rfind('True peak:'):]
+    return float(tail.split('Peak:')[1].split('dBFS')[0])
+
+
+def fix_aac_peaks(out, audio, limit=-1.0):
+    """ffmpeg's own AAC encoder (default 'twoloop' coder) can put a short click above 0 dBFS into a mix that is clean
+    (fp-02-v1: mix -1.9 dBTP, MP4 +4.2 dBTP at 0:21.8). Measure the MP4; if it is over, encode the audio again with the
+    'fast' coder from the clean mix (the video is copied, not re-encoded) and refuse the file if that is still over."""
+    tp = true_peak(out)
+    if tp <= limit:
+        return
+    tmp = out + '.fix.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
+                    '-aac_coder', 'fast', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
+    tp2 = true_peak(tmp)
+    print(json.dumps({'aac_peak_fix': out, 'before_dbtp': tp, 'after_dbtp': tp2}))
+    if tp2 > limit:
+        os.remove(tmp)
+        raise SystemExit(f'audio true peak {tp2} dBTP after re-encode: check the mix')
+    os.replace(tmp, out)
 
 if __name__ == '__main__':
     main(sys.argv[1])

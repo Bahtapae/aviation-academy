@@ -62,4 +62,6 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card && !card.hidden) hide(true); });
 addEventListener('hashchange', () => hide());
 addEventListener('resize', () => { if (owner && card && !card.hidden) place(owner); });
-document.addEventListener('scroll', () => { if (owner && card && !card.hidden) { if (pinned) place(owner); else hide(); } }, true);
+// a pinned card, or the card of a term that has the keyboard focus, follows its term (focusing a term below the fold
+// scrolls the page, and that scroll must not close the card it just opened); a card opened by hovering closes
+document.addEventListener('scroll', () => { if (owner && card && !card.hidden) { if (pinned || owner === document.activeElement) place(owner); else hide(); } }, true);

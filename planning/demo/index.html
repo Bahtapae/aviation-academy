@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo mode · Plan a Complete Flight · Aviationary</title>
 <meta name="robots" content="noindex">
+<script>window.__AA_MODELS = '../../walkaround/models/';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +52,84 @@ html.rec #bar{display:none}html.rec #wrap{width:1920px!important;height:1080px!i
 .dm-load li.on .ic{background:#62D396;border-color:#62D396}
 .dm-load b{font:600 34px/1.1 var(--display);color:#fff}
 .dm-load small{font:400 24px var(--ui);color:var(--muted)}
+/* 3D shots: the site's own airplane, drawn by Section 5's scene (src/wb/scene.js) under any overlay */
+#stage canvas.dm-3d{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;z-index:0}
+.dm3{position:absolute;inset:0;z-index:1;pointer-events:none;background:none}
+/* TEACH "tour": the module's real page in a frame, filmed with zoom, scroll and a spotlight (src/plan/demo/tour.js) */
+.tour .tv{position:absolute;left:0;top:0;transform-origin:0 0}
+.tour .tv iframe{border:0;display:block;background:#07101a}
+.tour .veil{position:absolute;inset:0;pointer-events:none;opacity:0}
+.tour .veil i{position:absolute;display:block;background:rgba(7,16,26,.55);backdrop-filter:blur(7px) brightness(.55);-webkit-backdrop-filter:blur(7px) brightness(.55)}
+.tour .veil .ring{position:absolute;display:block;border:4px solid var(--mag);border-radius:14px;box-shadow:0 0 0 3px rgba(224,85,159,.25),0 0 28px rgba(224,85,159,.35)}
+.tour .dm-train{z-index:3;background:rgba(20,22,18,.92)}
+/* "board": term cards and lists (src/plan/demo/board.js) */
+.board .bd-page{position:absolute;left:120px;right:120px;top:280px;bottom:120px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:22px 28px;align-content:center}
+.board.list .bd-page{grid-template-columns:1fr;gap:16px}
+.board .bd-card{display:flex;gap:26px;align-items:flex-start;padding:24px 30px;border-radius:22px;border:1.5px solid rgba(255,255,255,.1);background:rgba(13,26,38,.78)}
+.board .bd-card.seen{opacity:.62}
+.board .bd-card.now{border-color:var(--mag);background:rgba(224,85,159,.13);box-shadow:0 0 0 2px rgba(224,85,159,.18)}
+.board .bd-big{flex:none;width:92px;height:92px;border-radius:20px;display:grid;place-items:center;font:700 64px/1 var(--display);color:#07101a;background:var(--blue)}
+.board .bd-card.now .bd-big{background:var(--mag-k)}
+.board .bd-txt b{display:block;font:700 40px/1.12 var(--display);color:#fff;letter-spacing:-.01em}
+.board .bd-txt p{margin:8px 0 0;font:400 31px/1.3 var(--ui);color:#D3DDE4}
+.board .bd-txt p.bd-num{font:700 36px var(--display);color:var(--mag-k);font-variant-numeric:tabular-nums}
+.board .bd-txt small{display:block;margin-top:10px;font:600 22px var(--display);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.board .bd-card.ok{border-left:8px solid var(--ok)}.board .bd-card.no{border-left:8px solid var(--no)}.board .bd-card.amber{border-left:8px solid var(--amber)}
+.board.letters .bd-txt b{font-size:44px}
+/* words tied to the 3D airplane (src/plan/demo/plane3d.js) */
+.p3-labels{position:absolute;inset:0}
+.p3-rw{position:absolute;left:84px;top:70px;display:flex;gap:0;opacity:0;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.p3-rw i{width:0;height:0;border-top:30px solid transparent;border-bottom:30px solid transparent;border-right:44px solid rgba(255,255,255,.92);margin-right:-6px}
+.p3-phone{position:absolute;right:150px;bottom:110px;width:250px;height:420px;opacity:0}
+.p3-phone .ph-body{position:absolute;inset:0;border-radius:42px;background:#0c1520;border:7px solid #22313f;box-shadow:0 24px 60px rgba(0,0,0,.5);transform-origin:50% 80%}
+.p3-phone .ph-scr{position:absolute;inset:16px;border-radius:30px;background:linear-gradient(170deg,#173047,#0e1d2b);overflow:hidden}
+.p3-phone .ph-scr i{position:absolute;left:20px;height:46px;border-radius:16px;background:rgba(116,184,232,.55);opacity:.35;transition:none}
+.p3-phone .ph-scr .b1{top:60px;width:150px}.p3-phone .ph-scr .b2{top:124px;width:118px;left:auto;right:20px;background:rgba(224,85,159,.6)}.p3-phone .ph-scr .b3{top:188px;width:160px}
+.p3-phone.on .ph-scr i{opacity:1}
+.p3-phone .ph-scr .dot{top:24px;left:auto;right:22px;width:22px;height:22px;border-radius:50%;background:var(--mag);opacity:0}
+.p3-phone.on .ph-scr .dot{opacity:1}
+.p3-phone .ph-buzz{position:absolute;top:120px;width:60px;height:150px;border:6px solid rgba(255,255,255,.0);border-radius:50%}
+.p3-phone .ph-buzz.l{left:-58px;border-left-color:rgba(255,255,255,.0)}.p3-phone .ph-buzz.r{right:-58px;border-right-color:rgba(255,255,255,.0)}
+.p3-phone.on .ph-buzz.l{border-left-color:rgba(255,255,255,.85)}.p3-phone.on .ph-buzz.r{border-right-color:rgba(255,255,255,.85)}
+.p3-label{position:absolute;left:0;top:0;opacity:0}
+.p3-label span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:10px 20px;border-radius:999px;background:rgba(7,16,26,.82);border:2.5px solid var(--mag);font:700 40px var(--display);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.p3-label.pivot i{position:absolute;left:-34px;top:-4px;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:52px solid var(--mag)}
+.p3-label.pivot span{top:92px}
+.p3-label.blue span{border-color:var(--blue)}.p3-label.ok span{border-color:var(--ok)}.p3-label.no span{border-color:var(--no)}
+/* "seesaw": weight x arm = moment (src/plan/demo/seesaw.js) */
+.seesaw svg.ss{position:absolute;inset:0}
+.seesaw .ss-ful{fill:#24384a;stroke:var(--blue);stroke-width:3}
+.seesaw .ss-ground{stroke:rgba(255,255,255,.18);stroke-width:3}
+.seesaw .ss-board rect{fill:#C7D6E2}
+.seesaw .ss-datum{stroke:var(--amber);stroke-width:3;stroke-dasharray:10 8}
+.seesaw .ss-dt{font:700 30px var(--display);fill:#F7D98A}
+.seesaw .ss-body{fill:var(--blue)}.seesaw .ss-head{fill:var(--blue)}
+.seesaw .ss-body.mag,.seesaw .ss-head.mag{fill:var(--mag-k)}.seesaw .ss-body.ok,.seesaw .ss-head.ok{fill:var(--ok)}
+.seesaw .ss-lb{font:700 34px var(--display);fill:#e9f1fb;paint-order:stroke;stroke:#07101a;stroke-width:6px}
+.seesaw .ss-arm{stroke:rgba(255,255,255,.55);stroke-width:2.5;marker-end:none;stroke-dasharray:3 6}
+.seesaw .ss-in{font:600 28px var(--display);fill:#D3DDE4}
+.seesaw .ss-moms{position:absolute;left:120px;right:120px;bottom:150px;margin:0;padding:0;list-style:none;display:flex;justify-content:center;gap:28px}
+.seesaw .ss-moms li{padding:14px 24px;border-radius:18px;background:rgba(13,26,38,.85);border:1.5px solid rgba(255,255,255,.12);font:600 32px var(--display);color:#fff}
+.seesaw .ss-moms em{font-style:normal;color:var(--mag-k)}
+.seesaw .ss-moms b{color:var(--muted);font-weight:600;margin-right:6px}
+.seesaw .ss-notes{position:absolute;left:120px;top:270px}
+.seesaw .ss-notes p{margin:0;padding:14px 26px;border-radius:999px;background:rgba(98,211,150,.14);border:1.5px solid rgba(98,211,150,.5);font:700 34px var(--display);color:#9BE8BE}
+/* "envelope": the CG envelope with worked points beside cards (src/plan/demo/envelope.js) */
+.envdemo .ev-env{position:absolute;left:96px;top:270px;width:900px}
+.envdemo .ev-env svg{width:100%;height:auto;display:block;overflow:visible}
+.envdemo .env .plot{fill:#0a1621;stroke:var(--line2)}.envdemo .env .gl{stroke:rgba(255,255,255,.05)}.envdemo .env .gl.gm{stroke:rgba(255,255,255,.11)}
+.envdemo .env .envp{fill:rgba(98,211,150,.15);stroke:#62D396;stroke-width:2.6}
+.envdemo .env .maxw{stroke:#F2918A;stroke-width:2;stroke-dasharray:7 5}.envdemo .env .maxt{font:600 17px var(--display);fill:#F2B3AC}
+.envdemo .env .axt{font:600 19px var(--display);fill:#B6C4CE}.envdemo .env .ax{font:600 18px var(--display);fill:#9FB1BE}
+.envdemo .env .pt circle{fill:#62D396;stroke:#07101a;stroke-width:3}.envdemo .env .pt.out circle{fill:var(--no)}
+.envdemo .env .pt text{font:700 22px var(--display);fill:#fff;paint-order:stroke;stroke:#0a1621;stroke-width:5px}
+.envdemo .env .band line{stroke:var(--amber);stroke-width:3}
+.envdemo .ev-cards{position:absolute;left:1060px;right:96px;top:300px;margin:0;padding:0;list-style:none;display:grid;gap:18px}
+.envdemo .bd-card{padding:22px 28px;border-radius:22px;border:1.5px solid rgba(255,255,255,.1);background:rgba(13,26,38,.8)}
+.envdemo .bd-card.no{border-left:8px solid var(--no)}.envdemo .bd-card.ok{border-left:8px solid var(--ok)}
+.envdemo .bd-txt b{display:block;font:700 38px/1.15 var(--display);color:#fff}
+.envdemo .bd-txt p{margin:8px 0 0;font:400 29px/1.3 var(--ui);color:#D3DDE4}
+.envdemo .bd-txt p.bd-num{font:700 34px var(--display);color:var(--mag-k)}
 /* the end card */
 .endcard{display:grid;place-items:center}
 .ec-in{display:grid;justify-items:center;gap:6px;transform-origin:50% 50%}
@@ -64,7 +143,7 @@ html.rec #bar{display:none}html.rec #wrap{width:1920px!important;height:1080px!i
 <div id="bar"><a href="../">← Plan a Complete Flight</a><span>Demo mode (for the module videos)</span><button id="replay" type="button">Replay</button></div>
 <div id="list" hidden></div>
 <div id="wrap"><div id="stage"></div></div>
-<script type="module" src="app/demo.js?v=mxog6qrh"></script>
+<script type="module" src="app/demo.js?v=mxokwm7v"></script>
 
 </body>
 </html>

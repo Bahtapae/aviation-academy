@@ -1,0 +1,455 @@
+{
+ "id": "fp-02-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Pilot and risk check: the key terms",
+ "music": 0,
+ "poster": 25,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Seven terms",
+   "about": "3D: the airplane on the ramp, empty, a slow arc around the tail",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       7.5,
+       2.4,
+       -10.5
+      ],
+      "at": [
+       0,
+       1.2,
+       -3.5
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       9.5,
+       2.0,
+       -6.0
+      ],
+      "at": [
+       0,
+       1.2,
+       -3.3
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "k0",
+     "text": "Seven terms carry this whole step. Here they are, plain words first.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "ADM and risk management",
+   "about": "Board: ADM and risk management, plain words then the FAA wording",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "Deciding, and managing risk",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k1",
+      "head": "Aeronautical decision-making (ADM)",
+      "body": "A systematic approach to the mental process pilots use to consistently determine the best course of action"
+     },
+     {
+      "t": "@k2",
+      "head": "Risk management",
+      "body": "Proactively identify safety-related hazards and mitigate the associated risks"
+     },
+     {
+      "t": "@k2>Risk management: spotting what could go wrong, and making it smaller. Its goal is to proactively identify safety-related hazards and mitigate the associated risks. Like checking",
+      "head": "Like checking the forecast",
+      "body": "and packing a jacket",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Aeronautical decision-making, or ADM: thinking a decision through, the same careful way every time. The FAA calls it a systematic approach to the mental process pilots use to consistently determine the best course of action.",
+     "cite": [
+      "phak-2-1",
+      "phak-g-adm"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "Risk management: spotting what could go wrong, and making it smaller. Its goal is to proactively identify safety-related hazards and mitigate the associated risks. Like checking the forecast and packing a jacket.",
+     "cite": [
+      "phak-2-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "IMSAFE",
+   "about": "Board: the six IMSAFE letters",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "IMSAFE",
+    "layout": "letters",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness",
+      "head": "Illness",
+      "big": "I"
+     },
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication",
+      "head": "Medication",
+      "big": "M"
+     },
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress",
+      "head": "Stress",
+      "big": "S"
+     },
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol",
+      "head": "Alcohol",
+      "big": "A"
+     },
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol, fatigue",
+      "head": "Fatigue",
+      "big": "F"
+     },
+     {
+      "t": "@k3>IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol, fatigue, emotion",
+      "head": "Emotion",
+      "big": "E"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "IMSAFE: a quick check of you. The FAA calls it one of the best ways a single pilot can lower risk. Illness, medication, stress, alcohol, fatigue, emotion.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "PAVE",
+   "about": "Board: the four PAVE letters",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "PAVE",
+    "layout": "letters",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k4>PAVE: four places risk comes from. Pilot",
+      "head": "Pilot in command",
+      "big": "P"
+     },
+     {
+      "t": "@k4>PAVE: four places risk comes from. Pilot, aircraft",
+      "head": "Aircraft",
+      "big": "A"
+     },
+     {
+      "t": "@k4>PAVE: four places risk comes from. Pilot, aircraft, environment",
+      "head": "enVironment",
+      "big": "V"
+     },
+     {
+      "t": "@k4>PAVE: four places risk comes from. Pilot, aircraft, environment, external pressures",
+      "head": "External pressures",
+      "big": "E"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "PAVE: four places risk comes from. Pilot, aircraft, environment, external pressures. It gives you a simple way to remember where to look for risk before each flight.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Personal minimums",
+   "about": "Board: personal minimums and the icy road comparison",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "Personal minimums",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k5",
+      "head": "Personal minimums",
+      "body": "Your own limits, set for your experience, stricter than the legal ones"
+     },
+     {
+      "t": "@k5>Personal minimums: your own limits, set for your experience, and stricter than the legal ones. Like choosing",
+      "head": "Like an icy road",
+      "body": "Slower than the speed limit, by your choice",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Personal minimums: your own limits, set for your experience, and stricter than the legal ones. Like choosing a slower speed than the limit on an icy road.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hazardous attitudes",
+   "about": "Board: the five hazardous attitudes named",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "Hazardous attitudes",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k6>Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority",
+      "head": "Anti-authority"
+     },
+     {
+      "t": "@k6>Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity",
+      "head": "Impulsivity"
+     },
+     {
+      "t": "@k6>Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability",
+      "head": "Invulnerability"
+     },
+     {
+      "t": "@k6>Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability, macho",
+      "head": "Macho"
+     },
+     {
+      "t": "@k6>Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability, macho and resignation",
+      "head": "Resignation"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "Hazardous attitudes: five ways of thinking that lead to poor decisions. Anti-authority, impulsivity, invulnerability, macho and resignation. Each one has an antidote, a thought that counters it, and the FAA says to memorize them.",
+     "cite": [
+      "phak-2-5",
+      "phak-g-ha"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "External pressures",
+   "about": "3D: the pilot on the ramp, the phone buzzing in the corner; the label External pressure",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "phone": [
+     {
+      "t": [
+       "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting-0.4",
+       "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting+0.7"
+      ]
+     },
+     {
+      "t": [
+       "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis-0.5",
+       "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis+0.6"
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       3.0,
+       1.35,
+       -1.7
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.9,
+       1.55,
+       -1.2
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 36
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k7",
+       "@end"
+      ],
+      "text": "External pressure",
+      "at": {
+       "st": 37,
+       "y": 2.0,
+       "x": 0.3
+      },
+      "kind": "no"
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis.",
+     "cite": [
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    },
+    {
+     "name": "buzz",
+     "at": "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting-0.4",
+     "gain_db": -15
+    },
+    {
+     "name": "buzz",
+     "at": "@k7>External pressures: pulls from outside the flight to finish it anyway. Someone waiting for you, a passenger you don't want to disappoint, get-there-itis-0.5",
+     "gain_db": -15
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All seven again",
+   "about": "Board: all seven terms lit in turn",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Key terms",
+    "title": "All seven",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k8>ADM",
+      "head": "Aeronautical decision-making (ADM)"
+     },
+     {
+      "t": "@k8>ADM. Risk management",
+      "head": "Risk management"
+     },
+     {
+      "t": "@k8>ADM. Risk management. IMSAFE",
+      "head": "IMSAFE"
+     },
+     {
+      "t": "@k8>ADM. Risk management. IMSAFE. PAVE",
+      "head": "PAVE"
+     },
+     {
+      "t": "@k8>ADM. Risk management. IMSAFE. PAVE. Personal minimums",
+      "head": "Personal minimums"
+     },
+     {
+      "t": "@k8>ADM. Risk management. IMSAFE. PAVE. Personal minimums. Hazardous attitudes",
+      "head": "Hazardous attitudes"
+     },
+     {
+      "t": "@k8>ADM. Risk management. IMSAFE. PAVE. Personal minimums. Hazardous attitudes. External pressures",
+      "head": "External pressures"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "ADM. Risk management. IMSAFE. PAVE. Personal minimums. Hazardous attitudes. External pressures.",
+     "cite": []
+    }
+   ]
+  }
+ ]
+}

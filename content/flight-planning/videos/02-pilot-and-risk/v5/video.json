@@ -1,0 +1,449 @@
+{
+ "id": "fp-02-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Pilot and risk check: three mistakes and a recap",
+ "music": 1,
+ "poster": 50,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three mistakes",
+   "about": "3D: the airplane on the ramp, a slow push toward the cabin",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.5,
+       2.2,
+       3.0
+      ],
+      "at": [
+       0,
+       1.1,
+       -2.6
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.6,
+       1.8,
+       0.6
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -2.6
+      ],
+      "fov": 38
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m0",
+     "text": "Three risk-check mistakes trip up good pilots, and each one feels reasonable at the time. Here is how each one shows up, and how to catch it.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 1: legal is enough",
+   "about": "Board: mistake one, minimums equal to the legal ones",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Mistakes",
+    "title": "Mistake 1: minimums equal to the law",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m1>Mistake one: personal minimums set equal to the legal ones. Then they add",
+      "head": "How it shows up",
+      "body": "No margin at all",
+      "tone": "no"
+     },
+     {
+      "t": "@m1>Mistake one: personal minimums set equal to the legal ones. Then they add no margin at all. The FAA's point",
+      "head": "Legal is not the same as smart",
+      "body": "For your experience and proficiency"
+     },
+     {
+      "t": "@m1>Mistake one: personal minimums set equal to the legal ones. Then they add no margin at all. The FAA's point is knowing the difference between what's legal and what's smart for your experience. Catch it",
+      "head": "How to catch it",
+      "body": "Every limit sits above the legal floor",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Mistake one: personal minimums set equal to the legal ones. Then they add no margin at all. The FAA's point is knowing the difference between what's legal and what's smart for your experience. Catch it: every limit sits above the legal floor.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 2: in the moment",
+   "about": "3D: the pilot on the ramp, the phone buzzing; label Set limits in advance",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "phone": [
+     {
+      "t": [
+       "@m2>Mistake two: deciding your limits in the moment, on the ramp, with people waiting-0.4",
+       "@m2>Mistake two: deciding your limits in the moment, on the ramp, with people waiting+0.7"
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.5,
+       -1.4
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.4,
+       1.6,
+       -1.7
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 38
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@m2>Mistake two: deciding your limits in the moment, on the ramp, with people waiting. That's when external pressure is strongest. Catch it",
+       "@end"
+      ],
+      "text": "Set limits in advance",
+      "at": {
+       "st": 37,
+       "y": 2.0,
+       "x": 0.3
+      },
+      "kind": "ok"
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m2",
+     "text": "Mistake two: deciding your limits in the moment, on the ramp, with people waiting. That's when external pressure is strongest. Catch it: set them in advance, in a calm, non-flying setting, and treat them as fixed.",
+     "cite": [
+      "phak-2-17",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    },
+    {
+     "name": "buzz",
+     "at": "@m2>Mistake two: deciding your limits in the moment, on the ramp, with people waiting-0.4",
+     "gain_db": -15
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 3: I feel fine",
+   "about": "Board: mistake three, ignoring fatigue or stress",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Mistakes",
+    "title": "Mistake 3: \"I feel fine\"",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m3>Mistake three: \"I feel fine.\" Fatigue and stress hide",
+      "head": "How it shows up",
+      "body": "Fatigue may not show until you make serious errors",
+      "tone": "no"
+     },
+     {
+      "t": "@m3>Mistake three: \"I feel fine.\" Fatigue and stress hide, and the FAA says fatigue may not show until you make serious errors. Catch it",
+      "head": "How to catch it",
+      "body": "Answer every IMSAFE question honestly, every time",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Mistake three: \"I feel fine.\" Fatigue and stress hide, and the FAA says fatigue may not show until you make serious errors. Catch it: answer every IMSAFE question honestly, out loud, every time.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Memory aids",
+   "about": "Board: IMSAFE and PAVE letters",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Recap",
+    "title": "IMSAFE and PAVE",
+    "layout": "letters",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness",
+      "head": "Illness",
+      "big": "I"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication",
+      "head": "Medication",
+      "big": "M"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress",
+      "head": "Stress",
+      "big": "S"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol",
+      "head": "Alcohol",
+      "big": "A"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue",
+      "head": "Fatigue",
+      "big": "F"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion",
+      "head": "Emotion",
+      "big": "E"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion. And PAVE: pilot",
+      "head": "Pilot",
+      "big": "P",
+      "tag": "PAVE"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion. And PAVE: pilot, aircraft",
+      "head": "Aircraft",
+      "big": "A",
+      "tag": "PAVE"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion. And PAVE: pilot, aircraft, environment",
+      "head": "enVironment",
+      "big": "V",
+      "tag": "PAVE"
+     },
+     {
+      "t": "@m4>The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion. And PAVE: pilot, aircraft, environment, external pressures",
+      "head": "External pressures",
+      "big": "E",
+      "tag": "PAVE"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "The memory aids. IMSAFE: illness, medication, stress, alcohol, fatigue, emotion. And PAVE: pilot, aircraft, environment, external pressures.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: three things to remember",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Recap",
+    "title": "Remember",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m5>Remember: no flying",
+      "head": "Alcohol",
+      "body": "Not within 8 hours, not under the influence, not at 0.04 or more",
+      "tone": "no"
+     },
+     {
+      "t": "@m5>Remember: no flying within {8|eight} hours of a drink, under the influence, or at {0.04|point oh four}. Someone waiting",
+      "head": "Someone waiting at the destination",
+      "body": "is an external pressure",
+      "tone": "amber"
+     },
+     {
+      "t": "@m5>Remember: no flying within {8|eight} hours of a drink, under the influence, or at {0.04|point oh four}. Someone waiting at the destination is an external pressure. Your personal minimums",
+      "head": "Personal minimums",
+      "body": "Stricter than the law, set before the trip",
+      "tone": "ok"
+     },
+     {
+      "t": "@m5>Remember: no flying within {8|eight} hours of a drink, under the influence, or at {0.04|point oh four}. Someone waiting at the destination is an external pressure. Your personal minimums are stricter than the law, and set before the trip. And when you catch",
+      "head": "A hazardous attitude?",
+      "body": "Label it, then say its antidote",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Remember: no flying within {8|eight} hours of a drink, under the influence, or at {0.04|point oh four}. Someone waiting at the destination is an external pressure. Your personal minimums are stricter than the law, and set before the trip. And when you catch a hazardous attitude, label it, then say its antidote.",
+     "cite": [
+      "cfr-91-17",
+      "phak-2-9",
+      "phak-2-17",
+      "phak-2-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the airplane on the ramp, the camera rising slowly over the wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.7,
+       -1.8
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       7.5,
+       3.2,
+       1.2
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m6",
+     "text": "Now try it yourself. Open Step {2|two}, run IMSAFE on you, sort the trip with PAVE, and set your personal minimums before you need them.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "id": "fp-08-v2",
+ "module": 8,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Fuel planning: the key terms",
+ "music": 1,
+ "poster": 20,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Eight terms",
+   "about": "3D: the airplane on the ramp, a slow arc along the left wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       8.0,
+       2.6,
+       1.5
+      ],
+      "at": [
+       1.5,
+       2.2,
+       -2.6
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       8.5,
+       3.0,
+       -4.5
+      ],
+      "at": [
+       1.5,
+       2.2,
+       -2.8
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "k0",
+     "text": "Eight terms carry fuel planning. Plain words first, then the FAA wording.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Usable fuel",
+   "about": "3D: the wing tanks glowing in the cutaway; labels Usable fuel, then 44 gal usable as the voice says it",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cutaway": true,
+    "zones": [
+     {
+      "t": "@k1>Usable fuel",
+      "st": "fuel"
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k1>Usable fuel-0.2",
+       "@k2>In our sample airplane, the main tanks-0.3"
+      ],
+      "text": "Usable fuel: the engine can get it",
+      "at": [
+       2.1,
+       2.95,
+       -2.75
+      ],
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@k2>In our sample airplane, the main tanks hold {44|forty-four} gallons-0.4",
+       "@end"
+      ],
+      "text": "44 gal usable",
+      "at": [
+       2.1,
+       2.95,
+       -2.75
+      ],
+      "kind": "ok"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.6,
+       4.8,
+       0.8
+      ],
+      "at": [
+       1.8,
+       2.4,
+       -2.7
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       5.6,
+       5.1,
+       -1.4
+      ],
+      "at": [
+       1.8,
+       2.4,
+       -2.8
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Usable fuel: the fuel the engine can actually get. Unusable fuel is what's left in the tanks that, by their design, the engine can't use. You plan with usable fuel only.",
+     "cite": [
+      "ac-20-105c"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "In our sample airplane, the main tanks hold {44|forty-four} gallons of usable fuel.",
+     "cite": [
+      "akts-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Burn and mixture",
+   "about": "Board: fuel burn, then mixture",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Key terms",
+    "title": "Fuel burn and mixture",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k3>Fuel burn",
+      "head": "Fuel burn",
+      "body": "Gallons an hour, from the cruise table for the power setting"
+     },
+     {
+      "t": "@k3>Fuel burn: how many gallons an hour the engine uses. It depends on the power setting, so it comes from the cruise table. On this trip, {11.5|eleven point five} gallons an hour.-0.2",
+      "head": "11.5 gal/h",
+      "body": "This trip",
+      "tone": "amber"
+     },
+     {
+      "t": "@k4>Mixture",
+      "head": "Mixture",
+      "body": "Leaning it decreases fuel flow, to match thinner air"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "Fuel burn: how many gallons an hour the engine uses. It depends on the power setting, so it comes from the cruise table. On this trip, {11.5|eleven point five} gallons an hour.",
+     "cite": [
+      "phak-16-12",
+      "akts-35",
+      "scenario-nav"
+     ]
+    },
+    {
+     "id": "k4",
+     "text": "Mixture: the fuel-to-air setting. Leaning the mixture decreases fuel flow, to match the thinner air up high.",
+     "cite": [
+      "phak-7-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Reserve",
+   "about": "Board: the VFR fuel reserve, day and night",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Key terms",
+    "title": "Fuel reserve",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k5>Fuel reserve",
+      "head": "Fuel reserve",
+      "body": "Still in the tanks when you land"
+     },
+     {
+      "t": "@k5>Fuel reserve: the fuel you plan to still have when you land. By day, at least {30|thirty} minutes at normal",
+      "head": "Day: 30 minutes",
+      "body": "at normal cruising speed",
+      "tone": "ok"
+     },
+     {
+      "t": "@k5>Fuel reserve: the fuel you plan to still have when you land. By day, at least {30|thirty} minutes at normal cruising speed. At night, {45|forty-five}-0.2",
+      "head": "Night: 45 minutes",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Fuel reserve: the fuel you plan to still have when you land. By day, at least {30|thirty} minutes at normal cruising speed. At night, {45|forty-five}.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Exhaustion and starvation",
+   "about": "Board: exhaustion and starvation side by side",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Key terms",
+    "title": "Two ways to lose the engine",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k6>Fuel exhaustion",
+      "head": "Fuel exhaustion",
+      "body": "No fuel on board",
+      "tone": "no"
+     },
+     {
+      "t": "@k6>Fuel exhaustion: no fuel on board. Fuel starvation",
+      "head": "Fuel starvation",
+      "body": "Fuel on board, but it isn't reaching the engine",
+      "tone": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "Fuel exhaustion: no fuel on board. Fuel starvation: fuel on board, but it isn't reaching the engine, like a tank selected that's run dry while the other is full.",
+     "cite": [
+      "ac-20-105c",
+      "afh-13-34"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Sump and drains",
+   "about": "Board: the fuel sump and drains",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Key terms",
+    "title": "Fuel sump and drains",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k6b>Fuel sump",
+      "head": "Fuel sump and drains",
+      "body": "The low points, where water and dirt settle"
+     },
+     {
+      "t": "@k6b>Fuel sump and drains: the low points of the fuel system, where water and dirt settle. Before each flight",
+      "head": "Before each flight",
+      "body": "Drain a sample; check for water and contaminants",
+      "tone": "amber"
+     },
+     {
+      "t": "@k6b>Fuel sump and drains: the low points of the fuel system, where water and dirt settle. Before each flight, drain a sample and check it for water and contaminants. Never take off",
+      "head": "Never take off until they are gone",
+      "tone": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k6b",
+     "text": "Fuel sump and drains: the low points of the fuel system, where water and dirt settle. Before each flight, drain a sample and check it for water and contaminants. Never take off until they are gone.",
+     "cite": [
+      "phak-7-27"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All together",
+   "about": "Board: all the terms lit in turn",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · Key terms",
+    "title": "All together",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k7>Usable fuel",
+      "head": "Usable fuel"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn",
+      "head": "Fuel burn"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture",
+      "head": "Mixture"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture. Reserve",
+      "head": "Reserve"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture. Reserve. Exhaustion",
+      "head": "Exhaustion"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture. Reserve. Exhaustion. Starvation",
+      "head": "Starvation"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture. Reserve. Exhaustion. Starvation. Sump and drains",
+      "head": "Sump and drains"
+     },
+     {
+      "t": "@k7>Usable fuel. Fuel burn. Mixture. Reserve. Exhaustion. Starvation. Sump and drains. And the gauges",
+      "head": "The gauges: check them by eye"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "Usable fuel. Fuel burn. Mixture. Reserve. Exhaustion. Starvation. Sump and drains. And the gauges? Check them against your own eyes, every time.",
+     "cite": [
+      "phak-7-26"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,10 +23,11 @@ export const FW = 1.552, IN = 0.0254;
 export const st2z = (st) => -(FW + st * IN);
 export const z2st = (z) => (-z - FW) / IN;
 
-export function createScene({ onPick, onReady, onError, bounds } = {}) {
+export function createScene({ onPick, onReady, onError, bounds, antialias = true, keepExtra = [] } = {}) {
   trackLoads();
   // a stand-in that draws nothing when this browser has no WebGL: the page's worksheet, graphs and questions keep working
-  const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  // (antialias: only the video demo mode turns it off, to compare speed in software rendering)
+  const renderer = makeRenderer({ antialias, powerPreference: 'high-performance', preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false; renderer.localClippingEnabled = true;
@@ -61,7 +62,7 @@ export function createScene({ onPick, onReady, onError, bounds } = {}) {
   // ---------------------------------------------------------------- loading
   async function load() {
     man = await fetch(MODELS + 'c172s-loading.json').then((r) => { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); });
-    const keep = [...man.cutaway.hide_nodes, ...man.cutaway.hide_nodes_only_in_published_model, 'Seat_Pilot', 'Seat_Copilot', 'Seat_Pilot_Back', 'Seat_Copilot_Back', 'Seat_Rear_Bench', 'Seat_Rear_Bench_Back', 'Cabin_Liner_R', /^Livery_Name_/];
+    const keep = [...man.cutaway.hide_nodes, ...man.cutaway.hide_nodes_only_in_published_model, 'Seat_Pilot', 'Seat_Copilot', 'Seat_Pilot_Back', 'Seat_Copilot_Back', 'Seat_Rear_Bench', 'Seat_Rear_Bench_Back', 'Cabin_Liner_R', /^Livery_Name_/, ...keepExtra];
     const [plane, gltf] = await Promise.all([
       loadPlane2({ base: MODELS, keep }),
       (async () => { const draco = new DRACOLoader().setDecoderPath(MODELS + 'draco/'); const g = await new GLTFLoader().setDRACOLoader(draco).loadAsync(MODELS + 'c172s-loading.glb'); draco.dispose(); return g; })(),
@@ -349,5 +350,22 @@ export function createScene({ onPick, onReady, onError, bounds } = {}) {
     project(p) { _v.copy(p).project(nearCam); return { x: (_v.x * 0.5 + 0.5) * innerWidth, y: (-_v.y * 0.5 + 0.5) * innerHeight, on: _v.z < 1 }; },
     pickAt, get time() { return t; },
     pause(on) { paused = !!on; }, get paused() { return paused; },
+    // Demo mode for the module videos (planning/demo/): with the page's own loop paused, draw exactly one frame with
+    // a given camera (scene frame: the airplane's pivot at the origin, nose along +x), time and size. Sections 5 and 11
+    // never call it, so nothing they show changes.
+    video: {
+      craft, sim, world, sun, nodes, anchors, loads, setCutaway, highlight,
+      draw({ dt = 0, t = 0, eye, at, fov = 35, w = 1920, h = 1080, fillLight = 0 }) {
+        const s = renderer.getSize(new THREE.Vector2()); if (s.x !== w || s.y !== h) renderer.setSize(w, h, false);
+        if (np) { np.step(dt, t); zoneStep(t); }
+        for (const c of [farCam, nearCam]) { c.position.copy(eye); c.up.set(0, 1, 0); c.lookAt(at); c.fov = fov; c.aspect = w / h; c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
+        nearCam.near = 0.05; nearCam.far = 6000; nearCam.updateProjectionMatrix(); fill.position.copy(eye); fill.intensity = fillLight; fill.distance = 9;
+        world.update(dt, { x: sim.x, z: sim.z, alt: sim.h, hdg: sim.hdg }, farCam.position, t);
+        sun.position.copy(craft.position).addScaledVector(world.sunScene, 30); sun.target.position.copy(craft.position); sunOut.position.copy(world.sunScene).multiplyScalar(1000);
+        inside.environmentRotation.y = sim.hdg;
+        const U = world.uniforms, sm = sun.shadow.map; if (sm) { U.uShMap.value = sm.texture; U.uShMat.value.copy(sun.shadow.matrix); } U.uShOn.value.set(sm ? 0.85 : 0, 1 + sim.h * 0.75); U.uJet.value.w = 0;
+        renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam);
+      },
+    },
   };
 }

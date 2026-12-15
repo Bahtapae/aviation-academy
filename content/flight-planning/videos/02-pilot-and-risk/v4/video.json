@@ -1,0 +1,494 @@
+{
+ "id": "fp-02-v4",
+ "module": 2,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Running IMSAFE, PAVE and personal minimums on our pilot",
+ "music": 1,
+ "poster": 60,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The morning",
+   "about": "3D: the pilot alone in the left seat on the ramp, seen through the open door, the camera easing in",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.5,
+       -1.3
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.3,
+       1.45,
+       -1.5
+      ],
+      "at": [
+       0.25,
+       1.15,
+       -2.45
+      ],
+      "fov": 38
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Let's run Step {2|two} on our pilot, the morning of the flight.",
+     "cite": [
+      "scenario-risk"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "IMSAFE",
+   "about": "The real IMSAFE cards: Medication, Alcohol and Fatigue, each example lit as the voice reads it",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "ol.ims",
+       "pad": 16
+      },
+      "spot": null,
+      "move": 0.01
+     },
+     {
+      "t": "@w1",
+      "view": {
+       "sel": ".imc:nth-child(2)",
+       "pad": 14,
+       "max": 1.7
+      },
+      "spot": ".imc:nth-child(2)",
+      "move": 1.0
+     },
+     {
+      "t": "@w2",
+      "view": {
+       "sel": ".imc:nth-child(4)",
+       "pad": 14,
+       "max": 1.7
+      },
+      "spot": ".imc:nth-child(4)",
+      "move": 1.0,
+      "do": [
+       {
+        "type": "class",
+        "sel": ".imc:nth-child(4)",
+        "cls": "vx"
+       }
+      ]
+     },
+     {
+      "t": "@w3",
+      "view": {
+       "sel": ".imc:nth-child(5)",
+       "pad": 14,
+       "max": 1.7
+      },
+      "spot": ".imc:nth-child(5)",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}.imc .take{visibility:hidden}.imc:nth-child(4) .phq{visibility:hidden}.imc:nth-child(4):not(.vx) .ex{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w0b",
+     "text": "Start with IMSAFE.",
+     "cite": [
+      "scenario-risk"
+     ]
+    },
+    {
+     "id": "w1",
+     "text": "Medication: last night, an allergy pill with diphenhydramine. It can cause drowsiness for a long time. If in doubt, ask an aviation medical examiner before you fly.",
+     "cite": [
+      "phak-17-16",
+      "phak-17-18"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Alcohol: two beers that ended at {11:00 PM|eleven PM}, and takeoff at {9:30 AM|nine thirty AM}. That clears the {8|eight} hours, but a hangover would still mean under the influence.",
+     "cite": [
+      "cfr-91-17",
+      "phak-17-15"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "Fatigue: about four hours of sleep. The FAA calls fatigue one of the most insidious hazards, because you may not notice it until you make serious errors.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "PAVE",
+   "about": "The real PAVE sorting game: four items sorted as the voice names them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2/pave",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".sortgame",
+       "pad": 14,
+       "top": 10,
+       "max": 1.25
+      },
+      "spot": ".sgl",
+      "move": 0.01
+     },
+     {
+      "t": "@w4>Now PAVE. Maya's family expects you by noon: E, external-0.2",
+      "spot": ".sgi[data-it=\"s1\"]",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".sgi[data-it=\"s1\"] [data-pave=\"E\"]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot-0.2",
+      "spot": ".sgi[data-it=\"s2\"]",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".sgi[data-it=\"s2\"] [data-pave=\"P\"]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot. A full load with the auxiliary tanks topped off would be overweight: A, the aircraft-0.2",
+      "spot": ".sgi[data-it=\"s3\"]",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".sgi[data-it=\"s3\"] [data-pave=\"A\"]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot. A full load with the auxiliary tanks topped off would be overweight: A, the aircraft. Gusty winds at Sioux City: V, environment-0.2",
+      "spot": ".sgi[data-it=\"s4\"]",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".sgi[data-it=\"s4\"] [data-pave=\"V\"]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.pq .here{visibility:hidden}.pq-E .here{visibility:visible}.sgi .why{visibility:hidden}.sortgame .score{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot. A full load with the auxiliary tanks topped off would be overweight: A, the aircraft. Gusty winds at Sioux City: V, environment.",
+     "cite": [
+      "phak-2-8",
+      "phak-2-9",
+      "scenario-risk"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "at": "@w4>Now PAVE. Maya's family expects you by noon: E, external-0.2",
+     "gain_db": -22
+    },
+    {
+     "name": "click",
+     "at": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot-0.2",
+     "gain_db": -22
+    },
+    {
+     "name": "click",
+     "at": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot. A full load with the auxiliary tanks topped off would be overweight: A, the aircraft-0.2",
+     "gain_db": -22
+    },
+    {
+     "name": "click",
+     "at": "@w4>Now PAVE. Maya's family expects you by noon: E, external pressures. Four hours of sleep: P, the pilot. A full load with the auxiliary tanks topped off would be overweight: A, the aircraft. Gusty winds at Sioux City: V, environment-0.2",
+     "gain_db": -22
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The pressure",
+   "about": "Board: three ways the PHAK suggests to release the pressure",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Watch it done",
+    "title": "Release the pressure",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w5>The external pressure is the one to manage first. The handbook suggests building in extra time",
+      "head": "Build in extra time",
+      "tone": "ok"
+     },
+     {
+      "t": "@w5>The external pressure is the one to manage first. The handbook suggests building in extra time, telling the people waiting",
+      "head": "Tell them you may be late",
+      "tone": "ok"
+     },
+     {
+      "t": "@w5>The external pressure is the one to manage first. The handbook suggests building in extra time, telling the people waiting that you may be late, and having another plan",
+      "head": "Have another plan",
+      "body": "Like leaving early enough to drive",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "The external pressure is the one to manage first. The handbook suggests building in extra time, telling the people waiting that you may be late, and having another plan, like leaving early enough to drive.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Personal minimums",
+   "about": "The real personal minimums form, filled in field by field; each number shows as the voice says it",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/2/minimums",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#mins .mf:nth-of-type(1)",
+       "pad": 20,
+       "max": 1.45
+      },
+      "spot": "#mins .mf:nth-of-type(1)",
+      "move": 0.01
+     },
+     {
+      "t": "@w6>Last, personal minimums. The grey mark is the legal floor. Our pilot sets",
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#m-ceilingFt-r",
+        "from": 1000,
+        "to": 3000,
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "t": "@w6>Last, personal minimums. The grey mark is the legal floor. Our pilot sets a ceiling of {3,000|three thousand} feet, not the legal {1,000|one thousand}, and {5|five}-0.4",
+      "view": {
+       "sel": "#mins .mf:nth-of-type(2)",
+       "pad": 20,
+       "max": 1.45
+      },
+      "spot": "#mins .mf:nth-of-type(2)",
+      "move": 0.8,
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#m-visSM-r",
+        "from": 3,
+        "to": 5,
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "t": "@w7",
+      "view": {
+       "sel": "#mins .mf:nth-of-type(3)",
+       "pad": 20,
+       "max": 1.45
+      },
+      "spot": "#mins .mf:nth-of-type(3)",
+      "move": 0.8,
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#m-windKt-r",
+        "from": 0,
+        "to": 15,
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "t": "@w7>Winds up to {15|fifteen} knots, a crosswind",
+      "view": {
+       "sel": "#mins .mf:nth-of-type(4)",
+       "pad": 20,
+       "max": 1.45
+      },
+      "spot": "#mins .mf:nth-of-type(4)",
+      "move": 0.8,
+      "do": [
+       {
+        "type": "slide",
+        "sel": "#m-xwindKt-r",
+        "from": 0,
+        "to": 10,
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "t": "@w7>Winds up to {15|fifteen} knots, a crosswind of {10|ten}, as far as their experience goes, and day only",
+      "view": {
+       "sel": "#mins fieldset.night",
+       "pad": 30,
+       "max": 1.6
+      },
+      "spot": "#mins fieldset.night",
+      "move": 0.8,
+      "do": [
+       {
+        "type": "click",
+        "sel": "#mins fieldset.night label:first-child input"
+       }
+      ]
+     },
+     {
+      "t": "@w7>Winds up to {15|fifteen} knots, a crosswind of {10|ten}, as far as their experience goes, and day only for now. Then save",
+      "view": {
+       "sel": "#mins .mact",
+       "pad": 30,
+       "max": 1.6
+      },
+      "spot": "#mins .mact",
+      "move": 0.6,
+      "do": [
+       {
+        "type": "click",
+        "sel": "#mins .mact button"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}#mins .mf.res{visibility:hidden}#mins>p.small{visibility:hidden}#m-xwindKt-d,#m-windKt-d{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w6",
+     "text": "Last, personal minimums. The grey mark is the legal floor. Our pilot sets a ceiling of {3,000|three thousand} feet, not the legal {1,000|one thousand}, and {5|five} miles of visibility, not {3|three}.",
+     "cite": [
+      "phak-2-17",
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "w7",
+     "text": "Winds up to {15|fifteen} knots, a crosswind of {10|ten}, as far as their experience goes, and day only for now. Then save.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Double-check",
+   "about": "Board: the saved minimums against the legal floors",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot and risk check · Watch it done",
+    "title": "Double-check",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w8>To double-check",
+      "head": "Ceiling",
+      "body": "Legal floor 1,000 ft; ours 3,000 ft",
+      "tone": "ok"
+     },
+     {
+      "t": "@w8>To double-check: {3,000|three thousand} over {1,000|one thousand}, {5|five} miles over",
+      "head": "Visibility",
+      "body": "Legal floor 3 miles; ours 5 miles",
+      "tone": "ok"
+     },
+     {
+      "t": "@w8>To double-check: {3,000|three thousand} over {1,000|one thousand}, {5|five} miles over {3|three}. Every limit sits above the legal floor, and you set it now",
+      "head": "Set now, on the ground",
+      "body": "Not on the ramp",
+      "tone": "ok"
+     },
+     {
+      "t": "@w8>To double-check: {3,000|three thousand} over {1,000|one thousand}, {5|five} miles over {3|three}. Every limit sits above the legal floor, and you set it now, not on the ramp. Step {3|three}'s",
+      "head": "Step 3 uses them",
+      "body": "The forecast against your numbers"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "To double-check: {3,000|three thousand} over {1,000|one thousand}, {5|five} miles over {3|three}. Every limit sits above the legal floor, and you set it now, not on the ramp. Step {3|three}'s weather check holds the forecast up against these numbers.",
+     "cite": [
+      "phak-2-17",
+      "cfr-91-155"
+     ]
+    }
+   ]
+  }
+ ]
+}

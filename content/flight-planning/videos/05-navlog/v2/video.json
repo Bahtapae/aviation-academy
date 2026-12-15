@@ -1,0 +1,502 @@
+{
+ "id": "fp-05-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Navigation log and E6B: the key terms",
+ "music": 0,
+ "poster": 20,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Eleven terms",
+   "about": "3D: the airplane in cruise, a slow arc from the side to behind",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -5000,
+     "z": 500,
+     "h": 900,
+     "hdg": 0.05
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -12,
+       1.5,
+       2
+      ],
+      "at": [
+       0,
+       1.0,
+       -2
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -8,
+       3.0,
+       -12
+      ],
+      "at": [
+       0,
+       1.0,
+       -1
+      ],
+      "fov": 40
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k0",
+     "text": "Eleven terms carry the navigation log. They come in a chain, so learn them in order.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Speeds and the angle",
+   "about": "3D: the crab from above; labels True airspeed (through the air), Groundspeed (over the ground), Wind correction angle",
+   "demo": "plane3d",
+   "cfg": {
+    "world": true,
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 45,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "fly": {
+     "v": 40.0,
+     "drift": [
+      0,
+      -13.716
+     ]
+    },
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1752.0,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -1682.0,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 10,
+      "pos": [
+       -1376.25,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -1306.25,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 20,
+      "pos": [
+       -1000.5,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -930.5,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 30,
+      "pos": [
+       -624.75,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -554.75,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 40,
+      "pos": [
+       -249.0,
+       75.0,
+       0.0
+      ],
+      "at": [
+       -179.0,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 50,
+      "pos": [
+       126.75,
+       75.0,
+       0.0
+      ],
+      "at": [
+       196.75,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 60,
+      "pos": [
+       502.49,
+       75.0,
+       0.0
+      ],
+      "at": [
+       572.49,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 70,
+      "pos": [
+       878.24,
+       75.0,
+       0.0
+      ],
+      "at": [
+       948.24,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     },
+     {
+      "t": 80,
+      "pos": [
+       1253.99,
+       75.0,
+       0.0
+      ],
+      "at": [
+       1323.99,
+       45,
+       0
+      ],
+      "fov": 44,
+      "ease": "linear"
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k1>True airspeed",
+       "@k1>True airspeed: how fast the airplane moves through the air. Groundspeed-0.2"
+      ],
+      "text": "True airspeed: through the air",
+      "at": [
+       0,
+       1.2,
+       30
+      ],
+      "kind": "amber"
+     },
+     {
+      "t": [
+       "@k1>True airspeed: how fast the airplane moves through the air. Groundspeed-0.1",
+       "@k2>Wind correction-0.3"
+      ],
+      "text": "Groundspeed: over the ground",
+      "at": [
+       10.29,
+       0.4,
+       28.18
+      ],
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@k2>Wind correction angle",
+       "@end"
+      ],
+      "text": "Wind correction angle",
+      "at": [
+       2.61,
+       0.8,
+       15
+      ],
+      "kind": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "True airspeed: how fast the airplane moves through the air. Groundspeed: how fast it moves over the ground. The wind makes the difference: a headwind slows you over the ground, and a tailwind speeds you up.",
+     "cite": [
+      "phak-8-9",
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "Wind correction angle: how far you turn the nose into the wind to stay on course. Wind from the right, add it. From the left, subtract it.",
+     "cite": [
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The headings",
+   "about": "Board: true heading, variation, magnetic heading, deviation, compass heading, as a chain",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · Key terms",
+    "title": "From course to compass",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k3>True heading",
+      "head": "True heading",
+      "body": "True course with the wind correction"
+     },
+     {
+      "t": "@k3>True heading: the true course with the wind correction applied. Magnetic variation",
+      "head": "Variation",
+      "body": "True north to magnetic north; from the chart",
+      "tone": "amber"
+     },
+     {
+      "t": "@k3>True heading: the true course with the wind correction applied. Magnetic variation: the angle between true north and magnetic north, from the magenta dashed lines on the chart. Apply it, and you have magnetic heading",
+      "head": "Magnetic heading"
+     },
+     {
+      "t": "@k4>Deviation",
+      "head": "Deviation",
+      "body": "The compass's own error; from the card in the airplane",
+      "tone": "amber"
+     },
+     {
+      "t": "@k4>Deviation: the compass's own error in this airplane, caused by its own magnetic influences, and read from the card mounted near the compass. Apply it, and you have compass heading",
+      "head": "Compass heading",
+      "body": "The number you fly",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "True heading: the true course with the wind correction applied. Magnetic variation: the angle between true north and magnetic north, from the magenta dashed lines on the chart. Apply it, and you have magnetic heading.",
+     "cite": [
+      "phak-16-20",
+      "phak-16-6"
+     ]
+    },
+    {
+     "id": "k4",
+     "text": "Deviation: the compass's own error in this airplane, caused by its own magnetic influences, and read from the card mounted near the compass. Apply it, and you have compass heading, the number you fly.",
+     "cite": [
+      "phak-16-8",
+      "phak-16-20"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Time, log and E6B",
+   "about": "The real navigation log form: its columns lit as the voice names them",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/log",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nlform",
+       "pad": 14,
+       "max": 1.3
+      },
+      "spot": "#nlform",
+      "move": 0.01
+     },
+     {
+      "t": "@k5>Estimated time",
+      "spot": "#nlform th[data-spot=leg-time]"
+     },
+     {
+      "t": "@k6>The navigation log is the trip's worksheet: every checkpoint",
+      "spot": "#nlform"
+     },
+     {
+      "t": "@k6>The navigation log is the trip's worksheet: every checkpoint, with its distance, time, headings, groundspeed and fuel. And the E6B-0.3",
+      "view": {
+       "sel": "#lesson-nav-log",
+       "pad": 14,
+       "max": 1.2
+      },
+      "spot": "#nlform button.btn.ghost",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}#nlform td{color:transparent}#nlform td input{color:transparent}"
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Estimated time en route: how long a leg takes. Distance divided by groundspeed, times sixty for minutes.",
+     "cite": [
+      "phak-16-12"
+     ]
+    },
+    {
+     "id": "k6",
+     "text": "The navigation log is the trip's worksheet: every checkpoint, with its distance, time, headings, groundspeed and fuel. And the E6B is the pilot's slide rule: time, speed and fuel on one side, the wind triangle on the other.",
+     "cite": [
+      "phak-16-20",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All eleven",
+   "about": "Board: all eleven terms lit in turn",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · Key terms",
+    "title": "All eleven",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k7>True airspeed",
+      "head": "True airspeed (TAS)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed",
+      "head": "Groundspeed (GS)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle",
+      "head": "Wind correction angle (WCA)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading",
+      "head": "True heading (TH)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation",
+      "head": "Variation"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading",
+      "head": "Magnetic heading (MH)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation",
+      "head": "Deviation"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation. Compass heading",
+      "head": "Compass heading (CH)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation. Compass heading. Time en route",
+      "head": "Time en route (ETE)"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation. Compass heading. Time en route. The log",
+      "head": "Navigation log"
+     },
+     {
+      "t": "@k7>True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation. Compass heading. Time en route. The log. The E6B",
+      "head": "E6B flight computer"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "True airspeed. Groundspeed. Wind correction angle. True heading. Variation. Magnetic heading. Deviation. Compass heading. Time en route. The log. The E6B.",
+     "cite": []
+    }
+   ]
+  }
+ ]
+}

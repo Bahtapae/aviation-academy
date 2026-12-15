@@ -1,0 +1,665 @@
+{
+ "id": "fp-07-v1",
+ "module": 7,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why weight and balance matters",
+ "music": 0,
+ "poster": 4.5,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Saturday morning",
+   "about": "3D: the airplane on the ramp at Tekamah; Maya takes the right front seat, Sam a rear seat, the three bags go into the baggage area, the camera pushes in",
+   "demo": "plane3d",
+   "pre": 1.0,
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 1
+    },
+    "fades": [
+     {
+      "who": "front",
+      "t": [
+       "@a1>Saturday morning in Tekamah. You, Maya",
+       "@a1>Saturday morning in Tekamah. You, Maya+0.7"
+      ],
+      "to": 1
+     },
+     {
+      "who": "rearL",
+      "t": [
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam",
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam+0.7"
+      ],
+      "to": 1
+     }
+    ],
+    "moves": [
+     {
+      "bag": "duffel",
+      "to": "b1",
+      "t": [
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags",
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags+1.1"
+      ]
+     },
+     {
+      "bag": "carryon",
+      "to": "b1",
+      "t": [
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags+0.8",
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags+1.9"
+      ]
+     },
+     {
+      "bag": "backpack",
+      "to": "b1",
+      "t": [
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags+1.6",
+       "@a1>Saturday morning in Tekamah. You, Maya and Sam, three bags+2.7"
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.8,
+       2.5,
+       -11.4
+      ],
+      "at": [
+       0.3,
+       1.0,
+       -3.1
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.7,
+       1.8,
+       -6.4
+      ],
+      "at": [
+       0.1,
+       1.05,
+       -3.5
+      ],
+      "fov": 41
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.06)"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -15,
+     "duck_db": -4
+    }
+   ],
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Saturday morning in Tekamah. You, Maya and Sam, three bags, and full main tanks, all going into one small airplane.",
+     "cite": [
+      "scenario"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Before the engine starts, answer two questions. Is it too heavy? And will it balance?",
+     "cite": [
+      "phak-10-1"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What goes wrong",
+   "about": "3D: a long, heavy takeoff roll on the runway past a long-lens camera on the grass; the airplane lifts off late, right in front of it",
+   "demo": "plane3d",
+   "cfg": {
+    "world": true,
+    "place": {
+     "x": -1250,
+     "z": 0,
+     "h": 1.45,
+     "hdg": 0
+    },
+    "prop": 1300,
+    "fly": {
+     "v": 6,
+     "acc": 1.55,
+     "rot": {
+      "t": [
+       "@b2-1.0",
+       "@b2+0.4"
+      ],
+      "deg": 7
+     },
+     "lift": {
+      "t": "@b2+0.1",
+      "rate": 1.6,
+      "pow": 1.6
+     }
+    },
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1110,
+       1.0,
+       38
+      ],
+      "at": "plane",
+      "fit": 0.34
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1104,
+       1.2,
+       38
+      ],
+      "at": "plane",
+      "fit": 0.42
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0.2,
+     "gain_db": -14,
+     "duck_db": -6
+    }
+   ],
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Weight first. An overloaded airplane needs a higher takeoff speed and a longer takeoff run, and it climbs more slowly.",
+     "cite": [
+      "phak-10-2"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The FAA notes that the first sign of a bad load usually shows up on takeoff.",
+     "cite": [
+      "phak-10-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What goes wrong",
+   "about": "3D side cutaway: Sam and the bags in the back, the label Tail heavy at the tail; then the label Nose heavy at the nose",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b2"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "cutaway": true,
+    "zones": [
+     {
+      "t": "@c1>Balance next. Load too much in the back",
+      "st": "b1",
+      "soft": [
+       "rear",
+       "b2"
+      ]
+     },
+     {
+      "t": "@c2",
+      "st": "front"
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       9.5,
+       1.55,
+       -3.6
+      ],
+      "at": [
+       0,
+       1.05,
+       -3.6
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@c2-0.5",
+      "pos": [
+       8.8,
+       1.5,
+       -4.3
+      ],
+      "at": [
+       0,
+       1.0,
+       -4.1
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@end",
+      "pos": [
+       8.6,
+       1.5,
+       -2.5
+      ],
+      "at": [
+       0,
+       1.0,
+       -2.6
+      ],
+      "fov": 34
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@c1>Balance next. Load too much in the back and the airplane gets tail heavy",
+       "@c2-0.2"
+      ],
+      "text": "Tail heavy",
+      "at": {
+       "st": 175,
+       "y": 1.95
+      },
+      "kind": "no"
+     },
+     {
+      "t": [
+       "@c2>Too much in the front",
+       "@end"
+      ],
+      "text": "Nose heavy",
+      "at": {
+       "st": -22,
+       "y": 1.75
+      },
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Balance next. Load too much in the back and the airplane gets tail heavy: less stable, with very light controls, and harder to recover from a stall or spin.",
+     "cite": [
+      "phak-10-3"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Too much in the front, and it can be hard to raise the nose, or even to flare for landing.",
+     "cite": [
+      "phak-10-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The seesaw",
+   "about": "The seesaw: a 50 lb child 100 in from the middle balances a 100 lb child 50 in out on the other side (PHAK Figures 10-3 and 10-4)",
+   "demo": "seesaw",
+   "cfg": {
+    "kicker": "Weight and balance · Everyday comparison",
+    "title": "A seesaw",
+    "items": [
+     {
+      "t": "@d1>Think of a seesaw. A {50|fifty}-pound child",
+      "lb": 50,
+      "arm": 100,
+      "name": "",
+      "tone": "mag"
+     },
+     {
+      "t": "@d1>Think of a seesaw. A {50|fifty}-pound child sitting {100|a hundred} inches from the middle balances a {100|hundred}-pound child",
+      "lb": 100,
+      "arm": -50,
+      "tone": ""
+     }
+    ],
+    "notes": [
+     {
+      "t": "@d2>It's weight times distance",
+      "text": "Balanced: weight × distance is the same on both sides"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Think of a seesaw. A {50|fifty}-pound child sitting {100|a hundred} inches from the middle balances a {100|hundred}-pound child sitting {50|fifty} inches out on the other side.",
+     "cite": [
+      "phak-10-6"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "It's weight times distance that decides which way it tips.",
+     "cite": [
+      "phak-10-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The seesaw",
+   "about": "3D: the airplane side-on with a fulcrum under its center of gravity (no number shown)",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       10.5,
+       1.2,
+       -2.6
+      ],
+      "at": [
+       0,
+       1.05,
+       -3.1
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       9.6,
+       1.4,
+       -4.4
+      ],
+      "at": [
+       0,
+       1.05,
+       -3.5
+      ],
+      "fov": 36
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@e1>Your airplane works the same way",
+       "@end"
+      ],
+      "text": "Center of gravity",
+      "at": {
+       "st": 82.06,
+       "y": 0.42
+      },
+      "kind": "pivot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your airplane works the same way. It balances on one point, its center of gravity, and that point has to stay inside a safe range, with the airplane under its maximum weight.",
+     "cite": [
+      "phak-10-4",
+      "phak-10-3",
+      "akts-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 7 page: the steps rail, with Performance, Weight and balance and Fuel planning lit in turn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/7/learn",
+    "keys": [
+     {
+      "t": 0,
+      "view": null,
+      "spot": "#steps li:nth-child(7)"
+     },
+     {
+      "t": 0.5,
+      "view": {
+       "sel": "#steps",
+       "pad": 30,
+       "max": 1.7
+      },
+      "move": 1.6
+     },
+     {
+      "t": "@f1>In your plan, weight and balance is step seven. It ties into performance",
+      "spot": "#steps li:nth-child(6)"
+     },
+     {
+      "t": "@f1>In your plan, weight and balance is step seven. It ties into performance, because weight changes the takeoff and the climb, and into fuel",
+      "spot": "#steps li:nth-child(8)"
+     },
+     {
+      "t": "@f1$+0.2",
+      "spot": "#steps li:nth-child(7)"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "In your plan, weight and balance is step seven. It ties into performance, because weight changes the takeoff and the climb, and into fuel, because fuel is weight.",
+     "cite": [
+      "phak-10-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you'll learn",
+   "about": "Board: the four things this module teaches",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Weight and balance · In this module",
+    "title": "Four things you'll learn",
+    "layout": "list",
+    "items": [
+     {
+      "t": "@g1>In this module you'll learn four things: finding each item's moment",
+      "big": "1",
+      "head": "Find each item's moment",
+      "body": "Weight × arm"
+     },
+     {
+      "t": "@g1>In this module you'll learn four things: finding each item's moment, turning the moments into a CG",
+      "big": "2",
+      "head": "Turn the moments into a CG",
+      "body": "Total moment ÷ total weight"
+     },
+     {
+      "t": "@g1>In this module you'll learn four things: finding each item's moment, turning the moments into a CG, checking the CG at landing",
+      "big": "3",
+      "head": "Check takeoff and landing",
+      "body": "Fuel burns, and the CG moves"
+     },
+     {
+      "t": "@g1>In this module you'll learn four things: finding each item's moment, turning the moments into a CG, checking the CG at landing as well as takeoff, and fixing",
+      "big": "4",
+      "head": "Fix a load that's out of limits",
+      "body": "Move weight before you fly"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "In this module you'll learn four things: finding each item's moment, turning the moments into a CG, checking the CG at landing as well as takeoff, and fixing a load that's out of limits.",
+     "cite": [
+      "phak-10-7c",
+      "phak-10-3",
+      "acs-wb"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the loaded airplane from behind the left wing, the camera drifting out as the morning light plays",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [
+      {
+       "id": "duffel",
+       "at": "b1"
+      },
+      {
+       "id": "carryon",
+       "at": "b1"
+      },
+      {
+       "id": "backpack",
+       "at": "b1"
+      }
+     ],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       3.2,
+       1.7,
+       -1.2
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.2
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       7.2,
+       2.6,
+       0.6
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.4
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.06)"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ],
+   "post": 1.0,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Next, you'll load Maya, Sam and the bags into the 3D airplane yourself, and watch the balance point move.",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ]
+  }
+ ]
+}

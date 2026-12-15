@@ -11,7 +11,7 @@ final mix is set to -16 LUFS integrated with true peaks at or below -1.5 dBTP (f
 """
 import json, subprocess, sys, re
 import numpy as np, soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, fftconvolve
 SR = 48000
 
 def load(path):
@@ -37,8 +37,9 @@ def main(plan_path, out):
     n = int(round(P['length'] * SR)); voice = np.zeros((n, 2)); bed = np.zeros((n, 2))
     for v in P['voice']: place(voice, load(f(v['file'])), v['at'])
     # ducking envelope: 1 where the voice speaks, eased over 250 ms
-    act = np.convolve((np.abs(voice[:, 0]) > 1e-3).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
-    act = np.clip(np.convolve(act > 0.02, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same'), 0, 1)
+    # (FFT convolution: the same result as np.convolve 'same', in a second instead of minutes)
+    act = fftconvolve((np.abs(voice[:, 0]) > 1e-3).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+    act = np.clip(fftconvolve((act > 0.02).astype(float), np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same'), 0, 1)
     duck = lambda db: 10 ** ((db * act) / 20)
     m = P.get('music')
     if m: place(bed, load(f(m['file'])), m.get('at', 0), 10 ** (m.get('gain_db', -15) / 20), duck(m.get('duck_db', -6)))

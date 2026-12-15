@@ -1,0 +1,549 @@
+{
+ "id": "fp-04-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Plotting Tekamah to Sioux Gateway",
+ "music": 1,
+ "poster": 30,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The line",
+   "about": "The real Step 4 page: the course line drawn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": null,
+      "spot": null,
+      "move": 0.01
+     },
+     {
+      "t": "@w0>Let's plot our practice route on Step {4|four}: Tekamah-0.3",
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 1.2
+     },
+     {
+      "t": "@w1>Press Draw-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#lesson-route-draw button[data-act=draw]"
+       }
+      ]
+     },
+     {
+      "t": "@w1>Press Draw the course line, then Tekamah-0.1",
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-end=TQE]"
+       }
+      ]
+     },
+     {
+      "t": "@w1>Press Draw the course line, then Tekamah, then Sioux Gateway-0.1",
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-end=SUX]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}"
+   },
+   "lines": [
+    {
+     "id": "w0",
+     "text": "Let's plot our practice route on Step {4|four}: Tekamah to Sioux Gateway, on the FAA's Figure {78|seventy-eight} chart excerpt.",
+     "cite": [
+      "akts-78",
+      "scenario-route"
+     ]
+    },
+    {
+     "id": "w1",
+     "text": "Press Draw the course line, then Tekamah, then Sioux Gateway. There is our line.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Measure",
+   "about": "The real plotter at the middle meridian, then slid to Tekamah; the measurements typed into the form as they are read",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/draw",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01,
+      "do": [
+       {
+        "type": "click",
+        "sel": "#lesson-route-draw button[data-act=draw]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=TQE]"
+       },
+       {
+        "type": "click",
+        "sel": "button[data-end=SUX]"
+       }
+      ]
+     },
+     {
+      "t": "@w2>Now the plotter. Its centre hole-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-act=show-course]"
+       }
+      ]
+     },
+     {
+      "t": "@w2>Now the plotter. Its centre hole goes on the meridian near Decatur, about the middle of the route. Read where the meridian's north end crosses the scale: about {347|three four seven} degrees true+0.1",
+      "view": {
+       "sel": "#meas",
+       "pad": 14,
+       "max": 1.5
+      },
+      "spot": "#meas input[name=tc]",
+      "move": 1.0,
+      "do": [
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"tc\"]",
+        "value": "347",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Slide the ruler-0.2",
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 1.0,
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-act=show-dist]"
+       }
+      ]
+     },
+     {
+      "t": "@w3>Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and-0.2",
+      "view": {
+       "sel": "#meas",
+       "pad": 14,
+       "max": 1.5
+      },
+      "spot": "#meas",
+      "move": 1.0
+     },
+     {
+      "t": "@w3>Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and the Missouri River bridge, {14.8|fourteen point eight}-0.2",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"d_decatur\"]",
+        "value": "14.8",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and the Missouri River bridge, {14.8|fourteen point eight} nautical miles. Lakeport, abeam, {30.8|thirty point eight}-0.2",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"d_lakeport\"]",
+        "value": "30.8",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and the Missouri River bridge, {14.8|fourteen point eight} nautical miles. Lakeport, abeam, {30.8|thirty point eight}. Sergeant Bluff, {36.7|thirty-six point seven}-0.2",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"d_sergeant-bluff\"]",
+        "value": "36.7",
+        "typing": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@w3>Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and the Missouri River bridge, {14.8|fourteen point eight} nautical miles. Lakeport, abeam, {30.8|thirty point eight}. Sergeant Bluff, {36.7|thirty-six point seven}. Sioux Gateway, {39.4|thirty-nine point four}-0.2",
+      "do": [
+       {
+        "type": "value",
+        "sel": "#meas input[name=\"d_SUX\"]",
+        "value": "39.4",
+        "typing": 0.4
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}#measres{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "w2",
+     "text": "Now the plotter. Its centre hole goes on the meridian near Decatur, about the middle of the route. Read where the meridian's north end crosses the scale: about {347|three four seven} degrees true.",
+     "cite": [
+      "scenario-route",
+      "phak-16-5"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "Slide the ruler so its zero sits on Tekamah, and read the distances. Decatur and the Missouri River bridge, {14.8|fourteen point eight} nautical miles. Lakeport, abeam, {30.8|thirty point eight}. Sergeant Bluff, {36.7|thirty-six point seven}. Sioux Gateway, {39.4|thirty-nine point four}.",
+     "cite": [
+      "scenario-route",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Checkpoints",
+   "about": "The real checkpoints part: Decatur, Lakeport and Sergeant Bluff picked, then checked",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/checkpoints",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01
+     },
+     {
+      "t": "@w4>Checkpoints. Decatur-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=decatur]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Checkpoints. Decatur, where the highway bridge crosses the river. Lakeport-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=lakeport]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Checkpoints. Decatur, where the highway bridge crosses the river. Lakeport, at the river bend. Sergeant Bluff-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": ".cand[data-cand=sergeant-bluff]"
+       }
+      ]
+     },
+     {
+      "t": "@w4>Checkpoints. Decatur, where the highway bridge crosses the river. Lakeport, at the river bend. Sergeant Bluff, with the interstate and the railroad, just before the airport. Macy, Salix and Homer-0.2",
+      "view": {
+       "sel": "#lesson-route-checkpoints .cands",
+       "pad": 14,
+       "max": 1.4
+      },
+      "spot": "#lesson-route-checkpoints .cands",
+      "move": 1.0,
+      "do": [
+       {
+        "type": "click",
+        "sel": "button[data-act=cpcheck]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "Checkpoints. Decatur, where the highway bridge crosses the river. Lakeport, at the river bend. Sergeant Bluff, with the interstate and the railroad, just before the airport. Macy, Salix and Homer are small circles off the line.",
+     "cite": [
+      "phak-16-18",
+      "scenario-route"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Airspace",
+   "about": "The real airspace part: each stretch lit in turn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/airspace",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#rchart",
+       "pad": 8,
+       "max": 1.3
+      },
+      "spot": "#rchart",
+      "move": 0.01
+     },
+     {
+      "t": "@w5>Airspace. Class G-0.2",
+      "do": [
+       {
+        "type": "focus",
+        "sel": "li.seg[data-seg=enroute]"
+       }
+      ]
+     },
+     {
+      "t": "@w5>Airspace. Class G under Class E most of the way, then Sioux Gateway's Class E surface-0.3",
+      "do": [
+       {
+        "type": "focus",
+        "sel": "li.seg[data-seg=sux-ext]"
+       }
+      ]
+     },
+     {
+      "t": "@w5>Airspace. Class G under Class E most of the way, then Sioux Gateway's Class E surface area, then its Class D-0.2",
+      "do": [
+       {
+        "type": "focus",
+        "sel": "li.seg[data-seg=sux-d]"
+       },
+       {
+        "type": "chart",
+        "box": [
+         515,
+         604,
+         1175,
+         1264
+        ],
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "Airspace. Class G under Class E most of the way, then Sioux Gateway's Class E surface area, then its Class D. Call the tower before that line.",
+     "cite": [
+      "cfr-91-129",
+      "scenario-route"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Altitude",
+   "about": "The real altitude part: the magnetic course line, then 4,500 ft picked and the side view redrawn",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/4/altitude",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "figure.prof",
+       "pad": 14,
+       "max": 1.5
+      },
+      "spot": "figure.prof svg",
+      "move": 0.01
+     },
+     {
+      "t": "@w6>Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course-0.2",
+      "view": {
+       "sel": "#lesson-route-altitude [data-spot=mc]",
+       "pad": 24,
+       "max": 1.7
+      },
+      "spot": "#lesson-route-altitude [data-spot=mc]",
+      "move": 1.0
+     },
+     {
+      "t": "@w6>Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course is about {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred}-0.2",
+      "view": {
+       "sel": "figure.prof",
+       "pad": 14,
+       "max": 1.5
+      },
+      "spot": "figure.prof svg",
+      "move": 1.0,
+      "do": [
+       {
+        "type": "click",
+        "sel": "fieldset.altpick input[value=\"4500\"]"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}.cands .pos,.astrip-l,.segs .sh b,#rnext{visibility:hidden}.vids{display:none!important}figure.prof svg text{visibility:hidden}#lesson-route-altitude [data-spot=mc] .kind,#lesson-route-altitude [data-spot=mc] .tag{display:none}",
+    "store": {
+     "v": 1,
+     "scenario": "practice-tqe-sux",
+     "scenarios": {
+      "practice-tqe-sux": {
+       "steps": {
+        "4": {
+         "drawn": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "lines": [
+    {
+     "id": "w6",
+     "text": "Altitude. The maximum elevation figures along the line are {19|nineteen} and {24|twenty-four}: {2,400|two thousand four hundred} feet at most. Our magnetic course is about {344|three four four}, so even thousands plus five hundred. {4,500|Four thousand five hundred} feet clears everything and fits the rule.",
+     "cite": [
+      "cug-12",
+      "cfr-91-159",
+      "scenario-route"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D: the airplane cruising toward the river valley",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": 400,
+     "z": 3350,
+     "h": 520,
+     "hdg": 0
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       6.5,
+       -21
+      ],
+      "at": [
+       -10,
+       -38,
+       150
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -2.5,
+       7.5,
+       -19
+      ],
+      "at": [
+       -14,
+       -40,
+       150
+      ],
+      "fov": 50
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "That's the route: one line, three checkpoints, the airspace along it, and a cruising altitude. Next, Step {5|five} turns it into headings and times.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

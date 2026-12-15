@@ -1,0 +1,428 @@
+{
+ "id": "fp-05-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "The wind triangle and the heading chain",
+ "music": 2,
+ "poster": 40,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The river",
+   "about": "3D: the crab from above, the airplane holding the runway line with its nose turned into the wind",
+   "demo": "plane3d",
+   "cfg": {
+    "world": true,
+    "place": {
+     "x": -1250,
+     "z": 0,
+     "h": 45,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "fly": {
+     "v": 40.0,
+     "drift": [
+      0,
+      -13.716
+     ]
+    },
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1252.0,
+       93.0,
+       0.0
+      ],
+      "at": [
+       -1244.0,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 10,
+      "pos": [
+       -876.25,
+       93.0,
+       0.0
+      ],
+      "at": [
+       -868.25,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 20,
+      "pos": [
+       -500.5,
+       93.0,
+       0.0
+      ],
+      "at": [
+       -492.5,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 30,
+      "pos": [
+       -124.75,
+       93.0,
+       0.0
+      ],
+      "at": [
+       -116.75,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 40,
+      "pos": [
+       251.0,
+       93.0,
+       0.0
+      ],
+      "at": [
+       259.0,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 50,
+      "pos": [
+       626.75,
+       93.0,
+       0.0
+      ],
+      "at": [
+       634.75,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 60,
+      "pos": [
+       1002.49,
+       93.0,
+       0.0
+      ],
+      "at": [
+       1010.49,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 70,
+      "pos": [
+       1378.24,
+       93.0,
+       0.0
+      ],
+      "at": [
+       1386.24,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     },
+     {
+      "t": 80,
+      "pos": [
+       1753.99,
+       93.0,
+       0.0
+      ],
+      "at": [
+       1761.99,
+       45,
+       0
+      ],
+      "fov": 40,
+      "ease": "linear"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h0",
+     "text": "Think of swimming across a river. Aim straight for the far bank, and the current carries you downstream. Aim a little upstream, and you land where you meant to.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Solve it in true",
+   "about": "The real wind triangle (numbers hidden): heading side, wind side, track side lit",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/wind",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#wt",
+       "pad": 16,
+       "max": 1.6
+      },
+      "spot": "#wt",
+      "move": 0.01
+     }
+    ],
+    "css": ".cite{visibility:hidden}#wt text{visibility:hidden}#wtread{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "The wind triangle does the same sum: heading and true airspeed, plus the wind, give track and groundspeed. Winds aloft forecasts give the direction from true north, so solve the triangle against the true course, then convert.",
+     "cite": [
+      "phak-16-13",
+      "phak-13-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The FAA's example",
+   "about": "Board: the PHAK's wind triangle example, each number as the voice says it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · How it works",
+    "title": "The FAA's wind triangle example",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h1b>The FAA's own example: true course {090|zero nine zero}-0.2",
+      "head": "True course 090°"
+     },
+     {
+      "t": "@h1b>The FAA's own example: true course {090|zero nine zero}, wind from {045|zero four five} at {40|forty} knots-0.2",
+      "head": "Wind 045° at 40 kt"
+     },
+     {
+      "t": "@h1b>The FAA's own example: true course {090|zero nine zero}, wind from {045|zero four five} at {40|forty} knots, true airspeed {120|one twenty}-0.2",
+      "head": "True airspeed 120 kt"
+     },
+     {
+      "t": "@h1b>The FAA's own example: true course {090|zero nine zero}, wind from {045|zero four five} at {40|forty} knots, true airspeed {120|one twenty}. The triangle gives a true heading of {076|zero seven six}, fourteen degrees left-0.2",
+      "head": "True heading 076°",
+      "body": "14° left",
+      "tone": "ok"
+     },
+     {
+      "t": "@h1b>The FAA's own example: true course {090|zero nine zero}, wind from {045|zero four five} at {40|forty} knots, true airspeed {120|one twenty}. The triangle gives a true heading of {076|zero seven six}, fourteen degrees left, and a groundspeed of {88|eighty-eight} knots-0.2",
+      "head": "Groundspeed 88 kt",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1b",
+     "text": "The FAA's own example: true course {090|zero nine zero}, wind from {045|zero four five} at {40|forty} knots, true airspeed {120|one twenty}. The triangle gives a true heading of {076|zero seven six}, fourteen degrees left, and a groundspeed of {88|eighty-eight} knots.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The chain",
+   "about": "The real heading chain with the PHAK's worked example, one step per click as the voice reads it",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/chain",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#chain",
+       "pad": 14,
+       "max": 1.4
+      },
+      "spot": "#chain",
+      "move": 0.01
+     },
+     {
+      "t": "@h3>True course-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#chain button.btn.sm"
+       }
+      ]
+     },
+     {
+      "t": "@h3>True course {031|zero three one}. The wind needs {3|three} degrees left: true heading-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#chain button.btn.sm"
+       }
+      ]
+     },
+     {
+      "t": "@h3>True course {031|zero three one}. The wind needs {3|three} degrees left: true heading {028|zero two eight}. Variation {7|seven} east, subtract: magnetic heading-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#chain button.btn.sm"
+       }
+      ]
+     },
+     {
+      "t": "@h3>True course {031|zero three one}. The wind needs {3|three} degrees left: true heading {028|zero two eight}. Variation {7|seven} east, subtract: magnetic heading {021|zero two one}. The card says add {2|two}: compass heading-0.2",
+      "do": [
+       {
+        "type": "click",
+        "sel": "#chain button.btn.sm"
+       }
+      ]
+     }
+    ],
+    "css": ".cite{visibility:hidden}#chainwhy{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "Then the chain. True course, plus or minus the wind correction, is true heading. Plus or minus variation, magnetic heading. Plus or minus deviation, compass heading. Here is the FAA's own example.",
+     "cite": [
+      "phak-16-20"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "True course {031|zero three one}. The wind needs {3|three} degrees left: true heading {028|zero two eight}. Variation {7|seven} east, subtract: magnetic heading {021|zero two one}. The card says add {2|two}: compass heading {023|zero two three}.",
+     "cite": [
+      "phak-16-20"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "East is least",
+   "about": "The real East is least, west is best card on the Step 5 page",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/5/chain",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "[data-spot=east-least]",
+       "pad": 18,
+       "max": 1.6
+      },
+      "spot": "[data-spot=east-least]",
+      "move": 0.01
+     },
+     {
+      "t": "@h4>To remember which way variation goes: east is least, west is best. Subtract east variation, add west. Deviation-0.2",
+      "view": {
+       "sel": "#lesson-nav-deviation",
+       "pad": 18,
+       "max": 1.6
+      },
+      "spot": "#lesson-nav-deviation",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "To remember which way variation goes: east is least, west is best. Subtract east variation, add west. Deviation comes from the card mounted near the compass.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Time and fuel",
+   "about": "Board: time, fuel and the climb",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Navigation log and E6B · How it works",
+    "title": "Time and fuel",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h5>Last, time and fuel. Time is",
+      "head": "Time = distance ÷ groundspeed"
+     },
+     {
+      "t": "@h5>Last, time and fuel. Time is distance divided by groundspeed. Fuel is",
+      "head": "Fuel = time × burn"
+     },
+     {
+      "t": "@h5>Last, time and fuel. Time is distance divided by groundspeed. Fuel is time times the burn. And add the climb",
+      "head": "Add the climb",
+      "body": "The FAA example adds 5 minutes",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Last, time and fuel. Time is distance divided by groundspeed. Fuel is time times the burn. And add the climb, which takes longer and burns more: the FAA example adds {5|five} minutes.",
+     "cite": [
+      "phak-16-12",
+      "phak-16-21"
+     ]
+    }
+   ]
+  }
+ ]
+}

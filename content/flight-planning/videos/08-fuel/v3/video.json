@@ -1,0 +1,364 @@
+{
+ "id": "fp-08-v3",
+ "module": 8,
+ "n": 3,
+ "type": "How it works",
+ "title": "The reserve rule, usable fuel and in-flight checks",
+ "music": 2,
+ "poster": 30,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The question",
+   "about": "3D: the airplane climbing out over farmland, seen from beside it",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2600,
+     "z": 180,
+     "h": 420,
+     "hdg": 0
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -9,
+       1.2,
+       4
+      ],
+      "at": [
+       0,
+       0.9,
+       -3
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -11,
+       2.4,
+       0
+      ],
+      "at": [
+       0,
+       0.9,
+       -3
+      ],
+      "fov": 42
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h0",
+     "text": "How much fuel is enough? The rule answers it in one sentence.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The rule",
+   "about": "Board: 91.151 in parts, each lit as the voice reads it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · How it works",
+    "title": "14 CFR 91.151",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h1>{91.151|Ninety-one one fifty-one}: you may not begin a VFR flight unless, considering wind and forecast weather",
+      "head": "Considering wind and forecast weather"
+     },
+     {
+      "t": "@h1>{91.151|Ninety-one one fifty-one}: you may not begin a VFR flight unless, considering wind and forecast weather, there's enough fuel to fly to the first point of intended landing",
+      "head": "To the first point of intended landing"
+     },
+     {
+      "t": "@h1>{91.151|Ninety-one one fifty-one}: you may not begin a VFR flight unless, considering wind and forecast weather, there's enough fuel to fly to the first point of intended landing, and then, at normal cruising speed, at least {30|thirty} minutes more by day",
+      "head": "Then 30 minutes more by day",
+      "body": "at normal cruising speed",
+      "tone": "ok"
+     },
+     {
+      "t": "@h1>{91.151|Ninety-one one fifty-one}: you may not begin a VFR flight unless, considering wind and forecast weather, there's enough fuel to fly to the first point of intended landing, and then, at normal cruising speed, at least {30|thirty} minutes more by day, or {45|forty-five} at night",
+      "head": "45 minutes at night",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "{91.151|Ninety-one one fifty-one}: you may not begin a VFR flight unless, considering wind and forecast weather, there's enough fuel to fly to the first point of intended landing, and then, at normal cruising speed, at least {30|thirty} minutes more by day, or {45|forty-five} at night.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A floor",
+   "about": "Board: wind counts; the legal reserve is a floor",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · How it works",
+    "title": "What the rule means",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h2>Notice what it counts: the wind",
+      "head": "Wind counts",
+      "body": "Fuel goes with time; a headwind stretches every leg",
+      "tone": "amber"
+     },
+     {
+      "t": "@h2>Notice what it counts: the wind. A headwind stretches every leg, and fuel goes with time. And notice it's a floor",
+      "head": "The legal reserve is a floor",
+      "body": "Not a target",
+      "tone": "no"
+     },
+     {
+      "t": "@h2>Notice what it counts: the wind. A headwind stretches every leg, and fuel goes with time. And notice it's a floor. A personal reserve",
+      "head": "A personal reserve",
+      "body": "One of your personal minimums",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "Notice what it counts: the wind. A headwind stretches every leg, and fuel goes with time. And notice it's a floor. A personal reserve, set above it, is one of your personal minimums.",
+     "cite": [
+      "cfr-91-151",
+      "phak-2-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How much to carry",
+   "about": "Board: full tanks, or measure",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · How it works",
+    "title": "How much to carry",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h2b>How much to carry? The FAA's advice: the safest course",
+      "head": "The safest course",
+      "body": "Depart with each tank full",
+      "tone": "ok"
+     },
+     {
+      "t": "@h2b>How much to carry? The FAA's advice: the safest course is to depart with each tank full. When you can't",
+      "head": "When you cannot",
+      "body": "Weight and balance or performance"
+     },
+     {
+      "t": "@h2b>How much to carry? The FAA's advice: the safest course is to depart with each tank full. When you can't, because of weight and balance or performance, measure what is on board",
+      "head": "Measure it",
+      "body": "Not with the gauge alone: a calibrated dipstick",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h2b",
+     "text": "How much to carry? The FAA's advice: the safest course is to depart with each tank full. When you can't, because of weight and balance or performance, measure what is on board with something other than the gauge, such as a calibrated dipstick.",
+     "cite": [
+      "ac-20-105c"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The parts",
+   "about": "The real Step 8 tank gauge: each burn piece lit as the voice names it (no numbers)",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/8/plan",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#ftank",
+       "pad": 18,
+       "max": 1.7
+      },
+      "spot": "#ftank",
+      "move": 0.01
+     },
+     {
+      "t": "@h3>What goes into the plan? Start and taxi. The climb, which burns more than cruise. Each leg, from the navigation log. Then the reserve",
+      "view": {
+       "sel": "#fdesk",
+       "pad": 14,
+       "max": 1.2
+      },
+      "spot": "#fdesk",
+      "move": 1.0
+     }
+    ],
+    "css": ".cite{visibility:hidden}#ftank .ft-ax{visibility:hidden}#ftank tspan.v{visibility:hidden}#fbars td.g{visibility:hidden}#fbars small{visibility:hidden}#fstat{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "h3",
+     "text": "What goes into the plan? Start and taxi. The climb, which burns more than cruise. Each leg, from the navigation log. Then the reserve on top. And only usable fuel counts toward it.",
+     "cite": [
+      "phak-16-12",
+      "ac-20-105c"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Prevent both",
+   "about": "Board: how each is prevented",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel planning · How it works",
+    "title": "Prevent both",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h4>Exhaustion and starvation are both preventable. Exhaustion, with",
+      "head": "Exhaustion",
+      "body": "Prevented by the plan and the reserve",
+      "tone": "ok"
+     },
+     {
+      "t": "@h4>Exhaustion and starvation are both preventable. Exhaustion, with the plan and the reserve. Starvation, by",
+      "head": "Starvation",
+      "body": "Prevented by knowing the fuel system",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "Exhaustion and starvation are both preventable. Exhaustion, with the plan and the reserve. Starvation, by knowing the fuel system: which tank is selected, and whether fuel is reaching the engine. And on every preflight, drain a fuel sample and check it for water.",
+     "cite": [
+      "ac-20-105c",
+      "afh-13-34",
+      "phak-7-27"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "In flight",
+   "about": "3D: the airplane in cruise over farmland, the camera slowly circling from behind",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -6000,
+     "z": 600,
+     "h": 900,
+     "hdg": 0.05
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -4,
+       2.2,
+       14
+      ],
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -12,
+       3.0,
+       7
+      ],
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "fov": 40
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "In flight, compare the fuel used at each checkpoint with the plan. If it doesn't match, decide early, while you still have choices.",
+     "cite": [
+      "acs-nav",
+      "acs-fuel"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

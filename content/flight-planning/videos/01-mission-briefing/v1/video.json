@@ -1,0 +1,611 @@
+{
+ "id": "fp-01-v1",
+ "module": 1,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why the planning comes first",
+ "music": 2,
+ "poster": 6,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Saturday morning",
+   "about": "3D: the airplane full on the ramp at Tekamah, the prop turning; it starts to roll. Then the picture rewinds: doors open, the people and bags go back out",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "moves": [
+     {
+      "bag": "duffel",
+      "to": "b1",
+      "t": [
+       0.4,
+       1.5
+      ]
+     },
+     {
+      "bag": "carryon",
+      "to": "b1",
+      "t": [
+       1.0,
+       2.1
+      ]
+     },
+     {
+      "bag": "backpack",
+      "to": "b1",
+      "t": [
+       1.6,
+       2.7
+      ]
+     }
+    ],
+    "fades": [
+     {
+      "who": "pilot",
+      "t": [
+       1.6,
+       2.2
+      ],
+      "to": 1
+     },
+     {
+      "who": "front",
+      "t": [
+       2.0,
+       2.6
+      ],
+      "to": 1
+     },
+     {
+      "who": "rearL",
+      "t": [
+       2.5,
+       3.1
+      ],
+      "to": 1
+     }
+    ],
+    "rig": [
+     {
+      "k": "door_L",
+      "t": [
+       0,
+       0
+      ],
+      "to": 1
+     },
+     {
+      "k": "baggage_door",
+      "t": [
+       0,
+       0
+      ],
+      "to": 1
+     },
+     {
+      "k": "baggage_door",
+      "t": [
+       2.9,
+       3.5
+      ],
+      "to": 0
+     },
+     {
+      "k": "door_L",
+      "t": [
+       3.3,
+       4.3
+      ],
+      "to": 0
+     }
+    ],
+    "prop": 1300,
+    "propStart": 4.5,
+    "world": true,
+    "place": {
+     "x": -137.5,
+     "z": -214,
+     "h": 1.45,
+     "hdg": 1.5707963
+    },
+    "fly": {
+     "v": 0,
+     "acc": 0.25,
+     "start": "@a1>Saturday morning in Tekamah. Three people on board, bags in the back, a clear blue sky, and a pilot who looks completely calm as the airplane starts to roll+3.9"
+    },
+    "remap": [
+     [
+      0,
+      4.4
+     ],
+     [
+      "@a2>How can they be that calm? Let's rewind,",
+      null
+     ],
+     [
+      "@a2>How can they be that calm? Let's rewind,+2.0",
+      0
+     ],
+     [
+      999,
+      0
+     ]
+    ],
+    "rewind": [
+     "@a2>How can they be that calm? Let's rewind,",
+     "@a2>How can they be that calm? Let's rewind,+2.0"
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -149,
+       1.5,
+       -200
+      ],
+      "at": "plane",
+      "fit": 0.66
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -147.5,
+       1.7,
+       -198.5
+      ],
+      "at": "plane",
+      "fit": 0.74
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Saturday morning in Tekamah. Three people on board, bags in the back, a clear blue sky, and a pilot who looks completely calm as the airplane starts to roll.",
+     "cite": [
+      "scenario"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "How can they be that calm? Let's rewind, to before anyone got in.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -4
+    },
+    {
+     "name": "taxi",
+     "at": 0,
+     "len": "@a2>How can they be that calm? Let's rewind,",
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "rewind",
+     "at": "@a2>How can they be that calm? Let's rewind,-0.2",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The problem",
+   "about": "Board: the five things the pilot planned on the ground, each appearing as the voice names it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Why it matters",
+    "title": "Planned on the ground",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b1>Before they touched the airplane, they flew the whole trip on the ground: the route",
+      "head": "The route"
+     },
+     {
+      "t": "@b1>Before they touched the airplane, they flew the whole trip on the ground: the route, the weather",
+      "head": "The weather"
+     },
+     {
+      "t": "@b1>Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags",
+      "head": "The people and the bags"
+     },
+     {
+      "t": "@b1>Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags, the fuel",
+      "head": "The fuel"
+     },
+     {
+      "t": "@b1>Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags, the fuel, and the runways at both ends",
+      "head": "The runways at both ends"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Before they touched the airplane, they flew the whole trip on the ground: the route, the weather, the people and the bags, the fuel, and the runways at both ends.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The problem",
+   "about": "Board: the PHAK's sentence on the easiest point to cancel a flight, then the module's rule of thumb",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Why it matters",
+    "title": "The FAA's advice",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b2>The FAA's handbook puts it plainly. The easiest",
+      "head": "“The easiest point to cancel a flight due to bad weather is before the pilot and passengers walk out the door and load the aircraft.”",
+      "tag": "Pilot's Handbook of Aeronautical Knowledge"
+     },
+     {
+      "t": "@b3",
+      "head": "Find the problem on the ground, before the engine starts",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "The FAA's handbook puts it plainly. The easiest point to cancel a flight due to bad weather is before the pilot and passengers walk out the door and load the aircraft.",
+     "cite": [
+      "phak-2-13"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "So the best place to find a problem is on the ground, before the engine starts.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 1 page: the mission card, lit part by part (route strip, the people, the bags, the pressure); numbers the voice does not say are hidden",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": ".mission.card",
+       "pad": 18
+      },
+      "spot": ".mission .strip",
+      "move": 0.01
+     },
+     {
+      "t": "@c2",
+      "spot": ".mission .loads>div:nth-child(1)"
+     },
+     {
+      "t": "@c2>On board: you, Maya and Sam, and three bags",
+      "spot": ".mission .loads>div:nth-child(2)"
+     },
+     {
+      "t": "@c2>On board: you, Maya and Sam, and three bags. And there's a catch. Maya has told",
+      "spot": ".mission .press"
+     }
+    ],
+    "css": ".mission .strip .altn small{visibility:hidden}.mission .who li>span:last-child{visibility:hidden}.mission .facts small{visibility:hidden}.mission .facts>div:nth-child(2) b{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "That's what this module is about. In Step {1|one}, Mission briefing, you see the whole flight before you plan any of it: Tekamah to Sioux City, about {39|thirty-nine} nautical miles, with Le Mars as the alternate.",
+     "cite": [
+      "scenario"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "On board: you, Maya and Sam, and three bags. And there's a catch. Maya has told her family you'll be there by noon.",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real Step 1 page: the 91.103 text, then the seven NWKRAFT tiles",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#lesson-brief-nwkraft .card",
+       "pad": 18
+      },
+      "spot": "#lesson-brief-nwkraft .card>p:first-child",
+      "move": 0.01
+     },
+     {
+      "t": "@c4>Pilots remember what that covers with NWKRAFT",
+      "spot": ".nwk-tiles"
+     }
+    ],
+    "css": ".nwk-tiles a{visibility:hidden}"
+   },
+   "lines": [
+    {
+     "id": "c3",
+     "text": "Then the rule behind all of it. {14 CFR 91.103|Fourteen C F R ninety-one point one oh three}, preflight action, says the pilot in command must become familiar with all available information concerning the flight.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    },
+    {
+     "id": "c4",
+     "text": "Pilots remember what that covers with NWKRAFT: seven items, and each one is a step in your plan.",
+     "cite": [
+      "nwkraft"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it fits",
+   "about": "The real page's NWKRAFT tracker on the left, zoomed in; the letters tick one by one",
+   "demo": "tour",
+   "cfg": {
+    "page": "#/1",
+    "keys": [
+     {
+      "t": 0,
+      "view": {
+       "sel": "#nwk",
+       "pad": 16,
+       "max": 2.0
+      },
+      "spot": "#nwk",
+      "move": 0.01
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(1)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k1"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+0.25",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(2)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k2"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+0.5",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(3)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k3"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+0.75",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(4)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k4"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+1.0",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(5)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k5"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+1.25",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(6)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k6"
+       }
+      ]
+     },
+     {
+      "t": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+1.5",
+      "do": [
+       {
+        "type": "class",
+        "sel": "#nwk li:nth-child(7)",
+        "cls": "on"
+       },
+       {
+        "type": "class",
+        "sel": "#nwk-h small",
+        "cls": "k7"
+       }
+      ]
+     }
+    ],
+    "css": "#nwk li a{visibility:hidden}#rail>:not(#nwk){display:none!important}#nwk-h small[class*=k]{font-size:0}#nwk-h small.k1::after{content:\"1 of 7\";font:600 10.5px var(--display)}#nwk-h small.k2::after{content:\"2 of 7\";font:600 10.5px var(--display)}#nwk-h small.k3::after{content:\"3 of 7\";font:600 10.5px var(--display)}#nwk-h small.k4::after{content:\"4 of 7\";font:600 10.5px var(--display)}#nwk-h small.k5::after{content:\"5 of 7\";font:600 10.5px var(--display)}#nwk-h small.k6::after{content:\"6 of 7\";font:600 10.5px var(--display)}#nwk-h small.k7::after{content:\"7 of 7\";font:600 10.5px var(--display)}"
+   },
+   "lines": [
+    {
+     "id": "c5",
+     "text": "The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter as you finish its step.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "at": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+0.5",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+1.0",
+     "gain_db": -24
+    },
+    {
+     "name": "click",
+     "at": "@c5>The tracker on the left starts at {0 of 7|zero of seven}, and ticks each letter+1.5",
+     "gain_db": -24
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What's next",
+   "about": "3D: the airplane in cruise over the river valley, a slow move along its side",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -1800,
+     "z": 2200,
+     "h": 1050,
+     "hdg": 0.9
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 1,
+      "rearL": 1,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       9.5,
+       2.6,
+       2.5
+      ],
+      "at": [
+       0,
+       1.1,
+       -2.6
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       10.5,
+       1.8,
+       -5.5
+      ],
+      "at": [
+       0,
+       1.1,
+       -3.0
+      ],
+      "fov": 34
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Next: the key terms, then the rule itself, letter by letter. Plan it on the ground, and you take off already knowing what's ahead.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ]
+}

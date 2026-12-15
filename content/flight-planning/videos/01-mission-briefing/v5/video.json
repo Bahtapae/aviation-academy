@@ -1,0 +1,361 @@
+{
+ "id": "fp-01-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Mission briefing: three mistakes and a recap",
+ "music": 2,
+ "poster": 50,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three mistakes",
+   "about": "3D: the airplane on the ramp at Tekamah, a slow push toward the cabin",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       6.5,
+       2.2,
+       3.0
+      ],
+      "at": [
+       0,
+       1.1,
+       -2.6
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.6,
+       1.8,
+       0.6
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -2.6
+      ],
+      "fov": 38
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m0",
+     "text": "Three planning mistakes catch new pilots again and again, and each one is easy to fix on the ground. Here's how each one shows up, and how to catch it.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 1: paperwork",
+   "about": "Board: mistake one, how it shows up and how to catch it",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Mistakes",
+    "title": "Mistake 1: planning as paperwork",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m1>Mistake one: treating planning as paperwork. The boxes",
+      "head": "How it shows up",
+      "body": "Boxes filled in; nobody asks what the answers mean for this flight",
+      "tone": "no"
+     },
+     {
+      "t": "@m1>Mistake one: treating planning as paperwork. The boxes get filled in, but nobody asks what the answers mean for this flight. Catch it",
+      "head": "How to catch it",
+      "body": "At every step: does this change my go or no-go decision?",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Mistake one: treating planning as paperwork. The boxes get filled in, but nobody asks what the answers mean for this flight. Catch it with one question at every step: does this change my go or no-go decision?",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 2: NOTAMs",
+   "about": "Board: mistake two, skipping the NOTAMs",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Mistakes",
+    "title": "Mistake 2: skipping the NOTAMs",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m2>Mistake two: skipping the NOTAMs. They're temporary",
+      "head": "How it shows up",
+      "body": "Temporary, so not on your chart: a closed runway, a light out, a flight restriction",
+      "tone": "no"
+     },
+     {
+      "t": "@m2>Mistake two: skipping the NOTAMs. They're temporary, so they aren't on your chart: a closed runway, a light out, a flight restriction. Catch it",
+      "head": "How to catch it",
+      "body": "Read the NOTAMs for every airport you'll use, and along your route",
+      "tone": "ok"
+     },
+     {
+      "t": "@m2>Mistake two: skipping the NOTAMs. They're temporary, so they aren't on your chart: a closed runway, a light out, a flight restriction. Catch it by reading the NOTAMs for every airport you'll use, and along your route. On our trip",
+      "head": "On our trip",
+      "body": "A NOTAM closes your planned landing runway at Sioux City",
+      "tone": "amber"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m2",
+     "text": "Mistake two: skipping the NOTAMs. They're temporary, so they aren't on your chart: a closed runway, a light out, a flight restriction. Catch it by reading the NOTAMs for every airport you'll use, and along your route. On our trip, a NOTAM closes the runway you planned to land on at Sioux City, for your whole visit.",
+     "cite": [
+      "aim-5-1-3",
+      "phak-2-9",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 3: runway lengths",
+   "about": "Board: mistake three, runway length checked only at home",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Mistakes",
+    "title": "Mistake 3: only the home runway",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m3>Mistake three: checking the runway at home, but not at the other end. The rule asks",
+      "head": "How it shows up",
+      "body": "Runway checked at home, not at the other end. The rule: every airport of intended use",
+      "tone": "no"
+     },
+     {
+      "t": "@m3>Mistake three: checking the runway at home, but not at the other end. The rule asks for runway lengths at every airport of intended use. Catch it",
+      "head": "How to catch it",
+      "body": "Write down the destination's runway length; check the alternate too",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Mistake three: checking the runway at home, but not at the other end. The rule asks for runway lengths at every airport of intended use. Catch it by writing down the runway length at the destination, and it's smart to check the alternate too.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Memory aid",
+   "about": "Board: NWKRAFT, the seven letters",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Recap",
+    "title": "NWKRAFT",
+    "layout": "letters",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs",
+      "head": "NOTAMs",
+      "big": "N"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather",
+      "head": "Weather",
+      "big": "W"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather, known ATC",
+      "head": "Known ATC delays",
+      "big": "K"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather, known ATC delays, runway lengths",
+      "head": "Runway lengths",
+      "big": "R"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather, known ATC delays, runway lengths, alternatives",
+      "head": "Alternatives",
+      "big": "A"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather, known ATC delays, runway lengths, alternatives, fuel requirements",
+      "head": "Fuel requirements",
+      "big": "F"
+     },
+     {
+      "t": "@m4>The memory aid: NWKRAFT. NOTAMs, weather, known ATC delays, runway lengths, alternatives, fuel requirements, takeoff and landing",
+      "head": "Takeoff and landing distances",
+      "big": "T"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "The memory aid: NWKRAFT. NOTAMs, weather, known ATC delays, runway lengths, alternatives, fuel requirements, takeoff and landing distances.",
+     "cite": [
+      "nwkraft"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: four things to remember, in the lesson words",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mission briefing · Recap",
+    "title": "Four things to remember",
+    "layout": "list",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m5>Four things to remember. The pilot in command",
+      "head": "The pilot in command is the final authority"
+     },
+     {
+      "t": "@m5>Four things to remember. The pilot in command is the final authority. Before every flight",
+      "head": "Before every flight: all available information"
+     },
+     {
+      "t": "@m5>Four things to remember. The pilot in command is the final authority. Before every flight, become familiar with all available information. For every flight",
+      "head": "Every flight: runway lengths, takeoff and landing distances"
+     },
+     {
+      "t": "@m5>Four things to remember. The pilot in command is the final authority. Before every flight, become familiar with all available information. For every flight, that includes runway lengths and takeoff and landing distances. And NWKRAFT",
+      "head": "NWKRAFT: what to check, and which step covers it",
+      "tone": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Four things to remember. The pilot in command is the final authority. Before every flight, become familiar with all available information. For every flight, that includes runway lengths and takeoff and landing distances. And NWKRAFT tells you what to check, and which step covers it.",
+     "cite": [
+      "cfr-91-3",
+      "cfr-91-103",
+      "nwkraft"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the airplane on the ramp, the camera rising slowly over the wing",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "rig": {
+     "door_L": 1,
+     "baggage_door": 0
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.7,
+       -1.8
+      ],
+      "at": [
+       0.2,
+       1.1,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       7.5,
+       3.2,
+       1.2
+      ],
+      "at": [
+       0.2,
+       1.0,
+       -3.2
+      ],
+      "fov": 40
+     }
+    ],
+    "grade": "saturate(1.05) sepia(.05)"
+   },
+   "lines": [
+    {
+     "id": "m6",
+     "text": "Now try it yourself. Open Step {1|one}, read the mission card, and match each NWKRAFT letter to the step that covers it.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ]
+}

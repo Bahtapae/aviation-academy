@@ -9,12 +9,19 @@ import { fileURLToPath } from 'node:url';
 import * as C from '../walkaround/src/plan/calc.js';
 import { gradeChain, within, num } from '../walkaround/src/plan/grade.js';
 import { wbSpec } from '../walkaround/src/plan/wbspec.js';
-import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan, paFactor, daChart, metarBasics, goNoGo, weatherFacts, airportFacts, perfCase } from '../walkaround/src/plan/expect.js';
+import { expectedFor, navResult, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan, paFactor, daChart, metarBasics, goNoGo, weatherFacts, airportFacts, perfCase } from '../walkaround/src/plan/expect.js';
 import { readChart, follow } from '../walkaround/src/plan/perfcharts.js';
 import * as WX from '../walkaround/src/plan/wxdecode.js';
 import { weatherSpec, airportSpec } from '../walkaround/src/plan/wxspec.js';
 import { routeSpec, navlogSpec, fuelSpec } from '../walkaround/src/plan/navspec.js';
 import { solve, status, changes, toLoad, copyL, emptyL, rulesBroken } from '../walkaround/src/plan/fixit.js';
+import { flightPlanFacts, flightPlanSpec, fpEntries, hhmmToMin, hhmm, flyHeading, replay, diversionFacts, diversionSpec, speedPoints } from '../walkaround/src/plan/flyspec.js';
+import { makeCap, fixLoads, loadWorks, logLine } from '../walkaround/src/plan/capgen.js';
+import { capSpecs, gradeCap, capAnswers, fixedScenario } from '../walkaround/src/plan/capspec.js';
+// extra.js (the capstone pages) reads the browser's storage when it loads: give node a stand-in
+globalThis.addEventListener ??= () => {}; globalThis.localStorage ??= { getItem: () => null, setItem: () => {} }; globalThis.document ??= { addEventListener: () => {}, querySelector: () => null };
+const { default: DATA } = await import('../walkaround/src/plan/data.js');
+const { examQuestions } = await import('../walkaround/src/plan/extra.js');
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -353,6 +360,99 @@ ok(TOL.heading.tol === 2 && TOL.distance.tol === 1 && TOL.time.tol === 1 && TOL.
   ok(!(v.dir === 230 && v.kt === 119), 'a broken FB decoder (no "subtract 50, add 100") fails the PHAK 731960 example', JSON.stringify(v));
   const catWrong = (c, vis) => (c != null && c <= 3000) || vis <= 5 ? 'MVFR' : 'VFR';
   ok(catWrong(800, 10) !== 'IFR', 'a broken category rule (everything below 3,000 ft is MVFR) fails AIM 7-1-7 (800 ft is IFR)');
+}
+
+// ------------------------------------------------------------------------------------------------ build stage 4: file and fly
+{
+  const sc = J('planning/data/scenarios/practice-tqe-sux.json');
+  // the airplane flown on the PHAK's own answer (TH 076 at 120 kt in a wind from 045 at 40) tracks the course, 090, at 88 kt
+  const fh = flyHeading({ th: 76, tas: 120, wd: 45, ws: 40 });
+  ok(angNear(fh.track, 90, 0.6) && near(fh.gs, 88, 0.6), 'PHAK 16-15/16-16: holding TH 076° at 120 kt in 045/40 tracks 090° at 88 kt', `${fh.track.toFixed(1)}° ${fh.gs.toFixed(1)} kt`);
+  const broken = ({ th, tas, wd, ws }) => { const r = Math.PI / 180, vx = tas * Math.sin(th * r) + ws * Math.sin(wd * r), vy = tas * Math.cos(th * r) + ws * Math.cos(wd * r); return { track: C.norm360(Math.atan2(vx, vy) / r), gs: Math.hypot(vx, vy) }; };
+  const fb = broken({ th: 76, tas: 120, wd: 45, ws: 40 });
+  ok(!(angNear(fb.track, 90, 0.6) && near(fb.gs, 88, 0.6)), 'a broken replay (wind blowing toward where it comes from) fails the same PHAK check', `${fb.track.toFixed(1)}° ${fb.gs.toFixed(1)} kt`);
+  // the flight plan form (AIM Appendix 4): N + four digits of TAS, A + three digits of altitude, HHMM times
+  const f = flightPlanFacts(sc, AC), n = navLegs(sc, AC);
+  ok(/^N0\d{3}$/.test(f.speedText) && f.level === 'A' + String(sc.cruise.altitude / 100).padStart(3, '0'), `form Item 15: ${f.speedText} ${f.level} (AIM Appendix 4 formats)`);
+  ok(near(f.eetMin, n.totalMin, 1e-9) && f.eet === hhmm(n.totalMin), `form Item 16: EET ${f.eet} is the nav log's total time with the climb (${n.totalMin.toFixed(1)} min)`);
+  ok(near(f.endMin, ((sc.load.fuel.mainGal + sc.load.fuel.auxGal) / f.gph) * 60, 1e-9) && f.wake === 'L', `form Item 19: endurance ${f.endurance} = usable fuel ÷ fuel flow; wake category L (max 2,950 lb)`);
+  ok(hhmmToMin('0021') === 21 && hhmmToMin('1:05') === 65 && hhmmToMin('21') === 21 && Number.isNaN(hhmmToMin('abc')), 'HHMM boxes read 0021, 1:05 and 21 as minutes, and refuse words');
+  const fe = fpEntries({ speed: 'N0158', pob: 'P/002', level: 'vfr', dep: 'tqe', eet: '0030' });
+  ok(fe.speed === '158' && fe.pob === '2' && fe.level === '__vfr' && fe.dep === 'KTQE' && fe.eet === '30', 'form entries are normalised (N0158 -> 158, P/002 -> 2, TQE -> KTQE, VFR flagged)', JSON.stringify(fe));
+  const fs1 = flightPlanSpec(sc, AC), g1 = gradeChain(fs1, fpEntries({ rules: 'V', wake: 'L', dep: 'KTQE', depTime: f.depTime, speed: String(f.speed), level: f.level, route: 'DCT', dest: f.dest, eet: hhmm(f.eetMin - n.climbMin), altn: f.altn, endurance: f.endurance, pob: String(f.pob - 1) }), TOL, {});
+  const bad = g1.results.filter((r) => !r.ok).map((r) => r.id + ':' + (r.cause?.id || '-'));
+  ok(bad.join() === 'eet:noclimb,pob:pax', 'form grading names the two planted mistakes (EET without the climb, pilot left out of persons on board)', bad.join());
+  // replay: the right heading arrives on course and on time; a heading 6° off drifts and is caught
+  const R0 = replay(sc, AC, {}), R6 = replay(sc, AC, { mh: C.norm360(navResult(sc, AC).mh + 6) });
+  ok(R0.ok && R0.pts.every((p) => Math.abs(p.crossErr) < 0.05 && Math.abs(p.dtMin) < 0.05), 'replay: the plan’s own heading passes every checkpoint on the line and on time');
+  ok(!R6.ok && R6.pts.at(-1).crossErr > 1, `replay: a heading 6° right of the plan ends ${R6.pts.at(-1).crossErr.toFixed(1)} NM right of the course`);
+  // the diversion: heading, time and fuel from the same wind triangle
+  for (const c of sc.diversion.candidates) {
+    const d = diversionFacts(sc, AC, c.id), w = C.windTriangle({ tc: d.tc, tas: d.tas, wd: sc.cruise.wind.dir, ws: sc.cruise.wind.kt });
+    ok(angNear(d.mh, C.magneticHeading(w.th, sc.route.variation), 1e-6) && near(d.min, (d.distNM / w.gs) * 60, 1e-6) && near(d.gal, (d.min / 60) * d.gph, 1e-9), `diversion to ${c.id}: MH ${d.mh.toFixed(0)}°, ${d.distNM.toFixed(1)} NM, ${d.min.toFixed(1)} min from the wind triangle`);
+    const ds = gradeChain(diversionSpec(sc, AC, c.id), { dmh: String(Math.round(d.tc)), ddist: String(d.distNM), dmin: String(d.min), dgal: String(d.gal) }, TOL, {});
+    const r = ds.results.find((x) => x.id === 'dmh');
+    const big = Math.abs(C.angDiff(d.tc, d.mh)) > TOL.divHeading.tol;
+    ok(big ? !r.ok && r.cause?.id === 'true' : r.ok, `diversion to ${c.id}: the true course typed as the heading (${Math.abs(C.angDiff(d.tc, d.mh)).toFixed(1)}° off) is ${big ? 'wrong and explained' : `inside the in-flight ±${TOL.divHeading.tol}°`}`);
+  }
+  ok(speedPoints(120) === 2 && speedPoints(240) === 1 && speedPoints(400) === 0, 'diversion speed points: full by 3 min, half by 5 min');
+}
+
+// ------------------------------------------------------------------------------------------------ build stage 4: the capstones
+{
+  const CAPS = J('planning/data/capstones.json'), prac = J('planning/data/scenarios/practice-tqe-sux.json'), charts = J('planning/data/charts/perf-akts.json'), vfr = J('planning/data/vfrmins.json');
+  const base = { ac: AC, file: prac.file, charts: CAPS.charts }, SEEDS = Array.from({ length: 30 }, (_, i) => 1009 + i * 104729);
+  const hh = (m) => String(Math.floor(Math.round(m) / 60)).padStart(2, '0') + String(Math.round(m) % 60).padStart(2, '0');
+  const asTyped = (ans) => Object.fromEntries(Object.entries(ans).map(([t, a]) => [t, Object.fromEntries(Object.entries(a).map(([k, v]) => [k, typeof v === 'number' ? (t === 'file' && (k === 'eet' || k === 'endurance') ? hh(v) : String(Math.round(v * 100) / 100)) : v]))]));
+  Object.assign(DATA, { aircraft: AC });
+  for (const def of CAPS.caps) {
+    const tag = `capstone ${def.n}`;
+    ok(JSON.stringify(makeCap(def, 4242, base)) === JSON.stringify(makeCap(def, 4242, base)), `${tag}: the same seed gives the same flight`);
+    let full = 0, gotchaOne = 0, loadOk = 0, story = 0, fixOnly = 0, daHigh = 0, rwyOk = 0, resOk = 0, nightOk = 0, slip = 0, slipCaught = 0, varCaught = 0;
+    const winds = new Set(), temps = new Set(), weights = new Set(), kinds = new Set();
+    for (const seed of SEEDS) {
+      const sc = makeCap(def, seed, base), sp = capSpecs(sc, AC, charts, vfr), ans = capAnswers(sp, TOL), g = gradeCap(sp, asTyped(ans), TOL);
+      if (g.right === g.total) full++;
+      winds.add(sc.cruise.wind.dir + '/' + sc.cruise.wind.kt); temps.add(sc.weather.metars[0]); weights.add(sc.mission.people.map((p) => p.weight).join()); kinds.add(sc.gotcha.kind);
+      if (sc.notams.filter((x) => x.gotcha).length === 1 && sc.notams.length >= 2) gotchaOne++;
+      if (!/\{p\d\}/.test(sc.mission.purpose)) story++;
+      const fx = fixedScenario(sc), lw = loadWorks(fx, AC, fx.load);
+      if (lw.ok) loadOk++;
+      if (def.wbFix) { const L = fixLoads(sc), works = Object.entries(L).filter(([, l]) => loadWorks(sc, AC, l).ok).map(([k]) => k); if (works.join() === 'aux' && !loadWorks(sc, AC, sc.load).ok) fixOnly++; }
+      if (def.id === 'cap-4') { const P = expectedForPerf(sc); if (P.da > 9000) daHigh++; if (P.tot < P.avail) rwyOk++; }
+      const resGal = ans.fuel?.reserve, nr = navResult(sc, AC);
+      if (resGal != null && near(resGal, (nr.gph * (def.night ? 45 : 30)) / 60, 0.01)) resOk++;
+      if (def.night && sc.mission.night && sp.wx.fields.some((x) => x.id === 'gnight')) nightOk++;
+      // a planted slip: magnetic heading with east variation added, not subtracted; the grader must catch it and say why
+      const en = asTyped(ans), v = C.variation(sc.route.variation);
+      if (en.nav) { en.nav.mh = String(Math.round(C.norm360(ans.nav.th + v))); if (Math.abs(2 * v) > 2.5) { slip++; const r = gradeCap(sp, en, TOL).tasks.nav.results.find((x) => x.id === 'mh'); if (!r.ok) slipCaught++; if (r.cause && /variation|east/i.test(r.cause.text)) varCaught++; } }
+    }
+    const S = SEEDS.length;
+    ok(full === S, `${tag}: on ${S} sets of new numbers, the engine's own answers grade 100% every time`, `${full}/${S}`);
+    ok(winds.size > S / 3 && temps.size > S / 3 && weights.size > S / 3, `${tag}: the winds, reports and weights change with the numbers (${winds.size}, ${temps.size}, ${weights.size} different of ${S})`);
+    ok(gotchaOne === S, `${tag}: every flight has exactly one NOTAM that changes the plan, among others that don't`, `${gotchaOne}/${S}`);
+    ok(def.gotchas.length < 2 || kinds.size === def.gotchas.length, `${tag}: the NOTAM gotcha changes too (${[...kinds].join(', ')})`);
+    ok(story === S, `${tag}: no name is left as a placeholder in the story`);
+    ok(loadOk === S, `${tag}: the loading the plan grades is inside the envelope with the legal reserve`, `${loadOk}/${S}`);
+    if (def.wbFix) ok(fixOnly === S, `${tag}: the airplane starts over its limits and only one fix works (drain the auxiliary tanks)`, `${fixOnly}/${S}`);
+    if (def.id === 'cap-4') ok(daHigh === S && rwyOk === S, `${tag}: Telluride's density altitude is above 9,000 ft and the takeoff still fits the runway, every time`, `${daHigh}, ${rwyOk}`);
+    if (def.tasks.includes('fuel')) ok(resOk === S, `${tag}: the reserve is ${def.night ? 45 : 30} minutes at cruise (14 CFR 91.151, ${def.night ? 'night' : 'day'})`, `${resOk}/${S}`);
+    if (def.night) ok(nightOk === S, `${tag}: the night flight asks the night questions`);
+    if (slip) ok(slipCaught === slip && varCaught === slip, `${tag}: east variation added instead of subtracted is marked wrong and explained (${slipCaught}/${slip})`);
+  }
+  function expectedForPerf(sc) {
+    const sp = capSpecs(sc, AC, charts, vfr), a = capAnswers(sp, TOL).perf, rw = sc.airports[sc.performance.takeoff.airport || sc.route.from].runways[0];
+    return { da: a.da, tot: a.ttot ?? a.tot, avail: rw.length };
+  }
+  // the examiner's questions: four choices each, one right, in an order that changes with the numbers
+  const sc2 = makeCap(CAPS.caps.find((c) => c.id === CAPS.checkride.cap), 77, base), sp2 = capSpecs(sc2, AC, charts, vfr);
+  const qa = examQuestions(sc2, sp2, {}, 1), qb = examQuestions(sc2, sp2, {}, 2);
+  ok(qa.length === 8 && qa.every((q) => q.choices.length === 4 && q.choices.filter((c) => c.id === q.answer).length === 1 && /^PA\.[IVX]+\.[A-Z]\.(K|R|S)\d+[a-z]?$/.test(q.acs)), 'checkride: 8 examiner questions, each with 4 choices, one right, and an ACS code');
+  ok(qa.map((q) => q.choices[0].id).join('') !== 'aaaaaaaa' && qa.map((q) => q.choices.map((c) => c.id).join('')).join() !== qb.map((q) => q.choices.map((c) => c.id).join('')).join(), 'checkride: the right answer is not always first, and the order changes with the seed');
+  const qown = examQuestions(sc2, sp2, { nav: { wca: '-7.56' }, route: { mc: '356.35' } }, 1);
+  ok(/-7\.6°|−7\.6°|-8°/.test(qown[0].q) && /356°/.test(qown[1].q), 'checkride: the questions quote the student’s own numbers, rounded', qown[0].q.slice(0, 70) + ' / ' + qown[1].q.slice(0, 70));
+  const ll = logLine(sc2, AC);
+  ok(ll.date === sc2.mission.date && ll.route === 'KTQE–KLRJ' && ll.distNM > 50 && /^Day, weather (VFR|MVFR) at departure; wind/.test(ll.conditions), `logbook line: ${ll.date} · ${ll.route} · ${ll.distNM} NM · ${ll.conditions}`);
 }
 
 // ------------------------------------------------------------------------------------------------ broken engines must fail

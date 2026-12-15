@@ -1,6 +1,6 @@
 {
  "v": 1,
- "about": "The hint ladder: three levels per graded step (a nudge, the concept, a worked example with different numbers). Each level opened costs 1 point off that step's score. The worked examples use made-up numbers, worked with the module's own formulas.",
+ "about": "The hint ladder: three levels per graded step (a nudge, the concept, a worked example with different numbers). Each level opened costs 1 point off that step's score. The worked examples use made-up numbers, worked with the module's own formulas. Capstone tasks (\"tasks\") use their own first hint and the matching step’s idea and worked example.",
  "cost": 1,
  "steps": {
   "2": {
@@ -99,6 +99,52 @@
     "xwind-components",
     "cs-comms"
    ]
+  },
+  "10": {
+   "levels": [
+    "Every box on the form comes from a plan you already made: the true airspeed and altitude from Step 5, the total time with the climb, the fuel on board from Step 8. For the diversion, start from where you are, not from Tekamah.",
+    "Item 15: N and four digits of true airspeed in knots, A and three digits of altitude in hundreds of feet. Item 16: the total time as HHMM, climb included. Item 19 E/: usable gallons ÷ gallons per hour, as hours and minutes. A diversion uses the same chain as the navigation log: course, wind, variation, then time = distance ÷ groundspeed and fuel = time × gallons per hour.",
+    "Different numbers: 112 knots true at 5,500 ft files N0112 and A055. 52 minutes with the climb files 0052. 38 usable gallons at 8.5 gallons per hour last 4.47 hours: E/0428. A diversion of 18 NM at 100 knots over the ground takes 18 ÷ 100 × 60 = 10.8 minutes and 10.8 ÷ 60 × 8.5 = 1.5 gallons."
+   ],
+   "facts": [
+    "fp-form-items",
+    "fp-ete-climb",
+    "divert-how"
+   ]
+  }
+ },
+ "tasks": {
+  "wx": {
+   "from": 3,
+   "nudge": "Read the departure report one group at a time: wind, visibility, sky, temperature, altimeter. For the cruise, find the two forecast levels around your altitude."
+  },
+  "route": {
+   "from": 4,
+   "nudge": "Measure the true course at a meridian near the middle of the line, and the distance on the nautical-mile scale. Then turn the true course into a magnetic course with the variation the task gives."
+  },
+  "nav": {
+   "from": 5,
+   "nudge": "Start from the true course you measured. The wind comes first (correction angle and groundspeed), then the variation; time is distance over groundspeed."
+  },
+  "perf": {
+   "from": 6,
+   "nudge": "Pressure altitude from the field elevation and the altimeter setting first, then density altitude. Turn the reported wind to magnetic before you meet the runway, then follow the chart one section at a time."
+  },
+  "wb": {
+   "from": 7,
+   "nudge": "Each row is weight times arm. Fuel goes in as pounds. Add the weights and the moments, divide, and check the envelope at that weight."
+  },
+  "fuel": {
+   "from": 8,
+   "nudge": "The fuel for the flight comes from your navigation log. Add the taxi fuel, then the legal reserve: is this flight by day or at night?"
+  },
+  "notam": {
+   "from": 9,
+   "nudge": "Check each NOTAM’s place and times against your departure and arrival. Does it touch your runway, your route or your airports while you are there?"
+  },
+  "file": {
+   "from": 10,
+   "nudge": "Every box comes from your plan: the true airspeed and altitude, the total time with the climb, the usable fuel divided by the burn rate, and everyone on board."
   }
  }
 }

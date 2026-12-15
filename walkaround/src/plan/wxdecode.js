@@ -196,7 +196,7 @@ export function decodePirep(raw) {
 
 // ---------------------------------------------------------------- NOTAMs (AIM 5-1-3)
 const KEYWORD = { RWY: 'Runway', TWY: 'Taxiway', APRON: 'Apron (ramp)', AD: 'Aerodrome', OBST: 'Obstruction', NAV: 'Navigation aid', COM: 'Communications', SVC: 'Services', AIRSPACE: 'Airspace' };
-const CONTR = { RWY: 'runway', CLSD: 'closed', 'U/S': 'unserviceable (out of service)', AP: 'airport', ABN: 'aerodrome beacon', AGL: 'above ground level', SFC: 'surface', ILS: 'instrument landing system', CRANE: 'crane', S: 'south', N: 'north', E: 'east', W: 'west' };
+const CONTR = { RWY: 'runway', CLSD: 'closed', 'U/S': 'unserviceable (out of service)', AP: 'airport', ABN: 'aerodrome beacon', AGL: 'above ground level', SFC: 'surface', ILS: 'instrument landing system', LGT: 'light or lighting', PAPI: 'precision approach path indicator (approach slope lights)', TWR: 'aerodrome control tower', TWY: 'taxiway', OBST: 'obstacle', OBSC: 'obscured', LDG: 'landing', CRANE: 'crane', S: 'south', N: 'north', E: 'east', W: 'west' };
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const when = (s) => `${n(s.slice(4, 6))} ${MON[n(s.slice(2, 4)) - 1]} 20${s.slice(0, 2)} at ${s.slice(6, 10)}Z`;
 export function decodeNotam(raw) {

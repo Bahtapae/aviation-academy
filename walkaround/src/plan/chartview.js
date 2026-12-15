@@ -17,7 +17,7 @@ export function createChart(host, { sc, label = 'Sectional chart excerpt', onKey
     </div>
     <div class="cv-ui"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Show the whole route">Fit</button></div>
     <span class="datelbl cv-date">${esc(sc.chart.dateLabel)}</span>
-    <p class="sr" id="cv-help">The chart is FAA testing supplement Figure 78. ${esc(onKeyHint || '')}</p>`;
+    <p class="sr" id="cv-help">The chart is FAA testing supplement Figure ${esc(String(sc.chart.fact || 'fig78').replace(/^fig/, ''))}. ${esc(onKeyHint || '')}</p>`;
   const box = host.querySelector('.cv-box'), svg = host.querySelector('.cv-svg'), img = host.querySelector('.cv-img');
   const over = host.querySelector('.cv-over'), tools = host.querySelector('.cv-tools'), grid = host.querySelector('.cv-grid');
   // the view: the chart point at the middle of the box, and screen pixels per chart pixel

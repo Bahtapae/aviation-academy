@@ -17,12 +17,12 @@ export function perfSpec(sc, ac, charts) {
     if (k === 't') fields.push(
       { id: 'pa', label: `Pressure altitude at ${c.ap.name} (ft)`, kind: 'altitudePressure', lesson: 'perf-pa', spot: 'pa-work', compute: () => c.pa,
         causes: [
-          { id: 'elev', text: 'That is the field elevation. Pressure altitude corrects it for the altimeter setting: (29.92 − 30.04) × 1,000 = −120 ft.', compute: () => c.elev, tol: 10, spot: 'pa-work' },
-          { id: 'sign', text: 'The correction went the wrong way. A setting above 29.92 means pressure altitude is LOWER than the field elevation.', compute: () => 2 * c.elev - c.pa, tol: 15, spot: 'pa-sign' }] },
+          { id: 'elev', text: `That is the field elevation. Pressure altitude corrects it for the altimeter setting: (29.92 − ${c.altimeter.toFixed(2)}) × 1,000 = ${Math.round((29.92 - c.altimeter) * 1000) >= 0 ? '+' : '−'}${Math.abs(Math.round((29.92 - c.altimeter) * 1000))} ft.`, compute: () => c.elev, tol: 10, spot: 'pa-work' },
+          { id: 'sign', text: c.altimeter >= 29.92 ? 'The correction went the wrong way. A setting above 29.92 means pressure altitude is LOWER than the field elevation.' : 'The correction went the wrong way. A setting below 29.92 means pressure altitude is HIGHER than the field elevation.', compute: () => 2 * c.elev - c.pa, tol: 15, spot: 'pa-sign' }] },
       { id: 'isa', label: 'Standard (ISA) temperature at that pressure altitude (°C)', kind: 'temperature', lesson: 'perf-pa', spot: 'isa', compute: (v) => C.isaTempC(nm(v.pa)),
         causes: [{ id: 'sl', text: '15 °C is standard at sea level. Take off 2 °C for every 1,000 ft of pressure altitude.', compute: () => 15, tol: 0.4, spot: 'isa' }] },
       { id: 'da', label: `Density altitude at ${c.ap.name} (ft)`, kind: 'altitudeDensity', lesson: 'perf-da', spot: 'da-work', compute: (v) => nm(v.pa) + 120 * (c.oat - nm(v.isa)),
-        causes: [{ id: 'pa', text: 'That is the pressure altitude. Density altitude adds the effect of the temperature: today is warmer than standard, so it is higher.', compute: (v) => nm(v.pa), tol: 100, spot: 'da-work' },
+        causes: [{ id: 'pa', text: c.oat >= c.isa ? 'That is the pressure altitude. Density altitude adds the effect of the temperature: today is warmer than standard, so it is higher.' : 'That is the pressure altitude. Density altitude adds the effect of the temperature: today is colder than standard, so it is lower.', compute: (v) => nm(v.pa), tol: 100, spot: 'da-work' },
           { id: 'f', text: 'That uses the temperature in °F. The rule and the chart use °C.', compute: (v) => nm(v.pa) + 120 * (C.cToF(c.oat) - nm(v.isa)), tol: 150, spot: 'da-work' }] },
     );
     fields.push(

@@ -1,0 +1,99 @@
+/* ---------- Step 10: file and fly ---------- */
+/* the flight plan form: FAA Form 7233-4's boxes, paper-coloured, each with its item number */
+.fp{max-width:880px;padding:12px 14px 14px;margin-top:10px;color-scheme:light}
+.fp-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;border-bottom:2px solid #1b2530;padding-bottom:6px;margin-bottom:8px;font-size:12.5px;color:#4a5560}
+.fp-h b{font:700 15px var(--display);letter-spacing:.06em;color:#1b2530}
+.fp-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;padding:6px 0;border-bottom:1px solid #d9d3c3}
+.fp-row:last-child{border-bottom:0}
+.fpn{flex:none;align-self:center;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--display);background:#1b2530;color:#F4F1E8}
+.fpb{position:relative;display:flex;flex-direction:column;gap:2px;flex:var(--w) 1 calc(var(--w) * 1.05em);min-width:calc(var(--w) * 1.05em + 70px);border:1.5px solid #b9b2a0;border-radius:8px;padding:4px 8px 5px;background:#fff}
+.fpb.given{background:#ebe6d7;border-style:dashed}
+.fpl{font:700 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#5b6872}
+.fpb input{width:100%;font:600 15px "B612 Mono",monospace;color:#0b1825;background:transparent;border:0;padding:2px 22px 2px 0;min-height:28px;text-transform:uppercase}
+.fpb input::placeholder{color:#a59f8f}
+.fpb input:focus-visible{outline:none}.fpb:focus-within{outline:3px solid #1D5FA8;outline-offset:1px}
+.fpv{font:600 14px "B612 Mono",monospace;color:#1b2530;padding:2px 0;overflow-wrap:anywhere}
+.fpb .mk{position:absolute;right:8px;bottom:8px;font:700 14px var(--display)}
+.fpb.ok{border-color:#1f8a55}.fpb.ok .mk{color:#1f8a55}.fpb.no{border-color:#c0392b}.fpb.no .mk{color:#c0392b}
+.fly details.how{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.fly details.how p{margin:6px 0;font-size:14px}
+
+/* the timeline of a flight plan */
+.tline{display:grid;gap:0;margin:10px 0 12px;border-left:3px solid #62D396;padding-left:12px;max-width:640px}
+.tl-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:6px 0;position:relative}
+.tl-row::before{content:"";position:absolute;left:-19px;top:12px;width:11px;height:11px;border-radius:50%;background:#62D396}
+.tl-row.warn::before{background:#F2918A}.tl-row.warn .tl-t{color:#F2918A}
+.tl-t{font:700 14px "B612 Mono",monospace;color:#9BE8BE}
+.tl-e{font-size:14px;color:#dfe8ef}
+
+/* Fly your plan */
+.flygrid,.divgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px;align-items:start;margin:10px 0}
+.flychart{position:relative;height:min(620px,calc(100vh - var(--head) - var(--notice) - 80px));height:min(620px,calc(100dvh - var(--head) - var(--notice) - 80px));min-height:380px}
+.flyside,.dvside{display:grid;gap:10px;align-content:start}
+.flyctl{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.flyctl .btn{justify-self:start}
+.flyctl>.btn+.btn{margin-top:-2px}
+.flyt{display:grid;gap:4px;font:600 12px var(--display);color:var(--muted)}
+.flyt input{width:100%;accent-color:#E0559F}
+.flynow{margin:0;font:700 16px "B612 Mono",monospace;color:#fff}
+.legend .lg{display:inline-block;width:22px;height:0;border-top:3px solid #E0559F}
+.legend .lg.gh{border-top:3px dashed #1D5FA8}.legend .lg.ln{border-top:4px solid rgba(201,58,134,.45)}
+.cv-over .fl-course{stroke:rgba(201,58,134,.45);stroke-width:5;stroke-linecap:round}
+.cv-over .fl-ghost{stroke:#1D5FA8;stroke-width:3;stroke-dasharray:8 6;stroke-linecap:round}
+.cv-over .fl-me{stroke:#E0559F;stroke-width:3.5;stroke-linecap:round}
+.cv-over .fl-cp{fill:rgba(255,255,255,.75);stroke:#1b2530;stroke-width:2.5}
+.cv-over .fl-cp.ok{fill:#62D396;stroke:#0d4a2a}.cv-over .fl-cp.no{fill:#F2918A;stroke:#7a1d14}
+.cv-over .fl-err{stroke:#c0392b;stroke-width:2;stroke-dasharray:4 3}
+.fl-plane path{fill:#fff;stroke:#C2185B;stroke-width:1.6;vector-effect:none}
+.fl-plane.ghost path{fill:rgba(29,95,168,.55);stroke:#0d3866}
+.tblwrap{overflow-x:auto;margin:10px 0;position:relative}
+.flyt-tab,.sumt{width:100%;border-collapse:collapse;font-size:13.5px}
+.flyt-tab caption,.sumt caption{text-align:left;font:600 13px var(--display);color:var(--muted);padding:0 0 6px}
+.flyt-tab th,.flyt-tab td,.sumt th,.sumt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.flyt-tab th[scope=row],.sumt th[scope=row]{text-align:left;font-weight:600;white-space:normal}
+.flyt-tab thead th{font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:normal;vertical-align:bottom}
+.flyt-tab td.act{color:#fff;font-weight:700}
+.flyt-tab tbody tr td{opacity:.45;transition:opacity .25s}
+.flyt-tab tbody tr.passed td{opacity:1}
+.flyt-tab tr.passed td.bad{color:#F2918A}
+.flyt-tab tr.passed.ok .vd{color:#62D396}.flyt-tab tr.passed.no .vd{color:#F2918A}
+.flyt-tab .vd{font:700 15px var(--display)}
+.verdict{padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin:10px 0}
+.verdict.ok{border-color:rgba(98,211,150,.5);background:rgba(98,211,150,.07)}.verdict.no{border-color:rgba(242,145,138,.5);background:rgba(242,145,138,.06)}
+.verdict p{margin:4px 0}.verdict ul.why{margin:6px 0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.sumt td{white-space:normal;text-align:left}
+.sumt tr.ok th a::before{content:"✓ ";color:#62D396}.sumt tr.no th a::before{content:"✗ ";color:#F2918A}
+
+/* the diversion */
+.divstart{max-width:640px;display:grid;gap:10px;justify-items:start}
+.dvclock{justify-self:start;font:700 30px/1 "B612 Mono",monospace;color:#FFE2A8;background:#3a2a08;border:1px solid rgba(242,182,90,.45);border-radius:12px;padding:8px 14px;letter-spacing:.04em}
+.dvstory{margin:0;font-size:15px;color:#fff;background:rgba(242,145,138,.08);border-left:3px solid #F2918A;border-radius:6px;padding:8px 10px}
+.dvgiven{font-size:13.5px;color:#cfdbe3;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.dvgiven b{color:#fff}
+.dvpick{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;display:grid;gap:4px}
+.dvpick legend{font:600 14px var(--display);color:#fff;padding:0 4px}
+.dvc{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:6px 6px;border-radius:9px;cursor:pointer;font-size:14px}
+.dvc:hover{background:rgba(255,255,255,.04)}
+.dvc input{margin-top:4px;accent-color:#E0559F}
+.dvc small{display:block;color:var(--muted);font-size:12px}
+.dvc.ok{background:rgba(98,211,150,.1)}.dvc.no{background:rgba(242,145,138,.1)}
+.divgrid .ws{max-width:none;padding:8px 12px}
+.cv-over .dv-storm{fill:rgba(192,57,43,.38);stroke:#8e1d12;stroke-width:2.5}
+.cv-over .dv-ring{fill:none;stroke:#c0392b;stroke-width:2.5;stroke-dasharray:10 7}
+.cv-over .dv-ap{fill:#fff;stroke:#1b2530;stroke-width:3}
+.cv-over .dv-ap.on{fill:#E0559F;stroke:#fff}
+.dv-lbl{font-family:system-ui,sans-serif;font-weight:800;fill:#1b2530;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+.dv-lbl.on{fill:#C2185B}.dv-lbl.storm{fill:#8e1d12}.dv-lbl.ring{fill:#8e1d12;font-weight:700}
+p.bad{color:#F2918A}
+
+/* a part slides in when it opens (not with reduced motion) */
+.slidein.in{animation:slidein .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slidein.in{animation:none}.flyt-tab tbody tr td{transition:none}}
+
+@media (max-width:899px){
+  .flygrid,.divgrid{grid-template-columns:minmax(0,1fr)}
+  .flychart{height:58vh;height:58svh;min-height:320px}
+  .fpb{min-width:calc(var(--w) * 0.9em + 64px)}
+  .dvclock{font-size:24px}
+}

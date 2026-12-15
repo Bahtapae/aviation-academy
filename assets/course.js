@@ -34,7 +34,7 @@ window.AACourse = (() => {
     { id: 'airspace', title: 'Airspace and the rules of the air', about: 'Airspace classes, weather minimums, special use airspace, and the rules that come with them.', built: true },
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.', built: true },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
-    { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.' },
+    { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.', built: true },
   ].map((s, i) => ({ ...s, n: i + 1 }));
   const byId = (id) => SECTIONS.find((s) => s.id === id);
   const num = (id) => byId(id).n;
@@ -58,7 +58,7 @@ window.AACourse = (() => {
   // the status line of a section, from its own saved progress (the same words in the outline and on the homepage cards)
   function statusOf(s) {
     const pr = s1Progress(), jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : s.id === 'navigation' ? navigationStatus() : isDev() ? 'Not built yet' : 'Later';
+    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : s.id === 'navigation' ? navigationStatus() : s.id === 'planning' ? planningStatus() : isDev() ? 'Not built yet' : 'Later';
   }
   const finished = (s) => s.built && (s.id === 'becoming' ? s1Progress().done : !!placeOf(s)?.done);
   function outlineHTML({ compact = false } = {}) {
@@ -85,6 +85,8 @@ window.AACourse = (() => {
       case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
       case 'airspace': { const f = airspaceProgress(), d = airspaceDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRSPACE_PARTS, line: b != null ? `Best test ${b} of ${AIRSPACE_QS}` : of(d, AIRSPACE_PARTS, 'Study parts done') }; }
       case 'navigation': { const f = navigationProgress(), d = navigationDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test || Object.keys(f.study || {}).length > 0, done: b != null, frac: b != null ? 1 : d / NAV_PARTS, line: b != null ? `Best test ${b} of ${NAV_QS}` : of(d, NAV_PARTS, 'Study parts done') }; }
+      // Section 11 counts as finished once all four capstones have a score
+      case 'planning': { const f = planningProgress(), d = planningSteps(f), c = planningCaps(f); return { started: d > 0 || c > 0, done: c === PLAN_CAPS, frac: (d + c) / (PLAN_STEPS + PLAN_CAPS), line: c ? of(c, PLAN_CAPS, 'capstones done') : of(d, PLAN_STEPS, 'steps done') }; }
       case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Study, a guided flight and the question bank' }; }
       default: return null;
     }
@@ -200,7 +202,7 @@ window.AACourse = (() => {
         </a>${wbPreviewHTML()}</div>`}
       </section>
       <section class="path-ahead" aria-labelledby="ahead-h">
-        <div class="ahead-head"><p class="eyebrow">The course</p><h2 id="ahead-h">Eleven sections. One airplane.</h2><p class="ahead-sub">${openN} are open now. The rest open one at a time, each checked against FAA sources first.</p></div>
+        <div class="ahead-head"><p class="eyebrow">The course</p><h2 id="ahead-h">Eleven sections. One airplane.</h2><p class="ahead-sub">${openN === SECTIONS.length ? 'All eleven are open, each checked against FAA sources before it opened.' : `${openN} are open now. The rest open one at a time, each checked against FAA sources first.`}</p></div>
         ${secCardsHTML()}
       </section>
       <section class="more" aria-labelledby="more-h">
@@ -892,6 +894,43 @@ window.AACourse = (() => {
       ${sectionNav('navigation')}
     </div>`;
   }
+  // ---------- SECTION 11: Plan a complete flight, one practice cross-country in ten steps, then four capstones (planning/) ----------
+  // The store: { v: 1, scenarios: { 'practice-tqe-sux': { steps: { '1'..'10': { done } } } }, caps: { 'cap-1'..: { best } },
+  // checkride: { result }, logbook }. The section counts as finished once all four capstones have a score.
+  function planningProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-planning-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
+  const PLAN_STEPS = 10, PLAN_CAPS = 4;
+  const planningSteps = (f) => Object.values(f.scenarios?.['practice-tqe-sux']?.steps || {}).filter((x) => x && x.done).length;
+  const planningCaps = (f) => Object.values(f.caps || {}).filter((x) => x && x.best).length;
+  function planningStatus() { const f = planningProgress(), d = planningSteps(f), c = planningCaps(f); return f.checkride?.result?.pass ? 'Checkride passed' : c ? `${c} of ${PLAN_CAPS} capstones done` : d ? `${d} of ${PLAN_STEPS} steps done` : 'Ten steps, then four capstones'; }
+  function renderPlanning($main) {
+    const f = planningProgress(), d = planningSteps(f), c = planningCaps(f), ride = f.checkride?.result;
+    $main.innerHTML = `<div class="s2">
+      ${secTop('planning')}
+      <section class="cockpit-card" aria-labelledby="pl-h">
+        <div class="ck-body">
+          <h2 id="pl-h">Plan a whole cross-country flight, start to finish</h2>
+          <p>Everything from the earlier sections comes together on one real-world trip from Tekamah, Nebraska, to Sioux City, Iowa, on an FAA test chart. Ten steps take you from the mission and your personal minimums through the weather, the route, the nav log, performance, weight and balance, fuel and the NOTAMs, to filing and flying the plan. Each step teaches first, then you work it, and a mistake points you to the lesson that explains it.</p>
+          <div class="ck-ways">
+            <div><a class="btn enter-btn" href="planning/#/1" id="steps-planning">${d ? (d === PLAN_STEPS ? 'Go over the ten steps' : 'Carry on with the steps') : 'Start the ten steps'}</a><small>Ten steps on one practice flight, with an E6B, a plotter on the chart and a hint ladder. Your answers carry forward from step to step, so one early slip costs you once, not on every later line.</small></div>
+            <div><a class="btn enter-btn" href="planning/#/cap" id="caps-planning">Capstones</a><small>Four whole flights on your own, from a short local hop to a high, hot and heavy mountain trip: new numbers on every retry, no lessons in view, hints that cost points, and a score by task with every mistake explained.</small></div>
+            <div><a class="btn enter-btn" href="planning/#/checkride" id="checkride-planning">Checkride</a><small>Opens after the four capstones: a timed plan with no hints, then an examiner’s “why” questions about your own plan, each tied to the ACS.</small></div>
+          </div>
+          <p class="ck-count" id="pl-status">${ride ? `Checkride: ${ride.pass ? 'passed' : 'not passed yet'}. ` : ''}${c ? `You have done ${c} of ${PLAN_CAPS} capstones. ` : ''}${d ? `You have done ${d} of ${PLAN_STEPS} steps. ` : ''}Progress, your kneeboard card and your logbook are saved in this browser.</p>
+        </div>
+      </section>
+      <section class="ck-sources" aria-labelledby="pl-src-h">
+        <h2 id="pl-src-h">What’s real and what’s made up</h2>
+        <ul>
+          <li><b>Training only.</b> This section is not for planning or flying a real flight. It uses fixed practice data: no live weather, NOTAMs or charts.</li>
+          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Tasks C to F (weather, cross-country planning, the National Airspace System, performance and limitations), and Area VI, Task C (diversion).</li>
+          <li><b>Every fact comes from FAA public sources</b>, linked from each lesson: the <i>Pilot’s Handbook of Aeronautical Knowledge</i>, the <i>Aeronautical Information Manual</i>, 14 CFR Part 91, the ACS, the <i>Aeronautical Chart Users’ Guide</i>, the Chart Supplements and the FAA’s knowledge testing supplement. Where a number could not be confirmed, the page says so with a VERIFY note.</li>
+          <li><b>Real FAA material:</b> the charts are FAA testing supplement Figures 78 and 80, and the airplane is the supplement’s sample airplane with its own charts, not a Cessna 172. The charts are old test figures, not current charts.</li>
+          <li><b>Made up for practice:</b> the people, loads, weather reports, forecasts and NOTAMs. The lessons are waiting for a flight instructor’s review.</li>
+        </ul>
+      </section>
+      ${sectionNav('planning')}
+    </div>`;
+  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
@@ -907,6 +946,7 @@ window.AACourse = (() => {
     if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'airspace') { renderAirspace($main); window.scrollTo(0, 0); return; }
     if (sec.id === 'navigation') { renderNavigation($main); window.scrollTo(0, 0); return; }
+    if (sec.id === 'planning') { renderPlanning($main); window.scrollTo(0, 0); return; }
     if (sec.id !== 'becoming') {
       $main.innerHTML = `<div class="s2">${secTop(sec.id)}
         <section class="cockpit-card is-later" aria-labelledby="cl-h">

@@ -11,8 +11,14 @@ export const hintCost = (store, n) => hintLevel(store, n) * (D.hints?.cost ?? 1)
 /** the ladder's place in a page; wireHints fills it */
 export const hintLadder = (n) => `<div class="hints" data-hints="${n}"></div>`;
 
+/** a step's ladder, or a capstone task's ('cap-wx'): its own nudge, then the matching step's idea and worked example */
+export function ladderFor(n) {
+  const k = String(n), H = D.hints?.steps?.[k]; if (H) return H;
+  const t = D.hints?.tasks?.[k.replace(/^cap-/, '')], S = t && D.hints.steps[String(t.from)];
+  return t && S ? { levels: [t.nudge, ...S.levels.slice(1)], facts: S.facts } : null;
+}
 function html(store, n) {
-  const H = D.hints?.steps?.[String(n)]; if (!H) return '';
+  const H = ladderFor(n); if (!H) return '';
   const lv = hintLevel(store, n), cost = D.hints.cost ?? 1;
   const shown = H.levels.slice(0, lv).map((t, i) => `<li class="hl${i + 1}"><b>${NAMES[i]}.</b> ${esc(t)}</li>`).join('');
   const src = H.facts.map((f) => D.sources.facts[f]).filter(Boolean).map((f) => cites(f)).filter(Boolean).join('; ');

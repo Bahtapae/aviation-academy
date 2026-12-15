@@ -1691,5 +1691,295 @@
   "newRunwayHdg": 350,
   "newLengthFt": 6600,
   "fact": "scenario-notams"
+ },
+ "file": {
+  "acid": "N2468E",
+  "eq10a": "S",
+  "eq10b": "C",
+  "typ": "TYP/SAMPLE TRAINING AIRCRAFT",
+  "color": "WHITE BLUE",
+  "pilot": "You, with a phone number",
+  "fact": "scenario-file",
+  "note": "Made-up registration and colour for training. The equipment codes are the AIM Appendix 4 standard set (S: VHF radio, VOR, ILS) and a Mode C transponder (C); the sample airplane has no ICAO type designator, so Item 9 takes ZZZZ and Item 18 says what it is.",
+  "fssNote": "Flight Service: 1-800-WX-BRIEF or www.1800wxbrief.com (AIM 5-1-1). Flight planning apps can file too."
+ },
+ "diversion": {
+  "at": "lakeport",
+  "fact": "scenario-diversion",
+  "story": "Over Lakeport, the sky ahead has gone dark. A thunderstorm has built over Sioux City, right over your destination, with frequent lightning under it. It is moving slowly east-northeast. Sioux City is out. Pick somewhere else to land, and work out how to get there, quickly.",
+  "storm": {
+   "lat": 42.43,
+   "lon": -96.42,
+   "chart": {
+    "x": 784,
+    "y": 870
+   },
+   "radiusNM": 5,
+   "ringNM": 20,
+   "moving": "east-northeast, about 15 knots",
+   "label": "Thunderstorm (made up for training)"
+  },
+  "candidates": [
+   {
+    "id": "TQE",
+    "name": "Tekamah",
+    "city": "Tekamah, Nebraska",
+    "lat": 41.7635,
+    "lon": -96.178,
+    "chart": {
+     "x": 1213,
+     "y": 2398
+    },
+    "elev": 1027,
+    "runway": "15-33, 4,000 × 75 ft",
+    "ctaf": "123.0",
+    "safe": true,
+    "best": true,
+    "why": "Back the way you came: straight away from the storm, over country and weather you have just flown through, to an airport you know."
+   },
+   {
+    "id": "0C4",
+    "name": "Pender Muni",
+    "city": "Pender, Nebraska",
+    "lat": 42.1135,
+    "lon": -96.727833,
+    "chart": {
+     "x": 270,
+     "y": 1576
+    },
+    "elev": 1345,
+    "runway": "15-33, 3,600 × 60 ft",
+    "ctaf": "122.9",
+    "safe": true,
+    "why": "Southwest, away from the storm and from the way it is moving. A hard runway, 100LL fuel, CTAF 122.9."
+   },
+   {
+    "id": "MEY",
+    "name": "James G Whiting Meml Fld",
+    "city": "Mapleton, Iowa",
+    "lat": 42.178333,
+    "lon": -95.793667,
+    "chart": {
+     "x": 1854,
+     "y": 1472
+    },
+    "elev": 1116,
+    "runway": "02-20, 2,801 × 60 ft",
+    "ctaf": "122.8",
+    "safe": true,
+    "why": "East, clear of the storm today, but the storm is moving east-northeast, toward that side of the sky: keep an eye on it. Its runway is the shortest of the three good choices (2,801 ft), still well over this airplane’s landing distance."
+   },
+   {
+    "id": "7K7",
+    "name": "Graham Fld",
+    "city": "North Sioux City, South Dakota",
+    "lat": 42.540833,
+    "lon": -96.4855,
+    "chart": {
+     "x": 669,
+     "y": 615
+    },
+    "elev": 1109,
+    "runway": "15-33, 3,233 × 40 ft",
+    "ctaf": "122.9",
+    "safe": false,
+    "why": "Right under the storm. The way there goes through it."
+   },
+   {
+    "id": "LRJ",
+    "name": "Le Mars Muni",
+    "city": "Le Mars, Iowa",
+    "lat": 42.7785,
+    "lon": -96.193667,
+    "chart": {
+     "x": 1158,
+     "y": 88
+    },
+    "elev": 1197,
+    "runway": "18-36",
+    "ctaf": "122.8",
+    "safe": false,
+    "why": "Your planned alternate, but it lies beyond the storm: the direct way passes about 7 NM from its middle, well inside the 20 miles the AIM gives for a severe one."
+   }
+  ],
+  "speed": {
+   "full": 180,
+   "half": 300
+  },
+  "verify": "VERIFY: the storm is made up. The candidate airports’ positions, runways and CTAFs are from the Chart Supplement North Central (October 29 to December 24, 2026); their places on Figure 78 come from the chart fit, not read by eye."
+ },
+ "fly": {
+  "questions": [
+   {
+    "id": "open-who",
+    "part": "open",
+    "lesson": "fly-open",
+    "q": "You take off from Tekamah at 1430Z. Who opens (activates) your VFR flight plan?",
+    "answer": "a",
+    "src": "AIM 5-1-5",
+    "choices": [
+     {
+      "id": "b",
+      "text": "Nobody needs to: it opens by itself at the time I filed.",
+      "why": "Only if you filed an assumed departure time, and then any change is yours to report. Otherwise it stays a proposal until you activate it with Flight Service."
+     },
+     {
+      "id": "a",
+      "text": "You do: call Flight Service by radio or app, or file it with an assumed departure time.",
+      "why": "Pilots are responsible for activating their flight plans with Flight Service; an assumed departure time activates it at the time you filed, and keeping it right is then up to you."
+     },
+     {
+      "id": "c",
+      "text": "Sioux City Tower opens it when I call them.",
+      "why": "Control towers do not activate VFR flight plans."
+     }
+    ]
+   },
+   {
+    "id": "open-close",
+    "part": "open",
+    "lesson": "fly-open",
+    "q": "You land at Sioux Gateway at 1451Z, tie down and forget to close your flight plan. What happens?",
+    "answer": "a",
+    "src": "AIM 5-1-14",
+    "choices": [
+     {
+      "id": "b",
+      "text": "Nothing: the tower closed it when I landed.",
+      "why": "Control towers don’t close VFR flight plans: they don’t know which VFR airplanes have one."
+     },
+     {
+      "id": "c",
+      "text": "Nothing: it closes itself at the end of the day.",
+      "why": "It stays open, and the search starts half an hour after your ETA."
+     },
+     {
+      "id": "a",
+      "text": "About 1521Z, half an hour after my ETA, search and rescue procedures start.",
+      "why": "If you don’t report or cancel within 1/2 hour after your ETA, search and rescue procedures are started. Close it as soon as you are down."
+     }
+    ]
+   },
+   {
+    "id": "ff-see",
+    "part": "open",
+    "lesson": "fly-follow",
+    "q": "On flight following, Sioux City Approach calls traffic at 2 o’clock, 3 miles. Who keeps you clear of it?",
+    "answer": "a",
+    "src": "AIM 4-1-15",
+    "choices": [
+     {
+      "id": "a",
+      "text": "I do: the call helps me look, it doesn’t replace seeing and avoiding.",
+      "why": "Radar traffic information is not intended to relieve the pilot of the responsibility to see and avoid other aircraft."
+     },
+     {
+      "id": "b",
+      "text": "The controller: I’m under radar control now.",
+      "why": "VFR advisory service gives traffic information; it does not include vectors away from traffic unless you ask, and it never replaces see-and-avoid."
+     },
+     {
+      "id": "c",
+      "text": "Nobody needs to: VFR traffic is always at a different altitude.",
+      "why": "VFR cruising altitudes help, but climbing and descending traffic and airplanes below 3,000 ft above the ground don’t follow them."
+     }
+    ]
+   },
+   {
+    "id": "ff-leave",
+    "part": "open",
+    "lesson": "fly-follow",
+    "q": "Near Le Mars you no longer need flight following and want to listen to the Le Mars CTAF. What do you do?",
+    "answer": "a",
+    "src": "AIM 4-1-15",
+    "choices": [
+     {
+      "id": "b",
+      "text": "Just change frequency: the controller will see me leave.",
+      "why": "Leaving without a word makes the controller worry about a radio failure or an emergency."
+     },
+     {
+      "id": "c",
+      "text": "Turn the transponder off so the controller knows I’m gone.",
+      "why": "Tell the controller, then squawk 1200. The transponder stays on."
+     },
+     {
+      "id": "a",
+      "text": "Tell the controller first, then change frequency and squawk 1200.",
+      "why": "When you no longer want the service, advise the controller before changing frequencies, then change your transponder code to 1200."
+     }
+    ]
+   },
+   {
+    "id": "ff-no",
+    "part": "open",
+    "lesson": "fly-follow",
+    "q": "Can the controller say no to flight following, or stop it partway?",
+    "answer": "a",
+    "src": "AIM 4-1-15",
+    "choices": [
+     {
+      "id": "b",
+      "text": "No: any VFR pilot who asks must get it.",
+      "why": "It is given workload permitting. Plan the flight so it works without it."
+     },
+     {
+      "id": "a",
+      "text": "Yes: radar limits, traffic and workload decide, and the controller doesn’t have to say why.",
+      "why": "The controller has complete discretion over whether to give or keep giving the service."
+     }
+    ]
+   },
+   {
+    "id": "k-delay",
+    "part": "check",
+    "lesson": "fly-check",
+    "q": "14 CFR 91.103 asks you to know any “known traffic delays”. Which delays does it mean?",
+    "answer": "a",
+    "src": "14 CFR 91.103(a)",
+    "choices": [
+     {
+      "id": "b",
+      "text": "Every delay anywhere in the country that day.",
+      "why": "The rule means the delays ATC has advised you of for this flight."
+     },
+     {
+      "id": "a",
+      "text": "Delays ATC has told me about. They cost time and fuel, so the plan has to hold them.",
+      "why": "91.103(a) says any known traffic delays of which the pilot in command has been advised by ATC."
+     },
+     {
+      "id": "c",
+      "text": "None: delays only matter to airlines.",
+      "why": "Any delay burns your fuel too. 91.103(a) applies to any flight not in the vicinity of an airport."
+     }
+    ]
+   },
+   {
+    "id": "a-alt",
+    "part": "check",
+    "lesson": "fly-check",
+    "q": "Your alternate was Le Mars, but today’s storm sat between you and it. What does “alternatives available” in 91.103 ask of you before a flight?",
+    "answer": "a",
+    "src": "14 CFR 91.103(a); PHAK 16-34",
+    "choices": [
+     {
+      "id": "b",
+      "text": "Write down one alternate and stop there.",
+      "why": "One alternate can be cut off, as Le Mars was today. Know more than one way out."
+     },
+     {
+      "id": "c",
+      "text": "Nothing: alternates are only for IFR flights.",
+      "why": "For any flight not in the vicinity of an airport, 91.103(a) includes the alternatives available."
+     },
+     {
+      "id": "a",
+      "text": "Know your ways out: airports along and near the route that you could use if the plan can’t be completed.",
+      "why": "91.103(a) asks for the alternatives available if the planned flight cannot be completed, and the PHAK says to check the charts for airports along or near the route before any cross-country."
+     }
+    ]
+   }
+  ]
  }
 }

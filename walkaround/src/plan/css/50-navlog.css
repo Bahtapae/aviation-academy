@@ -126,3 +126,17 @@ svg.wtri{display:block;width:100%;height:auto;touch-action:none}
 .e6b .ghost.small,.e6b button.small{min-height:30px;padding:3px 10px;font-size:12px}
 @media (max-width:760px){.e6b{max-width:none}}
 .nl .giv .from3{display:block;font:700 10px var(--display);color:#8EE6B3;white-space:nowrap}.nl .giv small a{color:#9ec9ff}
+
+/* Stage 4 motion: the log slides in, row by row, the first time it opens */
+.nlwrap.nlin{animation:slidein .32s cubic-bezier(.2,.7,.2,1)}
+.nlwrap.nlin tbody tr{animation:nlrow .42s cubic-bezier(.2,.7,.2,1) both}
+.nlwrap.nlin tbody tr:nth-child(2){animation-delay:0.045s}
+.nlwrap.nlin tbody tr:nth-child(3){animation-delay:0.090s}
+.nlwrap.nlin tbody tr:nth-child(4){animation-delay:0.135s}
+.nlwrap.nlin tbody tr:nth-child(5){animation-delay:0.180s}
+.nlwrap.nlin tbody tr:nth-child(6){animation-delay:0.225s}
+.nlwrap.nlin tbody tr:nth-child(7){animation-delay:0.270s}
+.nlwrap.nlin tbody tr:nth-child(8){animation-delay:0.315s}
+.nlwrap.nlin tbody tr:nth-child(9){animation-delay:0.360s}
+@keyframes nlrow{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nlwrap.nlin,.nlwrap.nlin tbody tr{animation:none}}

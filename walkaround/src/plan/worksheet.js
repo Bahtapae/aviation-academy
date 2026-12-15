@@ -13,14 +13,15 @@ export function sheet(n, prefix, spec, sections, en = {}, g = null) {
   const mark = (id) => { const r = g?.results.find((x) => x.id === id); return r ? (r.ok ? 'ok' : 'no') : ''; };
   const mk = (id) => `<span class="mk" aria-hidden="true">${mark(id) === 'ok' ? '✓' : mark(id) === 'no' ? '✗' : ''}</span>`;
   const label = (r) => F[r.id]?.label || r.name;
-  const num = (r) => `<tr><th scope="row">${r.name}${r.small ? `<small>${r.small}</small>` : ''}</th><td class="in ${mark(r.id)}"><input id="${prefix}-${r.id}" data-f="${r.id}" inputmode="decimal" autocomplete="off" aria-label="${esc(label(r))}" value="${esc(en[r.id] ?? '')}"><span class="u">${r.unit || ''}</span>${mk(r.id)}</td></tr>`;
+  const num = (r) => r.type === 'given' ? `<tr class="given"><th scope="row">${r.name}</th><td class="in"><output id="${prefix}-${r.id}">${esc(fmt(r.value, Number.isInteger(r.value) ? 0 : 1))}</output><span class="u">${r.unit || ''}</span></td></tr>`
+    : `<tr><th scope="row">${r.name}${r.small ? `<small>${r.small}</small>` : ''}</th><td class="in ${mark(r.id)}"><input id="${prefix}-${r.id}" data-f="${r.id}" ${r.type === 'text' ? 'autocapitalize="characters" spellcheck="false"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${esc(label(r))}" value="${esc(en[r.id] ?? '')}"><span class="u">${r.unit || ''}</span>${mk(r.id)}</td></tr>`;
   const opts = (r) => (r.type === 'yn' ? [['yes', 'Yes'], ['no', 'No']] : r.options);
   const choice = (r) => `<fieldset class="yn ${r.type === 'mc' ? 'mc' : ''} ${mark(r.id)}" data-f="${r.id}"><legend>${r.name}</legend>${opts(r).map(([v, t]) => `<label><input type="radio" name="${prefix}-${r.id}" value="${esc(v)}" ${en[r.id] === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}${mk(r.id)}</fieldset>`;
   return `<form class="ws paper" id="${prefix}form" novalidate>${sections.map((s) => {
     let h = '', rows = [];
     const flush = () => { if (rows.length) { h += `<table class="wst">${!h && s.caption ? `<caption>${s.caption}</caption>` : ''}<tbody>${rows.join('')}</tbody></table>`; rows = []; } };
     if (s.caption && s.rows[0]?.type && s.rows[0].type !== 'num') h += `<h4 class="wsc">${s.caption}</h4>`;
-    for (const r of s.rows) { if (!r.type || r.type === 'num') rows.push(num(r)); else { flush(); h += choice(r); } }
+    for (const r of s.rows) { if (!r.type || r.type === 'num' || r.type === 'given' || r.type === 'text') rows.push(num(r)); else { flush(); h += choice(r); } }
     flush();
     return h;
   }).join('')}</form>

@@ -162,6 +162,27 @@
    "edition": "eCFR, read December 2026",
    "by": "FAA",
    "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B/subject-group-ECFR4a3d1b8d4c4f8a4/section-91.137"
+  },
+  "aim-app4": {
+   "title": "Aeronautical Information Manual, Appendix 4 (FAA Form 7233-4, International Flight Plan)",
+   "number": "AIM Appendix 4",
+   "edition": "current edition, read December 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/appendix_4.html"
+  },
+  "aim-4-1": {
+   "title": "Aeronautical Information Manual, Chapter 4, Section 1 (Services Available to Pilots)",
+   "number": "AIM 4-1",
+   "edition": "current edition, read December 2026",
+   "by": "FAA",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+  },
+  "cs-sw": {
+   "title": "Chart Supplement, Southwest U.S.",
+   "number": "CS SW",
+   "edition": "effective October 29, 2026",
+   "by": "FAA Aeronautical Information Services",
+   "url": "https://aeronav.faa.gov/Upload_313-d/supplements/CS_SW_20261029.pdf"
   }
  },
  "facts": {
@@ -1704,6 +1725,207 @@
      "loc": "4-3-2 (call the tower about 15 miles out)"
     }
    ]
+  },
+  "fp-not-required": {
+   "kind": "guidance",
+   "text": "Within the continental U.S. a VFR flight plan is not normally required, but it is strongly recommended: an activated flight plan gets you VFR search and rescue. File it on FAA Form 7233-4 with Flight Service or any electronic filing service.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-5"
+    }
+   ]
+  },
+  "fp-form-items": {
+   "kind": "guidance",
+   "text": "Form 7233-4 for a VFR flight: Item 8 flight rules V; Item 9 the type (ZZZZ when there is no designator, explained in Item 18 as TYP/) and wake category L for 15,500 lb or less; Item 13 the departure airport and time in UTC (four digits); Item 15 the true airspeed as N and four digits in knots, the altitude as A and three digits in hundreds of feet, and the route (DCT for direct); Item 16 the destination, the total estimated elapsed time (HHMM) and the alternate; Item 19 at least endurance (E/, hours and minutes of fuel), persons on board (P/), the pilot’s name and contact information, and the aircraft colour.",
+   "cite": [
+    {
+     "doc": "aim-app4",
+     "loc": "Items 7 to 19"
+    }
+   ]
+  },
+  "fp-ete-climb": {
+   "kind": "guidance",
+   "text": "The PHAK’s flight plan example adds about 5 minutes for the climb to the time en route, and gives the fuel on board as hours and minutes: usable gallons divided by gallons per hour.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-21 (Filing a VFR Flight Plan)"
+    }
+   ]
+  },
+  "fp-activate": {
+   "kind": "guidance",
+   "text": "You activate your VFR flight plan with Flight Service, by radio or other electronic means, or with an assumed departure time. Control towers do not activate VFR flight plans. A proposed VFR flight plan is normally kept for two hours after the proposed departure time.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-5"
+    }
+   ],
+   "verify": "VERIFY: the PHAK (2023, p. 16-21) says Flight Service holds a VFR flight plan for 1 hour after the proposed departure time; the current AIM 5-1-5 says normally two hours. The page goes by the AIM; a CFI should confirm."
+  },
+  "fp-close": {
+   "kind": "guidance",
+   "text": "Closing the flight plan is the pilot’s job: with Flight Service, or ask any ATC facility to relay it. Control towers do not close VFR flight plans. If you have not reported or closed it within 1/2 hour after your ETA, search and rescue procedures start.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-14"
+    }
+   ]
+  },
+  "ff-service": {
+   "kind": "guidance",
+   "text": "Radar traffic information (VFR flight following) is given by radar ATC facilities as their workload allows; the controller may decline it or stop it. It does not take away your duty to see and avoid other aircraft. While you have it, monitor the frequency, tell the controller before you change altitude, and before you leave the frequency tell them and squawk 1200.",
+   "cite": [
+    {
+     "doc": "aim-4-1",
+     "loc": "4-1-15"
+    }
+   ]
+  },
+  "ff-why": {
+   "kind": "guidance",
+   "text": "The PHAK’s risk example mitigates a cross-country flight by filing a VFR flight plan and using VFR flight following, and notes that flight following often makes the controller’s job easier by helping fit VFR and IFR traffic together.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 2, p. 2-21 (the Gayle example); Chapter 14, p. 14-30"
+    }
+   ]
+  },
+  "divert-how": {
+   "kind": "guidance",
+   "text": "A diversion uses the same computations as preflight planning, with rule-of-thumb shortcuts. Measure the course with a plotter, or with a straightedge and the compass rose around a VOR. Start the diversion over a prominent landmark, turn promptly, then estimate the new groundspeed, time and fuel with the winds aloft nearest the diversion point.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, pp. 16-34 and 16-35 (Flight Diversion)"
+    }
+   ]
+  },
+  "divert-before": {
+   "kind": "guidance",
+   "text": "Before any cross-country flight, check the charts for airports or landing areas along or near the route, so a diversion already has somewhere to go.",
+   "cite": [
+    {
+     "doc": "phak",
+     "loc": "Chapter 16, p. 16-34"
+    }
+   ]
+  },
+  "ts-avoid": {
+   "kind": "guidance",
+   "text": "Avoid by at least 20 miles any thunderstorm identified as severe or giving an intense radar echo. Vivid and frequent lightning indicates the probability of a severe thunderstorm.",
+   "cite": [
+    {
+     "doc": "aim-7-1",
+     "loc": "7-1-29 (Thunderstorm Flying)"
+    }
+   ]
+  },
+  "acs-xc-standard": {
+   "kind": "guidance",
+   "text": "The private pilot checkride standard for flying a navigation log: verify your position within three nautical miles of the planned route, and arrive at the checkpoints within five minutes of the estimated (or revised) arrival time.",
+   "cite": [
+    {
+     "doc": "acs",
+     "loc": "PA.VI.A.S5 and PA.VI.A.S6"
+    }
+   ]
+  },
+  "acs-divert-standard": {
+   "kind": "guidance",
+   "text": "A diversion on the checkride: select a suitable destination and route, make a reasonable estimate of heading, groundspeed, arrival time and fuel, and promptly divert toward it.",
+   "cite": [
+    {
+     "doc": "acs",
+     "loc": "PA.VI.C.S1, S2 and S6"
+    }
+   ]
+  },
+  "scenario-file": {
+   "kind": "scenario",
+   "text": "The registration N2468E, the colour and the pilot details on the flight plan are made up for this training scenario."
+  },
+  "scenario-diversion": {
+   "kind": "scenario",
+   "text": "The thunderstorm over Sioux City is made up for this training scenario. The diversion airports are real: positions, runways and frequencies from the current Chart Supplement.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Pender Muni (0C4), James G Whiting Meml Fld (MEY), Graham Fld (7K7)"
+    }
+   ]
+  },
+  "scenario-replay": {
+   "kind": "scenario",
+   "text": "Fly your plan is a simulation: the airplane holds your magnetic heading exactly, at the cruise true airspeed, in the scenario’s wind, from overhead Tekamah at cruise altitude (the climb is not drawn). Real flying adds errors a plan can’t know about; here any miss is the plan’s."
+  },
+  "fig80": {
+   "kind": "chart",
+   "text": "Sectional chart excerpt, Telluride and Montrose area, Colorado. The FAA notes: chart is not to scale and should not be used for navigation; use the associated scale. Chart date: not printed, not current.",
+   "cite": [
+    {
+     "doc": "akts",
+     "loc": "Figure 80 (p. 2-77)"
+    }
+   ]
+  },
+  "fig80-var": {
+   "kind": "chart",
+   "text": "Figure 80 shows no isogonic line. Capstone 4 uses 12° east, the magnetic variation the Chart Supplement prints for the Montrose VOR (5713/12E) and the Cones VOR (8460/12E), the two VORs nearest the route.",
+   "cite": [
+    {
+     "doc": "cs-sw",
+     "loc": "Colorado, Montrose Rgnl and Telluride Rgnl, Radio aids to navigation"
+    }
+   ],
+   "verify": "VERIFY: a VOR's printed variation is the one it was aligned to, and can differ from today's local magnetic variation by a degree or more. A real flight takes the variation from a current sectional's isogonic lines."
+  },
+  "cs-tex": {
+   "kind": "chart",
+   "text": "Telluride Rgnl (TEX): N37°57.23' W107°54.53', elevation 9,070 ft; runway 09-27 7,111 x 100 ft asphalt, HIRL (pilot-activated on the CTAF), landing distance available 6,911 ft each way; recommended takeoff runway 27 and landing runway 09; airport on a 1,000 ft mesa, rising terrain all quadrants, strong vertical turbulence near the mesa edge; airport closed 0400-1300Z‡; CTAF/UNICOM 123.0, AWOS-3 118.325, Denver Center Approach/Departure 125.35.",
+   "cite": [
+    {
+     "doc": "cs-sw",
+     "loc": "Colorado, Telluride Rgnl"
+    }
+   ]
+  },
+  "cs-mtj": {
+   "kind": "chart",
+   "text": "Montrose Rgnl (MTJ): N38°30.59' W107°53.66', elevation 5,759 ft; runway 17-35 10,000 x 150 ft and runway 13-31 7,510 x 100 ft, both asphalt with HIRL; runway 13-31 recommended for approach speeds under 121 kt, runway 13 the preferred landing runway; CTAF/UNICOM 122.8, ASOS 135.225, Denver Center Approach/Departure 127.1.",
+   "cite": [
+    {
+     "doc": "cs-sw",
+     "loc": "Colorado, Montrose Rgnl"
+    }
+   ]
+  },
+  "cs-0c4": {
+   "kind": "chart",
+   "text": "Pender Muni (0C4): N42°06.81' W96°43.67', elevation 1,345 ft; NOTAM file OLU; runway 15-33 3,600 x 60 ft concrete, MIRL (pilot-activated on the CTAF after 0430Z‡); CTAF 122.9; Sioux City Approach/Departure 124.6 (1200-0330Z‡). No weather reporting listed.",
+   "cite": [
+    {
+     "doc": "cs-nc",
+     "loc": "Nebraska, Pender Muni"
+    }
+   ]
+  },
+  "scenario-capstone": {
+   "kind": "scenario",
+   "text": "In the four capstones the people, weights, bags, weather reports, forecasts, NOTAMs and TFRs are made up for training, and the winds, temperatures, weights and the NOTAM that changes the plan are drawn again on every retry. The airports, runways and frequencies come from the Chart Supplements, the charts are FAA testing supplement figures, and the airplane is the supplement's sample airplane. The answers are worked out again by the same calculation engine every time.",
+   "cite": [
+    {
+     "doc": "aim-5-1",
+     "loc": "5-1-3 (the NOTAM format followed)"
+    }
+   ],
+   "verify": "VERIFY: the NOTAM wording follows the AIM's examples, but these NOTAMs are invented and carry no NOTAM numbers; a CFI should confirm they read like real ones."
   }
  }
 }

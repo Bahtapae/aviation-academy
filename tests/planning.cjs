@@ -12,8 +12,12 @@
 // the map, the graded go/no-go), Step 6 (performance: density altitude, wind components, the chart reader, the graded
 // check), Step 9 (airports: the Chart Supplement decoder, the pattern with the 45° entry, the frequency card, NOTAMs,
 // the TFR, the gotcha re-plan) and the hint ladder on every graded step.
+// Build stage 4 adds Step 10 (the flight plan form, open/close, Fly your plan, the diversion), the four capstones (packet,
+// task sheets with no lessons, hints that cost points, hand-in, results with every mistake explained, Retry with new
+// numbers, the night look), the checkride (locked until the four are done, the clock, no hints, the examiner's questions),
+// the kneeboard card (and its print view), the logbook, phone, keyboard and reduced motion on all of them.
 // CHROME=/usr/bin/google-chrome node tests/planning.cjs      (no server: request routing; about 14 minutes)
-// ONLY=desktop,phone,keys,rm,nogl,route,navlog,fuel,links,gloss,phone2,keys2,rm2,weather,perf,airports,hints,links3,phone3,keys3,rm3 runs just those blocks.
+// ONLY=desktop,phone,keys,rm,nogl,route,navlog,fuel,links,gloss,phone2,keys2,rm2,weather,perf,airports,hints,links3,phone3,keys3,rm3,fly,caps,ride,kb,phone4,keys4,rm4 runs just those blocks.
 const { open, report } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errs = [];
@@ -25,7 +29,25 @@ const ready3d = (p) => p.waitForFunction(() => __plan.wb && __plan.wb.W3 && __pl
 const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-planning-v1') || 'null'));
 const step = async (p, n) => (await saved(p))?.scenarios?.['practice-tqe-sux']?.steps?.[n] || {};
 const go = async (p, h, wait = 450) => { await p.evaluate((h) => { location.hash = h; }, h); await p.waitForTimeout(wait); };
-const ROUTES = ['#/1', '#/2/imsafe', '#/2/pave', '#/2/minimums', '#/2/check', '#/3', '#/4', '#/4/checkpoints', '#/4/airspace', '#/4/altitude', '#/5', '#/5/chain', '#/5/log', '#/6', '#/7/learn', '#/7/work', '#/8', '#/8/check', '#/9', '#/10', '#/3/cockpit', '#/3/minimums', '#/3/aloft', '#/3/hazards', '#/3/check', '#/6/wind', '#/6/takeoff', '#/6/landing', '#/6/check', '#/9/pattern', '#/9/freqs', '#/9/notams', '#/9/tfr', '#/9/check'];
+const ROUTES = ['#/1', '#/2/imsafe', '#/2/pave', '#/2/minimums', '#/2/check', '#/3', '#/4', '#/4/checkpoints', '#/4/airspace', '#/4/altitude', '#/5', '#/5/chain', '#/5/log', '#/6', '#/7/learn', '#/7/work', '#/8', '#/8/check', '#/9', '#/10', '#/3/cockpit', '#/3/minimums', '#/3/aloft', '#/3/hazards', '#/3/check', '#/6/wind', '#/6/takeoff', '#/6/landing', '#/6/check', '#/9/pattern', '#/9/freqs', '#/9/notams', '#/9/tfr', '#/9/check', '#/10/form', '#/10/open', '#/10/divert', '#/10/check'];
+// Stage 4: fill a capstone's (or the checkride's) task sheets with the engine's own answers, except the planted slips
+const hhmm4 = (m) => String(Math.floor(Math.round(m) / 60)).padStart(2, '0') + String(Math.round(m) % 60).padStart(2, '0');
+async function fillCap(p, base, slips = {}) {
+  const tasks = await p.evaluate(() => __plan.capstone.def.tasks);
+  for (const t of tasks) {
+    await go(p, `${base}/${t}`, 450);
+    const exp = await p.evaluate((t) => __plan.capstone.grade().tasks[t].results.map((r) => ({ id: r.id, expected: r.expected })), t);
+    for (const r of exp) {
+      let v = typeof r.expected === 'number' ? String(Math.round(r.expected * 100) / 100) : r.expected;
+      if (t === 'file' && (r.id === 'eet' || r.id === 'endurance')) v = hhmm4(r.expected);
+      if (slips[t + '.' + r.id] != null) v = String(slips[t + '.' + r.id](r.expected));
+      if (await p.$(`#k-${t}-${r.id}`)) await p.fill(`#k-${t}-${r.id}`, v);
+      else { const rb = await p.$(`input[name="k-${t}-${r.id}"][value="${v}"]`); if (rb) await rb.check(); }
+    }
+  }
+  await p.waitForTimeout(250);
+  return tasks;
+}
 // drag a chip from the tray to a place on the 3D airplane (or to an element), the way a student does with a mouse
 async function dragTo(p, id, target) {
   if (/^[.\[#]/.test(target)) await p.locator(target).scrollIntoViewIfNeeded();
@@ -61,7 +83,7 @@ async function fillSheet(p, E) {
     ok(allNotice, 'the training-only notice shows on every step and part');
     ok(allCfi, 'every lesson on every page carries Pending CFI review and a Sources button');
     ok(heads.every((h) => { const [r, , cur] = [h.split(' ')[0], 0, h.split(' ').pop()]; return cur === '#/' + r.match(/#\/(\d+)/)[1]; }), 'routing: each address opens its step and marks it on the rail', heads.join(' | '));
-    await go(p, '#/10'); ok(/build stage 4 of 4/.test(await p.textContent('#view')), 'a step that a later stage builds says so and lists what it will do');
+    await go(p, '#/10'); ok(/File and fly/.test(await p.textContent('#view h2')) && !/build stage/.test(await p.textContent('#view')), 'Step 10 is built: no step says a later stage builds it');
     // Step 1
     await go(p, '#/1'); await p.click('[data-ap=SUX]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.activeElement?.id === 'ap-SUX'), 'Step 1: an airport on the chart opens its card');
@@ -704,6 +726,148 @@ async function fillSheet(p, E) {
     ok(/Next leg/.test(await p.textContent('#ptplay')), 'reduced motion: the pattern offers Next leg instead of an animation');
     await p.click('#ptplay'); await p.waitForTimeout(200);
     ok(/Downwind/.test(await p.textContent('#ptsay')) && !(await p.evaluate(() => /Pause/.test(document.querySelector('#ptplay').textContent))), 'reduced motion: Next leg jumps to the downwind without moving the airplane along the way');
+    errs.push(...e); await b.close();
+  }
+  if (want('fly')) { // ------------------------------------------------------------ Step 10
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/10/form' });
+    await ready(p); await p.waitForTimeout(600);
+    const F = await p.evaluate(() => __plan.fly10.fpSpec.f), L = await p.evaluate(() => ({ climb: __plan.D.scenario.fuelPlan.climbMin }));
+    const v = { rules: 'V', wake: 'L', dep: F.dep, depTime: F.depTime, speed: F.speedText, level: F.level, route: 'DCT', dest: F.dest, eet: hhmm4(F.eetMin - L.climb), altn: F.altn, endurance: F.endurance, pob: String(F.pob - 1) };
+    for (const [k, x] of Object.entries(v)) await p.fill('#fp-' + k, x);
+    await p.click('#fp-check'); await p.waitForTimeout(500);
+    const fr = await p.evaluate(() => ({ no: document.querySelectorAll('#fp-res li.no').length, ok: document.querySelectorAll('#fp-res li.ok').length, t: document.querySelector('#fp-res').textContent, links: [...document.querySelectorAll('#fp-res li.no a.go')].map((a) => a.getAttribute('href')) }));
+    ok(fr.no === 2 && /climb/i.test(fr.t) && /pilot|you too/i.test(fr.t) && fr.links.every((h) => /^#\/10\//.test(h)), 'Step 10 form: the two planted slips (EET without the climb, the pilot left out) are wrong, explained and linked to the lesson', `${fr.no} wrong, ${fr.ok} right`);
+    await go(p, '#/10/open', 700);
+    const q1 = await p.evaluate(() => { const q = document.querySelector('.q'); return { id: q.dataset.q }; });
+    const ans = await p.evaluate((id) => __plan.D.scenario.fly.questions.find((q) => q.id === id).answer, q1.id);
+    await p.check(`.q[data-q="${q1.id}"] input[value="${ans}"]`); await p.waitForTimeout(250);
+    ok(/Right\./.test(await p.textContent(`.q[data-q="${q1.id}"] .fbw`)), 'Step 10 open/close: a right answer says so, with its lesson link');
+    // fly a log with the east variation added to the heading: the airplane drifts and the table says why
+    await p.evaluate(() => { const n = __plan.fly10.replay().truth; __plan.store.setStep(5, { entries: { ...(__plan.store.step(5).entries || {}), mh: String(Math.round((n.mh + 6) % 360)) } }); __plan.store.save(true); });
+    await go(p, '#/10/fly', 1500);
+    await p.evaluate(() => __plan.fly.set(__plan.fly.end)); await p.waitForTimeout(600);
+    const vt = await p.textContent('#y-verdict');
+    ok(/0 of \d checkpoints/.test(vt) && /\d° right of/.test(vt), 'Fly your plan: a heading 6° off misses every checkpoint, and the verdict says by how much and which side', vt.replace(/\s+/g, ' ').slice(0, 140));
+    await go(p, '#/10/divert', 900); await p.click('#dv-start'); await p.waitForTimeout(900);
+    const f = await p.evaluate(() => { const x = __plan.divert.facts('TQE'); return { mh: x.mh, d: x.distNM, min: x.min, gal: x.gal }; });
+    await p.check('input[name=dv-pick][value=TQE]');
+    await p.fill('#dv-dmh', String(Math.round(f.mh))); await p.fill('#dv-ddist', String(Math.round(f.d))); await p.fill('#dv-dmin', f.min.toFixed(0)); await p.fill('#dv-dgal', f.gal.toFixed(1));
+    await p.click('#dv-check'); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => document.querySelectorAll('#dv-res li.no').length === 0 && /speed|min/i.test(document.querySelector('#dv-res').textContent)), 'Divert: a good estimate to Tekamah grades right, with points for speed');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('caps')) { // ------------------------------------------------------------ the four capstones
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/cap' });
+    await ready(p); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => document.querySelectorAll('.capcards .capcard').length === 4 && document.querySelector('.crcard.locked') && document.querySelectorAll('#more li').length === 4), 'hub: four capstones, the checkride locked, and the four pages after the plan on the rail');
+    await go(p, '#/cap/1', 1200);
+    const c1 = await p.evaluate((N) => ({ lessons: document.querySelectorAll('#view .lesson').length, notice: document.querySelector('#notice').textContent.trim() === N, tabs: document.querySelectorAll('[data-pk]').length, tasks: document.querySelectorAll('.tasks .tabs a').length, want: __plan.capstone.def.tasks.length, night: document.body.classList.contains('night'), hints: document.querySelectorAll('#view .hints').length }), NOTICE);
+    ok(c1.lessons === 0 && c1.notice && c1.tabs >= 5 && c1.tasks === c1.want && c1.tasks >= 7 && !c1.night && c1.hints === 1, `capstone 1: the packet and its ${c1.tasks} task sheets, no lessons in view, a hint ladder, the notice, day look`, JSON.stringify(c1));
+    const seed1 = await p.evaluate(() => __plan.capstone.sc.seed);
+    await fillCap(p, '#/cap/1', { 'nav.mh': (x) => Math.round((x + 6) % 360) });
+    await go(p, '#/cap/1/wx', 500); const hb = await p.$('#view .hb-more'); if (hb) { await hb.click(); await p.waitForTimeout(250); }
+    await p.reload(); await ready(p); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => Object.keys(__plan.capstone.rec.en || {}).length === __plan.capstone.def.tasks.length && __plan.capstone.sc.seed), 'capstone 1: the answers and the numbers survive a reload');
+    await p.click('#cap-hand'); await p.waitForTimeout(1200);
+    const r1 = await p.evaluate(() => ({ h: location.hash, sc: document.querySelector('.scorecard')?.textContent || '', rows: document.querySelectorAll('.sumt tbody tr').length, wrong: [...document.querySelectorAll('.restask li.no')].map((li) => li.textContent), links: [...document.querySelectorAll('.restask li.no a.go')].map((a) => a.getAttribute('href')), head: document.querySelector('#top .scn .long')?.textContent }));
+    ok(r1.h === '#/cap/1/results' && r1.rows === c1.want && /minus 1 point for hints/.test(r1.sc) && r1.head === 'Capstone 1:', 'results: a score by task, the hint cost taken off, the capstone named in the header', r1.sc.slice(0, 90));
+    ok(r1.wrong.length === 1 && /variation/i.test(r1.wrong[0]) && r1.links.length === 1 && /^#\/5\//.test(r1.links[0]), 'results: the planted heading slip is the only mistake, explained (variation) with a link to its lesson', r1.wrong.join(' | ').slice(0, 160));
+    await p.click('.restask li.no a.go'); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => /^#\/5\//.test(location.hash) && !document.body.classList.contains('capmode')), 'the lesson link opens the practice flight’s lesson (and leaves the capstone look)');
+    await go(p, '#/cap/1/results', 900); await p.click('#cap-retry'); await p.waitForTimeout(1200);
+    ok(await p.evaluate((s) => __plan.capstone.sc.seed !== s && !Object.keys(__plan.capstone.rec.en || {}).length && !!__plan.capstone.rec.best, seed1), 'Retry with new numbers: a new set of numbers, empty sheets, the best score kept');
+    await go(p, '#/cap/3', 1200);
+    ok(await p.evaluate(() => document.body.classList.contains('night') && /Night/.test(document.querySelector('.page.cap .kicker').textContent)), 'capstone 3: the night look is on');
+    await go(p, '#/cap/4/wb', 1200);
+    const c4 = await p.evaluate(() => ({ fix: !!document.querySelector('[name="k-wb-fix"], #k-wb-fix'), over: !!document.querySelector('#k-wb-over'), night: document.body.classList.contains('night') }));
+    await p.click('[data-pk=chart]'); await p.waitForTimeout(1000);
+    const img = await p.evaluate(() => document.querySelector('.cv-img')?.getAttribute('href') || '');
+    await p.click('[data-pk=figs]'); await p.waitForTimeout(400);
+    const fig = await p.evaluate(() => document.querySelector('.pk-figs img')?.getAttribute('src') || '');
+    ok(c4.fix && c4.over && !c4.night && /fig80/.test(img) && /fig40/.test(fig), 'capstone 4: the weight problem and its fix, the Figure 80 chart, the takeoff graph', JSON.stringify({ ...c4, img, fig }));
+    await go(p, '#/logbook', 800);
+    ok(await p.evaluate(() => document.querySelectorAll('.logt tbody tr').length >= 1 && /KTQE/.test(document.querySelector('.logt').textContent)), 'logbook: the handed-in capstone has its line');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('ride')) { // ------------------------------------------------------------ the checkride
+    const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'planning/#/checkride' });
+    await ready(p); await p.waitForTimeout(800);
+    ok(/opens when all four/.test(await p.textContent('#view')) && await p.$('#ride-go') === null, 'checkride: locked until the four capstones are handed in');
+    await p.evaluate(() => { for (const n of [1, 2, 3, 4]) __plan.store.setCap('cap-' + n, { seed: 500 + n, best: { score: 40, total: 45 } }); __plan.store.save(true); });
+    await go(p, '#/cap', 500); await go(p, '#/checkride', 900);
+    await p.click('#ride-go'); await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => ({ h: location.hash, clock: document.querySelector('#ride-clock')?.textContent, hints: document.querySelectorAll('#view .hints, #view .hb-more').length, lessons: document.querySelectorAll('#view .lesson').length, head: document.querySelector('#top .scn .long')?.textContent }));
+    ok(r.h === '#/checkride/plan' && /^2\d:\d\d$/.test(r.clock) && r.hints === 0 && r.lessons === 0 && r.head === 'Checkride:', 'checkride: the clock runs, no hints, no lessons', JSON.stringify(r));
+    await go(p, '#/checkride/plan/route', 500); await p.fill('#k-route-tc', '1');
+    await p.evaluate(() => __plan.store.setCheckride({ endsAt: Date.now() + 1500 })); await p.waitForTimeout(3500);
+    ok(await p.evaluate(() => location.hash === '#/checkride/oral' && document.querySelectorAll('#oralform fieldset').length === 8), 'checkride: when the clock runs out the plan is handed in and the 8 examiner questions open');
+    const first = await p.evaluate(() => [...document.querySelectorAll('#oralform fieldset')].map((f) => f.querySelector('input').value).join(''));
+    ok(first !== 'aaaaaaaa' && await p.evaluate(() => [...document.querySelectorAll('#oralform .qn .acs')].every((x) => /^PA\./.test(x.textContent))), 'checkride: each question names its ACS code, and the right answer is not always first', first);
+    await p.click('#oral-done'); await p.waitForTimeout(300);
+    ok(/8 questions still unanswered/.test(await p.textContent('#oral-msg')), 'checkride: finishing with blanks asks for the rest');
+    const names = await p.evaluate(() => [...document.querySelectorAll('#oralform fieldset')].map((f) => f.querySelector('input').name));
+    for (const n of names) await p.check(`input[name="${n}"][value="a"]`);
+    await p.click('#oral-done'); await p.waitForTimeout(1200);
+    const rr = await p.evaluate(() => ({ h: location.hash, h2: document.querySelector('#view h2').textContent, t: document.querySelector('.scorecard').textContent, fb: document.querySelectorAll('.restask .fb.ok').length }));
+    ok(rr.h === '#/checkride/results' && /Not yet satisfactory/.test(rr.h2) && /8 of 8/.test(rr.t) && rr.fb === 8, 'checkride results: all 8 questions right but an unfinished plan is not satisfactory, and says so', rr.h2);
+    await go(p, '#/logbook', 800);
+    ok(await p.evaluate(() => /Checkride/i.test(document.querySelector('.logt').textContent)), 'logbook: the checkride has its line');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('kb')) { // ------------------------------------------------------------ the kneeboard card and its print view
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/kneeboard' });
+    await ready(p); await p.waitForTimeout(900);
+    const k = await p.evaluate(() => ({ t: document.querySelector('.kb')?.textContent || '', print: !!document.querySelector('#kb-print') }));
+    ok(/KTQE/.test(k.t) && /KSUX/.test(k.t) && /\d{3}\.\d/.test(k.t) && k.print, 'kneeboard: the practice flight’s card with route, frequencies and a print button');
+    await p.emulateMedia({ media: 'print' }); await p.waitForTimeout(300);
+    const pr = await p.evaluate(() => ({ rail: getComputedStyle(document.querySelector('#rail')).display, notice: getComputedStyle(document.querySelector('#notice')).display, kb: getComputedStyle(document.querySelector('.kb')).display }));
+    ok(pr.rail === 'none' && pr.notice !== 'none' && pr.kb !== 'none', 'print: only the card and the training-only notice print', JSON.stringify(pr));
+    await p.emulateMedia({ media: 'screen' });
+    await go(p, '#/kneeboard/cap-4', 900);
+    ok(/KTEX/.test(await p.textContent('.kb')) && /KMTJ/.test(await p.textContent('.kb')), 'kneeboard: a capstone’s card uses that capstone’s numbers');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('phone4')) { // ------------------------------------------------------------ Step 10 and the pages after it on a phone
+    const { b, p, errs: e } = await open({ w: 375, h: 812, url: 'planning/#/10/form', touch: true });
+    await ready(p); await p.waitForTimeout(600);
+    const wide = [];
+    for (const r of ['#/10/form', '#/10/open', '#/10/fly', '#/10/divert', '#/10/check', '#/cap', '#/cap/1/wx', '#/cap/1/route', '#/cap/2/nav', '#/cap/3/fuel', '#/cap/4/wb', '#/cap/4/perf', '#/checkride', '#/kneeboard', '#/logbook']) {
+      await go(p, r, 1000);
+      const w = await p.evaluate(() => [document.documentElement.scrollWidth, document.querySelector('#view').scrollWidth, document.querySelector('#view').clientWidth, getComputedStyle(document.querySelector('#notice')).display]);
+      if (w[0] > 375 || w[1] > w[2] + 1 || w[3] === 'none') wide.push(r + ' ' + w.join('/'));
+    }
+    ok(!wide.length, 'phone: no sideways scrolling and the notice on Step 10, the capstones, the checkride, the kneeboard and the logbook', wide.join(', '));
+    await go(p, '#/cap/1/route', 900); await p.click('[data-pk=chart]'); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => { const c = document.querySelector('#capchart')?.getBoundingClientRect(); return c && c.width >= 300 && c.height > 200; }), 'phone: the capstone chart fills the width');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('keys4')) { // ------------------------------------------------------------ the keyboard on the capstones
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/cap/2/wx' });
+    await ready(p); await p.waitForTimeout(900);
+    await p.focus('[data-pk][aria-selected=true]'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.activeElement?.dataset.pk === 'wx' && document.activeElement.getAttribute('aria-selected') === 'true' && /METAR/.test(document.querySelector('#pkbody').textContent)), 'keys: the arrow keys move along the packet tabs and open each one');
+    await p.keyboard.press('End'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.activeElement?.getAttribute('aria-selected') === 'true' && document.activeElement === [...document.querySelectorAll('[data-pk]')].at(-1)), 'keys: End jumps to the last packet tab');
+    const first = await p.evaluate(() => document.querySelector('.taskbody input:not([type=radio])')?.id);
+    await p.focus('#' + first); await p.keyboard.type('270'); await p.keyboard.press('Tab');
+    ok(await p.evaluate((f) => document.activeElement && document.activeElement.id !== f && document.activeElement.closest('.taskbody'), first), 'keys: Tab moves through the task sheet');
+    errs.push(...e); await b.close();
+  }
+
+  if (want('rm4')) { // ------------------------------------------------------------ reduced motion on the new pages
+    const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'planning/#/5/log', reduced: true });
+    await ready(p); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => { const w = document.querySelector('.nlwrap'); return w.classList.contains('nlin') && getComputedStyle(w).animationName === 'none' && getComputedStyle(w.querySelector('tbody tr')).animationName === 'none'; }), 'reduced motion: the navigation log appears without sliding in');
+    ok(await p.evaluate(() => { const t = document.querySelector('#taxi'); return t && getComputedStyle(t).transitionDuration.split(',').every((x) => parseFloat(x) === 0); }), 'reduced motion: the rail airplane jumps to the step instead of taxiing');
+    await go(p, '#/cap/1/wx', 1000);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.taskbody')).animationName === 'none'), 'reduced motion: the capstone task sheets don’t slide in');
+    await go(p, '#/10/fly', 1200);
+    ok(/Next checkpoint/.test(await p.textContent('#y-play')), 'reduced motion: Fly your plan steps checkpoint by checkpoint');
     errs.push(...e); await b.close();
   }
   process.exit(report(res, errs) || errs.length ? 1 : 0);

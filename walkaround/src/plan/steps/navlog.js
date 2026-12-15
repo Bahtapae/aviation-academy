@@ -29,6 +29,7 @@ export function render(host, ctx) {
     <p class="lede">The course on the chart is where you want to go over the ground. The wind decides which way to point the nose and how fast you cover the ground; the compass decides what number you fly. Then distance, time and fuel, leg by leg, on the same log a pilot fills in on paper.</p>
     <div id="ntabs"></div><div id="npart"></div><div id="nnext"></div><p class="sr" aria-live="polite" id="nlive"></p></div>`;
   const live = host.querySelector('#nlive');
+  let slid = false;
   function draw() {
     const s = st();
     host.querySelector('#ntabs').innerHTML = tabs(5, PARTS.map((id) => ({ id, label: NAMES[id], done: id === 'wind' ? !!s.windSeen : id === 'chain' ? !!s.chainSeen : !!s.graded })), sub);
@@ -36,6 +37,8 @@ export function render(host, ctx) {
     const i = PARTS.indexOf(sub);
     host.querySelector('#nnext').innerHTML = `<div class="next">${i > 0 ? `<a class="btn ghost" href="#/5/${PARTS[i - 1]}">‹ ${NAMES[PARTS[i - 1]]}</a>` : '<a class="btn ghost" href="#/4">‹ Step 4</a>'}${i < 2 ? `<a class="btn" href="#/5/${PARTS[i + 1]}">${NAMES[PARTS[i + 1]]} ›</a>` : '<a class="btn" href="#/6">Step 6: Performance ›</a>'}</div>`;
     WIRE[sub]?.();
+    // the log slides in, row by row, the first time it opens on this visit (no motion under reduced motion: CSS)
+    if (sub === 'log' && !slid) { host.querySelector('.nlwrap')?.classList.add('nlin'); slid = true; }
     if (sub === 'wind' && !s.windSeen) ctx.store.setStep(5, { windSeen: Date.now() });
     if (sub === 'chain' && !s.chainSeen) ctx.store.setStep(5, { chainSeen: Date.now() });
   }

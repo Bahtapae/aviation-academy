@@ -156,7 +156,7 @@ export function perfCase(sc, ac, charts, which, over = {}) {
   const v = C.variation(sc.route.variation), wdM = C.norm360(wx.wd - v);
   const pa = C.pressureAltitude(ap.elev, met.altimeter), isa = C.isaTempC(pa), da = C.densityAltitude(pa, met.temp);
   const wc = C.windComponents({ rwyHdg: P.rwyHdg, wd: wdM, ws: wx.ws }), wcTrue = C.windComponents({ rwyHdg: P.rwyHdg, wd: wx.wd, ws: wx.ws });
-  const burn = Math.round(navResult(sc, ac).flightGal * 10) / 10, w = wbResult(ac, sc.load, burn)[P.weight].weight;
+  const burn = Math.round(navResult(sc, ac).flightGal * 10) / 10, w = P.weightLb ?? wbResult(ac, sc.load, burn)[P.weight].weight;   // weightLb: a set chart weight (capstone 4 reads at the maximum)
   const inp = { oat: met.temp, pa, weight: w, wind: wc.headwind }, rd = readChart(m, inp);
   const fig8 = charts.fig8, paTable = ap.elev + paFactor(fig8.table, met.altimeter);
   return {

@@ -96,7 +96,13 @@ Steps 1 to 6 and 8 to 10 never download three.js or the airplane; Step 7 imports
   graphs digitized as curves; `readChart` follows them like a pencil), `perfspec.js`, `chartreader.js` (the draggable
   reader on the FAA picture), `worksheet.js` (the shared paper worksheet), `hints.js` (the hint ladder: three levels per
   graded step, each costs a point, saved with the step).
-  Stage 4 adds `fly.js`, the capstones, checkride, kneeboard (it prints Step 9's frequency card) and logbook.
+- Build stage 4: `steps/fly.js` (Module 10: the VFR flight plan on FAA Form 7233-4 graded box by box, opening and
+  closing it and flight following, "Fly your plan" replaying the student's own heading and leg times through the real
+  wind beside a ghost on the correct heading, the thunderstorm diversion graded on accuracy and speed) with `flyspec.js`;
+  `capgen.js` (a capstone and a seed become a whole scenario: winds, temperatures, altimeter, weights, fuel, the reports,
+  the NOTAMs with one gotcha; seeded, so a seed always gives the same flight; the engine works every answer out again),
+  `capspec.js` (what each capstone task grades, built from the Steps' own specs), `extra.js` (the capstone runner and
+  results, the checkride, the kneeboard card with its print view, the logbook). Data: `capstones.json`, Figure 80.
 
 `planning/data/`
 - `sources.json`: every document, chapter or page, edition and link. Every fact in the module points at an id here.
@@ -161,8 +167,8 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
 2. **Stage 2 (built):** Modules 4 (route), 5 (navlog and E6B), 8 (fuel), glossary cards, mistake-to-lesson links.
 3. **Stage 3 (built):** Modules 3 (weather, cockpit view), 6 (performance), 9 (airports, NOTAMs, airspace, the
    gotcha), hint ladder.
-4. **Stage 4:** Module 10 (file and fly, replay, diversion), four capstones, randomization, results, checkride mode,
-   kneeboard, logbook, night look, motion, final QA, Section 11 on the course page.
+4. **Stage 4 (built):** Module 10 (file and fly, replay, diversion), four capstones, randomization, results, checkride
+   mode, kneeboard, logbook, night look, motion, final QA, Section 11 on the course page.
 
 ## What worries me
 
@@ -198,3 +204,7 @@ about 346°. The isogonic line on Figure 78 is 3°E. Weather and NOTAMs are made
    diagram shows runway 18-36 where 2018 had 17-35; the page says so.
 13. **The cockpit view is a drawing.** Haze follows Koschmieder's relation (physics, labeled as such, not an FAA rule);
    the landmarks are drawn four times their size so they can be seen fading, and the page says so.
+14. **Capstone 4 is on Figure 80 with no isogonic line.** Its 12° east comes from the variation the Chart Supplement
+   prints for the Montrose and Cones VORs (`VERIFY:`); a real flight reads a current sectional.
+15. **Invented NOTAMs.** The capstones' NOTAMs follow the AIM 5-1-3 shape and keywords but are made up, with no NOTAM
+   numbers (`VERIFY:`). The checkride's pass mark (80% of the plan and 6 of 8 questions) is this module's, not the FAA's.

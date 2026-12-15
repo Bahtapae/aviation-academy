@@ -20,5 +20,11 @@
   "tempAloft": { "tol": 3, "unit": "°C", "why": "added: the temperature at the cruise altitude. The 3,000 ft level has no temperature, so +12 °C (the 6,000 ft value) and +15 °C (with the standard lapse rate) both pass." },
   "minVis": { "tol": 0, "unit": "SM", "why": "added: a VFR visibility minimum from 14 CFR 91.155, exact" },
   "minDist": { "tol": 0, "unit": "ft", "why": "added: a VFR cloud-clearance minimum from 14 CFR 91.155, exact" },
-  "freq": { "tol": 0.001, "unit": "MHz", "why": "added: a radio frequency, exact" }
+  "freq": { "tol": 0.001, "unit": "MHz", "why": "added: a radio frequency, exact" },
+  "endurance": { "tol": 5, "unit": "min", "why": "added: fuel endurance on the flight plan (usable fuel ÷ fuel flow). Pilots file it to the nearest few minutes; 5 min accepts that rounding." },
+  "count": { "tol": 0, "unit": "", "why": "added: a count (persons on board), exact" },
+  "divHeading": { "tol": 10, "unit": "°", "why": "added: an in-flight diversion estimate. The PHAK (16-34) says to use shortcuts and rules of thumb in the air, so the diversion is graded wider than the ground plan." },
+  "divDistance": { "tol": 3, "unit": "NM", "why": "added: an in-flight diversion estimate (see divHeading)" },
+  "divTime": { "tol": 3, "unit": "min", "why": "added: an in-flight diversion estimate (see divHeading)" },
+  "divFuel": { "tol": 1, "unit": "gal", "why": "added: an in-flight diversion estimate (see divHeading)" }
 }

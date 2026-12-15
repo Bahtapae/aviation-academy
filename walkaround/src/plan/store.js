@@ -22,3 +22,14 @@ export function setStep(n, patch, id = S.scenario) { Object.assign(step(n, id), 
 export function minimums() { return S.minimums; }
 export function setMinimums(m) { S.minimums = m; save(); }
 export function reset() { S = { v: 1, scenario: 'practice-tqe-sux', scenarios: {}, minimums: null }; save(true); }
+
+// ---------------------------------------------------------------- after the ten steps (build stage 4)
+// caps: { [capId]: { seed, en: { [task]: entries }, hints: { [task]: level }, result, best, runs } }
+// logbook: [{ cap, n, date, route, distNM, conditions, score, total, at, seed }], checkride: { seed, phase, en, endsAt, oral, result }
+export function cap(id) { return ((S.caps ||= {})[id] ||= {}); }
+export function setCap(id, patch) { Object.assign(cap(id), patch); save(); }
+export function logbook() { return (S.logbook ||= []); }
+export function addLog(e) { logbook().push(e); save(); }
+export function checkride() { return (S.checkride ||= {}); }
+export function setCheckride(patch) { Object.assign(checkride(), patch); save(); }
+export function resetCheckride(rec) { S.checkride = { ...rec }; save(); }

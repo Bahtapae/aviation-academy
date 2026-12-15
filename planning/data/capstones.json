@@ -1,0 +1,1069 @@
+{
+ "v": 1,
+ "about": "The four capstones: the fixed parts of each flight. walkaround/src/plan/capgen.js turns one of these and a seed into a full scenario: it picks the winds, temperatures, altimeter, weights, fuel and the NOTAM gotcha inside the ranges given here, writes the reports, and the calculation engine works out every expected answer again. Ranges are [low, high].",
+ "fact": "scenario-capstone",
+ "charts": {
+  "fig78": {
+   "fact": "fig78",
+   "image": "img/fig78.jpg",
+   "full": "img/fig78-full.jpg",
+   "small": "img/fig78-900.jpg",
+   "w": 1942,
+   "h": 2591,
+   "dateLabel": "Chart date: not current. FAA testing supplement Figure 78 (2018). Not for navigation.",
+   "scale": {
+    "pxPerNM": 37.8,
+    "note": "From the chart’s own scale bar (10 NM = 378 px on this image)."
+   },
+   "georef": {
+    "ax": [
+     1696.794647668613,
+     -27.9969299046344,
+     165576.56540554445
+    ],
+    "ay": [
+     47.56419132094614,
+     -2275.1279090313947,
+     101989.93322169958
+    ],
+    "how": "Straight-line fit from longitude/latitude to the picture, made on the airport symbols of TQE, SUX and LRJ."
+   },
+   "plotter": {
+    "pxPerNM": 37.87,
+    "north": -0.3,
+    "how": "pxPerNM: Figure 78's own nautical-mile scale bar measured on the full-size picture (0, 10, 20 and 30 NM at 436, 814.5, 1193.5 and 1572 px). north: the printed 96°30′ W meridian leans 0.30° to the left of straight up on the picture (x 656 at y 760, 662 at y 1900); helper meridians are drawn parallel to it.",
+    "verify": "VERIFY: the plotter scale and the north line come from measuring the FAA picture. A plotter on this picture reads the course about 0.4° less and the distance about 1% longer than the engine's numbers from the airports' coordinates; both stay inside the grading tolerances (±2°, ±1 NM)."
+   }
+  },
+  "fig80": {
+   "fact": "fig80",
+   "image": "img/fig80.jpg",
+   "full": "img/fig80-full.jpg",
+   "small": "img/fig80-900.jpg",
+   "w": 1944,
+   "h": 2592,
+   "dateLabel": "Chart date: not current. FAA testing supplement Figure 80. Not for navigation.",
+   "scale": {
+    "pxPerNM": 40.57,
+    "note": "From the chart’s own scale bar (0, 10, 20 and 30 NM at 405.7 px apart on this image)."
+   },
+   "georef": {
+    "ax": [
+     1915.3073541065066,
+     12.694733432222003,
+     207060.47039608844
+    ],
+    "ay": [
+     3.2558578561192686,
+     -2421.005724791156,
+     94583.13592243272
+    ],
+    "how": "Least-squares fit from longitude/latitude to the picture, made on the airport symbols of Montrose (MTJ), Telluride (TEX), Crawford (99V), Blake Field (AJZ) and North Fork Valley (7V2), positions from the Chart Supplement Southwest (2026). Largest miss 6 px (0.15 NM), at Montrose’s runway-diagram symbol."
+   },
+   "plotter": {
+    "pxPerNM": 40.57,
+    "north": 0.3,
+    "how": "pxPerNM from the scale bar; north: meridians lean 0.30° right of straight up on this picture (from the fit).",
+    "verify": "VERIFY: scale and north measured on the FAA picture; Figure 80 prints no isogonic line, see the variation note."
+   }
+  }
+ },
+ "caps": [
+  {
+   "id": "cap-1",
+   "n": 1,
+   "title": "Capstone 1: a short local flight",
+   "short": "Tekamah to Pender",
+   "level": "Easiest",
+   "night": false,
+   "chart": "fig78",
+   "from": "TQE",
+   "to": "0C4",
+   "alternate": "TQE",
+   "variation": "3E",
+   "cruiseFt": 4500,
+   "climbMin": 3,
+   "taxiGal": 1,
+   "airports": {
+    "TQE": {
+     "id": "TQE",
+     "name": "Tekamah Muni",
+     "city": "Tekamah, Nebraska",
+     "lat": 41.7635,
+     "lon": -96.178,
+     "elev": 1027,
+     "chart": {
+      "x": 1213,
+      "y": 2398
+     },
+     "runways": [
+      {
+       "id": "15-33",
+       "length": 4000,
+       "width": 75,
+       "surface": "concrete",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "123.0"
+      },
+      {
+       "use": "ASOS",
+       "mhz": "127.275"
+      },
+      {
+       "use": "Omaha Approach/Departure",
+       "mhz": "124.5"
+      }
+     ],
+     "notamFile": "TQE",
+     "fact": "cs-tqe"
+    },
+    "0C4": {
+     "id": "0C4",
+     "name": "Pender Muni",
+     "city": "Pender, Nebraska",
+     "lat": 42.1135,
+     "lon": -96.727833,
+     "elev": 1345,
+     "chart": {
+      "x": 270,
+      "y": 1576
+     },
+     "runways": [
+      {
+       "id": "15-33",
+       "length": 3600,
+       "width": 60,
+       "surface": "concrete",
+       "lights": "MIRL (pilot-activated after 0430Z on the CTAF)"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF",
+       "mhz": "122.9"
+      },
+      {
+       "use": "Sioux City Approach/Departure (1200-0330Z)",
+       "mhz": "124.6"
+      }
+     ],
+     "notamFile": "OLU",
+     "wx": null,
+     "remark": "No weather reporting at Pender: the nearest report is Sioux Gateway (KSUX). NOTAMs for Pender are kept under the Columbus (OLU) NOTAM file (Chart Supplement).",
+     "fact": "cs-0c4"
+    },
+    "SUX": {
+     "id": "SUX",
+     "name": "Sioux Gateway/Col Bud Day Fld",
+     "city": "Sioux City, Iowa",
+     "lat": 42.40266666666667,
+     "lon": -96.38433333333333,
+     "elev": 1098,
+     "chart": {
+      "x": 845,
+      "y": 934
+     },
+     "runways": [
+      {
+       "id": "13-31",
+       "length": 9002,
+       "width": 150,
+       "surface": "concrete, grooved",
+       "lights": "HIRL"
+      },
+      {
+       "id": "17-35",
+       "length": 6600,
+       "width": 150,
+       "surface": "asphalt, porous friction course",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "ATIS",
+       "mhz": "119.45"
+      },
+      {
+       "use": "Sioux City Approach/Departure (1200-0330Z)",
+       "mhz": "124.6"
+      },
+      {
+       "use": "Tower (1200-0330Z), CTAF when closed",
+       "mhz": "118.7"
+      },
+      {
+       "use": "Ground",
+       "mhz": "121.9"
+      },
+      {
+       "use": "UNICOM",
+       "mhz": "122.95"
+      }
+     ],
+     "notamFile": "SUX",
+     "fact": "fig79-sux"
+    }
+   },
+   "story": "A sunny Saturday. Take your friend {p1} for a short flight from Tekamah to Pender for lunch at the café in town, then home.",
+   "date": "Saturday, June 20",
+   "departUtc": "1500Z",
+   "departLocal": "10:00 AM CDT",
+   "tz": -5,
+   "people": [
+    {
+     "id": "you",
+     "name": "You (pilot)",
+     "seat": "pilot",
+     "w": [
+      165,
+      195
+     ]
+    },
+    {
+     "id": "p1",
+     "name": "Ava",
+     "seat": "front",
+     "w": [
+      120,
+      160
+     ]
+    }
+   ],
+   "bags": [
+    {
+     "id": "bag",
+     "name": "Picnic cooler",
+     "w": [
+      12,
+      25
+     ],
+     "at": "baggage"
+    }
+   ],
+   "fuel": {
+    "mainGal": [
+     30,
+     44
+    ],
+    "auxGal": 0
+   },
+   "wind": {
+    "dir": [
+     0,
+     360
+    ],
+    "kt": [
+     0,
+     5
+    ]
+   },
+   "aloft": {
+    "dir": [
+     180,
+     330
+    ],
+    "kt": [
+     5,
+     12
+    ]
+   },
+   "temp": [
+    16,
+    26
+   ],
+   "alt": [
+    29.95,
+    30.15
+   ],
+   "sky": [
+    [
+     "CLR"
+    ],
+    [
+     "FEW060"
+    ],
+    [
+     "SKC"
+    ]
+   ],
+   "vis": [
+    10,
+    10
+   ],
+   "tasks": [
+    "wx",
+    "route",
+    "nav",
+    "perf",
+    "wb",
+    "fuel",
+    "notam"
+   ],
+   "perf": {
+    "takeoff": "TQE"
+   },
+   "gotchas": [
+    "dest-closed",
+    "dep-closed",
+    "tfr-route"
+   ],
+   "distractors": [
+    "dest-abn",
+    "dep-tower-lgt"
+   ],
+   "utcDate": "260620",
+   "destWx": "SUX"
+  },
+  {
+   "id": "cap-2",
+   "n": 2,
+   "title": "Capstone 2: cross-country over 50 NM",
+   "short": "Tekamah to Le Mars",
+   "level": "Harder",
+   "night": false,
+   "chart": "fig78",
+   "from": "TQE",
+   "to": "LRJ",
+   "alternate": "SUX",
+   "variation": "3E",
+   "cruiseFt": 4500,
+   "climbMin": 5,
+   "taxiGal": 1,
+   "airports": {
+    "TQE": {
+     "id": "TQE",
+     "name": "Tekamah Muni",
+     "city": "Tekamah, Nebraska",
+     "lat": 41.7635,
+     "lon": -96.178,
+     "elev": 1027,
+     "chart": {
+      "x": 1213,
+      "y": 2398
+     },
+     "runways": [
+      {
+       "id": "15-33",
+       "length": 4000,
+       "width": 75,
+       "surface": "concrete",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "123.0"
+      },
+      {
+       "use": "ASOS",
+       "mhz": "127.275"
+      },
+      {
+       "use": "Omaha Approach/Departure",
+       "mhz": "124.5"
+      }
+     ],
+     "notamFile": "TQE",
+     "fact": "cs-tqe"
+    },
+    "LRJ": {
+     "id": "LRJ",
+     "name": "Le Mars Muni",
+     "city": "Le Mars, Iowa",
+     "lat": 42.7785,
+     "lon": -96.19366666666667,
+     "elev": 1197,
+     "chart": {
+      "x": 1158,
+      "y": 88
+     },
+     "runways": [
+      {
+       "id": "18-36",
+       "length": 4600,
+       "width": null,
+       "surface": "hard",
+       "lights": "lighted, with limitations (*L)"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "122.8"
+      },
+      {
+       "use": "AWOS-3",
+       "mhz": "125.525"
+      }
+     ],
+     "notamFile": "LRJ",
+     "fact": "fig78-lrj"
+    },
+    "SUX": {
+     "id": "SUX",
+     "name": "Sioux Gateway/Col Bud Day Fld",
+     "city": "Sioux City, Iowa",
+     "lat": 42.40266666666667,
+     "lon": -96.38433333333333,
+     "elev": 1098,
+     "chart": {
+      "x": 845,
+      "y": 934
+     },
+     "runways": [
+      {
+       "id": "13-31",
+       "length": 9002,
+       "width": 150,
+       "surface": "concrete, grooved",
+       "lights": "HIRL"
+      },
+      {
+       "id": "17-35",
+       "length": 6600,
+       "width": 150,
+       "surface": "asphalt, porous friction course",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "ATIS",
+       "mhz": "119.45"
+      },
+      {
+       "use": "Sioux City Approach/Departure (1200-0330Z)",
+       "mhz": "124.6"
+      },
+      {
+       "use": "Tower (1200-0330Z), CTAF when closed",
+       "mhz": "118.7"
+      },
+      {
+       "use": "Ground",
+       "mhz": "121.9"
+      },
+      {
+       "use": "UNICOM",
+       "mhz": "122.95"
+      }
+     ],
+     "notamFile": "SUX",
+     "fact": "fig79-sux"
+    }
+   },
+   "story": "Your first cross-country of more than 50 NM in a straight line: Tekamah to Le Mars, past Sioux City, on your own, to pick up a friend. The wind is up today.",
+   "date": "Sunday, August 9",
+   "departUtc": "1530Z",
+   "departLocal": "10:30 AM CDT",
+   "tz": -5,
+   "people": [
+    {
+     "id": "you",
+     "name": "You (pilot)",
+     "seat": "pilot",
+     "w": [
+      165,
+      195
+     ]
+    }
+   ],
+   "bags": [
+    {
+     "id": "bag",
+     "name": "Flight bag",
+     "w": [
+      10,
+      18
+     ],
+     "at": "baggage"
+    }
+   ],
+   "fuel": {
+    "mainGal": [
+     34,
+     44
+    ],
+    "auxGal": 0
+   },
+   "wind": {
+    "dir": [
+     220,
+     320
+    ],
+    "kt": [
+     12,
+     18
+    ]
+   },
+   "aloft": {
+    "dir": [
+     230,
+     310
+    ],
+    "kt": [
+     22,
+     32
+    ]
+   },
+   "temp": [
+    20,
+    32
+   ],
+   "alt": [
+    29.85,
+    30.05
+   ],
+   "sky": [
+    [
+     "SCT045"
+    ],
+    [
+     "FEW050",
+     "SCT250"
+    ],
+    [
+     "BKN060"
+    ]
+   ],
+   "vis": [
+    8,
+    10
+   ],
+   "tasks": [
+    "wx",
+    "route",
+    "nav",
+    "perf",
+    "wb",
+    "fuel",
+    "notam",
+    "file"
+   ],
+   "perf": {
+    "takeoff": "TQE"
+   },
+   "airspaceQ": "SUX",
+   "gotchas": [
+    "dest-closed",
+    "tfr-route"
+   ],
+   "distractors": [
+    "dest-abn",
+    "sux-ils"
+   ],
+   "utcDate": "260809"
+  },
+  {
+   "id": "cap-3",
+   "n": 3,
+   "title": "Capstone 3: a night cross-country",
+   "short": "Le Mars to Tekamah, at night",
+   "level": "Harder still",
+   "night": true,
+   "chart": "fig78",
+   "from": "LRJ",
+   "to": "TQE",
+   "alternate": "SUX",
+   "variation": "3E",
+   "cruiseFt": 5500,
+   "climbMin": 5,
+   "taxiGal": 1,
+   "airports": {
+    "LRJ": {
+     "id": "LRJ",
+     "name": "Le Mars Muni",
+     "city": "Le Mars, Iowa",
+     "lat": 42.7785,
+     "lon": -96.19366666666667,
+     "elev": 1197,
+     "chart": {
+      "x": 1158,
+      "y": 88
+     },
+     "runways": [
+      {
+       "id": "18-36",
+       "length": 4600,
+       "width": null,
+       "surface": "hard",
+       "lights": "lighted, with limitations (*L)"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "122.8"
+      },
+      {
+       "use": "AWOS-3",
+       "mhz": "125.525"
+      }
+     ],
+     "notamFile": "LRJ",
+     "fact": "fig78-lrj"
+    },
+    "TQE": {
+     "id": "TQE",
+     "name": "Tekamah Muni",
+     "city": "Tekamah, Nebraska",
+     "lat": 41.7635,
+     "lon": -96.178,
+     "elev": 1027,
+     "chart": {
+      "x": 1213,
+      "y": 2398
+     },
+     "runways": [
+      {
+       "id": "15-33",
+       "length": 4000,
+       "width": 75,
+       "surface": "concrete",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "123.0"
+      },
+      {
+       "use": "ASOS",
+       "mhz": "127.275"
+      },
+      {
+       "use": "Omaha Approach/Departure",
+       "mhz": "124.5"
+      }
+     ],
+     "notamFile": "TQE",
+     "fact": "cs-tqe"
+    },
+    "SUX": {
+     "id": "SUX",
+     "name": "Sioux Gateway/Col Bud Day Fld",
+     "city": "Sioux City, Iowa",
+     "lat": 42.40266666666667,
+     "lon": -96.38433333333333,
+     "elev": 1098,
+     "chart": {
+      "x": 845,
+      "y": 934
+     },
+     "runways": [
+      {
+       "id": "13-31",
+       "length": 9002,
+       "width": 150,
+       "surface": "concrete, grooved",
+       "lights": "HIRL"
+      },
+      {
+       "id": "17-35",
+       "length": 6600,
+       "width": 150,
+       "surface": "asphalt, porous friction course",
+       "lights": "MIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "ATIS",
+       "mhz": "119.45"
+      },
+      {
+       "use": "Sioux City Approach/Departure (1200-0330Z)",
+       "mhz": "124.6"
+      },
+      {
+       "use": "Tower (1200-0330Z), CTAF when closed",
+       "mhz": "118.7"
+      },
+      {
+       "use": "Ground",
+       "mhz": "121.9"
+      },
+      {
+       "use": "UNICOM",
+       "mhz": "122.95"
+      }
+     ],
+     "notamFile": "SUX",
+     "fact": "fig79-sux"
+    }
+   },
+   "story": "An evening flight home: Le Mars to Tekamah after dark with {p1}. Night changes the fuel reserve, the weather minimums, and how much the lights on the ground matter.",
+   "date": "Saturday, October 17",
+   "departUtc": "0130Z",
+   "departLocal": "8:30 PM CDT",
+   "tz": -5,
+   "people": [
+    {
+     "id": "you",
+     "name": "You (pilot)",
+     "seat": "pilot",
+     "w": [
+      165,
+      195
+     ]
+    },
+    {
+     "id": "p1",
+     "name": "Noah",
+     "seat": "front",
+     "w": [
+      150,
+      200
+     ]
+    }
+   ],
+   "bags": [
+    {
+     "id": "bag",
+     "name": "Overnight bags",
+     "w": [
+      20,
+      40
+     ],
+     "at": "baggage"
+    }
+   ],
+   "fuel": {
+    "mainGal": [
+     36,
+     44
+    ],
+    "auxGal": 0
+   },
+   "wind": {
+    "dir": [
+     150,
+     240
+    ],
+    "kt": [
+     5,
+     12
+    ]
+   },
+   "aloft": {
+    "dir": [
+     160,
+     230
+    ],
+    "kt": [
+     12,
+     24
+    ]
+   },
+   "temp": [
+    4,
+    14
+   ],
+   "alt": [
+    29.95,
+    30.2
+   ],
+   "sky": [
+    [
+     "CLR"
+    ],
+    [
+     "SCT080"
+    ],
+    [
+     "FEW100"
+    ]
+   ],
+   "vis": [
+    7,
+    10
+   ],
+   "tasks": [
+    "wx",
+    "route",
+    "nav",
+    "perf",
+    "wb",
+    "fuel",
+    "notam",
+    "file"
+   ],
+   "perf": {
+    "landing": "TQE"
+   },
+   "gotchas": [
+    "night-rwy-lgt",
+    "night-dep-lgt"
+   ],
+   "distractors": [
+    "sux-ils",
+    "sux-twy"
+   ],
+   "utcDate": "261018"
+  },
+  {
+   "id": "cap-4",
+   "n": 4,
+   "title": "Capstone 4: high, hot and heavy in the mountains",
+   "short": "Telluride to Montrose",
+   "level": "Hardest",
+   "night": false,
+   "chart": "fig80",
+   "from": "TEX",
+   "to": "MTJ",
+   "alternate": "MTJ",
+   "variation": "12E",
+   "cruiseFt": 12500,
+   "climbMin": 8,
+   "taxiGal": 1.5,
+   "airports": {
+    "TEX": {
+     "id": "TEX",
+     "name": "Telluride Rgnl",
+     "city": "Telluride, Colorado",
+     "lat": 37.953833333333336,
+     "lon": -107.90883333333333,
+     "elev": 9070,
+     "chart": {
+      "x": 864,
+      "y": 2345
+     },
+     "runways": [
+      {
+       "id": "09-27",
+       "length": 7111,
+       "width": 100,
+       "surface": "asphalt",
+       "lights": "HIRL (pilot-activated on the CTAF)",
+       "note": "Take off on 27, land on 09 (Chart Supplement remark). Landing distance available 6,911 ft."
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "123.0"
+      },
+      {
+       "use": "AWOS-3",
+       "mhz": "118.325"
+      },
+      {
+       "use": "Denver Center Approach/Departure",
+       "mhz": "125.35"
+      }
+     ],
+     "remark": "Airport on a 1,000 ft mesa; rising terrain all quadrants; strong vertical turbulence near the mesa edge (Chart Supplement).",
+     "notamFile": "TEX",
+     "fact": "cs-tex"
+    },
+    "MTJ": {
+     "id": "MTJ",
+     "name": "Montrose Rgnl",
+     "city": "Montrose, Colorado",
+     "lat": 38.50983333333333,
+     "lon": -107.89433333333334,
+     "elev": 5759,
+     "chart": {
+      "x": 899,
+      "y": 999
+     },
+     "runways": [
+      {
+       "id": "17-35",
+       "length": 10000,
+       "width": 150,
+       "surface": "asphalt",
+       "lights": "HIRL"
+      },
+      {
+       "id": "13-31",
+       "length": 7510,
+       "width": 100,
+       "surface": "asphalt",
+       "lights": "HIRL"
+      }
+     ],
+     "freqs": [
+      {
+       "use": "CTAF/UNICOM",
+       "mhz": "122.8"
+      },
+      {
+       "use": "ASOS",
+       "mhz": "135.225"
+      },
+      {
+       "use": "Denver Center",
+       "mhz": "127.1"
+      }
+     ],
+     "remark": "Rwy 13-31 recommended for approach speeds under 121 kt; Rwy 13 preferred landing runway (Chart Supplement).",
+     "notamFile": "MTJ",
+     "fact": "cs-mtj"
+    }
+   },
+   "story": "A summer morning at Telluride, 9,070 ft up on a mesa. You fly {p1}, {p2} and {p3} to Montrose. The tanks were topped off last night, mains and auxiliaries. Before you start the engine: is the airplane legal to fly, and is the runway long enough today?",
+   "date": "Saturday, July 18",
+   "departUtc": "1530Z",
+   "departLocal": "9:30 AM MDT",
+   "tz": -6,
+   "people": [
+    {
+     "id": "you",
+     "name": "You (pilot)",
+     "seat": "pilot",
+     "w": [
+      165,
+      190
+     ]
+    },
+    {
+     "id": "p1",
+     "name": "Lena",
+     "seat": "front",
+     "w": [
+      135,
+      165
+     ]
+    },
+    {
+     "id": "p2",
+     "name": "Omar",
+     "seat": "rearL",
+     "w": [
+      160,
+      210
+     ],
+     "solve": true
+    },
+    {
+     "id": "p3",
+     "name": "Kai",
+     "seat": "rearR",
+     "w": [
+      110,
+      190
+     ]
+    }
+   ],
+   "bags": [
+    {
+     "id": "bag",
+     "name": "Camera bags",
+     "w": [
+      25,
+      45
+     ],
+     "at": "baggage"
+    }
+   ],
+   "fuel": {
+    "mainGal": [
+     44,
+     44
+    ],
+    "auxGal": 19
+   },
+   "wind": {
+    "dir": [
+     230,
+     300
+    ],
+    "kt": [
+     6,
+     14
+    ]
+   },
+   "aloft": {
+    "dir": [
+     220,
+     280
+    ],
+    "kt": [
+     15,
+     25
+    ]
+   },
+   "temp": [
+    12,
+    23
+   ],
+   "alt": [
+    30.0,
+    30.22
+   ],
+   "sky": [
+    [
+     "SCT120"
+    ],
+    [
+     "FEW090",
+     "SCT160"
+    ],
+    [
+     "CLR"
+    ]
+   ],
+   "vis": [
+    10,
+    10
+   ],
+   "tasks": [
+    "wx",
+    "route",
+    "nav",
+    "perf",
+    "wb",
+    "fuel",
+    "notam",
+    "file"
+   ],
+   "perf": {
+    "takeoff": "TEX",
+    "runway": "27",
+    "weightLb": 2950,
+    "note": "Runway 27: the Chart Supplement recommends takeoff on 27 (TORA 7,111 ft). The chart is read at 2,950 lb, the maximum weight, after the weight problem is fixed."
+   },
+   "terrain": {
+    "highFt": 10347,
+    "note": "The highest spot elevation printed beside the direct line is 10,347 ft, about 10 NM north of Telluride; the maximum elevation figure for the quadrangle is 14,500 ft (Sneffels and the peaks east of the line).",
+    "verify": "VERIFY: terrain beside the line read off Figure 80 by eye."
+   },
+   "gotchas": [
+    "dep-closed",
+    "dest-rwy",
+    "tfr-route"
+   ],
+   "distractors": [
+    "dest-abn",
+    "tex-papi"
+   ],
+   "utcDate": "260718",
+   "overLb": [
+    90,
+    110
+   ],
+   "wbFix": {
+    "options": [
+     "aux",
+     "bag",
+     "main10",
+     "go"
+    ],
+    "about": "capgen.js sets one passenger’s weight so the airplane is 90 to 110 lb over its maximum weight with full tanks; the engine then checks each fix against the weight, the CG limits and the fuel rule (14 CFR 91.151), and the generator keeps only seeds where exactly one fix works (draining the auxiliary tanks)."
+   }
+  }
+ ],
+ "checkride": {
+  "minutes": 25,
+  "cap": "cap-2"
+ }
+}

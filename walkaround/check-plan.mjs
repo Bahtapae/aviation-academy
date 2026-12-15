@@ -9,6 +9,11 @@ import * as C from './src/plan/calc.js';
 import { expectedFor, wbResult, routeGeo, altitudeChecks, navLegs, fuelPlan, VFR_DEFAULT, weatherFacts, airportFacts } from './src/plan/expect.js';
 import { decodeMetar, decodeTaf, decodeFbGroup, decodePirep, decodeNotam, notamActive } from './src/plan/wxdecode.js';
 import { solve, status, toLoad } from './src/plan/fixit.js';
+import { makeCap, loadWorks, fixLoads } from './src/plan/capgen.js';
+import { capSpecs, capAnswers, gradeCap, TASKS, REACT } from './src/plan/capspec.js';
+globalThis.addEventListener ??= () => {}; globalThis.localStorage ??= { getItem: () => null, setItem: () => {} }; globalThis.document ??= { addEventListener: () => {}, querySelector: () => null };
+const { default: DATA } = await import('./src/plan/data.js');
+const { examQuestions } = await import('./src/plan/extra.js');
 
 const D = '../planning/data/', J = (p) => JSON.parse(fs.readFileSync(D + p, 'utf8'));
 const res = [], verify = [];
@@ -135,7 +140,7 @@ for (const a of CS.airports) {
 }
 ok(CS.facts.every((x) => facts[x]), 'supplement: its facts exist');
 // the hint ladder: three levels for every graded step, with sources
-for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) { const h = HINTS.steps[String(n)]; ok(h && h.levels.length === 3 && h.levels.every((t) => t.length > 20) && h.facts.every((x) => facts[x]), `hints: Step ${n} has a nudge, the idea and a worked example, with sources`); }
+for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10]) { const h = HINTS.steps[String(n)]; ok(h && h.levels.length === 3 && h.levels.every((t) => t.length > 20) && h.facts.every((x) => facts[x]), `hints: Step ${n} has a nudge, the idea and a worked example, with sources`); }
 ok(HINTS.cost > 0, `hints: each level costs ${HINTS.cost} point`);
 for (const { f, s } of scen) {
   const CH = J(s.performance?.charts || 'charts/perf-akts.json'), W = s.weather;
@@ -167,6 +172,46 @@ for (const { f, s } of scen) {
   // the go/no-go: the reports beat the legal minimums
   const WF = weatherFacts(s, VFR);
   ok(WF.legalOk && WF.aloft.dir === s.cruise.wind.dir && WF.aloft.kt === s.cruise.wind.kt, `${f}: the weather is legal VFR and the interpolated wind aloft (${WF.aloft.dir}°/${WF.aloft.kt} kt) is the wind the navigation log uses`);
+}
+// every multiple-choice set: the right answer is not always in the same place
+for (const { f, s } of scen) { const qs = []; const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.choices && o.answer) qs.push(o.choices.findIndex((c) => c.id === o.answer)); Object.values(o).forEach(walk); } }; walk(s); ok(qs.length < 3 || new Set(qs).size > 1, `${f}: the right answers sit in different places (${qs.join('')})`); }
+// ---------------------------------------------------------------- Stage 4: the capstones, the checkride
+{
+  const CAPS = J('capstones.json'), CHP = J('charts/perf-akts.json'), prac = scen.find((x) => x.s.id === 'practice-tqe-sux' || x.f.startsWith('practice'))?.s;
+  const lesson = new Set(LES.lessons.map((l) => l.id)), base = { ac: AC, file: prac.file, charts: CAPS.charts };
+  ok(facts[CAPS.fact] && Object.values(CAPS.charts).every((c) => facts[c.fact] && fs.existsSync('../planning/' + c.image) && fs.existsSync('../planning/' + c.full)), 'capstones: the scenario note and both charts have sources and pictures');
+  for (const c of Object.values(CAPS.charts)) if (c.plotter?.verify) verify.push({ where: `planning/data/capstones.json chart ${c.fact}`, text: c.plotter.verify });
+  ok(CAPS.caps.map((c) => c.n).join() === '1,2,3,4' && CAPS.caps.filter((c) => c.night).length === 1, 'capstones: four, in order, one of them at night');
+  Object.assign(DATA, { aircraft: AC });
+  for (const def of CAPS.caps) {
+    const tag = `capstone ${def.n}`;
+    ok(def.tasks.every((t) => TASKS[t]) && def.tasks.every((t) => HINTS.tasks?.[t]?.nudge?.length > 20), `${tag}: every task (${def.tasks.join(', ')}) exists and has a hint nudge`);
+    for (const [id, a] of Object.entries(def.airports)) {
+      const fx = facts[a.fact], txt = fx ? fx.text : '';
+      ok(fx && a.freqs.every((f) => txt.includes(f.mhz)) && txt.replace(/,/g, '').includes(String(a.elev)), `${tag}: ${id}'s elevation and frequencies (${a.freqs.map((f) => f.mhz).join(', ')}) are in its source (${a.fact})`);
+    }
+    let shape = 0, decoded = 0, one = 0, made = 0, wx = 0, les = 0, fb = 0, react = 0, N = 20;
+    for (let i = 0; i < N; i++) {
+      const sc = makeCap(def, 7 + i * 15485863, base), sp = capSpecs(sc, AC, CHP, VFR);
+      const NOTAM = /^![A-Z0-9]{3,4} [A-Z0-9]{3,4} (RWY|TWY|APRON|AD|OBST|NAV|COM|SVC|AIRSPACE) .+ \d{10}-(\d{10}|PERM)$/;
+      const real = sc.notams.filter((n) => !n.tfr);
+      if (real.every((n) => NOTAM.test(n.raw))) shape++;
+      if (real.every((n) => decodeNotam(n.raw).every((g) => g.x))) decoded++;
+      if (sc.notams.filter((n) => n.gotcha).length === 1 && sc.notams.every((n) => n.plain && n.why && REACT.some(([k]) => k === n.react))) one++;
+      if (sc.notams.filter((n) => n.tfr).every((n) => /made up/i.test(n.raw) && n.tfr.fictional)) made++;
+      if (sc.weather.metars.every((m) => decodeMetar(m.raw, { elev: sc.airports[m.station.slice(1)]?.elev }).every((g) => g.x && !/not decoded|unknown/i.test(g.x)))) wx++;
+      if (sc.weather.windsAloft.levels.filter((l) => l.raw).every((l) => decodeFbGroup(l.raw, l.ft)?.x)) fb++;
+      if (Object.values(sp).every((S) => S.fields.every((f) => !f.lesson || lesson.has(f.lesson)))) les++;
+      if (sc.notams.some((n) => n.gotcha && n.react !== 'go') && sc.notams.filter((n) => !n.gotcha).every((n) => n.react === 'go')) react++;
+    }
+    ok(shape === N && decoded === N, `${tag}: on ${N} sets of numbers every NOTAM has the AIM 5-1-3 shape and decodes`, `${shape}, ${decoded}`);
+    ok(one === N && react === N, `${tag}: one NOTAM changes the plan, the others don't, each with plain words and a reason`, `${one}, ${react}`);
+    ok(made === N, `${tag}: any TFR is labeled made up`);
+    ok(wx === N && fb === N, `${tag}: every METAR and winds-aloft group decodes`, `${wx}, ${fb}`);
+    ok(les === N, `${tag}: every graded answer points at a lesson that exists`);
+  }
+  const def2 = CAPS.caps.find((c) => c.id === CAPS.checkride.cap), sc2 = makeCap(def2, 99, base), qs = examQuestions(sc2, capSpecs(sc2, AC, CHP, VFR), {}, 5);
+  ok(CAPS.checkride.minutes >= 15 && qs.length === 8 && qs.every((q) => lesson.has(q.lesson) && q.src && /^PA\./.test(q.acs)), `checkride: ${CAPS.checkride.minutes} minutes, 8 examiner questions, each with an ACS code, a source and a lesson that exists`);
 }
 // code VERIFY notes
 const srcDir = 'src/plan';

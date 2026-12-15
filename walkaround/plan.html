@@ -33,17 +33,17 @@ body.s3d #view{pointer-events:none}body.s3d #view>*{pointer-events:auto}
 #notice{display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--notice);padding:4px 12px;background:#3a2a08;border-top:1px solid rgba(242,182,90,.45);color:#FFE2A8;font:700 12.5px/1.3 var(--display);letter-spacing:.01em;text-align:center}
 #notice svg{flex:none;width:16px;height:16px}
 /* ---------------------------------------------------------------- the rail: steps and NWKRAFT */
-#rail{grid-column:1;grid-row:2;overflow-y:auto;padding:12px 10px 24px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(11,23,36,.96),rgba(8,19,32,.96));z-index:7;display:flex;flex-direction:column;gap:14px}
+#rail{position:relative;grid-column:1;grid-row:2;overflow-y:auto;padding:12px 10px 24px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(11,23,36,.96),rgba(8,19,32,.96));z-index:7;display:flex;flex-direction:column;gap:14px}
 .rail-h{margin:0 6px 2px;font:700 10.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-#steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-#steps a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--ink);font:500 13.5px/1.25 var(--display);border:1px solid transparent}
-#steps a:hover{background:rgba(255,255,255,.05)}
-#steps a[aria-current=step]{background:rgba(201,58,134,.16);border-color:rgba(224,85,159,.55);color:#fff}
-#steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--display);background:rgba(255,255,255,.08);color:#dfe8ef}
-#steps a[aria-current=step] .n{background:var(--mag-btn);color:#fff}
-#steps .done .n{background:rgba(98,211,150,.2);color:#9BE8BE;box-shadow:inset 0 0 0 1.5px #62D396}
-#steps .tag{font:600 10px var(--display);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 6px;white-space:nowrap}
-#steps .later .t{color:var(--muted)}
+:is(#steps,#more){list-style:none;margin:0;padding:0;display:grid;gap:2px}
+:is(#steps,#more) a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--ink);font:500 13.5px/1.25 var(--display);border:1px solid transparent}
+:is(#steps,#more) a:hover{background:rgba(255,255,255,.05)}
+:is(#steps,#more) a[aria-current=step]{background:rgba(201,58,134,.16);border-color:rgba(224,85,159,.55);color:#fff}
+:is(#steps,#more) .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--display);background:rgba(255,255,255,.08);color:#dfe8ef}
+:is(#steps,#more) a[aria-current=step] .n{background:var(--mag-btn);color:#fff}
+:is(#steps,#more) .done .n{background:rgba(98,211,150,.2);color:#9BE8BE;box-shadow:inset 0 0 0 1.5px #62D396}
+:is(#steps,#more) .tag{font:600 10px var(--display);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 6px;white-space:nowrap}
+:is(#steps,#more) .later .t{color:var(--muted)}
 #nwk{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:10px 10px 8px}
 #nwk h2{margin:0;font:600 13.5px var(--display);color:#fff;display:flex;align-items:baseline;gap:6px}
 #nwk h2 small{font:600 10.5px var(--display);color:var(--muted)}
@@ -123,8 +123,8 @@ dialog#src::backdrop{background:rgba(2,6,10,.6)}
 #labels .lbl{position:absolute;left:0;top:0;pointer-events:none;font:600 12px/1.2 var(--display);color:#fff;background:rgba(7,16,26,.86);border:1px solid var(--line2);border-radius:8px;padding:4px 8px;white-space:nowrap}
 #labels .lbl.out{border-color:#F2918A;color:#FFD3CF}
 @media (max-width:1179px){body{--rail:66px}
-  #rail{padding:10px 6px}.rail-h,#steps .t,#steps .tag,#nwk h2 small,#nwk p,#nwk li span,#nwk .more{display:none}
-  #steps a{grid-template-columns:1fr;justify-items:center;padding:6px 0}#nwk{padding:8px 4px}#nwk h2{justify-content:center;font-size:11px}
+  #rail{padding:10px 6px}.rail-h,:is(#steps,#more) .t,:is(#steps,#more) .tag,#nwk h2 small,#nwk p,#nwk li span,#nwk .more{display:none}
+  :is(#steps,#more) a{grid-template-columns:1fr;justify-items:center;padding:6px 0}#nwk{padding:8px 4px}#nwk h2{justify-content:center;font-size:11px}
   #nwk li{grid-template-columns:1fr;justify-items:center;padding:1px 0}#nwk li a{display:none}}
 @media (max-width:760px){
   body{--head:48px}
@@ -132,7 +132,7 @@ dialog#src::backdrop{background:rgba(2,6,10,.6)}
   #top{gap:8px;padding:6px 10px}#top h1{font-size:16px}#top .kick{display:none}#top .scn span.long{display:none}
   #notice{font-size:11.5px;min-height:26px}
   #rail{grid-column:1;grid-row:2;flex-direction:row;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;padding:7px 10px;border-right:0;border-bottom:1px solid var(--line)}
-  #rail>*{flex:none}#steps{display:flex;gap:2px}#steps li{flex:none}#steps a{padding:3px}#steps .n{width:30px;height:30px;font-size:13px}
+  #rail>*{flex:none}:is(#steps,#more){display:flex;gap:2px}:is(#steps,#more) li{flex:none}:is(#steps,#more) a{padding:3px}:is(#steps,#more) .n{width:30px;height:30px;font-size:13px}
   #nwk ol li{flex:none}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs a{white-space:nowrap;flex:none}
   #nwk{display:flex;align-items:center;gap:6px;padding:4px 8px;flex:none;border-radius:12px}#nwk h2{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg)}
@@ -156,6 +156,8 @@ dialog#src::backdrop{background:rgba(2,6,10,.6)}
   <nav id="rail" aria-label="Planning steps">
     <p class="rail-h">Plan the flight</p>
     <ol id="steps"></ol>
+    <p class="rail-h more-h">After the plan</p>
+    <ol id="more"></ol>
     <section id="nwk" aria-labelledby="nwk-h"></section>
   </nav>
   <main id="view" tabindex="-1"></main>

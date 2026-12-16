@@ -6,7 +6,7 @@
 - Module 1, video 5 of 5: Mistakes and recap
 - Title: Four mistakes about forces and drag
 - Target length: 2:00
-- Made: 1:57.000 (117.0 s), 248 words of narration as spoken (244 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
+- Made: 1:57.767 (117.767 s), 248 words of narration as spoken (244 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
 
 ## Narration
 
@@ -43,8 +43,8 @@ Each line with its sources. Words in captions match the voice word for word.
 | 2 | TEACH | 25.74 s | 26.33 s | 3D at the wingtip: air markers flow over and under the wing section and leave it turned downward | "Second: believing a wing lifts only because the air over its curved top has farther to go. The FAA handbook points out that symmetrical wings, and even a flat paper airplane, make lift." "Lift comes from the whole flow: lower pressure above the wing, and air turned downward behind it, which pushes the wing up in reaction." |
 | 3 | TEACH | 51.57 s | 11.94 s | 3D from the side with the drag card: below the bottom of the curve, total drag rises as the airplane slows | "Third: assuming slower always means less drag. Near the stall, total drag climbs again, because induced drag rises so sharply." |
 | 4 | TEACH | 63.01 s | 21.85 s | 3D at the wingtip: the nose comes up, the angle of attack grows toward the stall and the airplane shakes | "Fourth, and the most dangerous: stretching a glide. With the engine out and the field looking far away, it is tempting to pull the nose up. The FAA calls not doing that a cardinal rule." "Pulling back below best-glide speed adds drag, so you land shorter, and you may stall." |
-| 5 | TEACH | 84.36 s | 30.88 s | Board: the module recap | "To recap. Lift, weight, thrust and drag act on every flight, and in steady flight the opposing pairs cancel." "Thrust greater than drag speeds you up; drag greater than thrust slows you down. The angle of attack keeps lift equal to weight." "Induced drag rules at low speed, parasite drag at high speed, and total drag is least at L/D max, the best-glide speed." |
-| 6 | END | 114.74 s | 2.25 s | The Aviationary end card | (none) |
+| 5 | TEACH | 84.36 s | 31.64 s | Board: the module recap | "To recap. Lift, weight, thrust and drag act on every flight, and in steady flight the opposing pairs cancel." "Thrust greater than drag speeds you up; drag greater than thrust slows you down. The angle of attack keeps lift equal to weight." "Induced drag rules at low speed, parasite drag at high speed, and total drag is least at L/D max, the best-glide speed." |
+| 6 | END | 115.50 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -77,6 +77,6 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 5: TEACH, demo `board`
 
 ```json
-{"kicker": "Module 1 recap", "title": "The four forces and drag", "layout": "grid", "cols": 2, "items": [{"t": 3.88, "head": "Four forces", "body": "In steady flight, opposing pairs cancel"}, {"t": 9.75, "head": "Power", "body": "Thrust more than drag: faster. Less: slower"}, {"t": 16.67, "head": "Angle of attack", "body": "Keeps lift equal to weight at each speed"}, {"t": 19.6, "head": "Two kinds of drag", "body": "Induced when slow, parasite when fast"}, {"t": 26.32, "head": "L/D max", "body": "Least drag, best glide", "tone": "amber"}, {"t": 29.64, "head": "Never stretch a glide", "body": "Hold best-glide speed", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 31.23}
+{"kicker": "Module 1 recap", "title": "The four forces and drag", "layout": "grid", "cols": 2, "items": [{"t": 3.88, "head": "Four forces", "body": "In steady flight, opposing pairs cancel"}, {"t": 9.75, "head": "Power", "body": "Thrust more than drag: faster. Less: slower"}, {"t": 16.67, "head": "Angle of attack", "body": "Keeps lift equal to weight at each speed"}, {"t": 19.6, "head": "Two kinds of drag", "body": "Induced when slow, parasite when fast"}, {"t": 26.32, "head": "L/D max", "body": "Least drag, best glide", "tone": "amber"}, {"t": 29.64, "head": "Never stretch a glide", "body": "Hold best-glide speed", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 31.99}
 ```
 

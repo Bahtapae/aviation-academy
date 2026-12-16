@@ -6,7 +6,7 @@
 - Module 1, video 3 of 5: How it works
 - Title: Balanced, then unbalanced, then balanced again
 - Target length: 2:00
-- Made: 2:01.400 (121.4 s), 265 words of narration as spoken (265 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.9 dBTP
+- Made: 2:01.967 (121.967 s), 265 words of narration as spoken (265 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.9 dBTP
 
 ## Narration
 
@@ -42,8 +42,8 @@ Each line with its sources. Words in captions match the voice word for word.
 | 3 | TEACH | 37.51 s | 23.99 s | 3D at the wingtip: the shaded angle of attack shrinks as the airplane speeds up and the nose comes down | "Speed changes lift, too. At the same angle of attack, lift grows with the square of the airspeed: twice the speed, four times the lift." "So to stay level as you speed up, you lower the nose a little and reduce the angle of attack. Lower it too fast and you descend; too slowly and you climb." |
 | 4 | TEACH | 61.00 s | 30.03 s | 3D from the side: power comes back, the thrust arrow shrinks, the airplane slows and its nose rises | "Take power away, and it runs in reverse. Drag is now greater than thrust, so the airplane slows, and drag shrinks with the speed until it matches the smaller thrust." "To hold altitude while slowing, you raise the nose: a slower wing needs a bigger angle of attack to make the same lift. Slow down far enough, and that angle reaches the critical angle, where the wing stalls." |
 | 5 | TEACH | 90.53 s | 15.40 s | 3D from the side: the force arrows on the airplane in a steady climb, then in a glide | "One refinement. In a climb, part of the weight acts backward, like extra drag; in a glide, part of it acts forward, like thrust. The forces still balance. They just tilt with the path." |
-| 6 | TEACH | 105.43 s | 14.22 s | Board: what power does and what the angle of attack does | "So remember the pattern. Power decides whether you speed up or slow down. The angle of attack, set with the control wheel, keeps lift equal to weight at each new speed." |
-| 7 | END | 119.15 s | 2.25 s | The Aviationary end card | (none) |
+| 6 | TEACH | 105.43 s | 14.78 s | Board: what power does and what the angle of attack does | "So remember the pattern. Power decides whether you speed up or slow down. The angle of attack, set with the control wheel, keeps lift equal to weight at each new speed." |
+| 7 | END | 119.71 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -82,6 +82,6 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 6: TEACH, demo `board`
 
 ```json
-{"kicker": "How it works", "title": "Power and angle of attack", "layout": "grid", "cols": 2, "items": [{"t": 3.48, "head": "Thrust more than drag", "body": "The airplane speeds up"}, {"t": 5.56, "head": "Drag more than thrust", "body": "The airplane slows down"}, {"t": 7.48, "head": "Faster", "body": "Less angle of attack to stay level"}, {"t": 12.78, "head": "Slower", "body": "More angle of attack to stay level", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 14.57}
+{"kicker": "How it works", "title": "Power and angle of attack", "layout": "grid", "cols": 2, "items": [{"t": 3.48, "head": "Thrust more than drag", "body": "The airplane speeds up"}, {"t": 5.56, "head": "Drag more than thrust", "body": "The airplane slows down"}, {"t": 7.48, "head": "Faster", "body": "Less angle of attack to stay level"}, {"t": 12.78, "head": "Slower", "body": "More angle of attack to stay level", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 15.13}
 ```
 

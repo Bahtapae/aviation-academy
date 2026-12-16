@@ -1,0 +1,701 @@
+{
+ "id": "ab-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Instrument mistakes, and the recap",
+ "music": 4,
+ "poster": 8.0,
+ "verify": [
+  "That this airplane has an alternate static source valve in the cabin is from the Cessna 172S POH as Section 2 cites it (p. 7-41); the POH was not re-opened for this video.",
+  "That this airplane's attitude and heading indicators are vacuum driven and its turn coordinator is electric is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45) and the model's own parts; the POH was not re-opened for this video."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Pitot and static",
+   "about": "3D on the ramp: the pitot tube lit, then the static port lit",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "farNear": 0.5,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.4,
+       1.5,
+       1.2
+      ],
+      "at": [
+       1.8,
+       1.7,
+       -2.4
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@m2+0.4",
+      "pos": [
+       2.85,
+       1.6,
+       -1.85
+      ],
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@m3-0.6",
+      "pos": [
+       2.85,
+       1.6,
+       -1.85
+      ],
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@m3+0.5",
+      "pos": [
+       1.25,
+       1.2,
+       -1.25
+      ],
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "fov": 26
+     },
+     {
+      "t": "@end",
+      "pos": [
+       1.25,
+       1.2,
+       -1.25
+      ],
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "fov": 30
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m2+0.4",
+       "@m3-0.1"
+      ],
+      "names": [
+       "Pitot_Tube"
+      ]
+     },
+     {
+      "t": [
+       "@m3+0.5",
+       "@end"
+      ],
+      "names": [
+       "Static_Port"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@m2+0.4",
+       "@m3-0.1"
+      ],
+      "text": "Pitot tube",
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "dx": 0,
+      "dy": 70
+     },
+     {
+      "t": [
+       "@m3+0.5",
+       "@end"
+      ],
+      "text": "Static port",
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "dx": 0,
+      "dy": -70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Here are the instrument mistakes to avoid.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "One: leaving the pitot cover on, or missing a blocked pitot tube. The airspeed indicator is the only instrument that uses it, and it will read wrong.",
+     "cite": [
+      "phak-8-2",
+      "phak-8-10"
+     ]
+    },
+    {
+     "id": "m3",
+     "text": "Two: a blocked static port. The altimeter freezes, the vertical speed indicator sits at zero, and the airspeed reads wrong. This airplane has an alternate static source in the cabin for that.",
+     "cite": [
+      "phak-8-11",
+      "poh-172s"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Altimeter, heading, suction",
+   "about": "3D from the seat: the altimeter, then the heading indicator and compass, then the suction gauge, each ringed",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.21,
+       1.47,
+       -2.33
+      ],
+      "at": [
+       0.21,
+       1.4,
+       -1.87
+      ],
+      "fov": 18
+     },
+     {
+      "t": "@m5-0.5",
+      "pos": [
+       0.21,
+       1.47,
+       -2.33
+      ],
+      "at": [
+       0.21,
+       1.4,
+       -1.87
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@m5+0.5",
+      "pos": [
+       0.27,
+       1.72,
+       -2.75
+      ],
+      "at": [
+       0.2,
+       1.56,
+       -1.6
+      ],
+      "fov": 52
+     },
+     {
+      "t": "@m6-0.5",
+      "pos": [
+       0.27,
+       1.72,
+       -2.75
+      ],
+      "at": [
+       0.2,
+       1.56,
+       -1.6
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@m6+0.5",
+      "pos": [
+       0.47,
+       1.455,
+       -2.2600000000000002
+      ],
+      "at": [
+       0.49,
+       1.235,
+       -1.86
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@m6>Five: trusting the gyros when suction is low. They may not be reliable, so cross-check-0.3",
+      "pos": [
+       0.47,
+       1.455,
+       -2.2600000000000002
+      ],
+      "at": [
+       0.49,
+       1.235,
+       -1.86
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@m6>Five: trusting the gyros when suction is low. They may not be reliable, so cross-check+0.6",
+      "pos": [
+       0.32,
+       1.6,
+       -2.55
+      ],
+      "at": [
+       0.32,
+       1.36,
+       -1.87
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.32,
+       1.6,
+       -2.6
+      ],
+      "at": [
+       0.32,
+       1.36,
+       -1.87
+      ],
+      "fov": 30
+     }
+    ],
+    "rig": [
+     {
+      "k": "master",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "heading",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 330
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m4+0.2",
+       "@m5-0.2"
+      ],
+      "names": [
+       "Altimeter"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@m5+0.5",
+       "@m6-0.2"
+      ],
+      "names": [
+       "Heading_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@m5>Four: forgetting the heading indicator. It drifts, so check it against the compass-0.3",
+       "@m6-0.2"
+      ],
+      "names": [
+       "Magnetic_Compass"
+      ],
+      "ring": true,
+      "pad": 1.5
+     },
+     {
+      "t": [
+       "@m6+0.5",
+       "@m6>Five: trusting the gyros when suction is low. They may not be reliable, so cross-check+0.2"
+      ],
+      "names": [
+       "Vacuum_Ammeter_Gauge"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@m6>Five: trusting the gyros when suction is low. They may not be reliable, so cross-check+0.6",
+       "@end"
+      ],
+      "names": [
+       "Airspeed_Indicator",
+       "Attitude_Indicator",
+       "Altimeter",
+       "Turn_Coordinator",
+       "Heading_Indicator",
+       "Vertical_Speed_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Three: not setting the altimeter. Fly from high pressure to low without resetting it, and you're lower than it shows. High to low, look out below.",
+     "cite": [
+      "phak-8-4"
+     ]
+    },
+    {
+     "id": "m5",
+     "text": "Four: forgetting the heading indicator. It drifts, so check it against the compass about every fifteen minutes.",
+     "cite": [
+      "phak-8-22"
+     ]
+    },
+    {
+     "id": "m6",
+     "text": "Five: trusting the gyros when suction is low. They may not be reliable, so cross-check them against the other instruments.",
+     "cite": [
+      "phak-8-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Lights",
+   "about": "3D on the ramp: the Cessna with the position lights ringed, then from behind, the beacon and strobes ringed",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       8.6,
+       3.2,
+       3.6
+      ],
+      "at": [
+       0,
+       1.4,
+       -3.0
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane-0.4",
+      "pos": [
+       8.2,
+       3.2,
+       3.0
+      ],
+      "at": [
+       0,
+       1.4,
+       -3.0
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane+1.0",
+      "pos": [
+       3.2,
+       5.6,
+       -15.5
+      ],
+      "at": [
+       0,
+       1.7,
+       -3.6
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@end",
+      "pos": [
+       3.2,
+       5.6,
+       -15.5
+      ],
+      "at": [
+       0,
+       1.7,
+       -3.6
+      ],
+      "fov": 34
+     }
+    ],
+    "rig": [
+     {
+      "k": "master",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "nav_lights",
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights-0.1",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights"
+      ],
+      "to": 1
+     },
+     {
+      "k": "beacon",
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane has anticollision lights, they must be on-0.5",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane has anticollision lights, they must be on-0.4"
+      ],
+      "to": 1
+     },
+     {
+      "k": "strobe",
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane has anticollision lights, they must be on-0.5",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane has anticollision lights, they must be on-0.4"
+      ],
+      "to": 1
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane-0.1"
+      ],
+      "names": [
+       "Nav_Light_L"
+      ],
+      "ring": true,
+      "pad": 10
+     },
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane-0.1"
+      ],
+      "names": [
+       "Nav_Light_R"
+      ],
+      "ring": true,
+      "pad": 10
+     },
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights",
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane-0.1"
+      ],
+      "names": [
+       "Tail_Position_Light"
+      ],
+      "ring": true,
+      "pad": 10
+     },
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane+0.8",
+       "@end"
+      ],
+      "names": [
+       "Beacon_Light"
+      ],
+      "ring": true,
+      "pad": 8
+     },
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane+0.8",
+       "@end"
+      ],
+      "names": [
+       "Strobe_Light_L"
+      ],
+      "ring": true,
+      "pad": 16
+     },
+     {
+      "t": [
+       "@m7>Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane+0.8",
+       "@end"
+      ],
+      "names": [
+       "Strobe_Light_R"
+      ],
+      "ring": true,
+      "pad": 16
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m7",
+     "text": "Six: the lights. From sunset to sunrise, the position lights must be on. And if the airplane has anticollision lights, they must be on any time it is operating, day or night, unless the pilot in command turns them off for safety.",
+     "cite": [
+      "cfr-91-209"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the recap cards",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 3 recap",
+    "title": "Instruments and lights",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1-0.1",
+      "head": "Pitot-static",
+      "body": "Airspeed, altimeter, vertical speed"
+     },
+     {
+      "t": "@r1>The recap. The pitot tube and static port feed the airspeed indicator, the altimeter and the vertical speed indicator. Check both-0.2",
+      "head": "Every flight",
+      "body": "Pitot cover off; pitot and static openings clear",
+      "tone": "amber"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Gyros",
+      "body": "Vacuum: attitude and heading. Electric: turn coordinator"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Compass",
+      "body": "Magnets on a float; true only straight, level and steady"
+     },
+     {
+      "t": "@r3b-0.1",
+      "head": "Lights",
+      "body": "Position lights on from sunset to sunrise"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "The recap. The pitot tube and static port feed the airspeed indicator, the altimeter and the vertical speed indicator. Check both openings every flight.",
+     "cite": [
+      "phak-8-1",
+      "phak-8-10"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "The vacuum pump spins the attitude and heading indicators. The turn coordinator is electric.",
+     "cite": [
+      "phak-8-16",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "The compass is just magnets on a float, and only reads right in straight, level, steady flight.",
+     "cite": [
+      "phak-8-22",
+      "phak-8-23"
+     ]
+    },
+    {
+     "id": "r3b",
+     "text": "And the position lights go on from sunset to sunrise.",
+     "cite": [
+      "cfr-91-209"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "And that's airplane basics: the airframe, the engine and its systems, and the instruments you'll use on every flight.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

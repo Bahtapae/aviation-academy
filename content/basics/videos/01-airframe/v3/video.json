@@ -1,0 +1,1062 @@
+{
+ "id": "ab-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "How it works",
+ "title": "How the controls move the airplane",
+ "music": 2,
+ "poster": 14.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Three axes",
+   "about": "3D in the air: the airplane rolls, then pitches, then yaws, each motion named as it happens",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 120,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "world": true,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1693.305,
+       122.6,
+       9.363
+      ],
+      "at": [
+       -1703.1,
+       120.9,
+       -1.132
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1694.587,
+       122.2,
+       9.96
+      ],
+      "at": [
+       -1703.1,
+       120.9,
+       -1.132
+      ],
+      "fov": 40
+     }
+    ],
+    "att": [
+     {
+      "t": "@h2-0.2"
+     },
+     {
+      "t": "@h2>It rolls about the line from nose to tail.-0.6",
+      "roll": 30
+     },
+     {
+      "t": "@h2>It rolls about the line from nose to tail. It pitches-0.3"
+     },
+     {
+      "t": "@h2>It rolls about the line from nose to tail. It pitches, nose up and down-0.2",
+      "pitch": 14
+     },
+     {
+      "t": "@h2>It rolls about the line from nose to tail. It pitches, nose up and down, about the line from wingtip to wingtip. And it yaws-0.3"
+     },
+     {
+      "t": "@h2>It rolls about the line from nose to tail. It pitches, nose up and down, about the line from wingtip to wingtip. And it yaws, nose left and right+0.2",
+      "yaw": -22
+     },
+     {
+      "t": "@end"
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@h2",
+       "@h2>It rolls about the line from nose to tail. It pitches-0.1"
+      ],
+      "text": "Roll",
+      "at": [
+       0,
+       2.6,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": -20
+     },
+     {
+      "t": [
+       "@h2>It rolls about the line from nose to tail. It pitches",
+       "@h2>It rolls about the line from nose to tail. It pitches, nose up and down, about the line from wingtip to wingtip. And it yaws-0.1"
+      ],
+      "text": "Pitch",
+      "at": [
+       0,
+       2.6,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": -20
+     },
+     {
+      "t": [
+       "@h2>It rolls about the line from nose to tail. It pitches, nose up and down, about the line from wingtip to wingtip. And it yaws",
+       "@end"
+      ],
+      "text": "Yaw",
+      "at": [
+       0,
+       2.6,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": -20
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "In the air, an airplane turns about three lines, called axes. All three pass through its center of gravity.",
+     "cite": [
+      "phak-5-12"
+     ]
+    },
+    {
+     "id": "h2",
+     "text": "It rolls about the line from nose to tail. It pitches, nose up and down, about the line from wingtip to wingtip. And it yaws, nose left and right, about a line straight up and down.",
+     "cite": [
+      "phak-5-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ailerons",
+   "about": "3D in the air from behind: both ailerons lit; they move with the wheel, then the airplane rolls right",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 120,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "world": true,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1715.5,
+       122.6,
+       -5.658
+      ],
+      "at": [
+       -1702.818,
+       121.6,
+       -1.029
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1714.046,
+       122.2,
+       -6.724
+      ],
+      "at": [
+       -1702.818,
+       121.6,
+       -1.029
+      ],
+      "fov": 40
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h3",
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-1.2"
+      ],
+      "names": [
+       "Aileron_L",
+       "Aileron_R"
+      ]
+     },
+     {
+      "t": [
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-0.9",
+       "@end"
+      ],
+      "names": [
+       "Rudder"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "yoke_roll",
+      "t": [
+       "@h3>Turn the control wheel to the right.-0.5",
+       "@h3>Turn the control wheel to the right.+0.4"
+      ],
+      "to": 1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-0.6",
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.+0.2"
+      ],
+      "to": 1
+     }
+    ],
+    "att": [
+     {
+      "t": "@h4>The lowered aileron gives the left wing more lift, the raised one gives the right wing less, and the airplane rolls-0.6"
+     },
+     {
+      "t": "@h4b-0.2",
+      "roll": 28
+     },
+     {
+      "t": "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away-0.5",
+      "roll": 28
+     },
+     {
+      "t": "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn.+0.3",
+      "roll": 28,
+      "yaw": -9
+     },
+     {
+      "t": "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-0.6",
+      "roll": 28,
+      "yaw": -9
+     },
+     {
+      "t": "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.+0.6",
+      "roll": 28
+     },
+     {
+      "t": "@end",
+      "roll": 28
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@h3>Turn the control wheel to the right. The right aileron",
+       "@h4b-0.2"
+      ],
+      "text": "Right aileron up",
+      "at": [
+       -4.0,
+       2.2,
+       -3.5
+      ],
+      "dx": -30,
+      "dy": -40
+     },
+     {
+      "t": [
+       "@h3>Turn the control wheel to the right. The right aileron goes up, and the left one",
+       "@h4b-0.2"
+      ],
+      "text": "Left aileron down",
+      "at": [
+       4.0,
+       2.2,
+       -3.5
+      ],
+      "dx": 30,
+      "dy": -40
+     },
+     {
+      "t": [
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw-0.2",
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-0.3"
+      ],
+      "text": "Adverse yaw",
+      "at": [
+       0,
+       2.7,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": -30
+     },
+     {
+      "t": [
+       "@h4b>There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it.-0.6",
+       "@end"
+      ],
+      "text": "Rudder",
+      "at": [
+       0,
+       2.2,
+       -8.1
+      ],
+      "dx": 0,
+      "dy": -30
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h3",
+     "text": "Turn the control wheel to the right. The right aileron goes up, and the left one goes down.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "h4",
+     "text": "The lowered aileron gives the left wing more lift, the raised one gives the right wing less, and the airplane rolls to the right.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "h4b",
+     "text": "There's a side effect. The lowered aileron also makes more drag, so the nose swings away from the turn. That's adverse yaw, and rudder cancels it. Every turn uses aileron and rudder together.",
+     "cite": [
+      "phak-6-3",
+      "phak-6-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Elevator",
+   "about": "3D in the air from the left of the tail: the elevator lit; it rises and the nose comes up, then the reverse",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 120,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "world": true,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1707.292,
+       121.6,
+       -10.646
+      ],
+      "at": [
+       -1703.945,
+       121.1,
+       -1.44
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1706.112,
+       121.9,
+       -10.96
+      ],
+      "at": [
+       -1703.757,
+       121.1,
+       -1.372
+      ],
+      "fov": 46
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h5",
+       "@end"
+      ],
+      "names": [
+       "Elevator_L",
+       "Elevator_R"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@h5+0.1",
+       "@h5>Pull the wheel back, and the elevator rises.-0.2"
+      ],
+      "to": 1
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up. Push forward-0.6",
+       "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up. Push forward+0.3"
+      ],
+      "to": -1
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@end-1.2",
+       "@end-0.4"
+      ],
+      "to": 0
+     }
+    ],
+    "att": [
+     {
+      "t": "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down-0.4"
+     },
+     {
+      "t": "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up.+0.3",
+      "pitch": 14
+     },
+     {
+      "t": "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up. Push forward",
+      "pitch": 14
+     },
+     {
+      "t": "@h5>Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up. Push forward, and the nose goes down.+0.4",
+      "pitch": -8
+     },
+     {
+      "t": "@end",
+      "pitch": -8
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Pull the wheel back, and the elevator rises. The air pushes the tail down, so the nose comes up. Push forward, and the nose goes down.",
+     "cite": [
+      "phak-6-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Rudder",
+   "about": "3D in the air from above and behind: the rudder lit; it swings left and the nose yaws left",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -1700,
+     "z": 0,
+     "h": 120,
+     "hdg": 0.35
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "world": true,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1714.776,
+       127.0,
+       -3.265
+      ],
+      "at": [
+       -1703.382,
+       121.0,
+       -1.234
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1714.18,
+       127.5,
+       -1.982
+      ],
+      "at": [
+       -1703.382,
+       121.0,
+       -1.234
+      ],
+      "fov": 42
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h6",
+       "@end"
+      ],
+      "names": [
+       "Rudder"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "rudder",
+      "t": [
+       "@h6>Push the left rudder pedal, and the rudder swings left.-0.9",
+       "@h6>Push the left rudder pedal, and the rudder swings left.+0.1"
+      ],
+      "to": -1
+     }
+    ],
+    "att": [
+     {
+      "t": "@h6>Push the left rudder pedal, and the rudder swings left. That pushes-0.2"
+     },
+     {
+      "t": "@h6>Push the left rudder pedal, and the rudder swings left. That pushes the tail right, and the nose yaws to the left.+0.4",
+      "yaw": -24
+     },
+     {
+      "t": "@end",
+      "yaw": -24
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Push the left rudder pedal, and the rudder swings left. That pushes the tail right, and the nose yaws to the left.",
+     "cite": [
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Steering",
+   "about": "3D on the ramp, low at the nose: the nosewheel lit, turning left and right with the pedals",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       1.6,
+       0.75,
+       2.6
+      ],
+      "at": [
+       0,
+       0.35,
+       -1.3
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.0,
+       0.8,
+       2.3
+      ],
+      "at": [
+       0,
+       0.35,
+       -1.3
+      ],
+      "fov": 40
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h7+0.2",
+       "@end"
+      ],
+      "names": [
+       "Nose_Tire",
+       "Nose_Wheel",
+       "Nose_Wheel_Fairing",
+       "Nose_Gear_Fork"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "rudder",
+      "t": [
+       "@h7>On the ground, the same pedals steer-0.2",
+       "@h7>On the ground, the same pedals steer+0.6"
+      ],
+      "to": -1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@h7>On the ground, the same pedals steer the nosewheel.-0.2",
+       "@h7>On the ground, the same pedals steer the nosewheel.+0.8"
+      ],
+      "to": 1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@h7>On the ground, the same pedals steer the nosewheel. You taxi+0.2",
+       "@h7>On the ground, the same pedals steer the nosewheel. You taxi with your feet+0.4"
+      ],
+      "to": -1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@end-1.6",
+       "@end-0.6"
+      ],
+      "to": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h7",
+     "text": "On the ground, the same pedals steer the nosewheel. You taxi with your feet, not with the control wheel.",
+     "cite": [
+      "phak-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim",
+   "about": "3D: the trim wheel lit from the seat, then the tab on the elevator moving",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.15000000000000002,
+       1.58,
+       -2.8400000000000003
+      ],
+      "at": [
+       0.0,
+       0.96,
+       -2.03
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@h8>The trim wheel moves the trim tab.-0.2",
+      "pos": [
+       0.15000000000000002,
+       1.58,
+       -2.8400000000000003
+      ],
+      "at": [
+       0.0,
+       0.96,
+       -2.03
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@h8>The trim wheel moves the trim tab.+0.4",
+      "pos": [
+       -1.25,
+       1.6,
+       -9.4
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -1.45,
+       1.66,
+       -9.6
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h8",
+       "@h8>The trim wheel moves the trim tab.+0.2"
+      ],
+      "names": [
+       "Elevator_Trim_Wheel"
+      ]
+     },
+     {
+      "t": [
+       "@h8>The trim wheel moves the trim tab.+0.4",
+       "@end"
+      ],
+      "names": [
+       "Elevator_Trim_Tab"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "trim",
+      "t": [
+       "@h8>The trim wheel+0.2",
+       "@h8>The trim wheel moves the trim tab.-0.2"
+      ],
+      "to": -1
+     },
+     {
+      "k": "trim",
+      "t": [
+       "@h8>The trim wheel moves the trim tab. Once the airplane is flying the way you want, trim holds-0.4",
+       "@h8>The trim wheel moves the trim tab. Once the airplane is flying the way you want, trim holds the elevator there+0.2"
+      ],
+      "to": 0.6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h8",
+     "text": "The trim wheel moves the trim tab. Once the airplane is flying the way you want, trim holds the elevator there, so you don't have to keep pressure on the wheel.",
+     "cite": [
+      "phak-6-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps",
+   "about": "3D in flight beside the left wing: the flaps lit and lowering; then the primary controls lit together, then flaps and trim",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2400,
+     "z": 2600,
+     "h": 1050,
+     "hdg": 0.6
+    },
+    "fly": {
+     "v": 40
+    },
+    "prop": 1900,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       8.5,
+       3.6,
+       -9.5
+      ],
+      "at": [
+       2.0,
+       1.6,
+       -3.6
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@h10-0.3",
+      "pos": [
+       8.0,
+       3.4,
+       -9.0
+      ],
+      "at": [
+       2.0,
+       1.6,
+       -3.6
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@h10+0.8",
+      "pos": [
+       9.0,
+       5.5,
+       -13.0
+      ],
+      "at": [
+       0,
+       1.3,
+       -4.4
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@end",
+      "pos": [
+       8.4,
+       5.3,
+       -12.4
+      ],
+      "at": [
+       0,
+       1.3,
+       -4.4
+      ],
+      "fov": 44
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h9+0.3",
+       "@h10-0.1"
+      ],
+      "names": [
+       "Flap_L",
+       "Flap_R"
+      ]
+     },
+     {
+      "t": [
+       "@h10+0.8",
+       "@h10>Ailerons, elevator and rudder: those are the primary controls. Flaps and trim-0.2"
+      ],
+      "names": [
+       "Aileron_L",
+       "Aileron_R",
+       "Elevator_L",
+       "Elevator_R",
+       "Rudder"
+      ]
+     },
+     {
+      "t": [
+       "@h10>Ailerons, elevator and rudder: those are the primary controls. Flaps and trim",
+       "@end"
+      ],
+      "names": [
+       "Flap_L",
+       "Flap_R",
+       "Elevator_Trim_Tab"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@h10+0.8",
+       "@h10>Ailerons, elevator and rudder: those are the primary controls. Flaps and trim-0.2"
+      ],
+      "text": "Primary",
+      "at": [
+       0,
+       2.9,
+       -6.0
+      ],
+      "dx": 0,
+      "dy": -30
+     },
+     {
+      "t": [
+       "@h10>Ailerons, elevator and rudder: those are the primary controls. Flaps and trim",
+       "@end"
+      ],
+      "text": "Secondary",
+      "at": [
+       0,
+       2.9,
+       -6.0
+      ],
+      "dx": 0,
+      "dy": -30
+     }
+    ],
+    "rig": [
+     {
+      "k": "flaps",
+      "t": [
+       "@h9>And the flap lever lowers the flaps.-0.6",
+       "@h9>And the flap lever lowers the flaps. They add lift+0.6"
+      ],
+      "to": 30
+     },
+     {
+      "k": "flaps",
+      "t": [
+       "@h10",
+       "@h10+0.6"
+      ],
+      "to": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h9",
+     "text": "And the flap lever lowers the flaps. They add lift and drag, so the airplane can fly slower for landing.",
+     "cite": [
+      "phak-6-8"
+     ]
+    },
+    {
+     "id": "h10",
+     "text": "Ailerons, elevator and rudder: those are the primary controls. Flaps and trim are the secondary ones.",
+     "cite": [
+      "phak-6-2",
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

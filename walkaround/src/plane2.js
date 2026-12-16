@@ -114,6 +114,10 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
     const geo = geos.length > 1 ? mergeGeometries(geos, false) : geos[0]; if (!geo) continue; geo.computeBoundingSphere();
     const mesh = new THREE.Mesh(geo, m); mesh.castShadow = !m.transparent; mesh.receiveShadow = true; mesh.userData.parts = parts; merged.add(mesh);
   }
+  // printed faces and labels (TX_*, alpha-tested, no depth write) lie on the surface they are printed on: draw them after
+  // the solid parts, or a dial drawn later covers its own numbers (the draw order otherwise follows the order the
+  // materials finished loading in, which changes from one page load to the next)
+  root.traverse((o) => { if (o.isMesh && !Array.isArray(o.material) && /^TX_/.test(o.material.name) && !/^TX_scr/.test(o.material.name)) o.renderOrder = 1; });
   // Which part is under a ray: the first solid, visible surface. Returns its name and a mesh that covers just that part (for the highlight).
   const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); let lastPart = null;
   const shown = (o) => { for (let q = o; q && q !== group; q = q.parent) if (!q.visible) return false; return true; };

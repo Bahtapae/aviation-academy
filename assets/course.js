@@ -403,6 +403,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}${b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? `Your test is paused after ${b.run.done} of ${BASICS_PARTS} questions. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="ab-videos" aria-labelledby="abv-h">
+        <div class="bv-hd"><h2 id="abv-h">Videos</h2><span class="small bv-count">15 short videos, about 2 minutes each</span><span class="small">Three modules of five, on the same 3D Cessna. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="ab-src-h">
         <h2 id="ab-src-h">Where the facts come from</h2>
         <ul>
@@ -414,6 +418,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('basics')}
     </div>`;
+    if (window.AABasicsVideos) window.AABasicsVideos.mount($main.querySelector('#ab-videos'));
   }
   // ---------- SECTION 3: How airplanes fly, on the same 3D Cessna in flight (aero/) ----------
   function flightProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-flight-v1')) || {}; } catch { return {}; } }

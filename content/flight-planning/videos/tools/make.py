@@ -134,7 +134,7 @@ def record(job):
     os.replace(out + '.tmp.mp4', out); return out, 'recorded'
 
 SRC = os.path.join(REPO, 'walkaround', 'src', 'plan', 'demo')
-DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js'], 'tour': ['tour.js', 'anim.js'], 'board': ['board.js', 'anim.js'],
+DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../plane2.js'], 'tour': ['tour.js', 'anim.js'], 'board': ['board.js', 'anim.js'],
             'seesaw': ['seesaw.js', 'anim.js'], 'endcard': ['endcard.js'], 'cg-tail': ['cg.js', '../wbviz.js'],
             'envelope': ['envelope.js', 'anim.js', '../wbviz.js', '../calc.js']}
 def demo_build_hash(demo=None):
@@ -168,6 +168,9 @@ def main():
     A = ap.parse_args(); D = os.path.abspath(A.dir)
     V = json.load(open(os.path.join(D, 'video.json'), encoding='utf-8'))
     refs = json.load(open(os.path.join(VID, 'refs.json'), encoding='utf-8'))
+    # another course section's videos (content/<section>/videos/<module>/vN) keep their own sources beside them
+    own = os.path.join(os.path.dirname(os.path.dirname(D)), 'refs.json')
+    if os.path.abspath(own) != os.path.join(VID, 'refs.json') and os.path.exists(own): refs.update(json.load(open(own, encoding='utf-8')))
     B = os.path.join(BUILD, V['id']); os.makedirs(B, exist_ok=True); cache = os.path.join(BUILD, '_voice'); os.makedirs(cache, exist_ok=True)
     # 1. narration
     need = {}; [cues_in(s.get('cfg', {}), need) or cues_in(s.get('sfx', []), need) for s in V['shots']]
@@ -220,8 +223,10 @@ def main():
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
         jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff')))
-    endf = os.path.join(BUILD, '_end', f'endcard-{demo_build_hash("endcard")}.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)
-    jobs.append(('endcard', {}, endf, False))
+    # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
+    ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
+    endf = os.path.join(BUILD, '_end', f'endcard-{demo_build_hash("endcard")}' + (f'-{H(ecfg)}' if ecfg else '') + '.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)
+    jobs.append(('endcard', ecfg, endf, False))
     try: urllib.request.urlopen(BASE + 'planning/demo/', timeout=5)
     except Exception: raise SystemExit(f'no static server at {BASE}: run python3 -m http.server 8765 --bind 127.0.0.1 in the repo root')
     # the slow 3D shots first, so they overlap the rest
@@ -298,9 +303,9 @@ def write_script(V, lines, refs, D, total, words, mix, length):
         for L in s.get('lines', []):
             c = '; '.join(refs[k] for k in L.get('cite', []))
             o.append(f'- {L["caption"]}' + (f'  \n  _Source: {c}_' if c else ''))
-    o += ['', '## Shot list', '', 'SCENE shots are 3D renders of the site\'s own Cessna model (models/c172s.glb) and the Section 3 airport, '
+    o += ['', '## Shot list', '', V.get('shotnote') or ('SCENE shots are 3D renders of the site\'s own Cessna model (models/c172s.glb) and the Section 3 airport, '
           'recorded frame by frame from demo mode (no AI footage; saz, Dec 15 2026). TEACH shots are recorded from the site\'s real '
-          'components in demo mode with the practice scenario\'s data (planning/data/scenarios/practice-tqe-sux.json).', '',
+          'components in demo mode with the practice scenario\'s data (planning/data/scenarios/practice-tqe-sux.json).'), '',
           '| # | Kind | Starts | Length | Shows | Narration |', '|---|---|---|---|---|---|']
     for i, s in enumerate(V['shots']):
         nar = ' '.join(f'"{L["caption"]}"' for L in s.get('lines', [])) or '(none)'

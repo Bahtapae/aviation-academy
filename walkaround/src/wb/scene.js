@@ -355,9 +355,12 @@ export function createScene({ onPick, onReady, onError, bounds, antialias = true
     // never call it, so nothing they show changes.
     video: {
       craft, sim, world, sun, nodes, anchors, loads, setCutaway, highlight,
-      draw({ dt = 0, t = 0, eye, at, fov = 35, w = 1920, h = 1080, fillLight = 0 }) {
+      // farNear: the outside world's near plane (1.5 m, as the page uses); a low camera close to a wheel sets it nearer,
+      // or the ramp in front of the lens is cut away
+      draw({ dt = 0, t = 0, eye, at, fov = 35, w = 1920, h = 1080, fillLight = 0, farNear = 1.5 }) {
         const s = renderer.getSize(new THREE.Vector2()); if (s.x !== w || s.y !== h) renderer.setSize(w, h, false);
         if (np) { np.step(dt, t); zoneStep(t); }
+        farCam.near = farNear;
         for (const c of [farCam, nearCam]) { c.position.copy(eye); c.up.set(0, 1, 0); c.lookAt(at); c.fov = fov; c.aspect = w / h; c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
         nearCam.near = 0.05; nearCam.far = 6000; nearCam.updateProjectionMatrix(); fill.position.copy(eye); fill.intensity = fillLight; fill.distance = 9;
         world.update(dt, { x: sim.x, z: sim.z, alt: sim.h, hdg: sim.hdg }, farCam.position, t);

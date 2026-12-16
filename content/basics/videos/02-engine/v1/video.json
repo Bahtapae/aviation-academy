@@ -1,0 +1,563 @@
+{
+ "id": "ab-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Why the engine, fuel and electrics matter",
+ "music": 0,
+ "poster": 34.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D: the Cessna in flight over farmland, the camera moving in toward the spinning propeller",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2400,
+     "z": 2600,
+     "h": 1050,
+     "hdg": 0.6
+    },
+    "fly": {
+     "v": 55
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       9.5,
+       2.2,
+       5.5
+      ],
+      "at": [
+       0,
+       1.0,
+       -2.6
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.6,
+       1.6,
+       3.6
+      ],
+      "at": [
+       0,
+       1.15,
+       -0.9
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "In a single-engine airplane, everything depends on what's up front. The engine turns the propeller. It also makes your electrical power, the suction for some of your flight instruments, and in most single-engine airplanes, your cabin heat.",
+     "cite": [
+      "phak-3-7"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The Airplane Flying Handbook calls an engine or propeller failure likely to become a major emergency, with very little time to respond.",
+     "cite": [
+      "afh-2-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Found on the ground",
+   "about": "3D on the ramp under the left wing: the fuel drains, the filler cap and the fuel vent lit in turn",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.2,
+       1.3,
+       0.2
+      ],
+      "at": [
+       1.6,
+       1.7,
+       -2.6
+      ],
+      "fov": 48
+     },
+     {
+      "t": "@b4-0.3",
+      "pos": [
+       4.0,
+       1.3,
+       -0.1
+      ],
+      "at": [
+       1.6,
+       1.7,
+       -2.6
+      ],
+      "fov": 48
+     },
+     {
+      "t": "@b4>Water in the fuel. The wrong fuel.-0.6",
+      "pos": [
+       2.6,
+       3.1,
+       -4.0
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@b4>Water in the fuel. The wrong fuel. A blocked-0.6",
+      "pos": [
+       2.6,
+       3.0,
+       -4.0
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@b4>Water in the fuel. The wrong fuel. A blocked+0.4",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@b4>Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry.-0.6",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@b4>Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry.+0.6",
+      "pos": [
+       5.5,
+       4.2,
+       -6.0
+      ],
+      "at": [
+       1.5,
+       1.9,
+       -2.6
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@end",
+      "pos": [
+       5.0,
+       4.0,
+       -5.6
+      ],
+      "at": [
+       1.5,
+       1.9,
+       -2.6
+      ],
+      "fov": 44
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@b4",
+       "@b4>Water in the fuel. The wrong fuel.-0.7"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_1",
+       "Fuel_Quick_Drain_L_2",
+       "Fuel_Quick_Drain_L_3",
+       "Fuel_Quick_Drain_R_1",
+       "Fuel_Quick_Drain_R_2",
+       "Fuel_Quick_Drain_R_3"
+      ]
+     },
+     {
+      "t": [
+       "@b4>Water in the fuel. The wrong fuel.-0.4",
+       "@b4>Water in the fuel. The wrong fuel. A blocked-0.1"
+      ],
+      "names": [
+       "Fuel_Cap_L"
+      ]
+     },
+     {
+      "t": [
+       "@b4>Water in the fuel. The wrong fuel. A blocked+0.4",
+       "@b4>Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry.-0.1"
+      ],
+      "names": [
+       "Fuel_Vent"
+      ]
+     },
+     {
+      "t": [
+       "@b4>Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry.+0.6",
+       "@end"
+      ],
+      "names": [
+       "Wing_L",
+       "Wing_R"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "fuel_cap_L",
+      "t": [
+       "@b4>Water in the fuel. The wrong fuel.",
+       "@b4>Water in the fuel. The wrong fuel.+0.8"
+      ],
+      "to": 1
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@b4",
+       "@b4>Water in the fuel. The wrong fuel.-0.7"
+      ],
+      "text": "Fuel drains",
+      "at": [
+       2.65,
+       1.85,
+       -1.5
+      ],
+      "dx": 0,
+      "dy": 40
+     },
+     {
+      "t": [
+       "@b4>Water in the fuel. The wrong fuel. A blocked+0.4",
+       "@b4>Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry.-0.1"
+      ],
+      "text": "Fuel vent",
+      "at": [
+       2.45,
+       1.9,
+       -2.62
+      ],
+      "dx": 0,
+      "dy": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "The good news: a lot of what stops engines can be found on the ground. Accidents blamed on bad fuel have often been traced to an inadequate preflight by the pilot.",
+     "cite": [
+      "phak-7-27"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "Water in the fuel. The wrong fuel. A blocked fuel vent. A tank run dry. A careful preflight and good fuel planning catch every one of them.",
+     "cite": [
+      "afh-2-7",
+      "afh-2-10",
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: the three ACS Task G systems in this module, then abnormalities and failures",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, Task G",
+    "title": "Operation of Systems",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b5>On the checkride, three of the systems the examiner can choose are in this module: the powerplant and propeller-0.3",
+      "head": "Powerplant and propeller"
+     },
+     {
+      "t": "@b5>On the checkride, three of the systems the examiner can choose are in this module: the powerplant and propeller; fuel, oil and hydraulic-0.3",
+      "head": "Fuel, oil and hydraulic"
+     },
+     {
+      "t": "@b5>On the checkride, three of the systems the examiner can choose are in this module: the powerplant and propeller; fuel, oil and hydraulic; and electrical.-0.3",
+      "head": "Electrical"
+     },
+     {
+      "t": "@b6-0.2",
+      "head": "Abnormalities and failures",
+      "body": "How they show up, and what you do",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "On the checkride, three of the systems the examiner can choose are in this module: the powerplant and propeller; fuel, oil and hydraulic; and electrical.",
+     "cite": [
+      "acs-systems"
+     ]
+    },
+    {
+     "id": "b6",
+     "text": "You're also expected to know how a problem shows up, what you'd see on the gauges, and what you'd do about it.",
+     "cite": [
+      "acs-systems-k2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D on the ramp: the nose and propeller close, the cowling lifting to show the engine",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       3.2,
+       1.7,
+       3.6
+      ],
+      "at": [
+       0,
+       1.2,
+       -0.6
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.0,
+       2.5,
+       1.6
+      ],
+      "at": [
+       0,
+       1.15,
+       -0.7
+      ],
+      "fov": 44
+     }
+    ],
+    "rig": [
+     {
+      "k": "cowl_lift",
+      "t": [
+       "@b8-0.4",
+       "@b8+1.4"
+      ],
+      "to": 1
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air,-0.2",
+       "@end"
+      ],
+      "names": [
+       "Induction_Air_Filter"
+      ]
+     },
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air, fuel-0.2",
+       "@end"
+      ],
+      "names": [
+       "Fuel_Flow_Divider",
+       "Fuel_Injector_Line_1",
+       "Fuel_Injector_Line_2",
+       "Fuel_Injector_Line_3",
+       "Fuel_Injector_Line_4"
+      ]
+     },
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air, fuel and a spark.-0.3",
+       "@end"
+      ],
+      "names": [
+       "Spark_Plug_1_Top",
+       "Spark_Plug_1_Bottom",
+       "Spark_Plug_2_Top",
+       "Spark_Plug_2_Bottom",
+       "Spark_Plug_3_Top",
+       "Spark_Plug_3_Bottom",
+       "Spark_Plug_4_Top",
+       "Spark_Plug_4_Bottom",
+       "Magneto_Left",
+       "Magneto_Right",
+       "Magneto_P_Leads"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air,-0.2",
+       "@end"
+      ],
+      "text": "Air",
+      "at": [
+       0,
+       1.0,
+       -0.3
+      ],
+      "dx": -40,
+      "dy": 30
+     },
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air, fuel-0.2",
+       "@end"
+      ],
+      "text": "Fuel",
+      "at": [
+       0,
+       1.55,
+       -0.75
+      ],
+      "dx": 0,
+      "dy": -40
+     },
+     {
+      "t": [
+       "@b8>Keep one idea in mind. An engine needs air, fuel and a spark.-0.3",
+       "@end"
+      ],
+      "text": "Spark",
+      "at": [
+       0.4,
+       1.2,
+       -0.9
+      ],
+      "dx": 50,
+      "dy": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b7",
+     "text": "So this module covers the engine and propeller, the controls that run them, the fuel system and the electrical system, one piece at a time.",
+     "cite": []
+    },
+    {
+     "id": "b8",
+     "text": "Keep one idea in mind. An engine needs air, fuel and a spark. Almost every part you'll see feeds one of those three.",
+     "cite": [
+      "phak-7-3"
+     ]
+    },
+    {
+     "id": "b9",
+     "text": "By the end, you'll be able to name the parts under the cowling, follow the fuel from the tank to the cylinder, and read the ammeter. Then you'll watch the whole check done on the ramp.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

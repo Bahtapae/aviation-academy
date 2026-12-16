@@ -1,0 +1,2916 @@
+{
+ "PARTS": [
+  {
+   "id": "fuselage",
+   "cat": "airframe",
+   "name": "Fuselage",
+   "nodes": [
+    "Fuselage"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     4.4,
+     2,
+     -7.4
+    ],
+    "at": [
+     4.4,
+     1.3,
+     0
+    ],
+    "fov": 52
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The main body of the airplane, from the engine compartment back to the tail. The cabin, with its four seats and the baggage area, is inside it.",
+   "does": "Holds the pilot, passengers and cargo, and joins the wings, the tail and the landing gear into one airplane. The aluminum skin carries much of the load itself, stiffened by frames and stringers inside (semi-monocoque construction).",
+   "know": "On the walkaround, look along the skin for dents, wrinkles and cracks. A loose rivet often shows as a dark ring of aluminum oxide around its head.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "pp. 3-3, 3-9"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-6 to 2-7"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "wing",
+   "cat": "airframe",
+   "name": "Wing",
+   "nodes": [
+    "Wing_L"
+   ],
+   "alias": [
+    "Wing_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     6.3,
+     3.6,
+     -7.2
+    ],
+    "at": [
+     2.9,
+     2,
+     -3
+    ],
+    "fov": 52
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The long surface across the top of the cabin; the 172 is a high-wing airplane. Each wing has an aileron near the tip and a flap near the fuselage along its back edge.",
+   "does": "Makes the lift that holds the airplane up. Each wing of the 172S also holds a fuel tank: 28 gallons, 26.5 of them usable.",
+   "know": "Check the skin and leading edge for dents, cracks and loose rivets. The fuel in each wing is checked from the top (the filler cap) and drained from below (the sump drains).",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "pp. 3-4 to 3-5"
+    },
+    {
+     "key": "POH",
+     "where": "pp. 1-5, 2-11"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-6 to 2-7"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "strut",
+   "cat": "airframe",
+   "name": "Wing strut",
+   "nodes": [
+    "Wing_Strut_L"
+   ],
+   "alias": [
+    "Wing_Strut_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     1,
+     1.35,
+     -4.5
+    ],
+    "at": [
+     2.75,
+     1.45,
+     -1.6
+    ],
+    "fov": 50
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The long diagonal tube from the bottom of the fuselage up to the underside of each wing.",
+   "does": "Braces the wing from below. A high wing held up by struts is called semi-cantilever; most low-wing airplanes use a full cantilever wing with no outside bracing.",
+   "know": "It carries flight loads, so inspect it with the wing: look for dents, cracks and corrosion, and check that both ends are firmly attached.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "p. 3-4"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-6 to 2-7"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "hstab",
+   "cat": "airframe",
+   "name": "Horizontal stabilizer",
+   "nodes": [
+    "Horizontal_Stabilizer"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     11,
+     2.8,
+     -3.4
+    ],
+    "at": [
+     7.5,
+     1.15,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The fixed horizontal surface at the tail. The elevator is hinged to its back edge.",
+   "does": "Keeps the airplane steady in pitch (nose up and down), the way the feathers steady an arrow.",
+   "know": "Check its skin for dents and cracks and the elevator hinges for security. Nearby, under the tail, the tail tie-down must be disconnected before flight.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "p. 3-6"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-7, empennage check"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "vstab",
+   "cat": "airframe",
+   "name": "Vertical stabilizer (fin)",
+   "nodes": [
+    "Vertical_Fin",
+    "Dorsal_Fin"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     9.4,
+     2.3,
+     -4.6
+    ],
+    "at": [
+     7.2,
+     1.85,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The upright fin at the tail. The rudder is hinged to its back edge and the red beacon sits on top.",
+   "does": "Keeps the nose pointed into the airflow: it gives the airplane directional stability, about the yaw axis.",
+   "know": "Check the skin, the rudder hinges, and the antennas mounted on the tail for security and condition.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "p. 3-6"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-7, empennage check"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "aileron",
+   "cat": "controls",
+   "name": "Aileron",
+   "nodes": [
+    "Aileron_L"
+   ],
+   "alias": [
+    "Aileron_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     5.8,
+     3,
+     -6.3
+    ],
+    "at": [
+     3.45,
+     2.15,
+     -3.9
+    ],
+    "fov": 48
+   },
+   "demo": [
+    [
+     "Turn the wheel left",
+     {
+      "yoke_roll": -1
+     }
+    ],
+    [
+     "Turn it right",
+     {
+      "yoke_roll": 1
+     }
+    ],
+    [
+     "Center it",
+     {
+      "yoke_roll": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The hinged surface on the back edge of each wing, out near the tip.",
+   "does": "Rolls the airplane into a bank. Turn the control wheel left and the left aileron rises while the right one goes down, so the airplane rolls left.",
+   "know": "The aileron that goes down also makes more drag, which swings the nose away from the turn (adverse yaw); rudder used with the aileron counters it. On the walkaround, check each aileron moves freely and is secure.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK6",
+     "where": "pp. 6-3 to 6-4"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-7, wing trailing edge"
+    }
+   ],
+   "acs": "PA.I.G.K1a"
+  },
+  {
+   "id": "elevator",
+   "cat": "controls",
+   "name": "Elevator",
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     11.4,
+     2.5,
+     -2.8
+    ],
+    "at": [
+     7.9,
+     1.12,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": [
+    [
+     "Pull the wheel back",
+     {
+      "yoke_pitch": 1
+     }
+    ],
+    [
+     "Push it forward",
+     {
+      "yoke_pitch": -1
+     }
+    ],
+    [
+     "Center it",
+     {
+      "yoke_pitch": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The hinged surface along the back of the horizontal stabilizer, one half on each side of the fin.",
+   "does": "Pitches the nose up and down. Pull the control wheel back: the elevator rises, pushes the tail down, and the nose comes up.",
+   "know": "Check that it moves freely through its full travel and that its hinges are secure.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK6",
+     "where": "p. 6-5"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-7, empennage check"
+    }
+   ],
+   "acs": "PA.I.G.K1a"
+  },
+  {
+   "id": "rudder",
+   "cat": "controls",
+   "name": "Rudder",
+   "nodes": [
+    "Rudder"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     11.6,
+     2.1,
+     -2.4
+    ],
+    "at": [
+     8,
+     1.85,
+     0
+    ],
+    "fov": 44
+   },
+   "demo": [
+    [
+     "Press the left pedal",
+     {
+      "rudder": -1
+     }
+    ],
+    [
+     "Press the right pedal",
+     {
+      "rudder": 1
+     }
+    ],
+    [
+     "Center",
+     {
+      "rudder": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The tall hinged surface on the back of the fin.",
+   "does": "Swings the nose left and right (yaw). It is worked by the rudder pedals: push the left pedal and the rudder moves left, so the nose yaws left.",
+   "know": "Rudder keeps turns coordinated. Before flight, remove the rudder gust lock if one is fitted and check the rudder moves freely.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK6",
+     "where": "p. 6-8"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-7, empennage check"
+    }
+   ],
+   "acs": "PA.I.G.K1a"
+  },
+  {
+   "id": "trimtab",
+   "cat": "controls",
+   "name": "Elevator trim tab",
+   "nodes": [
+    "Elevator_Trim_Tab"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     9.9,
+     1.75,
+     1.9
+    ],
+    "at": [
+     8.05,
+     1.13,
+     0.45
+    ],
+    "fov": 36
+   },
+   "demo": [
+    [
+     "Trim nose down",
+     {
+      "trim": -1
+     }
+    ],
+    [
+     "Trim nose up",
+     {
+      "trim": 1
+     }
+    ],
+    [
+     "Back to takeoff",
+     {
+      "trim": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The small hinged tab on the back edge of the right elevator.",
+   "does": "Holds the elevator where you want it, so you do not have to keep pressure on the control wheel. The tab moves the opposite way to the elevator: for nose-down trim it rises and pushes the elevator down.",
+   "know": "Set the trim for takeoff before every flight (it is on the cabin checklist), and check the tab is secure on the walkaround.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK6",
+     "where": "pp. 6-10 to 6-11"
+    },
+    {
+     "key": "POH",
+     "where": "pp. 4-7, cabin and empennage checks"
+    }
+   ],
+   "acs": "PA.I.G.K1b"
+  },
+  {
+   "id": "flap",
+   "cat": "controls",
+   "name": "Wing flap",
+   "nodes": [
+    "Flap_L"
+   ],
+   "alias": [
+    "Flap_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     5.8,
+     3.2,
+     -4.1
+    ],
+    "at": [
+     3.2,
+     2.05,
+     -1.9
+    ],
+    "fov": 50
+   },
+   "demo": [
+    [
+     "10°",
+     {
+      "flaps": 10
+     }
+    ],
+    [
+     "20°",
+     {
+      "flaps": 20
+     }
+    ],
+    [
+     "30° (full)",
+     {
+      "flaps": 30
+     }
+    ],
+    [
+     "Up",
+     {
+      "flaps": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The wide hinged panel along the back edge of each wing, between the fuselage and the aileron.",
+   "does": "Adds lift and drag, so the airplane can fly slower and come down more steeply for landing. The 172S flaps are moved by an electric motor, set with a lever in steps of 10, 20 and 30 degrees.",
+   "know": "Up to 10° is approved for takeoff; more is not. Do not extend 10° above 110 knots, or more than 10° above 85 knots (the top of the white arc). On the walkaround, check each flap is secure and undamaged.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK6",
+     "where": "p. 6-8"
+    },
+    {
+     "key": "POH",
+     "where": "pp. 2-4, 2-11, 7-13"
+    }
+   ],
+   "acs": "PA.I.G.K1b"
+  },
+  {
+   "id": "yoke",
+   "cat": "controls",
+   "name": "Control wheel",
+   "nodes": [
+    "Control_Wheel_L"
+   ],
+   "alias": [
+    "Control_Wheel_R",
+    "Control_Column_L",
+    "Control_Column_R"
+   ],
+   "view": {
+    "kind": "seat",
+    "at": [
+     2,
+     1.32,
+     -0.29
+    ],
+    "fov": 55,
+    "lean": [
+     0.1,
+     -0.05,
+     0
+    ]
+   },
+   "demo": [
+    [
+     "Turn left",
+     {
+      "yoke_roll": -1,
+      "yoke_pitch": 0
+     }
+    ],
+    [
+     "Turn right",
+     {
+      "yoke_roll": 1,
+      "yoke_pitch": 0
+     }
+    ],
+    [
+     "Pull back",
+     {
+      "yoke_pitch": 1,
+      "yoke_roll": 0
+     }
+    ],
+    [
+     "Push forward",
+     {
+      "yoke_pitch": -1,
+      "yoke_roll": 0
+     }
+    ],
+    [
+     "Center",
+     {
+      "yoke_pitch": 0,
+      "yoke_roll": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The wheel in front of each front seat, often called the yoke. The two are linked, so either pilot can fly.",
+   "does": "Turn it to bank with the ailerons; push and pull it to pitch with the elevator. Cables and linkages connect it to the surfaces.",
+   "know": "Remove the control wheel lock before flight; it is on the cabin checklist. Before takeoff, check that every control moves freely, fully, and the right way.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-6"
+    },
+    {
+     "key": "PHAK6",
+     "where": "pp. 6-3, 6-5"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-21"
+    }
+   ],
+   "acs": "PA.I.G.K1a"
+  },
+  {
+   "id": "pedals",
+   "cat": "controls",
+   "name": "Rudder pedals and toe brakes",
+   "nodes": [
+    "Rudder_Pedal_Pilot_Left",
+    "Rudder_Pedal_Pilot_Right"
+   ],
+   "alias": [
+    "Rudder_Pedal_Copilot_Left",
+    "Rudder_Pedal_Copilot_Right"
+   ],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.79,
+     0.93,
+     -0.3
+    ],
+    "fov": 50,
+    "lean": [
+     -0.2,
+     -0.45,
+     -0.18
+    ]
+   },
+   "demo": [
+    [
+     "Push the left pedal",
+     {
+      "rudder": -1
+     }
+    ],
+    [
+     "Push the right pedal",
+     {
+      "rudder": 1
+     }
+    ],
+    [
+     "Center",
+     {
+      "rudder": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The two pedals on the floor in front of each front seat.",
+   "does": "Push a pedal to move the rudder and, on the ground, to steer the nosewheel. Press the top of a pedal to brake the main wheel on that side.",
+   "know": "You steer on the ground with your feet, not the control wheel: the pedals turn the nosewheel about 10° each way, and up to 30° with braking on one side.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 7-12, 7-29"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-35"
+    },
+    {
+     "key": "PHAK6",
+     "where": "p. 6-8"
+    }
+   ],
+   "acs": "PA.I.G.K1a"
+  },
+  {
+   "id": "trimwheel",
+   "cat": "controls",
+   "name": "Elevator trim wheel",
+   "nodes": [
+    "Elevator_Trim_Wheel"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     2.03,
+     0.96,
+     0
+    ],
+    "fov": 34,
+    "lean": [
+     -0.12,
+     -0.18,
+     0.12
+    ]
+   },
+   "demo": [
+    [
+     "Roll it forward",
+     {
+      "trim": -1
+     }
+    ],
+    [
+     "Roll it back",
+     {
+      "trim": 1
+     }
+    ],
+    [
+     "Takeoff setting",
+     {
+      "trim": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The upright wheel low on the center console, below the engine controls, with a small pointer beside it showing the setting.",
+   "does": "Moves the trim tab on the elevator. Roll it forward for nose-down trim and back for nose-up.",
+   "know": "Set it for takeoff before every flight, as the cabin checklist says, and check the pointer.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-6, 7-10"
+    }
+   ],
+   "acs": "PA.I.G.K1b"
+  },
+  {
+   "id": "flaplever",
+   "cat": "controls",
+   "name": "Flap lever",
+   "nodes": [
+    "Flap_Selector_Lever"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.95,
+     1.17,
+     0.16
+    ],
+    "fov": 30,
+    "lean": [
+     -0.18,
+     -0.08,
+     0.14
+    ]
+   },
+   "demo": [
+    [
+     "10°",
+     {
+      "flaps": 10
+     }
+    ],
+    [
+     "20°",
+     {
+      "flaps": 20
+     }
+    ],
+    [
+     "30°",
+     {
+      "flaps": 30
+     }
+    ],
+    [
+     "Up",
+     {
+      "flaps": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The small lever to the right of the engine controls, in a slot with stops at 0, 10, 20 and 30 degrees and a pointer that shows where the flaps are.",
+   "does": "Selects the flap setting; the flap motor then moves the flaps to match, and the pointer follows them.",
+   "know": "Check the pointer after selecting. No more than 10° for takeoff, and stay below the flap speed limits: 110 knots for 10°, 85 knots beyond.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 2-4, 2-11, 7-13"
+    }
+   ],
+   "acs": "PA.I.G.K1b"
+  },
+  {
+   "id": "mainleg",
+   "cat": "gear",
+   "name": "Main landing gear leg",
+   "nodes": [
+    "Main_Gear_Leg_L"
+   ],
+   "alias": [
+    "Main_Gear_Leg_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.6,
+     0.85,
+     -3
+    ],
+    "at": [
+     2.97,
+     0.5,
+     -0.9
+    ],
+    "fov": 48
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The springy steel leg that sweeps down and out from the bottom of the fuselage to each main wheel. The left one carries the step you use to climb in.",
+   "does": "Carries most of the airplane's weight on the ground. The 172 main gear legs are tubular spring steel: they flex to absorb a landing.",
+   "know": "Check each leg for cracks or bends, and the brake line that runs down it for leaks or chafing.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-14"
+    },
+    {
+     "key": "PHAK3",
+     "where": "p. 3-7"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-10 to 2-11"
+    }
+   ],
+   "acs": "PA.I.G.K1d"
+  },
+  {
+   "id": "mainwheel",
+   "cat": "gear",
+   "name": "Main wheel and tire",
+   "nodes": [
+    "Main_Tire_L",
+    "Main_Wheel_L"
+   ],
+   "alias": [
+    "Main_Tire_R",
+    "Main_Wheel_R",
+    "Wheel_Fairing_L",
+    "Wheel_Fairing_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.7,
+     0.6,
+     -2.5
+    ],
+    "at": [
+     3,
+     0.27,
+     -1.26
+    ],
+    "fov": 44
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The wheel at the bottom of each main gear leg, partly covered by a streamlined fairing (a wheel pant).",
+   "does": "Carries the airplane on the ground; the main wheels hold the brakes.",
+   "know": "Check inflation (the 172S POH gives 38 psi for the main tires) and look for cuts, bulges, worn spots and exposed cord.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-8, 8-21"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-11"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "brakes",
+   "cat": "gear",
+   "name": "Wheel brake",
+   "nodes": [
+    "Brake_Disc_L",
+    "Brake_Caliper_L"
+   ],
+   "alias": [
+    "Brake_Disc_R",
+    "Brake_Caliper_R",
+    "Brake_Line_Leg_L",
+    "Brake_Line_Leg_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     3.3,
+     0.42,
+     -0.25
+    ],
+    "at": [
+     3,
+     0.24,
+     -1.18
+    ],
+    "fov": 36
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A steel disc on the inside of each main wheel, gripped by a caliper and fed by a hydraulic line down the gear leg. (The wheel fairing is hidden here so you can see it.)",
+   "does": "Slows and stops the airplane. The 172S has a single-disc, hydraulic brake on each main wheel, each worked by the top of its rudder pedal, so left and right brake separately.",
+   "know": "On the walkaround, look for fluid leaks at the caliper and along the brake line, and check the pads for wear.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-29"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-11"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-35"
+    }
+   ],
+   "acs": "PA.I.G.K1d"
+  },
+  {
+   "id": "nosewheel",
+   "cat": "gear",
+   "name": "Nosewheel",
+   "nodes": [
+    "Nose_Tire",
+    "Nose_Wheel"
+   ],
+   "alias": [
+    "Nose_Wheel_Fairing",
+    "Nose_Gear_Fork"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     -0.2,
+     0.42,
+     -1.55
+    ],
+    "at": [
+     1.37,
+     0.3,
+     0
+    ],
+    "fov": 42
+   },
+   "demo": [
+    [
+     "Steer left (left pedal)",
+     {
+      "rudder": -1
+     }
+    ],
+    [
+     "Steer right (right pedal)",
+     {
+      "rudder": 1
+     }
+    ],
+    [
+     "Straight",
+     {
+      "rudder": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The single wheel under the engine, on its own strut, with a fairing over it.",
+   "does": "Holds up the front of the airplane and steers it on the ground, linked to the rudder pedals.",
+   "know": "Check its tire for inflation (45 psi in the POH) and condition. Steering through the pedals turns it about 10° each way, up to 30° with differential braking.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 7-12, 8-21"
+    },
+    {
+     "key": "PHAK3",
+     "where": "p. 3-7"
+    }
+   ],
+   "acs": "PA.I.G.K1d"
+  },
+  {
+   "id": "nosestrut",
+   "cat": "gear",
+   "name": "Nose gear shock strut",
+   "nodes": [
+    "Nose_Gear_Strut_Barrel",
+    "Nose_Gear_Torque_Links"
+   ],
+   "alias": [
+    "Nose_Gear_Steering"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     0.15,
+     0.85,
+     -1.25
+    ],
+    "at": [
+     1.22,
+     0.62,
+     0
+    ],
+    "fov": 40
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The polished cylinder above the nosewheel, with a pair of folding links (torque links) at its front.",
+   "does": "An air and oil shock absorber (an oleo strut): it cushions the nose on landing and over bumps.",
+   "know": "Check it is inflated to its proper extension, not sagging, and not leaking hydraulic fluid.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-9, 7-14, 8-21"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-10 to 2-11"
+    }
+   ],
+   "acs": "PA.I.G.K1d"
+  },
+  {
+   "id": "parkbrake",
+   "cat": "gear",
+   "name": "Parking brake",
+   "nodes": [
+    "Parking_Brake_Handle"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.96,
+     0.99,
+     -0.3
+    ],
+    "fov": 34,
+    "lean": [
+     -0.12,
+     -0.2,
+     0
+    ]
+   },
+   "demo": [
+    [
+     "Set it",
+     {
+      "parking_brake": 1
+     }
+    ],
+    [
+     "Release it",
+     {
+      "parking_brake": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The handle under the left side of the instrument panel.",
+   "does": "Holds the brakes on while the airplane is parked. You set it by pulling the handle back and turning it 90° down.",
+   "know": "The cabin checklist has it set before the walkaround; release it before you taxi.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-29"
+    }
+   ],
+   "acs": "PA.I.G.K1d"
+  },
+  {
+   "id": "prop",
+   "cat": "engine",
+   "name": "Propeller and spinner",
+   "nodes": [
+    "Propeller",
+    "Spinner"
+   ],
+   "alias": [
+    "Propeller_Assembly"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     -2.6,
+     1.7,
+     -1.7
+    ],
+    "at": [
+     0.15,
+     1.24,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The two-bladed propeller at the nose, with the rounded spinner over its hub.",
+   "does": "Turns engine power into thrust. The 172S propeller has fixed pitch (a McCauley, 76 inches across), so the tachometer is the power gauge.",
+   "know": "Check the blades for nicks and the spinner for security: a nick can start a crack. Always treat the propeller as live. If a magneto is not grounded, the engine can fire when the propeller is moved, even with the switches off.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 1-4, 4-9"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-5, 7-16"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-12 to 2-13"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "cowl",
+   "cat": "engine",
+   "name": "Cowling and cooling inlets",
+   "nodes": [
+    "Cowl_Upper",
+    "Cowl_Lower"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     -2,
+     1.4,
+     -2.6
+    ],
+    "at": [
+     0.8,
+     1.2,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The removable cover round the engine, in upper and lower halves, with a cooling air inlet on each side of the propeller.",
+   "does": "Streamlines the nose and guides cooling air into the engine compartment and over the cylinders.",
+   "know": "The cooling inlets must be clear: birds build nests in them. Check that the cowling fasteners are all secure and look for oil or exhaust stains.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK3",
+     "where": "pp. 3-7 to 3-8"
+    },
+    {
+     "key": "POH",
+     "where": "p. 4-9"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-11 to 2-12"
+    }
+   ],
+   "acs": "PA.II.A.K3"
+  },
+  {
+   "id": "engine",
+   "cat": "engine",
+   "name": "Engine",
+   "nodes": [
+    "Cylinder_1",
+    "Cylinder_2",
+    "Cylinder_3",
+    "Cylinder_4",
+    "Crankcase"
+   ],
+   "alias": [
+    "Rocker_Cover_1_Top",
+    "Engine_Assembly",
+    "Engine_Baffles",
+    "Oil_Sump"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     -0.3,
+     2.35,
+     -1.55
+    ],
+    "at": [
+     0.65,
+     1.2,
+     0
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": {
+    "cowl_lift": 1
+   },
+   "recognize": "With the upper cowling off: four finned cylinders lying flat, two on each side of the crankcase (a horizontally opposed engine).",
+   "does": "The Lycoming IO-360-L2A makes 180 horsepower at 2,700 rpm. It turns the propeller and also drives the alternator and the vacuum pump.",
+   "know": "It is fuel-injected and air-cooled: baffles steer the cooling air over the cylinder fins. On preflight, look through the openings for leaks and anything loose; maximum rpm is 2,700.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 1-4, 2-5"
+    },
+    {
+     "key": "PHAK3",
+     "where": "p. 3-7"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-11, 7-17"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "oil",
+   "cat": "engine",
+   "name": "Oil dipstick and filler cap",
+   "nodes": [
+    "Oil_Dipstick",
+    "Oil_Filler_Dipstick"
+   ],
+   "alias": [
+    "Oil_Door"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     0.55,
+     2.2,
+     1
+    ],
+    "at": [
+     1.1,
+     1.48,
+     0.2
+    ],
+    "fov": 40
+   },
+   "demo": [
+    [
+     "Pull the dipstick",
+     {
+      "dipstick": 1
+     }
+    ],
+    [
+     "Put it back",
+     {
+      "dipstick": 0
+     }
+    ]
+   ],
+   "setup": {
+    "oil_door": 1
+   },
+   "recognize": "Under the small access door on top of the cowling: the oil filler cap, with the dipstick fixed to it.",
+   "does": "Lets you check the engine oil level and add oil without taking the cowling off.",
+   "know": "The 172S sump holds 8 quarts. Do not operate with less than 5; fill to 8 for a long flight. Make sure the cap is secure when you finish.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 1-6, 4-9"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-17"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-10"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "airfilter",
+   "cat": "engine",
+   "name": "Air intake and filter",
+   "nodes": [
+    "Induction_Air_Filter"
+   ],
+   "alias": [
+    "Induction_Airbox",
+    "Alternate_Air_Door"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     -1.3,
+     0.85,
+     -0.75
+    ],
+    "at": [
+     0.3,
+     1,
+     0
+    ],
+    "fov": 40
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The opening low on the front of the cowling, below the propeller, with the engine air filter behind it.",
+   "does": "Feeds filtered air to the engine. If the filter blocks, a spring-loaded alternate air door opens so the engine keeps running, with about 10% less power at full throttle.",
+   "know": "Check the filter for dust, insects or anything else restricting it.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-9, 7-22"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-11"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "exhaust",
+   "cat": "engine",
+   "name": "Exhaust",
+   "nodes": [
+    "Muffler",
+    "Muffler_Heat_Shroud",
+    "Exhaust_Tailpipe"
+   ],
+   "alias": [
+    "Exhaust_Riser_1",
+    "Exhaust_Riser_2",
+    "Exhaust_Riser_3",
+    "Exhaust_Riser_4"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.05,
+     0.32,
+     1.35
+    ],
+    "at": [
+     1.18,
+     0.9,
+     0.08
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "Under the engine, inside the lower cowling (hidden here so you can see it): the muffler across the bottom of the engine, with a shroud round it, and the tailpipe that carries the exhaust out of the bottom of the cowling.",
+   "does": "Carries the exhaust out. Inside the cowling, a shroud round the muffler heats air for the cabin heater.",
+   "know": "Exhaust contains carbon monoxide, which you cannot see or smell. A crack can let it into the cabin through the heater, so look for cracks, soot streaks and loose fittings.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK7",
+     "where": "p. 7-18"
+    },
+    {
+     "key": "POH",
+     "where": "p. 7-23"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-11 to 2-12"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "master",
+   "cat": "electrical",
+   "name": "Master switch",
+   "nodes": [
+    "Master_Switch_BAT",
+    "Master_Switch_ALT"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.94,
+     1.1,
+     -0.46
+    ],
+    "fov": 28,
+    "lean": [
+     -0.15,
+     -0.12,
+     -0.08
+    ]
+   },
+   "demo": [
+    [
+     "Switch it on",
+     {
+      "master": 1
+     }
+    ],
+    [
+     "Switch it off",
+     {
+      "master": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The red split rocker at the lower left of the panel, its two halves marked BAT and ALT.",
+   "does": "Turns on the airplane's electrical system: BAT connects the battery and ALT the alternator. It does not control the ignition.",
+   "know": "Because the magnetos make their own spark, the engine keeps running with the master off, and the propeller can still be live.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-33"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-15 to 7-16, 7-31"
+    }
+   ],
+   "acs": "PA.I.G.K1f"
+  },
+  {
+   "id": "alternator",
+   "cat": "electrical",
+   "name": "Alternator",
+   "nodes": [
+    "Alternator"
+   ],
+   "alias": [
+    "Alternator_Belt"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     0.15,
+     0.8,
+     0.8
+    ],
+    "at": [
+     0.34,
+     1.08,
+     0.16
+    ],
+    "fov": 40
+   },
+   "demo": null,
+   "setup": {
+    "cowl_lift": 1
+   },
+   "recognize": "Low at the front of the engine, inside the cowling (both halves are off here so you can see it): a round unit with a pulley, turned by a belt from the propeller end of the engine.",
+   "does": "Makes the airplane's electricity while the engine runs: a 28-volt system with a 60-amp alternator, which also recharges the 24-volt battery.",
+   "know": "If it fails, the battery alone runs everything until it is flat. The ammeter shows a discharge, and the VOLTS warning light comes on below 24.5 volts.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 7-29, 7-34 to 7-35"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-31 to 7-32"
+    }
+   ],
+   "acs": "PA.I.G.K1f"
+  },
+  {
+   "id": "throttle",
+   "cat": "cockpit",
+   "name": "Throttle",
+   "nodes": [
+    "Throttle"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.97,
+     1.11,
+     -0.02
+    ],
+    "fov": 28,
+    "lean": [
+     -0.18,
+     -0.1,
+     0.1
+    ]
+   },
+   "demo": [
+    [
+     "Push it in",
+     {
+      "throttle": 1
+     }
+    ],
+    [
+     "Pull it out (idle)",
+     {
+      "throttle": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The black knob in the middle of the lower panel, beside the red mixture knob.",
+   "does": "Controls engine power: push it in for more, pull it out for less. With the fixed-pitch propeller, the tachometer shows the result.",
+   "know": "Move it smoothly. A friction lock holds it where you set it.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-19"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-5, 7-8"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "mixture",
+   "cat": "cockpit",
+   "name": "Mixture",
+   "nodes": [
+    "Mixture"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.97,
+     1.11,
+     0.07
+    ],
+    "fov": 28,
+    "lean": [
+     -0.18,
+     -0.1,
+     0.14
+    ]
+   },
+   "demo": [
+    [
+     "Full rich (in)",
+     {
+      "mixture": 1
+     }
+    ],
+    [
+     "Idle cut-off (out)",
+     {
+      "mixture": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The red knob beside the throttle, with a lock button in its center.",
+   "does": "Sets how much fuel goes with the air. Full in is full rich; pulled all the way out is idle cut-off, which stops the engine.",
+   "know": "Lean it as you climb into thinner air (the 172S POH has you lean above 3,000 feet for takeoff and climb), and enrich it again for descent. The normal way to stop the engine is idle cut-off.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-15, 7-19"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-9, 7-16"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "ignition",
+   "cat": "cockpit",
+   "name": "Ignition switch",
+   "nodes": [
+    "Ignition_Switch",
+    "Ignition_Key"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.94,
+     1.21,
+     -0.47
+    ],
+    "fov": 26,
+    "lean": [
+     -0.15,
+     -0.08,
+     -0.1
+    ]
+   },
+   "demo": [
+    [
+     "OFF",
+     {
+      "ignition": 0
+     }
+    ],
+    [
+     "R",
+     {
+      "ignition": 1
+     }
+    ],
+    [
+     "L",
+     {
+      "ignition": 2
+     }
+    ],
+    [
+     "BOTH",
+     {
+      "ignition": 3
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The key switch at the lower left of the panel, marked OFF, R, L, BOTH and START.",
+   "does": "Selects the magnetos: R or L runs the engine on one, BOTH on two. START, which springs back, works the starter.",
+   "know": "Fly on BOTH. Two magnetos fire two spark plugs in every cylinder, so if one fails the engine keeps running. Before takeoff you check each one: a small rpm drop is normal, and no drop at all is not.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-22"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-15 to 7-16"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "selector",
+   "cat": "cockpit",
+   "name": "Fuel selector",
+   "nodes": [
+    "Fuel_Selector_Handle"
+   ],
+   "alias": [
+    "Fuel_Selector_Valve",
+    "Fuel_Selector_Valve_Body"
+   ],
+   "view": {
+    "kind": "seat",
+    "at": [
+     2.16,
+     0.84,
+     0
+    ],
+    "fov": 40,
+    "lean": [
+     -0.02,
+     -0.12,
+     0.17
+    ]
+   },
+   "demo": [
+    [
+     "BOTH",
+     {
+      "fuel_selector": 0
+     }
+    ],
+    [
+     "LEFT",
+     {
+      "fuel_selector": 1
+     }
+    ],
+    [
+     "RIGHT",
+     {
+      "fuel_selector": 2
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The red handle on a round placard on the floor between the front seats.",
+   "does": "Chooses which wing tank feeds the engine: LEFT, RIGHT or BOTH.",
+   "know": "Use BOTH for takeoff, climb and landing. For refueling and when parked, the POH sets LEFT or RIGHT so fuel does not cross-feed from one tank to the other.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-17, 7-23, 7-26, 8-16"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-26"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "shutoff",
+   "cat": "cockpit",
+   "name": "Fuel shutoff valve",
+   "nodes": [
+    "Fuel_Shutoff_Valve_Knob"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     2.09,
+     0.85,
+     0
+    ],
+    "fov": 30,
+    "lean": [
+     -0.06,
+     -0.14,
+     0.16
+    ]
+   },
+   "demo": [
+    [
+     "Pull it (fuel off)",
+     {
+      "fuel_shutoff": 1
+     }
+    ],
+    [
+     "Push it in (fuel on)",
+     {
+      "fuel_shutoff": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The small red knob at the foot of the center console, just ahead of the fuel selector handle.",
+   "does": "Cuts off all fuel to the engine when pulled out. Pushed full in, the fuel is on.",
+   "know": "The cabin check has it pushed full in (ON). It is separate from the fuel selector, which only chooses the tank.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-23"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "asi",
+   "cat": "instruments",
+   "name": "Airspeed indicator",
+   "nodes": [
+    "Airspeed_Indicator"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.41,
+     -0.4
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.08,
+     -0.06
+    ]
+   },
+   "demo": [
+    [
+     "Show 60 knots",
+     {
+      "airspeed": 60
+     }
+    ],
+    [
+     "Show 100 knots",
+     {
+      "airspeed": 100
+     }
+    ],
+    [
+     "Parked",
+     {
+      "airspeed": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Top left of the six main flight instruments: a needle against colored arcs, in knots.",
+   "does": "Shows indicated airspeed, worked out from the difference between ram air pressure from the pitot tube and still air pressure from the static port.",
+   "know": "The 172S markings: white arc 40 to 85 knots (flap range), green 48 to 129 (normal), yellow 129 to 163 (smooth air only), red line 163 (never exceed). It is required for every flight.",
+   "rule": {
+    "text": "An airspeed indicator is on the list of instruments required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(1)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 2-4 to 2-5"
+    },
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-1 to 8-2, 8-9"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "ai",
+   "cat": "instruments",
+   "name": "Attitude indicator",
+   "nodes": [
+    "Attitude_Indicator"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.87,
+     1.4,
+     -0.3
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.08,
+     -0.02
+    ]
+   },
+   "demo": [
+    [
+     "Show a climbing turn",
+     {
+      "pitch": 6,
+      "bank": 20
+     }
+    ],
+    [
+     "Level",
+     {
+      "pitch": 0,
+      "bank": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Top center of the six: a small airplane symbol against blue sky and brown ground.",
+   "does": "Shows the airplane's pitch and bank directly, as a picture of the horizon. In the 172S it is driven by the vacuum system.",
+   "know": "If the vacuum system fails, it can no longer be trusted. Watch the suction gauge (4.5 to 5.5 inches of mercury is normal) and cross-check the other instruments.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 7-43, 7-45"
+    },
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-16, 8-18 to 8-19"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "alt",
+   "cat": "instruments",
+   "name": "Altimeter",
+   "nodes": [
+    "Altimeter"
+   ],
+   "alias": [
+    "Altimeter_Setting_Knob"
+   ],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.87,
+     1.4,
+     -0.21
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.08,
+     0.02
+    ]
+   },
+   "demo": [
+    [
+     "Show 3,500 feet",
+     {
+      "altitude": 3500
+     }
+    ],
+    [
+     "Back on the ground",
+     {
+      "altitude": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Top right of the six: three hands, for hundreds, thousands and ten-thousands of feet, and a small window with a setting knob.",
+   "does": "Shows altitude above sea level from static air pressure, once the local altimeter setting has been dialed into the window.",
+   "know": "Set it to the current setting and check it reads close to the field elevation before flight. Fly from high pressure to low without resetting and it reads higher than you really are: \"from high to low, look out below.\"",
+   "rule": {
+    "text": "An altimeter is required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(2)"
+   },
+   "src": [
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-3 to 8-5"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "tc",
+   "cat": "instruments",
+   "name": "Turn coordinator",
+   "nodes": [
+    "Turn_Coordinator"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.31,
+     -0.4
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.1,
+     -0.06
+    ]
+   },
+   "demo": [
+    [
+     "Turn right at standard rate",
+     {
+      "turn_rate": 1,
+      "slip": 0
+     }
+    ],
+    [
+     "Ball to the right",
+     {
+      "turn_rate": 1,
+      "slip": 0.6
+     }
+    ],
+    [
+     "Level",
+     {
+      "turn_rate": 0,
+      "slip": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Bottom left of the six: a small airplane symbol that tilts, with a ball in a curved glass tube below it.",
+   "does": "The airplane symbol shows the rate of turn (on the mark is a standard-rate turn, 3° per second); the ball shows whether the turn is coordinated. It is usually electric.",
+   "know": "If the ball is off center you are slipping or skidding. \"Step on the ball\": press the rudder on the side the ball has moved to.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-16 to 8-18"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "hi",
+   "cat": "instruments",
+   "name": "Heading indicator",
+   "nodes": [
+    "Heading_Indicator"
+   ],
+   "alias": [
+    "Heading_Indicator_Knob"
+   ],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.87,
+     1.3,
+     -0.3
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.1,
+     -0.02
+    ]
+   },
+   "demo": [
+    [
+     "Show heading 120",
+     {
+      "heading": 120
+     }
+    ],
+    [
+     "Show heading 300",
+     {
+      "heading": 300
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Bottom center of the six: a compass card with a small airplane in the middle and a knob to set it.",
+   "does": "A gyro-steadied compass card that stays readable in turns, unlike the magnetic compass. In the 172S it is driven by the vacuum system.",
+   "know": "Friction makes it drift (precession), so realign it with the magnetic compass about every 15 minutes.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-20 to 8-22"
+    },
+    {
+     "key": "POH",
+     "where": "p. 7-43"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "vsi",
+   "cat": "instruments",
+   "name": "Vertical speed indicator",
+   "nodes": [
+    "Vertical_Speed_Indicator"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.31,
+     -0.21
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.1,
+     0.02
+    ]
+   },
+   "demo": [
+    [
+     "Climb at 500 ft/min",
+     {
+      "vspeed": 500
+     }
+    ],
+    [
+     "Descend at 700 ft/min",
+     {
+      "vspeed": -700
+     }
+    ],
+    [
+     "Level",
+     {
+      "vspeed": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "Bottom right of the six: one needle, zero on the left, with climb above and descent below, in hundreds of feet per minute.",
+   "does": "Shows the rate of climb or descent. It shows the trend at once and settles on the rate after a short lag.",
+   "know": "It works from static pressure only. If the static port is blocked, it shows a steady zero.",
+   "rule": null,
+   "src": [
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-7 to 8-8, 8-11"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "compass",
+   "cat": "instruments",
+   "name": "Magnetic compass",
+   "nodes": [
+    "Magnetic_Compass"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     2.03,
+     1.85,
+     0
+    ],
+    "fov": 26,
+    "lean": [
+     -0.12,
+     0.02,
+     0.1
+    ]
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The small compass at the top of the windshield, in the middle, with a deviation card nearby.",
+   "does": "Shows magnetic heading, using a magnet floating in fluid, with no electrical or vacuum power.",
+   "know": "It is accurate only in steady, straight flight. It swings in turns and shows false turns when you speed up or slow down. Its deviation card gives the correction for each heading.",
+   "rule": {
+    "text": "A magnetic direction indicator is required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(3)"
+   },
+   "src": [
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-23 to 8-27"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "tach",
+   "cat": "instruments",
+   "name": "Tachometer",
+   "nodes": [
+    "Tachometer"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.2,
+     -0.2
+    ],
+    "fov": 22,
+    "lean": [
+     -0.14,
+     -0.12,
+     0.02
+    ]
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The round gauge below the six flight instruments, reading engine rpm in hundreds, with a green arc and a red line.",
+   "does": "Shows engine speed in revolutions per minute. With a fixed-pitch propeller, it is the gauge you set power with.",
+   "know": "Red line 2,700 rpm. The green arc runs from 2,100 to 2,500 rpm at sea level, extending to 2,600 at 5,000 feet and 2,700 at 10,000 feet.",
+   "rule": {
+    "text": "A tachometer for each engine is required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(4)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 2-6"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-5"
+    }
+   ],
+   "acs": "PA.I.G.K1c"
+  },
+  {
+   "id": "oilgauge",
+   "cat": "instruments",
+   "name": "Oil temperature and pressure gauge",
+   "nodes": [
+    "Oil_Temp_Pressure_Gauge"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.38,
+     -0.49
+    ],
+    "fov": 20,
+    "lean": [
+     -0.16,
+     -0.08,
+     -0.1
+    ]
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A small dual gauge in the column on the left side of the panel: oil temperature on one side, oil pressure on the other.",
+   "does": "Shows the engine oil temperature and pressure.",
+   "know": "Pressure should rise into the green soon after start: 50 to 90 psi is normal, 20 is the minimum red line. Temperature green is 100 to 245°F. Oil temperature responds slowly; high readings can mean low oil or a blocked cooler.",
+   "rule": {
+    "text": "An oil pressure gauge, and an oil temperature gauge for an air-cooled engine, are required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(5), (b)(7)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 2-6"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-16 to 7-17"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "fuelgauge",
+   "cat": "instruments",
+   "name": "Fuel quantity gauges",
+   "nodes": [
+    "Fuel_Quantity_Gauge"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.44,
+     -0.49
+    ],
+    "fov": 20,
+    "lean": [
+     -0.16,
+     -0.06,
+     -0.1
+    ]
+   },
+   "demo": [
+    [
+     "Left 10 gal, right 20 gal",
+     {
+      "fuel_L": 10,
+      "fuel_R": 20
+     }
+    ],
+    [
+     "Both full",
+     {
+      "fuel_L": 26.5,
+      "fuel_R": 26.5
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "A small dual gauge in the left column of the panel, one needle for the left tank and one for the right.",
+   "does": "Shows the fuel in each wing tank.",
+   "know": "The red line at E is the unusable fuel, 1.5 gallons per tank. Always confirm by looking into the tanks on preflight; a low-fuel warning light covers each tank.",
+   "rule": {
+    "text": "A fuel quantity gauge for each tank is required for day VFR flight.",
+    "key": "R205",
+    "where": "(b)(9)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 2-6, 4-7 to 4-8"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "vacamm",
+   "cat": "instruments",
+   "name": "Suction gauge and ammeter",
+   "nodes": [
+    "Vacuum_Ammeter_Gauge"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.86,
+     1.27,
+     -0.49
+    ],
+    "fov": 20,
+    "lean": [
+     -0.16,
+     -0.1,
+     -0.1
+    ]
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A small dual gauge at the bottom of the left column: suction in inches of mercury on one side, the ammeter on the other.",
+   "does": "Suction shows that the vacuum system is driving the attitude and heading indicators (4.5 to 5.5 inches is normal). The ammeter shows the battery charging (plus) or discharging (minus).",
+   "know": "Low suction warns that the attitude and heading indicators may become unreliable. A discharge in flight can mean the alternator has failed.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 2-6, 7-34, 7-45"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-32"
+    },
+    {
+     "key": "PHAK8",
+     "where": "p. 8-16"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "annunciator",
+   "cat": "instruments",
+   "name": "Annunciator panel",
+   "nodes": [
+    "Annunciator_Panel"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "seat",
+    "at": [
+     1.93,
+     1.49,
+     -0.3
+    ],
+    "fov": 20,
+    "lean": [
+     -0.16,
+     -0.04,
+     -0.02
+    ]
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The strip of warning lights across the top of the panel, above the flight instruments.",
+   "does": "Warning lights for problems you need to know about at once, such as low fuel in either tank and low voltage (VOLTS comes on below 24.5 volts).",
+   "know": "Test it before flight: hold the switch in TST and every light should come on; let go and only the ones for real conditions should stay lit.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-35"
+    }
+   ],
+   "acs": "PA.I.G.K2"
+  },
+  {
+   "id": "fuelcap",
+   "cat": "fuel",
+   "name": "Fuel filler cap",
+   "nodes": [
+    "Fuel_Cap_L"
+   ],
+   "alias": [
+    "Fuel_Cap_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     3.2,
+     2.85,
+     -1.8
+    ],
+    "at": [
+     2.52,
+     2.18,
+     -1
+    ],
+    "fov": 36
+   },
+   "demo": [
+    [
+     "Remove the cap",
+     {
+      "fuel_cap_L": 1
+     }
+    ],
+    [
+     "Put it back",
+     {
+      "fuel_cap_L": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "On top of each wing, near the fuselage: the cap over the tank's filler opening. You reach it from the steps on the fuselage.",
+   "does": "Seals the tank. With it off, you can see the fuel level and refuel.",
+   "know": "Look in to check the fuel level, then make sure the cap is tight and its vent is clear. The 172S takes 100LL avgas, dyed blue, or grade 100, dyed green.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 1-4, 4-8"
+    },
+    {
+     "key": "AFH2",
+     "where": "pp. 2-7, 2-9"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-27"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "sumps",
+   "cat": "fuel",
+   "name": "Fuel tank sump drains",
+   "nodes": [
+    "Fuel_Quick_Drain_L_1",
+    "Fuel_Quick_Drain_L_2",
+    "Fuel_Quick_Drain_L_3"
+   ],
+   "alias": [
+    "Fuel_Quick_Drain_R_1",
+    "Fuel_Quick_Drain_R_2",
+    "Fuel_Quick_Drain_R_3"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.2,
+     1.05,
+     -3.3
+    ],
+    "at": [
+     2.65,
+     1.98,
+     -1.5
+    ],
+    "fov": 46
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "Small drain valves along the underside of each wing, on the inboard half nearest the fuselage.",
+   "does": "Let you drain fuel from the lowest points of the tank to check it for contamination.",
+   "know": "Before every flight, drain at least a cupful from each into a clear cup. Water sinks and shows as beads or a layer at the bottom; also look for sediment and the right color. Keep draining until the sample is clean.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-8, 4-10, 8-20"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-10"
+    },
+    {
+     "key": "PHAK7",
+     "where": "pp. 7-27 to 7-29"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "strainer",
+   "cat": "fuel",
+   "name": "Fuel strainer",
+   "nodes": [
+    "Fuel_Strainer"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     0.95,
+     0.4,
+     -1
+    ],
+    "at": [
+     1.5,
+     0.9,
+     -0.12
+    ],
+    "fov": 40
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "Low on the engine side of the firewall, inside the lower cowling (hidden here so you can see it). Its quick drain valve is reached from under the fuselage, just behind the engine.",
+   "does": "The strainer is the lowest point in the fuel system, where water and dirt collect. This drain lets you take them out.",
+   "know": "Drain at least a cupful here before each flight, as well as at the wing sumps, and check it the same way.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-9, 8-20"
+    },
+    {
+     "key": "PHAK7",
+     "where": "p. 7-27"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "vent",
+   "cat": "fuel",
+   "name": "Fuel tank vent",
+   "nodes": [
+    "Fuel_Vent"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     2.1,
+     1.55,
+     -3.1
+    ],
+    "at": [
+     2.62,
+     1.98,
+     -2.45
+    ],
+    "fov": 30
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A small tube pointing forward under the left wing, near where the strut meets it.",
+   "does": "Lets air into the tanks as fuel is used, so the fuel can keep flowing to the engine.",
+   "know": "The POH has you check it for blockage on every walkaround, and especially after cold, wet weather: insects, ice or water can plug it.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-10, 4-18, 7-26"
+    }
+   ],
+   "acs": "PA.I.G.K1e"
+  },
+  {
+   "id": "pitot",
+   "cat": "pitot",
+   "name": "Pitot tube",
+   "nodes": [
+    "Pitot_Tube"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.85,
+     1.6,
+     -2.85
+    ],
+    "at": [
+     2.45,
+     1.99,
+     -2.25
+    ],
+    "fov": 32
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "The small tube pointing forward under the left wing.",
+   "does": "Picks up ram air pressure for the airspeed indicator, the only instrument that uses it. It is electrically heated (the PITOT HEAT switch) to keep ice out.",
+   "know": "Remove its cover before flight and check the opening is clear. On the cabin check, the POH has you turn pitot heat on and feel the tube warm within 30 seconds, then turn it off.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-7, 7-41"
+    },
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-1 to 8-2, 8-10"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "static",
+   "cat": "pitot",
+   "name": "Static port",
+   "nodes": [
+    "Static_Port"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.25,
+     1.2,
+     -1.25
+    ],
+    "at": [
+     1.7,
+     1.15,
+     -0.56
+    ],
+    "fov": 26
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A small flush hole low on the left side of the fuselage, just ahead of the cabin.",
+   "does": "Senses still air pressure for the altimeter, the vertical speed indicator and the airspeed indicator.",
+   "know": "Check that the hole is clear; wax or polish can block it. If it blocks, the altimeter freezes, the vertical speed indicator shows zero and the airspeed reads wrong. The 172S has an alternate static source valve in the cabin, below the throttle.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-9, 4-18, 7-41"
+    },
+    {
+     "key": "PHAK8",
+     "where": "pp. 8-2 to 8-3, 8-11"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "stall",
+   "cat": "pitot",
+   "name": "Stall warning inlet",
+   "nodes": [
+    "Stall_Warning_Inlet"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     1.25,
+     2.15,
+     -2.45
+    ],
+    "at": [
+     2.02,
+     2.11,
+     -1.88
+    ],
+    "fov": 26
+   },
+   "demo": null,
+   "setup": null,
+   "recognize": "A small opening in the leading edge of the left wing.",
+   "does": "As the wing nears a stall, air is drawn through this opening and sounds the stall warning horn. The system needs no electricity.",
+   "know": "Check it is not blocked. The POH describes a test: cover the opening with a clean handkerchief and draw air through it gently; the horn should sound.",
+   "rule": null,
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-10, 7-46"
+    }
+   ],
+   "acs": "PA.I.G.K1h"
+  },
+  {
+   "id": "beacon",
+   "cat": "lights",
+   "name": "Beacon (anticollision light)",
+   "nodes": [
+    "Beacon_Light"
+   ],
+   "alias": [
+    "Strobe_Light_L",
+    "Strobe_Light_R"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     9.2,
+     3.1,
+     -1.7
+    ],
+    "at": [
+     7.74,
+     2.64,
+     0
+    ],
+    "fov": 30
+   },
+   "demo": [
+    [
+     "Turn it on",
+     {
+      "master": 1,
+      "beacon": 1
+     }
+    ],
+    [
+     "Turn it off",
+     {
+      "beacon": 0,
+      "master": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The red flashing light on top of the fin. With the white strobes on the wingtips, it makes up the anticollision light system.",
+   "does": "Makes the airplane easy to see. Turning it on before starting the engine also warns anyone nearby that the propeller is about to turn.",
+   "know": "If the airplane has anticollision lights, they must be on whenever it is operated, unless the pilot in command decides it is safer to turn them off.",
+   "rule": {
+    "text": "An airplane equipped with an anticollision light system must have them lit, except when the pilot in command determines that turning them off is in the interest of safety.",
+    "key": "R209",
+    "where": "(b)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-37"
+    },
+    {
+     "key": "AFH2",
+     "where": "p. 2-16"
+    },
+    {
+     "key": "R209",
+     "where": "(b)"
+    }
+   ],
+   "acs": "PA.I.B.K3"
+  },
+  {
+   "id": "navlights",
+   "cat": "lights",
+   "name": "Position lights",
+   "nodes": [
+    "Nav_Light_L"
+   ],
+   "alias": [
+    "Nav_Light_R",
+    "Tail_Position_Light"
+   ],
+   "view": {
+    "kind": "out",
+    "from": [
+     2,
+     2.5,
+     -6.4
+    ],
+    "at": [
+     2.94,
+     2.19,
+     -5.39
+    ],
+    "fov": 38
+   },
+   "demo": [
+    [
+     "Turn them on",
+     {
+      "master": 1,
+      "nav_lights": 1
+     }
+    ],
+    [
+     "Turn them off",
+     {
+      "nav_lights": 0,
+      "master": 0
+     }
+    ]
+   ],
+   "setup": {
+    "master": 1,
+    "nav_lights": 1
+   },
+   "recognize": "Red on the left wingtip, green on the right wingtip, and white at the tail.",
+   "does": "Show other pilots at night which way the airplane is pointing.",
+   "know": "They must be on from sunset to sunrise, and they are required equipment for flying VFR at night.",
+   "rule": {
+    "text": "From sunset to sunrise, no one may operate an aircraft unless it has lighted position lights.",
+    "key": "R209",
+    "where": "(a)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "p. 7-37"
+    },
+    {
+     "key": "R209",
+     "where": "(a)"
+    },
+    {
+     "key": "R205",
+     "where": "(c)(2)"
+    }
+   ],
+   "acs": "PA.I.B.K3"
+  },
+  {
+   "id": "landinglight",
+   "cat": "lights",
+   "name": "Landing and taxi lights",
+   "nodes": [
+    "Landing_Light_Lens"
+   ],
+   "alias": [],
+   "view": {
+    "kind": "out",
+    "from": [
+     0.9,
+     1.95,
+     -2.1
+    ],
+    "at": [
+     2.01,
+     2.06,
+     -1.45
+    ],
+    "fov": 30
+   },
+   "demo": [
+    [
+     "Turn it on",
+     {
+      "master": 1,
+      "landing_light": 1
+     }
+    ],
+    [
+     "Turn it off",
+     {
+      "landing_light": 0,
+      "master": 0
+     }
+    ]
+   ],
+   "setup": null,
+   "recognize": "The clear lens in the leading edge of the left wing.",
+   "does": "Lights the runway and taxiway ahead, and helps others see you.",
+   "know": "Check that the lens is clean and undamaged. For night flight, a landing light is required only when you are flying for hire.",
+   "rule": {
+    "text": "For night VFR, one electric landing light is required if the aircraft is operated for hire.",
+    "key": "R205",
+    "where": "(c)(4)"
+   },
+   "src": [
+    {
+     "key": "POH",
+     "where": "pp. 4-10, 7-37"
+    },
+    {
+     "key": "R205",
+     "where": "(c)(4)"
+    }
+   ],
+   "acs": "PA.I.B.K3"
+  }
+ ],
+ "SRC": {
+  "POH": [
+   "Cessna 172S Information Manual (POH), Rev. 5",
+   null
+  ],
+  "PHAK3": [
+   "PHAK Ch. 3, Aircraft Construction",
+   "https://www.faa.gov/sites/faa.gov/files/05_phak_ch3_0.pdf"
+  ],
+  "PHAK6": [
+   "PHAK Ch. 6, Flight Controls",
+   "https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf"
+  ],
+  "PHAK7": [
+   "PHAK Ch. 7, Aircraft Systems",
+   "https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf"
+  ],
+  "PHAK8": [
+   "PHAK Ch. 8, Flight Instruments",
+   "https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf"
+  ],
+  "AFH2": [
+   "Airplane Flying Handbook Ch. 2, Ground Operations",
+   "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/03_afh_ch2.pdf"
+  ],
+  "R205": [
+   "14 CFR 91.205, required instruments and equipment",
+   "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-C/section-91.205"
+  ],
+  "R209": [
+   "14 CFR 91.209, aircraft lights",
+   "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-C/section-91.209"
+  ],
+  "ACS": [
+   "Private Pilot Airplane ACS (FAA-S-ACS-6C)",
+   "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+  ]
+ },
+ "CATEGORIES": {
+  "airframe": "Airframe",
+  "controls": "Flight controls",
+  "gear": "Landing gear and brakes",
+  "engine": "Engine and propeller",
+  "electrical": "Electrical system",
+  "cockpit": "Cockpit controls",
+  "instruments": "Flight and engine instruments",
+  "fuel": "Fuel system",
+  "pitot": "Pitot-static and stall warning",
+  "lights": "Lights"
+ }
+}

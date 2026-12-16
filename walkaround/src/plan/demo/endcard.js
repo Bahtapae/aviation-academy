@@ -3,8 +3,10 @@ export const endCard = {
   id: 'endcard',
   title: 'Aviationary end card',
   duration: 2.25,
-  setup(stage) {
-    stage.innerHTML = `<div class="dm endcard"><div class="ec-in"><span class="ec-mark" aria-hidden="true"></span><p class="ec-name">Aviationary</p><p class="ec-sub">Plan a Complete Flight</p></div></div>`;
+  // cfg.sub: the course part under the name (default: this module's own, so the planning videos' card is unchanged)
+  setup(stage, D, cfg = {}) {
+    const subText = String(cfg.sub || 'Plan a Complete Flight').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    stage.innerHTML = `<div class="dm endcard"><div class="ec-in"><span class="ec-mark" aria-hidden="true"></span><p class="ec-name">Aviationary</p><p class="ec-sub">${subText}</p></div></div>`;
     const inner = stage.querySelector('.ec-in'), sub = stage.querySelector('.ec-sub');
     const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3));
     this.seek = (t) => {

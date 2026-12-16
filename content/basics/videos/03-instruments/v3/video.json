@@ -1,0 +1,932 @@
+{
+ "id": "ab-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "How the instruments work",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [
+  "That this airplane's attitude and heading indicators are driven by an engine-driven vacuum pump, and that its turn coordinator is electric, is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45) and the model's own parts; the POH was not re-opened for this video.",
+  "How this airplane's stall warning works (air drawn through the inlet sounds a horn; no electricity) is from the Cessna 172S POH as Section 2 cites it (p. 7-46); the POH was not re-opened for this video."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Two pressures",
+   "about": "3D on the ramp: the pitot tube lit, then the static port lit",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "farNear": 0.5,
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.85,
+       1.6,
+       -1.85
+      ],
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "fov": 34
+     },
+     {
+      "t": "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port-0.6",
+      "pos": [
+       2.85,
+       1.6,
+       -1.85
+      ],
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port+0.6",
+      "pos": [
+       1.25,
+       1.2,
+       -1.25
+      ],
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "fov": 26
+     },
+     {
+      "t": "@end",
+      "pos": [
+       1.25,
+       1.2,
+       -1.25
+      ],
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "fov": 30
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h1>As you fly, the pitot tube-0.2",
+       "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port-0.1"
+      ],
+      "names": [
+       "Pitot_Tube"
+      ]
+     },
+     {
+      "t": [
+       "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port+0.5",
+       "@end"
+      ],
+      "names": [
+       "Static_Port"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@h1>As you fly, the pitot tube-0.2",
+       "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port-0.1"
+      ],
+      "text": "Ram air",
+      "at": [
+       2.25,
+       1.99,
+       -2.45
+      ],
+      "dx": 0,
+      "dy": 70
+     },
+     {
+      "t": [
+       "@h1>As you fly, the pitot tube feels the push of the air rushing into it. The static port+0.5",
+       "@end"
+      ],
+      "text": "Still air",
+      "at": [
+       0.56,
+       1.15,
+       -1.7
+      ],
+      "dx": 0,
+      "dy": -70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "As you fly, the pitot tube feels the push of the air rushing into it. The static port, on the side, feels only the still air around you.",
+     "cite": [
+      "phak-8-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The air-pressure three",
+   "about": "3D from the seat in a climb: the airspeed needle moving, the altimeter hands turning, the vertical speed needle",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2400,
+     "z": 2600,
+     "h": 1050,
+     "hdg": 0.6
+    },
+    "fly": {
+     "v": 50,
+     "climb": 2.5,
+     "pitch": 0.08
+    },
+    "prop": 2300,
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       1.62,
+       -2.62
+      ],
+      "at": [
+       0.3,
+       1.37,
+       -1.87
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@h2+0.2",
+      "pos": [
+       0.3,
+       1.62,
+       -2.62
+      ],
+      "at": [
+       0.3,
+       1.37,
+       -1.87
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@h2>The airspeed indicator compares the two. The faster-0.4",
+      "pos": [
+       0.4,
+       1.48,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.4,
+       1.41,
+       -1.86
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@h3-0.4",
+      "pos": [
+       0.4,
+       1.48,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.4,
+       1.41,
+       -1.86
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@h3+0.6",
+      "pos": [
+       0.21,
+       1.47,
+       -2.33
+      ],
+      "at": [
+       0.21,
+       1.4,
+       -1.87
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@h4-0.4",
+      "pos": [
+       0.21,
+       1.47,
+       -2.33
+      ],
+      "at": [
+       0.21,
+       1.4,
+       -1.87
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@h4+0.6",
+      "pos": [
+       0.21,
+       1.3800000000000001,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.21,
+       1.31,
+       -1.86
+      ],
+      "fov": 17
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.21,
+       1.3800000000000001,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.21,
+       1.31,
+       -1.86
+      ],
+      "fov": 18
+     }
+    ],
+    "rig": [
+     {
+      "k": "master",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "airspeed",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 70
+     },
+     {
+      "k": "altitude",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 3000
+     },
+     {
+      "k": "heading",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 200
+     },
+     {
+      "k": "pitch",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 4
+     },
+     {
+      "k": "airspeed",
+      "t": [
+       "@h2>The airspeed indicator compares the two. The faster",
+       "@h2>The airspeed indicator compares the two. The faster you go, the bigger the difference, and the further the needle+0.6"
+      ],
+      "to": 105
+     },
+     {
+      "k": "altitude",
+      "t": [
+       "@h3>The altimeter has sealed wafers inside. As you climb",
+       "@h3>The altimeter has sealed wafers inside. As you climb and the air pressure drops, they expand and turn the hands.+0.4"
+      ],
+      "to": 3600
+     },
+     {
+      "k": "vspeed",
+      "t": [
+       "@h4>The vertical speed indicator shows how fast that pressure is changing. In this climb-0.4",
+       "@h4>The vertical speed indicator shows how fast that pressure is changing. In this climb+0.6"
+      ],
+      "to": 500
+     },
+     {
+      "k": "vspeed",
+      "t": [
+       "@h4>The vertical speed indicator shows how fast that pressure is changing. In this climb, about {500|five hundred} feet a minute. Level,-0.2",
+       "@h4>The vertical speed indicator shows how fast that pressure is changing. In this climb, about {500|five hundred} feet a minute. Level,+0.8"
+      ],
+      "to": 0
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h2",
+       "@h3-0.2"
+      ],
+      "names": [
+       "Airspeed_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h3+0.4",
+       "@h4-0.2"
+      ],
+      "names": [
+       "Altimeter"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h4+0.4",
+       "@end"
+      ],
+      "names": [
+       "Vertical_Speed_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "The airspeed indicator compares the two. The faster you go, the bigger the difference, and the further the needle moves.",
+     "cite": [
+      "phak-8-8"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "The altimeter has sealed wafers inside. As you climb and the air pressure drops, they expand and turn the hands. It only reads correctly once you set the current altimeter setting in the small window.",
+     "cite": [
+      "phak-8-3",
+      "phak-8-4"
+     ]
+    },
+    {
+     "id": "h4",
+     "text": "The vertical speed indicator shows how fast that pressure is changing. In this climb, about {500|five hundred} feet a minute. Level, it reads zero.",
+     "cite": [
+      "phak-8-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The gyros and the compass",
+   "about": "3D from the seat in a right turn: the attitude and heading indicators ringed, the suction gauge, the turn coordinator, then the compass",
+   "demo": "plane3d",
+   "cfg": {
+    "place": {
+     "x": -2400,
+     "z": 2600,
+     "h": 1050,
+     "hdg": 0.6
+    },
+    "fly": {
+     "v": 55,
+     "turn": 0.0524,
+     "bank": 0.3
+    },
+    "prop": 2100,
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.27,
+       1.74,
+       -2.75
+      ],
+      "at": [
+       0.3,
+       1.45,
+       -1.6
+      ],
+      "fov": 60
+     },
+     {
+      "t": "@h5>The attitude and heading indicators each have a spinning gyroscope inside. A spinning wheel holds its position in space, so as the airplane-0.4",
+      "pos": [
+       0.27,
+       1.74,
+       -2.75
+      ],
+      "at": [
+       0.3,
+       1.45,
+       -1.6
+      ],
+      "fov": 60
+     },
+     {
+      "t": "@h5>The attitude and heading indicators each have a spinning gyroscope inside. A spinning wheel holds its position in space, so as the airplane+1.0",
+      "pos": [
+       0.3,
+       1.6,
+       -2.55
+      ],
+      "at": [
+       0.32,
+       1.36,
+       -1.87
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@h6>In this airplane, a vacuum pump on the engine spins those two, and the suction gauge-0.6",
+      "pos": [
+       0.3,
+       1.6,
+       -2.55
+      ],
+      "at": [
+       0.32,
+       1.36,
+       -1.87
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@h6>In this airplane, a vacuum pump on the engine spins those two, and the suction gauge+0.4",
+      "pos": [
+       0.47,
+       1.455,
+       -2.2600000000000002
+      ],
+      "at": [
+       0.49,
+       1.235,
+       -1.86
+      ],
+      "fov": 16
+     },
+     {
+      "t": "@h7-0.6",
+      "pos": [
+       0.47,
+       1.455,
+       -2.2600000000000002
+      ],
+      "at": [
+       0.49,
+       1.235,
+       -1.86
+      ],
+      "fov": 16
+     },
+     {
+      "t": "@h7+0.5",
+      "pos": [
+       0.4,
+       1.3800000000000001,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.4,
+       1.31,
+       -1.86
+      ],
+      "fov": 18
+     },
+     {
+      "t": "@h8-0.6",
+      "pos": [
+       0.4,
+       1.3800000000000001,
+       -2.3200000000000003
+      ],
+      "at": [
+       0.4,
+       1.31,
+       -1.86
+      ],
+      "fov": 18
+     },
+     {
+      "t": "@h8+0.5",
+      "pos": [
+       0.3,
+       1.37,
+       -2.33
+      ],
+      "at": [
+       0.3,
+       1.3,
+       -1.87
+      ],
+      "fov": 18
+     },
+     {
+      "t": "@h8>Gyros also drift slowly, so about every fifteen minutes, you line-0.4",
+      "pos": [
+       0.3,
+       1.37,
+       -2.33
+      ],
+      "at": [
+       0.3,
+       1.3,
+       -1.87
+      ],
+      "fov": 18
+     },
+     {
+      "t": "@h8>Gyros also drift slowly, so about every fifteen minutes, you line+1.0",
+      "pos": [
+       0.27,
+       1.74,
+       -2.75
+      ],
+      "at": [
+       0.3,
+       1.45,
+       -1.6
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.27,
+       1.74,
+       -2.75
+      ],
+      "at": [
+       0.3,
+       1.45,
+       -1.6
+      ],
+      "fov": 50
+     }
+    ],
+    "rig": [
+     {
+      "k": "master",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "airspeed",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 105
+     },
+     {
+      "k": "altitude",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 3500
+     },
+     {
+      "k": "heading",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 200
+     },
+     {
+      "k": "bank",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 17
+     },
+     {
+      "k": "turn_rate",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "heading",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "to": 530.2772
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h5+0.2",
+       "@h6>In this airplane, a vacuum pump on the engine spins those two, and the suction gauge-0.2"
+      ],
+      "names": [
+       "Attitude_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h5+0.2",
+       "@h6>In this airplane, a vacuum pump on the engine spins those two, and the suction gauge-0.2"
+      ],
+      "names": [
+       "Heading_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h6>In this airplane, a vacuum pump on the engine spins those two, and the suction gauge+0.2",
+       "@h7-0.2"
+      ],
+      "names": [
+       "Vacuum_Ammeter_Gauge"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h7+0.3",
+       "@h8-0.2"
+      ],
+      "names": [
+       "Turn_Coordinator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h8+0.3",
+       "@h8>Gyros also drift slowly, so about every fifteen minutes, you line+0.8"
+      ],
+      "names": [
+       "Heading_Indicator"
+      ],
+      "ring": true,
+      "pad": 1.25
+     },
+     {
+      "t": [
+       "@h8>Gyros also drift slowly, so about every fifteen minutes, you line the heading indicator up with the compass-0.3",
+       "@end"
+      ],
+      "names": [
+       "Magnetic_Compass"
+      ],
+      "ring": true,
+      "pad": 1.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "The attitude and heading indicators each have a spinning gyroscope inside. A spinning wheel holds its position in space, so as the airplane banks and turns around it, the instrument shows it.",
+     "cite": [
+      "phak-8-15"
+     ]
+    },
+    {
+     "id": "h6",
+     "text": "In this airplane, a vacuum pump on the engine spins those two, and the suction gauge shows it is working. If suction is low, they may not give you reliable information.",
+     "cite": [
+      "phak-8-16",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "h7",
+     "text": "The turn coordinator runs on electricity instead, so one failure cannot take out all your bank information.",
+     "cite": [
+      "phak-8-16",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "h8",
+     "text": "Gyros also drift slowly, so about every fifteen minutes, you line the heading indicator up with the compass.",
+     "cite": [
+      "phak-8-15",
+      "phak-8-22"
+     ]
+    },
+    {
+     "id": "h9",
+     "text": "The compass itself is just magnets on a float. But it is only accurate in straight, level flight at a steady speed. In turns, or when you speed up or slow down, it swings.",
+     "cite": [
+      "phak-8-22",
+      "phak-8-23",
+      "phak-8-26",
+      "phak-8-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stall warning",
+   "about": "3D on the ramp: the stall warning inlet in the left wing lit",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.3,
+       2.6,
+       1.2
+      ],
+      "at": [
+       2.0,
+       2.1,
+       -2.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@h10>This airplane's stall warning runs on air too. Near a stall, low pressure at the wing's leading edge draws air-0.6",
+      "pos": [
+       3.1,
+       2.3,
+       -0.6
+      ],
+      "at": [
+       1.88,
+       2.11,
+       -2.02
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.45,
+       2.15,
+       -1.25
+      ],
+      "at": [
+       1.88,
+       2.11,
+       -2.02
+      ],
+      "fov": 24
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@h10+0.4",
+       "@end"
+      ],
+      "names": [
+       "Stall_Warning_Inlet"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@h10>This airplane's stall warning runs on air too. Near a stall, low pressure at the wing's leading edge draws air through this inlet-0.5",
+       "@end"
+      ],
+      "text": "Stall warning inlet",
+      "at": [
+       1.88,
+       2.11,
+       -2.02
+      ],
+      "dx": 0,
+      "dy": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h10",
+     "text": "This airplane's stall warning runs on air too. Near a stall, low pressure at the wing's leading edge draws air through this inlet, and that sounds the horn.",
+     "cite": [
+      "poh-172s"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

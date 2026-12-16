@@ -6,6 +6,7 @@
 //        items: [{ t, head, body, num, tn, big, tag, tone: 'ok'|'no'|'amber', page }], out }
 // num: a number line on the card, shown from tn (when the voice says it)
 // page: cards on a later page replace the earlier ones (a short cross-fade at the first card's time).
+// train: the small line at the foot (default: the planning module's training-only notice)
 import { ease, seg } from './anim.js';
 
 const TRAIN = 'Training only. Not for actual flight planning or navigation.';
@@ -23,7 +24,7 @@ export const board = {
       ${pages.map((pg) => `<ol class="bd-page" data-page="${pg}" style="--cols:${cols}">${items.filter((x) => x.page === pg).map((it) => `
         <li class="bd-card ${it.tone || ''}" data-i="${it.i}">${it.big ? `<span class="bd-big">${esc(it.big)}</span>` : ''}
           <div class="bd-txt"><b>${esc(it.head)}</b>${it.body ? `<p>${esc(it.body)}</p>` : ''}${it.num ? `<p class="bd-num">${esc(it.num)}</p>` : ''}${it.tag ? `<small>${esc(it.tag)}</small>` : ''}</div></li>`).join('')}</ol>`).join('')}
-      <p class="dm-train">${TRAIN}</p></div>`;
+      <p class="dm-train">${esc(cfg.train || TRAIN)}</p></div>`;
     const cards = new Map([...stage.querySelectorAll('.bd-card')].map((el) => [+el.dataset.i, el]));
     const pageEls = [...stage.querySelectorAll('.bd-page')];
     const pageAt = pages.map((pg) => Math.min(...items.filter((x) => x.page === pg).map((x) => x.t)));

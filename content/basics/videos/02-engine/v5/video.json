@@ -1,0 +1,596 @@
+{
+ "id": "ab-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Engine and fuel mistakes, and the recap",
+ "music": 4,
+ "poster": 8.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Fuel",
+   "about": "3D: the fuel cap lifted on the left wing, then the fuel gauges ringed from the seat",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.0,
+       3.0,
+       -3.4
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@m3-0.3",
+      "pos": [
+       1.9,
+       2.9,
+       -3.3
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@m3+0.5",
+      "pos": [
+       0.43,
+       1.68,
+       -2.82
+      ],
+      "at": [
+       0.49,
+       1.36,
+       -1.86
+      ],
+      "fov": 26
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.43,
+       1.68,
+       -2.82
+      ],
+      "at": [
+       0.49,
+       1.36,
+       -1.86
+      ],
+      "fov": 26
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m2",
+       "@m3-0.1"
+      ],
+      "names": [
+       "Fuel_Cap_L"
+      ]
+     },
+     {
+      "t": [
+       "@m3+0.5",
+       "@end"
+      ],
+      "names": [
+       "Fuel_Quantity_Gauge"
+      ],
+      "ring": true
+     }
+    ],
+    "rig": [
+     {
+      "k": "fuel_cap_L",
+      "t": [
+       "@m2+0.4",
+       "@m2+1.2"
+      ],
+      "to": 1
+     },
+     {
+      "k": "fuel_cap_L",
+      "t": [
+       "@m3-1.2",
+       "@m3-0.4"
+      ],
+      "to": 0
+     },
+     {
+      "k": "master",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "fuel_L",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 14
+     },
+     {
+      "k": "fuel_R",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 16
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Here are the engine and fuel mistakes to avoid.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "One: the wrong fuel. Jet fuel in an engine like this one can let it start, run and even take off, and then fail. Watch the fueling, and check the color and smell of every sample.",
+     "cite": [
+      "afh-2-7",
+      "afh-2-10"
+     ]
+    },
+    {
+     "id": "m3",
+     "text": "Two: trusting the fuel gauges. The rules only require them to be accurate when they read empty. Always look in the tanks.",
+     "cite": [
+      "phak-7-26",
+      "afh-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Drains, vent, ignition",
+   "about": "3D: the drains, the vent, then the propeller, then the ignition switch ringed and turning",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       1.35,
+       -1.9
+      ],
+      "at": [
+       1.5,
+       1.98,
+       -2.65
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@m5-0.3",
+      "pos": [
+       2.5,
+       1.35,
+       -1.9
+      ],
+      "at": [
+       1.5,
+       1.98,
+       -2.65
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@m5+0.6",
+      "pos": [
+       2.0,
+       3.0,
+       -3.4
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@m5>Four: a loose cap or a blocked vent. Water gets in through a bad cap seal, and a blocked vent-0.3",
+      "pos": [
+       2.0,
+       3.0,
+       -3.4
+      ],
+      "at": [
+       1.0,
+       2.18,
+       -2.52
+      ],
+      "fov": 38
+     },
+     {
+      "t": "@m5>Four: a loose cap or a blocked vent. Water gets in through a bad cap seal, and a blocked vent+0.4",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@m6-0.3",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@m6+0.6",
+      "pos": [
+       1.8,
+       1.5,
+       2.9
+      ],
+      "at": [
+       0,
+       1.24,
+       -0.15
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@m7-0.3",
+      "pos": [
+       1.7,
+       1.5,
+       2.7
+      ],
+      "at": [
+       0,
+       1.24,
+       -0.15
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@m7+0.5",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     }
+    ],
+    "farNear": 0.5,
+    "parts": [
+     {
+      "t": [
+       "@m4",
+       "@m5-0.1"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_1"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@m4",
+       "@m5-0.1"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_2"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@m4",
+       "@m5-0.1"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_3"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@m5+0.6",
+       "@m5>Four: a loose cap or a blocked vent. Water gets in through a bad cap seal, and a blocked vent-0.1"
+      ],
+      "names": [
+       "Fuel_Cap_L"
+      ]
+     },
+     {
+      "t": [
+       "@m5>Four: a loose cap or a blocked vent. Water gets in through a bad cap seal, and a blocked vent+0.4",
+       "@m6-0.1"
+      ],
+      "names": [
+       "Fuel_Vent"
+      ]
+     },
+     {
+      "t": [
+       "@m6+0.6",
+       "@m7-0.1"
+      ],
+      "names": [
+       "Propeller",
+       "Spinner",
+       "Propeller_Assembly"
+      ]
+     },
+     {
+      "t": [
+       "@m7+0.5",
+       "@end"
+      ],
+      "names": [
+       "Ignition_Switch",
+       "Ignition_Key"
+      ],
+      "ring": true,
+      "pad": 1.4
+     }
+    ],
+    "rig": [
+     {
+      "k": "ignition",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 3
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto-0.4",
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto"
+      ],
+      "to": 1
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop-0.2",
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop+0.2"
+      ],
+      "to": 3
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop in {RPM|R P M} is too big-0.2",
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop in {RPM|R P M} is too big+0.2"
+      ],
+      "to": 2
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop in {RPM|R P M} is too big, don't fly.-0.2",
+       "@m7>Six: ignoring the magneto check. If the engine quits on one magneto, or the drop in {RPM|R P M} is too big, don't fly.+0.2"
+      ],
+      "to": 3
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@m6+0.6",
+       "@m7-0.1"
+      ],
+      "text": "Treat it as live",
+      "at": [
+       0,
+       1.6,
+       0.05
+      ],
+      "dx": 0,
+      "dy": -60,
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Three: stopping at the first sample. Water is heavier than fuel, so it collects at the low points. If you find water, keep draining until no water or dirt appears.",
+     "cite": [
+      "afh-2-9",
+      "afh-2-10"
+     ]
+    },
+    {
+     "id": "m5",
+     "text": "Four: a loose cap or a blocked vent. Water gets in through a bad cap seal, and a blocked vent can starve the engine.",
+     "cite": [
+      "afh-2-9",
+      "afh-2-10"
+     ]
+    },
+    {
+     "id": "m6",
+     "text": "Five: leaving the ignition on. A magneto needs no outside power, so a moved propeller can start the engine. After shutdown, the ignition goes off.",
+     "cite": [
+      "phak-7-16"
+     ]
+    },
+    {
+     "id": "m7",
+     "text": "Six: ignoring the magneto check. If the engine quits on one magneto, or the drop in {RPM|R P M} is too big, don't fly. No drop at all isn't normal either.",
+     "cite": [
+      "phak-7-15",
+      "phak-7-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the recap cards",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 2 recap",
+    "title": "Engine, fuel, electrical",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1-0.1",
+      "head": "Air, fuel, spark",
+      "body": "What every engine needs"
+     },
+     {
+      "t": "@r1>The recap. An engine needs air, fuel and a spark. Two magnetos-0.2",
+      "head": "Two magnetos",
+      "body": "Spark on their own power: ignition off after shutdown"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Fuel path",
+      "body": "Wing tanks, selector, strainer, engine"
+     },
+     {
+      "t": "@r2>Fuel goes from the wing tanks, through the selector and strainer, to the engine. Drain and check-0.2",
+      "head": "Every flight",
+      "body": "Look in the tanks; drain every sump and the strainer",
+      "tone": "amber"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Electrical",
+      "body": "Alternator and battery; the ammeter shows charging"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "The recap. An engine needs air, fuel and a spark. Two magnetos make the spark, on their own power.",
+     "cite": [
+      "phak-7-3",
+      "phak-7-15"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Fuel goes from the wing tanks, through the selector and strainer, to the engine. Drain and check it before every flight.",
+     "cite": [
+      "phak-7-26",
+      "phak-7-27"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "The alternator runs the electrics and charges the battery, and the ammeter tells you if it's keeping up. A minus reading means more current is leaving the battery than going back in.",
+     "cite": [
+      "phak-7-30",
+      "phak-7-31"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "Next, module three: the instruments and the lights.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

@@ -1,0 +1,1018 @@
+{
+ "id": "ab-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Key terms: engine, fuel and electrical",
+ "music": 1,
+ "poster": 12.0,
+ "verify": [
+  "The knob colors (a black throttle, a red mixture) are this airplane's, from the Cessna 172S POH as Section 2 cites it (p. 7-19); the POH was not re-opened for this video."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The engine",
+   "about": "3D: the cowling lifted; the cylinders lit, then the propeller, then the cowling",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "rig": [
+     {
+      "k": "cowl_lift",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "cowl_lift",
+      "t": [
+       "@k4-0.6",
+       "@k4+0.6"
+      ],
+      "to": 0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       1.55,
+       2.35,
+       0.3
+      ],
+      "at": [
+       0,
+       1.2,
+       -0.65
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k3-0.3",
+      "pos": [
+       1.45,
+       2.3,
+       0.4
+      ],
+      "at": [
+       0,
+       1.2,
+       -0.65
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k3+0.8",
+      "pos": [
+       1.7,
+       1.7,
+       2.6
+      ],
+      "at": [
+       0,
+       1.24,
+       -0.15
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k4-0.3",
+      "pos": [
+       1.8,
+       1.7,
+       2.8
+      ],
+      "at": [
+       0,
+       1.24,
+       -0.15
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k4+0.8",
+      "pos": [
+       2.6,
+       1.4,
+       2.0
+      ],
+      "at": [
+       0,
+       1.2,
+       -0.8
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.8,
+       1.45,
+       2.2
+      ],
+      "at": [
+       0,
+       1.2,
+       -0.8
+      ],
+      "fov": 46
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k1",
+       "@k3-0.1"
+      ],
+      "names": [
+       "Cylinder_1",
+       "Cylinder_2",
+       "Cylinder_3",
+       "Cylinder_4",
+       "Crankcase",
+       "Rocker_Cover_1_Top",
+       "Engine_Assembly",
+       "Engine_Baffles",
+       "Oil_Sump"
+      ]
+     },
+     {
+      "t": [
+       "@k3+0.8",
+       "@k4-0.1"
+      ],
+      "names": [
+       "Propeller",
+       "Spinner",
+       "Propeller_Assembly"
+      ]
+     },
+     {
+      "t": [
+       "@k4+0.8",
+       "@end"
+      ],
+      "names": [
+       "Cowl_Upper",
+       "Cowl_Lower"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k1",
+       "@k3-0.1"
+      ],
+      "text": "Cylinders",
+      "at": [
+       0.45,
+       1.25,
+       -0.8
+      ],
+      "dx": 40,
+      "dy": -10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Engine: a piston engine. Fuel and air burn inside the cylinders and push the pistons, and the pistons turn the crankshaft.",
+     "cite": [
+      "phak-7-2"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "Four-stroke: every cylinder repeats four steps, intake, compression, power and exhaust.",
+     "cite": [
+      "phak-7-3"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "Propeller: a rotating airfoil. It makes thrust much the way a wing makes lift.",
+     "cite": [
+      "phak-7-4"
+     ]
+    },
+    {
+     "id": "k4",
+     "text": "Cowling: the cover around the engine. Air comes in at the front and is guided over the cylinders to cool them.",
+     "cite": [
+      "phak-7-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Engine controls",
+   "about": "3D from the pilot's seat: the throttle and mixture lit and moving, then the magnetos on the engine, then the ignition switch ringed and turning",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.0,
+       1.12,
+       -1.97
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@k7-0.3",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.0,
+       1.12,
+       -1.97
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@k7+0.5",
+      "pos": [
+       -1.35,
+       1.75,
+       -1.85
+      ],
+      "at": [
+       0,
+       1.15,
+       -1.0
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@k8-0.3",
+      "pos": [
+       -1.35,
+       1.75,
+       -1.85
+      ],
+      "at": [
+       0,
+       1.15,
+       -1.0
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@k8+0.4",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k5",
+       "@k6-0.1"
+      ],
+      "names": [
+       "Throttle"
+      ]
+     },
+     {
+      "t": [
+       "@k6",
+       "@k7-0.1"
+      ],
+      "names": [
+       "Mixture"
+      ]
+     },
+     {
+      "t": [
+       "@k7+0.5",
+       "@k8-0.1"
+      ],
+      "names": [
+       "Magneto_Left",
+       "Magneto_Right",
+       "Magneto_P_Leads"
+      ],
+      "through": true
+     },
+     {
+      "t": [
+       "@k8+0.4",
+       "@end"
+      ],
+      "names": [
+       "Ignition_Switch",
+       "Ignition_Key"
+      ],
+      "ring": true,
+      "pad": 1.4
+     }
+    ],
+    "rig": [
+     {
+      "k": "cowl_lift",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "throttle",
+      "t": [
+       "@k5>Throttle: the black knob. It sets the power-0.2",
+       "@k5>Throttle: the black knob. It sets the power+0.8"
+      ],
+      "to": 1
+     },
+     {
+      "k": "throttle",
+      "t": [
+       "@k5>Throttle: the black knob. It sets the power by controlling how much fuel and air reach the engine.-0.2",
+       "@k5>Throttle: the black knob. It sets the power by controlling how much fuel and air reach the engine.+0.8"
+      ],
+      "to": 0.3
+     },
+     {
+      "k": "mixture",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "mixture",
+      "t": [
+       "@k6>Mixture: the red knob. It sets the ratio of fuel to air. As you climb into thinner air, you lean it-0.2",
+       "@k6>Mixture: the red knob. It sets the ratio of fuel to air. As you climb into thinner air, you lean it, which means less fuel."
+      ],
+      "to": 0.6
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@k8>The ignition switch picks them: off,",
+       "@k8>The ignition switch picks them: off,+0.05"
+      ],
+      "to": 0
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@k8>The ignition switch picks them: off, right,-0.1",
+       "@k8>The ignition switch picks them: off, right,+0.1"
+      ],
+      "to": 1
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@k8>The ignition switch picks them: off, right, left,-0.1",
+       "@k8>The ignition switch picks them: off, right, left,+0.1"
+      ],
+      "to": 2
+     },
+     {
+      "k": "ignition",
+      "t": [
+       "@k8>The ignition switch picks them: off, right, left, both,-0.1",
+       "@k8>The ignition switch picks them: off, right, left, both,+0.1"
+      ],
+      "to": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Throttle: the black knob. It sets the power by controlling how much fuel and air reach the engine.",
+     "cite": [
+      "phak-7-5",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "k6",
+     "text": "Mixture: the red knob. It sets the ratio of fuel to air. As you climb into thinner air, you lean it, which means less fuel.",
+     "cite": [
+      "phak-7-9",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "k7",
+     "text": "Magnetos: there are two. Each makes its own electricity for the spark plugs, completely separate from the airplane's electrical system.",
+     "cite": [
+      "phak-7-15"
+     ]
+    },
+    {
+     "id": "k8",
+     "text": "The ignition switch picks them: off, right, left, both, and start.",
+     "cite": [
+      "phak-7-15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fuel",
+   "about": "3D: both wings lit from above, then the vent under the left wing, the drains, and the fuel selector on the cabin floor",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       7.5,
+       6.5,
+       2.0
+      ],
+      "at": [
+       0,
+       1.5,
+       -3.2
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k10-0.3",
+      "pos": [
+       7.2,
+       6.2,
+       1.6
+      ],
+      "at": [
+       0,
+       1.5,
+       -3.2
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k10+0.5",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k11-0.3",
+      "pos": [
+       3.1,
+       1.55,
+       -2.1
+      ],
+      "at": [
+       2.45,
+       1.98,
+       -2.62
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k11+0.5",
+      "pos": [
+       2.5,
+       1.35,
+       -1.9
+      ],
+      "at": [
+       1.5,
+       1.98,
+       -2.65
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k11>Sumps and strainer: low points with drains. Water and dirt-0.3",
+      "pos": [
+       2.5,
+       1.35,
+       -1.9
+      ],
+      "at": [
+       1.5,
+       1.98,
+       -2.65
+      ],
+      "fov": 30
+     },
+     {
+      "t": "@k11>Sumps and strainer: low points with drains. Water and dirt+0.7",
+      "pos": [
+       1.0,
+       0.4,
+       -0.95
+      ],
+      "at": [
+       0.12,
+       0.9,
+       -1.5
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@k12-0.3",
+      "pos": [
+       1.0,
+       0.4,
+       -0.95
+      ],
+      "at": [
+       0.12,
+       0.9,
+       -1.5
+      ],
+      "fov": 36
+     },
+     {
+      "t": "@k12+0.4",
+      "pos": [
+       0.1,
+       1.64,
+       -2.74
+      ],
+      "at": [
+       0,
+       0.84,
+       -2.16
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.1,
+       1.64,
+       -2.74
+      ],
+      "at": [
+       0,
+       0.84,
+       -2.16
+      ],
+      "fov": 40
+     }
+    ],
+    "farNear": 0.3,
+    "parts": [
+     {
+      "t": [
+       "@k9",
+       "@k10-0.1"
+      ],
+      "names": [
+       "Wing_L",
+       "Wing_R"
+      ]
+     },
+     {
+      "t": [
+       "@k10+0.5",
+       "@k11-0.1"
+      ],
+      "names": [
+       "Fuel_Vent"
+      ]
+     },
+     {
+      "t": [
+       "@k11+0.5",
+       "@k11>Sumps and strainer: low points with drains. Water and dirt"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_1"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@k11+0.5",
+       "@k11>Sumps and strainer: low points with drains. Water and dirt"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_2"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@k11+0.5",
+       "@k11>Sumps and strainer: low points with drains. Water and dirt"
+      ],
+      "names": [
+       "Fuel_Quick_Drain_L_3"
+      ],
+      "ring": true,
+      "pad": 5
+     },
+     {
+      "t": [
+       "@k11>Sumps and strainer: low points with drains. Water and dirt+0.7",
+       "@k12-0.1"
+      ],
+      "names": [
+       "Fuel_Strainer"
+      ],
+      "through": true
+     },
+     {
+      "t": [
+       "@k12+0.4",
+       "@end"
+      ],
+      "names": [
+       "Fuel_Selector_Handle"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "fuel_selector",
+      "t": [
+       "@k12>Fuel selector: left,-0.2",
+       "@k12>Fuel selector: left,+0.2"
+      ],
+      "to": 1
+     },
+     {
+      "k": "fuel_selector",
+      "t": [
+       "@k12>Fuel selector: left, right,-0.2",
+       "@k12>Fuel selector: left, right,+0.2"
+      ],
+      "to": 2
+     },
+     {
+      "k": "fuel_selector",
+      "t": [
+       "@k12>Fuel selector: left, right, both,-0.2",
+       "@k12>Fuel selector: left, right, both,+0.2"
+      ],
+      "to": 0
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k11+0.5",
+       "@k11>Sumps and strainer: low points with drains. Water and dirt"
+      ],
+      "text": "Tank drains",
+      "at": [
+       1.5,
+       1.98,
+       -2.65
+      ],
+      "dx": 0,
+      "dy": 70
+     },
+     {
+      "t": [
+       "@k11>Sumps and strainer: low points with drains. Water and dirt+0.7",
+       "@k12-0.1"
+      ],
+      "text": "Strainer drain",
+      "at": [
+       0.12,
+       0.9,
+       -1.5
+      ],
+      "dx": -60,
+      "dy": -40
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k9",
+     "text": "Fuel tanks: one in each wing. On a high wing, gravity brings the fuel down toward the engine.",
+     "cite": [
+      "phak-7-25"
+     ]
+    },
+    {
+     "id": "k10",
+     "text": "Fuel vent: lets air into the tank as fuel is used, so the fuel keeps flowing.",
+     "cite": [
+      "phak-7-26",
+      "afh-2-10"
+     ]
+    },
+    {
+     "id": "k11",
+     "text": "Sumps and strainer: low points with drains. Water and dirt are heavier than fuel, so they settle there, where you can drain them out.",
+     "cite": [
+      "phak-7-27"
+     ]
+    },
+    {
+     "id": "k12",
+     "text": "Fuel selector: left, right, both, or off.",
+     "cite": [
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Electrical",
+   "about": "3D: the master switch ringed from the seat, the alternator and battery lit under the lifted cowling, then the ammeter ringed",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k14-0.3",
+      "pos": [
+       0.35,
+       1.64,
+       -2.87
+      ],
+      "at": [
+       0.42,
+       1.12,
+       -1.94
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k14+0.5",
+      "pos": [
+       -1.4,
+       1.5,
+       0.9
+      ],
+      "at": [
+       -0.1,
+       1.05,
+       -0.6
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@k15-0.3",
+      "pos": [
+       -1.4,
+       1.5,
+       0.9
+      ],
+      "at": [
+       -0.1,
+       1.05,
+       -0.6
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@k15+0.4",
+      "pos": [
+       0.43,
+       1.68,
+       -2.82
+      ],
+      "at": [
+       0.49,
+       1.27,
+       -1.86
+      ],
+      "fov": 22
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.43,
+       1.68,
+       -2.82
+      ],
+      "at": [
+       0.49,
+       1.27,
+       -1.86
+      ],
+      "fov": 22
+     }
+    ],
+    "rig": [
+     {
+      "k": "cowl_lift",
+      "t": [
+       0,
+       0.01
+      ],
+      "to": 1
+     },
+     {
+      "k": "master",
+      "t": [
+       "@k13>Master switch: turns on-0.2",
+       "@k13>Master switch: turns on+0.1"
+      ],
+      "to": 1
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k13",
+       "@k14-0.1"
+      ],
+      "names": [
+       "Master_Switch_BAT",
+       "Master_Switch_ALT"
+      ],
+      "ring": true,
+      "pad": 1.6
+     },
+     {
+      "t": [
+       "@k14+0.5",
+       "@k15-0.1"
+      ],
+      "names": [
+       "Battery",
+       "Battery_Box",
+       "Battery_Cable",
+       "Alternator",
+       "Alternator_Belt",
+       "Alternator_Output_Cable"
+      ],
+      "through": true
+     },
+     {
+      "t": [
+       "@k15+0.4",
+       "@end"
+      ],
+      "names": [
+       "Vacuum_Ammeter_Gauge"
+      ],
+      "ring": true
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k14+0.5",
+       "@k15-0.1"
+      ],
+      "text": "Alternator",
+      "at": [
+       -0.34,
+       1.08,
+       -0.16
+      ],
+      "dx": -60,
+      "dy": -20
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k13",
+     "text": "Master switch: turns on the electrical equipment, everything except the ignition.",
+     "cite": [
+      "phak-7-30"
+     ]
+    },
+    {
+     "id": "k14",
+     "text": "Alternator: driven by the engine. It powers the electrical system and keeps the battery charged.",
+     "cite": [
+      "phak-7-30"
+     ]
+    },
+    {
+     "id": "k15",
+     "text": "Ammeter: shows whether the alternator is keeping up, and whether the battery is being charged.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

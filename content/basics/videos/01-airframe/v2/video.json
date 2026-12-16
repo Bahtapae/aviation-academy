@@ -1,0 +1,981 @@
+{
+ "id": "ab-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Key terms: the airframe and its controls",
+ "music": 1,
+ "poster": 20.0,
+ "verify": [
+  "That each wing of this airplane holds a fuel tank is from the Cessna 172S POH as Section 2 cites it (pp. 1-5, 2-11); the POH was not re-opened for this video."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The big pieces",
+   "about": "3D: the left side; the fuselage lights up, then the tail",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       11.5,
+       2.0,
+       -3.2
+      ],
+      "at": [
+       0,
+       1.25,
+       -4.0
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@end",
+      "pos": [
+       10.0,
+       2.2,
+       -4.6
+      ],
+      "at": [
+       0,
+       1.25,
+       -4.4
+      ],
+      "fov": 44
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k2",
+       "@k3-0.1"
+      ],
+      "names": [
+       "Fuselage"
+      ]
+     },
+     {
+      "t": [
+       "@k3",
+       "@end"
+      ],
+      "names": [
+       "Horizontal_Stabilizer",
+       "Vertical_Fin",
+       "Dorsal_Fin",
+       "Elevator_L",
+       "Elevator_R",
+       "Rudder",
+       "Elevator_Trim_Tab"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k2",
+       "@k3-0.1"
+      ],
+      "text": "Fuselage",
+      "at": [
+       0,
+       2.1,
+       -4.2
+      ],
+      "dx": 0,
+      "dy": -10
+     },
+     {
+      "t": [
+       "@k3",
+       "@end"
+      ],
+      "text": "Empennage",
+      "at": [
+       0,
+       2.9,
+       -7.7
+      ],
+      "dx": 0,
+      "dy": -10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Here are the words you'll use on every walkaround. Each one is a part you can walk up and touch.",
+     "cite": []
+    },
+    {
+     "id": "k2",
+     "text": "Fuselage: the body of the airplane.",
+     "cite": [
+      "phak-3-3"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "Empennage: the whole tail group.",
+     "cite": [
+      "phak-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The wing",
+   "about": "3D: the left wing from in front, the strut from below, then the aileron and flap from behind; each part lit as it is named",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       7.6,
+       3.6,
+       2.6
+      ],
+      "at": [
+       2.9,
+       1.8,
+       -2.7
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k5-0.3",
+      "pos": [
+       7.6,
+       3.6,
+       2.6
+      ],
+      "at": [
+       2.9,
+       1.8,
+       -2.7
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@k5+0.9",
+      "pos": [
+       4.9,
+       1.05,
+       0.2
+      ],
+      "at": [
+       1.6,
+       1.35,
+       -2.7
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@k6-0.3",
+      "pos": [
+       4.9,
+       1.05,
+       0.0
+      ],
+      "at": [
+       1.6,
+       1.35,
+       -2.7
+      ],
+      "fov": 50
+     },
+     {
+      "t": "@k6+1.0",
+      "pos": [
+       6.6,
+       3.6,
+       -8.2
+      ],
+      "at": [
+       3.3,
+       1.9,
+       -3.3
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@end",
+      "pos": [
+       5.8,
+       3.4,
+       -8.0
+      ],
+      "at": [
+       2.8,
+       1.9,
+       -3.2
+      ],
+      "fov": 46
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k4",
+       "@k5-0.1"
+      ],
+      "names": [
+       "Wing_L"
+      ]
+     },
+     {
+      "t": [
+       "@k5",
+       "@k6-0.1"
+      ],
+      "names": [
+       "Wing_Strut_L"
+      ]
+     },
+     {
+      "t": [
+       "@k6",
+       "@k7-0.1"
+      ],
+      "names": [
+       "Aileron_L"
+      ]
+     },
+     {
+      "t": [
+       "@k7",
+       "@end"
+      ],
+      "names": [
+       "Flap_L"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k4",
+       "@k5-0.1"
+      ],
+      "text": "Wing",
+      "at": [
+       4.2,
+       2.15,
+       -2.4
+      ],
+      "dx": 0,
+      "dy": -30
+     },
+     {
+      "t": [
+       "@k5+0.9",
+       "@k6-0.1"
+      ],
+      "text": "Wing strut",
+      "at": [
+       1.7,
+       1.45,
+       -2.6
+      ],
+      "dx": 0,
+      "dy": -24
+     },
+     {
+      "t": [
+       "@k6+1.0",
+       "@end"
+      ],
+      "text": "Aileron",
+      "at": [
+       4.2,
+       2.05,
+       -3.5
+      ],
+      "dx": 0,
+      "dy": -26
+     },
+     {
+      "t": [
+       "@k7",
+       "@end"
+      ],
+      "text": "Flap",
+      "at": [
+       1.9,
+       2.0,
+       -3.3
+      ],
+      "dx": 0,
+      "dy": -26
+     }
+    ],
+    "rig": [
+     {
+      "k": "flaps",
+      "t": [
+       "@k7>Flap: the hinged part closer to the body. Flaps add lift and drag-0.8",
+       "@k7>Flap: the hinged part closer to the body. Flaps add lift and drag+0.8"
+      ],
+      "to": 20
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "Wing: it makes the lift. On this airplane, each wing also holds a fuel tank.",
+     "cite": [
+      "phak-3-3",
+      "poh-172s"
+     ]
+    },
+    {
+     "id": "k5",
+     "text": "Wing strut: it braces the wing from below. A high wing held up by struts is called semi-cantilever.",
+     "cite": [
+      "phak-3-4"
+     ]
+    },
+    {
+     "id": "k6",
+     "text": "Aileron: the hinged part on the back edge, out near the wingtip. Ailerons roll the airplane into a bank.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "k7",
+     "text": "Flap: the hinged part closer to the body. Flaps add lift and drag, so you can fly slower to land.",
+     "cite": [
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The tail",
+   "about": "3D: the tail from behind on the right; stabilizer, elevator, trim tab, fin and rudder lit in turn (the trim tab close up)",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -4.6,
+       2.7,
+       -12.6
+      ],
+      "at": [
+       0,
+       1.45,
+       -7.7
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@k10-0.3",
+      "pos": [
+       -4.3,
+       2.6,
+       -12.3
+      ],
+      "at": [
+       0,
+       1.45,
+       -7.7
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@k10+0.9",
+      "pos": [
+       -1.25,
+       1.6,
+       -9.4
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k11-0.3",
+      "pos": [
+       -1.3,
+       1.62,
+       -9.45
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@k11+0.9",
+      "pos": [
+       -4.4,
+       2.2,
+       -11.6
+      ],
+      "at": [
+       0,
+       1.75,
+       -7.8
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@end",
+      "pos": [
+       -4.0,
+       2.3,
+       -11.2
+      ],
+      "at": [
+       0,
+       1.75,
+       -7.8
+      ],
+      "fov": 42
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@k8",
+       "@k9-0.1"
+      ],
+      "names": [
+       "Horizontal_Stabilizer"
+      ]
+     },
+     {
+      "t": [
+       "@k9",
+       "@k10-0.1"
+      ],
+      "names": [
+       "Elevator_L",
+       "Elevator_R"
+      ]
+     },
+     {
+      "t": [
+       "@k10",
+       "@k11-0.1"
+      ],
+      "names": [
+       "Elevator_Trim_Tab"
+      ]
+     },
+     {
+      "t": [
+       "@k11",
+       "@k12-0.1"
+      ],
+      "names": [
+       "Vertical_Fin",
+       "Dorsal_Fin"
+      ]
+     },
+     {
+      "t": [
+       "@k12",
+       "@end"
+      ],
+      "names": [
+       "Rudder"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k8",
+       "@k9-0.1"
+      ],
+      "text": "Horizontal stabilizer",
+      "at": [
+       -1.3,
+       1.25,
+       -7.3
+      ],
+      "dx": 0,
+      "dy": -30
+     },
+     {
+      "t": [
+       "@k9",
+       "@k10-0.1"
+      ],
+      "text": "Elevator",
+      "at": [
+       -1.2,
+       1.2,
+       -8.1
+      ],
+      "dx": 0,
+      "dy": 34
+     },
+     {
+      "t": [
+       "@k10+0.9",
+       "@k11-0.1"
+      ],
+      "text": "Trim tab",
+      "at": [
+       -0.45,
+       1.2,
+       -8.1
+      ],
+      "dx": 0,
+      "dy": -60
+     },
+     {
+      "t": [
+       "@k11+0.9",
+       "@k12-0.1"
+      ],
+      "text": "Vertical stabilizer (fin)",
+      "at": [
+       0,
+       2.35,
+       -7.4
+      ],
+      "dx": -40,
+      "dy": -24
+     },
+     {
+      "t": [
+       "@k12",
+       "@end"
+      ],
+      "text": "Rudder",
+      "at": [
+       0,
+       2.0,
+       -8.15
+      ],
+      "dx": 30,
+      "dy": -10
+     }
+    ],
+    "rig": [
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@k9>Elevator: hinged to the back of it. The elevator pitches the nose-0.4",
+       "@k9>Elevator: hinged to the back of it. The elevator pitches the nose+0.4"
+      ],
+      "to": 1
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@k9>Elevator: hinged to the back of it. The elevator pitches the nose up and down.-0.2",
+       "@k9>Elevator: hinged to the back of it. The elevator pitches the nose up and down.+0.6"
+      ],
+      "to": 0
+     },
+     {
+      "k": "trim",
+      "t": [
+       "@k10>Trim tab: a small hinged tab on the elevator.+0.2",
+       "@k10>Trim tab: a small hinged tab on the elevator.+1.2"
+      ],
+      "to": -1
+     },
+     {
+      "k": "trim",
+      "t": [
+       "@k10>Trim tab: a small hinged tab on the elevator. It takes away the pressure you'd otherwise hold on the controls.-0.6",
+       "@k10>Trim tab: a small hinged tab on the elevator. It takes away the pressure you'd otherwise hold on the controls.+0.4"
+      ],
+      "to": 0
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@k12>Rudder: hinged to the fin. It swings the nose left-0.4",
+       "@k12>Rudder: hinged to the fin. It swings the nose left+0.3"
+      ],
+      "to": -1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@k12>Rudder: hinged to the fin. It swings the nose left and right.-0.4",
+       "@k12>Rudder: hinged to the fin. It swings the nose left and right.+0.4"
+      ],
+      "to": 1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@k12>Rudder: hinged to the fin. It swings the nose left and right.+0.9",
+       "@k12>Rudder: hinged to the fin. It swings the nose left and right.+1.7"
+      ],
+      "to": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "Horizontal stabilizer: the fixed part of the tail that lies flat. It steadies the nose up and down.",
+     "cite": [
+      "phak-3-6",
+      "phak-5-12"
+     ]
+    },
+    {
+     "id": "k9",
+     "text": "Elevator: hinged to the back of it. The elevator pitches the nose up and down.",
+     "cite": [
+      "phak-3-6",
+      "phak-6-5"
+     ]
+    },
+    {
+     "id": "k10",
+     "text": "Trim tab: a small hinged tab on the elevator. It takes away the pressure you'd otherwise hold on the controls.",
+     "cite": [
+      "phak-3-6",
+      "phak-6-10"
+     ]
+    },
+    {
+     "id": "k11",
+     "text": "Vertical stabilizer, or fin: the fixed part that stands up. Like a weather vane, it keeps the nose pointed into the wind of flight.",
+     "cite": [
+      "phak-3-6",
+      "phak-5-19"
+     ]
+    },
+    {
+     "id": "k12",
+     "text": "Rudder: hinged to the fin. It swings the nose left and right.",
+     "cite": [
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The landing gear",
+   "about": "3D: low at the front left; the three wheels lit, the nosewheel steering, then the brake on the left main wheel close up",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       4.8,
+       1.05,
+       2.8
+      ],
+      "at": [
+       0.5,
+       0.45,
+       -2.0
+      ],
+      "fov": 48
+     },
+     {
+      "t": "@k14-0.3",
+      "pos": [
+       4.4,
+       1.0,
+       2.2
+      ],
+      "at": [
+       0.5,
+       0.45,
+       -2.0
+      ],
+      "fov": 48
+     },
+     {
+      "t": "@k14+1.1",
+      "pos": [
+       2.7,
+       0.75,
+       -1.9
+      ],
+      "at": [
+       1.25,
+       0.3,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.85,
+       0.78,
+       -2.1
+      ],
+      "at": [
+       1.25,
+       0.3,
+       -3.0
+      ],
+      "fov": 40
+     }
+    ],
+    "farNear": 0.3,
+    "parts": [
+     {
+      "t": [
+       "@k13",
+       "@k14-0.1"
+      ],
+      "names": [
+       "Main_Gear_Leg_L",
+       "Main_Gear_Leg_R",
+       "Main_Tire_L",
+       "Main_Tire_R",
+       "Main_Wheel_L",
+       "Main_Wheel_R",
+       "Wheel_Fairing_L",
+       "Wheel_Fairing_R",
+       "Nose_Tire",
+       "Nose_Wheel",
+       "Nose_Wheel_Fairing",
+       "Nose_Gear_Fork",
+       "Nose_Gear_Strut_Barrel",
+       "Nose_Gear_Torque_Links"
+      ]
+     },
+     {
+      "t": [
+       "@k14+1.0",
+       "@end"
+      ],
+      "names": [
+       "Brake_Disc_L",
+       "Brake_Caliper_L",
+       "Brake_Disc_R",
+       "Brake_Caliper_R",
+       "Brake_Line_Leg_L",
+       "Brake_Line_Leg_R"
+      ],
+      "through": true
+     }
+    ],
+    "labels": [
+     {
+      "t": [
+       "@k13",
+       "@k14-0.1"
+      ],
+      "text": "Main gear",
+      "at": [
+       1.35,
+       0.05,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": 30
+     },
+     {
+      "t": [
+       "@k13>Landing gear: two main wheels and a nosewheel",
+       "@k14-0.1"
+      ],
+      "text": "Nosewheel",
+      "at": [
+       0,
+       0.05,
+       -1.35
+      ],
+      "dx": 0,
+      "dy": 30
+     },
+     {
+      "t": [
+       "@k14+1.1",
+       "@end"
+      ],
+      "text": "Brake (inside the wheel fairing)",
+      "at": [
+       1.25,
+       0.3,
+       -3.0
+      ],
+      "dx": 0,
+      "dy": -120
+     }
+    ],
+    "rig": [
+     {
+      "k": "rudder",
+      "t": [
+       "@k13>Landing gear: two main wheels and a nosewheel. That layout is called tricycle gear, and you steer-0.2",
+       "@k13>Landing gear: two main wheels and a nosewheel. That layout is called tricycle gear, and you steer+0.6"
+      ],
+      "to": -1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@k13>Landing gear: two main wheels and a nosewheel. That layout is called tricycle gear, and you steer the nosewheel with the rudder pedals.-0.6",
+       "@k13>Landing gear: two main wheels and a nosewheel. That layout is called tricycle gear, and you steer the nosewheel with the rudder pedals.+0.4"
+      ],
+      "to": 1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@k14-0.4",
+       "@k14+0.6"
+      ],
+      "to": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k13",
+     "text": "Landing gear: two main wheels and a nosewheel. That layout is called tricycle gear, and you steer the nosewheel with the rudder pedals.",
+     "cite": [
+      "phak-3-7"
+     ]
+    },
+    {
+     "id": "k14",
+     "text": "Brakes: one on each main wheel, worked by your toes on the pedals, left and right separately.",
+     "cite": [
+      "phak-7-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Primary and secondary",
+   "about": "Board: the primary and the secondary flight controls",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Flight controls",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k15>One more pair of words.+0.1",
+      "head": "Primary",
+      "body": "Ailerons, elevator, rudder",
+      "tone": "amber"
+     },
+     {
+      "t": "@k15>One more pair of words. Ailerons, elevator and rudder are the primary flight controls.+0.1",
+      "head": "Secondary",
+      "body": "Flaps, trim"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k15",
+     "text": "One more pair of words. Ailerons, elevator and rudder are the primary flight controls. Flaps and trim are the secondary flight controls.",
+     "cite": [
+      "phak-6-2",
+      "phak-6-8"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

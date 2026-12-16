@@ -1,0 +1,550 @@
+{
+ "id": "ab-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Airframe mistakes, and the recap",
+ "music": 4,
+ "poster": 8.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The control lock",
+   "about": "3D from the pilot's seat: the control wheel lit",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       0.27,
+       1.76,
+       -2.72
+      ],
+      "at": [
+       0.29,
+       1.32,
+       -2.0
+      ],
+      "fov": 52
+     },
+     {
+      "t": "@end",
+      "pos": [
+       0.27,
+       1.76,
+       -2.72
+      ],
+      "at": [
+       0.29,
+       1.3,
+       -2.0
+      ],
+      "fov": 44
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m2",
+       "@end"
+      ],
+      "names": [
+       "Control_Wheel_L"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Here are the airframe mistakes that catch new pilots, and the fix for each.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "One: the control lock. While it's in, the controls can't move. Remove it in the cabin before anything else, and put it back in when you secure the airplane after the flight.",
+     "cite": [
+      "afh-2-5",
+      "afh-2-23"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Full and free",
+   "about": "3D from above and behind: all the control surfaces lit, moving to their stops one after another",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 1,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       5.5,
+       6.5,
+       -15.5
+      ],
+      "at": [
+       0,
+       1.4,
+       -4.6
+      ],
+      "fov": 44
+     },
+     {
+      "t": "@end",
+      "pos": [
+       4.0,
+       6.0,
+       -14.5
+      ],
+      "at": [
+       0,
+       1.4,
+       -4.6
+      ],
+      "fov": 44
+     }
+    ],
+    "parts": [
+     {
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron",
+       "@end"
+      ],
+      "names": [
+       "Aileron_L",
+       "Aileron_R",
+       "Elevator_L",
+       "Elevator_R",
+       "Rudder"
+      ]
+     }
+    ],
+    "rig": [
+     {
+      "k": "yoke_roll",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron-0.2",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron+0.5"
+      ],
+      "to": -1
+     },
+     {
+      "k": "yoke_roll",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron+0.6",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator+0.1"
+      ],
+      "to": 1
+     },
+     {
+      "k": "yoke_roll",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator+0.2",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder-0.2"
+      ],
+      "to": 0
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator-0.1",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator+0.5"
+      ],
+      "to": 1
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator+0.6",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder+0.2"
+      ],
+      "to": -1
+     },
+     {
+      "k": "yoke_pitch",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder+0.3",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder, in every direction.-0.3"
+      ],
+      "to": 0
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder+0.6"
+      ],
+      "to": -1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder+0.7",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder, in every direction.+0.2"
+      ],
+      "to": 1
+     },
+     {
+      "k": "rudder",
+      "t": [
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder, in every direction.+0.3",
+       "@m3>Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder, in every direction. The handbook+0.2"
+      ],
+      "to": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Two: a lazy control check. Before takeoff, move the controls through their entire range: full aileron, elevator and rudder, in every direction. The handbook says not doing that is not acceptable.",
+     "cite": [
+      "afh-2-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim, skin, tires",
+   "about": "3D: the trim tab, then the wing strut attach point, then the left main tire close up",
+   "demo": "plane3d",
+   "cfg": {
+    "load": {
+     "seats": {
+      "pilot": 0,
+      "front": 0,
+      "rearL": 0,
+      "rearR": 0
+     },
+     "bags": [],
+     "fuelGal": 44
+    },
+    "grade": "saturate(1.05) sepia(.05)",
+    "cam": [
+     {
+      "t": 0,
+      "pos": [
+       -1.25,
+       1.6,
+       -9.4
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@m5-0.3",
+      "pos": [
+       -1.4,
+       1.65,
+       -9.55
+      ],
+      "at": [
+       -0.45,
+       1.13,
+       -8.1
+      ],
+      "fov": 32
+     },
+     {
+      "t": "@m5+0.6",
+      "pos": [
+       4.6,
+       1.3,
+       -0.9
+      ],
+      "at": [
+       1.7,
+       1.4,
+       -2.7
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@m6-0.3",
+      "pos": [
+       4.4,
+       1.3,
+       -1.1
+      ],
+      "at": [
+       1.7,
+       1.4,
+       -2.7
+      ],
+      "fov": 46
+     },
+     {
+      "t": "@m6+0.6",
+      "pos": [
+       2.6,
+       0.55,
+       -1.6
+      ],
+      "at": [
+       1.3,
+       0.28,
+       -3.0
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@m7-0.3",
+      "pos": [
+       2.75,
+       0.6,
+       -1.9
+      ],
+      "at": [
+       1.3,
+       0.28,
+       -3.0
+      ],
+      "fov": 42
+     },
+     {
+      "t": "@m7+0.8",
+      "pos": [
+       2.7,
+       0.75,
+       -1.9
+      ],
+      "at": [
+       1.25,
+       0.3,
+       -3.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": "@end",
+      "pos": [
+       2.85,
+       0.78,
+       -2.1
+      ],
+      "at": [
+       1.25,
+       0.3,
+       -3.0
+      ],
+      "fov": 40
+     }
+    ],
+    "farNear": 0.3,
+    "parts": [
+     {
+      "t": [
+       "@m4",
+       "@m5-0.1"
+      ],
+      "names": [
+       "Elevator_Trim_Tab"
+      ]
+     },
+     {
+      "t": [
+       "@m5+0.6",
+       "@m6-0.1"
+      ],
+      "names": [
+       "Wing_Strut_L",
+       "Wing_L"
+      ]
+     },
+     {
+      "t": [
+       "@m6+0.6",
+       "@m7-0.1"
+      ],
+      "names": [
+       "Main_Tire_L"
+      ]
+     },
+     {
+      "t": [
+       "@m7+0.8",
+       "@end"
+      ],
+      "names": [
+       "Brake_Disc_L",
+       "Brake_Caliper_L",
+       "Brake_Disc_R",
+       "Brake_Caliper_R",
+       "Brake_Line_Leg_L",
+       "Brake_Line_Leg_R",
+       "Main_Gear_Leg_L"
+      ],
+      "through": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Three: the trim. Set it for takeoff on the cabin check, and check it again before takeoff.",
+     "cite": [
+      "afh-2-5",
+      "afh-2-21"
+     ]
+    },
+    {
+     "id": "m5",
+     "text": "Four: a glance instead of a look. Damage hides along the rivet lines and at the attach points: ripples, creases, dents, and loose rivets.",
+     "cite": [
+      "afh-2-6"
+     ]
+    },
+    {
+     "id": "m6",
+     "text": "Five: the tires. A cut, a bulge or visible cord makes a tire unairworthy. Move the airplane a little, so you see the whole tire.",
+     "cite": [
+      "afh-2-11"
+     ]
+    },
+    {
+     "id": "m7",
+     "text": "Six: leaks. Look at the gear and the ground under it. Any amount of fluid leaking from the struts or the brakes is not acceptable.",
+     "cite": [
+      "afh-2-10",
+      "afh-2-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -4
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the recap cards",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 1 recap",
+    "title": "Airframe, controls, gear",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1>Now the recap. Five big pieces-0.2",
+      "head": "Five big pieces",
+      "body": "Fuselage, wings, empennage, landing gear, powerplant"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Hands",
+      "body": "Control wheel: ailerons and elevator"
+     },
+     {
+      "t": "@r2>The wheel works the ailerons and elevator; your feet-0.2",
+      "head": "Feet",
+      "body": "Rudder pedals: rudder, nosewheel, brakes"
+     },
+     {
+      "t": "@r2b-0.1",
+      "head": "Primary and secondary",
+      "body": "Ailerons, elevator, rudder; flaps and trim"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Walkaround",
+      "body": "Counterclockwise from the cabin door"
+     },
+     {
+      "t": "@r3>Walk around counterclockwise from the door. And the call-0.2",
+      "head": "Your call",
+      "body": "Is it in condition for safe flight?",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "Now the recap. Five big pieces: fuselage, wings, empennage, landing gear, and powerplant.",
+     "cite": [
+      "phak-3-3"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "The wheel works the ailerons and elevator; your feet work the rudder, the nosewheel and the brakes.",
+     "cite": [
+      "phak-6-3",
+      "phak-6-5",
+      "phak-6-8",
+      "phak-3-7"
+     ]
+    },
+    {
+     "id": "r2b",
+     "text": "Ailerons, elevator and rudder are the primary controls. Flaps and trim are secondary.",
+     "cite": [
+      "phak-6-2",
+      "phak-6-8"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "Walk around counterclockwise from the door. And the call on whether it's safe to fly is yours.",
+     "cite": [
+      "afh-2-6",
+      "cfr-91-7"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "Next, module two: the engine, the fuel, and the electrical system.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airplane Basics",
+ "course": "basics",
+ "shotnote": "All shots are 3D renders of the site's own Cessna model (models/c172s.glb), in the Section 3 airport or in the air, or boards drawn by the site's demo mode; all recorded frame by frame (no AI footage; saz, Dec 15 2026). No scenario data is used. Numbers on boards and labels are the ones the voice says; placards and dial markings printed on the model are part of the airplane."
+}

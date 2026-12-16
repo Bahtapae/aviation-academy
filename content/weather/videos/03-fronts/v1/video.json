@@ -1,0 +1,423 @@
+{
+ "id": "wx-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Rising air makes the weather",
+ "music": 0,
+ "poster": 70.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D side view: a towering cumulus grows into a mature thunderstorm with an anvil",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@a1>A clear morning can turn into towering cloud by the afternoon. To see it coming-0.3",
+      "ctl": "st",
+      "v": 1.5
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.4
+     },
+     {
+      "t": "@end",
+      "zoom": 1.0,
+      "fy": 0.45
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A clear morning can turn into towering cloud by the afternoon. To see it coming, you need one idea: rising air cools.",
+     "cite": [
+      "awh-12-2"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Let it rise far enough, and it cools to its dewpoint, and cloud forms.",
+     "cite": [
+      "awh-12-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A parcel rises",
+   "about": "3D side view and the balloon sounding: the parcel climbs, reaches its dewpoint at the cloud base and builds a cumulus",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises-0.2",
+      "slide": "h",
+      "to": 2000,
+      "dur": 7.5
+     },
+     {
+      "t": "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet the two meet, and cloud begins-0.2",
+      "slide": "h",
+      "to": 6000,
+      "dur": 4.5
+     }
+    ],
+    "num": [
+     [
+      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees-0.6",
+      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises",
+      "20"
+     ],
+     [
+      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet-0.9",
+      "@end",
+      "2,000"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.75,
+      "fy": 0.35
+     },
+     {
+      "t": "@end",
+      "zoom": 0.85,
+      "fy": 0.45
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet the two meet, and cloud begins: the cloud base.",
+     "cite": [
+      "awh-12-2",
+      "awh-12-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stable or unstable",
+   "about": "3D side view: the same lift on an unstable day, then on a stable day with an inversion",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
+      "ctl": "air",
+      "v": "s"
+     }
+    ],
+    "chip": [
+     [
+      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own-0.4",
+      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
+      "Unstable: it keeps rising"
+     ],
+     [
+      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
+      "@end",
+      "Stable: it sinks back"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.35
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.35
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder, it sinks back. That is stable air, and the cloud spreads out in a flat layer.",
+     "cite": [
+      "awh-13-2",
+      "awh-13-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A front lifts the air",
+   "about": "3D side view of a cold front and the surface map; the front moves through the field",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@a5>Something has to do the lifting, and a front is one way. Here a cold front-0.3",
+      "slide": "t",
+      "to": 240,
+      "dur": 11.0
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S5.m1753#type"
+     ],
+     [
+      0,
+      "S5.s1928#type"
+     ],
+     [
+      0,
+      "S5.m2153#type"
+     ],
+     [
+      0,
+      "S5.m1753#station"
+     ],
+     [
+      0,
+      "S5.s1928#station"
+     ],
+     [
+      0,
+      "S5.m2153#station"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.45
+     }
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "Something has to do the lifting, and a front is one way. Here a cold front pushes in under warm air and throws it up steeply: a narrow band of showers, sometimes thunderstorms, then a wind shift, and cooler, drier air.",
+     "cite": [
+      "awh-11-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The thunderstorm",
+   "about": "3D side view of a mature thunderstorm: updraft, downdraft with the rain, the gust front and the anvil",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.2,
+      "ctl": "st",
+      "v": 1.5
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.7,
+      "fy": 0.5
+     },
+     {
+      "t": "@end",
+      "zoom": 0.95,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "Give moist, unstable air a strong lift, and you get the most dangerous cloud of all. A thunderstorm always brings lightning, and usually strong gusts and heavy rain, sometimes hail. The handbook says to treat any of it as hazardous.",
+     "cite": [
+      "awh-22-1",
+      "awh-22-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the test",
+   "about": "Board: the ACS weather knowledge elements this module covers",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
+    "title": "What the test expects you to know",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@a7>That is why the private pilot test asks you to know stability-0.2",
+      "head": "Stability",
+      "body": "Why some air rises on its own"
+     },
+     {
+      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts-0.3",
+      "head": "Air masses and fronts",
+      "body": "What a front brings, and when"
+     },
+     {
+      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts, clouds-0.2",
+      "head": "Clouds",
+      "body": "Layers or towers"
+     },
+     {
+      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts, clouds, thunderstorms and microbursts-0.4",
+      "head": "Thunderstorms and microbursts",
+      "body": "What to avoid, and by how far",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "That is why the private pilot test asks you to know stability, air masses and fronts, clouds, thunderstorms and microbursts.",
+     "cite": [
+      "acs-wx"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D side view of a warm front: layered cloud lowering ahead of it as it moves in",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     5
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.3,
+      "slide": "t",
+      "to": 720,
+      "dur": 14.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.5
+     },
+     {
+      "t": "@end",
+      "zoom": 1.0,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a8",
+     "text": "In this module: the key terms, how a parcel makes cloud, a cold front and a warm front in the reports, a thunderstorm from the seat and on radar, and the mistakes to avoid.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

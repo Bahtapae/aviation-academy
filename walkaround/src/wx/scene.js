@@ -240,7 +240,7 @@ export async function createScene({ stage, over }) {
     c.near = 4; c.far = 170000; c.updateProjectionMatrix(); c.updateMatrixWorld(true); return c;
   }
   function renderView(i) {
-    const id = st.views[i], v = VIEWS[st.place][id], r = rects[i] || rects[0], H = stage.clientHeight, c = camFor(i); v.diagram = !!v.ortho; v.cam = c; v.rect = r;
+    const id = st.views[i], v = VIEWS[st.place][id], r = rects[i] || rects[0], H = stage.clientHeight, c = camFor(i); if (api.camHook) api.camHook(c, v, id, i); v.diagram = !!v.ortho; v.cam = c; v.rect = r;
     renderer.setViewport(r.x, H - r.y - r.h, r.w, r.h); renderer.setScissor(r.x, H - r.y - r.h, r.w, r.h); renderer.setScissorTest(true);
     st.eyeY = c.position.y; st.eyeX = c.position.x; applyWx(); envFor(v); renderer.setClearColor(v.diagram ? 0xcfe0ee : scene.fog.color, 1); renderer.clear(true, true, true);
     for (const m of cloudMats) m.userData.soft.value = v.diagram ? 0.16 : 0.5;
@@ -353,7 +353,7 @@ export async function createScene({ stage, over }) {
   }
   renderer.setAnimationLoop(() => frame(false));
   new ResizeObserver(() => { layout(); if (st.place) refreshMarks(); frame(true); }).observe(stage);
-  const api = { show, setWx, setP, setViews, tween, stopTweens, refreshMarks, hgrid, meta, VIEWS, st, B, renderer, viewName: (id) => (VIEWS[st.place] && VIEWS[st.place][id] ? VIEWS[st.place][id].name : id), viewIds: (place) => Object.keys(VIEWS[place] || {}),
+  const api = { show, setWx, setP, setViews, tween, stopTweens, refreshMarks, kick: () => { dirty = true; }, camHook: null, hgrid, meta, VIEWS, st, B, renderer, viewName: (id) => (VIEWS[st.place] && VIEWS[st.place][id] ? VIEWS[st.place][id].name : id), viewIds: (place) => Object.keys(VIEWS[place] || {}),
     exag: (i = 0) => { const pv = st.place && VIEWS[st.place], v = pv && st.views && pv[st.views[i]]; return v && v.cam && v.cam.userData.exag || 1; }, rectOf: (i) => rects[i],
     box: (id) => { const i = st.views.indexOf(id), v = VIEWS[st.place] && VIEWS[st.place][id]; if (i < 0 || !v || !v.ortho) return null; const r = rects[i] || rects[0]; return r ? orthoBox(v.ortho, r.w / r.h) : null; } };
   return api;

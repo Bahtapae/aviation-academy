@@ -1,0 +1,302 @@
+{
+ "id": "wx-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "From rising air to a storm",
+ "music": 2,
+ "poster": 60.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Work out the base",
+   "about": "3D side view and sounding: the parcel climbs and stops at the cloud base",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises-0.2",
+      "slide": "h",
+      "to": 2000,
+      "dur": 12.0
+     }
+    ],
+    "num": [
+     [
+      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees-0.6",
+      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises",
+      "20"
+     ],
+     [
+      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet-0.9",
+      "@end",
+      "2,000"
+     ]
+    ],
+    "chip": [
+     [
+      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about-0.3",
+      "@end",
+      "Spread ÷ 2.5 = base in thousands of feet"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.7,
+      "fy": 0.3
+     },
+     {
+      "t": "@end",
+      "zoom": 0.75,
+      "fy": 0.35
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet above the ground.",
+     "cite": [
+      "awh-12-2",
+      "awh-12-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Above the ground",
+   "about": "3D side view: the cumulus above its base on a day of rising air",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     2
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.4
+     },
+     {
+      "t": "@end",
+      "zoom": 0.7,
+      "fy": 0.45
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "It is an estimate of height above the ground, not above sea level. And it works for cloud made by air rising from the surface, like the cumulus on a warm afternoon.",
+     "cite": [
+      "awh-12-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three stages",
+   "about": "3D side view of one cell through its three stages",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.2,
+      "ctl": "st",
+      "v": 0.5
+     },
+     {
+      "t": "@d5>Then the mature stage-0.3",
+      "ctl": "st",
+      "v": 1.5
+     },
+     {
+      "t": "@d6>Last, the dissipating stage-0.3",
+      "ctl": "st",
+      "v": 2.5
+     }
+    ],
+    "chip": [
+     [
+      "@d4>Then a cell lives about 30 minutes, in three stages. First, towering cumulus-0.3",
+      "@d5>Then the mature stage-0.3",
+      "Towering cumulus"
+     ],
+     [
+      "@d5>Then the mature stage-0.3",
+      "@d6>Last-0.3",
+      "Mature"
+     ],
+     [
+      "@d6>Last, the dissipating stage-0.3",
+      "@end",
+      "Dissipating"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.9,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "A thunderstorm needs three things: enough water vapor, unstable air, and something to lift it, like a front, rising ground or a sea breeze.",
+     "cite": [
+      "awh-22-2"
+     ]
+    },
+    {
+     "id": "d4",
+     "text": "Then a cell lives about 30 minutes, in three stages. First, towering cumulus: all updraft, which can rise faster than 3,000 feet a minute.",
+     "cite": [
+      "awh-22-2"
+     ]
+    },
+    {
+     "id": "d5",
+     "text": "Then the mature stage, which begins when rain reaches the ground. The falling rain drags a downdraft down beside the updraft, and its cold air spreads out along the ground as a gust front. The hazards peak toward the end of this stage.",
+     "cite": [
+      "awh-22-3"
+     ]
+    },
+    {
+     "id": "d6",
+     "text": "Last, the dissipating stage. The downdraft takes over, the rain tapers off, and the cloud fades from below, leaving the anvil.",
+     "cite": [
+      "awh-22-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fronts do the lifting",
+   "about": "3D side views: cumulonimbus on the cold front, then the warm front's layers",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.3,
+      "slide": "t",
+      "to": 90,
+      "dur": 6.0
+     },
+     {
+      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently-0.4",
+      "study": [
+       "fronts",
+       5
+      ]
+     },
+     {
+      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently+0.2",
+      "slide": "t",
+      "to": 480,
+      "dur": 6.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.75,
+      "fx": 0.55,
+      "fy": 0.5
+     },
+     {
+      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front-0.5",
+      "zoom": 0.8,
+      "fx": 0.55,
+      "fy": 0.5
+     },
+     {
+      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front-0.3",
+      "zoom": 0.9,
+      "fy": 0.5
+     },
+     {
+      "t": "@end",
+      "zoom": 0.95,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d7",
+     "text": "Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently, so stable air spreads into wide layers of cloud and steady rain.",
+     "cite": [
+      "awh-11-6",
+      "awh-11-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

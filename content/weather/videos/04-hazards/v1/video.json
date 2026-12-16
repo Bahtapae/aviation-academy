@@ -1,0 +1,405 @@
+{
+ "id": "wx-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "The weather between the airports",
+ "music": 0,
+ "poster": 50.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D from the seat and from the side: the ridge west of the field, its tops in a cap cloud",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     1
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "An airport report tells you about the airport. Some of the weather that matters most to a small airplane is between the airports: over a ridge, inside a cloud, or in the air itself.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind across a ridge",
+   "about": "3D from the seat and the side: the airflow appears over the ridge, with the lee-side downdraft and the rotor",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     1
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@g3>With 20 knots or more-0.4",
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": "@g3>With 20 knots or more-0.4",
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "chip": [
+     [
+      "@g2>Today the field reports 10 miles and a few clouds at 10,000 feet. But the wind at 6,000 feet is from the west at 32 knots-1.0",
+      "@g3>With 20 knots-0.4",
+      "Wind at 6,000 ft: from the west at 32 kt"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 2
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g2",
+     "text": "Today the field reports 10 miles and a few clouds at 10,000 feet. But the wind at 6,000 feet is from the west at 32 knots, straight across the ridge.",
+     "cite": []
+    },
+    {
+     "id": "g3",
+     "text": "With 20 knots or more at ridge level, the handbook says to expect moderate or greater turbulence, strong updrafts and downdrafts, and rotors on the downwind side.",
+     "cite": [
+      "awh-19-10",
+      "awh-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ice on the wing",
+   "about": "3D: the wing in cloud below freezing; rime builds along the leading edge",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "icing",
+     1
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@g4>Inside a cloud below freezing, tiny droplets that are still liquid freeze the moment-0.4",
+      "slide": "m",
+      "to": 10,
+      "dur": 12.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 0,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -4,
+      "pitch": -2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g4",
+     "text": "Inside a cloud below freezing, tiny droplets that are still liquid freeze the moment they hit the airplane. Ice spoils the airflow: less lift, more drag. And the Cessna 172 is not approved to fly into known icing.",
+     "cite": [
+      "awh-20-2",
+      "awh-20-6",
+      "poh-ice"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A pilot report",
+   "about": "3D side view of the ridge, the pilot report and its place on the map",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "pirep",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@g5>And a pilot report is weather seen from the air: where it was met-0.3",
+      "tap": "S8.ua2#ov"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S8.ua2#type"
+     ],
+     [
+      "@g5b>This one came from a Piper-0.3",
+      "S8.ua2#tp"
+     ],
+     [
+      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence-0.6",
+      "S8.ua2#tb"
+     ],
+     [
+      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
+      "S8.ua2#rm"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.85,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence-0.6",
+      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
+      "S8.ua2#tb"
+     ],
+     [
+      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
+      "@end",
+      "S8.ua2#rm"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "g5",
+     "text": "And a pilot report is weather seen from the air: where it was met, when, how high, in what airplane, and what that pilot actually found.",
+     "cite": [
+      "awh-24-26"
+     ]
+    },
+    {
+     "id": "g5b",
+     "text": "This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds east of the ridge, the mark of a mountain wave.",
+     "cite": [
+      "awh-24-28",
+      "awh-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the test",
+   "about": "Board: the ACS weather elements this module covers",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
+    "title": "What the test expects you to know",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@g6>The private pilot test lists all of it: wind and mountain waves-0.3",
+      "head": "Mountain waves",
+      "body": "Wind across a ridge"
+     },
+     {
+      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence-0.2",
+      "head": "Turbulence",
+      "body": "Where it is worst, and why"
+     },
+     {
+      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level-0.3",
+      "head": "Icing and frost",
+      "body": "Supercooled water, rime and clear ice",
+      "tone": "amber"
+     },
+     {
+      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility-0.3",
+      "head": "Mountain obscuration",
+      "body": "Ridges hidden in cloud"
+     },
+     {
+      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility, and pilot reports-0.3",
+      "head": "Pilot reports",
+      "body": "What someone actually met"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "g6",
+     "text": "The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility, and pilot reports.",
+     "cite": [
+      "acs-wx"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D from the seat and from the side: the ridge and the wave clouds over it",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     2
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 5,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -3,
+      "dolly": 200
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g7",
+     "text": "In this module: the key terms, why the downwind side of a ridge is rough, how ice builds on a wing, how to read a pilot report and place it on your route, and the mistakes to avoid.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

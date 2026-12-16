@@ -1,0 +1,385 @@
+{
+ "id": "wx-2-v4",
+ "module": 2,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Two fogs, two causes",
+ "music": 3,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "A clear, calm evening",
+   "about": "3D from the air over the field; the evening report on the desk",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     5
+    ],
+    "reveal": [
+     [
+      0,
+      "S3.m0253#type"
+     ],
+     [
+      0,
+      "S3.m0253#station"
+     ],
+     [
+      "@k1>Evening at Aviationary Field. The report: calm wind-0.2",
+      "S3.m0253#wind"
+     ],
+     [
+      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles-0.3",
+      "S3.m0253#vis"
+     ],
+     [
+      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear-0.3",
+      "S3.m0253#sky0"
+     ],
+     [
+      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12-0.3",
+      "S3.m0253#td"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "dolly": 200
+     }
+    ],
+    "ring": [
+     [
+      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12 and dewpoint 10. A spread of only 2 degrees-0.3",
+      "@end",
+      "S3.m0253#td"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12 and dewpoint 10. A spread of only 2 degrees.",
+     "cite": [
+      "awh-24-10",
+      "awh-24-18"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "The Handbook lists what favors radiation fog: moist air near the ground, clear skies, and light wind. Under a clear sky the ground loses heat all night, and chills the air lying on it.",
+     "cite": [
+      "awh-18-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The night passes",
+   "about": "3D from the air: the night is shown in dawn light; fog grows from the low ground and covers the field; the morning report arrives",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     5
+    ],
+    "acts": [
+     {
+      "t": "@k3>Let the night pass-0.2",
+      "ctl": "go"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S3.m0253#type"
+     ],
+     [
+      0,
+      "S3.m1153#type"
+     ],
+     [
+      0,
+      "S3.m0253#station"
+     ],
+     [
+      0,
+      "S3.m1153#station"
+     ],
+     [
+      0,
+      "S3.m0253#wind"
+     ],
+     [
+      0,
+      "S3.m0253#vis"
+     ],
+     [
+      0,
+      "S3.m0253#sky0"
+     ],
+     [
+      0,
+      "S3.m0253#td"
+     ],
+     [
+      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind-0.3",
+      "S3.m1153#wind"
+     ],
+     [
+      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog-0.4",
+      "S3.m1153#vis"
+     ],
+     [
+      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog-0.2",
+      "S3.m1153#wx0"
+     ],
+     [
+      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet-0.9",
+      "S3.m1153#sky0"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "dolly": 400
+     }
+    ],
+    "ring": [
+     [
+      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet-0.8",
+      "@end",
+      "S3.m1153#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet.",
+     "cite": [
+      "awh-18-3",
+      "awh-24-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Dawn",
+   "about": "3D from the seat at dawn in fog: the runway fades a short way ahead",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S3.m1153",
+     "mk": []
+    },
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -5,
+      "pitch": 1
+     },
+     {
+      "t": "@end",
+      "yaw": 5,
+      "pitch": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "That is a ceiling too. Radiation fog usually burns off after sunrise, and generally before noon unless cloud moves in over it. So a field that was clear at bedtime can be closed at dawn.",
+     "cite": [
+      "awh-24-16",
+      "awh-18-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind off the lake",
+   "about": "3D from the air: the fog bank moves west from the lake over the field; the special report arrives",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     6
+    ],
+    "acts": [
+     {
+      "t": "@k6>The bank rolls across-0.4",
+      "ctl": "go"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S4.m1553#type"
+     ],
+     [
+      0,
+      "S4.s1631#type"
+     ],
+     [
+      0,
+      "S4.m1553#station"
+     ],
+     [
+      0,
+      "S4.s1631#station"
+     ],
+     [
+      "@k5>A different day. Mid-morning, some cloud, and an east wind at 8 knots-0.6",
+      "S4.m1553#wind"
+     ],
+     [
+      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet-0.5",
+      "S4.s1631#sky0"
+     ],
+     [
+      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist-0.4",
+      "S4.s1631#vis"
+     ],
+     [
+      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist-0.2",
+      "S4.s1631#wx0"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "dolly": 500
+     }
+    ],
+    "ring": [
+     [
+      "@k5>A different day. Mid-morning, some cloud, and an east wind at 8 knots-0.4",
+      "@k6>The bank-0.3",
+      "S4.m1553#wind"
+     ],
+     [
+      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet-0.4",
+      "@end",
+      "S4.s1631#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "A different day. Mid-morning, some cloud, and an east wind at 8 knots off the lake. No clear night is needed here. Advection fog forms when the wind carries moist air over a colder surface.",
+     "cite": [
+      "awh-18-4"
+     ]
+    },
+    {
+     "id": "k6",
+     "text": "The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist. From 10 miles to 2, in just over half an hour.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two fogs",
+   "about": "Board: radiation fog and advection fog side by side",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Watch it done",
+    "title": "Two fogs, two causes",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k7>Radiation fog needs-0.3",
+      "head": "Radiation fog",
+      "body": "Clear night, light wind, small spread. Forms in low ground first; burns off after sunrise"
+     },
+     {
+      "t": "@k7>Radiation fog needs a clear, calm night. Advection fog can come-0.3",
+      "head": "Advection fog",
+      "body": "Wind carries moist air over a colder surface. Day or night, under cloud"
+     },
+     {
+      "t": "@k7>Radiation fog needs a clear, calm night. Advection fog can come in daylight, under cloud. A wind up to about 15 knots deepens it. A stronger one lifts it-0.3",
+      "head": "Stronger wind",
+      "body": "Lifts advection fog into low stratus",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "Radiation fog needs a clear, calm night. Advection fog can come in daylight, under cloud. A wind up to about 15 knots deepens it. A stronger one lifts it into low stratus, rather than clearing it away.",
+     "cite": [
+      "awh-18-4"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,358 @@
+{
+ "id": "wx-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Ceiling, visibility, mist and fog",
+ "music": 1,
+ "poster": 60.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Ceiling",
+   "about": "3D: the pilot's view and the side view; each cloud group puts its layer in the sky, and the ceiling ruler marks the broken one",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
+      "tap": "S2.m1753#sky0"
+     },
+     {
+      "t": "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
+      "tap": "S2.m1753#sky1"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S2.m1753#type"
+     ],
+     [
+      0,
+      "S2.m1753#station"
+     ],
+     [
+      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
+      "S2.m1753#sky0"
+     ],
+     [
+      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
+      "S2.m1753#sky1"
+     ]
+    ],
+    "num": [
+     [
+      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
+      "@end",
+      "1,200"
+     ],
+     [
+      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
+      "@end",
+      "2,500"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500. The ceiling is 2,500, even though there is cloud lower down.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Visibility",
+   "about": "3D from the seat with the landmark labels: what is in sight at 8 miles",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S2.m1753",
+     "mk": [
+      "landmarks"
+     ]
+    },
+    "reports": [
+     "S2.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S2.m1753#type"
+     ],
+     [
+      0,
+      "S2.m1753#station"
+     ],
+     [
+      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles-0.4",
+      "S2.m1753#vis"
+     ]
+    ],
+    "num": [
+     [
+      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles. The power plant stacks-0.3",
+      "@end",
+      "Power plant"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -10
+     },
+     {
+      "t": "@end",
+      "yaw": 10
+     }
+    ],
+    "ring": [
+     [
+      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles-0.3",
+      "@end",
+      "S2.m1753#vis"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles. The power plant stacks, 7 miles away, are in sight.",
+     "cite": [
+      "awh-24-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flight categories",
+   "about": "Board: VFR, MVFR, IFR and LIFR with their ceilings and visibilities",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, flight categories",
+    "title": "Four colors on the weather map",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h3>Websites color reports by flight category. VFR is-0.2",
+      "head": "VFR",
+      "body": "Ceiling above 3,000 ft and visibility above 5 miles",
+      "tone": "ok"
+     },
+     {
+      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR-0.2",
+      "head": "MVFR",
+      "body": "Ceiling 1,000 to 3,000 ft, or 3 to 5 miles"
+     },
+     {
+      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is-0.2",
+      "head": "IFR",
+      "body": "Ceiling 500 to below 1,000 ft, or 1 to below 3 miles",
+      "tone": "no"
+     },
+     {
+      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is 500 to below 1,000 feet, or 1 to below 3 miles. And low IFR-0.2",
+      "head": "LIFR",
+      "body": "Ceiling below 500 ft, or below 1 mile",
+      "tone": "no"
+     },
+     {
+      "t": "@h4>The worse of the two sets the category. And the categories are for awareness-0.3",
+      "head": "For awareness only",
+      "body": "Not the basic VFR weather minimums of 14 CFR 91.155",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "h3",
+     "text": "Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is 500 to below 1,000 feet, or 1 to below 3 miles. And low IFR is a ceiling below 500 feet, or under 1 mile.",
+     "cite": [
+      "awh-3-28"
+     ]
+    },
+    {
+     "id": "h4",
+     "text": "The worse of the two sets the category. And the categories are for awareness only. They are not the legal VFR minimums.",
+     "cite": [
+      "awh-3-28"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mist and fog",
+   "about": "3D from the seat in mist: the visibility group and the mist group of a later report",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     4
+    ],
+    "reveal": [
+     [
+      0,
+      "S2.x3#type"
+     ],
+     [
+      0,
+      "S2.x3#station"
+     ],
+     [
+      "@h5>Mist, written BR-0.2",
+      "S2.x3#wx0"
+     ],
+     [
+      "@h5>Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles-0.6",
+      "S2.x3#vis"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 3
+     },
+     {
+      "t": "@end",
+      "yaw": -3
+     }
+    ],
+    "ring": [
+     [
+      "@h5>Mist, written BR-0.2",
+      "@h5>Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles. Fog, written FG-0.3",
+      "S2.x3#wx0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles. Fog, written FG, brings it below five-eighths of a mile, and its base is on the ground.",
+     "cite": [
+      "awh-18-9",
+      "awh-18-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The spread",
+   "about": "3D: dawn at the field in thick fog; the temperature and dewpoint are the same",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S3.m1153",
+     "mk": []
+    },
+    "reports": [
+     "S3.m1153"
+    ],
+    "reveal": [
+     [
+      0,
+      "S3.m1153#type"
+     ],
+     [
+      0,
+      "S3.m1153#station"
+     ],
+     [
+      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing-0.3",
+      "S3.m1153#td"
+     ],
+     [
+      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing-0.3",
+      "S3.m1153#wx0"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "ring": [
+     [
+      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing-0.3",
+      "@end",
+      "S3.m1153#td"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated.",
+     "cite": [
+      "awh-18-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

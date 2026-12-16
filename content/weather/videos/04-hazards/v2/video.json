@@ -1,0 +1,406 @@
+{
+ "id": "wx-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Waves, rotors, ice and pilot reports",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Wave, lee side, rotor",
+   "about": "3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     1
+    ],
+    "views": [
+     "side"
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.3,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0.3,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "chip": [
+     [
+      "@h2>The lee side-0.3",
+      "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form-0.4",
+      "Lee side: downwind"
+     ],
+     [
+      "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form-0.4",
+      "@h3>Lenticular-0.3",
+      "Rotor"
+     ],
+     [
+      "@h3>Lenticular clouds-0.3",
+      "@end",
+      "Lenticular clouds"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.45
+     },
+     {
+      "t": "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor-0.5",
+      "zoom": 0.7,
+      "fx": 0.62,
+      "fy": 0.35
+     },
+     {
+      "t": "@h3>Lenticular-0.5",
+      "zoom": 0.7,
+      "fx": 0.62,
+      "fy": 0.35
+     },
+     {
+      "t": "@end",
+      "zoom": 0.7,
+      "fx": 0.55,
+      "fy": 0.7
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "A mountain wave forms when strong wind blows across a ridge and the air is stable. Instead of rising into storms, the air bounces up and down for miles downwind, like water flowing over a rock.",
+     "cite": [
+      "awh-16-2"
+     ]
+    },
+    {
+     "id": "h2",
+     "text": "The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form: rolling air with severe or even extreme turbulence.",
+     "cite": [
+      "awh-16-10"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud at all to warn you.",
+     "cite": [
+      "awh-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mountain obscuration",
+   "about": "3D from the seat: the ridge tops hidden in the cap cloud",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     2
+    ],
+    "views": [
+     "seat"
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "Mountain obscuration means the ridges are hidden by cloud, rain or haze. A station in the valley can report VFR while a hiker up on the ridge is standing in fog.",
+     "cite": [
+      "awh-18-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Supercooled water",
+   "about": "3D: the wing in cloud; rime builds along the leading edge",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "icing",
+     1
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@h5>Supercooled water is water that is still liquid below freezing. It freezes when it strikes-0.4",
+      "slide": "m",
+      "to": 10,
+      "dur": 14.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 2
+     },
+     {
+      "t": "@end",
+      "yaw": -4,
+      "pitch": -2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Supercooled water is water that is still liquid below freezing. It freezes when it strikes the airframe. Rime is rough, milky ice from small droplets. Clear ice is glossy and forms from larger drops, and it is the more hazardous of the two.",
+     "cite": [
+      "awh-20-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Frost",
+   "about": "Board: what a thin, rough layer does to the wing",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, icing hazards",
+    "title": "Rough as coarse sandpaper",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift-0.2",
+      "head": "Lift",
+      "body": "Reduced by",
+      "num": "30%",
+      "tn": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent-0.8",
+      "tone": "no"
+     },
+     {
+      "t": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag-0.2",
+      "head": "Drag",
+      "body": "Increased by up to",
+      "num": "40%",
+      "tn": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag by up to 40 percent-0.8",
+      "tone": "no"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag by up to 40 percent.",
+     "cite": [
+      "awh-20-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pilot report",
+   "about": "3D side view of the ridge and a pilot report; its type, place and altitude are read",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "pirep",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.3",
+      "tap": "S8.ua2#ov"
+     }
+    ],
+    "reveal": [
+     [
+      "@h7>A pilot report is coded UA-0.3",
+      "S8.ua2#type"
+     ],
+     [
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.5",
+      "S8.ua2#ov"
+     ],
+     [
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
+      "S8.ua2#fl"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.85,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@h7>A pilot report is coded UA-0.3",
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met-0.3",
+      "S8.ua2#type"
+     ],
+     [
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.5",
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
+      "S8.ua2#ov"
+     ],
+     [
+      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
+      "@end",
+      "S8.ua2#fl"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "h7",
+     "text": "A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet. Pilot report altitudes are always above sea level.",
+     "cite": [
+      "awh-24-27",
+      "awh-24-26",
+      "awh-24-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Satellite",
+   "about": "The thunderstorm afternoon from above: the visible satellite image, then the infrared",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "pirep",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@h8>Last, satellite pictures. A visible image-0.3",
+      "tab": 1
+     },
+     {
+      "t": "@h8>Last, satellite pictures. A visible image shows cloud, but by daylight only. An infrared image-0.3",
+      "tab": 2
+     }
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "h8",
+     "text": "Last, satellite pictures. A visible image shows cloud, but by daylight only. An infrared image shows temperature, so high, cold cloud tops stand out, day or night.",
+     "cite": [
+      "awh-24-45",
+      "awh-24-47"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,455 @@
+{
+ "id": "wx-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words inside a METAR",
+ "music": 1,
+ "poster": 60.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Report and time",
+   "about": "Board: METAR, SPECI, Zulu time, AUTO",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "The report itself",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b1>A METAR-0.3",
+      "head": "METAR",
+      "body": "The routine hourly report"
+     },
+     {
+      "t": "@b1>A METAR is the routine weather report, made near the top of every hour. A SPECI-0.3",
+      "head": "SPECI",
+      "body": "A special report between the hourly ones"
+     },
+     {
+      "t": "@b2>Times are in Zulu-0.3",
+      "head": "Zulu (UTC)",
+      "body": "Coordinated Universal Time: the time group ends in Z"
+     },
+     {
+      "t": "@b3>AUTO-0.3",
+      "head": "AUTO",
+      "body": "Fully automated: no person checked it",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A METAR is the routine weather report, made near the top of every hour. A SPECI is a special report between them, when the weather changes enough to matter.",
+     "cite": [
+      "awh-24-5",
+      "awh-24-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Times are in Zulu, which is Coordinated Universal Time. The time group always ends with a Z.",
+     "cite": [
+      "awh-24-9"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "AUTO means the report was fully automated, with no person checking it.",
+     "cite": [
+      "awh-24-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind and gusts",
+   "about": "3D from the seat: the wind sock swings in the gusts; the wind group is picked on the desk",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      "wind"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.3",
+      "S1.m1753#wind"
+     ]
+    ],
+    "num": [
+     [
+      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.3",
+      "@end",
+      "wind sock"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6
+     },
+     {
+      "t": "@end",
+      "yaw": -10
+     }
+    ],
+    "ring": [
+     [
+      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.2",
+      "@end",
+      "S1.m1753#wind"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from {320|three two zero} at 12, gusting 20.",
+     "cite": [
+      "awh-24-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Visibility",
+   "about": "3D from the seat with the landmark labels: the turbines at 5 miles still seen, the stacks at 7 miles gone",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      "landmarks"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.3",
+      "S1.m1753#vis"
+     ]
+    ],
+    "num": [
+     [
+      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.3",
+      "@end",
+      "Wind turbines"
+     ],
+     [
+      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles, the wind turbines 5 miles away are in sight. The power plant stacks-0.3",
+      "@end",
+      "Power plant"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 6
+     }
+    ],
+    "ring": [
+     [
+      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.2",
+      "@end",
+      "S1.m1753#vis"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles, the wind turbines 5 miles away are in sight. The power plant stacks, 7 miles out, are lost in the rain.",
+     "cite": [
+      "awh-24-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Sky cover and ceiling",
+   "about": "Board: few, scattered, broken and overcast in eighths; the ceiling rule",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Sky cover, in eighths of the sky",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@b6>Sky cover is counted in eighths of the sky. Few is-0.3",
+      "head": "FEW",
+      "body": "Few",
+      "num": "up to 2/8",
+      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths-0.6"
+     },
+     {
+      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered-0.3",
+      "head": "SCT",
+      "body": "Scattered",
+      "num": "3/8 to 4/8",
+      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four-0.4"
+     },
+     {
+      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken-0.3",
+      "head": "BKN",
+      "body": "Broken",
+      "num": "5/8 to 7/8",
+      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven-0.4",
+      "tone": "amber"
+     },
+     {
+      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast-0.3",
+      "head": "OVC",
+      "body": "Overcast",
+      "num": "8/8",
+      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast, all eight-0.4",
+      "tone": "amber"
+     },
+     {
+      "t": "@b7>The ceiling-0.3",
+      "head": "Ceiling",
+      "body": "The lowest broken or overcast layer",
+      "tone": "no"
+     },
+     {
+      "t": "@b7>The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog or snow-0.3",
+      "head": "VV",
+      "body": "Vertical visibility into a hidden sky: also a ceiling",
+      "tone": "no"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "b6",
+     "text": "Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast, all eight.",
+     "cite": [
+      "awh-24-16"
+     ]
+    },
+    {
+     "id": "b7",
+     "text": "The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog or snow hides the whole sky, the report gives a vertical visibility, written VV, and that is the ceiling.",
+     "cite": [
+      "awh-24-15",
+      "awh-24-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Heights above the ground",
+   "about": "3D: the side view; the broken layer and its height appear with the ruler from the ground",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat",
+      "side"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      [
+       "layers",
+       {
+        "ceil": 0
+       }
+      ],
+      "ground"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.4",
+      "S1.m1753#sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.4",
+      "@end",
+      "BKN030"
+     ]
+    ],
+    "ring": [
+     [
+      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.3",
+      "@end",
+      "S1.m1753#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b8",
+     "text": "Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero} is broken at 3,000 feet above the field.",
+     "cite": [
+      "awh-24-15",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Dewpoint",
+   "about": "3D from the seat in the rain; the temperature and dewpoint group is picked",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753",
+     "mk": []
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@b9>The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9-0.4",
+      "S1.m1753#td"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 3,
+      "pitch": 4
+     },
+     {
+      "t": "@end",
+      "yaw": -1,
+      "pitch": 6
+     }
+    ],
+    "ring": [
+     [
+      "@b9>The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9-0.2",
+      "@end",
+      "S1.m1753#td"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b9",
+     "text": "The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9 and dewpoint 6: a spread of only 3 degrees, so the air is moist.",
+     "cite": [
+      "awh-24-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

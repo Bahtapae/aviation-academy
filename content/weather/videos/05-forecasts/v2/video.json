@@ -1,0 +1,349 @@
+{
+ "id": "wx-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key terms",
+ "title": "TAF, winds aloft, AIRMET and SIGMET",
+ "music": 1,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "TAF",
+   "about": "The KXYZ forecast with its timeline: the issue time and the valid period",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued-0.3",
+      "tap": "S11.taf#issued"
+     },
+     {
+      "t": "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from-0.3",
+      "tap": "S11.taf#valid"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S11.taf#type"
+     ],
+     [
+      0,
+      "S11.taf#station"
+     ],
+     [
+      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu-0.6",
+      "S11.taf#issued"
+     ],
+     [
+      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th-0.6",
+      "S11.taf#valid"
+     ]
+    ],
+    "num": [
+     [
+      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th-0.6",
+      "@end",
+      "0418"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "q1",
+     "text": "A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th.",
+     "cite": [
+      "awh-27-6",
+      "awh-27-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "FM, TEMPO, PROB30",
+   "about": "Board: the three change groups of a TAF",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, TAF change groups",
+    "title": "How a TAF changes over time",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@q2>Inside it, FM means from-0.3",
+      "head": "FM",
+      "body": "From: a lasting change; replaces everything before it"
+     },
+     {
+      "t": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary-0.3",
+      "head": "TEMPO",
+      "body": "Temporary: each an hour or less, more likely than not",
+      "tone": "amber"
+     },
+     {
+      "t": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is-0.3",
+      "head": "PROB30",
+      "body": "A chance of",
+      "num": "30%",
+      "tn": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is a 30 percent chance-0.8"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "q2",
+     "text": "Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is a 30 percent chance.",
+     "cite": [
+      "awh-27-15",
+      "awh-27-17"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Winds aloft",
+   "about": "3D cockpit view cruising toward the ridge, with the winds aloft blocks",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     3
+    ],
+    "views": [
+     "seat"
+    ],
+    "acts": [
+     {
+      "t": "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet-0.3",
+      "tap": "S11.fb1#XYW@6000"
+     }
+    ],
+    "num": [
+     [
+      "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet-0.8",
+      "@end",
+      "6000"
+     ],
+     [
+      "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet, {3035+02|three zero three five, plus zero two}-0.8",
+      "@end",
+      "3035+02"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "q3",
+     "text": "The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet, {3035+02|three zero three five, plus zero two} means: from 300 degrees true, at 35 knots, and plus 2 degrees Celsius. The direction is in tens of degrees. No wind is forecast within 1,500 feet of the station, and no temperature within 2,500.",
+     "cite": [
+      "awh-27-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "G-AIRMET",
+   "about": "3D from the seat and side of the ridge, with the advisory areas over the route map",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "advisories",
+     0
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "t": "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is-0.3",
+      "tap": "map#sierra"
+     },
+     {
+      "t": "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
+      "tap": "map#tango"
+     }
+    ],
+    "chip": [
+     [
+      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is-0.3",
+      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
+      "Sierra: IFR, mountain obscuration"
+     ],
+     [
+      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
+      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is-0.3",
+      "Tango: turbulence, wind, wind shear"
+     ],
+     [
+      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is-0.3",
+      "@end",
+      "Zulu: icing"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "q4",
+     "text": "A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is moderate icing.",
+     "cite": [
+      "awh-26-15",
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "SIGMET",
+   "about": "3D side view of a mature thunderstorm",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "advisories",
+     3
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.5
+     },
+     {
+      "t": "@end",
+      "zoom": 0.95,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q5",
+     "text": "A SIGMET is for hazards to every aircraft, such as severe turbulence or severe icing. A Convective SIGMET is for thunderstorms, and it always implies severe turbulence, severe icing and low-level wind shear.",
+     "cite": [
+      "awh-26-5",
+      "awh-26-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Briefings",
+   "about": "Board: standard, abbreviated and outlook briefings",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, weather briefings",
+    "title": "Three kinds of briefing",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@q6>And there are three kinds of briefing. Standard-0.2",
+      "head": "Standard",
+      "body": "The full picture before a flight"
+     },
+     {
+      "t": "@q6>And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated-0.2",
+      "head": "Abbreviated",
+      "body": "An update, or a delayed departure"
+     },
+     {
+      "t": "@q6>And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated: an update to an earlier briefing, or for a delayed departure. Outlook-0.2",
+      "head": "Outlook",
+      "body": "Departure six or more hours away"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "q6",
+     "text": "And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated: an update to an earlier briefing, or for a delayed departure. Outlook: for a departure six or more hours away.",
+     "cite": [
+      "awh-3-3",
+      "awh-3-4"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

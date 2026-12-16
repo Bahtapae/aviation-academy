@@ -1,0 +1,511 @@
+{
+ "id": "wx-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A front and a storm in the reports",
+ "music": 3,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Before the front",
+   "about": "3D side view of the cold front, the three reports and the surface map; the first report is read",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "reveal": [
+     [
+      0,
+      "S5.m1753#type"
+     ],
+     [
+      0,
+      "S5.s1928#type"
+     ],
+     [
+      0,
+      "S5.m2153#type"
+     ],
+     [
+      0,
+      "S5.m1753#station"
+     ],
+     [
+      0,
+      "S5.s1928#station"
+     ],
+     [
+      0,
+      "S5.m2153#station"
+     ],
+     [
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18-1.6",
+      "S5.m1753#wind"
+     ],
+     [
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles-0.6",
+      "S5.m1753#vis"
+     ],
+     [
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
+      "S5.m1753#td"
+     ]
+    ],
+    "num": [
+     [
+      "@e2>On the surface analysis the front is 32 miles west-0.6",
+      "@end",
+      "32"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18-1.6",
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
+      "S5.m1753#wind"
+     ],
+     [
+      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
+      "@end",
+      "S5.m1753#td"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13. Warm, moist air, ahead of the front.",
+     "cite": [
+      "awh-11-6"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "On the surface analysis the front is 32 miles west, moving east at 22 knots: about an hour and a half away.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The front passes",
+   "about": "3D side view and map: the clock moves until the front is at the field; the special report is read",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "acts": [
+     {
+      "t": 0.3,
+      "slide": "t",
+      "to": 90,
+      "dur": 5.0
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S5.m1753#type"
+     ],
+     [
+      0,
+      "S5.s1928#type"
+     ],
+     [
+      0,
+      "S5.m2153#type"
+     ],
+     [
+      0,
+      "S5.m1753#station"
+     ],
+     [
+      0,
+      "S5.s1928#station"
+     ],
+     [
+      0,
+      "S5.m2153#station"
+     ],
+     [
+      0,
+      "S5.m1753#wind"
+     ],
+     [
+      0,
+      "S5.m1753#vis"
+     ],
+     [
+      0,
+      "S5.m1753#td"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35-1.6",
+      "S5.s1928#wind"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles-0.5",
+      "S5.s1928#vis"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers-0.6",
+      "S5.s1928#wx0"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet-0.9",
+      "S5.s1928#sky0"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15-0.5",
+      "S5.s1928#td"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR-0.3",
+      "S5.s1928#rmk"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.75,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35-1.6",
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles-0.5",
+      "S5.s1928#wind"
+     ],
+     [
+      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR-0.3",
+      "@end",
+      "S5.s1928#rmk"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "e3",
+     "text": "At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR: pressure rising rapidly. The front is going through.",
+     "cite": [
+      "awh-11-6",
+      "awh-24-24"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Behind the front",
+   "about": "3D side view and map: the front has passed east of the field; the last report is read",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "acts": [
+     {
+      "t": 0.3,
+      "slide": "t",
+      "to": 240,
+      "dur": 6.0
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S5.m1753#type"
+     ],
+     [
+      0,
+      "S5.s1928#type"
+     ],
+     [
+      0,
+      "S5.m2153#type"
+     ],
+     [
+      0,
+      "S5.m1753#station"
+     ],
+     [
+      0,
+      "S5.s1928#station"
+     ],
+     [
+      0,
+      "S5.m2153#station"
+     ],
+     [
+      0,
+      "S5.m1753#wind"
+     ],
+     [
+      0,
+      "S5.m1753#vis"
+     ],
+     [
+      0,
+      "S5.m1753#td"
+     ],
+     [
+      0,
+      "S5.s1928#wind"
+     ],
+     [
+      0,
+      "S5.s1928#vis"
+     ],
+     [
+      0,
+      "S5.s1928#wx0"
+     ],
+     [
+      0,
+      "S5.s1928#sky0"
+     ],
+     [
+      0,
+      "S5.s1928#td"
+     ],
+     [
+      0,
+      "S5.s1928#rmk"
+     ],
+     [
+      "@e4>At 21 53: wind from {310|three one zero} at 14-0.4",
+      "S5.m2153#wind"
+     ],
+     [
+      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles-0.6",
+      "S5.m2153#vis"
+     ],
+     [
+      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet-1.0",
+      "S5.m2153#sky0"
+     ],
+     [
+      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4-0.4",
+      "S5.m2153#td"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.75,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.85,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4-0.4",
+      "@end",
+      "S5.m2153#td"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4. Cooler, drier and clearing, with a north-west wind, just as expected behind a cold front.",
+     "cite": [
+      "awh-11-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A storm in the report",
+   "about": "3D from the seat and from the side: the mature storm; the CB layer and the remarks",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     1
+    ],
+    "reveal": [
+     [
+      0,
+      "S7.m2153#type"
+     ],
+     [
+      0,
+      "S7.m2153#station"
+     ],
+     [
+      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet-1.2",
+      "S7.m2153#sky0"
+     ],
+     [
+      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.6",
+      "S7.m2153#rmk"
+     ]
+    ],
+    "ring": [
+     [
+      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet-1.2",
+      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.5",
+      "S7.m2153#sky0"
+     ],
+     [
+      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.6",
+      "@end",
+      "S7.m2153#rmk"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning to the north-west, and the storm north-west of the field, moving east.",
+     "cite": [
+      "awh-24-17",
+      "awh-24-19",
+      "awh-24-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The storm on radar",
+   "about": "3D from the seat and side with the radar mosaic and its timeline",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@e6>Now the radar. Radar shows precipitation-0.3",
+      "tap": "map#radar"
+     },
+     {
+      "t": "@e7>And the weather it shows-0.3",
+      "tab": 1
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S7.m2153#type"
+     ],
+     [
+      0,
+      "S7.m2153#station"
+     ]
+    ],
+    "num": [
+     [
+      "@e6>Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots-0.3",
+      "@end",
+      "2140"
+     ],
+     [
+      "@e6>Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots-0.3",
+      "@end",
+      "2152"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e6",
+     "text": "Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots.",
+     "cite": [
+      "awh-15-1",
+      "awh-3-2"
+     ]
+    },
+    {
+     "id": "e7",
+     "text": "And the weather it shows may be 15 to 20 minutes older than that stamp. So the heavy core may now be up to 8 miles east of where it is drawn.",
+     "cite": [
+      "awh-22-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

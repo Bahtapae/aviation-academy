@@ -1,0 +1,440 @@
+{
+ "id": "wx-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five ways to misread a forecast",
+ "music": 4,
+ "poster": 95.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The date changes",
+   "about": "The Cedar Flats forecast and its timeline across midnight UTC",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     5
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "airport",
+       "views": [
+        "seat",
+        "side"
+       ],
+       "all": [
+        "seat",
+        "side"
+       ],
+       "fromTaf": [
+        "S11.taf2",
+        1
+       ],
+       "mk": [
+        [
+         "layers",
+         {
+          "ceil": 0
+         }
+        ],
+        "ground"
+       ],
+       "illus": "Simulated view of that forecast, drawn at KXYZ for scale"
+      }
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S11.taf2#type"
+     ],
+     [
+      0,
+      "S11.taf2#station"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: the date at 0000Z"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "t1",
+     "text": "Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that.",
+     "cite": [
+      "awh-27-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "An analysis is the past",
+   "about": "3D side view of the cold front and the surface analysis",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "charts",
+     0
+    ],
+    "reveal": [
+     [
+      0,
+      "S5.m1753#type"
+     ],
+     [
+      0,
+      "S5.m1753#station"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: an analysis as a forecast"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.45
+     }
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "t2",
+     "text": "Mistake two: reading a surface analysis as a forecast. It shows where the fronts and pressure systems were, from observations, at the time printed on it.",
+     "cite": [
+      "awh-25-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No SIGMET is not smooth air",
+   "about": "3D from the seat and side: the ridge in strong wind, with the turbulence advisory over the route",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "advisories",
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: no SIGMET, so smooth"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "t3",
+     "text": "Mistake three: thinking no SIGMET means smooth air. Moderate turbulence and moderate icing are in the AIRMETs, and they matter most to small airplanes.",
+     "cite": [
+      "awh-26-5",
+      "awh-26-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Old news",
+   "about": "The briefing desk at 2000Z: the old pilot report, the newer report and the amended forecast",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "briefing",
+     5
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "airport",
+       "views": [
+        "seat"
+       ],
+       "from": "S14.m1853"
+      }
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S14.ua#type"
+     ],
+     [
+      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
+      "S14.ua#tm"
+     ],
+     [
+      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
+      "S14.ua#rm"
+     ],
+     [
+      0,
+      "S14.w1855#type"
+     ],
+     [
+      0,
+      "S14.tafA#type"
+     ],
+     [
+      0,
+      "S14.w1855#station"
+     ],
+     [
+      0,
+      "S14.tafA#station"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: an old observation"
+     ]
+    ],
+    "ring": [
+     [
+      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
+      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40 was true at 16 40. By 20 Zulu-0.3",
+      "S14.ua#tm"
+     ]
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "t4",
+     "text": "Mistake four: leaning on an old observation. Pass open at 16 40 was true at 16 40. By 20 Zulu, a newer report and an amended forecast show the weather has moved in. And an amended TAF replaces the old one at once.",
+     "cite": [
+      "awh-3-2",
+      "awh-27-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The right block",
+   "about": "The three winds aloft blocks and the flight time on the timeline",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     4
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "mtn",
+       "views": [
+        "seat"
+       ],
+       "p": {
+        "cap": 0,
+        "wave": false
+       },
+       "illus": "Illustration: cruising west toward the ridge"
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: the first block on the page"
+     ]
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "t5",
+     "text": "Mistake five: taking the first winds aloft block on the page. Use the one whose for-use period holds your flight time.",
+     "cite": [
+      "awh-27-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module in four lines",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "Forecasts and the decision",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@t6>So: read the time-0.3",
+      "head": "Time first",
+      "body": "When was it observed, issued, valid?"
+     },
+     {
+      "t": "@t6>So: read the time of every product before what it says. Find the forecast-0.3",
+      "head": "Your arrival",
+      "body": "The group in force when you get there"
+     },
+     {
+      "t": "@t6>So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory-0.3",
+      "head": "Advisories",
+      "body": "Route, altitude and time all inside?"
+     },
+     {
+      "t": "@t6>So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory over your route, altitude and time. Then decide-0.3",
+      "head": "Decide",
+      "body": "Against your own minimums, then update",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "t6",
+     "text": "So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory over your route, altitude and time. Then decide against your own minimums, and update before you go.",
+     "cite": [
+      "awh-3-2",
+      "awh-27-15",
+      "awh-26-16",
+      "awh-3-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D from the seat: a clear day at the field",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     0
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 6
+     },
+     {
+      "t": "@end",
+      "yaw": -6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "t7",
+     "text": "That completes Weather and Weather Reports. Next in the course: airports and radio communication.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

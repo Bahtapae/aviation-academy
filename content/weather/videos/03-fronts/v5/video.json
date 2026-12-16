@@ -1,0 +1,356 @@
+{
+ "id": "wx-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five ways to misjudge rising air",
+ "music": 4,
+ "poster": 95.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "A front is not a timetable",
+   "about": "3D side view and the surface map: the cold front before it arrives",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     6
+    ],
+    "num": [
+     [
+      "@f1>Mistake one: treating a front's arrival as a timetable. 32 miles at 22 knots-1.2",
+      "@f1>Mistake one: treating a front's arrival as a timetable. 32 miles at 22 knots says about an hour and a half. But the analysis",
+      "32"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: a front on a timetable"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.45
+     }
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Mistake one: treating a front's arrival as a timetable. 32 miles at 22 knots says about an hour and a half. But the analysis is a snapshot of where the front was, and fronts speed up, slow down and push gusts out ahead. Expect it around then, and confirm with newer reports and radar.",
+     "cite": [
+      "awh-11-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Radar is not live",
+   "about": "3D from the seat with the radar mosaic: the storm ahead",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     3
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: radar as live"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "f2",
+     "text": "Mistake two: reading a radar picture as live. It shows where the storm was, and the guidance is never to use it alone to pick a way through a line of storms.",
+     "cite": [
+      "awh-22-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Clear air is not safe",
+   "about": "3D side view of the mature storm: the anvil and the gust front reach far from the rain",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.2,
+      "ctl": "st",
+      "v": 1.5
+     }
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: close in clear air"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.95,
+      "fy": 0.5
+     },
+     {
+      "t": "@end",
+      "zoom": 0.75,
+      "fx": 0.45,
+      "fy": 0.55
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f3",
+     "text": "Mistake three: thinking the clear air beside a storm is safe. Hail can fall miles from the cloud, and turbulence can reach 20 miles from the echo. Stay at least 20 miles from a severe or intense storm. Never fly under it or its anvil, and never take off or land with one approaching.",
+     "cite": [
+      "awh-22-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The gain is the warning",
+   "about": "3D side view: the path of an airplane taking off through a microburst",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     4
+    ],
+    "dock": false,
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: trusting the gain"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fx": 0.3,
+      "fy": 0.25
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fx": 0.7,
+      "fy": 0.25
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f4",
+     "text": "Mistake four: trusting a sudden gain in airspeed near a storm. In a microburst the headwind comes first, then the downdraft, then a tailwind that takes away airspeed and climb, close to the ground.",
+     "cite": [
+      "awh-22-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Above the ground",
+   "about": "3D side view: the cumulus base above the field",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     2
+    ],
+    "dock": false,
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: base above sea level"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.7,
+      "fy": 0.3
+     },
+     {
+      "t": "@end",
+      "zoom": 0.75,
+      "fy": 0.35
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f5",
+     "text": "Mistake five: reading the cloud base estimate as a height above sea level. It is above the ground, so add the field elevation for your altimeter.",
+     "cite": [
+      "awh-12-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module in four lines",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "Rising air, fronts and storms",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@f6>So: air that rises cools-0.3",
+      "head": "Rising air",
+      "body": "Cools; cloud forms where the spread reaches zero"
+     },
+     {
+      "t": "@f6>So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers-0.3",
+      "head": "Stability",
+      "body": "Stable: layers. Unstable: towers"
+     },
+     {
+      "t": "@f6>So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers, unstable air builds towers. Cold fronts are fast-0.3",
+      "head": "Fronts",
+      "body": "Cold: fast and narrow. Warm: slow and wide"
+     },
+     {
+      "t": "@f6>So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers, unstable air builds towers. Cold fronts are fast and narrow, warm fronts slow and wide. And give a severe-0.3",
+      "head": "Thunderstorms",
+      "body": "Severe or intense: at least",
+      "num": "20 miles",
+      "tn": "@f6>So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers, unstable air builds towers. Cold fronts are fast and narrow, warm fronts slow and wide. And give a severe or intense storm at least 20 miles-1.0",
+      "tone": "no"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "f6",
+     "text": "So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers, unstable air builds towers. Cold fronts are fast and narrow, warm fronts slow and wide. And give a severe or intense storm at least 20 miles.",
+     "cite": [
+      "awh-12-3",
+      "awh-13-2",
+      "awh-11-5",
+      "awh-11-6",
+      "awh-22-21"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D: the ridge west of the field with wind blowing across it",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     0
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "dolly": 250
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f7",
+     "text": "Next: mountains and turbulence, icing, and the pilot reports that tell you what is really out there.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

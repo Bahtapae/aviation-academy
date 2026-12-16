@@ -1,0 +1,421 @@
+{
+ "id": "wx-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five ways to misread the weather in between",
+ "music": 4,
+ "poster": 95.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "An airport is not a pass",
+   "about": "3D from the seat toward the ridge, with no weather drawn, and the terrain figure",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     4
+    ],
+    "reveal": [
+     [
+      0,
+      "S8.w1755#type"
+     ],
+     [
+      0,
+      "S8.w1755#station"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: an airport report for a pass"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2
+     },
+     {
+      "t": "@end",
+      "yaw": 2
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Mistake one: judging a mountain pass by a nearby airport report. Its cloud heights are above that airport, and its sensor looks straight up. It cannot see the ridge.",
+     "cite": [
+      "awh-24-15",
+      "awh-18-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Sea level, not ground",
+   "about": "3D from the seat in cloud and the temperature profile with the pilot report's altitude",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "pirep",
+     1
+    ],
+    "reveal": [
+     [
+      "@n2>Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level",
+      "S9.ua#fl"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: /FL above the ground"
+     ]
+    ],
+    "ring": [
+     [
+      "@n2>Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level",
+      "@end",
+      "S9.ua#fl"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "n2",
+     "text": "Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level. {FL050|F L zero five zero} over ground at 1,450 feet is only about 3,550 feet up.",
+     "cite": [
+      "awh-24-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Clear is not calm",
+   "about": "3D side view: the airflow and the rotor on the lee side of the ridge",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "mountain",
+     1
+    ],
+    "views": [
+     "side"
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.3,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0.3,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: clear sky, calm air"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.75,
+      "fx": 0.6,
+      "fy": 0.4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "n3",
+     "text": "Mistake three: taking a clear sky as calm air. With 20 knots or more across a ridge, expect turbulence downwind, cloud or no cloud.",
+     "cite": [
+      "awh-19-10",
+      "awh-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No icing, but where?",
+   "about": "3D from the seat and the profile: the \"no icing\" report sits above the cloud layer",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "icing",
+     3
+    ],
+    "reveal": [
+     [
+      0,
+      "S9.ua2#type"
+     ],
+     [
+      "@n4>Mistake four: reading \"no icing\"-0.3",
+      "S9.ua2#ic"
+     ],
+     [
+      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737-0.6",
+      "S9.ua2#tp"
+     ],
+     [
+      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud-0.5",
+      "S9.ua2#rm"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: no icing, so no ice"
+     ]
+    ],
+    "ring": [
+     [
+      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud-0.5",
+      "@end",
+      "S9.ua2#rm"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "n4",
+     "text": "Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud, three hours earlier. It says nothing about the inside of the cloud now.",
+     "cite": [
+      "awh-24-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Whose turbulence?",
+   "about": "The pilot report from the ridge: its aircraft type and turbulence",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "pirep",
+     0
+    ],
+    "reveal": [
+     [
+      0,
+      "S8.ua2#type"
+     ],
+     [
+      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate-0.3",
+      "S8.ua2#tb"
+     ],
+     [
+      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28-0.6",
+      "S8.ua2#tp"
+     ]
+    ],
+    "chip": [
+     [
+      0.3,
+      "@end",
+      "Mistake: someone else's \"light\""
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.85,
+      "fy": 0.45
+     }
+    ],
+    "ring": [
+     [
+      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28-0.6",
+      "@end",
+      "S8.ua2#tp"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "n5",
+     "text": "Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28, close to a Cessna in size, so always check what was flying.",
+     "cite": [
+      "awh-19-1",
+      "awh-24-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module in four lines",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "The weather between the airports",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@n6>So: strong wind across a ridge-0.3",
+      "head": "Ridges",
+      "body": "Strong wind across: rough air downwind",
+      "tone": "amber"
+     },
+     {
+      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing-0.3",
+      "head": "Icing",
+      "body": "Cloud below freezing: stay out",
+      "tone": "no"
+     },
+     {
+      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height-0.3",
+      "head": "Heights",
+      "body": "Convert to sea level before you compare"
+     },
+     {
+      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height to sea level before you compare. And a pilot report-0.3",
+      "head": "Pilot reports",
+      "body": "Place, time, height, aircraft"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "n6",
+     "text": "So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height to sea level before you compare. And a pilot report is only as useful as its place, time, height and aircraft.",
+     "cite": [
+      "awh-19-10",
+      "awh-20-7",
+      "awh-24-26"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D from the seat: the field under scattered cloud",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     0
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -5
+     },
+     {
+      "t": "@end",
+      "yaw": 5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "n7",
+     "text": "Next: the forecasts. TAFs, winds aloft, AIRMETs and SIGMETs, and putting a briefing together.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,485 @@
+{
+ "id": "wx-1-v1",
+ "module": 1,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "A report is a look at the past",
+ "music": 0,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D from the pilot's seat at KXYZ: light rain, low cloud, the wind sock swinging; the view turns slowly",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753"
+    },
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 9,
+      "pitch": 1
+     },
+     {
+      "t": "@end",
+      "yaw": -4,
+      "pitch": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Rain on the windshield, cloud over the field, and a gusty wind. What you can see from the seat is real, but it is only a small piece of the sky.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "Before a flight, the FAA expects more than a look outside. The pilot in command must become familiar with all available information about the flight, and away from the airport, that includes weather reports and forecasts.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The METAR",
+   "about": "3D from the seat with the report desk: the METAR fills in group by group as the voice reads it",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753",
+     "mk": []
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      "@a3>The first report you will read is the METAR-0.4",
+      "S1.m1753#type"
+     ],
+     [
+      "@a3>The first report you will read is the METAR-0.4",
+      "S1.m1753#station"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20-1.6",
+      "S1.m1753#wind"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles-0.5",
+      "S1.m1753#vis"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain-0.4",
+      "S1.m1753#wx0"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain. And there is broken cloud at 3,000 feet-0.6",
+      "S1.m1753#sky0"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain. And there is broken cloud at 3,000 feet, with an overcast layer at 5,000-0.5",
+      "S1.m1753#sky1"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 4
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ],
+    "ring": [
+     [
+      "@a4>This one says-0.2",
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility-0.3",
+      "S1.m1753#wind"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility-0.3",
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain. And there is-0.3",
+      "S1.m1753#vis"
+     ],
+     [
+      "@a4>This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain. And there is-0.3",
+      "@end",
+      "S1.m1753#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "The first report you will read is the METAR: the airport's routine weather report, made near the top of every hour.",
+     "cite": [
+      "awh-24-5"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "This one says the wind is from {320|three two zero} degrees at 12 knots, gusting 20. The visibility is 5 miles, in light rain. And there is broken cloud at 3,000 feet, with an overcast layer at 5,000.",
+     "cite": [
+      "awh-24-10",
+      "awh-24-11",
+      "awh-24-12",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Heights and time",
+   "about": "3D: the pilot's view above, the side view below with both cloud layers to scale; the time group appears",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat",
+      "side"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      [
+       "layers",
+       {
+        "ceil": 0
+       }
+      ],
+      "ground"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      0,
+      "S1.m1753#vis"
+     ],
+     [
+      0,
+      "S1.m1753#wx0"
+     ],
+     [
+      0,
+      "S1.m1753#sky0"
+     ],
+     [
+      0,
+      "S1.m1753#sky1"
+     ],
+     [
+      "@a6>And every report is a look at the past. It tells you what the weather was at the minute it was made, so the first thing to check is its time: the 8th, at 17 53-0.6",
+      "S1.m1753#time"
+     ]
+    ],
+    "num": [
+     [
+      "@a5>Every cloud height is measured above the airport, not above sea level. From the side, the layers sit at 3,000-0.6",
+      "@a6>And every report is a look at the past. It tells you what the weather was at the minute it was made, so the first thing-0.3",
+      "3,000"
+     ],
+     [
+      "@a5>Every cloud height is measured above the airport, not above sea level. From the side, the layers sit at 3,000 and 5,000-0.5",
+      "@a6>And every report is a look at the past. It tells you what the weather was at the minute it was made, so the first thing-0.3",
+      "5,000"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 2
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ],
+    "ring": [
+     [
+      "@a6>And every report is a look at the past. It tells you what the weather was at the minute it was made, so the first thing to check is its time: the 8th, at 17 53-0.4",
+      "@end",
+      "S1.m1753#time"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "Every cloud height is measured above the airport, not above sea level. From the side, the layers sit at 3,000 and 5,000 feet above the field.",
+     "cite": [
+      "awh-24-15"
+     ]
+    },
+    {
+     "id": "a6",
+     "text": "And every report is a look at the past. It tells you what the weather was at the minute it was made, so the first thing to check is its time: the 8th, at 17 53 Zulu.",
+     "cite": [
+      "awh-24-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The special report",
+   "about": "3D: the cloud comes down over the field; the SPECI arrives on the desk with its new cloud group",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat",
+      "side"
+     ],
+     "from": "S1.s1826",
+     "mk": [
+      [
+       "layers",
+       {
+        "ceil": 0
+       }
+      ],
+      "ground"
+     ]
+    },
+    "reports": [
+     "S1.m1753",
+     "S1.s1826"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#time"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      0,
+      "S1.m1753#vis"
+     ],
+     [
+      0,
+      "S1.m1753#wx0"
+     ],
+     [
+      0,
+      "S1.m1753#sky0"
+     ],
+     [
+      0,
+      "S1.m1753#sky1"
+     ],
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI-0.3",
+      "S1.s1826#type"
+     ],
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI-0.3",
+      "S1.s1826#station"
+     ],
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI, as soon as it can. Here, the cloud base came down from 3,000 feet to 1,200-0.6",
+      "S1.s1826#sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI, as soon as it can. Here, the cloud base came down from 3,000-0.6",
+      "@end",
+      "3,000"
+     ],
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI, as soon as it can. Here, the cloud base came down from 3,000 feet to 1,200-0.6",
+      "@end",
+      "1,200"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 2
+     }
+    ],
+    "ring": [
+     [
+      "@a7>When the weather changes enough between the hourly reports, the station sends a special report, a SPECI, as soon as it can. Here, the cloud base came down from 3,000 feet to 1,200-0.5",
+      "@end",
+      "S1.s1826#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "When the weather changes enough between the hourly reports, the station sends a special report, a SPECI, as soon as it can. Here, the cloud base came down from 3,000 feet to 1,200.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about airport reports",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, Area I, Task C",
+    "title": "Weather information",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@a8>On the checkride, the ACS lists airport observations-0.4",
+      "head": "Airport observations",
+      "body": "The METAR and the SPECI, with pilot reports (PA.I.C.K2a)"
+     },
+     {
+      "t": "@a8>On the checkride, the ACS lists airport observations, the METAR and the SPECI, among the weather products you must understand, and asks you to correlate weather information-0.4",
+      "head": "The decision",
+      "body": "Correlate weather information to make a go/no-go decision (PA.I.C.S3)",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "a8",
+     "text": "On the checkride, the ACS lists airport observations, the METAR and the SPECI, among the weather products you must understand, and asks you to correlate weather information to make a go or no-go decision.",
+     "cite": [
+      "acs-wx"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the side view of the field under its two cloud layers",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "side"
+     ],
+     "from": "S1.m1753",
+     "mk": []
+    },
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 1.0
+     },
+     {
+      "t": "@end",
+      "zoom": 0.9,
+      "fx": 0.3,
+      "fy": 0.3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a9",
+     "text": "In this module: the key terms, how a METAR is built, a report read from start to finish, and the common mistakes.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

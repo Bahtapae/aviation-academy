@@ -1,6 +1,9 @@
 // The course-page video players, made the same way as Section 11's videos (same brief, same tools):
 //   Section 2, Airplane basics: 15 videos (content/basics/videos/), #/course/basics, AABasicsVideos
 //   Section 3, How Airplanes Fly: 25 videos (content/flight/videos/), #/course/flight, AAFlightVideos
+//   Section 6, Weather and weather reports: 25 videos (content/weather/videos/), #/course/weather, AAWeatherVideos.
+//     Its video files are on Bunny Stream (the Pages site is near its 1 GB limit): index.json gives each one a `url`;
+//     captions, posters and transcripts are still served from the repo.
 // The list (index.json) is fetched once, the posters load lazily, and a video file is only requested when the student
 // presses play.
 //
@@ -77,7 +80,7 @@
     pl.innerHTML = `<div class="bv-vp">
       <div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.type)}: ${esc(v.title)}</h4><span class="small">${mmss(v.length)} · ${esc(v.id)} · Pending CFI review</span></div>
       <div class="bv-stage"><video controls playsinline preload="none" poster="${src}poster.jpg" width="1920" height="1080">
-        <source src="${src + esc(v.mp4)}" type="video/mp4"><track kind="captions" src="${src + esc(v.vtt)}" srclang="en" label="English captions" default></video></div>
+        <source src="${v.url ? esc(v.url) : src + esc(v.mp4)}" type="video/mp4"><track kind="captions" src="${src + esc(v.vtt)}" srclang="en" label="English captions" default></video></div>
       <div class="bv-marks" aria-hidden="true">${v.chapters.map((c) => `<i style="left:${(100 * c.at / v.length).toFixed(2)}%"></i>`).join('')}<b class="bv-prog"></b></div>
       <div class="bv-bar">
         <div class="bv-speed" role="group" aria-label="Playback speed">${SPEEDS.map((s) => `<button type="button" data-s="${s}" aria-pressed="${s === sp}">${s}x</button>`).join('')}</div>
@@ -120,4 +123,5 @@
  }
   window.AABasicsVideos = player({ base: 'content/basics/videos/', key: 'aviation-academy-basics-videos-v1', name: 'Airplane Basics', tryHref: 'basics/', tryText: 'Try it on the 3D Cessna' });
   window.AAFlightVideos = player({ base: 'content/flight/videos/', key: 'aviation-academy-flight-videos-v1', name: 'How Airplanes Fly', tryHref: 'aero/', tryText: 'Try it in How Airplanes Fly' });
+  window.AAWeatherVideos = player({ base: 'content/weather/videos/', key: 'aviation-academy-weather-videos-v1', name: 'The weather section', tryHref: 'weather/#study', tryText: 'Try it on the weather page' });
 })();

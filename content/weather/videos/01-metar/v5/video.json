@@ -1,0 +1,402 @@
+{
+ "id": "wx-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Six ways to misread a METAR",
+ "music": 4,
+ "poster": 50.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Above the airport",
+   "about": "3D: the side view of the field with its elevation label and the ceiling ruler from the ground",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "side"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      [
+       "layers",
+       {
+        "ceil": 0
+       }
+      ],
+      "ground"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000-0.3",
+      "S1.m1753#sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high-0.4",
+      "@end",
+      "1,450"
+     ],
+     [
+      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000-0.3",
+      "@end",
+      "3,000"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 1.0
+     },
+     {
+      "t": "@end",
+      "zoom": 0.94,
+      "fx": 0.25,
+      "fy": 0.2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000 is about 4,450 above sea level.",
+     "cite": [
+      "awh-24-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Not every layer",
+   "about": "3D: a low scattered layer under a higher broken one; the broken one is the ceiling",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
+      "tap": "S2.m1753#sky0"
+     },
+     {
+      "t": "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
+      "tap": "S2.m1753#sky1"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S2.m1753#type"
+     ],
+     [
+      0,
+      "S2.m1753#station"
+     ],
+     [
+      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
+      "S2.m1753#sky0"
+     ],
+     [
+      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
+      "S2.m1753#sky1"
+     ]
+    ],
+    "num": [
+     [
+      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
+      "@end",
+      "1,200"
+     ],
+     [
+      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
+      "@end",
+      "2,500"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "f2",
+     "text": "Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500 is, because only broken or overcast counts.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Half the horizon",
+   "about": "3D from the seat with the landmark labels: what can be seen in one direction is not the whole story",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat"
+     ],
+     "from": "S1.m1753",
+     "mk": [
+      "landmarks"
+     ]
+    },
+    "reports": [
+     "S1.m1753"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@f2b>And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles-0.3",
+      "S1.m1753#vis"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -14
+     },
+     {
+      "t": "@end",
+      "yaw": 14
+     }
+    ],
+    "ring": [
+     [
+      "@f2b>And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles-0.2",
+      "@end",
+      "S1.m1753#vis"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "f2b",
+     "text": "And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles reported.",
+     "cite": [
+      "awh-24-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three more",
+   "about": "Board: magnetic wind, the report's age, and CLR",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mistakes",
+    "title": "Three more",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@f3>Mistake three-0.3",
+      "head": "Wind is true",
+      "body": "A METAR gives it from true north",
+      "tone": "no"
+     },
+     {
+      "t": "@f4>Mistake four-0.3",
+      "head": "Check the time",
+      "body": "Zulu time: the report shows the past",
+      "tone": "no"
+     },
+     {
+      "t": "@f5>And mistake five-0.3",
+      "head": "CLR",
+      "body": "No cloud detected",
+      "num": "at or below 12,000 ft",
+      "tn": "@f5>And mistake five: taking clear at an automated station to mean a clear sky. CLR means no cloud was detected at or below 12,000 feet-0.9",
+      "tone": "no"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "f3",
+     "text": "Mistake three: reading the wind as magnetic. In a METAR it is from true north. The radio broadcasts give it from magnetic north.",
+     "cite": [
+      "awh-24-10",
+      "awh-3-15"
+     ]
+    },
+    {
+     "id": "f4",
+     "text": "Mistake four: forgetting how old the report is. The weather may have changed since. At Aviationary Field this morning, the ceiling fell 1,800 feet in half an hour.",
+     "cite": [
+      "awh-24-9"
+     ]
+    },
+    {
+     "id": "f5",
+     "text": "And mistake five: taking clear at an automated station to mean a clear sky. CLR means no cloud was detected at or below 12,000 feet.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "The airport report",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@f6>To recap. A METAR is the hourly report-0.3",
+      "head": "METAR and SPECI",
+      "body": "Hourly, and special between"
+     },
+     {
+      "t": "@f6>To recap. A METAR is the hourly report and a SPECI the special one between. Read it in order-0.3",
+      "head": "Always in order",
+      "body": "Station, time, wind, visibility, weather, sky, temp/dew, altimeter, remarks"
+     },
+     {
+      "t": "@f7>Wind is from true north-0.3",
+      "head": "Wind",
+      "body": "From true north"
+     },
+     {
+      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground-0.3",
+      "head": "Heights",
+      "body": "Above the ground"
+     },
+     {
+      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling-0.3",
+      "head": "Ceiling",
+      "body": "Lowest broken or overcast",
+      "tone": "amber"
+     },
+     {
+      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling is the lowest broken or overcast layer. And check the time first-0.3",
+      "head": "Time first",
+      "body": "Every report is the past",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "f6",
+     "text": "To recap. A METAR is the hourly report and a SPECI the special one between. Read it in order: station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks.",
+     "cite": [
+      "awh-24-5",
+      "awh-24-6",
+      "awh-24-7"
+     ]
+    },
+    {
+     "id": "f7",
+     "text": "Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling is the lowest broken or overcast layer. And check the time first.",
+     "cite": [
+      "awh-24-10",
+      "awh-24-15",
+      "awh-24-16",
+      "awh-24-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D from the air: the field and the low ground in the early light",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     5
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "dolly": 0
+     },
+     {
+      "t": "@end",
+      "dolly": 260
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f8",
+     "text": "Next, in module two: ceiling, visibility and fog.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

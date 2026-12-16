@@ -1,0 +1,390 @@
+{
+ "id": "wx-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "A forecast for when you will be there",
+ "music": 0,
+ "poster": 60.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D from the seat: a fine morning at the field, the wind sock barely moving",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     0
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -8
+     },
+     {
+      "t": "@end",
+      "yaw": 6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p1",
+     "text": "Saturday morning at Aviationary Field. Light wind, a few high clouds. Out of the windshield it is a fine day to fly through the pass to Cedar Flats.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Everything observed",
+   "about": "The briefing desk: the two airport reports and the pilot report from the pass",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     1
+    ],
+    "reveal": [
+     [
+      0,
+      "J.m1353#type"
+     ],
+     [
+      0,
+      "J.w1355#type"
+     ],
+     [
+      0,
+      "J.m1353#station"
+     ],
+     [
+      0,
+      "J.w1355#station"
+     ],
+     [
+      0,
+      "J.ua#type"
+     ],
+     [
+      "@p2>And everything observed agrees. Both airports report 10 miles-0.6",
+      "J.m1353#vis"
+     ],
+     [
+      "@p2>And everything observed agrees. Both airports report 10 miles-0.6",
+      "J.w1355#vis"
+     ],
+     [
+      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu-0.6",
+      "J.ua#tm"
+     ],
+     [
+      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear-0.5",
+      "J.ua#rm"
+     ]
+    ],
+    "ring": [
+     [
+      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear-0.5",
+      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear. But you are leaving-0.3",
+      "J.ua#rm"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "p2",
+     "text": "And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear. But you are leaving at 1 PM, five hours from now.",
+     "cite": [
+      "awh-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What is forecast",
+   "about": "The Cedar Flats forecast: the group in force when you would land, and the side view of that weather drawn at the field",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     2
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "airport",
+       "views": [
+        "seat",
+        "side"
+       ],
+       "all": [
+        "seat",
+        "side"
+       ],
+       "fromTaf": [
+        "J.taf2",
+        1
+       ],
+       "mk": [
+        [
+         "layers",
+         {
+          "ceil": 0
+         }
+        ],
+        "ground"
+       ],
+       "illus": "Simulated view of that forecast, drawn at KXYZ for scale"
+      }
+     },
+     {
+      "t": "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in-0.3",
+      "pick": "J.taf2#g1"
+     },
+     {
+      "t": "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in+0.2",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "J.taf2#type"
+     ],
+     [
+      0,
+      "J.taf2#station"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th-0.5",
+      "J.taf2#g1.fm"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12-0.3",
+      "J.taf2#g1.wind"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles-0.4",
+      "J.taf2#g1.vis"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers-0.6",
+      "J.taf2#g1.wx0"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet-0.9",
+      "J.taf2#g1.sky0"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000-0.6",
+      "J.taf2#g1.sky1"
+     ]
+    ],
+    "num": [
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet-0.9",
+      "@end",
+      "2,500"
+     ],
+     [
+      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000-0.6",
+      "@end",
+      "4,000"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "p3",
+     "text": "The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in.",
+     "cite": [
+      "awh-27-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The rule",
+   "about": "Board: 14 CFR 91.103, preflight action",
+   "demo": "board",
+   "cfg": {
+    "kicker": "14 CFR 91.103, Preflight action",
+    "title": "Reports and forecasts, before you go",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@p4>The rule says that before a flight away from the airport-0.4",
+      "head": "Every pilot in command",
+      "body": "Before a flight away from the vicinity of an airport"
+     },
+     {
+      "t": "@p4>The rule says that before a flight away from the airport, the pilot in command must become familiar with all available information-0.4",
+      "head": "All available information",
+      "body": "Including weather reports and forecasts",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "p4",
+     "text": "The rule says that before a flight away from the airport, the pilot in command must become familiar with all available information, including weather reports and forecasts.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the test",
+   "about": "Board: the ACS weather products and the decision",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
+    "title": "What the test expects you to know",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@p5>The private pilot test expects you to read a TAF-0.2",
+      "head": "TAF",
+      "body": "The forecast for one airport"
+     },
+     {
+      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft-0.2",
+      "head": "Winds aloft",
+      "body": "Wind and temperature at altitude"
+     },
+     {
+      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs-0.3",
+      "head": "AIRMET and SIGMET",
+      "body": "Hazards along the route"
+     },
+     {
+      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts-0.3",
+      "head": "GFA and outlook",
+      "body": "The picture between airports"
+     },
+     {
+      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts and the convective outlook, and then to make a go or no-go decision-0.4",
+      "head": "The decision",
+      "body": "Go, wait, or change the plan",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "p5",
+     "text": "The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts and the convective outlook, and then to make a go or no-go decision from all of it.",
+     "cite": [
+      "acs-wx"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D from the seat and the side: the ridge with cloud on its tops",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "advisories",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 4
+     },
+     {
+      "t": "@end",
+      "yaw": -4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p6",
+     "text": "In this module: the key terms, how to find the forecast for the time you will actually be there, how to lay an advisory over your route, a whole briefing worked through, and the mistakes to avoid.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

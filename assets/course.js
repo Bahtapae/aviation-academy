@@ -788,6 +788,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="wx-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${WEATHER_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="wx-videos" aria-labelledby="wxv-h">
+        <div class="bv-hd"><h2 id="wxv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, at the same airport, ridge and sky as the lessons. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="wx-src-h">
         <h2 id="wx-src-h">Where the facts come from</h2>
         <ul>
@@ -800,6 +804,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('weather')}
     </div>`;
+    if (window.AAWeatherVideos) window.AAWeatherVideos.mount($main.querySelector('#wx-videos'));
   }
   // ---------- SECTION 7: Airports and radio communication, from the seat of the Cessna (airports/) ----------
   function airportsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-airports-v1')) || {}; } catch { return {}; } }

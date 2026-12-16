@@ -1,0 +1,508 @@
+{
+ "id": "wx-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Why the station sent a special",
+ "music": 3,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The question",
+   "about": "3D: the pilot's view and the side view under the lower cloud; the two reports on the desk",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     2
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@e1>Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI-0.3",
+      "S1.s1826#type"
+     ],
+     [
+      "@e1>Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI-0.3",
+      "S1.s1826#station"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2
+     },
+     {
+      "t": "@end",
+      "yaw": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI. Something changed enough to matter. Which group was it?",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The criteria",
+   "about": "Board: some of the SPECI criteria from the Handbook's Table 24-2",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, Table 24-2",
+    "title": "When a special report is needed (part of the list)",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility-0.3",
+      "head": "Visibility",
+      "body": "Drops below",
+      "num": "3, 2 or 1 mile (and lower values)",
+      "tn": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles-0.3"
+     },
+     {
+      "t": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling-0.3",
+      "head": "Ceiling",
+      "body": "Passes through",
+      "num": "3,000, 1,500, 1,000 or 500 ft",
+      "tn": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling, when it passes 3,000-0.4",
+      "tone": "amber"
+     },
+     {
+      "t": "@e2>The rules are in a table+0.5",
+      "head": "Also",
+      "body": "Wind shifts, thunderstorms, some precipitation, and more"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling, when it passes 3,000, 1,500, 1,000 or 500 feet.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Not the visibility",
+   "about": "3D: the visibility group of the SPECI is picked and marked wrong",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@e3>Visibility fell-0.2",
+      "pick": "S1.s1826#vis"
+     },
+     {
+      "t": "@e3>Visibility fell from 5 miles to 3. But 3 is not below 3-0.3",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@e3>Visibility fell-0.2",
+      "S1.m1753#vis"
+     ],
+     [
+      0,
+      "S1.s1826#type"
+     ],
+     [
+      0,
+      "S1.s1826#station"
+     ],
+     [
+      "@e3>Visibility fell from 5 miles to 3-0.2",
+      "S1.s1826#vis"
+     ]
+    ],
+    "ring": [
+     [
+      "@e3>Visibility fell-0.2",
+      "@end",
+      "S1.s1826#vis"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e3",
+     "text": "Visibility fell from 5 miles to 3. But 3 is not below 3, so that alone is not the reason.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The ceiling",
+   "about": "3D: the cloud group of the SPECI is picked; the side view shows the ceiling now at 1,200 feet",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@e4>Now the sky. The broken layer came down-0.3",
+      "pick": "S1.s1826#sky0"
+     },
+     {
+      "t": "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200. That is a new, lower ceiling-0.4",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@e4>Now the sky. The broken layer came down from 3,000 feet-0.3",
+      "S1.m1753#sky0"
+     ],
+     [
+      0,
+      "S1.s1826#type"
+     ],
+     [
+      0,
+      "S1.s1826#station"
+     ],
+     [
+      "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200-0.3",
+      "S1.s1826#sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200-0.3",
+      "@end",
+      "1,200"
+     ]
+    ],
+    "ring": [
+     [
+      "@e4>Now the sky. The broken layer came down-0.2",
+      "@end",
+      "S1.s1826#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "Now the sky. The broken layer came down from 3,000 feet to 1,200. That is a new, lower ceiling, and on the way down it passed both 3,000 and 1,500 feet. Either one requires a special report.",
+     "cite": [
+      "awh-24-6",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The trend",
+   "about": "3D: the pilot's view and the side view under the lower ceiling; the next report arrives under the first",
+   "demo": "wx",
+   "cfg": {
+    "scene": {
+     "place": "airport",
+     "views": [
+      "seat",
+      "side"
+     ],
+     "from": "S1.m1853",
+     "mk": [
+      [
+       "layers",
+       {
+        "ceil": 1
+       }
+      ],
+      "ground"
+     ]
+    },
+    "reports": [
+     "S1.m1753",
+     "S1.m1853"
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet-0.3",
+      "S1.m1753#sky0"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
+      "S1.m1853#sky1"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles-0.3",
+      "S1.m1753#vis"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4-0.2",
+      "S1.m1853#vis"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist-0.4",
+      "S1.m1853#wx0"
+     ],
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist-0.4",
+      "S1.m1853#wx1"
+     ],
+     [
+      "@e5>Twenty-seven minutes later, the next hourly report-0.3",
+      "S1.m1853#type"
+     ],
+     [
+      "@e5>Twenty-seven minutes later, the next hourly report-0.3",
+      "S1.m1853#station"
+     ]
+    ],
+    "num": [
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
+      "@end",
+      "1,800"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 2
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ],
+    "ring": [
+     [
+      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
+      "@end",
+      "S1.m1853#sky1"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "Twenty-seven minutes later, the next hourly report comes in.",
+     "cite": [
+      "awh-24-5"
+     ]
+    },
+    {
+     "id": "e5b",
+     "text": "In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The next report",
+   "about": "3D from the seat on runway 36: the new report and its wind group; the wind sock label",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@e6>Wind is given as the direction it comes from. An airplane pointing north-0.3",
+      "fx": {
+       "mk": [
+        "wind"
+       ]
+      }
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1853#type"
+     ],
+     [
+      0,
+      "S1.m1853#station"
+     ],
+     [
+      "@e5w>Runway 36 is in use, and the wind is from-0.3",
+      "S1.m1853#wind"
+     ]
+    ],
+    "num": [
+     [
+      "@e6>Wind is given as the direction it comes from. An airplane pointing north-0.3",
+      "@end",
+      "wind sock"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -9
+     }
+    ],
+    "ring": [
+     [
+      "@e5w>Runway 36 is in use, and the wind is from-0.2",
+      "@end",
+      "S1.m1853#wind"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e5w",
+     "text": "Runway 36 is in use, and the wind is from {330|three three zero} degrees at 14 knots, gusting 22.",
+     "cite": [
+      "awh-24-10"
+     ]
+    },
+    {
+     "id": "e6",
+     "text": "Wind is given as the direction it comes from. An airplane pointing north has this wind ahead of it and from the left, so expect a crosswind from the left, stronger in the gusts.",
+     "cite": [
+      "awh-24-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "True and magnetic",
+   "about": "Board: where the wind is given from true north and where from magnetic north",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Aviation Weather Handbook, Table 3-5",
+    "title": "Which north?",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@e7>The runway number is magnetic and this wind is true-0.3",
+      "head": "Written reports",
+      "body": "METAR, SPECI, TAF: from true north"
+     },
+     {
+      "t": "@e7>The runway number is magnetic and this wind is true, so check the tower's broadcast too: on the radio-0.3",
+      "head": "Radio broadcasts",
+      "body": "ATIS, ASOS and AWOS by voice: from magnetic north",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "e7",
+     "text": "The runway number is magnetic and this wind is true, so check the tower's broadcast too: on the radio, wind is given from magnetic north.",
+     "cite": [
+      "awh-3-15"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,416 @@
+{
+ "id": "wx-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Parcels, stability, fronts and storms",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Parcel and cloud base",
+   "about": "3D side view and sounding: the parcel climbs to its cloud base",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     0
+    ],
+    "acts": [
+     {
+      "t": "@b1>A parcel is a bubble of air you imagine lifting, to see what the air will do. The spread is-0.3",
+      "slide": "h",
+      "to": 2000,
+      "dur": 8.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.75,
+      "fy": 0.35
+     },
+     {
+      "t": "@end",
+      "zoom": 0.7,
+      "fy": 0.3
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A parcel is a bubble of air you imagine lifting, to see what the air will do. The spread is the gap between its temperature and its dewpoint. Where that gap reaches zero, the air is saturated and cloud forms. That height is called the lifted condensation level: the cloud base.",
+     "cite": [
+      "awh-12-3",
+      "awh-13-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stable and unstable",
+   "about": "3D side view: the stable day with its inversion, then the unstable day",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.2,
+      "ctl": "air",
+      "v": "s"
+     },
+     {
+      "t": "@b2>Stable air resists being lifted. Pushed up, it sinks back, and its cloud forms in flat layers. Unstable air-0.3",
+      "ctl": "air",
+      "v": "u"
+     },
+     {
+      "t": "@b3>An inversion-0.3",
+      "ctl": "air",
+      "v": "s"
+     }
+    ],
+    "chip": [
+     [
+      0.3,
+      "@b2>Stable air resists being lifted. Pushed up, it sinks back, and its cloud forms in flat layers. Unstable air-0.3",
+      "Stable"
+     ],
+     [
+      "@b2>Stable air resists being lifted. Pushed up, it sinks back, and its cloud forms in flat layers. Unstable air-0.3",
+      "@b3>An inversion-0.3",
+      "Unstable"
+     ],
+     [
+      "@b3>An inversion-0.3",
+      "@end",
+      "Inversion: very stable"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.8,
+      "fy": 0.35
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.35
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Stable air resists being lifted. Pushed up, it sinks back, and its cloud forms in flat layers. Unstable air keeps rising once it starts, and its cloud heaps up into towers and showers.",
+     "cite": [
+      "awh-13-2",
+      "awh-13-1"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "An inversion is a layer where the air gets warmer with height instead of colder. That is very stable air.",
+     "cite": [
+      "awh-13-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fronts",
+   "about": "3D side views: a cold front, then a warm front",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "fronts",
+     3
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@b4>A front is the boundary between two air masses. At a cold front-0.3",
+      "slide": "t",
+      "to": 120,
+      "dur": 6.0
+     },
+     {
+      "t": "@b5>At a warm front-0.4",
+      "study": [
+       "fronts",
+       5
+      ]
+     },
+     {
+      "t": "@b5>At a warm front, warm air slides slowly up",
+      "slide": "t",
+      "to": 480,
+      "dur": 6.0
+     }
+    ],
+    "chip": [
+     [
+      "@b4>A front is the boundary between two air masses. At a cold front-0.3",
+      "@b5>At a warm front-0.4",
+      "Cold front: steep and narrow"
+     ],
+     [
+      "@b5>At a warm front-0.3",
+      "@end",
+      "Warm front: gentle and wide"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.85,
+      "fy": 0.45
+     },
+     {
+      "t": "@end",
+      "zoom": 0.9,
+      "fy": 0.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "A front is the boundary between two air masses. At a cold front, cold air pushes in and lifts the warm air steeply, so the weather comes in a narrow band.",
+     "cite": [
+      "awh-11-5",
+      "awh-11-6"
+     ]
+    },
+    {
+     "id": "b5",
+     "text": "At a warm front, warm air slides slowly up over the cold air on a gentle slope, so its layered cloud and rain spread far ahead of it.",
+     "cite": [
+      "awh-11-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "CB in a report",
+   "about": "3D from the seat and the side: a mature storm to the north-west; the CB layer and the remarks of the report",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     1
+    ],
+    "reveal": [
+     [
+      0,
+      "S7.m2153#type"
+     ],
+     [
+      0,
+      "S7.m2153#station"
+     ],
+     [
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet-1.0",
+      "S7.m2153#sky0"
+     ],
+     [
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet, and says where the storm is in the remarks-0.4",
+      "S7.m2153#rmk"
+     ]
+    ],
+    "num": [
+     [
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet-1.0",
+      "@end",
+      "SCT050CB"
+     ]
+    ],
+    "ring": [
+     [
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet-1.0",
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet, and says where the storm is in the remarks-0.5",
+      "S7.m2153#sky0"
+     ],
+     [
+      "@b6>Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet, and says where the storm is in the remarks-0.4",
+      "@end",
+      "S7.m2153#rmk"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b6",
+     "text": "Cumulonimbus is the thunderstorm cloud. A station with an observer adds CB to the cloud group, as in scattered cumulonimbus at 5,000 feet, and says where the storm is in the remarks.",
+     "cite": [
+      "awh-22-1",
+      "awh-24-17",
+      "awh-24-23"
+     ]
+    },
+    {
+     "id": "b7",
+     "text": "VC means in the vicinity, 5 to 10 miles from the airport. DSNT means distant, more than 10 miles away.",
+     "cite": [
+      "awh-3-14",
+      "awh-24-19"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Gust front and anvil",
+   "about": "3D side view of the mature storm: the outflow along the ground, then the anvil",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     0
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": 0.2,
+      "ctl": "st",
+      "v": 1.5
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.6,
+      "fx": 0.6,
+      "fy": 0.25
+     },
+     {
+      "t": "@b8>A gust front is the cold air from a storm's downdraft, spreading out along the ground well ahead of the storm. The anvil-0.6",
+      "zoom": 0.6,
+      "fx": 0.6,
+      "fy": 0.25
+     },
+     {
+      "t": "@b8>A gust front is the cold air from a storm's downdraft, spreading out along the ground well ahead of the storm. The anvil+1.2",
+      "zoom": 0.65,
+      "fx": 0.5,
+      "fy": 0.75
+     },
+     {
+      "t": "@end",
+      "zoom": 0.7,
+      "fx": 0.5,
+      "fy": 0.72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b8",
+     "text": "A gust front is the cold air from a storm's downdraft, spreading out along the ground well ahead of the storm. The anvil is the flat top, spread out downwind by the winds aloft.",
+     "cite": [
+      "awh-22-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Microburst",
+   "about": "3D side view: a microburst under the storm and the path of an airplane taking off through it",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "storms",
+     4
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "zoom": 0.9,
+      "fy": 0.4
+     },
+     {
+      "t": "@end",
+      "zoom": 0.8,
+      "fy": 0.35
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b9",
+     "text": "And a microburst is a small, violent downdraft that spreads out in all directions when it hits the ground. It is usually less than 2 and a half miles across, and over in 5 to 15 minutes.",
+     "cite": [
+      "awh-22-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

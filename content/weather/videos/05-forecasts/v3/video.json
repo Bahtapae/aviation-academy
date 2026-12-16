@@ -1,0 +1,350 @@
+{
+ "id": "wx-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "Find the forecast for your arrival",
+ "music": 2,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "A TAF is a timeline",
+   "about": "3D from the seat: the weather each forecast group expects, as the arrival time slides along the forecast",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@r1>A TAF is a timeline. Its first group is in force from the start, until the first FM replaces it. Move your arrival-0.3",
+      "slide": "eta",
+      "to": 600,
+      "dur": 7.0
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S11.taf#type"
+     ],
+     [
+      0,
+      "S11.taf#station"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "A TAF is a timeline. Its first group is in force from the start, until the first FM replaces it. Move your arrival along it, and the view shows what each group expects.",
+     "cite": [
+      "awh-27-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your arrival, in Zulu",
+   "about": "The KXYZ forecast and its timeline: the group in force at 0230Z on the 5th is picked",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     2
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "airport",
+       "views": [
+        "seat",
+        "side"
+       ],
+       "all": [
+        "seat",
+        "side"
+       ],
+       "fromTaf": [
+        "S11.taf",
+        2
+       ],
+       "mk": [
+        "landmarks",
+        [
+         "layers",
+         {
+          "ceil": 0
+         }
+        ],
+        "ground"
+       ],
+       "illus": "Simulated view of what the forecast group expects"
+      }
+     },
+     {
+      "t": "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that-0.3",
+      "pick": "S11.taf#g2"
+     },
+     {
+      "t": "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000+0.1",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S11.taf#type"
+     ],
+     [
+      0,
+      "S11.taf#station"
+     ],
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred-0.6",
+      "S11.taf#g2.fm"
+     ],
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20-0.5",
+      "S11.taf#g2.wind"
+     ],
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain-0.4",
+      "S11.taf#g2.vis"
+     ],
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain-0.4",
+      "S11.taf#g2.wx0"
+     ],
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000-0.6",
+      "S11.taf#g2.sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000-0.6",
+      "@end",
+      "2,000"
+     ]
+    ],
+    "chip": [
+     [
+      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu-0.5",
+      "@end",
+      "8:30 PM MDT on the 4th = 0230Z on the 5th"
+     ]
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "r2",
+     "text": "Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000.",
+     "cite": [
+      "awh-27-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Winds aloft: three choices",
+   "about": "The three winds aloft blocks and their for-use periods on the timeline",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "taf",
+     3
+    ],
+    "views": [
+     "seat"
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "scene": {
+       "place": "mtn",
+       "views": [
+        "seat"
+       ],
+       "p": {
+        "cap": 0,
+        "wave": false
+       },
+       "illus": "Illustration: cruising west toward the ridge"
+      }
+     },
+     {
+      "t": "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block-0.3",
+      "tap": "S11.fb1"
+     },
+     {
+      "t": "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet-0.3",
+      "tap": "S11.fb1#XYW@6000"
+     }
+    ],
+    "num": [
+     [
+      "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet-0.8",
+      "@end",
+      "6000"
+     ],
+     [
+      "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots-0.5",
+      "@end",
+      "3035+02"
+     ]
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "r3",
+     "text": "For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots.",
+     "cite": [
+      "awh-27-4",
+      "awh-27-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four facts",
+   "about": "The advisories over the route, in the terrain figure and on the timeline",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "advisories",
+     0
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "p": {
+       "cap": 0.6,
+       "wave": true
+      }
+     },
+     {
+      "t": 0,
+      "fx": {
+       "mk": [
+        [
+         "mtn",
+         {
+          "flow": true,
+          "seat": true
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra-0.3",
+      "tap": "map#sierra"
+     },
+     {
+      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango-0.3",
+      "tap": "map#tango"
+     },
+     {
+      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-1.0",
+      "tab": 1
+     },
+     {
+      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-0.8",
+      "tap": "alt#tango"
+     },
+     {
+      "t": "@r5>G-AIRMETs are snapshots-0.4",
+      "tab": 2
+     },
+     {
+      "t": "@r5>G-AIRMETs are snapshots-0.3",
+      "tap": "time#sierra"
+     }
+    ],
+    "num": [
+     [
+      "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-1.0",
+      "@end",
+      "14,000"
+     ]
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "r4",
+     "text": "An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet, over the whole route.",
+     "cite": [
+      "awh-26-16"
+     ]
+    },
+    {
+     "id": "r5",
+     "text": "G-AIRMETs are snapshots no more than three hours apart. Between two of them, assume the hazard is there. And an advisory matters to you only when your route, your altitude and your time are all inside it.",
+     "cite": [
+      "awh-26-15",
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

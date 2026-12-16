@@ -1,0 +1,302 @@
+{
+ "id": "wx-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "One briefing, two departure times",
+ "music": 3,
+ "poster": 70.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The plan",
+   "about": "3D from the seat at KXYZ, with the route map and the terrain along it",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     0
+    ],
+    "reveal": [
+     [
+      0,
+      "J.m1353#type"
+     ],
+     [
+      0,
+      "J.m1353#station"
+     ]
+    ],
+    "num": [
+     [
+      "@s1>Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles-0.5",
+      "@end",
+      "27"
+     ]
+    ],
+    "chip": [
+     [
+      "@s1>Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles, about 20 minutes at 6,500 feet, leaving at 1 PM. Your personal minimums-0.3",
+      "@end",
+      "Minimums: 3,000 ft ceiling · 5 miles · 2,000 ft above the pass"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "dh": 230
+   },
+   "lines": [
+    {
+     "id": "s1",
+     "text": "Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles, about 20 minutes at 6,500 feet, leaving at 1 PM. Your personal minimums: a 3,000 foot ceiling, 5 miles, and 2,000 feet above the pass.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The forecast for your landing",
+   "about": "The Cedar Flats forecast group for 1920Z and the terrain figure with the forecast cloud base",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast-0.3",
+      "pick": "J.taf2#g1"
+     },
+     {
+      "t": "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500. That is below-0.3",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "J.taf2#type"
+     ],
+     [
+      0,
+      "J.taf2#station"
+     ],
+     [
+      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu-0.5",
+      "J.taf2#g1.fm"
+     ],
+     [
+      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers-0.5",
+      "J.taf2#g1.vis"
+     ],
+     [
+      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers-0.5",
+      "J.taf2#g1.wx0"
+     ],
+     [
+      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500-0.7",
+      "J.taf2#g1.sky0"
+     ]
+    ],
+    "num": [
+     [
+      "@s3>And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet-1.0",
+      "@end",
+      "3,980"
+     ],
+     [
+      "@s3>And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet above sea level: lower than the 4,100 foot pass-0.8",
+      "@end",
+      "4,100"
+     ]
+    ],
+    "dh": 330
+   },
+   "lines": [
+    {
+     "id": "s2",
+     "text": "Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500. That is below your 3,000 foot minimum.",
+     "cite": [
+      "awh-27-15"
+     ]
+    },
+    {
+     "id": "s3",
+     "text": "And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet above sea level: lower than the 4,100 foot pass.",
+     "cite": [
+      "awh-27-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Decide",
+   "about": "The briefing map at the flight time: Sierra across the pass, and the forecast that improves later",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     3
+    ],
+    "reveal": [
+     [
+      0,
+      "J.taf2#type"
+     ],
+     [
+      0,
+      "J.taf2#station"
+     ],
+     [
+      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu-0.6",
+      "J.taf2#g2.fm"
+     ],
+     [
+      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu, to more than 6 miles-0.6",
+      "J.taf2#g2.vis"
+     ],
+     [
+      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu, to more than 6 miles and scattered cloud at 5,000-0.8",
+      "J.taf2#g2.sky0"
+     ]
+    ],
+    "ring": [
+     [
+      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu-0.6",
+      "@end",
+      "J.taf2#g2"
+     ]
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "s4",
+     "text": "And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu, to more than 6 miles and scattered cloud at 5,000.",
+     "cite": [
+      "awh-26-16",
+      "awh-27-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Same briefing, earlier departure",
+   "about": "3D from the seat with the timeline: the departure slides to 1500Z and the forecast groups in force change",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "flight",
+     6
+    ],
+    "acts": [
+     {
+      "t": "@s5>Now keep the briefing exactly as it is, and slide the departure earlier-0.3",
+      "slide": "dep",
+      "to": 0,
+      "dur": 5.0
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "J.taf#type"
+     ],
+     [
+      0,
+      "J.taf2#type"
+     ],
+     [
+      0,
+      "J.taf#station"
+     ],
+     [
+      0,
+      "J.taf2#station"
+     ]
+    ],
+    "chip": [
+     [
+      "@s5>Now keep the briefing exactly as it is, and slide the departure earlier. Leave at 15 Zulu-0.4",
+      "@end",
+      "Depart 1500Z: go"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "dh": 300
+   },
+   "lines": [
+    {
+     "id": "s5",
+     "text": "Now keep the briefing exactly as it is, and slide the departure earlier. Leave at 15 Zulu, 9 in the morning, and the same products support going. A briefing answers a question about one flight time.",
+     "cite": []
+    },
+    {
+     "id": "s6",
+     "text": "Whatever you choose, get an update before you leave: an abbreviated briefing, giving the time of the first one.",
+     "cite": [
+      "awh-3-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

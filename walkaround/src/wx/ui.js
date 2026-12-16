@@ -317,5 +317,5 @@ export function createUI() {
     else box.innerHTML = '<div class="fb-card"><h3>Lessons and the Test still work</h3><p>The reports, the timeline, the map, the terrain and winds figures and every question work as usual. Where the 3D view would show the weather from the seat or from the side, a picture of that view is shown.</p></div>';
   }
   initFallback({ page: 'weather', stage: $stage, loading: $('#loading'), host: document.body, cls: 'wx-fb', what: 'the reports and charts, with a picture of each view', alt: (b) => { fbKey = fbPicKey(); fbDraw(b, fbKey); fbTick(); }, onShow: () => { document.body.classList.add('no3d'); fbTick(); } });
-  return { ready, get S() { return S; }, V, LESSONS, BANK, TOPICS, goStudy, drawList, drawStart, startTest, submit, pick, optsOf, labelOf, isOk, tokensOf, state: () => ({ mode, li: cur.li, si: cur.si, stepOk, run, save, ctl: ctlState }), stepsTotal: STEPS_TOTAL };
+  return { ready, get S() { return S; }, rec: { showScene, fx, ctx, drawDock, drawViews, decode }, V, LESSONS, BANK, TOPICS, goStudy, drawList, drawStart, startTest, submit, pick, optsOf, labelOf, isOk, tokensOf, state: () => ({ mode, li: cur.li, si: cur.si, stepOk, run, save, ctl: ctlState }), stepsTotal: STEPS_TOTAL };
 }

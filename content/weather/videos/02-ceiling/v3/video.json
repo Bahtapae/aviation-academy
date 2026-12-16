@@ -1,0 +1,336 @@
+{
+ "id": "wx-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "Which one limits you?",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Move the ceiling",
+   "about": "3D: the pilot's view and the side view of the hill; the overcast slides down from 3,000 to 900 feet",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     2
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down-0.2",
+      "slide": "c",
+      "to": 900,
+      "dur": 7.0
+     }
+    ],
+    "chip": [
+     [
+      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet-0.2",
+      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000-0.2",
+      "Marginal VFR"
+     ],
+     [
+      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000-0.2",
+      "@end",
+      "IFR: the ceiling"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 1
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "j1",
+     "text": "A low ceiling and a low visibility are two different limits. To see the difference, keep one fixed and move the other.",
+     "cite": []
+    },
+    {
+     "id": "j2",
+     "text": "Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000 it is IFR. Every landmark is still in sight, but the top of Departure Hill is in the cloud. Notice that the visibility never changed. Only the ceiling did.",
+     "cite": [
+      "awh-3-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Move the visibility",
+   "about": "3D: the same views; the visibility falls step by step and the farthest landmarks fade first",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     3
+    ],
+    "dock": false,
+    "acts": [
+     {
+      "t": "@j3>Now put the cloud back at 3,000 feet and lower the visibility-0.2",
+      "slide": "v",
+      "to": 4,
+      "dur": 6.0
+     }
+    ],
+    "chip": [
+     [
+      "@j3>Now put the cloud back at 3,000 feet and lower the visibility. The ceiling never moves. But below 3 miles-0.2",
+      "@end",
+      "IFR: the visibility"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6
+     },
+     {
+      "t": "@end",
+      "yaw": 6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "j3",
+     "text": "Now put the cloud back at 3,000 feet and lower the visibility. The ceiling never moves. But below 3 miles the field is IFR anyway, and the far landmarks are gone.",
+     "cite": [
+      "awh-3-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Check both",
+   "about": "3D from the seat in mist: the ceiling group, then the visibility group, which is picked as the reason",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     4
+    ],
+    "acts": [
+     {
+      "t": "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles-0.3",
+      "pick": "S2.x3#vis"
+     },
+     {
+      "t": "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR-0.3",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S2.x3#type"
+     ],
+     [
+      0,
+      "S2.x3#station"
+     ],
+     [
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet-0.6",
+      "S2.x3#sky0"
+     ],
+     [
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles-0.3",
+      "S2.x3#vis"
+     ],
+     [
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist-0.3",
+      "S2.x3#wx0"
+     ]
+    ],
+    "chip": [
+     [
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR-0.2",
+      "@end",
+      "IFR: the visibility"
+     ]
+    ],
+    "ring": [
+     [
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet-0.4",
+      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility-0.3",
+      "S2.x3#sky0"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "j4",
+     "text": "So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR, because of the visibility. A high ceiling does not help much if you can only see 2 miles.",
+     "cite": [
+      "awh-3-28",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The worse one wins",
+   "about": "3D from the seat under an overcast at 400 feet; the cloud group is picked as the reason",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     7
+    ],
+    "acts": [
+     {
+      "t": "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet-0.3",
+      "pick": "S4.s1631#sky0"
+     },
+     {
+      "t": "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet is low IFR, and the worse one wins-0.3",
+      "submit": true
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S4.s1631#type"
+     ],
+     [
+      0,
+      "S4.s1631#station"
+     ],
+     [
+      "@j5>Another day, a special report: overcast at 400 feet-0.6",
+      "S4.s1631#sky0"
+     ],
+     [
+      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist-0.6",
+      "S4.s1631#vis"
+     ],
+     [
+      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist-0.3",
+      "S4.s1631#wx0"
+     ]
+    ],
+    "chip": [
+     [
+      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone-0.2",
+      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling-0.2",
+      "Visibility: IFR"
+     ],
+     [
+      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling-0.2",
+      "@end",
+      "Ceiling: low IFR"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 2
+     },
+     {
+      "t": "@end",
+      "yaw": -2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "j5",
+     "text": "Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet is low IFR, and the worse one wins: low IFR, because of the ceiling.",
+     "cite": [
+      "awh-3-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two limits",
+   "about": "Board: what a low ceiling takes, and what a low visibility takes",
+   "demo": "board",
+   "cfg": {
+    "kicker": "How it works",
+    "title": "Two different limits",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@j6>Low ceiling-0.2",
+      "head": "Low ceiling",
+      "body": "Takes away height: you are pushed toward the ground and the hills",
+      "tone": "amber"
+     },
+     {
+      "t": "@j6>Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility-0.2",
+      "head": "Low visibility",
+      "body": "Takes away distance, at every height",
+      "tone": "amber"
+     },
+     {
+      "t": "@j6>Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility: you can climb, but there is little to see. When both are low, you have both problems at once. Know which one you have-0.3",
+      "head": "The category",
+      "body": "Set by the worse of the two",
+      "tone": "no"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "j6",
+     "text": "Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility: you can climb, but there is little to see. When both are low, you have both problems at once. Know which one you have.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

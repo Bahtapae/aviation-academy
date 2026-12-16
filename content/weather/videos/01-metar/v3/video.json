@@ -1,0 +1,506 @@
+{
+ "id": "wx-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "How it works",
+ "title": "One report, group by group",
+ "music": 2,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Type, station, time",
+   "about": "3D from the seat with the desk: the first three groups appear as they are read",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     1
+    ],
+    "reveal": [
+     [
+      "@d2>First the type-0.2",
+      "S1.m1753#type"
+     ],
+     [
+      "@d2>First the type, METAR, and the station-0.2",
+      "S1.m1753#station"
+     ],
+     [
+      "@d2>First the type, METAR, and the station, KXYZ. Then the day and time-0.2",
+      "S1.m1753#time"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 3
+     },
+     {
+      "t": "@end",
+      "yaw": 0
+     }
+    ],
+    "ring": [
+     [
+      "@d2>First the type, METAR, and the station, KXYZ. Then the day and time-0.2",
+      "@end",
+      "S1.m1753#time"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A METAR always runs in the same order, so you can read any report the same way. Here is the one from Aviationary Field.",
+     "cite": [
+      "awh-24-7"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "First the type, METAR, and the station, KXYZ. Then the day and time: the 8th, at 17 53 Zulu. Zulu time is the same everywhere, so convert it: here, that is 10 53 in the morning, local time.",
+     "cite": [
+      "awh-24-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind",
+   "about": "3D from the seat: the wind group is selected and the wind sock is labelled",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@d3>Next, the wind-0.2",
+      "tap": "S1.m1753#wind"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#time"
+     ],
+     [
+      "@d3>Next, the wind-0.2",
+      "S1.m1753#wind"
+     ]
+    ],
+    "num": [
+     [
+      "@d3>Next, the wind: from {320|three two zero} degrees true, at 12 knots, gusting 20. Find the wind sock-0.4",
+      "@end",
+      "wind sock"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -8
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "Next, the wind: from {320|three two zero} degrees true, at 12 knots, gusting 20. Find the wind sock beside the runway.",
+     "cite": [
+      "awh-24-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Visibility and weather",
+   "about": "3D from the seat: the visibility and weather groups are selected; the turbines at 5 miles are labelled",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@d4>Then the visibility-0.2",
+      "tap": "S1.m1753#vis"
+     },
+     {
+      "t": "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
+      "tap": "S1.m1753#wx0"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#time"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      "@d4>Then the visibility-0.2",
+      "S1.m1753#vis"
+     ],
+     [
+      "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
+      "S1.m1753#wx0"
+     ]
+    ],
+    "num": [
+     [
+      "@d4>Then the visibility+0.2",
+      "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
+      "Wind turbines"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d4",
+     "text": "Then the visibility, 5 statute miles, and the weather: light rain. A minus sign means light, a plus sign heavy, and no sign moderate. Mist is written BR, and fog FG.",
+     "cite": [
+      "awh-24-11",
+      "awh-24-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Sky condition",
+   "about": "3D: the pilot's view and the side view; each cloud group lights its layer, and the ceiling ruler appears",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
+      "tap": "S1.m1753#sky0"
+     },
+     {
+      "t": "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it-0.2",
+      "tap": "S1.m1753#sky1"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#time"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      0,
+      "S1.m1753#vis"
+     ],
+     [
+      0,
+      "S1.m1753#wx0"
+     ],
+     [
+      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
+      "S1.m1753#sky0"
+     ],
+     [
+      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it-0.2",
+      "S1.m1753#sky1"
+     ]
+    ],
+    "num": [
+     [
+      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
+      "@end",
+      "3,000"
+     ],
+     [
+      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it, overcast at 5,000-0.6",
+      "@end",
+      "5,000"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d5",
+     "text": "Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it, overcast at 5,000. The side view shows both layers to scale, measured from the ground.",
+     "cite": [
+      "awh-24-15",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Temperature, altimeter, remarks",
+   "about": "3D from the seat; the last groups of the report appear and are picked in turn",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "metar",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@d6>Then temperature and dewpoint-0.2",
+      "tap": "S1.m1753#td"
+     }
+    ],
+    "reveal": [
+     [
+      0,
+      "S1.m1753#type"
+     ],
+     [
+      0,
+      "S1.m1753#station"
+     ],
+     [
+      0,
+      "S1.m1753#time"
+     ],
+     [
+      0,
+      "S1.m1753#wind"
+     ],
+     [
+      0,
+      "S1.m1753#vis"
+     ],
+     [
+      0,
+      "S1.m1753#wx0"
+     ],
+     [
+      0,
+      "S1.m1753#sky0"
+     ],
+     [
+      0,
+      "S1.m1753#sky1"
+     ],
+     [
+      "@d6>Then temperature and dewpoint-0.2",
+      "S1.m1753#td"
+     ],
+     [
+      "@d7>The altimeter setting-0.2",
+      "S1.m1753#alt"
+     ],
+     [
+      "@d8>Last, the remarks-0.2",
+      "S1.m1753#rmk"
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 1,
+      "pitch": 3
+     },
+     {
+      "t": "@end",
+      "yaw": -2,
+      "pitch": 5
+     }
+    ],
+    "ring": [
+     [
+      "@d7>The altimeter setting-0.2",
+      "@d8>Last-0.3",
+      "S1.m1753#alt"
+     ],
+     [
+      "@d8>Last, the remarks-0.2",
+      "@end",
+      "S1.m1753#rmk"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d6",
+     "text": "Then temperature and dewpoint, in degrees Celsius: 9 and 6. A minus temperature would start with an M.",
+     "cite": [
+      "awh-24-18"
+     ]
+    },
+    {
+     "id": "d7",
+     "text": "The altimeter setting comes next, with an A and no decimal point: 29 85, which is 29.85 inches of mercury.",
+     "cite": [
+      "awh-24-18"
+     ]
+    },
+    {
+     "id": "d8",
+     "text": "Last, the remarks, after RMK. AO2 means an automated station that can tell rain from snow.",
+     "cite": [
+      "awh-24-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The order",
+   "about": "Board: the groups of a METAR in order",
+   "demo": "board",
+   "cfg": {
+    "kicker": "How it works",
+    "title": "A METAR, in order",
+    "layout": "grid",
+    "cols": 4,
+    "items": [
+     {
+      "t": "@d9>Station-0.2",
+      "head": "Station and time",
+      "body": "KXYZ, day and time in Zulu"
+     },
+     {
+      "t": "@d9>Station, time, wind-0.2",
+      "head": "Wind",
+      "body": "From, in degrees true; knots; gusts"
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility-0.2",
+      "head": "Visibility",
+      "body": "Statute miles"
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility, weather-0.2",
+      "head": "Weather",
+      "body": "Light, moderate or heavy; rain, mist, fog..."
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility, weather, sky-0.2",
+      "head": "Sky",
+      "body": "Lowest layer first, feet above the ground"
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint-0.3",
+      "head": "Temperature / dewpoint",
+      "body": "Degrees Celsius; M is minus"
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter-0.2",
+      "head": "Altimeter",
+      "body": "A, then inches of mercury"
+     },
+     {
+      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks-0.2",
+      "head": "Remarks",
+      "body": "After RMK"
+     }
+    ],
+    "train": "Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them."
+   },
+   "lines": [
+    {
+     "id": "d9",
+     "text": "Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks. Always in that order. When a group has nothing to report, it is simply left out.",
+     "cite": [
+      "awh-24-7"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+}

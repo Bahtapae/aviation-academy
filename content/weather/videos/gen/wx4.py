@@ -69,7 +69,7 @@ def v1():
 def v2():
     v = WXVideo(F + '/v2', 'wx-4-v2', 4, 2, 'Key terms', 'Waves, rotors, ice and pilot reports', music=1, poster=40.0)
     c = v.cue
-    h1 = v.line('h1', 'A mountain wave forms when strong wind blows across a ridge and the air is stable. Instead of rising into storms, the air bounces up and down for miles downwind, like water flowing over a rock.', 'awh-16-2')
+    h1 = v.line('h1', 'A mountain wave forms when strong wind blows across a ridge in stable air. The air bounces up and down for miles downwind, like water flowing over a rock.', 'awh-16-2')
     h2 = v.line('h2', 'The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form: rolling air with severe or even extreme turbulence.', 'awh-16-10')
     h3 = v.line('h3', 'Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud at all to warn you.', 'awh-16-16')
     v.shot('TEACH', 'Wave, lee side, rotor', '3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds',
@@ -83,7 +83,7 @@ def v2():
            'wx', wx(study=('mountain', 2), dock=False, views=['seat'], acts=WAVE, cam=[ck(0, yaw=-3), ck('@end', yaw=3)]),
            [h4], sfx=WIND)
 
-    h5 = v.line('h5', 'Supercooled water is water that is still liquid below freezing. It freezes when it strikes the airframe. Rime is rough, milky ice from small droplets. Clear ice is glossy and forms from larger drops, and it is the more hazardous of the two.', 'awh-20-2')
+    h5 = v.line('h5', 'Supercooled water is water that is still liquid below freezing. It freezes when it strikes the airframe. Rime is rough, milky ice from small droplets. Clear ice is glossy, from larger drops, and the more hazardous of the two.', 'awh-20-2')
     v.shot('TEACH', 'Supercooled water', '3D: the wing in cloud; rime builds along the leading edge',
            'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('h5', 'It freezes when it strikes', -0.4), 'm', 10, 14.0)], cam=[ck(0, yaw=2), ck('@end', yaw=-4, pitch=-2)]),
            [h5], sfx=CRUISE)
@@ -136,7 +136,7 @@ def v3():
            [k5, k6], sfx=CRUISE)
 
     k7 = v.line('k7', 'The way out is to leave the cloud: descend below the base, climb above the tops, or turn around. Or get to air above freezing. Over mountains, the terrain may stop you descending into warmer air.', 'awh-20-7', 'awh-20-6')
-    k8 = v.line('k8', 'That is why you want the cloud base, the tops and the freezing level before you go.')
+    k8 = v.line('k8', 'That is why, before you go, you want the cloud base, the tops and the freezing level along the route, and a plan that keeps you out of the cloud.')
     v.shot('TEACH', 'The way out', '3D cockpit view in cloud with the temperature profile: the cloud layer and the freezing level',
            'wx', wx(study=('icing', 0), dh=300, views=['seat'], reveal=hdr(M9) + [(0, U9 + '#type')]),
            [k7, k8], sfx=CRUISE)
@@ -147,8 +147,8 @@ def v3():
 def v4():
     v = WXVideo(F + '/v4', 'wx-4-v4', 4, 4, 'Watch it done', 'Is the pass open? Is there ice?', music=3, poster=40.0)
     c = v.cue
-    l1 = v.line('l1', 'You plan to fly west from KXYZ, through Ridge Pass, to Cedar Flats. Cedar Flats, beyond the ridge, reports 10 miles and broken cloud at 3,500 feet.', 'awh-24-16')
-    l2 = v.line('l2', 'But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet above sea level. The pass is 4,100 and the tops reach 5,800. If the base is the same over the ridge, the tops are in cloud.', 'awh-24-15')
+    l1 = v.line('l1', 'You plan to fly west from KXYZ through Ridge Pass to Cedar Flats, which reports 10 miles and broken cloud at 3,500 feet.', 'awh-24-16')
+    l2 = v.line('l2', 'But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet above sea level. The pass is 4,100 and the tops reach 5,800. So the tops are probably in cloud.', 'awh-24-15')
     v.shot('TEACH', 'Convert to sea level', 'The Cedar Flats report and the terrain figure along the route: the cloud base drawn against the ridge',
            'wx', wx(study=('mountain', 2), dh=330, views=['side'], acts=[tap(c('l2', 'Add them', -0.3), W8 + '#sky0')],
                     reveal=hdr(M8, W8) + [(c('l1', 'reports 10 miles', -0.6), W8 + '#vis'), (c('l1', 'broken cloud at 3,500 feet', -1.0), W8 + '#sky0')],
@@ -156,24 +156,24 @@ def v4():
                     ring=[(c('l1', 'broken cloud at 3,500 feet', -1.0), c('l2', 'Add them', -0.3), W8 + '#sky0')]),
            [l1, l2], sfx=WIND)
 
-    l3 = v.line('l3', 'The one observation from the ridge itself is a pilot report. Where: 13 miles out on the {275|two seven five} degree bearing from XYZ, on your route. When: 17 35 Zulu. How high: {FL045|F L zero four five}, which is 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks: ridge tops obscured, cloud base near the level of the pass, turned back.', 'awh-24-27', 'awh-24-28')
+    l3 = v.line('l3', 'The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks: ridge tops obscured, cloud base near the pass, turned back.', 'awh-24-27', 'awh-24-28')
     l4 = v.line('l4', 'Both airport reports are VFR, and both are true, for their airports. Only the pilot report describes the pass.', 'awh-18-12')
     v.shot('TEACH', 'The pilot report', 'The pilot report placed on the terrain figure and the map, part by part',
            'wx', wx(study=('mountain', 2), dh=330, views=['side'], acts=[tap(c('l3', 'How high', -0.3), U8 + '#fl'), tap(c('l3', 'And the remarks', -0.3), U8 + '#rm')],
-                    reveal=hdr(M8, W8) + [(0, W8 + '#vis'), (0, W8 + '#sky0'), (c('l3', 'is a pilot report', -0.4), U8 + '#type'), (c('l3', 'on your route', -0.6), U8 + '#ov'), (c('l3', '17 35 Zulu', -0.6), U8 + '#tm'),
-                                              (c('l3', 'which is 4,500 feet', -1.2), U8 + '#fl'), (c('l3', 'A Cessna 172', -0.5), U8 + '#tp'), (c('l3', 'in moderate turbulence', -0.6), U8 + '#tb'), (c('l3', 'And the remarks', -0.3), U8 + '#rm')],
+                    reveal=hdr(M8, W8) + [(0, W8 + '#vis'), (0, W8 + '#sky0'), (c('l3', 'is a pilot report', -0.4), U8 + '#type'), (c('l3', 'degree bearing from XYZ', -0.6), U8 + '#ov'), (c('l3', '17 35 Zulu', -0.6), U8 + '#tm'),
+                                              (c('l3', '4,500 feet above sea level', -1.4), U8 + '#fl'), (c('l3', 'A Cessna 172', -0.5), U8 + '#tp'), (c('l3', 'in moderate turbulence', -0.6), U8 + '#tb'), (c('l3', 'And the remarks', -0.3), U8 + '#rm')],
                     num=[(c('l3', '4,500 feet above sea level', -1.4), '@end', '4,500')],
-                    ring=[(c('l3', 'on your route', -0.6), c('l3', 'When', -0.3), U8 + '#ov'), (c('l3', 'How high', -0.3), c('l3', 'A Cessna', -0.3), U8 + '#fl'), (c('l3', 'And the remarks', -0.3), c('l4', 'Both airport', -0.3), U8 + '#rm')]),
+                    ring=[(c('l3', 'degree bearing from XYZ', -0.6), c('l3', 'When', -0.3), U8 + '#ov'), (c('l3', 'How high', -0.3), c('l3', 'A Cessna', -0.3), U8 + '#fl'), (c('l3', 'And the remarks', -0.3), c('l4', 'Both airport', -0.3), U8 + '#rm')]),
            [l3, l4], sfx=WIND)
 
-    l5 = v.line('l5', 'Another day: ice. KXYZ reports overcast at 2,800 feet, temperature 1, dewpoint minus 2. The freezing level is just above the field, so the cloud above it is below freezing.', 'awh-20-2')
-    l6 = v.line('l6', 'A pilot report: 15 miles out on the {180|one eight zero} degree bearing, south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice. In cloud, with bases at 4,200 and tops at 6,800.', 'awh-24-26', 'awh-24-28')
-    l7 = v.line('l7', 'That is ice actually met, in an airplane like yours, on your route, 35 minutes ago. A plan at 5,500 feet sits inside that same cloud.')
+    l5 = v.line('l5', 'Another day: ice. KXYZ reports overcast at 2,800 feet, temperature 1, dewpoint minus 2. So the cloud above the field is below freezing.', 'awh-20-2')
+    l6 = v.line('l6', 'A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice. In cloud, bases 4,200, tops 6,800.', 'awh-24-26', 'awh-24-28')
+    l7 = v.line('l7', 'That is ice actually met, in an airplane like yours, 35 minutes ago. A plan at 5,500 feet sits inside that same cloud.')
     v.shot('TEACH', 'Ice, observed', 'The icing morning: the KXYZ report, the temperature profile and the pilot report, and the wing collecting rime',
            'wx', wx(study=('icing', 0), dh=330, acts=[tap(c('l5', 'temperature 1', -0.3), M9 + '#td'), tap(c('l6', 'light rime ice', -0.4), U9 + '#ic')],
                     reveal=hdr(M9) + [(c('l5', 'overcast at 2,800 feet', -1.0), M9 + '#sky0'), (c('l5', 'dewpoint minus 2', -0.5), M9 + '#td'), (c('l6', 'A pilot report', -0.3), U9 + '#type'),
-                                      (c('l6', 'degree bearing', -0.5), U9 + '#ov'), (c('l6', 'at 17 25 Zulu', -0.6), U9 + '#tm'), (c('l6', '5,000 feet', -0.6), U9 + '#fl'), (c('l6', 'a Piper PA-28', -0.6), U9 + '#tp'),
-                                      (c('l6', 'Outside air minus 4', -0.5), U9 + '#ta'), (c('l6', 'light rime ice', -0.4), U9 + '#ic'), (c('l6', 'tops at 6,800', -0.6), U9 + '#rm')],
+                                      (c('l6', 'at 17 25 Zulu', -0.6), U9 + '#tm'), (c('l6', '5,000 feet', -0.6), U9 + '#fl'), (c('l6', 'a Piper PA-28', -0.6), U9 + '#tp'),
+                                      (c('l6', 'Outside air minus 4', -0.5), U9 + '#ta'), (c('l6', 'light rime ice', -0.4), U9 + '#ic'), (c('l6', 'tops 6,800', -0.6), U9 + '#rm')],
                     ring=[(c('l6', 'light rime ice', -0.4), '@end', U9 + '#ic')]),
            [l5, l6, l7], sfx=CRUISE)
     return v

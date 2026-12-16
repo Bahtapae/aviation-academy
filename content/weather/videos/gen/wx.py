@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(REPO, 'content/flight/videos/gen'))
 from vb import Video, item, board  # noqa: E402,F401
 
 WXROOT = os.path.join(REPO, 'content/weather/videos')
-TRAIN = 'Simulated weather for training. KXYZ and its reports are fictional: never plan a real flight from them.'
+TRAIN = 'Simulated weather, for training only'
 END = 'Weather and Weather Reports'
 RAIN = [{'name': 'wind', 'at': 0, 'gain_db': -17, 'duck_db': -5}]
 WIND = [{'name': 'wind', 'at': 0, 'gain_db': -19, 'duck_db': -6}]

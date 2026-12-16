@@ -70,7 +70,7 @@ def v2():
     v = WXVideo(F + '/v2', 'wx-1-v2', 1, 2, 'Key terms', 'The words inside a METAR', music=1, poster=60.0)
     c = v.cue
     b1 = v.line('b1', 'A METAR is the routine weather report, made near the top of every hour. A SPECI is a special report between them, when the weather changes enough to matter.', 'awh-24-5', 'awh-24-6')
-    b2 = v.line('b2', 'Times are in Zulu, which is Coordinated Universal Time. The time group always ends with a Z.', 'awh-24-9')
+    b2 = v.line('b2', 'Times are in Zulu, Coordinated Universal Time, and the time group ends with a Z.', 'awh-24-9')
     b3 = v.line('b3', 'AUTO means the report was fully automated, with no person checking it.', 'awh-24-9')
     v.shot('TEACH', 'Report and time', 'Board: METAR, SPECI, Zulu time, AUTO',
            'board', wxboard('Key terms', 'The report itself', [
@@ -96,7 +96,7 @@ def v2():
            [b5], sfx=RAIN)
 
     b6 = v.line('b6', 'Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast, all eight.', 'awh-24-16')
-    b7 = v.line('b7', 'The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog or snow hides the whole sky, the report gives a vertical visibility, written VV, and that is the ceiling.', 'awh-24-15', 'awh-24-16')
+    b7 = v.line('b7', 'The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog hides the whole sky, the report gives a vertical visibility, VV, and that is the ceiling.', 'awh-24-15', 'awh-24-16')
     v.shot('TEACH', 'Sky cover and ceiling', 'Board: few, scattered, broken and overcast in eighths; the ceiling rule',
            'board', wxboard('Key terms', 'Sky cover, in eighths of the sky', [
                item(c('b6', 'Few is', -0.3), 'FEW', 'Few', num='up to 2/8', tn=c('b6', 'up to two eighths', -0.6)),
@@ -104,7 +104,7 @@ def v2():
                item(c('b6', 'Broken', -0.3), 'BKN', 'Broken', num='5/8 to 7/8', tn=c('b6', 'five to seven', -0.4), tone='amber'),
                item(c('b6', 'And overcast', -0.3), 'OVC', 'Overcast', num='8/8', tn=c('b6', 'all eight', -0.4), tone='amber'),
                item(c('b7', 'The ceiling', -0.3), 'Ceiling', 'The lowest broken or overcast layer', tone='no'),
-               item(c('b7', 'And when fog or snow', -0.3), 'VV', 'Vertical visibility into a hidden sky: also a ceiling', tone='no')], cols=3),
+               item(c('b7', 'And when fog', -0.3), 'VV', 'Vertical visibility into a hidden sky: also a ceiling', tone='no')], cols=3),
            [b6, b7])
 
     b8 = v.line('b8', 'Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero} is broken at 3,000 feet above the field.', 'awh-24-15', 'awh-24-16')
@@ -243,7 +243,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-1-v5', 1, 5, 'Mistakes and recap', 'Six ways to misread a METAR', music=4, poster=50.0)
+    v = WXVideo(F + '/v5', 'wx-1-v5', 1, 5, 'Mistakes and recap', 'Six ways to misread a METAR', music=4, poster=30.0)
     c = v.cue
     f1 = v.line('f1', 'Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000 is about 4,450 above sea level.', 'awh-24-15')
     v.shot('TEACH', 'Above the airport', '3D: the side view of the field with its elevation label and the ceiling ruler from the ground',

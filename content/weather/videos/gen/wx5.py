@@ -28,16 +28,17 @@ def grp(rep, gi, keys, t): return [(t, f'{rep}#g{gi}.{k}') for k in keys]
 def v1():
     v = WXVideo(F + '/v1', 'wx-5-v1', 5, 1, 'Why it matters', 'A forecast for when you will be there', music=0, poster=60.0)
     c = v.cue
-    p1 = v.line('p1', 'Saturday morning at Aviationary Field. Light wind, a few high clouds. Out of the windshield it is a fine day to fly through the pass to Cedar Flats.')
+    p1 = v.line('p1', 'Saturday morning at Aviationary Field. Light wind, a few high clouds, and good visibility. Out of the windshield it is a fine day to fly through the pass to Cedar Flats.')
     v.shot('SCENE', 'Why it matters', '3D from the seat: a fine morning at the field, the wind sock barely moving',
            'wx', wx(study=('flight', 0), dock=False, cam=[ck(0, yaw=-8), ck('@end', yaw=6)]), [p1], sfx=WIND)
 
     p2 = v.line('p2', 'And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear. But all of it was seen around 8 this morning, and you leave at 1 PM.', 'awh-3-2')
+    p2b = v.line('p2b', 'Weather changes, and every report has an age. What matters is the weather for the time you will actually be flying, and at the place where you will land.', 'awh-3-2')
     v.shot('TEACH', 'Everything observed', 'The briefing desk: the two airport reports and the pilot report from the pass',
            'wx', wx(study=('flight', 1), dh=300, reveal=hdr(JM, JW) + [(0, JU + '#type'), (c('p2', 'Both airports report 10 miles', -0.6), JM + '#vis'), (c('p2', 'Both airports report 10 miles', -0.6), JW + '#vis'),
                                                           (c('p2', 'at 14 20 Zulu', -0.6), JU + '#tm'), (c('p2', 'the ridge tops clear', -0.5), JU + '#rm')],
                     ring=[(c('p2', 'the ridge tops clear', -0.5), c('p2', 'But all of it', -0.3), JU + '#rm')]),
-           [p2], sfx=WIND)
+           [p2, p2b], sfx=WIND)
 
     p3 = v.line('p3', 'The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in.', 'awh-27-15')
     v.shot('TEACH', 'What is forecast', 'The Cedar Flats forecast: the group in force when you would land, and the side view of that weather drawn at the field',
@@ -92,7 +93,7 @@ def v2():
     q3 = v.line('q3', 'The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet, {3035+02|three zero three five, plus zero two} means: from 300 degrees true, at 35 knots, and plus 2 degrees Celsius. The direction is in tens of degrees. No wind is forecast within 1,500 feet of the station, and no temperature within 2,500.', 'awh-27-4')
     v.shot('TEACH', 'Winds aloft', '3D cockpit view cruising toward the ridge, with the winds aloft blocks',
            'wx', wx(study=('taf', 3), dh=330, views=['seat'], acts=[tap(c('q3', 'At Cedar Flats, at 6,000 feet', -0.3), 'S11.fb1#XYW@6000')],
-                    num=[(c('q3', 'At Cedar Flats, at 6,000 feet', -0.8), '@end', '6000'), (c('q3', 'plus zero two}', -0.8), '@end', '3035+02')], cam=[ck(0, yaw=-3), ck('@end', yaw=3)]),
+                    num=[(c('q3', 'At Cedar Flats, at 6,000 feet', -0.8), '@end', '6000'), (c('q3', 'At Cedar Flats, at 6,000 feet', 0.1), '@end', '3035+02')], cam=[ck(0, yaw=-3), ck('@end', yaw=3)]),
            [q3], sfx=CRUISE)
 
     q4 = v.line('q4', 'A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is moderate icing.', 'awh-26-15', 'awh-26-16')
@@ -125,7 +126,7 @@ def v3():
            'wx', wx(study=('taf', 1), dh=230, acts=[slide(c('r1', 'Move your arrival', -0.3), 'eta', 600, 7.0)], reveal=hdr(TAF), cam=[ck(0, yaw=-3), ck('@end', yaw=3)]),
            [r1], sfx=WIND)
 
-    r2 = v.line('r2', 'Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000.', 'awh-27-15')
+    r2 = v.line('r2', 'Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000. Everything before that FM no longer applies.', 'awh-27-15')
     v.shot('TEACH', 'Your arrival, in Zulu', 'The KXYZ forecast and its timeline: the group in force at 0230Z on the 5th is picked',
            'wx', wx(study=('taf', 2), dh=230, acts=[newscene(0, T2SC), pick(c('r2', 'The last FM at or before that', -0.3), TAF + '#g2'), submit(c('r2', 'broken at 2,000', 0.1))],
                     num=[(c('r2', 'broken at 2,000', -0.6), '@end', '2,000')],
@@ -133,14 +134,14 @@ def v3():
                     chip=[(c('r2', 'that is 02 30 Zulu', -0.5), '@end', '8:30 PM MDT on the 4th = 0230Z on the 5th')]),
            [r2], sfx=RAIN)
 
-    r3 = v.line('r3', 'For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots.', 'awh-27-4', 'awh-27-6')
+    r3 = v.line('r3', 'For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots, and plus 2 degrees.', 'awh-27-4', 'awh-27-6')
     v.shot('TEACH', 'Winds aloft: three choices', 'The three winds aloft blocks and their for-use periods on the timeline',
            'wx', wx(study=('taf', 3), dh=330, views=['seat'], acts=[newscene(0, CRUISESC), tap(c('r3', 'that is the second block', -0.3), 'S11.fb1'), tap(c('r3', 'Near Cedar Flats at 6,000 feet', -0.3), 'S11.fb1#XYW@6000')],
-                    num=[(c('r3', 'Near Cedar Flats at 6,000 feet', -0.8), '@end', '6000'), (c('r3', 'at 35 knots', -0.5), '@end', '3035+02')]),
+                    num=[(c('r3', 'Near Cedar Flats at 6,000 feet', -0.8), '@end', '6000'), (c('r3', 'and plus 2 degrees', -0.5), '@end', '3035+02')]),
            [r3], sfx=CRUISE)
 
     r4 = v.line('r4', 'An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet, over the whole route.', 'awh-26-16')
-    r5 = v.line('r5', 'G-AIRMETs are snapshots no more than three hours apart. Between two of them, assume the hazard is there. And an advisory matters to you only when your route, your altitude and your time are all inside it.', 'awh-26-15', 'awh-26-16')
+    r5 = v.line('r5', 'G-AIRMETs are snapshots no more than three hours apart. Between two of them, assume the hazard is there. And an advisory matters to you only when your route, your altitude and your time are all inside it. So check every snapshot that covers your flight, not only the first one.', 'awh-26-15', 'awh-26-16')
     v.shot('TEACH', 'Four facts', 'The advisories over the route, in the terrain figure and on the timeline',
            'wx', wx(study=('advisories', 0), dh=330, acts=WAVE + [tap(c('r4', 'Here, Sierra', -0.3), 'map#sierra'), tap(c('r4', 'Tango', -0.3), 'map#tango'), tab(c('r4', 'below 14,000 feet', -1.0), 1), tap(c('r4', 'below 14,000 feet', -0.8), 'alt#tango'), tab(c('r5', 'G-AIRMETs are snapshots', -0.4), 2), tap(c('r5', 'G-AIRMETs are snapshots', -0.3), 'time#sierra')],
                     num=[(c('r4', 'below 14,000 feet', -1.0), '@end', '14,000')]),
@@ -185,12 +186,17 @@ def v4():
 def v5():
     v = WXVideo(F + '/v5', 'wx-5-v5', 5, 5, 'Mistakes and recap', 'Five ways to misread a forecast', music=4, poster=95.0)
     c = v.cue
-    t1 = v.line('t1', 'Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that.', 'awh-27-8')
+    t1 = v.line('t1', 'Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain and mist, and overcast at 1,500.', 'awh-27-8')
+    G = TAF2 + '#g1.'
     v.shot('TEACH', 'The date changes', 'The Cedar Flats forecast and its timeline across midnight UTC',
-           'wx', wx(study=('taf', 5), dh=230, acts=[newscene(0, K2SC)], reveal=hdr(TAF2), chip=[(0.3, '@end', 'Mistake: the date at 0000Z')]),
+           'wx', wx(study=('taf', 5), dh=230, acts=[newscene(0, K2SC)],
+                    reveal=hdr(TAF2) + [(c('t1', 'the one from 23 Zulu', -0.4), G + 'fm'), (c('t1', '3 miles', -0.4), G + 'vis'),
+                                        (c('t1', 'light rain', -0.3), G + 'wx0'), (c('t1', 'and mist', -0.3), G + 'wx1'), (c('t1', 'overcast at 1,500', -0.4), G + 'sky0')],
+                    ring=[(c('t1', 'the one from 23 Zulu', -0.4), '@end', G + 'fm')],
+                    chip=[(0.3, '@end', 'Mistake: the date at 0000Z')]),
            [t1], sfx=WIND)
 
-    t2 = v.line('t2', 'Mistake two: reading a surface analysis as a forecast. It shows where the fronts and pressure systems were, from observations, at the time printed on it.', 'awh-25-1')
+    t2 = v.line('t2', 'Mistake two: reading a surface analysis as a forecast. It shows where the fronts and pressure systems were, from observations, at the time printed on it. A new one comes out only every 3 hours.', 'awh-25-1', 'awh-25-8')
     v.shot('TEACH', 'An analysis is the past', '3D side view of the cold front and the surface analysis',
            'wx', wx(study=('charts', 0), dh=230, reveal=hdr('S5.m1753'), chip=[(0.3, '@end', 'Mistake: an analysis as a forecast')], cam=[ck(0, zoom=0.85, fy=0.45), ck('@end', zoom=0.8, fy=0.45)]),
            [t2], sfx=WIND)

@@ -132,7 +132,7 @@ def v4():
     v.shot('TEACH', 'Climb too soon', '3D at the runway: an early lift-off and climb; the airplane sinks back toward the runway',
            'aero', takeoff(0, c('w1', 'the airplane lifts off early', -0.6)), [w1], sfx=LOW)
 
-    w2 = v.line('w2', 'In the second, it lifts off, then the pilot lowers the nose a little to hold it just above the runway while it accelerates in ground effect. At {VX|V-X}, {62|sixty-two} knots in the 172S, it climbs away cleanly. The FAA prefers this to forcing the airplane to stay on the runway with forward pressure.', 'afh-6-13', 'afh-6-12', 'poh-vx')
+    w2 = v.line('w2', 'In the second, it lifts off, then the pilot lowers the nose a little to hold it just above the runway while it accelerates in ground effect. At {VX|V-X}, {62|sixty-two} knots in the 172S, it climbs away cleanly. When an airplane wants to fly before {VX|V-X}, the FAA prefers this to holding it on the runway with forward pressure.', 'afh-6-13', 'afh-6-12', 'poh-vx')
     w3 = v.line('w3', 'That is the soft-field technique, and the ACS asks for it: lift off at the lowest possible airspeed, and stay in ground effect while you accelerate.', 'acs-ground')
     v.shot('TEACH', 'Stay low, then climb', '3D at the runway: the airplane held just above the surface accelerates, then climbs away',
            'aero', takeoff(1, c('w2', 'In the second, it lifts off', -0.6), speed=[c('w2', '{62|sixty-two} knots', -0.5), c('w3', off=-0.2)]), [w2, w3], sfx=LOW)

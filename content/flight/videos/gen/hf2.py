@@ -212,7 +212,7 @@ def v4():
            'board', hfboard('Watch it done', 'Coordinated, every time', [
                item(c('w9', 'in the climb', -0.2), 'Climb', 'High power, low speed: right rudder'),
                item(c('w9', 'In the turn', -0.2), 'Turn', 'Rudder with the aileron, same direction'),
-               item(c('w9', 'keep the ball centered', -0.4), 'Always', 'Ball centred', tone='amber')], cols=3),
+               item(c('w9', 'And in both', -0.2), 'Always', 'Ball centered', tone='amber')], cols=3),
            [w9])
     return v
 
@@ -254,7 +254,7 @@ def v5():
                item(c('r1', 'The elevator', -0.2), 'Elevator', 'Pitch, lateral axis'),
                item(c('r1', 'the ailerons', -0.2), 'Ailerons', 'Roll, longitudinal axis'),
                item(c('r1', 'the rudder', -0.2), 'Rudder', 'Yaw, vertical axis'),
-               item(c('r2', off=-0.1), 'Coordination', 'Rudder with aileron; ball centred'),
+               item(c('r2', off=-0.1), 'Coordination', 'Rudder with aileron; ball centered'),
                item(c('r3', off=-0.1), 'Climbs', 'Right rudder at high power, low speed'),
                item(c('r4', off=-0.1), 'Trim', 'Attitude and power first, then trim', tone='amber')], cols=3),
            [r1, r2, r3, r4])

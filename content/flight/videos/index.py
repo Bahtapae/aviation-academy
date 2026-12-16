@@ -6,7 +6,9 @@
 Five modules of five videos. For each module whose folder exists:
   ready     the finished video (its meta.json): file names, length, chapters, transcript
   scripted  a script exists (video.json) but no video yet: the player shows the script as its placeholder
-Modules without a folder yet are listed under "coming". "try" opens the matching lesson on the Section 3 page.
+Modules without a folder yet are listed under "coming".
+READY_UPTO=N (environment) lists modules after N as scripted even where a video exists: for committing one module
+while the next one renders. "try" opens the matching lesson on the Section 3 page.
 The videos are made with the Section 11 tools (content/flight-planning/videos/tools/make.py) and the same brief.
 """
 import json, os, re
@@ -29,7 +31,7 @@ def main():
         for k in range(1, 6):
             d = os.path.join(HERE, folder, f'v{k}'); rel = f'{folder}/v{k}'
             meta, vj = os.path.join(d, 'meta.json'), os.path.join(d, 'video.json')
-            if os.path.exists(meta):
+            if os.path.exists(meta) and n <= int(os.environ.get('READY_UPTO', '99')):
                 M = json.load(open(meta))
                 if os.path.exists(os.path.join(d, M['mp4'])):
                     vids.append({'id': M['id'], 'n': k, 'type': M['type'], 'title': M['title'], 'status': 'ready', 'dir': rel, 'mp4': M['mp4'], 'vtt': M['vtt'],

@@ -109,7 +109,7 @@ export const BANK = [
     choices: ['Right rudder, because the nose wants to go left', 'Left rudder, because the nose wants to go right', 'Neither: the airplane flies straight on its own at full power'],
     why: ['Right. Torque, the spiralling slipstream, gyroscopic effect and P-factor all push the 172’s nose left at high power and low airspeed.', 'In the 172 the effects act to the left, so the correction is right rudder.', 'These effects are strongest exactly now: high power, low airspeed, high angle of attack.'],
     reveal(A) { A.rod('straight', { color: '#6A757C', a: () => V(0.3, 0.25, 0), b: () => V(9.3, 0.25, 0), w: 0.03, dashed: true, label: 'Straight ahead', dy: 14 }); A.rod('nose', { color: C.path, a: () => A.onPlane(-0.2, 1.45, 0), b: () => A.onPlane(-0.2, 1.45, 0).addScaledVector(A.axes().fwd, 9), w: 0.045, label: 'Nose', dy: -14 });
-      A.tick((dt, m) => { m.yaw = Math.max(-12, m.yaw - dt * 2.6); m.ball = -0.55; }); },
+      A.tick((dt, m) => { m.yaw = Math.max(-12, m.yaw - dt * 2.6); m.ball = 0.55; /* nose left with no rudder: ball right, so right rudder (step on the ball) */ }); },
     revealNote: 'Watch the nose drift left of the dashed line with no rudder.',
     src: [s('PHAK5', 'Torque and P-Factor'), s('AFH6', 'Normal Takeoff')] },
   { id: 'lt-2', concept: 'left-turning', kind: 'written', view: 'hero',

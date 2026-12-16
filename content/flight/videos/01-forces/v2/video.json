@@ -1,0 +1,414 @@
+{
+ "id": "hf-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words for the four forces and drag",
+ "music": 1,
+ "poster": 8.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The four forces",
+   "about": "3D from the front quarter: each force arrow appears and pulses as it is defined",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-see",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.5,
+      "pitch": 0.1
+     },
+     {
+      "t": "@end",
+      "yaw": -0.3,
+      "pitch": 0.06
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k2>Lift-0.2",
+      "run": 0
+     },
+     {
+      "t": "@k3>Weight-0.2",
+      "run": 1
+     },
+     {
+      "t": "@k4>Thrust-0.2",
+      "run": 2
+     },
+     {
+      "t": "@k5>And drag-0.2",
+      "run": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Four forces, four definitions.",
+     "cite": []
+    },
+    {
+     "id": "k2",
+     "text": "Lift acts upward, at right angles to the flight path, through the center of lift.",
+     "cite": [
+      "phak-5-1"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "Weight pulls straight down through the center of gravity, whatever the airplane’s attitude.",
+     "cite": [
+      "phak-5-2",
+      "phak-5-8"
+     ]
+    },
+    {
+     "id": "k4",
+     "text": "Thrust is the forward force from the propeller, usually along the line from nose to tail.",
+     "cite": [
+      "phak-5-1"
+     ]
+    },
+    {
+     "id": "k5",
+     "text": "And drag is the rearward force, along the line of the oncoming air, resisting the airplane’s motion.",
+     "cite": [
+      "phak-5-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Center of gravity",
+   "about": "3D from the side: the center of gravity and center of lift marked on the airplane",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "tail"
+    ],
+    "step": "controls-stability",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.2,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.32,
+      "pitch": 0.05
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 0.8
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "The center of gravity is the point where all of the airplane’s weight can be thought of as concentrated. Lift acts through the center of lift.",
+     "cite": [
+      "phak-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Steady flight",
+   "about": "3D from the side: all four arrows on the airplane in level flight, then in a steady climb",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-see",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.1,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.25,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "run": 0
+     },
+     {
+      "t": 0,
+      "run": 1
+     },
+     {
+      "t": 0,
+      "run": 2
+     },
+     {
+      "t": 0,
+      "run": 3
+     },
+     {
+      "t": "@k7>Steady flight means the opposing forces cancel, so nothing speeds up or slows down. That holds in level cruise, and in a steady climb-0.6",
+      "set": {
+       "pitch": 9,
+       "path": 6
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "Steady flight means the opposing forces cancel, so nothing speeds up or slows down. That holds in level cruise, and in a steady climb or glide too.",
+     "cite": [
+      "phak-5-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Parasite drag",
+   "about": "Board: parasite drag and its three parts",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Parasite drag",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k9>It has three parts: form drag-0.2",
+      "head": "Form drag",
+      "body": "From the shape: cowling, antennas, wheels"
+     },
+     {
+      "t": "@k9>It has three parts: form drag, from the airplane’s shape; interference drag-0.2",
+      "head": "Interference drag",
+      "body": "Where airflows meet, like the wing root"
+     },
+     {
+      "t": "@k9>It has three parts: form drag, from the airplane’s shape; interference drag, where airflows meet, like at the wing root; and skin friction-0.2",
+      "head": "Skin friction",
+      "body": "Air rubbing along the surface"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "Drag comes in two kinds. Parasite drag is all the drag that does nothing to help the airplane fly.",
+     "cite": [
+      "phak-5-6"
+     ]
+    },
+    {
+     "id": "k9",
+     "text": "It has three parts: form drag, from the airplane’s shape; interference drag, where airflows meet, like at the wing root; and skin friction, from air rubbing along the surface.",
+     "cite": [
+      "phak-5-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Induced drag",
+   "about": "3D from behind and above: the wingtip vortex markers stream back, growing as the airplane slows",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "lift",
+     "weight",
+     "thrust",
+     "par"
+    ],
+    "step": "drag-slow",
+    "view": "toprear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.35,
+      "pitch": 0.0
+     },
+     {
+      "t": "@end",
+      "yaw": 0.55,
+      "pitch": 0.05
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k10>Induced drag is the price of making lift. Air spills around each wingtip into a spinning vortex, and the harder the wing works-0.3",
+      "slide": 52,
+      "dur": 3.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k10",
+     "text": "Induced drag is the price of making lift. Air spills around each wingtip into a spinning vortex, and the harder the wing works, at low speed, the stronger they get.",
+     "cite": [
+      "phak-5-7",
+      "phak-5-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Total drag",
+   "about": "3D from the side with the drag card: the airspeed moves to the bottom of the total-drag curve, then away on both sides",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-min",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.6,
+      "slide": 68,
+      "dur": 4.0
+     },
+     {
+      "t": "@k12>Fly faster-0.2",
+      "slide": 92,
+      "dur": 1.6
+     },
+     {
+      "t": "@k12>Fly faster or slower-0.2",
+      "slide": 54,
+      "dur": 2.2
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k11",
+     "text": "Add the two kinds together and you get total drag. It is lowest at one speed, where lift divided by drag is greatest. That point is called {L/D max|L over D max}.",
+     "cite": [
+      "phak-5-5"
+     ]
+    },
+    {
+     "id": "k12",
+     "text": "Fly faster or slower than that, and total drag goes up.",
+     "cite": [
+      "phak-5-5",
+      "phak-5-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Key terms",
+   "about": "Board: the module’s key terms",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Forces and drag",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k13>Lift, weight, thrust and drag.-0.6",
+      "head": "The four forces",
+      "body": "Lift, weight, thrust, drag"
+     },
+     {
+      "t": "@k13>Lift, weight, thrust and drag. Parasite and induced drag.-0.6",
+      "head": "Two kinds of drag",
+      "body": "Parasite (form, interference, skin friction) and induced"
+     },
+     {
+      "t": "@k13>Lift, weight, thrust and drag. Parasite and induced drag. And {L/D max|L over D max}.-0.6",
+      "head": "L/D max",
+      "body": "Least total drag, the best lift-to-drag ratio",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k13",
+     "text": "Lift, weight, thrust and drag. Parasite and induced drag. And {L/D max|L over D max}. You will hear them in every video that follows.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

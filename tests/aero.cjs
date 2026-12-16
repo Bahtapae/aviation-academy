@@ -31,7 +31,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     ok(rows.length === 11 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 11 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
     ok(rows[1].s === 'Best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
     ok(rows[9].s === '3 answered', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
-    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,10', `open sections are 1 to 7 and 10 (${rows.filter((r) => r.open).map((r) => r.n)})`);
+    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11', `all 11 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('#start-flight-aero');
     ok(/Section 3/.test(await p.textContent('.crumbs')), 'Section 3 page is How Airplanes Fly');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/2' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');

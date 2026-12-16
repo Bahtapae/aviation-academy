@@ -1,0 +1,398 @@
+{
+ "id": "hf-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "How a wing stalls, and unstalls",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Attached flow",
+   "about": "3D at the wing: the airflow follows the top of the wing as the angle of attack rises",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h2>Raise the angle-0.3",
+      "slide": 11,
+      "dur": 4.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ],
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h0",
+     "text": "Here is what happens to the air over the wing as the angle of attack grows.",
+     "cite": []
+    },
+    {
+     "id": "h1",
+     "text": "At a small angle of attack, air flows smoothly over the top of the wing and follows it all the way back.",
+     "cite": [
+      "afh-5-9"
+     ]
+    },
+    {
+     "id": "h2",
+     "text": "Raise the angle, and lift and drag both grow. To hold altitude as you slow down, you need a bigger angle, because lift depends on both airspeed and angle of attack.",
+     "cite": [
+      "afh-5-9",
+      "phak-5-3",
+      "phak-5-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Separation",
+   "about": "3D at the wing, closer: the flow begins to break away, the airplane shakes, then the wing stalls",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.15,
+      "pitch": 0.04
+     },
+     {
+      "t": "@end",
+      "yaw": 0.22,
+      "pitch": 0.05
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.12
+     },
+     {
+      "t": "@end",
+      "k": 1.05
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 11,
+      "dur": 0.05
+     },
+     {
+      "t": "@h3>Near the critical angle-0.3",
+      "slide": 15.2,
+      "dur": 2.5
+     },
+     {
+      "t": "@h4>Past the critical angle-0.3",
+      "slide": 18.5,
+      "dur": 2.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ],
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h3",
+     "text": "Near the critical angle, the flow begins to break away from the top of the wing. You feel buffeting, the controls get soft, and the stall warning sounds.",
+     "cite": [
+      "afh-5-13"
+     ]
+    },
+    {
+     "id": "h4",
+     "text": "Past the critical angle, the flow separates over much of the wing. Lift drops sharply, and the airplane sinks even with the nose up.",
+     "cite": [
+      "phak-5-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Unstall",
+   "about": "3D at the wing: forward pressure reduces the angle of attack and the airflow reattaches",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-recover",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h5>Recovery is the same idea in reverse. Push forward-0.3",
+      "slide": 0.9,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Recovery is the same idea in reverse. Push forward to bring the angle of attack below critical, until the warning stops. The flow reattaches, and the wing flies again.",
+     "cite": [
+      "afh-5-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recovery",
+   "about": "Board: the stall recovery steps in order",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Stall recovery",
+    "title": "In this order",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h5>Recovery is the same idea in reverse. Push forward-0.2",
+      "head": "1. Pitch nose-down",
+      "body": "Reduce the angle of attack until the warning stops",
+      "tone": "amber"
+     },
+     {
+      "t": "@h6>Then roll the wings level-0.2",
+      "head": "2. Roll wings level",
+      "body": "Rudder stops any yaw"
+     },
+     {
+      "t": "@h6>Then roll the wings level, add power as needed-0.2",
+      "head": "3. Power as needed",
+      "body": "Promptly, but not before the nose is down"
+     },
+     {
+      "t": "@h6>Then roll the wings level, add power as needed, and return to the flight path-0.2",
+      "head": "4. Back to your flight path",
+      "body": "Smoothly: avoid a second stall"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Then roll the wings level, add power as needed, and return to the flight path you want, using rudder to stop any yaw, so a stall cannot develop into a spin.",
+     "cite": [
+      "afh-5-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Any attitude",
+   "about": "3D: two airplanes frozen in time; the gliding one, nose nearly level, has the larger angle of attack",
+   "demo": "aero",
+   "cfg": {
+    "step": "stalls-frozen",
+    "view": "pair",
+    "acts": [
+     {
+      "t": "@h7>Because angle of attack depends on the flight path, not on where the nose points, a wing can stall at any attitude-0.4",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h7",
+     "text": "Because angle of attack depends on the flight path, not on where the nose points, a wing can stall at any attitude. A gliding airplane with a normal-looking nose can be close to the critical angle.",
+     "cite": [
+      "afh-5-12",
+      "afh-5-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Built to be gentle",
+   "about": "3D: the Cessna from behind and below, its wings and ailerons",
+   "demo": "aero",
+   "cfg": {
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.25,
+      "pitch": -0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.5,
+      "pitch": 0.03
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h8",
+     "text": "Most straight-wing airplanes are designed to stall at the wing root first, so the ailerons near the tips keep working. And most training airplanes drop the nose by themselves in a stall, which helps unstall the wing.",
+     "cite": [
+      "phak-5-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

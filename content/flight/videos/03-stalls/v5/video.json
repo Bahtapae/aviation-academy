@@ -1,0 +1,323 @@
+{
+ "id": "hf-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Four mistakes about stalls",
+ "music": 4,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Any speed, any attitude",
+   "about": "3D: two airplanes frozen in time; the one with the lower nose is closer to the stall",
+   "demo": "aero",
+   "cfg": {
+    "step": "stalls-frozen",
+    "view": "pair",
+    "acts": [
+     {
+      "t": "@m2>First: thinking a stall happens only at low airspeed, or only with the nose high. The critical angle-0.3",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Four mistakes about stalls that catch real pilots.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "First: thinking a stall happens only at low airspeed, or only with the nose high. The critical angle can be exceeded at any airspeed, in any attitude, at any power setting.",
+     "cite": [
+      "afh-5-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Steep turns",
+   "about": "3D from behind: as the bank steepens, the lift needed grows",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-stall",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.05,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": "@m3>Second: forgetting what a turn does. Bank steeply-0.3",
+      "slide": 55,
+      "dur": 3.5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Second: forgetting what a turn does. Bank steeply, and the load factor and the stall speed both go up. In a level, {60|sixty}-degree bank, the stall speed is about {41|forty-one} percent higher. The published stall speed only holds in unaccelerated, coordinated flight, at one weight.",
+     "cite": [
+      "afh-5-9",
+      "afh-5-13",
+      "phak-5-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nose first",
+   "about": "3D at the wing: the wing stays stalled until forward pressure lowers the angle of attack",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-recover",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@m4>Third: trying to save altitude first. The FAA lists recovering with power before reducing the angle of attack as a common error, and pilots who held the nose up have lost control. Lower the nose first-0.3",
+      "slide": 0.9,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Third: trying to save altitude first. The FAA lists recovering with power before reducing the angle of attack as a common error, and pilots who held the nose up have lost control. Lower the nose first.",
+     "cite": [
+      "afh-5-21",
+      "afh-5-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wings level second",
+   "about": "3D at the wing: the stalled wing shakes; the nose comes down before anything else",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 18.5,
+      "dur": 0.05
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Fourth: picking up a dropping wing with aileron while still stalled. Reduce the angle of attack before you roll level, and use rudder to stop any yaw, so the stall cannot become a spin.",
+     "cite": [
+      "afh-5-21",
+      "afh-5-15",
+      "afh-5-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 3 recap",
+    "title": "Angle of attack and stalls",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@r1>To recap. Angle of attack-0.2",
+      "head": "Angle of attack",
+      "body": "Chord line to relative wind"
+     },
+     {
+      "t": "@r1>To recap. Angle of attack is the angle between the chord line and the relative wind, and the relative wind comes from the flight path-0.4",
+      "head": "Relative wind",
+      "body": "From the flight path, not the nose"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Critical angle",
+      "body": "Same angle at any speed, weight or attitude"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Cues",
+      "body": "Warning, buffet, soft controls, sound, feel"
+     },
+     {
+      "t": "@r4-0.1",
+      "head": "Recovery",
+      "body": "Reduce the angle of attack first",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "To recap. Angle of attack is the angle between the chord line and the relative wind, and the relative wind comes from the flight path, not from the nose.",
+     "cite": [
+      "phak-5-2",
+      "afh-g-12"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Every wing stalls at its critical angle of attack, whatever the speed, weight or attitude, and in a steep turn it gets there at a higher airspeed.",
+     "cite": [
+      "phak-5-27",
+      "afh-g-5",
+      "afh-5-9"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "Know the cues: the warning, buffeting, soft controls, the sound and the feel.",
+     "cite": [
+      "afh-5-13"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "And to recover, reduce the angle of attack first. Then level the wings, add power, and fly back to the path you want.",
+     "cite": [
+      "afh-5-16"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

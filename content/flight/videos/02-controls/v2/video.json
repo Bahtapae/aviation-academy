@@ -1,0 +1,406 @@
+{
+ "id": "hf-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Axes, controls, trim and coordination",
+ "music": 1,
+ "poster": 14.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Roll",
+   "about": "3D from behind: the longitudinal axis, then the airplane rolls about it",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "ailL",
+     "ailR"
+    ],
+    "step": "controls-roll",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.0,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.12,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k3>The longitudinal axis runs from nose to tail. Motion about it is roll-0.3",
+      "slide": -0.45,
+      "dur": 1.6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k2",
+     "text": "An airplane turns about three axes, imaginary lines that all pass through the center of gravity.",
+     "cite": [
+      "phak-5-12"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "The longitudinal axis runs from nose to tail. Motion about it is roll, and the ailerons control it.",
+     "cite": [
+      "phak-5-12",
+      "phak-6-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pitch",
+   "about": "3D from behind the tail: the lateral axis, then the nose pitches up about it",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "elev"
+    ],
+    "step": "controls-pitch",
+    "view": "tail",
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.2
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k4>The lateral axis runs from wingtip to wingtip. Motion about it is pitch-0.3",
+      "slide": 0.6,
+      "dur": 1.6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "The lateral axis runs from wingtip to wingtip. Motion about it is pitch, controlled by the elevator.",
+     "cite": [
+      "phak-5-12",
+      "phak-6-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Yaw",
+   "about": "3D from above: the vertical axis, then the nose yaws about it",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "rud"
+    ],
+    "step": "controls-yaw",
+    "view": "top",
+    "acts": [
+     {
+      "t": "@k5>The vertical axis runs straight up and down through the airplane. Motion about it is yaw-0.3",
+      "slide": -0.6,
+      "dur": 1.6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "The vertical axis runs straight up and down through the airplane. Motion about it is yaw, controlled by the rudder.",
+     "cite": [
+      "phak-5-12",
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Primary and secondary",
+   "about": "Board: the primary and the secondary flight controls",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Flight controls",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k6>The primary flight controls are the ailerons-0.2",
+      "head": "Ailerons",
+      "body": "Roll, about the longitudinal axis"
+     },
+     {
+      "t": "@k6>The primary flight controls are the ailerons, the elevator-0.2",
+      "head": "Elevator",
+      "body": "Pitch, about the lateral axis"
+     },
+     {
+      "t": "@k6>The primary flight controls are the ailerons, the elevator and the rudder.-0.2",
+      "head": "Rudder",
+      "body": "Yaw, about the vertical axis"
+     },
+     {
+      "t": "@k6>The primary flight controls are the ailerons, the elevator and the rudder. Flaps and trim-0.2",
+      "head": "Secondary controls",
+      "body": "Flaps and the trim system",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "The primary flight controls are the ailerons, the elevator and the rudder. Flaps and trim are secondary controls.",
+     "cite": [
+      "phak-6-2",
+      "phak-6-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim tab",
+   "about": "3D close to the tail with the side-view sketch: the trim tab and the elevator",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-trim",
+    "view": "trim",
+    "acts": [
+     {
+      "t": "@k7>A trim tab-0.1",
+      "emph": "tab",
+      "secs": 2.2
+     },
+     {
+      "t": "@k7>A trim tab is a small hinged surface on the back of the elevator. Trim relieves-0.2",
+      "slide": 0.6,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        "@k7>A trim tab is a small hinged surface on the back of the elevator. Trim relieves-0.2",
+        "@end"
+       ],
+       "only": [
+        "Pressure you hold"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "A trim tab is a small hinged surface on the back of the elevator. Trim relieves the control pressure you would otherwise have to hold, so the airplane stays at the attitude you set.",
+     "cite": [
+      "phak-6-10",
+      "afh-3-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Adverse yaw and coordination",
+   "about": "3D from behind and above: a roll with ailerons only, then a coordinated roll with the ball centred",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-adverse",
+    "view": "toprear",
+    "acts": [
+     {
+      "t": "@k8>Adverse yaw-0.3",
+      "run": 0
+     },
+     {
+      "t": "@k9>Coordinated flight-0.3",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "Adverse yaw is the nose swinging away from the turn as you roll in. The lowered aileron on the rising wing makes more lift, and also more drag, which holds that wing back.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "k9",
+     "text": "Coordinated flight means the nose points straight into the relative wind and the ball in the slip-skid indicator is centered. In a slip or a skid, it is not.",
+     "cite": [
+      "afh-5-8",
+      "afh-3-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Left-turning tendencies",
+   "about": "Board: the four left-turning tendencies",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "The left-turning tendencies",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k10>The left-turning tendencies are four effects of the engine and propeller: torque reaction-0.2",
+      "head": "Torque reaction",
+      "body": "The engine turns the propeller; the airplane is pushed the other way"
+     },
+     {
+      "t": "@k10>The left-turning tendencies are four effects of the engine and propeller: torque reaction, the corkscrewing slipstream-0.2",
+      "head": "Corkscrewing slipstream",
+      "body": "Spirals back and strikes the vertical tail"
+     },
+     {
+      "t": "@k10>The left-turning tendencies are four effects of the engine and propeller: torque reaction, the corkscrewing slipstream, gyroscopic action-0.2",
+      "head": "Gyroscopic action",
+      "body": "The spinning propeller, when the nose pitches or yaws"
+     },
+     {
+      "t": "@k10>The left-turning tendencies are four effects of the engine and propeller: torque reaction, the corkscrewing slipstream, gyroscopic action, and {P-factor|pee factor}-0.2",
+      "head": "P-factor",
+      "body": "The descending blade takes a bigger bite at a high angle of attack"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k10",
+     "text": "The left-turning tendencies are four effects of the engine and propeller: torque reaction, the corkscrewing slipstream, gyroscopic action, and {P-factor|pee factor}, the uneven bite of the propeller blades at a high angle of attack.",
+     "cite": [
+      "phak-5-30",
+      "phak-5-31",
+      "phak-5-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stability",
+   "about": "3D from the side: after a gust, the airplane swings back toward its trimmed attitude, each swing smaller",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "tail"
+    ],
+    "step": "controls-stability",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.15,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.3,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k11>Stability is how the airplane responds when it is disturbed. Static stability-0.3",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k11",
+     "text": "Stability is how the airplane responds when it is disturbed. Static stability is its first tendency; dynamic stability is what it does over time. A stable airplane heads back, each swing smaller.",
+     "cite": [
+      "phak-5-14",
+      "phak-5-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

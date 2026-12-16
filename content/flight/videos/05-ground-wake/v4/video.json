@@ -1,0 +1,242 @@
+{
+ "id": "hf-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A takeoff and a landing, with ground effect and wake",
+ "music": 3,
+ "poster": 40.0,
+ "verify": [
+  "172S VX 62 KIAS at sea level is the POH value Section 3 already cites; not re-checked against a POH copy here."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Climb too soon",
+   "about": "3D at the runway: an early lift-off and climb; the airplane sinks back toward the runway",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-takeoff",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@w1>First, a takeoff, two ways. In the first, the airplane lifts off early-0.6",
+      "run": 0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "First, a takeoff, two ways. In the first, the airplane lifts off early, below its climb speed, and the pilot climbs right away. A few feet up, the induced drag comes back, and it sinks toward the runway, even at full power.",
+     "cite": [
+      "afh-6-11",
+      "afh-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stay low, then climb",
+   "about": "3D at the runway: the airplane held just above the surface accelerates, then climbs away",
+   "demo": "aero",
+   "cfg": {
+    "gaugenum": [
+     [
+      "@w2>In the second, it lifts off, then the pilot lowers the nose a little to hold it just above the runway while it accelerates in ground effect. At {VX|V-X}, {62|sixty-two} knots-0.5",
+      "@w3-0.2",
+      "Airspeed"
+     ]
+    ],
+    "iw": "460px",
+    "step": "ground-takeoff",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@w2>In the second, it lifts off-0.6",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Airspeed"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w2",
+     "text": "In the second, it lifts off, then the pilot lowers the nose a little to hold it just above the runway while it accelerates in ground effect. At {VX|V-X}, {62|sixty-two} knots in the 172S, it climbs away cleanly. The FAA prefers this to forcing the airplane to stay on the runway with forward pressure.",
+     "cite": [
+      "afh-6-13",
+      "afh-6-12",
+      "poh-vx"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "That is the soft-field technique, and the ACS asks for it: lift off at the lowest possible airspeed, and stay in ground effect while you accelerate.",
+     "cite": [
+      "acs-ground"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Landing behind",
+   "about": "3D from the side: an airliner on approach ahead; one path below its wake, then one at or above it",
+   "demo": "aero",
+   "cfg": {
+    "step": "wake-avoid",
+    "phase": "predict",
+    "view": "wakeSide",
+    "acts": [
+     {
+      "t": 0.2,
+      "try": true
+     },
+     {
+      "t": "@w4>Now a landing behind a larger airplane, on the same runway. Fly below its approach path-0.4",
+      "seg": "below"
+     },
+     {
+      "t": "@w5>Instead, stay at or above-0.3",
+      "seg": "above"
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        "@w4>Now a landing behind a larger airplane, on the same runway. Fly below its approach path-0.1",
+        "@end"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "Now a landing behind a larger airplane, on the same runway. Fly below its approach path, and you fly into the air its vortices are sinking through. And if you accept a clearance to follow it visually, you accept responsibility for avoiding its wake.",
+     "cite": [
+      "aim-7-4-6",
+      "aim-7-4-4"
+     ]
+    },
+    {
+     "id": "w5",
+     "text": "Instead, stay at or above its final approach path, note where it touched down, and land beyond that point. If it was taking off instead, land well before the point where it rotated.",
+     "cite": [
+      "aim-7-4-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Departing behind",
+   "about": "Board: the AIM’s procedures for departing behind a larger airplane",
+   "demo": "board",
+   "cfg": {
+    "kicker": "AIM 7-4-6",
+    "title": "Vortex avoidance",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@w5-0.1",
+      "head": "Landing behind",
+      "body": "At or above its path; land beyond its touchdown point"
+     },
+     {
+      "t": "@w6>Taking off behind one-0.2",
+      "head": "Departing behind",
+      "body": "Rotate before its rotation point; climb above its path"
+     },
+     {
+      "t": "@w7>And after a larger airplane’s low approach-0.2",
+      "head": "After its low approach or touch-and-go",
+      "body": "Wait before your takeoff or landing"
+     },
+     {
+      "t": "@w7>And after a larger airplane’s low approach, missed approach or touch-and-go, wait at least two minutes-0.5",
+      "head": "How long",
+      "body": "At least 2 minutes",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w6",
+     "text": "Taking off behind one, note its rotation point, rotate before it, and keep climbing above its path until you can turn clear of its wake. Avoid headings that cross below and behind it.",
+     "cite": [
+      "aim-7-4-6"
+     ]
+    },
+    {
+     "id": "w7",
+     "text": "And after a larger airplane’s low approach, missed approach or touch-and-go, wait at least two minutes before your own takeoff or landing.",
+     "cite": [
+      "aim-7-4-6"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

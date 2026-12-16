@@ -1,14 +1,17 @@
-// Section 2, Airplane basics: the 15 videos (content/basics/videos/), on the course page (#/course/basics).
-// Three modules of five, made the same way as Section 11's videos (same brief, same tools). The list (index.json) is
-// fetched once, the posters load lazily, and a video file is only requested when the student presses play.
+// The course-page video players, made the same way as Section 11's videos (same brief, same tools):
+//   Section 2, Airplane basics: 15 videos (content/basics/videos/), #/course/basics, AABasicsVideos
+//   Section 3, How Airplanes Fly: 25 videos (content/flight/videos/), #/course/flight, AAFlightVideos
+// The list (index.json) is fetched once, the posters load lazily, and a video file is only requested when the student
+// presses play.
 //
 // The player: the poster, captions on by default (WebVTT), the full transcript below, speeds 1x / 1.25x / 1.5x,
-// chapter marks and a chapter list, "Try it on the 3D Cessna" (Airplane Basics itself), and the watched state saved in
-// this browser (key aviation-academy-basics-videos-v1). A video that is not finished yet shows its script instead.
-// course.js calls AABasicsVideos.mount(section) after it draws the Section 2 page.
+// chapter marks and a chapter list, a "Try it" link to the section's own 3D page (a module can name the lesson to open),
+// and the watched state saved in this browser (one key per section). A video that is not finished yet shows its
+// script instead. course.js calls AABasicsVideos.mount(section) / AAFlightVideos.mount(section) after it draws the page.
 (function () {
-  const BASE = 'content/basics/videos/';
-  const KEY = 'aviation-academy-basics-videos-v1';
+ function player(cfg) {
+  const BASE = cfg.base;
+  const KEY = cfg.key;
   const SPEEDS = [1, 1.25, 1.5];
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -27,20 +30,22 @@
     if (!box || box.dataset.mounted) return;
     box.dataset.mounted = '1';
     const body = box.querySelector('.bv-body');
-    index().then((ix) => fill(box, body, ix)).catch(() => { indexP = null; body.innerHTML = '<p class="small">The video list could not load. Airplane Basics works the same without it.</p>'; });
+    index().then((ix) => fill(box, body, ix)).catch(() => { indexP = null; body.innerHTML = `<p class="small">The video list could not load. ${cfg.name} works the same without it.</p>`; });
   }
 
   function count(ix) {
-    const all = ix.modules.flatMap((m) => m.videos), ready = all.filter((v) => v.status === 'ready').length, seen = all.filter((v) => watchedAt(v.id)).length;
-    return `${ready === all.length ? `${all.length} videos` : `${ready} of ${all.length} videos ready`}, about 2 minutes each${seen ? ` · ${seen} watched` : ''}`;
+    // total: the planned count, when some modules are not listed yet
+    const all = ix.modules.flatMap((m) => m.videos), ready = all.filter((v) => v.status === 'ready').length, seen = all.filter((v) => watchedAt(v.id)).length, total = ix.total || all.length;
+    return `${ready === total ? `${total} videos` : `${ready} of ${total} videos ready`}, about 2 minutes each${seen ? ` · ${seen} watched` : ''}`;
   }
 
   function fill(box, body, ix) {
     box.querySelector('.bv-count').textContent = count(ix);
     body.innerHTML = ix.modules.map((m) => `<div class="bv-mod"><h3 id="bv-m${m.n}"><span>Module ${m.n}</span> ${esc(m.name)}</h3>
-      <ol class="bv-list" aria-labelledby="bv-m${m.n}">${m.videos.map((v) => card(v)).join('')}</ol></div>`).join('') + '<div class="bv-player" hidden></div>';
+      <ol class="bv-list" aria-labelledby="bv-m${m.n}">${m.videos.map((v) => card(v)).join('')}</ol></div>`).join('')
+      + (ix.coming?.length ? `<p class="small bv-coming">Coming next: ${ix.coming.map((m) => `Module ${m.n}, ${esc(m.name)}`).join('; ')}.</p>` : '') + '<div class="bv-player" hidden></div>';
     body.querySelectorAll('.bv-card').forEach((b) => b.addEventListener('click', () => {
-      const v = ix.modules.flatMap((m) => m.videos).find((x) => x.id === b.dataset.v); open(box, ix, v, b);
+      const m = ix.modules.find((x) => x.videos.some((y) => y.id === b.dataset.v)), v = m.videos.find((x) => x.id === b.dataset.v); open(box, ix, v, b, m);
     }));
   }
 
@@ -54,14 +59,14 @@
 
   function stop(box) { const vid = box.querySelector('video'); if (vid) vid.pause(); }
 
-  function open(box, ix, v, btn) {
+  function open(box, ix, v, btn, mod) {
     const pl = box.querySelector('.bv-player');
     stop(box);
     box.querySelectorAll('.bv-card').forEach((b) => b.classList.toggle('on', b === btn));
     // the player goes right under the module the video belongs to
     btn.closest('.bv-mod').after(pl);
     pl.hidden = false;
-    const try3d = '<a class="btn ghost bv-try" href="basics/">Try it on the 3D Cessna ›</a>';
+    const try3d = `<a class="btn ghost bv-try" href="${esc(mod.try || cfg.tryHref)}">${esc(cfg.tryText)} ›</a>`;
     if (v.status !== 'ready') {
       pl.innerHTML = `<div class="bv-vp bv-soon"><div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.type)}: ${esc(v.title)}</h4><span class="small">${esc(v.id)} · Pending CFI review</span></div>
         <div class="bv-script"><p class="small">The video is being made. Here is its script, so you can read it now.</p>${v.script.map((s) => `<div class="bv-shot"><span class="bv-k ${s.kind === 'SCENE' ? 'scene' : 'teach'}">${esc(s.chapter)}</span>${s.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>`).join('')}</div>
@@ -111,5 +116,8 @@
     pl.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' });
   }
 
-  window.AABasicsVideos = { mount };
+  return { mount };
+ }
+  window.AABasicsVideos = player({ base: 'content/basics/videos/', key: 'aviation-academy-basics-videos-v1', name: 'Airplane Basics', tryHref: 'basics/', tryText: 'Try it on the 3D Cessna' });
+  window.AAFlightVideos = player({ base: 'content/flight/videos/', key: 'aviation-academy-flight-videos-v1', name: 'How Airplanes Fly', tryHref: 'aero/', tryText: 'Try it in How Airplanes Fly' });
 })();

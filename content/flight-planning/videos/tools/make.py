@@ -136,10 +136,12 @@ def record(job):
 SRC = os.path.join(REPO, 'walkaround', 'src', 'plan', 'demo')
 DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../plane2.js'], 'tour': ['tour.js', 'anim.js'], 'board': ['board.js', 'anim.js'],
             'seesaw': ['seesaw.js', 'anim.js'], 'endcard': ['endcard.js'], 'cg-tail': ['cg.js', '../wbviz.js'],
-            'envelope': ['envelope.js', 'anim.js', '../wbviz.js', '../calc.js']}
+            'envelope': ['envelope.js', 'anim.js', '../wbviz.js', '../calc.js'],
+            # Section 3's own page, recorded as built (aero/?rec=1): the built file holds all of its code
+            'aero': ['../../../../aero/index.html']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
-    files = [os.path.join(REPO, 'walkaround', 'plan-demo.html')] + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    files = ([] if demo == 'aero' else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
     return hashlib.sha1(b''.join(open(f, 'rb').read() for f in files)).hexdigest()[:10]
 
 # ------------------------------------------------------------------ captions
@@ -164,7 +166,7 @@ def wrap2(s, w=42):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--plan', action='store_true')
-    ap.add_argument('--jobs', type=int, default=3); ap.add_argument("--crf", type=int, default=27); ap.add_argument('--stills')
+    ap.add_argument('--jobs', type=int, default=3); ap.add_argument("--crf", type=int, default=None); ap.add_argument('--stills')  # --crf default: video.json "crf", else 27
     A = ap.parse_args(); D = os.path.abspath(A.dir)
     V = json.load(open(os.path.join(D, 'video.json'), encoding='utf-8'))
     refs = json.load(open(os.path.join(VID, 'refs.json'), encoding='utf-8'))
@@ -222,7 +224,7 @@ def main():
         # 3D drawn at 3/4 of 1080p (software rendering: about 1 s a frame), shown full size; words on top stay sharp
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
-        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff')))
+        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero')))
     # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
     ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
     endf = os.path.join(BUILD, '_end', f'endcard-{demo_build_hash("endcard")}' + (f'-{H(ecfg)}' if ecfg else '') + '.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)
@@ -258,7 +260,7 @@ def main():
     mix = json.loads(r.stdout.strip().splitlines()[-1]); print(json.dumps(mix))
     # 5. picture
     vid = V['id'] + '.mp4'
-    edit = {'out': os.path.join(D, vid), 'fps': FPS, 'xfade': XF, 'audio': os.path.join(au, 'mix.wav'), 'burn_captions': False, 'crf': A.crf, 'preset': 'slow',
+    edit = {'out': os.path.join(D, vid), 'fps': FPS, 'xfade': XF, 'audio': os.path.join(au, 'mix.wav'), 'burn_captions': False, 'crf': A.crf if A.crf is not None else V.get('crf', 27), 'preset': 'slow',
             'shots': [{'kind': s['kind'], 'file': s['file'], 'len': s['len']} for s in V['shots']] + [{'kind': 'END', 'file': endf, 'len': END}]}
     json.dump(edit, open(os.path.join(B, 'edit.json'), 'w'), indent=1)
     subprocess.run([sys.executable, os.path.join(HERE, 'assemble.py'), os.path.join(B, 'edit.json')], check=True)

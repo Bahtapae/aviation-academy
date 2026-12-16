@@ -12,6 +12,7 @@ import { clamp, lerp } from '../util.js';
 import { createUI } from './ui.js';
 import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
+import { startRec } from './rec.js';
 
 const $ = (s) => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -19,6 +20,11 @@ const D2R = Math.PI / 180, KT = 0.514444;
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AGL = 900;                       // about 3,000 ft above the farmland
+// ?rec=1: recording mode for the course videos (rec.js). No clock and no animation loop: window.__demo.seek(t) steps the
+// lesson at a fixed 1/30 s, so every recorded frame is exact. rec.orbit/zoom/rect let a shot hold a camera angle.
+const REC = /[?&]rec=1(&|$)/.test(location.search);
+const rec = { orbit: null, zoom: 1, rect: null };
+let quiet = false;                     // true: advance the lesson without drawing (stepping to a still)
 
 // ---------- renderer and the two scenes (kilometres of world, then metres of airplane) ----------
 // the drawing buffer is kept so that the last picture can be copied for a cross-dissolve when the scene jumps
@@ -85,12 +91,14 @@ const jet = buildJet(); jet.visible = false; inside.add(jet);
 // ---------- markers for moving air (vortices, airflow): a dark core inside a white halo, so they read on sky and on land ----------
 const dotTex = texCanvas(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const AIR = '#0E7C86';
+// the video recordings (rec.js) draw the markers larger, so they still read in a small video player; the page keeps 1
+let dotK = 1;
 function makeMarkers(n) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const halo = new THREE.Points(geo, new THREE.PointsMaterial({ map: dotTex, size: 0.6, color: '#FFFFFF', transparent: true, opacity: 0.8, depthWrite: false, sizeAttenuation: true, fog: false }));
   const core = new THREE.Points(geo, new THREE.PointsMaterial({ map: dotTex, size: 0.36, color: AIR, transparent: true, opacity: 0.95, depthWrite: false, sizeAttenuation: true, fog: false }));
   const g = new THREE.Group(); g.add(halo, core); halo.frustumCulled = core.frustumCulled = false; halo.renderOrder = 6; core.renderOrder = 7; g.visible = false;
-  return { g, geo, pos, halo, core, size(s, op = 0.9) { halo.material.size = s; core.material.size = s * 0.58; halo.material.opacity = op * 0.85; core.material.opacity = op; } };
+  return { g, geo, pos, halo, core, size(s, op = 0.9) { s *= dotK; halo.material.size = s; core.material.size = s * 0.58; halo.material.opacity = op * 0.85; core.material.opacity = op; } };
 }
 function makeVortexPair(n = 900) {
   const m = makeMarkers(n);
@@ -327,6 +335,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const free = { x: 0, y: 0, w: 1, h: 1 }, wide = { x: 0, y: 0, w: 1, h: 1 };   // wide: everything but the panel, for the view from the seat
 let held = false; addEventListener('resize', () => { held = false; });
 function freeRect() {
+  if (rec.rect) { const W = innerWidth, H = innerHeight, [a, b, c, d] = rec.rect; Object.assign(free, { x: a * W, y: b * H, w: (c - a) * W, h: (d - b) * H }); Object.assign(wide, free); return; }
   if (held) return;
   // the part of the window not covered by the panel, the title, the instruments and the diagram card
   const W = innerWidth, H = innerHeight; let x0 = 0, y0 = 0, x1 = W, y1 = H;
@@ -356,7 +365,8 @@ function placeCamera(dt, R = free, first = true) {
   } else if (!view.seat && (typeof view.at === 'function' || typeof view.from === 'function')) { const to = viewVec(view); if (cmp) cam.at.copy(to.at); else cam.at.lerp(to.at, Math.min(1, dt * 8)); cam.from.copy(to.from); cam.r = lerp(cam.r, to.r, Math.min(1, dt * 6)); }
   // the student may drag to look around a little; the view springs back slowly when they let go
   const o = cam.orbit;
-  if (first && !drag) { o.yaw *= Math.exp(-dt * 0.6); o.pitch *= Math.exp(-dt * 0.6); if (Math.abs(o.yaw) < 1e-4) o.yaw = 0; if (Math.abs(o.pitch) < 1e-4) o.pitch = 0; }
+  if (rec.orbit) { o.yaw = rec.orbit.yaw; o.pitch = rec.orbit.pitch; }
+  else if (first && !drag) { o.yaw *= Math.exp(-dt * 0.6); o.pitch *= Math.exp(-dt * 0.6); if (Math.abs(o.yaw) < 1e-4) o.yaw = 0; if (Math.abs(o.pitch) < 1e-4) o.pitch = 0; }
   // fit the subject into the open rectangle: a virtual frame centred on it, and a field of view that makes r fill ~40% of it
   const W = innerWidth, H = innerHeight, cx = R.x + R.w / 2, cy = R.y + R.h / 2;
   const Wf = 2 * Math.max(cx, W - cx), Hf = 2 * Math.max(cy, H - cy), ox = Wf / 2 - cx, oy = Hf / 2 - cy;
@@ -373,7 +383,7 @@ function placeCamera(dt, R = free, first = true) {
     const shake = sim.shake ? V((Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5)).multiplyScalar(sim.shake * 0.02 * cam.r) : V();
     _p.copy(cam.at).addScaledVector(f, cam.d);
     if (sim.h < 600) _p.y = Math.max(_p.y, -sim.h + 0.8);          // never under the grass
-    const minDim = Math.min(R.w, R.h * 1.25), focal = (0.43 * minDim * cam.d) / cam.r; fov = clamp((2 * Math.atan(Hf / 2 / focal)) / D2R, 6, 85);
+    const minDim = Math.min(R.w, R.h * 1.25), focal = (0.43 * minDim * cam.d) / (cam.r * rec.zoom); fov = clamp((2 * Math.atan(Hf / 2 / focal)) / D2R, 6, 85);
     for (const c of [farCam, nearCam]) { c.position.copy(_p).add(shake); c.up.set(0, 1, 0); c.lookAt(cam.at.clone().add(shake)); }
   }
   for (const c of [farCam, nearCam]) { c.fov = fov; c.aspect = Wf / Hf; c.setViewOffset(Wf, Hf, ox, oy, W, H); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
@@ -522,6 +532,7 @@ function drawScene(dt, R, i) {
   craft.quaternion.copy(attitude());
   if (sim.shake) craft.rotateX((Math.random() - 0.5) * sim.shake * 0.02).rotateZ((Math.random() - 0.5) * sim.shake * 0.015);
   for (const [key, th] of things) { th.update(i ? 0 : dt, t); const L = (th.sub || th.labelFn) && labels.get(key); if (L) { const el = i ? L.el2 : L.el; if (el) el.innerHTML = th.sub ? `${th.label}<small>${th.sub()}</small>` : th.labelFn(); } }
+  if (rec.pre) rec.pre();
   placeCamera(dt, R, i === 0);
   world.update(i ? 0 : dt, { x: sim.x, z: sim.z, alt: sim.h, hdg: sim.hdg }, farCam.position, t);
   sun.position.copy(craft.position).addScaledVector(world.sunScene, 30); sun.target.position.copy(craft.position); sunOut.position.copy(world.sunScene).multiplyScalar(1000);
@@ -534,14 +545,17 @@ function drawScene(dt, R, i) {
   const seat = !!VIEWS[cam.view].seat; overlay.visible = !seat;
   for (const g of glass) { g.m.opacity = seat ? g.o * 0.28 : g.o; g.m.envMapIntensity = seat ? 0.25 : g.e; }
   if (i) { const W = innerWidth, H = innerHeight, side = R.x > free.x + 10; if (side) renderer.setScissor(R.x, 0, W - R.x, H); else renderer.setScissor(0, 0, W, H - R.y); renderer.setScissorTest(true); }
-  renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam);
+  if (!quiet) { renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam); }
   if (i) renderer.setScissorTest(false);
   drawLabels(i, cmp ? R : null);
   if (keep) Object.assign(sim, keep);
 }
 function frame() {
   requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.1); t += dt;
+  advance(Math.min(clock.getDelta(), 0.1));
+}
+function advance(dt) {
+  t += dt;
   if (sim.tick) sim.tick(dt, sim, t);
   applyControls();
   stepWorld(dt);
@@ -556,7 +570,7 @@ function frame() {
   freeRect();
   if (cmp && np) { const rs = paneRects(); layoutCmp(rs); drawScene(dt, rs[0], 0); drawScene(dt, rs[1], 1); A.pane = 0; }
   else { layoutCmp(null); drawScene(dt, free, 0); }
-  drawPip();
+  if (!quiet) drawPip();
   ui?.frame(dt);
   if (isFallback()) fbFrame();
   frames++;
@@ -565,7 +579,7 @@ function resize() { renderer.setSize(innerWidth, innerHeight, false); }
 addEventListener('resize', resize); resize();
 
 let ui = null, tabFollow = null; const _m4 = new THREE.Matrix4(), glass = [];
-goPlace(); frame();
+goPlace(); if (!REC) frame();
 loadPlane2({ base: MODELS, keep: ['Propeller', 'Elevator_Trim_Tab', 'Flap_R', 'Flap_L'] }).then((m) => {
   np = m; craft.add(np.group); np.group.position.copy(PIVOT).negate();
   np.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; for (const m of [].concat(o.material)) if (m && m.name === 'Glass' && !glass.some((g) => g.m === m)) glass.push({ m, o: m.opacity, e: m.envMapIntensity }); } });
@@ -589,6 +603,7 @@ loadPlane2({ base: MODELS, keep: ['Propeller', 'Elevator_Trim_Tab', 'Flap_R', 'F
   ui = createUI(A);
   setView('hero', { instant: true });
   renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
+  if (REC) { threeReady(); $('#loading').hidden = true; startRec({ A, ui, rec, renderer, labels, things, cam, advance, setQuiet: (v) => (quiet = v), setDots: (k) => (dotK = k), get t() { return t; } }); return; }
   requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); requestAnimationFrame(threeReady); });
 }).catch((e) => {
   console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.';

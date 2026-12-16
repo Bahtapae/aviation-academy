@@ -1,0 +1,379 @@
+{
+ "id": "hf-4-v3",
+ "module": 4,
+ "n": 3,
+ "type": "How it works",
+ "title": "Why a turn needs more lift, and what flaps change",
+ "music": 2,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Bank, nothing else",
+   "about": "3D from behind: the airplane banks with the same total lift, and starts to descend",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-tilt",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h1>Watch what happens if you bank and change nothing else. Lift tilts-0.3",
+      "slide": 35,
+      "dur": 2.5
+     },
+     {
+      "t": "@h1>Watch what happens if you bank and change nothing else. Lift tilts with the wings. Its vertical part-0.2",
+      "emph": "vert",
+      "secs": 2.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Watch what happens if you bank and change nothing else. Lift tilts with the wings. Its vertical part is now smaller than the weight, so the airplane starts to sink.",
+     "cite": [
+      "phak-5-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Load factor",
+   "about": "3D from behind: a level turn steepened to 30, 45 and 60 degrees; the lift arrow grows and the load factor shows as it is said",
+   "demo": "aero",
+   "cfg": {
+    "gaugenum": [
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five}-0.6",
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}-0.9",
+      "Load factor"
+     ],
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}-0.6",
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}-0.9",
+      "Load factor"
+     ],
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}, {2|two}-0.4",
+      "@end",
+      "Load factor"
+     ],
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees-0.4",
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}-0.9",
+      "Bank"
+     ],
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}-0.4",
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}-0.9",
+      "Bank"
+     ],
+     [
+      "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}-0.4",
+      "@end",
+      "Bank"
+     ]
+    ],
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h2>To hold altitude, add back pressure-0.3",
+      "slide": 20,
+      "dur": 2.0
+     },
+     {
+      "t": "@h2>To hold altitude, add back pressure. A bigger angle of attack makes more lift, until its vertical part-0.2",
+      "emph": "vert",
+      "secs": 1.8
+     },
+     {
+      "t": "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees-0.9",
+      "slide": 30,
+      "dur": 0.8
+     },
+     {
+      "t": "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}-0.9",
+      "slide": 45,
+      "dur": 0.8
+     },
+     {
+      "t": "@h4>The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}-0.9",
+      "slide": 60,
+      "dur": 0.8
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Load factor",
+        "Bank"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "To hold altitude, add back pressure. A bigger angle of attack makes more lift, until its vertical part equals the weight again.",
+     "cite": [
+      "phak-5-23"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "More lift means more induced drag, so the airspeed falls unless you add power. The steeper the bank, the more of both you need.",
+     "cite": [
+      "phak-5-23"
+     ]
+    },
+    {
+     "id": "h4",
+     "text": "The load factor in a level turn depends only on the bank. At {30|thirty} degrees it is about {1.15|one point one five} G. At {45|forty-five}, {1.41|one point four one}. At {60|sixty}, {2|two}. Beyond that it climbs fast.",
+     "cite": [
+      "afh-10-2",
+      "phak-5-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stall speed in a turn",
+   "about": "Board: load factor and stall speed, with the FAA’s example",
+   "demo": "board",
+   "cfg": {
+    "kicker": "How it works",
+    "title": "Stall speed in a level turn",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h5>Stall speed rises-0.2",
+      "head": "Rule",
+      "body": "Stall speed rises with √(load factor)"
+     },
+     {
+      "t": "@h5>Stall speed rises with the square root of the load factor. At {2 G|two G}, it is about {41|forty-one} percent-0.3",
+      "head": "At 2 G",
+      "body": "About 41% higher"
+     },
+     {
+      "t": "@h5>Stall speed rises with the square root of the load factor. At {2 G|two G}, it is about {41|forty-one} percent higher. An airplane that stalls at {50|fifty} knots-0.3",
+      "head": "Level flight",
+      "body": "Stalls at 50 kt (FAA example)"
+     },
+     {
+      "t": "@h5>Stall speed rises with the square root of the load factor. At {2 G|two G}, it is about {41|forty-one} percent higher. An airplane that stalls at {50|fifty} knots in level flight stalls at about {70|seventy}-0.3",
+      "head": "60° bank",
+      "body": "Stalls at about 70 kt"
+     },
+     {
+      "t": "@h6-0.1",
+      "head": "Same wing",
+      "body": "Same critical angle, higher airspeed",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Stall speed rises with the square root of the load factor. At {2 G|two G}, it is about {41|forty-one} percent higher. An airplane that stalls at {50|fifty} knots in level flight stalls at about {70|seventy} in a {60|sixty}-degree bank.",
+     "cite": [
+      "afh-5-9",
+      "afh-10-2"
+     ]
+    },
+    {
+     "id": "h6",
+     "text": "The critical angle of attack has not changed. The wing just reaches it at a higher airspeed, because it has to make more lift.",
+     "cite": [
+      "phak-5-27",
+      "afh-5-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps",
+   "about": "3D at the right wing: the flaps run back and down in steps",
+   "demo": "aero",
+   "cfg": {
+    "step": "flaps-move",
+    "view": "flap",
+    "acts": [
+     {
+      "t": "@h7>Flaps change the wing’s shape. They add camber-0.2",
+      "seg": 10
+     },
+     {
+      "t": "@h8>The first part of their travel, up to about {15|fifteen} degrees, mostly adds lift. Beyond that-0.2",
+      "seg": 20
+     },
+     {
+      "t": "@h8>The first part of their travel, up to about {15|fifteen} degrees, mostly adds lift. Beyond that, they add a lot of drag-0.4",
+      "seg": 30
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h7",
+     "text": "Flaps change the wing’s shape. They add camber, and flaps that slide back on tracks add wing area too, so the wing makes more lift and more drag at the same angle of attack.",
+     "cite": [
+      "phak-6-8",
+      "phak-6-9"
+     ]
+    },
+    {
+     "id": "h8",
+     "text": "The first part of their travel, up to about {15|fifteen} degrees, mostly adds lift. Beyond that, they add a lot of drag.",
+     "cite": [
+      "afh-9-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On approach",
+   "about": "3D: two approaches side by side at the same speed and power, flaps up and full flaps; both paths drawn on the card",
+   "demo": "aero",
+   "cfg": {
+    "ipos": "right",
+    "step": "flaps-approach",
+    "phase": "predict",
+    "view": "pair",
+    "zoom": [
+     {
+      "t": 0,
+      "k": 0.85
+     }
+    ],
+    "acts": [
+     {
+      "t": 0.3,
+      "try": true
+     },
+     {
+      "t": "@h9>On approach, that drag lets you come down a steeper path-0.3",
+      "run": 0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    },
+    "tags": [
+     {
+      "t": [
+       0,
+       "@end"
+      ],
+      "a": "A: flaps up",
+      "b": "B: full flaps"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h9",
+     "text": "On approach, that drag lets you come down a steeper path without gaining speed, and the extra lift lets the nose sit lower, so you see the runway better.",
+     "cite": [
+      "afh-9-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

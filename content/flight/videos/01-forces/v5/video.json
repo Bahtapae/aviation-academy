@@ -1,0 +1,387 @@
+{
+ "id": "hf-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Four mistakes about forces and drag",
+ "music": 4,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Same size?",
+   "about": "3D from the front quarter: the four force arrows, drawn the same length, on the airplane in cruise",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-see",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.4,
+      "pitch": 0.07
+     },
+     {
+      "t": "@end",
+      "yaw": -0.18,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "run": 0
+     },
+     {
+      "t": 0,
+      "run": 1
+     },
+     {
+      "t": 0,
+      "run": 2
+     },
+     {
+      "t": 0,
+      "run": 3
+     },
+     {
+      "t": "@m2>First: thinking that balanced means all four forces are the same size. They are not. In level flight, lift and weight-0.2",
+      "emph": "lift",
+      "secs": 1.6
+     },
+     {
+      "t": "@m2>First: thinking that balanced means all four forces are the same size. They are not. In level flight, lift and weight+0.4",
+      "emph": "weight",
+      "secs": 1.6
+     },
+     {
+      "t": "@m2>First: thinking that balanced means all four forces are the same size. They are not. In level flight, lift and weight are larger than thrust and drag-0.2",
+      "emph": "thrust",
+      "secs": 1.6
+     },
+     {
+      "t": "@m2>First: thinking that balanced means all four forces are the same size. They are not. In level flight, lift and weight are larger than thrust and drag+0.4",
+      "emph": "drag",
+      "secs": 1.6
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Four mistakes pilots make about forces and drag.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "First: thinking that balanced means all four forces are the same size. They are not. In level flight, lift and weight are larger than thrust and drag. Balanced means each opposing pair cancels.",
+     "cite": [
+      "phak-5-2"
+     ]
+    },
+    {
+     "id": "m2b",
+     "text": "The arrows here only show which forces balance, not their real sizes.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How a wing lifts",
+   "about": "3D at the wingtip: air markers flow over and under the wing section and leave it turned downward",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor",
+     "aoa",
+     "rw",
+     "chord"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.06,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.13,
+      "pitch": 0.03
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.2
+     },
+     {
+      "t": "@end",
+      "k": 1.12
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 7,
+      "dur": 0.05
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Second: believing a wing lifts only because the air over its curved top has farther to go. The FAA handbook points out that symmetrical wings, and even a flat paper airplane, make lift.",
+     "cite": [
+      "phak-4-8",
+      "phak-4-9"
+     ]
+    },
+    {
+     "id": "m4",
+     "text": "Lift comes from the whole flow: lower pressure above the wing, and air turned downward behind it, which pushes the wing up in reaction.",
+     "cite": [
+      "phak-4-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Slower, less drag?",
+   "about": "3D from the side with the drag card: below the bottom of the curve, total drag rises as the airplane slows",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-min",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.25,
+      "pitch": 0.04
+     },
+     {
+      "t": "@end",
+      "yaw": 0.35,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 75,
+      "dur": 0.05
+     },
+     {
+      "t": "@m5>Third: assuming slower always means less drag. Near the stall-0.4",
+      "slide": 51,
+      "dur": 3.5
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Third: assuming slower always means less drag. Near the stall, total drag climbs again, because induced drag rises so sharply.",
+     "cite": [
+      "phak-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stretching a glide",
+   "about": "3D at the wingtip: the nose comes up, the angle of attack grows toward the stall and the airplane shakes",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.1,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.16,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 5,
+      "dur": 0.05
+     },
+     {
+      "t": "@m6>Fourth, and the most dangerous: stretching a glide. With the engine out and the field looking far away, it is tempting to pull the nose up-0.4",
+      "slide": 12,
+      "dur": 3.0
+     },
+     {
+      "t": "@m7>Pulling back below best-glide speed adds drag, so you land shorter, and you may stall-0.6",
+      "slide": 15.5,
+      "dur": 2.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m6",
+     "text": "Fourth, and the most dangerous: stretching a glide. With the engine out and the field looking far away, it is tempting to pull the nose up. The FAA calls not doing that a cardinal rule.",
+     "cite": [
+      "afh-3-23"
+     ]
+    },
+    {
+     "id": "m7",
+     "text": "Pulling back below best-glide speed adds drag, so you land shorter, and you may stall.",
+     "cite": [
+      "afh-3-22",
+      "afh-3-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 1 recap",
+    "title": "The four forces and drag",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1>To recap. Lift, weight, thrust and drag-0.2",
+      "head": "Four forces",
+      "body": "In steady flight, opposing pairs cancel"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Power",
+      "body": "Thrust more than drag: faster. Less: slower"
+     },
+     {
+      "t": "@r2>Thrust greater than drag speeds you up; drag greater than thrust slows you down. The angle of attack-0.2",
+      "head": "Angle of attack",
+      "body": "Keeps lift equal to weight at each speed"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Two kinds of drag",
+      "body": "Induced when slow, parasite when fast"
+     },
+     {
+      "t": "@r3>Induced drag rules at low speed, parasite drag at high speed, and total drag is least-0.2",
+      "head": "L/D max",
+      "body": "Least drag, best glide",
+      "tone": "amber"
+     },
+     {
+      "t": "@r3>Induced drag rules at low speed, parasite drag at high speed, and total drag is least at {L/D max|L over D max}, the best-glide speed.-0.6",
+      "head": "Never stretch a glide",
+      "body": "Hold best-glide speed",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "To recap. Lift, weight, thrust and drag act on every flight, and in steady flight the opposing pairs cancel.",
+     "cite": [
+      "phak-5-2"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Thrust greater than drag speeds you up; drag greater than thrust slows you down. The angle of attack keeps lift equal to weight.",
+     "cite": [
+      "phak-5-3"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "Induced drag rules at low speed, parasite drag at high speed, and total drag is least at {L/D max|L over D max}, the best-glide speed.",
+     "cite": [
+      "phak-5-8",
+      "afh-3-22"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

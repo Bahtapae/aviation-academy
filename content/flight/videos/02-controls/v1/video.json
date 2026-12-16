@@ -1,0 +1,345 @@
+{
+ "id": "hf-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Three controls, used together",
+ "music": 0,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D: the Cessna in cruise, the camera drifting round from behind",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.7,
+      "pitch": 0.06
+     },
+     {
+      "t": "@end",
+      "yaw": 0.2,
+      "pitch": 0.03
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every maneuver you fly comes down to a few controls: the elevator for pitch, the ailerons for bank, the rudder for yaw, and power and trim.",
+     "cite": [
+      "afh-3-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Used together, they put the airplane exactly where you want it. Used carelessly, they let it slip or skid, and low and slow, in the traffic pattern, that can lead to a spin.",
+     "cite": [
+      "afh-3-12",
+      "afh-3-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Adverse yaw",
+   "about": "3D from behind and above: a roll with ailerons only (the nose swings out, the ball slides), then with rudder (the nose leads, the ball stays centred)",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-adverse",
+    "view": "toprear",
+    "acts": [
+     {
+      "t": "@a3>Roll into a turn-0.3",
+      "run": 0
+     },
+     {
+      "t": "@a4>Add rudder-0.3",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Nose went",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "Roll into a turn with the ailerons alone, and the nose first swings the wrong way, away from the turn, and the ball slides. That is adverse yaw.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "Add rudder with the aileron, in the same direction, and the nose leads into the turn while the ball stays centered. That is a coordinated turn.",
+     "cite": [
+      "afh-3-12",
+      "afh-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Left-turning tendencies",
+   "about": "3D from above: at full power and low speed the nose creeps left of the dashed line, then right rudder holds it straight",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-left",
+    "view": "top",
+    "acts": [
+     {
+      "t": "@a5>At full power and low airspeed, like the climb after takeoff, the nose of most single-engine airplanes wants to go left. Right rudder-0.3",
+      "slide": 0.36,
+      "dur": 2.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Nose drifting",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "At full power and low airspeed, like the climb after takeoff, the nose of most single-engine airplanes wants to go left. Right rudder holds it straight, with the ball centered.",
+     "cite": [
+      "afh-3-19"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim",
+   "about": "3D close to the tail: the trim tab moves and the pressure you hold goes away",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-trim",
+    "view": "trim",
+    "acts": [
+     {
+      "t": "@a6>Trim takes away-0.2",
+      "slide": 0.6,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Pressure you hold",
+        "Trim"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "Trim takes away the pressure you would otherwise hold on the controls, so you are not holding the airplane in place for the whole flight.",
+     "cite": [
+      "afh-3-5",
+      "phak-6-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stability",
+   "about": "3D from the side: a gust pitches the nose up, and with hands off it swings back, each swing smaller",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "tail",
+     "cg",
+     "cl"
+    ],
+    "step": "controls-stability",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.2,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.35,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@a7>And the airplane is designed to be stable: disturbed by a gust-0.3",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "And the airplane is designed to be stable: disturbed by a gust, it tends to return toward the attitude it was trimmed for. Knowing why each of these happens helps you stay ahead of the airplane.",
+     "cite": [
+      "phak-5-14",
+      "phak-5-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about controls and coordination",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS",
+    "title": "Controls on the checkride",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@a8>On the checkride, the ACS asks you to understand the primary flight controls-0.4",
+      "head": "Primary flight controls",
+      "body": "Operation of Systems (PA.I.G.K1a)"
+     },
+     {
+      "t": "@a8>On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies-0.4",
+      "head": "Left turning tendencies",
+      "body": "Soft-field takeoff and climb (PA.IV.C.K6)"
+     },
+     {
+      "t": "@a8>On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies, and coordinated flight in steep turns-0.4",
+      "head": "Coordinated flight",
+      "body": "Steep turns (PA.V.A.K2a)"
+     },
+     {
+      "t": "@a8>On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies, and coordinated flight in steep turns. It also lists uncoordinated flight as a risk to manage-0.6",
+      "head": "Risk: uncoordinated flight",
+      "body": "Steep turns, slow flight (PA.V.A.R5, PA.VII.A.R3)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "a8",
+     "text": "On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies, and coordinated flight in steep turns. It also lists uncoordinated flight as a risk to manage.",
+     "cite": [
+      "acs-controls",
+      "acs-left",
+      "acs-steep",
+      "acs-slowrisk"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the Cessna in cruise seen from ahead and to the left",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.4,
+      "pitch": 0.05
+     },
+     {
+      "t": "@end",
+      "yaw": -0.65,
+      "pitch": 0.08
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a9",
+     "text": "In this module: the key terms, how each control works, a climb and a coordinated turn flown step by step, and the mistakes pilots make with them.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

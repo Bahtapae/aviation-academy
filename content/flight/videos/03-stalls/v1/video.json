@@ -1,0 +1,326 @@
+{
+ "id": "hf-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "The angle you cannot see",
+ "music": 0,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D: the Cessna in cruise, the camera drifting round from the front",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.3,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.2,
+      "pitch": 0.05
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Loss of control in flight is the leading cause of fatal general aviation accidents in the United States, and a stall can lead to it if the angle of attack is not reduced. A wing can stall at any airspeed, in any attitude, at any power setting. The FAA calls stalls one of the most misunderstood areas of aerodynamics, because pilots often believe a stalled wing stops making lift.",
+     "cite": [
+      "afh-5-1",
+      "afh-5-9",
+      "afh-5-12",
+      "phak-5-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The critical angle",
+   "about": "3D at the wing: the angle of attack rises, the airflow follows the wing, then separates past the critical angle",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@a3>Raise the angle of attack-0.3",
+      "slide": 11,
+      "dur": 3.0
+     },
+     {
+      "t": "@a3>Raise the angle of attack, and lift grows, up to a point. Past the critical angle-0.3",
+      "slide": 18.5,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "In fact, a stalled wing still makes some lift, just not enough. And it stalls when it exceeds its critical angle of attack, not when the airspeed drops below some number.",
+     "cite": [
+      "phak-5-25",
+      "phak-5-27"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "Raise the angle of attack, and lift grows, up to a point. Past the critical angle, the air can no longer follow the top of the wing. It separates, and lift drops sharply.",
+     "cite": [
+      "afh-5-9",
+      "phak-5-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You can’t see it",
+   "about": "3D: two airplanes frozen in time, one climbing steeply, one gliding; the angle of attack drawn on both",
+   "demo": "aero",
+   "cfg": {
+    "step": "stalls-frozen",
+    "view": "pair",
+    "acts": [
+     {
+      "t": "@a4>And the angle of attack is hard to see from the seat. Without an angle of attack indicator, the FAA calls it invisible. An airplane with its nose nearly level-0.3",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "And the angle of attack is hard to see from the seat. Without an angle of attack indicator, the FAA calls it invisible. An airplane with its nose nearly level can be closer to a stall than one pointed steeply up.",
+     "cite": [
+      "afh-5-13",
+      "phak-5-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Lower the nose",
+   "about": "3D at the wing: forward pressure lowers the angle of attack; the airflow reattaches and the warning stops",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-recover",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@a5>The fix is simple, but pilots have lost control by reaching for power and altitude first. Lower the nose-0.3",
+      "slide": 0.9,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "The fix is simple, but pilots have lost control by reaching for power and altitude first. Lower the nose. The FAA calls reducing the angle of attack the most important action in any stall.",
+     "cite": [
+      "afh-5-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about angle of attack and stalls",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, Area VII",
+    "title": "Slow flight and stalls",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand the aerodynamics of slow flight and stalls-0.6",
+      "head": "Aerodynamics",
+      "body": "Angle of attack, airspeed, load factor, power, weight, attitude, yaw (PA.VII.A.K1, PA.VII.B.K1)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand the aerodynamics of slow flight and stalls, to recognize a stall-0.3",
+      "head": "Recognition",
+      "body": "Impending and full stall, by sight, sound or feel (PA.VII.B.K2)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand the aerodynamics of slow flight and stalls, to recognize a stall by sight, sound and feel, and to know the fundamentals of recovery-0.4",
+      "head": "Recovery",
+      "body": "Fundamentals of stall recovery (PA.VII.B.K4)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "On the checkride, the ACS asks you to understand the aerodynamics of slow flight and stalls, to recognize a stall by sight, sound and feel, and to know the fundamentals of recovery.",
+     "cite": [
+      "acs-slow",
+      "acs-stall"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the Cessna in cruise seen from behind and to the right",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.9,
+      "pitch": 0.08
+     },
+     {
+      "t": "@end",
+      "yaw": 1.15,
+      "pitch": 0.1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "In this module: the key terms, how a wing stalls, a stall and its recovery flown step by step, and the mistakes that catch pilots out.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

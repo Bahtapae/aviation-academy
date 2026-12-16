@@ -1,0 +1,313 @@
+{
+ "id": "hf-2-v4",
+ "module": 2,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A straight climb and a coordinated turn",
+ "music": 3,
+ "poster": 55.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Feet flat",
+   "about": "3D from above: full power, low speed, no rudder; the nose drifts left of the dashed line and the ball slides",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-left",
+    "view": "top",
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        "@w2>Full power, low airspeed and the nose high, like the climb after takeoff. Feet flat. Watch the nose-0.4",
+        "@end"
+       ],
+       "only": [
+        "Nose drifting",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Let’s fly two things the way you will in the airplane: a full-power climb, and a coordinated turn.",
+     "cite": []
+    },
+    {
+     "id": "w2",
+     "text": "Full power, low airspeed and the nose high, like the climb after takeoff. Feet flat. Watch the nose: it creeps left of the dashed line, and the ball slides off center.",
+     "cite": [
+      "afh-3-19"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why it goes left",
+   "about": "Board: the four left-turning tendencies, one at a time",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Full power, low airspeed",
+    "title": "Why the nose goes left",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w3>Four effects are pushing it. Torque reaction-0.2",
+      "head": "Torque reaction",
+      "body": "Propeller one way, airplane pushed the other"
+     },
+     {
+      "t": "@w3>Four effects are pushing it. Torque reaction: the engine turns the propeller clockwise, as you see it from the seat, so the airplane is pushed the other way. The corkscrewing slipstream-0.2",
+      "head": "Corkscrewing slipstream",
+      "body": "Strikes the vertical tail"
+     },
+     {
+      "t": "@w3>Four effects are pushing it. Torque reaction: the engine turns the propeller clockwise, as you see it from the seat, so the airplane is pushed the other way. The corkscrewing slipstream wraps around the airplane and strikes the vertical tail. Gyroscopic action-0.2",
+      "head": "Gyroscopic action",
+      "body": "When the nose pitches or yaws"
+     },
+     {
+      "t": "@w3>Four effects are pushing it. Torque reaction: the engine turns the propeller clockwise, as you see it from the seat, so the airplane is pushed the other way. The corkscrewing slipstream wraps around the airplane and strikes the vertical tail. Gyroscopic action of the spinning propeller, whenever the nose pitches or yaws. And {P-factor|pee factor}-0.2",
+      "head": "P-factor",
+      "body": "Descending blade, on the right, bites harder"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w3",
+     "text": "Four effects are pushing it. Torque reaction: the engine turns the propeller clockwise, as you see it from the seat, so the airplane is pushed the other way. The corkscrewing slipstream wraps around the airplane and strikes the vertical tail. Gyroscopic action of the spinning propeller, whenever the nose pitches or yaws. And {P-factor|pee factor}: at a high angle of attack, the descending blade on the right takes a bigger bite of air than the rising blade on the left.",
+     "cite": [
+      "phak-5-31",
+      "phak-5-32"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Right rudder",
+   "about": "3D from above: right rudder goes in until the nose holds straight and the ball centres",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-left",
+    "view": "top",
+    "acts": [
+     {
+      "t": "@w4>Now add right rudder-0.2",
+      "slide": 0.36,
+      "dur": 3.5
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Nose drifting",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "Now add right rudder, a little at a time, until the nose holds straight and the ball centers.",
+     "cite": [
+      "afh-3-19"
+     ]
+    },
+    {
+     "id": "w5",
+     "text": "These effects are strongest at high power and low airspeed. In slow flight, the closer you get to the stall, the more right rudder it takes.",
+     "cite": [
+      "afh-5-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roll in",
+   "about": "3D from behind and above: ailerons alone, then aileron and rudder together",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-adverse",
+    "view": "toprear",
+    "acts": [
+     {
+      "t": "@w6>Next, the turn. Roll left with the ailerons alone-0.3",
+      "run": 0
+     },
+     {
+      "t": "@w7>Again-0.3",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Nose went",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w6",
+     "text": "Next, the turn. Roll left with the ailerons alone. The nose swings right before it follows, and the ball slides.",
+     "cite": [
+      "phak-6-3"
+     ]
+    },
+    {
+     "id": "w7",
+     "text": "Again, with left rudder going in at the same moment as the aileron. Now the nose leads into the turn, and the ball stays in the middle.",
+     "cite": [
+      "afh-3-12",
+      "afh-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hold the turn",
+   "about": "3D from behind: the airplane in a level, coordinated turn; the lift arrow tilts and grows",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.05,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.18,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 20,
+      "dur": 0.05
+     },
+     {
+      "t": "@w8>Once the bank is set, relax the aileron and rudder pressure, and hold a little back pressure, because a turn needs more lift-0.2",
+      "emph": "lift",
+      "secs": 2.2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "Once the bank is set, relax the aileron and rudder pressure, and hold a little back pressure, because a turn needs more lift to hold altitude.",
+     "cite": [
+      "phak-6-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Summary",
+   "about": "Board: what the climb and the turn showed",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Watch it done",
+    "title": "Coordinated, every time",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@w9>So: in the climb-0.2",
+      "head": "Climb",
+      "body": "High power, low speed: right rudder"
+     },
+     {
+      "t": "@w9>So: in the climb, right rudder. In the turn-0.2",
+      "head": "Turn",
+      "body": "Rudder with the aileron, same direction"
+     },
+     {
+      "t": "@w9>So: in the climb, right rudder. In the turn, rudder with the aileron. And in both, keep the ball centered-0.4",
+      "head": "Always",
+      "body": "Ball centred",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w9",
+     "text": "So: in the climb, right rudder. In the turn, rudder with the aileron. And in both, keep the ball centered.",
+     "cite": [
+      "afh-3-19",
+      "afh-3-12"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

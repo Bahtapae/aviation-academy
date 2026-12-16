@@ -438,6 +438,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="hf-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have studied ${d} of ${FLIGHT_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="hf-videos" aria-labelledby="hfv-h">
+        <div class="bv-hd"><h2 id="hfv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, on the same 3D Cessna in flight. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="hf-src-h">
         <h2 id="hf-src-h">Where the facts come from</h2>
         <ul>
@@ -448,6 +452,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('flight')}
     </div>`;
+    if (window.AAFlightVideos) window.AAFlightVideos.mount($main.querySelector('#hf-videos'));
   }
   // ---------- SECTION 4: Aircraft systems and manuals, in the parked Cessna's cockpit (systems/) ----------
   function systemsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-systems-v1')) || {}; } catch { return {}; } }

@@ -1,0 +1,271 @@
+{
+ "id": "hf-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Four mistakes in turns and with flaps",
+ "music": 4,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Shallow first",
+   "about": "3D from behind: a steep turn eases to a shallower bank before the nose comes up",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 55,
+      "dur": 0.05
+     },
+     {
+      "t": "@m2>First: pulling harder to fix a dropping nose in a steep turn. With the wings steeply banked, back pressure alone only steepens the bank and stresses the airplane. Shallow the bank first-0.2",
+      "slide": 30,
+      "dur": 2.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Four mistakes in turns and with flaps, and how to avoid each one.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "First: pulling harder to fix a dropping nose in a steep turn. With the wings steeply banked, back pressure alone only steepens the bank and stresses the airplane. Shallow the bank first, then raise the nose.",
+     "cite": [
+      "afh-3-16",
+      "afh-10-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Overshoot",
+   "about": "Board: the base-to-final overshoot",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mistake 2",
+    "title": "The turn to final",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m3>Second: fixing an overshoot-0.2",
+      "head": "The trap",
+      "body": "More bank or rudder to fix an overshoot"
+     },
+     {
+      "t": "@m3>Second: fixing an overshoot on the turn to final with more bank, or with rudder. A skidding turn-0.2",
+      "head": "The risk",
+      "body": "A skidding stall can become a spin, low"
+     },
+     {
+      "t": "@m3>Second: fixing an overshoot on the turn to final with more bank, or with rudder. A skidding turn there can stall and spin the airplane, low to the ground. Be reluctant-0.2",
+      "head": "Instead",
+      "body": "No more than about 30° of bank",
+      "tone": "amber"
+     },
+     {
+      "t": "@m3>Second: fixing an overshoot on the turn to final with more bank, or with rudder. A skidding turn there can stall and spin the airplane, low to the ground. Be reluctant to bank past thirty degrees there, and if you overshoot, go around-0.2",
+      "head": "Overshoot?",
+      "body": "Go around",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Second: fixing an overshoot on the turn to final with more bank, or with rudder. A skidding turn there can stall and spin the airplane, low to the ground. Be reluctant to bank past thirty degrees there, and if you overshoot, go around.",
+     "cite": [
+      "afh-5-20"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Maneuvering speed",
+   "about": "Board: maneuvering speed and weight",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mistake 3",
+    "title": "Maneuvering speed",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@m4>Third: forgetting that maneuvering speed changes with weight-0.2",
+      "head": "Weight",
+      "body": "Lighter airplane, lower VA",
+      "tone": "amber"
+     },
+     {
+      "t": "@m4>Third: forgetting that maneuvering speed changes with weight. A lighter airplane has a lower one. And even below it-0.2",
+      "head": "Not a shield",
+      "body": "Full inputs on more than one control at once can still overstress it"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Third: forgetting that maneuvering speed changes with weight. A lighter airplane has a lower one. And even below it, full inputs on more than one control at once can still overstress the airplane.",
+     "cite": [
+      "phak-5-35",
+      "acs-steepturn"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps up in steps",
+   "about": "3D at the right wing: the flaps come up one step at a time",
+   "demo": "aero",
+   "cfg": {
+    "step": "flaps-move",
+    "view": "flap",
+    "acts": [
+     {
+      "t": 0,
+      "seg": 30
+     },
+     {
+      "t": "@m5>Fourth: raising the flaps all at once. On a go-around, a sudden, full retraction can cost lift and let the airplane settle toward the ground. Raise them in small steps-0.2",
+      "seg": 20
+     },
+     {
+      "t": "@m5>Fourth: raising the flaps all at once. On a go-around, a sudden, full retraction can cost lift and let the airplane settle toward the ground. Raise them in small steps, and never raise them-0.2",
+      "seg": 10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m5",
+     "text": "Fourth: raising the flaps all at once. On a go-around, a sudden, full retraction can cost lift and let the airplane settle toward the ground. Raise them in small steps, and never raise them to stretch an approach that is falling short.",
+     "cite": [
+      "afh-9-11",
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 4 recap",
+    "title": "Turns, load factor and flaps",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1-0.1",
+      "head": "Turns",
+      "body": "Only the vertical part of lift holds you up"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Load factor",
+      "body": "2 G at 60° of bank"
+     },
+     {
+      "t": "@r2>Load factor rises with bank: {2 G|two G} at {60|sixty} degrees. Stall speed rises-0.2",
+      "head": "Stall speed",
+      "body": "About 41% higher at 2 G"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Maneuvering speed",
+      "body": "Lower when the airplane is light",
+      "tone": "amber"
+     },
+     {
+      "t": "@r4-0.1",
+      "head": "Flaps",
+      "body": "More lift and drag: slower, steeper"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "To recap. In a bank, only the vertical part of lift holds the airplane up, so a level turn needs more lift, and more power.",
+     "cite": [
+      "phak-5-23"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Load factor rises with bank: {2 G|two G} at {60|sixty} degrees. Stall speed rises with it, about {41|forty-one} percent at {2 G|two G}.",
+     "cite": [
+      "phak-5-34",
+      "afh-5-9"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "Fly steep turns no faster than maneuvering speed, which is lower when the airplane is light.",
+     "cite": [
+      "acs-steepturn",
+      "phak-5-35"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "And flaps add lift and drag: a slower, steeper approach over a lower nose.",
+     "cite": [
+      "phak-6-8",
+      "afh-9-1"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

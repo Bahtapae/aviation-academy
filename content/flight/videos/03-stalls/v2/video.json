@@ -1,0 +1,398 @@
+{
+ "id": "hf-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Chord, relative wind and the critical angle",
+ "music": 1,
+ "poster": 30.0,
+ "verify": [
+  "The 172S stall warning horn worked by air through an inlet in the left wing’s leading edge is the POH description Section 2 cites (POH pp. 4-10, 7-46); not re-checked against a POH copy here."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Four lines",
+   "about": "3D at the wing, with the wing-section card: the chord line, flight path, relative wind and horizon appear one at a time",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "aoa-lines",
+    "view": "wing",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.1
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k1>Four lines explain angle of attack. The chord line-0.2",
+      "run": 0
+     },
+     {
+      "t": "@k2-0.2",
+      "run": 1
+     },
+     {
+      "t": "@k3-0.2",
+      "run": 2
+     },
+     {
+      "t": "@k4-0.2",
+      "run": 3
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Four lines explain angle of attack. The chord line is a straight line through the wing, from the leading edge to the trailing edge.",
+     "cite": [
+      "afh-g-4",
+      "afh-5-9"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "The flight path is the direction the airplane is actually moving.",
+     "cite": [
+      "afh-g-12"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "The relative wind is the airflow the wing meets. It is parallel to the flight path, and opposite to it.",
+     "cite": [
+      "afh-g-12"
+     ]
+    },
+    {
+     "id": "k4",
+     "text": "And the horizon is the reference for pitch attitude: how far the nose is above or below level.",
+     "cite": [
+      "afh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Angle of attack",
+   "about": "3D at the wing: the chord line and the relative wind picked, and the angle between them shaded",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "aoa-pick",
+    "view": "wing",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.1
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k5>Angle of attack is the acute angle between the chord line-0.3",
+      "pick": [
+       "chord",
+       "rw"
+      ]
+     },
+     {
+      "t": "@k5>Angle of attack is the acute angle between the chord line and the relative wind-0.2",
+      "check": true
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "Angle of attack is the acute angle between the chord line and the relative wind. Pitch attitude is a different angle, measured from the horizon, and the two are often not the same.",
+     "cite": [
+      "phak-5-2",
+      "afh-g-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Critical angle and stall",
+   "about": "3D at the wing: the angle of attack rises to the critical angle and past it",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k6>The critical angle of attack-0.3",
+      "slide": 15.5,
+      "dur": 3.5
+     },
+     {
+      "t": "@k7>A stall is-0.3",
+      "slide": 18.5,
+      "dur": 2.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ],
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "The critical angle of attack is where the airflow separates and the wing stalls. It is about sixteen to twenty degrees, depending on the design, and it does not change with weight, load factor or density altitude.",
+     "cite": [
+      "phak-5-25",
+      "phak-5-27"
+     ]
+    },
+    {
+     "id": "k7",
+     "text": "A stall is the sharp loss of lift that follows. The wing does not stop lifting entirely; it can no longer lift enough to hold the airplane up.",
+     "cite": [
+      "phak-5-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Slow flight",
+   "about": "3D at the wing: a high angle of attack, just short of the stall warning",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 9,
+      "dur": 0.05
+     },
+     {
+      "t": "@k8>Slow flight is flight at a low airspeed and a high angle of attack-0.3",
+      "slide": 12.5,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k8",
+     "text": "Slow flight is flight at a low airspeed and a high angle of attack, where any more angle of attack, load factor or power reduction brings a stall warning.",
+     "cite": [
+      "afh-5-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stall cues",
+   "about": "Board: the cues of an approaching stall, and the 172S stall warning",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Cues of an approaching stall",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@k9>The cues of an approaching stall: a stall warning-0.2",
+      "head": "Stall warning",
+      "body": "A horn or light, or buffeting"
+     },
+     {
+      "t": "@k9>The cues of an approaching stall: a stall warning, buffeting-0.2",
+      "head": "Buffeting",
+      "body": "The airflow starting to break away"
+     },
+     {
+      "t": "@k9>The cues of an approaching stall: a stall warning, buffeting, softer controls-0.2",
+      "head": "Feel",
+      "body": "Softer controls, bigger movements, slower response"
+     },
+     {
+      "t": "@k9>The cues of an approaching stall: a stall warning, buffeting, softer controls that need bigger movements, a change in the sound-0.2",
+      "head": "Sound",
+      "body": "The air sounds different"
+     },
+     {
+      "t": "@k9>The cues of an approaching stall: a stall warning, buffeting, softer controls that need bigger movements, a change in the sound of the air, and the seat-of-the-pants feel-0.2",
+      "head": "Kinesthesia",
+      "body": "Seat-of-the-pants feel"
+     },
+     {
+      "t": "@k10-0.1",
+      "head": "In the 172S",
+      "body": "Air-operated horn, inlet in the left wing (POH, VERIFY)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k9",
+     "text": "The cues of an approaching stall: a stall warning, buffeting, softer controls that need bigger movements, a change in the sound of the air, and the seat-of-the-pants feel.",
+     "cite": [
+      "afh-5-13"
+     ]
+    },
+    {
+     "id": "k10",
+     "text": "In the 172S, the stall warning is a horn worked by air drawn through a small opening in the left wing’s leading edge.",
+     "cite": [
+      "poh-horn"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

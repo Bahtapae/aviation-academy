@@ -1,0 +1,369 @@
+{
+ "id": "hf-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "What each control does, and why",
+ "music": 2,
+ "poster": 50.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Elevator",
+   "about": "3D from behind the tail, with the control wheel inset: pull back, the elevator rises, the nose pitches up; then push",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-pitch",
+    "view": "tail",
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.2
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h1>Pull the control wheel back-0.3",
+      "slide": 0.7,
+      "dur": 1.4
+     },
+     {
+      "t": "@h1>Pull the control wheel back, and the elevator’s trailing edge rises. The air pushes the tail down, and the nose pitches up about the center of gravity. Push forward-0.3",
+      "slide": -0.5,
+      "dur": 1.6
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Control wheel"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Pull the control wheel back, and the elevator’s trailing edge rises. The air pushes the tail down, and the nose pitches up about the center of gravity. Push forward, and the opposite happens.",
+     "cite": [
+      "phak-6-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ailerons",
+   "about": "3D from behind, with the control wheel inset: the wheel turns left, the ailerons move opposite ways, the airplane rolls left",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-roll",
+    "view": "rear",
+    "acts": [
+     {
+      "t": "@h2>Turn the wheel left. The left aileron-0.1",
+      "emph": "ailL",
+      "secs": 1.6
+     },
+     {
+      "t": "@h2>Turn the wheel left-0.3",
+      "slide": -0.5,
+      "dur": 1.6
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Control wheel"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "Turn the wheel left. The left aileron rises and the right one goes down. The right wing gets more lift, the left wing less, and the airplane rolls left.",
+     "cite": [
+      "phak-6-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Rudder",
+   "about": "3D from above: the left pedal, the rudder swings, the nose yaws left about the vertical axis",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-yaw",
+    "view": "top",
+    "acts": [
+     {
+      "t": "@h3>Press the left pedal-0.3",
+      "slide": -0.6,
+      "dur": 1.4
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Pedals"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h3",
+     "text": "Press the left pedal. The rudder swings left, the air pushes the tail right, and the nose yaws left. The rudder works better the faster you go.",
+     "cite": [
+      "phak-6-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Coordination",
+   "about": "3D from behind and above: ailerons alone (the nose swings out), then with rudder (the ball stays centred)",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-adverse",
+    "view": "toprear",
+    "acts": [
+     {
+      "t": "@h4>But the rudder’s main job is coordination. Roll with the ailerons alone-0.3",
+      "run": 0
+     },
+     {
+      "t": "@h5>Rudder pressure-0.3",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Nose went",
+        "Ball"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "But the rudder’s main job is coordination. Roll with the ailerons alone, and the lowered aileron’s extra drag pulls the rising wing back, so the nose swings away from the turn. It is worst at low airspeed, with large aileron movements.",
+     "cite": [
+      "afh-3-11",
+      "phak-6-3",
+      "phak-6-4"
+     ]
+    },
+    {
+     "id": "h5",
+     "text": "Rudder pressure in the direction of the turn, at the same time as the aileron, cancels it, and the ball stays centered.",
+     "cite": [
+      "afh-3-12",
+      "afh-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim",
+   "about": "3D close to the tail with the side-view sketch: nose-up trim moves the tab down; the pressure you hold goes away",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-trim",
+    "view": "trim",
+    "acts": [
+     {
+      "t": "@h6>Trim works opposite to what you might expect. For nose-up trim-0.2",
+      "slide": 0.6,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Pressure you hold",
+        "Trim"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Trim works opposite to what you might expect. For nose-up trim, the tab moves down, and the air pushing on it holds the elevator’s trailing edge up for you. Set the attitude and power first, then trim.",
+     "cite": [
+      "phak-6-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pitch stability",
+   "about": "3D from the side: center of gravity, center of lift and the tail-down force; a gust, and the airplane swings back",
+   "demo": "aero",
+   "cfg": {
+    "step": "controls-stability",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.12,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.25,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h7>Stability comes from the design. The center of gravity is ahead of the center of lift, so the airplane is nose-heavy, and the tail pushes down-0.2",
+      "emph": "tail",
+      "secs": 2.0
+     },
+     {
+      "t": "@h7>Stability comes from the design. The center of gravity is ahead of the center of lift, so the airplane is nose-heavy, and the tail pushes down to balance it. Slow down-0.4",
+      "run": 0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h7",
+     "text": "Stability comes from the design. The center of gravity is ahead of the center of lift, so the airplane is nose-heavy, and the tail pushes down to balance it. Slow down, and the tail pushes down less, so the nose drops and speed builds again.",
+     "cite": [
+      "phak-5-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roll and yaw stability",
+   "about": "3D from behind and below the tail: the wings’ upward angle and the fin",
+   "demo": "aero",
+   "cfg": {
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.05,
+      "pitch": -0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.35,
+      "pitch": 0.02
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h8",
+     "text": "Design helps in roll and yaw too. Dihedral, the wingtips sitting higher than the roots, steadies the roll, and the fin behind the center of gravity points the nose into the relative wind, like a weathervane.",
+     "cite": [
+      "phak-5-18",
+      "phak-5-19"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,261 @@
+{
+ "id": "hf-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Near the runway, and behind bigger airplanes",
+ "music": 0,
+ "poster": 50.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D: the Cessna in cruise, the camera drifting round from the front",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.3,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.05
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Near the runway, two things you cannot see can catch a pilot out. One is the wing’s own airflow, changed by the ground beneath it. The other is the wake left by the airplanes ahead of you.",
+     "cite": [
+      "afh-9-12",
+      "aim-7-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ground effect",
+   "about": "3D at the runway: the Cessna flies lower and lower; its wingtip vortices shrink",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-height",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@a2>Within about one wingspan-0.5",
+      "slide": 3,
+      "dur": 5.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "Within about one wingspan of the runway, the ground gets in the way of the wingtip vortices and the downwash, and induced drag falls. It matters most in the last few feet, at lift-off and in the flare, and the airplane can feel as if it rides on a cushion of air.",
+     "cite": [
+      "afh-6-10",
+      "phak-5-11",
+      "afh-9-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Borrowed performance",
+   "about": "3D at the runway: an early lift-off and climb; the airplane sinks back toward the runway",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-takeoff",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@a3>That cushion is imaginary. It is borrowed performance, repaid when you climb out of ground effect. Lift off too slow-0.6",
+      "run": 0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "That cushion is imaginary. It is borrowed performance, repaid when you climb out of ground effect. Lift off too slow, climb too soon, and the airplane can settle back toward the runway, even at full power.",
+     "cite": [
+      "afh-9-12",
+      "afh-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wake turbulence",
+   "about": "3D: an airliner climbing out ahead; its wake trails behind and below it, seen from behind and then from the side",
+   "demo": "aero",
+   "cfg": {
+    "step": "wake-sink",
+    "view": "wakeRear",
+    "acts": [
+     {
+      "t": "@a5>The AIM is blunt about it: avoid the area below-0.4",
+      "seg": "wakeSide"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "And every wing that makes lift leaves a wake: two vortices spinning behind its tips. Behind a large airplane, they can roll a small one harder than its ailerons can stop. The strongest come from airplanes that are heavy, clean and slow.",
+     "cite": [
+      "aim-7-4-1",
+      "aim-7-4-3"
+     ]
+    },
+    {
+     "id": "a5",
+     "text": "The AIM is blunt about it: avoid the area below and behind a large airplane, especially at low altitude, where even a brief encounter could be catastrophic.",
+     "cite": [
+      "aim-7-4-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about ground effect and wake turbulence",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, Area IV",
+    "title": "Takeoffs and landings",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand ground effect-0.3",
+      "head": "Ground effect",
+      "body": "Knowledge (PA.IV.C.K4)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand ground effect, to lift off and stay in it while you accelerate-0.4",
+      "head": "Soft-field takeoff",
+      "body": "Lift off at the lowest airspeed, stay in ground effect to VX or VY (PA.IV.C.S9)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to understand ground effect, to lift off and stay in it while you accelerate on a soft field, and to manage wake turbulence-0.3",
+      "head": "Wake turbulence",
+      "body": "A risk in every takeoff and landing task (R2d)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "On the checkride, the ACS asks you to understand ground effect, to lift off and stay in it while you accelerate on a soft field, and to manage wake turbulence on every takeoff and landing.",
+     "cite": [
+      "acs-ground",
+      "acs-wake"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the Cessna in cruise seen from behind and to the right",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.9,
+      "pitch": 0.08
+     },
+     {
+      "t": "@end",
+      "yaw": 1.15,
+      "pitch": 0.1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "In this module: the key terms, how both effects work, a takeoff and a landing flown step by step, and the mistakes to avoid.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

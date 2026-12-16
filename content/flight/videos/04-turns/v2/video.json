@@ -1,0 +1,325 @@
+{
+ "id": "hf-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Load factor, maneuvering speed and flaps",
+ "music": 1,
+ "poster": 20.0,
+ "verify": [
+  "172S numbers (VA 105 KIAS at 2,550 lb and 90 KIAS at 1,900 lb; flaps 10° below 110 KIAS, beyond 10° below 85 KIAS; white arc 40 to 85 KIAS; single-slot flaps) are the POH values Section 3 already cites; not re-checked against a POH copy here."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Two parts of lift",
+   "about": "3D from behind: the airplane banks; the lift arrow splits into a vertical and a horizontal part",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-tilt",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k1>Lift acts at right angles to the wings, so in a bank it tilts-0.4",
+      "slide": 30,
+      "dur": 2.5
+     },
+     {
+      "t": "@k1>Lift acts at right angles to the wings, so in a bank it tilts. Its vertical component-0.2",
+      "emph": "vert",
+      "secs": 1.8
+     },
+     {
+      "t": "@k1>Lift acts at right angles to the wings, so in a bank it tilts. Its vertical component holds the airplane up. Its horizontal component-0.2",
+      "emph": "horiz",
+      "secs": 1.8
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Lift acts at right angles to the wings, so in a bank it tilts. Its vertical component holds the airplane up. Its horizontal component pulls the airplane around the turn.",
+     "cite": [
+      "phak-5-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Load factor",
+   "about": "Board: load factor and the limit load factor",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Load factor",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k2>Load factor is-0.2",
+      "head": "Load factor",
+      "body": "Load on the wings ÷ weight, in G"
+     },
+     {
+      "t": "@k2>Load factor is the load the wings carry, compared with the airplane’s weight, in G. A load factor of three-0.2",
+      "head": "Example",
+      "body": "3 G = a load three times the weight"
+     },
+     {
+      "t": "@k3>The limit load factor-0.2",
+      "head": "Limit load factor",
+      "body": "The most it is designed for"
+     },
+     {
+      "t": "@k3>The limit load factor is the most the airplane is designed to take. For a normal category airplane, that is {3.8|three point eight}-0.5",
+      "head": "Normal category",
+      "body": "3.8 G",
+      "tone": "amber"
+     },
+     {
+      "t": "@k3>The limit load factor is the most the airplane is designed to take. For a normal category airplane, that is {3.8|three point eight} G. A level turn at {75|seventy-five}-0.5",
+      "head": "Too steep",
+      "body": "A level 75° bank goes past it"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k2",
+     "text": "Load factor is the load the wings carry, compared with the airplane’s weight, in G. A load factor of three means a load three times the weight.",
+     "cite": [
+      "phak-5-33"
+     ]
+    },
+    {
+     "id": "k3",
+     "text": "The limit load factor is the most the airplane is designed to take. For a normal category airplane, that is {3.8|three point eight} G. A level turn at {75|seventy-five} degrees of bank goes past it.",
+     "cite": [
+      "phak-5-34",
+      "afh-10-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Maneuvering speed",
+   "about": "Board: maneuvering speed, and the 172S values",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Maneuvering speed (VA)",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k4>Maneuvering speed, {VA|V-A}, is the speed below which-0.2",
+      "head": "VA",
+      "body": "One control, once, full deflection, smooth air, no damage"
+     },
+     {
+      "t": "@k4>Maneuvering speed, {VA|V-A}, is the speed below which you can move one flight control, once, to full deflection, in smooth air, without risk of damage. It goes down as weight goes down-0.2",
+      "head": "Weight",
+      "body": "Lighter airplane, lower VA"
+     },
+     {
+      "t": "@k4>Maneuvering speed, {VA|V-A}, is the speed below which you can move one flight control, once, to full deflection, in smooth air, without risk of damage. It goes down as weight goes down. In the 172S it is {105|one hundred five} knots-0.3",
+      "head": "172S, 2,550 lb",
+      "body": "105 KIAS (POH, VERIFY)",
+      "tone": "amber"
+     },
+     {
+      "t": "@k4>Maneuvering speed, {VA|V-A}, is the speed below which you can move one flight control, once, to full deflection, in smooth air, without risk of damage. It goes down as weight goes down. In the 172S it is {105|one hundred five} knots at {2,550|twenty-five fifty} pounds, but only {90|ninety} knots-0.3",
+      "head": "172S, 1,900 lb",
+      "body": "90 KIAS (POH, VERIFY)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "Maneuvering speed, {VA|V-A}, is the speed below which you can move one flight control, once, to full deflection, in smooth air, without risk of damage. It goes down as weight goes down. In the 172S it is {105|one hundred five} knots at {2,550|twenty-five fifty} pounds, but only {90|ninety} knots at {1,900|nineteen hundred}.",
+     "cite": [
+      "phak-5-35",
+      "afh-5-19",
+      "acs-steepturn",
+      "poh-va"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Steep turns",
+   "about": "3D from behind: a steep, level turn; the lift the wing must make grows",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-stall",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@k5>An accelerated stall is a stall at more than one G, as in a steep turn-0.3",
+      "slide": 55,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k5",
+     "text": "An accelerated stall is a stall at more than one G, as in a steep turn or an abrupt pull. It comes at a higher airspeed than the published stall speed.",
+     "cite": [
+      "afh-5-19",
+      "afh-5-9"
+     ]
+    },
+    {
+     "id": "k6",
+     "text": "The overbanking tendency: in a steep turn, the outside wing travels faster and makes more lift, so the bank tends to keep steepening. You hold a little opposite aileron.",
+     "cite": [
+      "afh-3-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps",
+   "about": "3D at the right wing: the flaps run down in steps; the flap speed limit shows as the voice says it",
+   "demo": "aero",
+   "cfg": {
+    "gaugenum": [
+     [
+      "@k8>Its limits: up to ten degrees below {110|one hundred ten}-0.5",
+      "@k8>Its limits: up to ten degrees below {110|one hundred ten} knots, and more than ten-0.3",
+      "Flap limit"
+     ],
+     [
+      "@k8>Its limits: up to ten degrees below {110|one hundred ten} knots, and more than ten only below {85|eighty-five}-0.4",
+      "@end",
+      "Flap limit"
+     ]
+    ],
+    "step": "flaps-move",
+    "view": "flap",
+    "acts": [
+     {
+      "t": "@k7>Flaps are high-lift devices on the trailing edge of the wing. They increase both lift-0.2",
+      "seg": 10
+     },
+     {
+      "t": "@k8>Its limits: up to ten degrees below {110|one hundred ten} knots, and more than ten-0.2",
+      "seg": 20
+     },
+     {
+      "t": "@k8>Its limits: up to ten degrees below {110|one hundred ten} knots, and more than ten only below {85|eighty-five}+0.4",
+      "seg": 30
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Flap limit"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k7",
+     "text": "Flaps are high-lift devices on the trailing edge of the wing. They increase both lift and induced drag at any given angle of attack. The 172S has single-slot flaps that move back and down.",
+     "cite": [
+      "phak-6-8",
+      "poh-flaps"
+     ]
+    },
+    {
+     "id": "k8",
+     "text": "Its limits: up to ten degrees below {110|one hundred ten} knots, and more than ten only below {85|eighty-five}.",
+     "cite": [
+      "poh-flaps"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

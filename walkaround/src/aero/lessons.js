@@ -615,7 +615,7 @@ export const LESSONS = [
         watch: 'Choose a path and see where it takes you compared with the sinking vortices.',
         why: '<p>The AIM’s advice for landing behind a larger airplane on the same runway: stay at or above its final approach path, note where it touched down, and land beyond that point. For departing behind one, rotate before its rotation point and keep climbing above its climb path until you turn clear. En route, avoid flying below and behind a large airplane’s path.</p>',
         remember: 'Behind a larger airplane: stay at or above its path; land beyond its touchdown, lift off before its rotation.',
-        src: [s('AIM74', '7-4-6 Operations Problem Areas'), s('AFH6', 'Prior to Takeoff')],
+        src: [s('AIM74', '7-4-6 Vortex Avoidance Procedures'), s('AFH6', 'Prior to Takeoff')],
       },
     ],
   },

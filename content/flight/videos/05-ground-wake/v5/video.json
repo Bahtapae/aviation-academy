@@ -1,0 +1,255 @@
+{
+ "id": "hf-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Four mistakes near the runway",
+ "music": 4,
+ "poster": 40.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Too slow",
+   "about": "3D at the runway: an early climb sinks back toward the runway",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-takeoff",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@m2>First: climbing out of ground effect-0.6",
+      "run": 0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Four mistakes with ground effect and wake turbulence, and how to avoid each one.",
+     "cite": []
+    },
+    {
+     "id": "m2",
+     "text": "First: climbing out of ground effect too slow. The FAA lists trying to climb out before reaching enough climb speed as a common error, on takeoff and in a go-around close to the ground. Another is letting the airplane settle back onto the runway after lift-off. Accelerate first, then climb.",
+     "cite": [
+      "afh-6-14",
+      "afh-9-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Too fast",
+   "about": "3D at the runway: the Cessna floats just above the surface",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-height",
+    "view": "runway",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.1,
+      "pitch": 0.0
+     },
+     {
+      "t": "@end",
+      "yaw": -0.05,
+      "pitch": 0.02
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 4,
+      "dur": 0.05
+     },
+     {
+      "t": "@m3>Second: arriving too fast. In ground effect there is little drag to slow you, so extra speed at the flare can mean a long float-0.4",
+      "slide": 2,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m3",
+     "text": "Second: arriving too fast. In ground effect there is little drag to slow you, so extra speed at the flare can mean a long float down the runway. The FAA warns you may touch down well past your landing point, with too little runway left. If you cannot land in the first third of the runway, go around.",
+     "cite": [
+      "phak-5-12",
+      "afh-9-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Below the path",
+   "about": "3D from the side: a path below the airliner’s, into its sinking wake",
+   "demo": "aero",
+   "cfg": {
+    "step": "wake-avoid",
+    "phase": "predict",
+    "view": "wakeSide",
+    "acts": [
+     {
+      "t": 0.2,
+      "try": true
+     },
+     {
+      "t": "@m4>Third: flying below-0.3",
+      "seg": "below"
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        "@m4>Third: flying below+0.4",
+        "@end"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "m4",
+     "text": "Third: flying below a larger airplane’s path, or landing short of its touchdown point. That is exactly where its wake is sinking.",
+     "cite": [
+      "aim-7-4-6",
+      "aim-7-4-4"
+     ]
+    },
+    {
+     "id": "m5",
+     "text": "Fourth: relaxing because the wind is calm or light. That is when vortices can sit in the touchdown zone. And whether or not the tower warns you, avoiding the wake is your job.",
+     "cite": [
+      "aim-7-4-5",
+      "aim-7-4-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Module 5 recap",
+    "title": "Ground effect and wake turbulence",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@r1-0.1",
+      "head": "Ground effect",
+      "body": "Within about a wingspan: less induced drag"
+     },
+     {
+      "t": "@r1>To recap. Within about a wingspan of the ground, induced drag falls. Climb out and it comes back, so stay in ground effect-0.2",
+      "head": "Takeoff",
+      "body": "Stay low until climb speed"
+     },
+     {
+      "t": "@r2-0.1",
+      "head": "Landing",
+      "body": "Extra speed means a float"
+     },
+     {
+      "t": "@r3-0.1",
+      "head": "Wake",
+      "body": "Heavy, clean, slow; it sinks and drifts",
+      "tone": "amber"
+     },
+     {
+      "t": "@r4-0.1",
+      "head": "Avoid it",
+      "body": "At or above its path; beyond its touchdown; before its rotation"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "To recap. Within about a wingspan of the ground, induced drag falls. Climb out and it comes back, so stay in ground effect until you reach climb speed.",
+     "cite": [
+      "afh-6-10",
+      "afh-6-13"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Extra speed in the flare means a float.",
+     "cite": [
+      "phak-5-12"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "The wake is strongest behind airplanes that are heavy, clean and slow. It sinks, and near the ground it spreads and drifts with the wind.",
+     "cite": [
+      "aim-7-4-3",
+      "aim-7-4-4"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "So stay at or above a larger airplane’s path, land beyond its touchdown point, and lift off before its rotation point.",
+     "cite": [
+      "aim-7-4-6"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

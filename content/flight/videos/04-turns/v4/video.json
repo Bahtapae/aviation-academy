@@ -1,0 +1,324 @@
+{
+ "id": "hf-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A steep turn, then a flap approach",
+ "music": 3,
+ "poster": 45.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Set up",
+   "about": "Board: clear the area and set the entry speed",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Steep turn",
+    "title": "Set up",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w1>Let’s fly a steep turn the way the ACS asks for it. Clear the area-0.2",
+      "head": "Clear the area",
+      "body": "Look for traffic (PA.V.A.S1)"
+     },
+     {
+      "t": "@w2>Set the airspeed-0.2",
+      "head": "Entry speed",
+      "body": "Recommended speed, or no faster than VA (PA.V.A.S2)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Let’s fly a steep turn the way the ACS asks for it. Clear the area first, with a good look around for traffic.",
+     "cite": [
+      "acs-steepturn"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Set the airspeed: the manufacturer’s recommended speed, or one no faster than maneuvering speed.",
+     "cite": [
+      "acs-steepturn"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roll in",
+   "about": "3D from behind: the bank steepens to 45 degrees; the lift arrow grows as back pressure holds altitude",
+   "demo": "aero",
+   "cfg": {
+    "gaugenum": [
+     [
+      "@w3>Roll into a coordinated turn with about {45|forty-five} degrees-0.4",
+      "@w3>Roll into a coordinated turn with about {45|forty-five} degrees of bank. As the bank steepens-0.2",
+      "Bank"
+     ]
+    ],
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.0,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.12,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w3>Roll into-0.2",
+      "slide": 45,
+      "dur": 3.5
+     },
+     {
+      "t": "@w3>Roll into a coordinated turn with about {45|forty-five} degrees of bank. As the bank steepens, add back pressure-0.2",
+      "emph": "lift",
+      "secs": 2.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Bank"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w3",
+     "text": "Roll into a coordinated turn with about {45|forty-five} degrees of bank. As the bank steepens, add back pressure to hold altitude, and power to hold the airspeed.",
+     "cite": [
+      "acs-steepturn",
+      "afh-10-2"
+     ]
+    },
+    {
+     "id": "w4",
+     "text": "Hold the bank with a little opposite aileron against the overbanking tendency, and keep the ball centered with rudder.",
+     "cite": [
+      "afh-3-14",
+      "afh-10-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hold it, roll out",
+   "about": "3D from behind: the turn shallows, then the wings come level",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.12,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.2,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 45,
+      "dur": 0.05
+     },
+     {
+      "t": "@w5>Keep watching the nose against the horizon. If it drops and you start to lose altitude, first shallow the bank-0.2",
+      "slide": 30,
+      "dur": 1.5
+     },
+     {
+      "t": "@w6>Start the rollout about half your bank angle before the entry heading: in the FAA’s example, a {60|sixty}-degree bank means starting {30|thirty} degrees early. Ease off the back pressure and the power as the wings come level-1.2",
+      "slide": 0,
+      "dur": 3.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w5",
+     "text": "Keep watching the nose against the horizon. If it drops and you start to lose altitude, first shallow the bank, then raise the nose. Pulling back alone only steepens the bank and stresses the airplane. The FAA says altitude errors are the main mistake in steep turns.",
+     "cite": [
+      "afh-3-16",
+      "afh-10-2"
+     ]
+    },
+    {
+     "id": "w6",
+     "text": "Start the rollout about half your bank angle before the entry heading: in the FAA’s example, a {60|sixty}-degree bank means starting {30|thirty} degrees early. Ease off the back pressure and the power as the wings come level.",
+     "cite": [
+      "afh-10-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The standards",
+   "about": "Board: the ACS tolerances for the steep turn",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, PA.V.A.S5",
+    "title": "Steep turn standards",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@w7>The standards: altitude within-0.2",
+      "head": "Altitude",
+      "body": "±100 ft"
+     },
+     {
+      "t": "@w7>The standards: altitude within {100|one hundred} feet, airspeed within-0.2",
+      "head": "Airspeed",
+      "body": "±10 kt"
+     },
+     {
+      "t": "@w7>The standards: altitude within {100|one hundred} feet, airspeed within {10|ten} knots, bank within-0.2",
+      "head": "Bank",
+      "body": "±5°"
+     },
+     {
+      "t": "@w7>The standards: altitude within {100|one hundred} feet, airspeed within {10|ten} knots, bank within {5|five} degrees, and roll out-0.2",
+      "head": "Rollout",
+      "body": "Entry heading ±10°",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "The standards: altitude within {100|one hundred} feet, airspeed within {10|ten} knots, bank within {5|five} degrees, and roll out within {10|ten} degrees of the entry heading.",
+     "cite": [
+      "acs-steepturn"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps on approach",
+   "about": "3D: two approaches side by side, flaps up and full flaps; both paths drawn on the card",
+   "demo": "aero",
+   "cfg": {
+    "ipos": "right",
+    "step": "flaps-approach",
+    "phase": "predict",
+    "view": "pair",
+    "zoom": [
+     {
+      "t": 0,
+      "k": 0.85
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w8>Now the approach. Same airplane, same weight, same airspeed and power. A has the flaps up-0.3",
+      "try": true
+     },
+     {
+      "t": "@w8>Now the approach. Same airplane, same weight, same airspeed and power. A has the flaps up; B has full flaps. B comes down-0.3",
+      "run": 0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       "@w8>Now the approach. Same airplane, same weight, same airspeed and power. A has the flaps up; B has full flaps. B comes down-0.3",
+       "@end"
+      ]
+     ]
+    },
+    "tags": [
+     {
+      "t": [
+       0,
+       "@end"
+      ],
+      "a": "A: flaps up",
+      "b": "B: full flaps"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "Now the approach. Same airplane, same weight, same airspeed and power. A has the flaps up; B has full flaps. B comes down a steeper path, and its nose sits lower, because with the flaps out the wing makes the same lift at a smaller angle of attack.",
+     "cite": [
+      "afh-9-1",
+      "phak-6-8"
+     ]
+    },
+    {
+     "id": "w9",
+     "text": "In the pattern, put the flaps out in steps, on downwind, base and final, and re-trim after each change.",
+     "cite": [
+      "afh-9-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

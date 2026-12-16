@@ -1,0 +1,379 @@
+{
+ "id": "hf-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "More bank, more load",
+ "music": 0,
+ "poster": 30.0,
+ "verify": [
+  "172S numbers (VA 105 KIAS at 2,550 lb and 90 KIAS at 1,900 lb; flaps 10° below 110 KIAS, beyond 10° below 85 KIAS; white arc 40 to 85 KIAS; single-slot flaps) are the POH values Section 3 already cites; not re-checked against a POH copy here."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why it matters",
+   "about": "3D: the Cessna in cruise, the camera drifting round from the front",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.3,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.05
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every turn you make changes the load on the wings. Bank the airplane, and its lift tilts with the wings. To hold your altitude, the wings must make more lift, and you feel it, pressed down into your seat.",
+     "cite": [
+      "phak-5-22",
+      "phak-5-23",
+      "phak-5-33"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Load factor",
+   "about": "3D from behind: the bank steepens to 60 degrees while the airplane holds altitude; the lift arrow grows",
+   "demo": "aero",
+   "cfg": {
+    "gaugenum": [
+     [
+      "@a2>In a level, {60|sixty}-degree bank, the wings carry twice the airplane’s weight: a load factor of {2 G|two G}-0.5",
+      "@end",
+      "Load factor"
+     ]
+    ],
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@a2>In a level-0.3",
+      "slide": 60,
+      "dur": 3.2
+     },
+     {
+      "t": "@a2>In a level, {60|sixty}-degree bank, the wings carry twice-0.2",
+      "emph": "lift",
+      "secs": 2.2
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Load factor"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "In a level, {60|sixty}-degree bank, the wings carry twice the airplane’s weight: a load factor of {2 G|two G}. Just ten degrees more adds about another G.",
+     "cite": [
+      "phak-5-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stall speed rises",
+   "about": "3D from behind: a steep turn; the lift the wing must make grows with the bank",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-stall",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.02,
+      "pitch": 0.01
+     },
+     {
+      "t": "@end",
+      "yaw": 0.1,
+      "pitch": 0.03
+     }
+    ],
+    "acts": [
+     {
+      "t": "@a3>And the more load the wing carries, the higher its stall speed. Steepen a turn-0.3",
+      "slide": 58,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "And the more load the wing carries, the higher its stall speed. Steepen a turn, and the wing can stall at an airspeed that would be perfectly safe in straight flight. The FAA says that kind of sudden loss of control, in a steep turn near the ground, has caused many accidents.",
+     "cite": [
+      "phak-5-33",
+      "phak-5-35"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Low and steep",
+   "about": "3D from behind and to the side: the Cessna in a medium turn",
+   "demo": "aero",
+   "cfg": {
+    "step": "turns-level",
+    "view": "rear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.35,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.6,
+      "pitch": 0.05
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.0
+     },
+     {
+      "t": "@end",
+      "k": 0.92
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 30,
+      "dur": 0.05
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "That is why steep turns close to the ground are risky. The FAA says a skidding stall is most likely in the traffic pattern, in a poorly planned turn from base to final. The safest fix for an overshoot there is a go-around.",
+     "cite": [
+      "afh-5-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps",
+   "about": "3D at the right wing: the flaps run down to 30 degrees",
+   "demo": "aero",
+   "cfg": {
+    "step": "flaps-move",
+    "view": "flap",
+    "acts": [
+     {
+      "t": "@a5>Flaps change the wing-0.2",
+      "seg": 10
+     },
+     {
+      "t": "@a5>Flaps change the wing again. They let it make more lift-0.2",
+      "seg": 20
+     },
+     {
+      "t": "@a5>Flaps change the wing again. They let it make more lift, and more drag-0.2",
+      "seg": 30
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "Flaps change the wing again. They let it make more lift, and more drag, so you can approach slower and steeper, see the runway over a lower nose, and land in a shorter distance.",
+     "cite": [
+      "phak-6-8",
+      "afh-9-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about turns and load factor",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS, Area V, Task A",
+    "title": "Steep Turns",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination-0.2",
+      "head": "Coordination",
+      "body": "Maintaining coordinated flight (PA.V.A.K2a)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency-0.2",
+      "head": "Overbanking",
+      "body": "Overbanking tendencies (K2b)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency, maneuvering speed and weight-0.2",
+      "head": "Maneuvering speed",
+      "body": "Including the impact of weight changes (K2c)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency, maneuvering speed and weight, load factor and accelerated stalls-0.2",
+      "head": "Load factor",
+      "body": "Load factor and accelerated stalls (K2d)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency, maneuvering speed and weight, load factor and accelerated stalls, and the rate and radius of turn-0.2",
+      "head": "Rate and radius",
+      "body": "Rate and radius of turn (K2e)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency, maneuvering speed and weight, load factor and accelerated stalls, and the rate and radius of turn. Then you fly one, at about {45|forty-five}-0.5",
+      "head": "Skill",
+      "body": "A full circle at about 45° of bank (PA.V.A.S3)",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "On the checkride, the ACS asks you to explain the aerodynamics of steep turns: coordination, the overbanking tendency, maneuvering speed and weight, load factor and accelerated stalls, and the rate and radius of turn. Then you fly one, at about {45|forty-five} degrees of bank.",
+     "cite": [
+      "acs-steepturn"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the Cessna in cruise seen from behind and to the right",
+   "demo": "aero",
+   "cfg": {
+    "view": "hero",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.9,
+      "pitch": 0.08
+     },
+     {
+      "t": "@end",
+      "yaw": 1.15,
+      "pitch": 0.1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "In this module: the key terms, how turns and flaps work, a steep turn and a flap approach flown step by step, and the mistakes to avoid.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

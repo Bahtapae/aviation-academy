@@ -1,0 +1,218 @@
+{
+ "id": "hf-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "What the ground and the wake do to the air",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Closer to the ground",
+   "about": "3D at the runway: the Cessna flies lower; the card shows the FAA’s three figures as the voice says them",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-height",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@h2>Bring the wing down-0.6",
+      "slide": 26,
+      "dur": 3.0
+     },
+     {
+      "t": "@h2>Bring the wing down near the ground, and the surface gets in the way. At a height of one wingspan, induced drag is only about {1.4|one point four} percent lower. At a quarter of the span-0.8",
+      "slide": 2,
+      "dur": 3.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    },
+    "insetnum": [
+     [
+      "@h2>Bring the wing down near the ground, and the surface gets in the way. At a height of one wingspan, induced drag is only about {1.4|one point four}-0.5",
+      "@end",
+      "1.4%"
+     ],
+     [
+      "@h2>Bring the wing down near the ground, and the surface gets in the way. At a height of one wingspan, induced drag is only about {1.4|one point four} percent lower. At a quarter of the span, {23.5|twenty-three point five}-0.6",
+      "@end",
+      "23.5%"
+     ],
+     [
+      "@h2>Bring the wing down near the ground, and the surface gets in the way. At a height of one wingspan, induced drag is only about {1.4|one point four} percent lower. At a quarter of the span, {23.5|twenty-three point five} percent. At a tenth, {47.6|forty-seven point six}-0.6",
+      "@end",
+      "47.6%"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "A wing makes lift by pushing air down behind it, and the high-pressure air under it curls around the tips into vortices. Together they are the source of induced drag.",
+     "cite": [
+      "phak-5-11",
+      "phak-5-7"
+     ]
+    },
+    {
+     "id": "h2",
+     "text": "Bring the wing down near the ground, and the surface gets in the way. At a height of one wingspan, induced drag is only about {1.4|one point four} percent lower. At a quarter of the span, {23.5|twenty-three point five} percent. At a tenth, {47.6|forty-seven point six}, nearly half.",
+     "cite": [
+      "phak-5-11"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "So ground effect matters most in the last few feet: the lift-off, and the flare just before touchdown. The static pressure near the ground rises a little too, so the airspeed indicator and altimeter can read slightly low.",
+     "cite": [
+      "phak-5-11",
+      "afh-6-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Leaving ground effect",
+   "about": "3D at the runway: the Cessna accelerates low, then climbs out of ground effect",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-takeoff",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@h4>Climb out of it-0.8",
+      "run": 1
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "Climb out of it, and the reverse happens. The wing needs more angle of attack for the same lift, the induced drag comes back, and the nose tends to pitch up. Heavy, hot and high, an airplane may lift off and then be unable to climb out of ground effect at all.",
+     "cite": [
+      "phak-5-12",
+      "afh-6-10",
+      "afh-6-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The wake sinks",
+   "about": "3D from the side: the airliner’s wake trails down below its flight path",
+   "demo": "aero",
+   "cfg": {
+    "step": "wake-sink",
+    "view": "wakeSide"
+   },
+   "lines": [
+    {
+     "id": "h5",
+     "text": "Now the wake. Behind a large airplane, the two vortices sink at several hundred feet per minute, slowing their descent and weakening with time and distance.",
+     "cite": [
+      "aim-7-4-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind moves the wake",
+   "about": "3D from behind after the airliner landed, with the runway card seen from above: a light crosswind holds one vortex over the runway",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "wake-wind",
+    "view": "wakeRear",
+    "acts": [
+     {
+      "t": "@h7>A light crosswind-0.3",
+      "slide": 3,
+      "dur": 2.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Higher up, they stay a little less than a wingspan apart and drift with the wind. Close to the ground, within about {100|one hundred} to {200|two hundred} feet, they spread sideways, each at about two or three knots.",
+     "cite": [
+      "aim-7-4-4"
+     ]
+    },
+    {
+     "id": "h7",
+     "text": "A light crosswind, one to five knots, slows the upwind vortex and can hold it over the touchdown zone, while it hurries the other one away. A light quartering tailwind can carry them forward onto the runway.",
+     "cite": [
+      "aim-7-4-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

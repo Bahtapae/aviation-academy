@@ -1,0 +1,396 @@
+{
+ "id": "hf-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "How it works",
+ "title": "Balanced, then unbalanced, then balanced again",
+ "music": 2,
+ "poster": 20.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "In balance",
+   "about": "3D from the front quarter: all four force arrows on the airplane in level cruise",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-see",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.45,
+      "pitch": 0.08
+     },
+     {
+      "t": "@end",
+      "yaw": -0.25,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "run": 0
+     },
+     {
+      "t": 0,
+      "run": 1
+     },
+     {
+      "t": 0,
+      "run": 2
+     },
+     {
+      "t": 0,
+      "run": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Start in level cruise. Lift balances weight, thrust balances drag, and the airspeed and altitude stay where they are.",
+     "cite": [
+      "phak-5-2",
+      "phak-5-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More power",
+   "about": "3D from the side: the throttle goes in, thrust grows first, then the drag arrow grows with the speed until the card reads equal",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-power",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.12,
+      "pitch": 0.04
+     },
+     {
+      "t": "@end",
+      "yaw": 0.3,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h2>Now add power.-0.2",
+      "slide": 1,
+      "dur": 1.6
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Thrust vs drag"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h2",
+     "text": "Now add power. The thrust arrow grows at once. Thrust is greater than drag, so the airplane accelerates.",
+     "cite": [
+      "phak-5-3"
+     ]
+    },
+    {
+     "id": "h3",
+     "text": "As long as thrust stays greater than drag, the airplane keeps accelerating. But as the speed builds, drag builds with it. When drag has grown to equal thrust again, the airspeed stops changing, at a new, higher value.",
+     "cite": [
+      "phak-5-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More power",
+   "about": "3D at the wingtip: the shaded angle of attack shrinks as the airplane speeds up and the nose comes down",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 8,
+      "dur": 0.05
+     },
+     {
+      "t": "@h5>So to stay level as you speed up, you lower the nose-0.2",
+      "slide": 3,
+      "dur": 3.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h4",
+     "text": "Speed changes lift, too. At the same angle of attack, lift grows with the square of the airspeed: twice the speed, four times the lift.",
+     "cite": [
+      "phak-5-4"
+     ]
+    },
+    {
+     "id": "h5",
+     "text": "So to stay level as you speed up, you lower the nose a little and reduce the angle of attack. Lower it too fast and you descend; too slowly and you climb.",
+     "cite": [
+      "phak-5-3",
+      "phak-5-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Less power",
+   "about": "3D from the side: power comes back, the thrust arrow shrinks, the airplane slows and its nose rises",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-less",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.15,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.05,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": "@h6>Take power away-0.2",
+      "slide": 0.42,
+      "dur": 1.6
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Thrust vs drag"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "h6",
+     "text": "Take power away, and it runs in reverse. Drag is now greater than thrust, so the airplane slows, and drag shrinks with the speed until it matches the smaller thrust.",
+     "cite": [
+      "phak-5-3"
+     ]
+    },
+    {
+     "id": "h7",
+     "text": "To hold altitude while slowing, you raise the nose: a slower wing needs a bigger angle of attack to make the same lift. Slow down far enough, and that angle reaches the critical angle, where the wing stalls.",
+     "cite": [
+      "phak-5-3",
+      "phak-5-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Climbs and glides",
+   "about": "3D from the side: the force arrows on the airplane in a steady climb, then in a glide",
+   "demo": "aero",
+   "cfg": {
+    "step": "forces-see",
+    "view": "side",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.05,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.18,
+      "pitch": 0.04
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "run": 0
+     },
+     {
+      "t": 0,
+      "run": 1
+     },
+     {
+      "t": 0,
+      "run": 2
+     },
+     {
+      "t": 0,
+      "run": 3
+     },
+     {
+      "t": 0,
+      "set": {
+       "pitch": 9,
+       "path": 6
+      }
+     },
+     {
+      "t": "@h8>One refinement. In a climb, part of the weight acts backward, like extra drag; in a glide-0.4",
+      "set": {
+       "pitch": -1,
+       "path": -5,
+       "thr": 0.15
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h8",
+     "text": "One refinement. In a climb, part of the weight acts backward, like extra drag; in a glide, part of it acts forward, like thrust. The forces still balance. They just tilt with the path.",
+     "cite": [
+      "phak-5-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The pattern",
+   "about": "Board: what power does and what the angle of attack does",
+   "demo": "board",
+   "cfg": {
+    "kicker": "How it works",
+    "title": "Power and angle of attack",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@h9>So remember the pattern. Power decides-0.2",
+      "head": "Thrust more than drag",
+      "body": "The airplane speeds up"
+     },
+     {
+      "t": "@h9>So remember the pattern. Power decides whether you speed up or slow down.-0.4",
+      "head": "Drag more than thrust",
+      "body": "The airplane slows down"
+     },
+     {
+      "t": "@h9>So remember the pattern. Power decides whether you speed up or slow down. The angle of attack-0.2",
+      "head": "Faster",
+      "body": "Less angle of attack to stay level"
+     },
+     {
+      "t": "@h9>So remember the pattern. Power decides whether you speed up or slow down. The angle of attack, set with the control wheel, keeps lift equal to weight at each new speed.-0.8",
+      "head": "Slower",
+      "body": "More angle of attack to stay level",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "h9",
+     "text": "So remember the pattern. Power decides whether you speed up or slow down. The angle of attack, set with the control wheel, keeps lift equal to weight at each new speed.",
+     "cite": [
+      "phak-5-3"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

@@ -1,0 +1,235 @@
+{
+ "id": "hf-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Ground effect, vortices and wake",
+ "music": 1,
+ "poster": 20.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Ground effect",
+   "about": "3D at the runway: the Cessna flies lower; its wingtip vortices shrink",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-height",
+    "view": "runway",
+    "acts": [
+     {
+      "t": "@k1>Ground effect is the change in the airflow around the wing when it flies within about one wingspan-0.5",
+      "slide": 3,
+      "dur": 6.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "Ground effect is the change in the airflow around the wing when it flies within about one wingspan of the surface. The ground restricts the upwash, the downwash and the wingtip vortices.",
+     "cite": [
+      "afh-6-10",
+      "phak-5-11"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "The result is less induced drag for the same lift, so in ground effect the wing needs a smaller angle of attack to make the same lift.",
+     "cite": [
+      "phak-5-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Floating",
+   "about": "3D at the runway: the Cessna held just above the surface",
+   "demo": "aero",
+   "cfg": {
+    "iw": "460px",
+    "step": "ground-height",
+    "view": "runway",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.0,
+      "pitch": 0.0
+     },
+     {
+      "t": "@end",
+      "yaw": 0.12,
+      "pitch": 0.02
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 2,
+      "dur": 0.05
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "k3",
+     "text": "Floating is what extra speed does in ground effect. With little drag to slow it, the airplane keeps flying along just above the runway instead of settling onto it.",
+     "cite": [
+      "phak-5-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Vortices and wake",
+   "about": "3D: an airliner climbing out ahead; its two vortices trail behind it",
+   "demo": "aero",
+   "cfg": {
+    "step": "wake-sink",
+    "view": "wakeRear",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.0,
+      "pitch": 0.0
+     },
+     {
+      "t": "@end",
+      "yaw": 0.06,
+      "pitch": 0.01
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k4",
+     "text": "Wingtip vortices form because the air under the wing is at higher pressure than the air on top. It curls around each tip, and behind the wing it rolls up into two counter-rotating vortices.",
+     "cite": [
+      "aim-7-4-2",
+      "phak-5-7"
+     ]
+    },
+    {
+     "id": "k5",
+     "text": "Wake turbulence is those vortices behind another aircraft. Every aircraft makes it, from the moment it rotates on takeoff until it touches down, so before your own takeoff or landing, note where the one ahead rotated or touched down.",
+     "cite": [
+      "aim-7-4-1",
+      "aim-7-4-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Strength and hazard",
+   "about": "Board: what makes a strong wake, and what it does",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Key terms",
+    "title": "Wake turbulence",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@k6>Vortex strength-0.2",
+      "head": "Strength",
+      "body": "Weight, speed, wingspan and wing shape"
+     },
+     {
+      "t": "@k6>Vortex strength depends on the airplane’s weight, speed and wing. The strongest come from an airplane that is heavy, clean and slow-0.6",
+      "head": "Strongest",
+      "body": "Heavy, clean and slow",
+      "tone": "amber"
+     },
+     {
+      "t": "@k7>Induced roll-0.2",
+      "head": "Induced roll",
+      "body": "Can exceed your roll control"
+     },
+     {
+      "t": "@k7>Induced roll is the usual hazard: a rolling motion stronger than the roll control of the airplane that flies into the wake. Counter-control works best when the wingspan and ailerons reach beyond the vortex’s swirling flow, so airplanes with short wingspans-0.2",
+      "head": "Short wingspan",
+      "body": "Hardest to counter the roll"
+     },
+     {
+      "t": "@k8>And the light quartering tailwind-0.2",
+      "head": "Light quartering tailwind",
+      "body": "Maximum caution",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "k6",
+     "text": "Vortex strength depends on the airplane’s weight, speed and wing. The strongest come from an airplane that is heavy, clean and slow.",
+     "cite": [
+      "aim-7-4-3"
+     ]
+    },
+    {
+     "id": "k7",
+     "text": "Induced roll is the usual hazard: a rolling motion stronger than the roll control of the airplane that flies into the wake. Counter-control works best when the wingspan and ailerons reach beyond the vortex’s swirling flow, so airplanes with short wingspans have the hardest time.",
+     "cite": [
+      "aim-7-4-3"
+     ]
+    },
+    {
+     "id": "k8",
+     "text": "And the light quartering tailwind is the wind the AIM says needs maximum caution, because it can push the vortices forward into the touchdown zone.",
+     "cite": [
+      "aim-7-4-4"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

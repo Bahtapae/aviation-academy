@@ -1,0 +1,332 @@
+{
+ "id": "hf-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A stall and its recovery, step by step",
+ "music": 3,
+ "poster": 50.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Set up",
+   "about": "Board: clear the area, pick a safe altitude, power to idle",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Before a practice stall",
+    "title": "Set up",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@w1>Let’s fly a stall the way you will practice it. First, clear the area-0.2",
+      "head": "Clear the area",
+      "body": "Clearing turns, look for traffic (PA.VII.B.S1)"
+     },
+     {
+      "t": "@w1>Let’s fly a stall the way you will practice it. First, clear the area with turns, looking for traffic. Pick an altitude that lets you finish no lower than {1,500|fifteen hundred}-0.3",
+      "head": "Altitude",
+      "body": "Finish no lower than 1,500 ft AGL (PA.VII.B.S2)",
+      "tone": "amber"
+     },
+     {
+      "t": "@w2-0.1",
+      "head": "Power",
+      "body": "Idle; hold altitude"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Let’s fly a stall the way you will practice it. First, clear the area with turns, looking for traffic. Pick an altitude that lets you finish no lower than {1,500|fifteen hundred} feet above the ground.",
+     "cite": [
+      "acs-stallskill"
+     ]
+    },
+    {
+     "id": "w2",
+     "text": "Power to idle, and hold altitude as long as the wing can.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Into the stall",
+   "about": "3D at the wing: the angle of attack rises step by step, the warning sounds, buffeting, then the stall",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-cues",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w3>As the airspeed bleeds off, the wing needs a bigger angle of attack to hold altitude, so the nose comes up-0.4",
+      "slide": 10,
+      "dur": 4.0
+     },
+     {
+      "t": "@w4>Watch for the cues. The controls feel softer and need bigger movements. The sound of the air changes. The stall warning-0.3",
+      "slide": 13.5,
+      "dur": 2.0
+     },
+     {
+      "t": "@w5-0.2",
+      "slide": 15.2,
+      "dur": 1.5
+     },
+     {
+      "t": "@w6>Past the critical angle-0.3",
+      "slide": 18.5,
+      "dur": 2.0
+     }
+    ],
+    "cards": {
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ],
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w3",
+     "text": "As the airspeed bleeds off, the wing needs a bigger angle of attack to hold altitude, so the nose comes up. Keep the wings level and the ball centered.",
+     "cite": [
+      "phak-5-3",
+      "acs-stallskill"
+     ]
+    },
+    {
+     "id": "w4",
+     "text": "Watch for the cues. The controls feel softer and need bigger movements. The sound of the air changes. The stall warning comes on.",
+     "cite": [
+      "afh-5-13"
+     ]
+    },
+    {
+     "id": "w5",
+     "text": "Buffeting starts as the airflow begins to break away.",
+     "cite": [
+      "afh-5-13"
+     ]
+    },
+    {
+     "id": "w6",
+     "text": "Past the critical angle, the wing stalls and the airplane sinks with the nose still up. In a power-off stall the cues can be subtle: the wheel all the way back, and a high descent rate.",
+     "cite": [
+      "afh-5-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recover",
+   "about": "3D at the wing: forward pressure, the warning stops and the airflow reattaches",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "hor"
+    ],
+    "step": "stalls-recover",
+    "view": "wing",
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.08,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.15,
+      "pitch": 0.04
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.22
+     },
+     {
+      "t": "@end",
+      "k": 1.14
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w7>Recover. Forward pressure first-0.3",
+      "slide": 0.9,
+      "dur": 2.5
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ],
+     "gauges": [
+      {
+       "t": [
+        0,
+        "@end"
+       ],
+       "only": [
+        "Stall warning"
+       ]
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "Recover. Forward pressure first, to reduce the angle of attack, until the warning stops. Then wings level, power as needed, and back to the flight path you want, smoothly, so you don’t pull into a second stall.",
+     "cite": [
+      "afh-5-16",
+      "afh-5-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Same nose, different angle",
+   "about": "3D: two airplanes with the same nose attitude, one level and one descending; the angles of attack drawn on both",
+   "demo": "aero",
+   "cfg": {
+    "step": "aoa-compare",
+    "phase": "predict",
+    "view": "pair",
+    "acts": [
+     {
+      "t": "@w8>One more look at why the nose can fool you. Two airplanes, with the same nose attitude. One flies level; the other is descending. The descending one-0.3",
+      "try": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "w8",
+     "text": "One more look at why the nose can fool you. Two airplanes, with the same nose attitude. One flies level; the other is descending. The descending one meets the air from below, so its angle of attack is larger, even though the noses match.",
+     "cite": [
+      "phak-5-2",
+      "afh-g-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Summary",
+   "about": "Board: what the stall showed",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Watch it done",
+    "title": "Cues, stall, recovery",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@w9>So: the cues come before the stall-0.4",
+      "head": "Cues",
+      "body": "Soft controls, sound, warning, buffet"
+     },
+     {
+      "t": "@w9>So: the cues come before the stall, the stall comes at the critical angle-0.4",
+      "head": "Stall",
+      "body": "At the critical angle of attack"
+     },
+     {
+      "t": "@w9>So: the cues come before the stall, the stall comes at the critical angle, and the recovery always starts-0.4",
+      "head": "Recovery",
+      "body": "Reduce the angle of attack first",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w9",
+     "text": "So: the cues come before the stall, the stall comes at the critical angle, and the recovery always starts by reducing the angle of attack.",
+     "cite": [
+      "afh-5-13",
+      "phak-5-25",
+      "afh-5-15"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

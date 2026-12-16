@@ -1,0 +1,431 @@
+{
+ "id": "hf-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Slow down, speed up, find the least drag",
+ "music": 3,
+ "poster": 62.0,
+ "verify": [
+  "68 knots as the 172S best-glide speed is the POH figure Section 3 cites (Section 3, engine failure); not re-checked against a POH copy here."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Level at cruise",
+   "about": "3D from the side with the drag-versus-airspeed card: level flight at 100 knots, both drag arrows on the airplane",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-slow",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.1,
+      "pitch": 0.02
+     },
+     {
+      "t": "@end",
+      "yaw": 0.2,
+      "pitch": 0.03
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    },
+    "insetnum": [
+     [
+      "@w1>Let’s fly it, step by step. We start in level flight at {100|one hundred} knots-0.4",
+      "@end",
+      "kt"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "text": "Let’s fly it, step by step. We start in level flight at {100|one hundred} knots, and we hold altitude the whole time, setting pitch and power as the speed changes.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Slow",
+   "about": "3D from behind and above with the drag card: as the airplane slows, the wingtip vortices strengthen and the induced drag curve climbs",
+   "demo": "aero",
+   "cfg": {
+    "hide": [
+     "lift",
+     "weight",
+     "thrust",
+     "par",
+     "ind"
+    ],
+    "iw": "500px",
+    "step": "drag-slow",
+    "view": "toprear",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.4,
+      "pitch": 0.0
+     },
+     {
+      "t": "@end",
+      "yaw": 0.6,
+      "pitch": 0.06
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w2>Slow down-0.3",
+      "slide": 55,
+      "dur": 4.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w2",
+     "text": "Slow down toward {55|fifty-five} knots. To keep holding the airplane up, the wing needs a bigger angle of attack.",
+     "cite": [
+      "phak-5-3"
+     ]
+    },
+    {
+     "id": "w3",
+     "text": "Watch the wingtips. The vortices grow stronger, and on the card, induced drag climbs with them. It takes energy to spin up that air, and that energy is drag. Parasite drag shrinks, because the airplane is pushing through the air more slowly.",
+     "cite": [
+      "phak-5-9",
+      "phak-5-7",
+      "phak-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fast",
+   "about": "3D from the side with the drag card: as the airplane speeds up, the parasite drag arrow and curve climb and induced drag falls away",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-fast",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": -0.1,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.05,
+      "pitch": 0.03
+     }
+    ],
+    "zoom": [
+     {
+      "t": 0,
+      "k": 1.15
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w4>Now speed up-0.3",
+      "slide": 120,
+      "dur": 4.0
+     },
+     {
+      "t": "@w5>Parasite drag-0.2",
+      "emph": "par",
+      "secs": 2.4
+     },
+     {
+      "t": "@w6>Induced drag-0.2",
+      "emph": "ind",
+      "secs": 2.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w4",
+     "text": "Now speed up toward {120|one hundred twenty} knots.",
+     "cite": []
+    },
+    {
+     "id": "w5",
+     "text": "Parasite drag grows with the square of the airspeed. Double the speed, and it is about four times as big.",
+     "cite": [
+      "phak-5-8"
+     ]
+    },
+    {
+     "id": "w6",
+     "text": "Induced drag falls away, because the faster wing needs only a small angle of attack. Near the top of the speed range, total drag rises rapidly.",
+     "cite": [
+      "phak-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Least drag",
+   "about": "3D from the side with the drag card: the airspeed settles at the bottom of the total-drag curve, 68 knots",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-min",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.2,
+      "pitch": 0.03
+     },
+     {
+      "t": "@end",
+      "yaw": 0.32,
+      "pitch": 0.05
+     }
+    ],
+    "acts": [
+     {
+      "t": "@w7>Somewhere in between-0.2",
+      "slide": 68,
+      "dur": 4.0
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    },
+    "insetnum": [
+     [
+      "@w8>For the 172S in this course, it sits at {68|sixty-eight} knots-0.4",
+      "@end",
+      "kt"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "w7",
+     "text": "Somewhere in between, the two curves cross, and total drag is at its lowest. That is {L/D max|L over D max}.",
+     "cite": [
+      "phak-5-5",
+      "phak-5-8"
+     ]
+    },
+    {
+     "id": "w8",
+     "text": "For the 172S in this course, it sits at {68|sixty-eight} knots, the best-glide speed in its handbook. With the engine out, that speed carries you farthest. Glide faster or slower, and drag increases, so you cover less ground.",
+     "cite": [
+      "afh-3-22",
+      "poh-glide"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Least drag",
+   "about": "3D from the side with the drag card: below the bottom of the curve, total drag climbs again as the airplane slows",
+   "demo": "aero",
+   "cfg": {
+    "iw": "500px",
+    "step": "drag-min",
+    "view": "side",
+    "rect": [
+     0.32,
+     0.02,
+     0.97,
+     1
+    ],
+    "orbit": [
+     {
+      "t": 0,
+      "yaw": 0.32,
+      "pitch": 0.05
+     },
+     {
+      "t": "@end",
+      "yaw": 0.42,
+      "pitch": 0.06
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "slide": 68,
+      "dur": 0.05
+     },
+     {
+      "t": "@w9>Now notice the shape. Below that speed-0.2",
+      "slide": 52,
+      "dur": 4.5
+     },
+     {
+      "t": "@w9>Now notice the shape. Below that speed, slowing down makes total drag go up, not down, mostly because induced drag rises-0.2",
+      "emph": "ind",
+      "secs": 2.4
+     }
+    ],
+    "cards": {
+     "inset": [
+      [
+       0,
+       "@end"
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "w9",
+     "text": "Now notice the shape. Below that speed, slowing down makes total drag go up, not down, mostly because induced drag rises so steeply as you approach the stall.",
+     "cite": [
+      "phak-5-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you saw",
+   "about": "Board: slow, fast and the speed of least drag",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Watch it done",
+    "title": "Drag and airspeed",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@w10>So two kinds of drag pull against each other. Slow means induced drag.-0.8",
+      "head": "Slow",
+      "body": "Induced drag dominates"
+     },
+     {
+      "t": "@w10>So two kinds of drag pull against each other. Slow means induced drag. Fast means parasite drag.-0.8",
+      "head": "Fast",
+      "body": "Parasite drag dominates"
+     },
+     {
+      "t": "@w10>So two kinds of drag pull against each other. Slow means induced drag. Fast means parasite drag. And in between-0.2",
+      "head": "In between",
+      "body": "Least total drag: L/D max",
+      "tone": "amber"
+     }
+    ],
+    "train": "For training. Your own airplane’s POH is the one that counts."
+   },
+   "lines": [
+    {
+     "id": "w10",
+     "text": "So two kinds of drag pull against each other. Slow means induced drag. Fast means parasite drag. And in between is the one speed of least drag.",
+     "cite": [
+      "phak-5-8"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "How Airplanes Fly",
+ "course": "flight",
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 3's own lesson page (aero/?rec=1): the site's Cessna model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps' own code (no AI footage; saz, Dec 15 2026). Boards are drawn by the site's demo mode. Arrows, airflow, vortices and curves show directions and shapes, not measured sizes. Numbers on screen are the ones the voice says; the page's other numbers are hidden while recording."
+}

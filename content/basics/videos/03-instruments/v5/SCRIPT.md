@@ -11,7 +11,7 @@
 ## VERIFY
 
 - VERIFY: That this airplane has an alternate static source valve in the cabin is from the Cessna 172S POH as Section 2 cites it (p. 7-41); the POH was not re-opened for this video.
-- VERIFY: That this airplane's attitude and heading indicators are vacuum driven and its turn coordinator is electric is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45) and the model's own parts; the POH was not re-opened for this video.
+- VERIFY: That this airplane's attitude and heading indicators are vacuum driven is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45). That its turn coordinator is electric is from the model's own dial (it reads D.C. ELEC.) and the usual layout in PHAK p. 8-16; Section 2 gives no POH page for it. The POH was not re-opened for this video.
 
 ## Narration
 

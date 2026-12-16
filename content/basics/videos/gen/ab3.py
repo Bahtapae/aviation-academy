@@ -205,7 +205,7 @@ def v2():
 # ---------------------------------------------------------------- v3 How it works
 def v3():
     v = ABVideo(F + '/v3', 'ab-3-v3', 3, 3, 'How it works', 'How the instruments work', music=2, poster=30.0,
-                verify=['That this airplane\'s attitude and heading indicators are driven by an engine-driven vacuum pump, and that its turn coordinator is electric, is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45) and the model\'s own parts; the POH was not re-opened for this video.',
+                verify=['That this airplane\'s attitude and heading indicators are driven by an engine-driven vacuum pump is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45). That its turn coordinator is electric is from the model\'s own dial (it reads D.C. ELEC.) and the usual layout in PHAK p. 8-16; Section 2 gives no POH page for it. The POH was not re-opened for this video.',
                         'How this airplane\'s stall warning works (air drawn through the inlet sounds a horn; no electricity) is from the Cessna 172S POH as Section 2 cites it (p. 7-46); the POH was not re-opened for this video.'])
     c = v.cue
     h1 = v.line('h1', 'As you fly, the pitot tube feels the push of the air rushing into it. The static port, on the side, feels only the still air around you.', 'phak-8-2')
@@ -343,7 +343,7 @@ def v4():
 def v5():
     v = ABVideo(F + '/v5', 'ab-3-v5', 3, 5, 'Mistakes and recap', 'Instrument mistakes, and the recap', music=4, poster=8.0,
                 verify=['That this airplane has an alternate static source valve in the cabin is from the Cessna 172S POH as Section 2 cites it (p. 7-41); the POH was not re-opened for this video.',
-                        'That this airplane\'s attitude and heading indicators are vacuum driven and its turn coordinator is electric is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45) and the model\'s own parts; the POH was not re-opened for this video.'])
+                        'That this airplane\'s attitude and heading indicators are vacuum driven is from the Cessna 172S POH as Section 2 cites it (pp. 7-43, 7-45). That its turn coordinator is electric is from the model\'s own dial (it reads D.C. ELEC.) and the usual layout in PHAK p. 8-16; Section 2 gives no POH page for it. The POH was not re-opened for this video.'])
     c = v.cue
     m1 = v.line('m1', 'Here are the instrument mistakes to avoid.')
     m2 = v.line('m2', 'One: leaving the pitot cover on, or missing a blocked pitot tube. The airspeed indicator is the only instrument that uses it, and it will read wrong.', 'phak-8-2', 'phak-8-10')

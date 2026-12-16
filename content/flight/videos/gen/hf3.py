@@ -127,7 +127,7 @@ def v3():
     h6 = v.line('h6', 'Then roll the wings level, add power as needed, and return to the flight path you want, using rudder to stop any yaw, so a stall cannot develop into a spin.', 'afh-5-16')
     v.shot('TEACH', 'Recovery', 'Board: the stall recovery steps in order',
            'board', hfboard('Stall recovery', 'In this order', [
-               item(c('h5', 'Push forward', -0.2), '1. Pitch nose-down', 'Reduce the angle of attack until the warning stops', tone='amber'),
+               item(0.3, '1. Pitch nose-down', 'Reduce the angle of attack until the warning stops', tone='amber'),
                item(c('h6', 'roll the wings level', -0.2), '2. Roll wings level', 'Rudder stops any yaw'),
                item(c('h6', 'add power as needed', -0.2), '3. Power as needed', 'Promptly, but not before the nose is down'),
                item(c('h6', 'return to the flight path', -0.2), '4. Back to your flight path', 'Smoothly: avoid a second stall')], cols=2),

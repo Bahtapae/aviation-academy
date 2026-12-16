@@ -148,7 +148,7 @@ def v4():
     w7 = v.line('w7', 'And after a larger airplane’s low approach, missed approach or touch-and-go, wait at least two minutes before your own takeoff or landing.', 'aim-7-4-6')
     v.shot('TEACH', 'Departing behind', 'Board: the AIM’s procedures for departing behind a larger airplane',
            'board', hfboard('AIM 7-4-6', 'Vortex avoidance', [
-               item(c('w5', off=-0.1), 'Landing behind', 'At or above its path; land beyond its touchdown point'),
+               item(0.3, 'Landing behind', 'At or above its path; land beyond its touchdown point'),
                item(c('w6', 'Taking off behind one', -0.2), 'Departing behind', 'Rotate before its rotation point; climb above its path'),
                item(c('w7', 'low approach', -0.2), 'After its low approach or touch-and-go', 'Wait before your takeoff or landing'),
                item(c('w7', 'wait at least two minutes', -0.5), 'How long', 'At least 2 minutes', tone='amber')], cols=3),

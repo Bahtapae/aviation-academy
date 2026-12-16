@@ -6,7 +6,7 @@
 - Module 2, video 1 of 5: Why it matters
 - Title: Three controls, used together
 - Target length: 2:00
-- Made: 1:59.710 (119.71 s), 265 words of narration as spoken (263 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -1.9 dBTP
+- Made: 2:00.333 (120.333 s), 265 words of narration as spoken (263 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
 
 ## Narration
 
@@ -41,9 +41,9 @@ Each line with its sources. Words in captions match the voice word for word.
 | 3 | TEACH | 47.98 s | 15.00 s | 3D from above: at full power and low speed the nose creeps left of the dashed line, then right rudder holds it straight | "At full power and low airspeed, like the climb after takeoff, the nose of most single-engine airplanes wants to go left. Right rudder holds it straight, with the ball centered." |
 | 4 | TEACH | 62.48 s | 10.26 s | 3D close to the tail: the trim tab moves and the pressure you hold goes away | "Trim takes away the pressure you would otherwise hold on the controls, so you are not holding the airplane in place for the whole flight." |
 | 5 | TEACH | 72.24 s | 15.66 s | 3D from the side: a gust pitches the nose up, and with hands off it swings back, each swing smaller | "And the airplane is designed to be stable: disturbed by a gust, it tends to return toward the attitude it was trimmed for. Knowing why each of these happens helps you stay ahead of the airplane." |
-| 6 | TEACH | 87.40 s | 18.10 s | Board: where the ACS asks about controls and coordination | "On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies, and coordinated flight in steep turns. It also lists uncoordinated flight as a risk to manage." |
-| 7 | SCENE | 105.00 s | 12.96 s | 3D: the Cessna in cruise seen from ahead and to the left | "In this module: the key terms, how each control works, a climb and a coordinated turn flown step by step, and the mistakes pilots make with them." |
-| 8 | END | 117.46 s | 2.25 s | The Aviationary end card | (none) |
+| 6 | TEACH | 87.40 s | 18.72 s | Board: where the ACS asks about controls and coordination | "On the checkride, the ACS asks you to understand the primary flight controls, the left-turning tendencies, and coordinated flight in steep turns. It also lists uncoordinated flight as a risk to manage." |
+| 7 | SCENE | 105.62 s | 12.96 s | 3D: the Cessna in cruise seen from ahead and to the left | "In this module: the key terms, how each control works, a climb and a coordinated turn flown step by step, and the mistakes pilots make with them." |
+| 8 | END | 118.08 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -82,7 +82,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 6: TEACH, demo `board`
 
 ```json
-{"kicker": "Private Pilot ACS", "title": "Controls on the checkride", "layout": "grid", "cols": 2, "items": [{"t": 6.12, "head": "Primary flight controls", "body": "Operation of Systems (PA.I.G.K1a)"}, {"t": 8.56, "head": "Left turning tendencies", "body": "Soft-field takeoff and climb (PA.IV.C.K6)"}, {"t": 11.72, "head": "Coordinated flight", "body": "Steep turns (PA.V.A.K2a)"}, {"t": 16.72, "head": "Risk: uncoordinated flight", "body": "Steep turns, slow flight (PA.V.A.R5, PA.VII.A.R3)", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 18.45}
+{"kicker": "Private Pilot ACS", "title": "Controls on the checkride", "layout": "grid", "cols": 2, "items": [{"t": 6.12, "head": "Primary flight controls", "body": "Operation of Systems (PA.I.G.K1a)"}, {"t": 8.56, "head": "Left turning tendencies", "body": "Soft-field takeoff and climb (PA.IV.C.K6)"}, {"t": 11.72, "head": "Coordinated flight", "body": "Steep turns (PA.V.A.K2a)"}, {"t": 16.72, "head": "Risk: uncoordinated flight", "body": "Steep turns, slow flight (PA.V.A.R5, PA.VII.A.R3)", "tone": "amber"}], "train": "For training. Your own airplane’s POH is the one that counts.", "duration": 19.07}
 ```
 
 ### Shot 7: SCENE, demo `aero`

@@ -67,6 +67,8 @@ def resolve(x, sh, lines):
     if isinstance(x, str) and x.startswith('@'):
         m = CUE.match(x); off = float(m['off'] or 0)
         if m['id'] == 'end': return round(sh['len'] + off, 3)
+        if m['id'] not in [l['id'] for l in sh.get('lines', [])]:   # a line's times count from its own shot's start
+            raise SystemExit(f'cue {x}: line {m["id"]} is not spoken in this shot')
         L = lines[m['id']]
         if m['end']: return round(L['start'] + L['sec'] + off, 3)
         if m['pre']:
@@ -194,10 +196,13 @@ def main():
         grew = False
         for s in V['shots']:
             last = last_event(s.get('cfg', {}), resolve(s.get('cfg', {}), s, lines))
-            if last is not None and last + HOLD > s['len'] + 0.01:
-                s['min'] = round(max(s.get('min', 0), last + HOLD), 3); grew = True
+            if last is not None and last + V.get('hold', HOLD) > s['len'] + 0.01:   # video.json "hold" overrides HOLD
+                s['min'] = round(max(s.get('min', 0), last + V.get('hold', HOLD)), 3); grew = True
         if not grew: break
         total, k = fit(V, lines)
+    if os.environ.get('SHOWLAST'):   # how long each shot's last item or step stays up before the cut
+        print('LAST', V['id'], [(i + 1, round(s['len'] - le, 2)) for i, s in enumerate(V['shots'])
+                                 for le in [last_event(s.get('cfg', {}), resolve(s.get('cfg', {}), s, lines))] if le is not None])
     speech = sum(L['sec'] for L in lines.values())
     report = {'id': V['id'], 'words': words, 'said': said, 'speech_s': round(speech, 1), 'wpm': round(words / speech * 60, 1), 'total': total, 'pause_scale': round(k, 3),
               'shots': [(i + 1, s['kind'], s.get('demo'), s['len']) for i, s in enumerate(V['shots'])]}

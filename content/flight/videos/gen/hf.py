@@ -17,6 +17,7 @@ class HFVideo(Video):
         super().__init__(HFROOT + '/' + folder, id, module, n, type, title, music, poster, verify)
         self.V['endcard'] = END
         self.V['course'] = 'flight'
+        self.V['hold'] = 2.0  # a board's last card stays up at least 2 s before the cut (make.py's default is 1.1)
         self.V['crf'] = 30  # x264 CRF: about a quarter smaller than 27 with no visible loss (keeps the Pages site under 1 GB)
         self.V['shotnote'] = ('3D shots are recorded frame by frame from Section 3\'s own lesson page (aero/?rec=1): the site\'s Cessna '
                               'model, its force arrows, lines, airflow and vortex markers, and its diagram cards, driven by the lesson steps\' '

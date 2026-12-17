@@ -5,7 +5,7 @@
  "type": "Mistakes and recap",
  "title": "Five ways to misread the weather in between",
  "music": 4,
- "poster": 32.0,
+ "poster": 40.0,
  "verify": [],
  "shots": [
   {
@@ -119,7 +119,7 @@
   {
    "kind": "TEACH",
    "chapter": "Clear is not calm",
-   "about": "3D side view: the airflow and the rotor on the lee side of the ridge",
+   "about": "3D side view in dry air: no cloud at all, but the airflow and the rotor on the lee side of the ridge",
    "demo": "wx",
    "cfg": {
     "study": [
@@ -134,8 +134,9 @@
      {
       "t": 0.3,
       "p": {
-       "cap": 0.6,
-       "wave": true
+       "cap": 0,
+       "wave": true,
+       "dry": true
       }
      },
      {
@@ -163,14 +164,15 @@
     "cam": [
      {
       "t": 0,
-      "zoom": 0.85,
-      "fy": 0.45
+      "zoom": 0.75,
+      "fx": 0.56,
+      "fy": -0.2
      },
      {
       "t": "@end",
-      "zoom": 0.75,
+      "zoom": 0.62,
       "fx": 0.6,
-      "fy": 0.4
+      "fy": -0.1
      }
     ]
    },

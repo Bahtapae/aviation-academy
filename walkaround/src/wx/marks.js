@@ -53,7 +53,7 @@ const SETS = {
   // the ridge: wind over it, the wave, the rotor and the cap cloud
   mtn: (st, api, o) => { const out = [{ at: [-12000, 3000, 1372], text: 'you · 5,950 ft MSL', cls: 'you', v: 'side' }]; if (!o.flow) out.push({ at: [-26000, 3000, 1450], text: 'ridge', cls: 'gr', v: 'side', pin: true });
     if (o.flow) { out.push({ path: wave(2300, 420, 3000), cls: 'flow', arrow: true, v: 'side' }, { path: wave(3300, 300, 3000), cls: 'flow', arrow: true, v: 'side' }, { at: [-33500, 3000, 3700], text: 'wind from the west', cls: 'tag', v: 'side' }, { path: [[-24600, 3000, 1900], [-22800, 3000, 900]], cls: 'cold', arrow: true, v: 'side' }, { at: [-20600, 3000, 620], text: 'downdraft on the lee side', cls: 'tag cold', v: 'side' });
-      if (st.p.wave) out.push({ at: [-17300, 7500, 2050], text: 'rotor: severe turbulence', cls: 'tag hot', v: 'side' }, { at: [-19000, 3500, 3900], text: 'lenticular clouds: smooth above, rough below', cls: 'ct', v: 'side' }); }
+      if (st.p.wave) out.push({ at: [-17300, 7500, 2050], text: 'rotor: severe turbulence', cls: 'tag hot', v: 'side' }, st.p.dry ? { at: [-19000, 3500, 3900], text: 'dry air: no cloud to warn you', cls: 'ct', v: 'side' } : { at: [-19000, 3500, 3900], text: 'lenticular clouds: smooth above, rough below', cls: 'ct', v: 'side' }); }
     if ((st.p.cap || 0) > 0.03) out.push({ at: [-30800, 3000, 1750], text: 'cap cloud hides the ridge tops', cls: 'ct', v: 'side' });
     if (o.seat) out.push({ at: [-26000, 3000, 830], text: 'Ridge Pass · 4,100 ft MSL', cls: 'lm seen', v: 'seat' });
     return out; },

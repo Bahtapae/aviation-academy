@@ -17,11 +17,12 @@ def hdr(*ids): return [(0, i + '#type') for i in ids] + [(0, i + '#station') for
 
 
 def waveat(t): return [setp(t, {'cap': 0.6, 'wave': True}), fx(t, {'mk': [['mtn', {'flow': True, 'seat': True}]]})]
+def dryat(t): return [setp(t, {'cap': 0, 'dry': True})]   # the same wave in dry air: no cap cloud, no lenticulars, no rotor cloud
 
 
 # ---------------------------------------------------------------- v1 Why it matters
 def v1():
-    v = WXVideo(F + '/v1', 'wx-4-v1', 4, 1, 'Why it matters', 'The weather between the airports', music=0, poster=50.0)
+    v = WXVideo(F + '/v1', 'wx-4-v1', 4, 1, 'Why it matters', 'The weather between the airports', music=0, poster=8.0)
     c = v.cue
     g1 = v.line('g1', 'An airport report tells you about the airport. Some of the weather that matters most to a small airplane is between the airports: over a ridge, inside a cloud, or in the air itself.')
     v.shot('SCENE', 'Why it matters', '3D from the seat and from the side: the ridge west of the field, its tops in a cap cloud',
@@ -32,12 +33,12 @@ def v1():
     v.shot('TEACH', 'Wind across a ridge', '3D from the seat and the side: the airflow appears over the ridge, with the lee-side downdraft and the rotor',
            'wx', wx(study=('mountain', 1), dock=False, acts=waveat(c('g3', 'With 20 knots or more', -0.4)),
                     chip=[(c('g2', 'from the west at 32 knots', -1.0), c('g3', 'With 20 knots', -0.4), 'Wind at 6,000 ft: from the west at 32 kt')],
-                    cam=[ck(0, yaw=2), ck('@end', yaw=-2)]),
+                    cam=[ck(0, yaw=2, zoom=0.55, fy=-0.1), ck(c('g3', 'With 20 knots or more', -0.5), yaw=0.5, zoom=0.55, fy=-0.1), ck(c('g3', 'to expect moderate', 0), yaw=-0.5, zoom=1, fy=0.5), ck('@end', yaw=-2)]),
            [g2, g3], sfx=WIND)
 
     g4 = v.line('g4', 'Inside a cloud below freezing, tiny droplets that are still liquid freeze the moment they hit the airplane. Ice spoils the airflow: less lift, more drag. And the Cessna 172 is not approved to fly into known icing.', 'awh-20-2', 'awh-20-6', 'poh-ice')
     v.shot('TEACH', 'Ice on the wing', '3D: the wing in cloud below freezing; rime builds along the leading edge',
-           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('g4', 'freeze the moment', -0.4), 'm', 10, 12.0)], cam=[ck(0, yaw=0, pitch=0), ck('@end', yaw=-4, pitch=-2)]),
+           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('g4', 'freeze the moment', -0.4), 'm', 10, 12.0)], cam=[ck(0, yaw=4, pitch=-3), ck('@end', yaw=8, pitch=-6)]),
            [g4], sfx=CRUISE)
 
     g5 = v.line('g5', 'And a pilot report is weather seen from the air: where it was met, when, how high, in what airplane, and what that pilot actually found.', 'awh-24-26')
@@ -72,10 +73,10 @@ def v2():
     h1 = v.line('h1', 'A mountain wave forms when strong wind blows across a ridge in stable air. The air bounces up and down for miles downwind, like water flowing over a rock.', 'awh-16-2')
     h2 = v.line('h2', 'The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form: rolling air with severe or even extreme turbulence.', 'awh-16-10')
     h3 = v.line('h3', 'Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud at all to warn you.', 'awh-16-16')
-    v.shot('TEACH', 'Wave, lee side, rotor', '3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds',
-           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=waveat(0.3),
-                    chip=[(c('h2', 'The lee side', -0.3), c('h2', 'a rotor can form', -0.4), 'Lee side: downwind'), (c('h2', 'a rotor can form', -0.4), c('h3', 'Lenticular', -0.3), 'Rotor'), (c('h3', 'Lenticular clouds', -0.3), '@end', 'Lenticular clouds')],
-                    cam=[ck(0, zoom=0.9, fy=0.45), ck(c('h2', 'a rotor', -0.5), zoom=0.7, fx=0.62, fy=0.35), ck(c('h3', 'Lenticular', -0.5), zoom=0.7, fx=0.62, fy=0.35), ck('@end', zoom=0.7, fx=0.55, fy=0.7)]),
+    v.shot('TEACH', 'Wave, lee side, rotor', '3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds; then the clouds go and the wave stays (dry air)',
+           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=waveat(0.3) + dryat(c('h3', 'there may be no cloud', -0.4)),
+                    chip=[(c('h2', 'The lee side', -0.3), c('h2', 'a rotor can form', -0.4), 'Lee side: downwind'), (c('h2', 'a rotor can form', -0.4), c('h3', 'Lenticular', -0.3), 'Rotor'), (c('h3', 'Lenticular clouds', -0.3), c('h3', 'there may be no cloud', -0.4), 'Lenticular clouds'), (c('h3', 'there may be no cloud', -0.4), '@end', 'Dry air: the same wave, no cloud')],
+                    cam=[ck(0, zoom=0.75, fx=0.56, fy=-0.2), ck(c('h2', 'a rotor', -0.5), zoom=0.6, fx=0.6, fy=-0.08), ck(c('h3', 'there may be no cloud', -0.6), zoom=0.6, fx=0.6, fy=-0.08), ck('@end', zoom=0.75, fx=0.56, fy=-0.2)]),
            [h1, h2, h3], sfx=WIND)
 
     h4 = v.line('h4', 'Mountain obscuration means the ridges are hidden by cloud, rain or haze. A station in the valley can report VFR while a hiker up on the ridge is standing in fog.', 'awh-18-12')
@@ -85,7 +86,7 @@ def v2():
 
     h5 = v.line('h5', 'Supercooled water is water that is still liquid below freezing. It freezes when it strikes the airframe. Rime is rough, milky ice from small droplets. Clear ice is glossy, from larger drops, and the more hazardous of the two.', 'awh-20-2')
     v.shot('TEACH', 'Supercooled water', '3D: the wing in cloud; rime builds along the leading edge',
-           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('h5', 'It freezes when it strikes', -0.4), 'm', 10, 14.0)], cam=[ck(0, yaw=2), ck('@end', yaw=-4, pitch=-2)]),
+           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('h5', 'It freezes when it strikes', -0.4), 'm', 10, 14.0)], cam=[ck(0, yaw=4, pitch=-3), ck('@end', yaw=8, pitch=-6)]),
            [h5], sfx=CRUISE)
 
     h6 = v.line('h6', 'Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag by up to 40 percent.', 'awh-20-7')
@@ -119,20 +120,20 @@ def v3():
     k2 = v.line('k2', 'The wind at 6,000 feet is from the west at 32 knots: straight across the ridge, and well over 20.', 'awh-19-10')
     v.shot('TEACH', 'The ridge', '3D from the seat and the side, with the route map: the ridge, the pass and its height',
            'wx', wx(study=('mountain', 0), dh=230, reveal=hdr(M8), num=[(c('k1', 'Ridge Pass is 4,100 feet', -1.2), '@end', '4,100')],
-                    chip=[(c('k2', 'from the west at 32 knots', -1.0), '@end', 'Wind at 6,000 ft: from the west at 32 kt')], cam=[ck(0, yaw=-2), ck('@end', yaw=2)]),
+                    chip=[(c('k2', 'from the west at 32 knots', -1.0), '@end', 'Wind at 6,000 ft: from the west at 32 kt')], cam=[ck(0, yaw=-2, zoom=0.55, fy=-0.1), ck('@end', yaw=2, zoom=0.5, fy=-0.1)]),
            [k1, k2], sfx=WIND)
 
     k3 = v.line('k3', 'The air rises up the windward side, then pours down the lee side, the downwind side, and breaks into waves. Under the wave crests, at and below the height of the ridge, rotors form. That is where the turbulence and the strong downdrafts are worst.', 'awh-16-2', 'awh-16-10', 'awh-19-10')
     k4 = v.line('k4', 'KXYZ, and the eastern half of the route, are on the lee side today. And there may be no cloud at all to show you any of this.', 'awh-16-2')
-    v.shot('TEACH', 'The lee side', '3D side view: the airflow over the ridge, the downdraft, the rotor and the wave clouds',
-           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=waveat(c('k3', 'The air rises up', -0.3)),
-                    cam=[ck(0, zoom=0.9, fy=0.45), ck(c('k3', 'rotors form', -0.5), zoom=0.7, fx=0.6, fy=0.35), ck('@end', zoom=0.8, fx=0.55, fy=0.4)]),
+    v.shot('TEACH', 'The lee side', '3D side view: the airflow over the ridge, the downdraft, the rotor and the wave clouds; then the clouds go and the wave stays (dry air)',
+           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=waveat(c('k3', 'The air rises up', -0.3)) + dryat(c('k4', 'And there may be no cloud', -0.3)),
+                    cam=[ck(0, zoom=0.75, fx=0.56, fy=-0.2), ck(c('k3', 'rotors form', -0.5), zoom=0.6, fx=0.6, fy=-0.08), ck('@end', zoom=0.7, fx=0.56, fy=-0.15)]),
            [k3, k4], sfx=WIND)
 
     k5 = v.line('k5', 'Now ice. Between 0 and minus 10 degrees Celsius, cloud is made mostly of supercooled droplets. Fly into it, and they freeze on the forward edges first: the wing, the struts, the pitot tube.', 'awh-20-2')
     k6 = v.line('k6', 'Icing is cumulative: the longer you stay in it, the worse it gets. Lift drops and drag rises. Add power and raise the nose to hold altitude, and the higher angle of attack lets ice collect underneath as well.', 'awh-20-1', 'awh-20-6')
     v.shot('TEACH', 'Ice builds', '3D: the wing in cloud at minus 4 degrees; rime grows minute by minute',
-           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('k5', 'Fly into it', -0.3), 'm', 10, 22.0)], cam=[ck(0, yaw=3), ck('@end', yaw=-5, pitch=-2)]),
+           'wx', wx(study=('icing', 1), dock=False, acts=[slide(c('k5', 'Fly into it', -0.3), 'm', 10, 22.0)], cam=[ck(0, yaw=4, pitch=-3), ck('@end', yaw=8, pitch=-6)]),
            [k5, k6], sfx=CRUISE)
 
     k7 = v.line('k7', 'The way out is to leave the cloud: descend below the base, climb above the tops, or turn around. Or get to air above freezing. Over mountains, the terrain may stop you descending into warmer air.', 'awh-20-7', 'awh-20-6')
@@ -181,7 +182,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to misread the weather in between', music=4, poster=32.0)
+    v = WXVideo(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to misread the weather in between', music=4, poster=40.0)
     c = v.cue
     n1 = v.line('n1', 'Mistake one: judging a mountain pass by a nearby airport report. Its cloud heights are above that airport, and its sensor looks straight up. It cannot see the ridge.', 'awh-24-15', 'awh-18-12')
     v.shot('TEACH', 'An airport is not a pass', '3D from the seat toward the ridge, with no weather drawn, and the terrain figure',
@@ -195,9 +196,9 @@ def v5():
            [n2], sfx=CRUISE)
 
     n3 = v.line('n3', 'Mistake three: taking a clear sky as calm air. With 20 knots or more across a ridge, expect turbulence downwind, cloud or no cloud.', 'awh-19-10', 'awh-16-16')
-    v.shot('TEACH', 'Clear is not calm', '3D side view: the airflow and the rotor on the lee side of the ridge',
-           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=waveat(0.3), chip=[(0.3, '@end', 'Mistake: clear sky, calm air')],
-                    cam=[ck(0, zoom=0.85, fy=0.45), ck('@end', zoom=0.75, fx=0.6, fy=0.4)]),
+    v.shot('TEACH', 'Clear is not calm', '3D side view in dry air: no cloud at all, but the airflow and the rotor on the lee side of the ridge',
+           'wx', wx(study=('mountain', 1), dock=False, views=['side'], acts=[setp(0.3, {'cap': 0, 'wave': True, 'dry': True}), fx(0.3, {'mk': [['mtn', {'flow': True, 'seat': True}]]})], chip=[(0.3, '@end', 'Mistake: clear sky, calm air')],
+                    cam=[ck(0, zoom=0.75, fx=0.56, fy=-0.2), ck('@end', zoom=0.62, fx=0.6, fy=-0.1)]),
            [n3], sfx=WIND)
 
     n4 = v.line('n4', 'Mistake four: reading "no icing" as an all clear. This one came from a Boeing 737 on top of the cloud, three hours earlier. It says nothing about the inside of the cloud now.', 'awh-24-26')

@@ -11,7 +11,7 @@
   {
    "kind": "TEACH",
    "chapter": "Wave, lee side, rotor",
-   "about": "3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds",
+   "about": "3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds; then the clouds go and the wave stays (dry air)",
    "demo": "wx",
    "cfg": {
     "study": [
@@ -43,6 +43,13 @@
         ]
        ]
       }
+     },
+     {
+      "t": "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
+      "p": {
+       "cap": 0,
+       "dry": true
+      }
      }
     ],
     "chip": [
@@ -58,33 +65,39 @@
      ],
      [
       "@h3>Lenticular clouds-0.3",
-      "@end",
+      "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
       "Lenticular clouds"
+     ],
+     [
+      "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
+      "@end",
+      "Dry air: the same wave, no cloud"
      ]
     ],
     "cam": [
      {
       "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
+      "zoom": 0.75,
+      "fx": 0.56,
+      "fy": -0.2
      },
      {
       "t": "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor-0.5",
-      "zoom": 0.7,
-      "fx": 0.62,
-      "fy": 0.35
+      "zoom": 0.6,
+      "fx": 0.6,
+      "fy": -0.08
      },
      {
-      "t": "@h3>Lenticular-0.5",
-      "zoom": 0.7,
-      "fx": 0.62,
-      "fy": 0.35
+      "t": "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.6",
+      "zoom": 0.6,
+      "fx": 0.6,
+      "fy": -0.08
      },
      {
       "t": "@end",
-      "zoom": 0.7,
-      "fx": 0.55,
-      "fy": 0.7
+      "zoom": 0.75,
+      "fx": 0.56,
+      "fy": -0.2
      }
     ]
    },
@@ -208,12 +221,13 @@
     "cam": [
      {
       "t": 0,
-      "yaw": 2
+      "yaw": 4,
+      "pitch": -3
      },
      {
       "t": "@end",
-      "yaw": -4,
-      "pitch": -2
+      "yaw": 8,
+      "pitch": -6
      }
     ]
    },

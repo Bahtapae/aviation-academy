@@ -311,7 +311,7 @@ export async function createScene({ stage, over }) {
       set('Storm_Dev', !micro && s < 1, lerp(0.75, 1, clamp(s, 0, 1))); set('Mature_Tower', !micro && s >= 1 && s < 2); set('Mature_Anvil', !micro && s >= 1 && s < 2); set('Diss_Body', !micro && s >= 2); set('Diss_Anvil', !micro && s >= 2); set('Micro_Base', micro);
       rain.visible = !micro && s >= 1; rain.material.uniforms.dens.value = s >= 2 ? 0.4 : 0.9; rainM.visible = micro; }
     else { rain.visible = false; rainM.visible = false; }
-    if (P === 'mtn' && fam.mtn.root) { const r = fam.mtn.root, cap = p.cap == null ? 0 : p.cap; r.visible = true; const c = find(r, 'CapCloud'); if (c) { c.visible = cap >= 0.03; c.position.y = (1 - cap) * 1550; c.scale.y = 0.1 + 0.9 * cap; } for (const o of all(r, /Lent_|Rotor/)) { o.visible = !!p.wave; if (/Lent_2/.test(o.name)) o.position.z = -2200; } }
+    if (P === 'mtn' && fam.mtn.root) { const r = fam.mtn.root, cap = p.cap == null ? 0 : p.cap; r.visible = true; const c = find(r, 'CapCloud'); if (c) { c.visible = cap >= 0.03; c.position.y = (1 - cap) * 1550; c.scale.y = 0.1 + 0.9 * cap; } for (const o of all(r, /Lent_|Rotor/)) { o.visible = !!p.wave && !p.dry; if (/Lent_2/.test(o.name)) o.position.z = -2200; } }
     if (iceRoot && P === 'ice') iceRoot.traverse((o) => { if (o.isMesh && o.morphTargetInfluences) o.morphTargetInfluences[0] = clamp(p.ice || 0, 0, 1); });
   }
   // the air parcel of the cloud scene, and the rain shafts of the storm

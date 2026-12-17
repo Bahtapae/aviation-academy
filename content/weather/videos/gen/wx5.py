@@ -104,7 +104,7 @@ def v2():
 
     q5 = v.line('q5', 'A SIGMET is for hazards to every aircraft, such as severe turbulence or severe icing. A Convective SIGMET is for thunderstorms, and it always implies severe turbulence, severe icing and low-level wind shear.', 'awh-26-5', 'awh-26-7')
     v.shot('TEACH', 'SIGMET', '3D side view of a mature thunderstorm',
-           'wx', wx(study=('advisories', 3), dock=False, cam=[ck(0, zoom=0.8, fy=0.5), ck('@end', zoom=0.95, fy=0.5)]),
+           'wx', wx(study=('advisories', 3), dock=False, cam=[ck(0, zoom=1.05, fy=0.3), ck('@end', zoom=1.15, fy=0.27)]),
            [q5], sfx=RAIN)
 
     q6 = v.line('q6', 'And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated: an update to an earlier briefing, or for a delayed departure. Outlook: for a departure six or more hours away.', 'awh-3-3', 'awh-3-4')
@@ -198,7 +198,7 @@ def v5():
 
     t2 = v.line('t2', 'Mistake two: reading a surface analysis as a forecast. It shows where the fronts and pressure systems were, from observations, at the time printed on it. A new one comes out only every 3 hours.', 'awh-25-1', 'awh-25-8')
     v.shot('TEACH', 'An analysis is the past', '3D side view of the cold front and the surface analysis',
-           'wx', wx(study=('charts', 0), dh=230, reveal=hdr('S5.m1753'), chip=[(0.3, '@end', 'Mistake: an analysis as a forecast')], cam=[ck(0, zoom=0.85, fy=0.45), ck('@end', zoom=0.8, fy=0.45)]),
+           'wx', wx(study=('charts', 0), dh=230, reveal=hdr('S5.m1753'), chip=[(0.3, '@end', 'Mistake: an analysis as a forecast')], cam=[ck(0, zoom=0.95, fy=0.4), ck('@end', zoom=0.9, fy=0.4)]),
            [t2], sfx=WIND)
 
     t3 = v.line('t3', 'Mistake three: thinking no SIGMET means smooth air. Moderate turbulence and moderate icing are in the AIRMETs, and they matter most to small airplanes.', 'awh-26-5', 'awh-26-15')

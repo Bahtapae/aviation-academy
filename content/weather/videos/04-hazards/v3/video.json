@@ -45,11 +45,15 @@
     "cam": [
      {
       "t": 0,
-      "yaw": -2
+      "yaw": -2,
+      "zoom": 0.55,
+      "fy": -0.1
      },
      {
       "t": "@end",
-      "yaw": 2
+      "yaw": 2,
+      "zoom": 0.5,
+      "fy": -0.1
      }
     ],
     "dh": 230
@@ -80,7 +84,7 @@
   {
    "kind": "TEACH",
    "chapter": "The lee side",
-   "about": "3D side view: the airflow over the ridge, the downdraft, the rotor and the wave clouds",
+   "about": "3D side view: the airflow over the ridge, the downdraft, the rotor and the wave clouds; then the clouds go and the wave stays (dry air)",
    "demo": "wx",
    "cfg": {
     "study": [
@@ -112,25 +116,33 @@
         ]
        ]
       }
+     },
+     {
+      "t": "@k4>KXYZ, and the eastern half of the route, are on the lee side today. And there may be no cloud-0.3",
+      "p": {
+       "cap": 0,
+       "dry": true
+      }
      }
     ],
     "cam": [
      {
       "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
+      "zoom": 0.75,
+      "fx": 0.56,
+      "fy": -0.2
      },
      {
       "t": "@k3>The air rises up the windward side, then pours down the lee side, the downwind side, and breaks into waves. Under the wave crests, at and below the height of the ridge, rotors form-0.5",
-      "zoom": 0.7,
+      "zoom": 0.6,
       "fx": 0.6,
-      "fy": 0.35
+      "fy": -0.08
      },
      {
       "t": "@end",
-      "zoom": 0.8,
-      "fx": 0.55,
-      "fy": 0.4
+      "zoom": 0.7,
+      "fx": 0.56,
+      "fy": -0.15
      }
     ]
    },
@@ -183,12 +195,13 @@
     "cam": [
      {
       "t": 0,
-      "yaw": 3
+      "yaw": 4,
+      "pitch": -3
      },
      {
       "t": "@end",
-      "yaw": -5,
-      "pitch": -2
+      "yaw": 8,
+      "pitch": -6
      }
     ]
    },

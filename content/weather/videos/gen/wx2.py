@@ -45,14 +45,16 @@ def v1():
 
     g6 = v.line('g6', 'And fog takes both at once. It is a cloud whose base is on the ground. It forms when the air near the ground cools to its dewpoint, or when moist air drifts over colder ground or water.', 'awh-18-2', 'awh-18-3', 'awh-18-4')
     g7 = v.line('g7', 'In this module: the key terms, how to find which limit you have, fog forming on a calm night and fog blowing in off a lake, and the mistakes to avoid.')
-    v.shot('SCENE', 'This module', '3D from the air: a fog bank rolls in off the lake toward the field',
-           'wx', wx(study=('ceiling', 6), dock=False, acts=[ctl(0.4, 'go')], cam=[ck(0, dolly=0), ck('@end', dolly=600, lift=-60)]), [g6, g7], sfx=WIND)
+    v.shot('SCENE', 'Fog', '3D from the air: a fog bank rolls in off the lake toward the field',
+           'wx', wx(study=('ceiling', 6), dock=False, acts=[ctl(c('g6', 'or when moist air drifts', -0.6), 'go')], cam=[ck(0, dolly=0), ck('@end', dolly=300)]), [g6], sfx=WIND)
+    v.shot('SCENE', 'This module', '3D from the air: the field and Departure Hill under a high overcast',
+           'wx', wx(study=('ceiling', 2), dock=False, num=[], cam=[ck(0, yaw=-5), ck('@end', yaw=5)]), [g7], sfx=WIND)
     return v
 
 
 # ---------------------------------------------------------------- v2 Key terms
 def v2():
-    v = WXVideo(F + '/v2', 'wx-2-v2', 2, 2, 'Key terms', 'Ceiling, visibility, mist and fog', music=1, poster=60.0)
+    v = WXVideo(F + '/v2', 'wx-2-v2', 2, 2, 'Key terms', 'Ceiling, visibility, mist and fog', music=1, poster=40.0)
     c = v.cue
     h1 = v.line('h1', 'The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500. The ceiling is 2,500, even though there is cloud lower down.', 'awh-24-16')
     v.shot('TEACH', 'Ceiling', '3D: the pilot\'s view and the side view; each cloud group puts its layer in the sky, and the ceiling ruler marks the broken one',
@@ -84,10 +86,10 @@ def v2():
                     ring=[(c('h5', 'Mist, written BR', -0.2), c('h5', 'Fog, written FG', -0.3), X + '#wx0')], cam=[ck(0, yaw=3), ck('@end', yaw=-3)]),
            [h5], sfx=WIND)
 
-    h6 = v.line('h6', 'The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated.', 'awh-18-2')
+    h6 = v.line('h6', 'The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated. Here at dawn: temperature 6, dewpoint 6, and fog.', 'awh-18-2')
     v.shot('TEACH', 'The spread', '3D: dawn at the field in thick fog; the temperature and dewpoint are the same',
-           'wx', wx(scene=apt(N1, views=('seat',), mk=[]), reports=[N1], reveal=hdr(N1) + [(c('h6', 'When it closes to nothing', -0.3), N1 + '#td'), (c('h6', 'When it closes to nothing', -0.3), N1 + '#wx0')],
-                    ring=[(c('h6', 'When it closes to nothing', -0.3), '@end', N1 + '#td')], cam=[ck(0, yaw=-4), ck('@end', yaw=4)]),
+           'wx', wx(scene=apt(N1, views=('seat',), mk=[]), reports=[N1], reveal=hdr(N1) + [(c('h6', 'Here at dawn: temperature 6', -0.5), N1 + '#td'), (c('h6', 'dewpoint 6, and fog', -0.3), N1 + '#wx0')],
+                    ring=[(c('h6', 'Here at dawn: temperature 6', -0.5), '@end', N1 + '#td')], cam=[ck(0, yaw=-4), ck('@end', yaw=4)]),
            [h6], sfx=WIND)
     return v
 
@@ -138,7 +140,7 @@ def v3():
 
 # ---------------------------------------------------------------- v4 Watch it done
 def v4():
-    v = WXVideo(F + '/v4', 'wx-2-v4', 2, 4, 'Watch it done', 'Two fogs, two causes', music=3, poster=40.0)
+    v = WXVideo(F + '/v4', 'wx-2-v4', 2, 4, 'Watch it done', 'Two fogs, two causes', music=3, poster=80.0)
     c = v.cue
     k1 = v.line('k1', 'Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12 and dewpoint 10. A spread of only 2 degrees.', 'awh-24-10', 'awh-24-18')
     k2 = v.line('k2', 'The Handbook lists what favors radiation fog: moist air near the ground, clear skies, and light wind. Under a clear sky the ground loses heat all night, and chills the air lying on it.', 'awh-18-3')
@@ -160,12 +162,12 @@ def v4():
     v.shot('SCENE', 'Dawn', '3D from the seat at dawn in fog: the runway fades a short way ahead',
            'wx', wx(scene=apt(N1, views=('seat',), mk=[]), dock=False, cam=[ck(0, yaw=-5, pitch=1), ck('@end', yaw=5, pitch=2)]), [k4], sfx=WIND)
 
-    k5 = v.line('k5', 'A different day. Mid-morning, some cloud, and an east wind at 8 knots off the lake. No clear night is needed here. Advection fog forms when the wind carries moist air over a colder surface.', 'awh-18-4')
+    k5 = v.line('k5', 'A different day. Mid-morning, some cloud, and an east wind, from {080|zero eight zero} at 8 knots, off the lake. No clear night is needed here. Advection fog forms when the wind carries moist air over a colder surface.', 'awh-18-4')
     k6 = v.line('k6', 'The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist. From 10 miles to 2, in just over half an hour.', 'awh-24-6')
     v.shot('TEACH', 'Wind off the lake', '3D from the air: the fog bank moves west from the lake over the field; the special report arrives',
            'wx', wx(study=('ceiling', 6), acts=[ctl(c('k6', 'The bank rolls across', -0.4), 'go')],
-                    reveal=hdr(L0, L1) + [(c('k5', 'an east wind at 8 knots', -0.6), L0 + '#wind'), (c('k6', 'overcast at 400 feet', -0.5), L1 + '#sky0'), (c('k6', '2 miles in mist', -0.4), L1 + '#vis'), (c('k6', '2 miles in mist', -0.2), L1 + '#wx0')],
-                    ring=[(c('k5', 'an east wind at 8 knots', -0.4), c('k6', 'The bank', -0.3), L0 + '#wind'), (c('k6', 'overcast at 400 feet', -0.4), '@end', L1 + '#sky0')],
+                    reveal=hdr(L0, L1) + [(c('k5', 'an east wind, from {080|zero eight zero} at 8 knots', -0.6), L0 + '#wind'), (c('k6', 'overcast at 400 feet', -0.5), L1 + '#sky0'), (c('k6', '2 miles in mist', -0.4), L1 + '#vis'), (c('k6', '2 miles in mist', -0.2), L1 + '#wx0')],
+                    ring=[(c('k5', 'an east wind, from {080|zero eight zero} at 8 knots', -0.4), c('k6', 'The bank', -0.3), L0 + '#wind'), (c('k6', 'overcast at 400 feet', -0.4), '@end', L1 + '#sky0')],
                     cam=[ck(0, dolly=0), ck('@end', dolly=500)]),
            [k5, k6], sfx=WIND)
 
@@ -181,12 +183,12 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-2-v5', 2, 5, 'Mistakes and recap', 'Clear enough to go?', music=4, poster=50.0)
+    v = WXVideo(F + '/v5', 'wx-2-v5', 2, 5, 'Mistakes and recap', 'Clear enough to go?', music=4, poster=72.0)
     c = v.cue
-    m1 = v.line('m1', 'Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. A field with 10 miles of visibility can still be IFR under a low ceiling. Check both, and the worse one decides.', 'awh-3-28')
+    m1 = v.line('m1', 'Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles in mist makes the field IFR. Check both, and the worse one decides.', 'awh-3-28')
     v.shot('TEACH', 'Check both', '3D from the seat in mist under a high broken layer: the visibility group, then the cloud group',
-           'wx', wx(scene=apt(X, mk=['landmarks']), reports=[X], reveal=hdr(X) + [(c('m1', 'checking only the ceiling', -0.2), X + '#sky0'), (c('m1', 'or only the visibility', -0.2), X + '#vis'), (c('m1', 'or only the visibility', -0.2), X + '#wx0')],
-                    ring=[(c('m1', 'checking only the ceiling', -0.2), c('m1', 'or only the visibility', -0.3), X + '#sky0'), (c('m1', 'or only the visibility', -0.3), '@end', X + '#vis')], cam=[ck(0, yaw=-6), ck('@end', yaw=4)]),
+           'wx', wx(scene=apt(X, mk=['landmarks']), reports=[X], reveal=hdr(X) + [(c('m1', 'Here, broken at 4,500', -0.8), X + '#sky0'), (c('m1', 'But 2 miles', -0.4), X + '#vis'), (c('m1', 'But 2 miles in mist', -0.3), X + '#wx0')],
+                    ring=[(c('m1', 'Here, broken at 4,500', -0.8), c('m1', 'But 2 miles', -0.5), X + '#sky0'), (c('m1', 'But 2 miles', -0.4), '@end', X + '#vis')], cam=[ck(0, yaw=-6), ck('@end', yaw=4)]),
            [m1], sfx=WIND)
 
     m2 = v.line('m2', 'Mistake two: treating the flight categories as the rules. The Handbook says they are only for awareness. The legal limits are in the rule on basic VFR weather minimums.', 'awh-3-28', 'cfr-91-155')
@@ -197,16 +199,17 @@ def v5():
                item(c('m3', 'Mistake three', -0.3), 'The valley is not the ridge', 'A VFR ceiling at a valley station can hide mountains in cloud', tone='no')], cols=2),
            [m2, m3])
 
-    m4 = v.line('m4', 'Mistake four: missing the fog in an evening report. Clear sky, calm wind and a spread of 2 degrees or less: be ready for fog by morning.', 'awh-18-2', 'awh-18-3')
+    m4 = v.line('m4', 'Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10: a spread of only 2 degrees. Be ready for fog by morning.', 'awh-18-2', 'awh-18-3')
     v.shot('TEACH', 'The evening clue', '3D from the air; the evening report with its clear sky, calm wind and small spread',
-           'wx', wx(study=('ceiling', 5), reveal=hdr(N0) + [(c('m4', 'Clear sky', -0.2), N0 + '#sky0'), (c('m4', 'calm wind', -0.2), N0 + '#wind'), (c('m4', 'and a spread of 2 degrees', -0.3), N0 + '#td')],
-                    ring=[(c('m4', 'and a spread of 2 degrees', -0.2), '@end', N0 + '#td')], cam=[ck(0, dolly=100), ck('@end', dolly=300)]),
+           'wx', wx(study=('ceiling', 5), reveal=hdr(N0) + [(c('m4', 'Clear sky', -0.2), N0 + '#sky0'), (c('m4', 'calm wind', -0.2), N0 + '#wind'), (c('m4', 'temperature 12 with dewpoint 10', -0.5), N0 + '#td')],
+                    ring=[(c('m4', 'temperature 12 with dewpoint 10', -0.5), '@end', N0 + '#td')], cam=[ck(0, dolly=100), ck('@end', dolly=300)]),
            [m4], sfx=WIND)
 
     m5 = v.line('m5', 'And mistake five: expecting more wind to clear advection fog. Above about 15 knots it is lifted into low stratus: a low ceiling, not a clear sky.', 'awh-18-4')
-    v.shot('SCENE', 'Wind and fog', '3D from the air: the fog bank over the field after the east wind',
-           'wx', wx(scene={'place': 'airport', 'views': ['lake'], 'from': L1, 'wx': {'bank': {'top': 160, 'vis': 1300, 'front': -4500}}, 'mk': []}, dock=False,
-                    cam=[ck(0, dolly=0), ck('@end', dolly=400)]), [m5], sfx=WIND)
+    v.shot('SCENE', 'Wind and fog', '3D from the seat and the side: a low overcast deck just above the field, the hill hidden',
+           'wx', wx(scene=apt(L1, views=('seat', 'side'), mk=[]), dock=False, num=[],
+                    chip=[(c('m5', 'Above about 15 knots it is lifted into low stratus', -1.0), '@end', 'Stronger wind: low stratus, not a clear sky')],
+                    cam=[ck(0, yaw=-5), ck('@end', yaw=5)]), [m5], sfx=WIND)
 
     m6 = v.line('m6', 'To recap. The ceiling is the lowest broken or overcast layer, or a vertical visibility. Visibility is in statute miles, over at least half the horizon. The worse of the two sets the category, and the categories are not the rules.', 'awh-24-16', 'awh-24-11', 'awh-3-28')
     m7 = v.line('m7', 'Inside the controlled airspace around an airport, down to the surface, VFR needs a 1,000-foot ceiling and 3 miles. And watch the spread: small spread, clear night, light wind, be ready for fog.', 'cfr-91-155', 'awh-18-3')

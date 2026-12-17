@@ -196,7 +196,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-3-v5', 3, 5, 'Mistakes and recap', 'Five ways to misjudge rising air', music=4, poster=95.0)
+    v = WXVideo(F + '/v5', 'wx-3-v5', 3, 5, 'Mistakes and recap', 'Five ways to misjudge rising air', music=4, poster=55.0)
     c = v.cue
     f1 = v.line('f1', 'Mistake one: treating a front\'s arrival as a timetable. 32 miles at 22 knots says about an hour and a half. But the analysis is a snapshot of where the front was, and fronts speed up, slow down and push gusts out ahead. Expect it around then, and confirm with newer reports and radar.', 'awh-11-6')
     v.shot('TEACH', 'A front is not a timetable', '3D side view and the surface map: the cold front before it arrives',

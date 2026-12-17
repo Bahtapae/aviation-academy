@@ -200,7 +200,7 @@
   },
   {
    "kind": "SCENE",
-   "chapter": "This module",
+   "chapter": "Fog",
    "about": "3D from the air: a fog bank rolls in off the lake toward the field",
    "demo": "wx",
    "cfg": {
@@ -211,7 +211,7 @@
     "dock": false,
     "acts": [
      {
-      "t": 0.4,
+      "t": "@g6>And fog takes both at once. It is a cloud whose base is on the ground. It forms when the air near the ground cools to its dewpoint, or when moist air drifts-0.6",
       "ctl": "go"
      }
     ],
@@ -222,8 +222,7 @@
      },
      {
       "t": "@end",
-      "dolly": 600,
-      "lift": -60
+      "dolly": 300
      }
     ]
    },
@@ -236,7 +235,40 @@
       "awh-18-3",
       "awh-18-4"
      ]
-    },
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D from the air: the field and Departure Hill under a high overcast",
+   "demo": "wx",
+   "cfg": {
+    "study": [
+     "ceiling",
+     2
+    ],
+    "dock": false,
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -5
+     },
+     {
+      "t": "@end",
+      "yaw": 5
+     }
+    ]
+   },
+   "lines": [
     {
      "id": "g7",
      "text": "In this module: the key terms, how to find which limit you have, fog forming on a calm night and fog blowing in off a lake, and the mistakes to avoid.",

@@ -5,7 +5,7 @@
  "type": "Mistakes and recap",
  "title": "Clear enough to go?",
  "music": 4,
- "poster": 50.0,
+ "poster": 72.0,
  "verify": [],
  "shots": [
   {
@@ -37,15 +37,15 @@
       "S2.x3#station"
      ],
      [
-      "@m1>Mistake one: checking only the ceiling-0.2",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500-0.8",
       "S2.x3#sky0"
      ],
      [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility-0.2",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.4",
       "S2.x3#vis"
      ],
      [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility-0.2",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles in mist-0.3",
       "S2.x3#wx0"
      ]
     ],
@@ -61,12 +61,12 @@
     ],
     "ring": [
      [
-      "@m1>Mistake one: checking only the ceiling-0.2",
-      "@m1>Mistake one: checking only the ceiling, or only the visibility-0.3",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500-0.8",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.5",
       "S2.x3#sky0"
      ],
      [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility-0.3",
+      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.4",
       "@end",
       "S2.x3#vis"
      ]
@@ -75,7 +75,7 @@
    "lines": [
     {
      "id": "m1",
-     "text": "Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. A field with 10 miles of visibility can still be IFR under a low ceiling. Check both, and the worse one decides.",
+     "text": "Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles in mist makes the field IFR. Check both, and the worse one decides.",
      "cite": [
       "awh-3-28"
      ]
@@ -162,7 +162,7 @@
       "S3.m0253#wind"
      ],
      [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind and a spread of 2 degrees-0.3",
+      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10-0.5",
       "S3.m0253#td"
      ]
     ],
@@ -178,7 +178,7 @@
     ],
     "ring": [
      [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind and a spread of 2 degrees-0.2",
+      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10-0.5",
       "@end",
       "S3.m0253#td"
      ]
@@ -187,7 +187,7 @@
    "lines": [
     {
      "id": "m4",
-     "text": "Mistake four: missing the fog in an evening report. Clear sky, calm wind and a spread of 2 degrees or less: be ready for fog by morning.",
+     "text": "Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10: a spread of only 2 degrees. Be ready for fog by morning.",
      "cite": [
       "awh-18-2",
       "awh-18-3"
@@ -206,33 +206,34 @@
   {
    "kind": "SCENE",
    "chapter": "Wind and fog",
-   "about": "3D from the air: the fog bank over the field after the east wind",
+   "about": "3D from the seat and the side: a low overcast deck just above the field, the hill hidden",
    "demo": "wx",
    "cfg": {
     "scene": {
      "place": "airport",
      "views": [
-      "lake"
+      "seat",
+      "side"
      ],
      "from": "S4.s1631",
-     "wx": {
-      "bank": {
-       "top": 160,
-       "vis": 1300,
-       "front": -4500
-      }
-     },
      "mk": []
     },
     "dock": false,
+    "chip": [
+     [
+      "@m5>And mistake five: expecting more wind to clear advection fog. Above about 15 knots it is lifted into low stratus-1.0",
+      "@end",
+      "Stronger wind: low stratus, not a clear sky"
+     ]
+    ],
     "cam": [
      {
       "t": 0,
-      "dolly": 0
+      "yaw": -5
      },
      {
       "t": "@end",
-      "dolly": 400
+      "yaw": 5
      }
     ]
    },

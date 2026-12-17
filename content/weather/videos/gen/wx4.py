@@ -181,7 +181,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to misread the weather in between', music=4, poster=95.0)
+    v = WXVideo(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to misread the weather in between', music=4, poster=32.0)
     c = v.cue
     n1 = v.line('n1', 'Mistake one: judging a mountain pass by a nearby airport report. Its cloud heights are above that airport, and its sensor looks straight up. It cannot see the ridge.', 'awh-24-15', 'awh-18-12')
     v.shot('TEACH', 'An airport is not a pass', '3D from the seat toward the ridge, with no weather drawn, and the terrain figure',

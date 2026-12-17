@@ -73,7 +73,7 @@ def v1():
 
 # ---------------------------------------------------------------- v2 Key terms
 def v2():
-    v = WXVideo(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=30.0)
+    v = WXVideo(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=62.0)
     c = v.cue
     q1 = v.line('q1', 'A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th.', 'awh-27-6', 'awh-27-8')
     v.shot('TEACH', 'TAF', 'The KXYZ forecast with its timeline: the issue time and the valid period',
@@ -167,10 +167,10 @@ def v4():
                     num=[(c('s3', 'is 3,980 feet', -1.0), '@end', '3,980'), (c('s3', 'the 4,100 foot pass', -0.8), '@end', '4,100')]),
            [s2, s3], sfx=RAIN)
 
-    s4 = v.line('s4', 'And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu, to more than 6 miles and scattered cloud at 5,000.', 'awh-26-16', 'awh-27-15')
+    s4 = v.line('s4', 'And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th, to more than 6 miles and scattered cloud at 5,000.', 'awh-26-16', 'awh-27-15')
     v.shot('TEACH', 'Decide', 'The briefing map at the flight time: Sierra across the pass, and the forecast that improves later',
-           'wx', wx(study=('flight', 3), dh=300, reveal=hdr(JT2) + grp(JT2, 2, ['fm'], c('s4', 'improves from 00 Zulu', -0.6)) + grp(JT2, 2, ['vis'], c('s4', 'more than 6 miles', -0.6)) + grp(JT2, 2, ['sky0'], c('s4', 'scattered cloud at 5,000', -0.8)),
-                    ring=[(c('s4', 'improves from 00 Zulu', -0.6), '@end', JT2 + '#g2')]),
+           'wx', wx(study=('flight', 3), dh=300, reveal=hdr(JT2) + grp(JT2, 2, ['fm'], c('s4', 'improves from 00 Zulu on the 17th', -0.6)) + grp(JT2, 2, ['vis'], c('s4', 'more than 6 miles', -0.6)) + grp(JT2, 2, ['sky0'], c('s4', 'scattered cloud at 5,000', -0.8)),
+                    ring=[(c('s4', 'improves from 00 Zulu on the 17th', -0.6), '@end', JT2 + '#g2')]),
            [s4], sfx=WIND)
 
     s5 = v.line('s5', 'Now keep the briefing exactly as it is, and slide the departure earlier. Leave at 15 Zulu, 9 in the morning, and the same products support going. A briefing answers a question about one flight time.')
@@ -184,7 +184,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WXVideo(F + '/v5', 'wx-5-v5', 5, 5, 'Mistakes and recap', 'Five ways to misread a forecast', music=4, poster=95.0)
+    v = WXVideo(F + '/v5', 'wx-5-v5', 5, 5, 'Mistakes and recap', 'Five ways to misread a forecast', music=4, poster=24.0)
     c = v.cue
     t1 = v.line('t1', 'Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain and mist, and overcast at 1,500.', 'awh-27-8')
     G = TAF2 + '#g1.'

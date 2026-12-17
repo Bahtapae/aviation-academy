@@ -101,7 +101,7 @@ export function startRec(ui) {
   function dress(t) {
     const st = $('#stage'); if (st) st.style.setProperty('--rainx', `${(-36 * ((window.__vclock.now / 500) % 1)).toFixed(2)}px`);
     const nw = win(cfg.num, t), allow = (el) => nw.some((w) => w[2] === '*' || el.textContent.includes(w[2]));
-    for (const el of $$('#dock .tk')) { const id = el.getAttribute('data-id'), show = cfg.reveal ? revealed(id, t) : !ownDigits(el) || allow(el); el.style.visibility = show ? '' : 'hidden'; }
+    for (const el of $$('#dock button.tk')) { const id = el.getAttribute('data-id'), show = cfg.reveal ? revealed(id, t) : !ownDigits(el) || allow(el); el.style.visibility = show ? '' : 'hidden'; }
     for (const el of $$('#over .labs .mk > span, #pane *, #illus')) {
       if (el.id === 'illus') { el.textContent = el.textContent.replace(/\s*·\s*side view heights.*$/, ''); continue; }
       if (!ownDigits(el)) { if (el.style.visibility === 'hidden' && !el.dataset.rech) el.style.visibility = ''; continue; }

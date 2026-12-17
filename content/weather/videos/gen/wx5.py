@@ -73,7 +73,7 @@ def v1():
 
 # ---------------------------------------------------------------- v2 Key terms
 def v2():
-    v = WXVideo(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=62.0)
+    v = WXVideo(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=97.0)
     c = v.cue
     q1 = v.line('q1', 'A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th.', 'awh-27-6', 'awh-27-8')
     v.shot('TEACH', 'TAF', 'The KXYZ forecast with its timeline: the issue time and the valid period',
@@ -162,7 +162,7 @@ def v4():
     s2 = v.line('s2', 'Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500. That is below your 3,000 foot minimum.', 'awh-27-15')
     s3 = v.line('s3', 'And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet above sea level: lower than the 4,100 foot pass.', 'awh-27-14')
     v.shot('TEACH', 'The forecast for your landing', 'The Cedar Flats forecast group for 1920Z and the terrain figure with the forecast cloud base',
-           'wx', wx(study=('flight', 2), dh=330, acts=[pick(c('s2', 'and the Cedar Flats forecast', -0.3), JT2 + '#g1'), submit(c('s2', 'That is below', -0.3))],
+           'wx', wx(study=('flight', 2), dh=330, acts=[newscene(0, J2SC), pick(c('s2', 'and the Cedar Flats forecast', -0.3), JT2 + '#g1'), submit(c('s2', 'That is below', -0.3))],
                     reveal=hdr(JT2) + grp(JT2, 1, ['fm'], c('s2', 'from 18 Zulu', -0.5)) + grp(JT2, 1, ['vis', 'wx0'], c('s2', 'in rain showers', -0.5)) + grp(JT2, 1, ['sky0'], c('s2', 'broken at 2,500', -0.7)),
                     num=[(c('s3', 'is 3,980 feet', -1.0), '@end', '3,980'), (c('s3', 'the 4,100 foot pass', -0.8), '@end', '4,100')]),
            [s2, s3], sfx=RAIN)

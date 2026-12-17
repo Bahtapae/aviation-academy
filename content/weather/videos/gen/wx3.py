@@ -24,20 +24,20 @@ def v1():
     a2 = v.line('a2', 'Let it rise far enough, and it cools to its dewpoint, and cloud forms.', 'awh-12-3')
     v.shot('SCENE', 'Why it matters', '3D side view: a towering cumulus grows into a mature thunderstorm with an anvil',
            'wx', wx(study=('storms', 0), dock=False, acts=[ctl(c('a1', 'To see it coming', -0.3), 'st', MAT)],
-                    cam=[ck(0, zoom=0.8, fy=0.4), ck('@end', zoom=1.0, fy=0.45)]), [a1, a2], sfx=WIND)
+                    cam=[ck(0, zoom=1.1, fy=0.3), ck('@end', zoom=1.15, fy=0.27)]), [a1, a2], sfx=WIND)
 
     a3 = v.line('a3', 'Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet the two meet, and cloud begins: the cloud base.', 'awh-12-2', 'awh-12-3')
     v.shot('TEACH', 'A parcel rises', '3D side view and the balloon sounding: the parcel climbs, reaches its dewpoint at the cloud base and builds a cumulus',
            'wx', wx(study=('fronts', 0), dh=300, acts=[slide(c('a3', 'As it rises', -0.2), 'h', 2000, 7.5), slide(c('a3', 'and cloud begins', -0.2), 'h', 6000, 4.5)],
                     num=[(c('a3', 'It starts at 20 degrees', -0.6), c('a3', 'As it rises', 0), '20'), (c('a3', 'At 2,000 feet', -0.9), '@end', '2,000')],
-                    cam=[ck(0, zoom=0.75, fy=0.35), ck('@end', zoom=0.85, fy=0.45)]),
+                    cam=[ck(0, zoom=0.45, fy=-0.08), ck('@end', zoom=0.5, fy=-0.07)]),
            [a3], sfx=WIND)
 
     a4 = v.line('a4', 'What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder, it sinks back. That is stable air, and the cloud spreads out in a flat layer.', 'awh-13-2', 'awh-13-1')
     v.shot('TEACH', 'Stable or unstable', '3D side view: the same lift on an unstable day, then on a stable day with an inversion',
            'wx', wx(study=('fronts', 1), dh=300, acts=[ctl(c('a4', 'If the parcel turns colder', -0.3), 'air', 's')],
                     chip=[(c('a4', 'keeps rising on its own', -0.4), c('a4', 'If the parcel turns colder', -0.3), 'Unstable: it keeps rising'), (c('a4', 'If the parcel turns colder', -0.3), '@end', 'Stable: it sinks back')],
-                    cam=[ck(0, zoom=0.8, fy=0.35), ck('@end', zoom=0.8, fy=0.35)]),
+                    cam=[ck(0, zoom=0.7, fy=-0.05), ck('@end', zoom=0.7, fy=-0.05)]),
            [a4], sfx=WIND)
 
     a5 = v.line('a5', 'Something has to do the lifting, and a front is one way. Here a cold front pushes in under warm air and throws it up steeply: a narrow band of showers, sometimes thunderstorms, then a wind shift, and cooler, drier air.', 'awh-11-6')
@@ -48,7 +48,7 @@ def v1():
 
     a6 = v.line('a6', 'Give moist, unstable air a strong lift, and you get the most dangerous cloud of all. A thunderstorm always brings lightning, and usually strong gusts and heavy rain, sometimes hail. The handbook says to treat any of it as hazardous.', 'awh-22-1', 'awh-22-2')
     v.shot('TEACH', 'The thunderstorm', '3D side view of a mature thunderstorm: updraft, downdraft with the rain, the gust front and the anvil',
-           'wx', wx(study=('storms', 0), dock=False, acts=[ctl(0.2, 'st', MAT)], cam=[ck(0, zoom=0.7, fy=0.5), ck('@end', zoom=0.95, fy=0.5)]),
+           'wx', wx(study=('storms', 0), dock=False, acts=[ctl(0.2, 'st', MAT)], cam=[ck(0, zoom=0.92, fy=0.0), ck('@end', zoom=1.12, fy=0.28)]),
            [a6], sfx=RAIN)
 
     a7 = v.line('a7', 'That is why the private pilot test asks you to know stability, air masses and fronts, clouds, thunderstorms and microbursts.', 'acs-wx')
@@ -73,7 +73,7 @@ def v2():
     c = v.cue
     b1 = v.line('b1', 'A parcel is a bubble of air you imagine lifting, to see what the air will do. The spread is the gap between its temperature and its dewpoint. Where that gap reaches zero, the air is saturated and cloud forms. That height is called the lifted condensation level: the cloud base.', 'awh-12-3', 'awh-13-2')
     v.shot('TEACH', 'Parcel and cloud base', '3D side view and sounding: the parcel climbs to its cloud base',
-           'wx', wx(study=('fronts', 0), dh=300, acts=[slide(c('b1', 'The spread is', -0.3), 'h', 2000, 8.0)], cam=[ck(0, zoom=0.75, fy=0.35), ck('@end', zoom=0.7, fy=0.3)]),
+           'wx', wx(study=('fronts', 0), dh=300, acts=[slide(c('b1', 'The spread is', -0.3), 'h', 2000, 8.0)], cam=[ck(0, zoom=0.5, fy=-0.07), ck('@end', zoom=0.45, fy=-0.08)]),
            [b1], sfx=WIND)
 
     b2 = v.line('b2', 'Stable air resists being lifted. Pushed up, it sinks back, and its cloud forms in flat layers. Unstable air keeps rising once it starts, and its cloud heaps up into towers and showers.', 'awh-13-2', 'awh-13-1')
@@ -81,7 +81,7 @@ def v2():
     v.shot('TEACH', 'Stable and unstable', '3D side view: the stable day with its inversion, then the unstable day',
            'wx', wx(study=('fronts', 1), dh=300, acts=[ctl(0.2, 'air', 's'), ctl(c('b2', 'Unstable air', -0.3), 'air', 'u'), ctl(c('b3', 'An inversion', -0.3), 'air', 's')],
                     chip=[(0.3, c('b2', 'Unstable air', -0.3), 'Stable'), (c('b2', 'Unstable air', -0.3), c('b3', 'An inversion', -0.3), 'Unstable'), (c('b3', 'An inversion', -0.3), '@end', 'Inversion: very stable')],
-                    cam=[ck(0, zoom=0.8, fy=0.35), ck('@end', zoom=0.8, fy=0.35)]),
+                    cam=[ck(0, zoom=0.7, fy=-0.05), ck('@end', zoom=0.7, fy=-0.05)]),
            [b2, b3], sfx=WIND)
 
     b4 = v.line('b4', 'A front is the boundary between two air masses. At a cold front, cold air pushes in and lifts the warm air steeply, so the weather comes in a narrow band.', 'awh-11-5', 'awh-11-6')
@@ -103,7 +103,7 @@ def v2():
     b8 = v.line('b8', 'A gust front is the cold air from a storm\'s downdraft, spreading out along the ground well ahead of the storm. The anvil is the flat top, spread out downwind by the winds aloft.', 'awh-22-3')
     v.shot('TEACH', 'Gust front and anvil', '3D side view of the mature storm: the outflow along the ground, then the anvil',
            'wx', wx(study=('storms', 0), dock=False, acts=[ctl(0.2, 'st', MAT)],
-                    cam=[ck(0, zoom=0.6, fx=0.6, fy=0.25), ck(c('b8', 'The anvil', -0.6), zoom=0.6, fx=0.6, fy=0.25), ck(c('b8', 'The anvil', 1.2), zoom=0.65, fx=0.5, fy=0.75), ck('@end', zoom=0.7, fx=0.5, fy=0.72)]),
+                    cam=[ck(0, zoom=0.6, fx=0.6, fy=-0.05), ck(c('b8', 'The anvil', -0.6), zoom=0.6, fx=0.6, fy=-0.05), ck(c('b8', 'The anvil', 1.2), zoom=0.65, fx=0.5, fy=0.75), ck('@end', zoom=0.7, fx=0.5, fy=0.72)]),
            [b8], sfx=RAIN)
 
     b9 = v.line('b9', 'And a microburst is a small, violent downdraft that spreads out in all directions when it hits the ground. It is usually less than 2 and a half miles across, and over in 5 to 15 minutes.', 'awh-22-8')
@@ -122,12 +122,12 @@ def v3():
            'wx', wx(study=('fronts', 0), dh=300, acts=[slide(c('d1', 'As it rises', -0.2), 'h', 2000, 12.0)],
                     num=[(c('d1', 'A parcel leaves the ground at 20 degrees', -0.6), c('d1', 'As it rises', 0), '20'), (c('d1', 'The cloud base is about 2,000 feet', -0.9), '@end', '2,000')],
                     chip=[(c('d1', 'The cloud base is about', -0.3), '@end', 'Spread ÷ 2.5 = base in thousands of feet')],
-                    cam=[ck(0, zoom=0.7, fy=0.3), ck('@end', zoom=0.75, fy=0.35)]),
+                    cam=[ck(0, zoom=0.45, fy=-0.08), ck('@end', zoom=0.5, fy=-0.07)]),
            [d1], sfx=WIND)
 
     d2 = v.line('d2', 'It is an estimate of height above the ground, not above sea level. And it works for cloud made by air rising from the surface, like the cumulus on a warm afternoon.', 'awh-12-3')
     v.shot('TEACH', 'Above the ground', '3D side view: the cumulus above its base on a day of rising air',
-           'wx', wx(study=('fronts', 2), dock=False, cam=[ck(0, zoom=0.8, fy=0.4), ck('@end', zoom=0.7, fy=0.45)]),
+           'wx', wx(study=('fronts', 2), dock=False, cam=[ck(0, zoom=0.6, fy=-0.06), ck('@end', zoom=0.55, fy=-0.06)]),
            [d2], sfx=WIND)
 
     d3 = v.line('d3', 'A thunderstorm needs three things: enough water vapor, unstable air, and something to lift it, like a front, rising ground or a sea breeze.', 'awh-22-2')
@@ -137,7 +137,7 @@ def v3():
     v.shot('TEACH', 'Three stages', '3D side view of one cell through its three stages',
            'wx', wx(study=('storms', 0), dock=False, acts=[ctl(0.2, 'st', TC), ctl(c('d5', 'Then the mature stage', -0.3), 'st', MAT), ctl(c('d6', 'Last, the dissipating stage', -0.3), 'st', DIS)],
                     chip=[(c('d4', 'First, towering cumulus', -0.3), c('d5', 'Then the mature stage', -0.3), 'Towering cumulus'), (c('d5', 'Then the mature stage', -0.3), c('d6', 'Last', -0.3), 'Mature'), (c('d6', 'Last, the dissipating stage', -0.3), '@end', 'Dissipating')],
-                    cam=[ck(0, zoom=0.8, fy=0.45), ck('@end', zoom=0.9, fy=0.5)]),
+                    cam=[ck(0, zoom=1.05, fy=0.3), ck('@end', zoom=1.12, fy=0.28)]),
            [d3, d4, d5, d6], sfx=RAIN)
 
     d7 = v.line('d7', 'Fronts are one of the lifts. A cold front\'s steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently, so stable air spreads into wide layers of cloud and steady rain.', 'awh-11-6', 'awh-11-5')
@@ -212,7 +212,7 @@ def v5():
     f3 = v.line('f3', 'Mistake three: thinking the clear air beside a storm is safe. Hail can fall miles from the cloud, and turbulence can reach 20 miles from the echo. Stay at least 20 miles from a severe or intense storm. Never fly under it or its anvil, and never take off or land with one approaching.', 'awh-22-21')
     v.shot('TEACH', 'Clear air is not safe', '3D side view of the mature storm: the anvil and the gust front reach far from the rain',
            'wx', wx(study=('storms', 0), dock=False, acts=[ctl(0.2, 'st', MAT)], chip=[(0.3, '@end', 'Mistake: close in clear air')],
-                    cam=[ck(0, zoom=0.95, fy=0.5), ck('@end', zoom=0.75, fx=0.45, fy=0.55)]),
+                    cam=[ck(0, zoom=1.15, fy=0.27), ck('@end', zoom=1.05, fx=0.45, fy=0.3)]),
            [f3], sfx=RAIN)
 
     f4 = v.line('f4', 'Mistake four: trusting a sudden gain in airspeed near a storm. In a microburst the headwind comes first, then the downdraft, then a tailwind that takes away airspeed and climb, close to the ground.', 'awh-22-10')
@@ -222,7 +222,7 @@ def v5():
 
     f5 = v.line('f5', 'Mistake five: reading the cloud base estimate as a height above sea level. It is above the ground, so add the field elevation for your altimeter.', 'awh-12-3')
     v.shot('TEACH', 'Above the ground', '3D side view: the cumulus base above the field',
-           'wx', wx(study=('fronts', 2), dock=False, chip=[(0.3, '@end', 'Mistake: base above sea level')], cam=[ck(0, zoom=0.7, fy=0.3), ck('@end', zoom=0.75, fy=0.35)]),
+           'wx', wx(study=('fronts', 2), dock=False, chip=[(0.3, '@end', 'Mistake: base above sea level')], cam=[ck(0, zoom=0.55, fy=-0.06), ck('@end', zoom=0.6, fy=-0.06)]),
            [f5], sfx=WIND)
 
     f6 = v.line('f6', 'So: air that rises cools, and cloud forms where the spread reaches zero. Stable air makes layers, unstable air builds towers. Cold fronts are fast and narrow, warm fronts slow and wide. And give a severe or intense storm at least 20 miles.', 'awh-12-3', 'awh-13-2', 'awh-11-5', 'awh-11-6', 'awh-22-21')

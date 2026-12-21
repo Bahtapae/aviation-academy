@@ -21,7 +21,7 @@ const SETS = {
       const others = [0, ...L.map((l) => l.base * FT)], zt = [0.5, 0.3, 0.72].map((k) => z * k).sort((a, b) => Math.min(...others.map((x) => Math.abs(x - b))) - Math.min(...others.map((x) => Math.abs(x - a))))[0];
       out.push({ path: [[0, n, 0], [0, n, z]], cls: 'rule', v: view }, { at: [0, n, zt], text: `ceiling ${fmtInt(L[o.ceil].base)} ft above the airport`, cls: 'tag mid', v: view }); }
     return out; },
-  ground: (st, api, o) => { const bx = api.box(o.view || 'side') || { u0: -500, u1: 4700 }; return [{ at: [0, bx.u0 + (bx.u1 - bx.u0) * 0.62, 0], text: 'Aviationary Field · 1,450 ft MSL', cls: 'gr', v: o.view || 'side', pin: true }]; },
+  ground: (st, api, o) => { const bx = api.box(o.view || 'side') || { u0: -500, u1: 4700 }; return [{ at: [0, bx.u0 + (bx.u1 - bx.u0) * (innerWidth < 600 ? 0.38 : 0.62), 0], text: 'Aviationary Field · 1,450 ft MSL', cls: 'gr', v: o.view || 'side', pin: true }]; },
   hill: (st, api, o) => { const h = api.meta.hill; return [{ at: [h.e, h.n, h.top_true + 25], text: 'Departure Hill · top 1,440 ft above the field', cls: 'tag', v: o.view || 'hill', pin: true }]; },
   hillSeat: (st, api) => { const h = api.meta.hill; return [{ at: [h.e, h.n, h.top_true + 20], text: 'Departure Hill', cls: 'lm seen', v: 'seat' }]; },
   wind: (st) => { const w = st.wx.wind; if (!w) return []; return [{ at: [-34, 268, 9], text: w.calm ? 'wind sock: calm' : `wind sock: from ${String(w.dir).padStart(3, '0')}° at ${w.kt} kt${w.gust ? ', gusts ' + w.gust : ''}`, cls: 'tag', v: 'seat', pin: true }]; },

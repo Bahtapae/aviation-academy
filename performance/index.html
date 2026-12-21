@@ -44,7 +44,7 @@ input[type=number],input[type=text],select{font:inherit;font-size:14px;padding:6
 #panel h2{margin:2px 0 6px;font-size:19px;line-height:1.2}
 #panel h3{margin:12px 0 4px;font-size:13px;color:var(--muted)}
 #panel p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
-#panel ul,#panel ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
+:where(#panel) ul,:where(#panel) ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
 .meter{height:4px;border-radius:2px;background:rgba(30,35,38,.1);margin:6px 0 8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--blue)}
 .steps{display:flex;gap:3px;margin:6px 0 6px;padding:0;list-style:none;flex-wrap:wrap}
@@ -89,7 +89,7 @@ input[type=number],input[type=text],select{font:inherit;font-size:14px;padding:6
 .choices button.wrong{background:rgba(179,38,30,.1);border-color:var(--no)}
 .choices button.wrong b{background:var(--no);color:#fff}
 .choices button:disabled{cursor:default;opacity:1}
-.choices button em{margin-left:auto;padding-left:8px;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ok)}
+.choices button em{flex:none;margin-left:auto;padding-left:8px;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ok)}
 .choices button.wrong em{color:var(--no)}
 .know{margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(30,122,70,.08);border-left:3px solid var(--ok);font-size:13.5px}
 .know b{color:var(--ok)}

@@ -144,7 +144,7 @@ export async function createScene({ stage, over }) {
     for (const m of layerGroup.children) { cloudMats.delete(m.material); m.material.dispose(); } layerGroup.clear(); if (!deckGeo || !layers) return;
     const nAbove = (i) => layers.slice(i + 1).some((l) => l.cover === 'BKN' || l.cover === 'OVC');
     layers.forEach((l, i) => { const g = deckGeo[l.cover]; if (!g) return; const tint = (l.cover === 'OVC' ? 0.62 : l.cover === 'BKN' ? 0.74 : 0.95) * (nAbove(i) ? 0.82 : 1) * (l.cb ? 0.7 : 1);
-      const m = new THREE.Mesh(g, cloudMat(tint)); cloudMats.add(m.material); if (hi === i) m.material.userData.tint.value.setRGB(1.0, 0.45, 0.8);
+      const m = new THREE.Mesh(g, cloudMat(tint)); cloudMats.add(m.material); if (hi === i) m.material.userData.tint.value.setRGB(1.0, 0.56, 0.34);
       m.position.y = l.base * FT; m.scale.y = l.thick || (l.cb ? 2.4 : 0.55); m.rotation.y = i % 2 ? Math.PI : 0; m.userData.layer = i; layerGroup.add(m); });
   }
 

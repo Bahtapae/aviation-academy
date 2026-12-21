@@ -129,7 +129,7 @@ window.AACourse = (() => {
     return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
       const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = finished(s), on = p && p.started && !fin;
       const pct = p ? Math.round(Math.min(1, p.frac) * 100) : 0, big = i < 2;
-      const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? '<span class="os">Complete</span>' : on ? `<span class="os">${esc(statusOf(s))}<i class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></i></span>` : ''}</span>
+      const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? `<span class="os">${esc(statusOf(s))}</span>` : on ? `<span class="os">${esc(statusOf(s))}<i class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></i></span>` : ''}</span>
           <span class="sc-pic">${picHTML(s.id, big ? '(min-width: 1000px) 48vw, 94vw' : '(min-width: 1000px) 32vw, (min-width: 640px) 47vw, 94vw', `alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}"`)}</span>`;
       return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="#/course/${s.n}" ${skyOf(s.id)}>${inner}</a>` : `<div aria-disabled="true" ${skyOf(s.id)}>${inner}</div>`}</li>`;
     }).join('')}</ol>`;

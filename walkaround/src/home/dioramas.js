@@ -177,7 +177,7 @@ const BUILD = {
     const rw = runway(22, 1.5); rw.position.y = 0.035; scene.add(drape(rw, w));
     const c = await cessna(0.44, { landing_light: 1, taxi_light: 1, master: 1, beacon: 1, nav_lights: 1 }); c.rotation.y = Math.PI / 2; c.position.set(0, 0.05, 1.0); scene.add(c);
     scene.add(windsock(1.75, 0.03, -0.4, 1.25, 0.5));
-    puffs([[4.9, 3.5, -7.5, 1.5, 4, -0.3]]);
+    puffs([[2.2, 2.15, -7.5, 1.2, 4, -0.3]]);
     key.position.set(-16, 11, 9);
     look([3.1, 3.1, 9.6], [-0.15, 0.95, 0], 30);
   },

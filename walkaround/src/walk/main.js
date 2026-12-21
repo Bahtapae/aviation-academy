@@ -520,7 +520,7 @@ function contactShadows() {
   m.rotation.x = -Math.PI / 2; m.position.set(-3, 0.003, 0); m.renderOrder = 1; scene.add(m);
 }
 
-// ---------- "Where it is" (Airplane Basics): the airplane seen from straight above, nose up, the part in magenta ----------
+// ---------- "Where it is" (Airplane Basics): the airplane seen from straight above, nose up, the part in orange ----------
 // Drawn from the model itself with an orthographic camera: the airplane once (shaded grey), then each part on its own,
 // drawn through anything above it so a drain under the wing still shows. A part too small to see at this scale gets a
 // ring. A blue dot with a wedge shows where the student stands and which way they look, and follows the camera.
@@ -552,7 +552,7 @@ function locBaseImage() {
 function locPartImage(nodes, at = null) {
   const key = nodes.join() + (at ? '@' + at.join() : '');
   if (locCache.has(key)) return locCache.get(key);
-  const tmp = new THREE.Scene(), mat = new THREE.MeshBasicMaterial({ color: 0xA8236E, depthTest: false, depthWrite: false, side: THREE.DoubleSide }), shapes = np.partShapes(nodes);
+  const tmp = new THREE.Scene(), mat = new THREE.MeshBasicMaterial({ color: 0xFF5E1A, depthTest: false, depthWrite: false, side: THREE.DoubleSide }), shapes = np.partShapes(nodes);
   np.group.updateMatrixWorld(true);   // after partShapes: its new meshes need their world matrices too
   for (const sh of shapes) sh.traverse((m) => { if (!m.isMesh || m.userData.proxy || !m.layers.isEnabled(0)) return; const k = new THREE.Mesh(m.geometry, mat); k.matrixAutoUpdate = false; k.matrix.copy(m.matrixWorld); k.matrixWorldNeedsUpdate = true; tmp.add(k); });
   let cv; try { cv = locRender(tmp); } finally { np.dropShapes(shapes); mat.dispose(); }
@@ -572,7 +572,7 @@ function locDraw() {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.imageSmoothingQuality = 'high';
   g.drawImage(locBaseImage(), 0, 0, canvas.width, canvas.height); g.drawImage(part.cv, 0, 0, canvas.width, canvas.height);
   g.setTransform(r, 0, 0, r, 0, 0);
-  for (const q of part.rings) if (q.small) { g.lineWidth = 3.4; g.strokeStyle = '#fff'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = '#A8236E'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.fillStyle = '#A8236E'; g.beginPath(); g.arc(q.x, q.y, 1.6, 0, 7); g.fill(); }
+  for (const q of part.rings) if (q.small) { g.lineWidth = 3.4; g.strokeStyle = '#fff'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = '#FF5E1A'; g.beginPath(); g.arc(q.x, q.y, 5.5, 0, 7); g.stroke(); g.fillStyle = '#FF5E1A'; g.beginPath(); g.arc(q.x, q.y, 1.6, 0, 7); g.fill(); }
   // you: where the camera is, and which way it looks (along the ground)
   const d = camera.getWorldDirection(V(0, 0, 0)); let [x, y] = locPx(camera.position.x, camera.position.z); x = clamp(x, 5, LOC.w - 5); y = clamp(y, 5, LOC.h - 5);
   const fl = Math.hypot(d.x, d.z);

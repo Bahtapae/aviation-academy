@@ -1,6 +1,6 @@
 ---
 id: DESIGN
-title: Learning design — what the research says and what we do about it
+title: Learning design, what the research says and what we do about it
 checked: 2026-12-01
 ---
 
@@ -12,7 +12,7 @@ Back to [[00 Curriculum Map]].
 
 ## The one distinction that matters
 
-**Feeling like you're learning ≠ learning.** Performance during study (fluent re-reading, getting questions right right after reading) is a poor predictor of long-term retention. Conditions that make study feel harder — spacing, testing yourself, mixing topics — often produce better long-term learning (Soderstrom & Bjork, 2015). In a physics course, students in active-learning sessions scored higher on tests but *felt* they had learned less than students in polished lectures (Deslauriers et al., 2019).
+**Feeling like you're learning ≠ learning.** Performance during study (fluent re-reading, getting questions right right after reading) is a poor predictor of long-term retention. Conditions that make study feel harder (spacing, testing yourself, mixing topics) often produce better long-term learning (Soderstrom & Bjork, 2015). In a physics course, students in active-learning sessions scored higher on tests but *felt* they had learned less than students in polished lectures (Deslauriers et al., 2019).
 
 So this site measures progress by **delayed, independent retrieval**, never by time spent or pages read.
 
@@ -35,7 +35,7 @@ So this site measures progress by **delayed, independent retrieval**, never by t
 | Testing produces learning that transfers to new questions, d = 0.40. Transfer is more likely with elaborated feedback and when initial performance is good. | Moderate–strong | Pan & Rickard, 2018 |
 | Studying worked examples beats solving problems from scratch for novices, g = 0.48 (55 studies, math). | Moderate–strong | Barbieri et al., 2023 |
 | Worked examples help novices but can hurt more advanced learners ("expertise reversal"), so guidance should fade as skill grows. | Moderate | Kalyuga, 2007; Renkl & Atkinson, 2003 |
-| Mixing topics (interleaving) helps, g = 0.42 — most when categories look alike and must be told apart (g = 0.67 for paintings). It **hurt** for word-type memorization (g = −0.39). | Moderate | Brunmair & Richter, 2019 |
+| Mixing topics (interleaving) helps, g = 0.42, most when categories look alike and must be told apart (g = 0.67 for paintings). It **hurt** for word-type memorization (g = −0.39). | Moderate | Brunmair & Richter, 2019 |
 | Feedback helps, d = 0.48, and it helps more the more information it carries (high-information feedback d = 0.99; simple rewards/punishments d = 0.24). | Strong | Wisniewski, Zierer & Hattie, 2020 |
 | After multiple-choice practice, feedback reduces the chance of later "remembering" a wrong option as true. | Moderate | Butler & Roediger, 2008 |
 
@@ -50,8 +50,8 @@ So this site measures progress by **delayed, independent retrieval**, never by t
 
 | Finding | Strength | What it supports |
 |---|---|---|
-| Short quizzes inserted into a 21-minute online lecture halved self-reported mind wandering (19% vs. 39–41%), increased note-taking, and raised final test scores (90% vs. 68–76%). | Moderate (2 experiments, n = 80) | **Both** engagement and learning — Szpunar, Khan & Schacter, 2013 |
-| The "10–15 minute attention span" claim is not supported by primary data; attention varies more between teachers than by clock time. | Review of the literature | **Against** a universal attention span — Bradbury, 2016; see also Wilson & Korn, 2007 |
+| Short quizzes inserted into a 21-minute online lecture halved self-reported mind wandering (19% vs. 39–41%), increased note-taking, and raised final test scores (90% vs. 68–76%). | Moderate (2 experiments, n = 80) | **Both** engagement and learning: Szpunar, Khan & Schacter, 2013 |
+| The "10–15 minute attention span" claim is not supported by primary data; attention varies more between teachers than by clock time. | Review of the literature | **Against** a universal attention span: Bradbury, 2016; see also Wilson & Korn, 2007 |
 | Asking a question *before* teaching ("prequestions") can improve learning of that material. | Moderate, depends on conditions | Pan & Carpenter, 2023 |
 | Gamification has a small positive effect on test performance (g = 0.49, stable), but effects on motivation (g = 0.36) and behavior (g = 0.25) were **not** robust in high-rigor studies. | Moderate, mixed | Sailer & Homner, 2020 |
 

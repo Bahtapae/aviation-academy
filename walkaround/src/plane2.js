@@ -38,6 +38,14 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
   draco.dispose();
   const root = gltf.scene, byName = (n) => root.getObjectByName(n);
   root.updateMatrixWorld(true);
+  // the export left the hub of each control wheel at the wrong place (moved by the wheel's own position, so it floated
+  // under the nose): put those points back on the wheel
+  for (const n of ['Control_Wheel_L', 'Control_Wheel_R']) {
+    const o = byName(n), p = o?.isMesh && o.geometry.attributes.position; if (!p) continue;
+    const at = o.getWorldPosition(new THREE.Vector3()), v = new THREE.Vector3(); let moved = 0;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (v.length() > 0.6) { v.add(at); p.setXYZ(i, v.x, v.y, v.z); moved++; } }
+    if (moved) { p.needsUpdate = true; o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); }
+  }
 
   // ---- properties and drivers ----
   const P = {}, T = {}, meta = {};
@@ -72,6 +80,7 @@ export async function loadPlane2({ base = 'models/', keep = [] } = {}) {
       if (m.userData.fixed) return m; m.userData.fixed = true;
       if (/Glass|^Light_/.test(m.name)) { m.transparent = true; m.depthWrite = false; o.castShadow = false; if (m.name === 'Glass') { m.side = THREE.DoubleSide; m.envMapIntensity = 1.4; } }
       else if (m.name === 'Skin_Decals') { m.transparent = true; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; if (m.map) m.map.anisotropy = 8; o.castShadow = false; }
+      else if (m.name === 'Livery_Magenta') m.color.set('#ff5a14'); // the pinstripe: the site's orange
       else if (/^TX_/.test(m.name) && !/^TX_scr/.test(m.name)) { m.transparent = false; m.alphaTest = 0.5; }
       return m;
     };

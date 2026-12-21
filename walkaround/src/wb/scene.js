@@ -84,6 +84,8 @@ export function createScene({ onPick, onReady, onError, bounds, antialias = true
       p.add(n); n.position.set(0, 0, 0); n.quaternion.identity(); n.scale.set(1, 1, 1);
     }
     for (const l of man.loads) { const n = nodes[l.node]; if (n) { loads[l.id] = n; n.userData.load = l; } }
+    // the duffel's fabric was exported in the old pink; it is blue now
+    for (const n of Object.values(loads)) n.traverse((o) => { for (const m of o.isMesh ? [].concat(o.material) : []) if (m.name === 'WB_Bag_Hero') m.color.set('#1d6fd0'); });
     // materials: zones are tints that glow when their station is chosen; the people and bags cast shadows
     L.traverse((o) => {
       if (!o.isMesh) return; o.castShadow = !/^WB_(Zone|Boundary|Cut)/.test(nameOf(o)); o.receiveShadow = true;
@@ -125,9 +127,9 @@ export function createScene({ onPick, onReady, onError, bounds, antialias = true
     g.add(line); g.visible = false; C.add(g); ruler = g;
   }
   function addDatumPlane() {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ color: '#A8236E', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ color: '#FF5E1A', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
     m.rotation.y = Math.PI / 2; m.rotation.y = 0; m.position.set(0, 1.05, st2z(0)); m.renderOrder = 8; m.visible = false; C.add(m); datum = m;
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: '#A8236E' })); m.add(e);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: '#FF5E1A' })); m.add(e);
   }
 
   // ---------------------------------------------------------------- the scenario on the model

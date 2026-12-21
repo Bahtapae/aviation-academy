@@ -15,7 +15,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const L = REGION.land;
 const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BLUE = STYLE.B.chart, MAG = STYLE.C.chart, INK = '#1d2328', PAPER = '#fbf8ef', ROUTE = '#C93A86';
-const FONT = '"B612",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+const FONT = '"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 
 // ---------------------------------------------------------------- how each kind is drawn (widths in px at --u = 1px)
 // line: band | solid | dashed | vignette | hatch | none. dash: [on, off] px. hatch: band (px, half shows inside) and ticks.
@@ -148,7 +148,7 @@ function css(pre) {
 .${pre}-ui .as-hint.on{opacity:1}
 .${pre}-ui .as-key{position:absolute;left:8px;top:8px;bottom:8px;width:min(340px,calc(100% - 16px));overflow:auto;background:rgba(251,248,239,.985);border:1px solid rgba(29,35,40,.25);border-radius:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);pointer-events:auto;color:#1d2328;font:400 11.5px/1.4 ${FONT};padding:0 0 10px;overscroll-behavior:contain;text-align:left}
 .${pre}-ui .as-key[hidden]{display:none}
-.${pre}-ui .as-key h2{position:sticky;top:0;z-index:1;margin:0;padding:11px 44px 9px 12px;font:700 11.5px ${FONT};letter-spacing:.09em;background:#f6f2e6;border-bottom:1px solid rgba(29,35,40,.14)}
+.${pre}-ui .as-key h2{position:sticky;top:0;z-index:1;margin:0;color:#1d2328!important;padding:11px 44px 9px 12px;font:700 11.5px ${FONT};letter-spacing:.09em;background:#f6f2e6;border-bottom:1px solid rgba(29,35,40,.14)}
 .${pre}-ui .as-key h2 small{display:block;margin-top:2px;font-weight:400;letter-spacing:0;color:#5c6a74;font-size:10.5px}
 .${pre}-ui .as-key .x{position:absolute;right:7px;top:7px;width:28px;height:28px;padding:0;font-size:16px}
 .${pre}-ui .as-key h3{margin:12px 12px 2px;font:700 9.5px ${FONT};letter-spacing:.12em;color:#5c6a74;text-transform:uppercase}
@@ -563,7 +563,7 @@ export function createChart(host, opts = {}) {
   const over = document.createElement('div'); over.className = `as-chart-over ${pre}-ui`;
   over.style.cssText = `position:absolute;inset:0;pointer-events:none;font:700 10px/1.2 ${FONT};color:#1d2328`;
   over.innerHTML = `<div class="as-scale" style="position:absolute;left:10px;bottom:9px;padding:4px 7px 5px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px"><div class="as-sbar" style="height:5px;border:1.4px solid #1d2328;border-top:0;width:60px"></div><div class="as-stxt" style="margin-top:2px">10 NM</div></div>
-<div class="as-north" style="position:absolute;right:10px;top:9px;width:26px;height:34px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px;display:grid;place-items:center"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1L12.5 15H1.5Z" fill="#1d2328"/><text x="7" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2328" font-family="B612,system-ui,sans-serif">N</text></svg></div>
+<div class="as-north" style="position:absolute;right:10px;top:9px;width:26px;height:34px;background:rgba(251,248,239,.9);border:1px solid rgba(29,35,40,.25);border-radius:5px;display:grid;place-items:center"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1L12.5 15H1.5Z" fill="#1d2328"/><text x="7" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2328" font-family="Archivo,system-ui,sans-serif">N</text></svg></div>
 <div class="as-fict" style="position:absolute;right:10px;bottom:9px;padding:3px 7px;background:rgba(251,248,239,.9);border:1px solid rgba(179,37,122,.45);border-radius:5px;color:#8c1d5f;letter-spacing:.5px;font-size:9.5px;text-align:right"><span class="f1">FICTIONAL · NOT FOR NAVIGATION</span>${opts.grid === 'nm' ? '' : '<span class="f2" style="display:block;font-weight:400;letter-spacing:.2px;font-size:.92em">Fictional coordinates</span>'}</div>
 <button type="button" class="as-keybtn" aria-expanded="false" aria-label="Chart key: what the symbols mean"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 2h3M1 6h3M1 10h3" stroke="#2468B0" stroke-width="2"/><path d="M6.5 2h8.5M6.5 6h8.5M6.5 10h8.5" stroke="#1d2328" stroke-width="1.3"/></svg>KEY</button>
 ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (scroll, pinch or double-click)"><svg width="12" height="12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg width="12" height="12" aria-hidden="true"><path d="M1 6h10" stroke="#1d2328" stroke-width="1.8"/></svg></button><button type="button" data-z="home" aria-label="Back to the lesson's view" title="Back to the lesson's view" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.6A4.6 4.6 0 1 0 4 3.6" fill="none" stroke="#1d2328" stroke-width="1.6"/><path d="M1.6 1.4L4.4 3.8L1.4 5.6Z" fill="#1d2328"/></svg></button></div><div class="as-hint" aria-hidden="true">Use two fingers to move or zoom the chart</div>` : ''}

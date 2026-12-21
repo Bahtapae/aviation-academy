@@ -58,7 +58,7 @@ function runwayTexture(len, wid, hdg, turf) {
     const end = (flip, n) => {
       g.save(); if (flip) { g.translate(W, H); g.rotate(Math.PI); }
       const bw = (W - 14) / 17; for (let i = 0; i < 8; i++) g.fillRect(7 + i * bw * 2 + (i >= 4 ? bw : 0), H - 2 - thr, bw, thr);
-      g.font = `700 ${Math.round(num)}px "B612 Mono", ui-monospace, monospace`; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      g.font = `700 ${Math.round(num)}px "IBM Plex Mono", ui-monospace, monospace`; g.textAlign = 'center'; g.textBaseline = 'bottom';
       g.save(); g.translate(W / 2, H - 6 - thr); g.scale(Math.min(1, (W - 14) / g.measureText(String(n)).width), 1); g.fillText(String(n), 0, 0); g.restore();
       if (H > 3 * aim) { g.fillRect(W * 0.24, H - aim - 0.025 * k, W * 0.12, 0.025 * k); g.fillRect(W * 0.64, H - aim - 0.025 * k, W * 0.12, 0.025 * k); }
       g.restore();

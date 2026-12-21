@@ -179,7 +179,7 @@ export function makeLesson(c, act, i, opt = {}) {
         if (ok || L.own) {
           const pl = places.find((p) => p.id === want.id); dg.setGuess(null); dg.setPlaces(null); dg.showYou(true); c.onPlace(null);
           if (ok && tries === 1) tally.ok++;
-          c.fb(ok ? yes(o.right || '') : no(`${why(pid, hdg)} <b>You are ${esc(pl.name.replace(/^./, (ch) => ch.toLowerCase()))}, facing ${compass(want.hdg)}.</b> The magenta arrow on the diagram shows it.`), ok ? 'ok' : 'no');
+          c.fb(ok ? yes(o.right || '') : no(`${why(pid, hdg)} <b>You are ${esc(pl.name.replace(/^./, (ch) => ch.toLowerCase()))}, facing ${compass(want.hdg)}.</b> The orange arrow on the diagram shows it.`), ok ? 'ok' : 'no');
           if (o.then) await o.then(ok);
           await L.next(); if (o.zoom) dg.zoom(null); return { ok: ok && tries === 1 };
         }

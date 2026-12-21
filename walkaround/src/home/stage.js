@@ -1,186 +1,183 @@
-// The homepage's hangar stage: the Aviationary Cessna 172S (models/c172s.glb, the same model as Explore the Cessna and
-// Sections 2 to 7) on a turntable in a dark studio. A soft key light, a cool rim light, reflections from a studio
-// environment, and real shadows. A "shot" poses the airplane for one section of the course (the cowling raised for
-// Section 4, the baggage door open for Section 5 ...) and moves the camera and the light to it.
-// Used live by the homepage (main.js) and, unchanged, by the capture page that writes its still picture.
+// The homepage's opening scene: the Cessna 172S (models/c172s.glb, the same model as Explore the Cessna and Sections 2
+// to 7) in flight over a small round world of farmland that turns under it. The canvas is see-through: the sky is the
+// page's own background, so the page can set its headline in the sky behind the airplane.
+// A "shot" moves the camera and poses the airplane (the controls moving, flaps down, the cowling off, night lights).
+// Used live by the homepage (main.js) and, unchanged, by the capture page that writes its still pictures.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { loadPlane2 } from '../plane2.js';
+import { TREES, HOUSES } from './planet-data.js';
 
-const D2R = Math.PI / 180;
-const srgb = (hex) => { const c = new THREE.Color(hex); const o = {}; c.getRGB(o, THREE.SRGBColorSpace); return new THREE.Vector3(o.r, o.g, o.b); };
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+const R = 12;          // the little world's radius, in the airplane's metres
+const GAP = 3.35;       // from the middle of the airplane down to the ground
+const GROUND_RATE = 5; // degrees per second the world turns under the airplane
 
-// The light of the room for each kind of shot. Colors of the backdrop are display colors (as in CSS).
+// The light of the day and of the night. sun: where it comes from, as seen from the opening view
 export const MOODS = {
-  studio: { key: '#fff3e6', keyI: 1, rim: '#9cc4ff', rimI: 1, fill: '#e9eef5', fillI: 1, env: 0.6, top: '#08131c', hor: '#152838', glow: '#2a4a63', glowI: 1, ring: 1, exp: 1 },
-  night:  { key: '#c9d8ff', keyI: 0.32, rim: '#6f9cff', rimI: 0.9, fill: '#8aa4d6', fillI: 0.35, env: 0.22, top: '#03080d', hor: '#0a1520', glow: '#132a40', glowI: 0.8, ring: 1.4, exp: 1 },
-  storm:  { key: '#d4e0ea', keyI: 0.55, rim: '#a8c0d8', rimI: 0.7, fill: '#b6c6d4', fillI: 0.8, env: 0.45, top: '#0c151d', hor: '#2a3a47', glow: '#46596a', glowI: 0.9, ring: 0.6, exp: 1 },
-  dusk:   { key: '#ffd2a3', keyI: 1.0, rim: '#ff8fbf', rimI: 0.9, fill: '#8fa6d6', fillI: 0.55, env: 0.45, top: '#0a111d', hor: '#2c2433', glow: '#5a3440', glowI: 1, ring: 1, exp: 1 },
+  day:   { sun: '#fff1d8', sunI: 2.7, sky: '#bfe0ff', gnd: '#93a95c', hemiI: 0.55, env: 0.55, rim: '#ffffff', rimI: 0.35, haze: '#d6eefb', hazeI: 0.55, windows: 0, exp: 1.0 },
+  night: { sun: '#a9c4ff', sunI: 0.62, sky: '#5f7fc0', gnd: '#1a2440', hemiI: 0.42, env: 0.16, rim: '#8fb4ff', rimI: 1.2, haze: '#3f68a8', hazeI: 0.5, windows: 1, exp: 1.0 },
 };
 
-// One shot per section of the course (by its id in assets/course.js), plus the opening view. from: where the camera
-// stands round the airplane, in degrees (0 the nose, -90 the left side, 180 the tail); el: how high it looks down;
-// dist: metres from the target; at: the point it looks at, on the airplane (x forward of the spinner's plane... see
-// npWorld in plane2.js: x = -station, y = height, z = toward the right wingtip).
+// from: where the camera stands round the airplane, degrees (0 off the nose, 90 off the right wing, 180 the tail);
+// el: how high it looks down from; span: how many metres fit across the view; at: the point it looks at, in the model's
+// own axes; side: how far right of the middle it sits on a wide screen, so the words on the left have room (x = -station: 0 at the propeller, about -8 at the tail; y = height; z toward the right wingtip)
 export const SHOTS = {
-  home:        { from: -38, el: 9, dist: 21, at: [-2.6, 1.15, 0], mood: 'studio', props: {} },
-  becoming:    { from: -62, el: 9, dist: 9.5, at: [-1.9, 1.15, -0.6], mood: 'studio', props: { door_L: 1, window_L: 1 } },
-  basics:      { from: -152, el: 24, dist: 17, at: [-3.2, 1.2, 0], mood: 'studio', props: {}, anim: true },
-  flight:      { from: -158, el: 16, dist: 12, at: [-3.2, 1.7, -1.6], mood: 'studio', props: { flaps: 30 } },
-  systems:     { from: -36, el: 19, dist: 6.2, at: [-0.9, 1.15, 0], mood: 'studio', props: { cowl_lift: 1, oil_door: 1 } },
-  performance: { from: -104, el: 12, dist: 6.4, at: [-3.9, 1.15, -0.45], mood: 'studio', props: { baggage_door: 1 } },
-  weather:     { from: -22, el: 6, dist: 19, at: [-2.4, 1.5, 0], mood: 'storm', props: { master: 1, pitot_heat: 1, nav_lights: 1 } },
-  airports:    { from: 24, el: 7, dist: 15, at: [-2.2, 1.0, 0], mood: 'night', props: { master: 1, beacon: 1, nav_lights: 1, strobe: 1, landing_light: 1, taxi_light: 1 } },
-  airspace:    { from: -130, el: 58, dist: 24, at: [-2.8, 0.8, 0], mood: 'studio', props: {} },
-  navigation:  { from: -128, el: 5, dist: 2.7, at: [-1.95, 1.28, -0.3], mood: 'studio', cabin: 1, props: { door_L: 1, master: 1, avionics: 1 } },
-  judgment:    { from: 32, el: 10, dist: 17, at: [-2.4, 1.2, 0], mood: 'dusk', props: { master: 1, beacon: 1, nav_lights: 1 } },
-  planning:    { from: -62, el: 40, dist: 4.6, at: [-2.52, 2.15, -1.0], mood: 'studio', props: { fuel_cap_L: 1 } },
+  home:     { from: 44, el: 12, span: 13.0, at: null, bank: 13, mood: 'day', props: {} },
+  controls: { from: 142, el: 26, span: 11.8, side: 0.09, at: [-4.4, 1.3, 0], bank: 0, mood: 'day', props: {}, anim: true },
+  flaps:    { side: 0.13, from: 132, el: 10, span: 7.6, at: [-3.5, 1.6, 1.6], bank: 0, mood: 'day', props: { flaps: 30 } },
+  engine:   { side: 0.15, from: 40, el: 24, span: 6.2, at: [-1.1, 1.5, 0], bank: 0, mood: 'day', still: true, props: { cowl_lift: 1, oil_door: 1 } },
+  night:    { from: 34, el: 9, span: 12.4, side: 0.06, at: null, bank: 9, mood: 'night', props: { master: 1, beacon: 1, nav_lights: 1, strobe: 1, landing_light: 1, taxi_light: 1, avionics: 1 } },
 };
-// What the paint and glass reflect: a dark room with soft boxes, as in a photo studio: a long one overhead, strips at
-// the sides, a broad one behind the camera, and a faint warm floor bounce.
-export function studioEnv() {
+
+// What the paint and the windows reflect: open sky, a bright horizon and fields below
+export function skyEnv() {
   const env = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: '#0b1118', side: THREE.BackSide })); room.position.y = 8; env.add(room);
-  const box = (w, h, x, y, z, rx, ry, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m); };
-  box(14, 3.2, 0, 17.5, 0, Math.PI / 2, 0, '#ffffff', 5.5);        // overhead strip, along the airplane
-  box(4, 10, -19.5, 7, 0, 0, Math.PI / 2, '#f3f6ff', 2.4);         // left side
-  box(3, 9, 19.5, 6, 4, 0, -Math.PI / 2, '#dfe9ff', 1.6);          // right side
-  box(18, 6, 0, 6, 19.5, 0, Math.PI, '#ffffff', 1.4);              // behind the camera
-  box(10, 4, 0, 5, -19.5, 0, 0, '#9cc4ff', 1.2);                   // cool, behind the airplane
-  box(30, 30, 0, -1.9, 0, -Math.PI / 2, 0, '#2a2420', 0.6);        // the floor bounce
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec3 d; void main(){ float y = normalize(d).y;
+      vec3 c = y > 0.0 ? mix(vec3(0.92, 0.97, 1.0), vec3(0.20, 0.46, 0.80), pow(y, 0.62)) : mix(vec3(0.62, 0.70, 0.44), vec3(0.24, 0.34, 0.14), pow(-y, 0.5));
+      gl_FragColor = vec4(c * 1.15, 1.0); }` })));
+  const lamp = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * 0.96, k * 0.88), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  lamp(16, 16, -6, 30, 16, 7); lamp(26, 5, 4, 7, 34, 2.2); // the sun, and a bank of white cloud behind the camera
   return env;
 }
-export const IDLE_SPIN = 4.5; // degrees per second of the turntable while nothing is chosen
 
-export async function createStage({ canvas, base = 'walkaround/models/', pixelRatio = Math.min(window.devicePixelRatio || 1, 2), shadow = 2048, onProgress } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-  renderer.setPixelRatio(pixelRatio);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+// A puffy cloud with a flat base: a few lumps, joined, about 2.4 m long before scaling
+export function cloudGeometry(seed) {
+  let s = seed * 7919; const rnd = () => { s = (s * 16807 + 11) % 2147483647; return s / 2147483647; };
+  const n = 9 + Math.floor(rnd() * 4), parts = [];
+  for (let i = 0; i < n; i++) {
+    const t = n > 1 ? i / (n - 1) : 0.5, big = Math.sin(Math.PI * (0.14 + 0.72 * t));
+    const r = 0.2 + 0.34 * big * (0.6 + rnd() * 0.65), g = new THREE.IcosahedronGeometry(r, 4); g.deleteAttribute('uv');
+    const p = g.attributes.position; // the base is flat: lumps are squashed below it
+    const cx = (t - 0.5) * 1.9, cy = r * 0.72 + rnd() * 0.12 * big, cz = (rnd() - 0.5) * 0.8 * big;
+    for (let k = 0; k < p.count; k++) { let y = p.getY(k) + cy; if (y < 0.16) y = 0.16 + (y - 0.16) * 0.22; p.setXYZ(k, p.getX(k) + cx, y - 0.4, p.getZ(k) + cz); }
+    parts.push(g);
+  }
+  const g = mergeGeometries(parts); return g;
+}
+export const cloudMaterial = () => new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0, emissive: '#c4dbee', emissiveIntensity: 0.34, envMapIntensity: 0.25 });
+
+// The small world: fields, woods, a river, roads and a runway (bake-planet.py), with its trees and houses standing on it.
+// Its axis is z (along the wings); turning it about z by a positive angle moves the ground toward the tail.
+export function buildPlanet({ radius = R, map, haze }) {
+  const g = new THREE.Group(), U = 220, V = 110, pos = new Float32Array((U + 1) * (V + 1) * 3), uv = new Float32Array((U + 1) * (V + 1) * 2), idx = [];
+  for (let j = 0, n = 0; j <= V; j++) { const la = -Math.PI / 2 + Math.PI * j / V; for (let i = 0; i <= U; i++, n++) { const lo = TAU * i / U, c = Math.cos(la); pos.set([c * Math.sin(lo) * radius, c * Math.cos(lo) * radius, Math.sin(la) * radius], n * 3); uv.set([lo / Math.PI, j / V], n * 2); } }
+  for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) { const a = j * (U + 1) + i, b = a + 1, c = a + U + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+  geo.setAttribute('normal', new THREE.BufferAttribute(pos.map((v) => v / radius), 3));
+  const mat = new THREE.MeshStandardMaterial({ map, roughness: 0.96, envMapIntensity: 0.3 });
+  mat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, haze); // a thin band of air round the edge of the world
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze; uniform float uHazeI;')
+      .replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, uHaze, uHazeI * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.6));\n#include <opaque_fragment>'); };
+  const ball = new THREE.Mesh(geo, mat); ball.receiveShadow = true; g.add(ball);
+
+  let s = 91; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m = new THREE.Matrix4(), k = radius / 12, col = new THREE.Color();
+  const place = (inst, i, d, h, sx, sy, sz) => { q.setFromUnitVectors(up, d).multiply(q2.setFromAxisAngle(up, rnd() * TAU)); m.compose(d.clone().multiplyScalar(radius + h), q, new THREE.Vector3(sx, sy, sz)); inst.setMatrixAt(i, m); };
+  const nT = TREES.length / 3, crown = new THREE.IcosahedronGeometry(1, 1); crown.translate(0, 0.85, 0);
+  const trees = new THREE.InstancedMesh(crown, new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true, envMapIntensity: 0.3 }), nT);
+  for (let i = 0; i < nT; i++) { dir.fromArray(TREES, i * 3).normalize(); const r = (0.11 + rnd() * 0.10) * k; place(trees, i, dir, -0.01 * k, r, r * (1.15 + rnd() * 0.5), r); trees.setColorAt(i, col.setHSL(0.27 + rnd() * 0.07, 0.46, 0.24 + rnd() * 0.12)); }
+  trees.castShadow = true; trees.receiveShadow = true; g.add(trees);
+
+  const nH = HOUSES.length / 3; // white walls, a brick-red roof, and windows that light up at night
+  const wall = new THREE.BoxGeometry(0.34, 0.2, 0.24); wall.translate(0, 0.1, 0);
+  const roof = new THREE.CylinderGeometry(0.0001, 0.21, 0.14, 4, 1); roof.rotateY(Math.PI / 4); roof.scale(1.28, 1, 0.94); roof.translate(0, 0.27, 0);
+  const win = new THREE.BoxGeometry(0.2, 0.07, 0.25); win.translate(0, 0.1, 0);
+  const winMat = new THREE.MeshStandardMaterial({ color: '#5a6c7c', emissive: '#ffc766', emissiveIntensity: 0, roughness: 0.4 });
+  const sets = [[wall, new THREE.MeshStandardMaterial({ color: '#f6f1e6', roughness: 0.9 })], [roof, new THREE.MeshStandardMaterial({ color: '#c8512f', roughness: 0.85, flatShading: true })], [win, winMat]].map(([a, b]) => new THREE.InstancedMesh(a, b, nH));
+  const s0 = s; for (const inst of sets) { s = s0; for (let i = 0; i < nH; i++) { dir.fromArray(HOUSES, i * 3).normalize(); const r = (0.9 + rnd() * 0.45) * k; place(inst, i, dir, -0.01 * k, r, r, r); } inst.castShadow = true; inst.receiveShadow = true; g.add(inst); }
+  g.userData = { winMat, ball }; return g;
+}
+
+// a turning two-blade propeller as the eye sees it: a faint disc, two soft sweeps, and the white tips as a thin ring
+export function propBlur() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), M = 256;
+  g.fillStyle = 'rgba(28,32,36,.10)'; g.beginPath(); g.arc(M, M, 250, 0, TAU); g.fill();
+  const sw = g.createConicGradient(0, M, M); for (const h of [0, 0.5]) { sw.addColorStop(h, 'rgba(20,24,28,0)'); sw.addColorStop(h + 0.13, 'rgba(20,24,28,.34)'); sw.addColorStop(h + 0.26, 'rgba(20,24,28,0)'); if (h) sw.addColorStop(1, 'rgba(20,24,28,0)'); }
+  g.fillStyle = sw; g.beginPath(); g.arc(M, M, 246, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 7; g.beginPath(); g.arc(M, M, 246, 0, TAU); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+export async function createStage({ canvas, base = 'walkaround/models/', art = 'assets/home/', pixelRatio = Math.min(window.devicePixelRatio || 1, 2), shadow = 2048 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(pixelRatio); renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(22, 1, 0.5, 200);
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(skyEnv(), 0.02).texture; pm.dispose(); }
 
-  const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(renderer); const envRT = pm.fromScene(studioEnv(), 0.02); scene.environment = envRT.texture; pm.dispose();
-  scene.environmentIntensity = 0.6;
-  const M = MOODS.studio;
-  scene.fog = new THREE.Fog(new THREE.Color(M.hor), 26, 70);
+  // ---- light: one sun, high over the viewer's left shoulder, the sky's own light, and a little light from behind
+  const sun = new THREE.DirectionalLight('#ffffff', 1), rim = new THREE.DirectionalLight('#ffffff', 1), hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 1);
+  sun.position.set(-9, 22, 19); rim.position.set(-14, 8, -18);
+  sun.castShadow = true; sun.shadow.mapSize.set(shadow, shadow); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 8, far: 60 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+  scene.add(sun, sun.target, rim, hemi);
 
-  // ---- the room: a backdrop that falls from a lit horizon to near black, a soft glow behind the airplane, and a floor
-  // that disappears into the same horizon color (the fog), so there is no edge anywhere
-  const bgU = { top: { value: srgb(M.top) }, hor: { value: srgb(M.hor) }, glow: { value: srgb(M.glow) }, glowI: { value: 1 }, glowDir: { value: new THREE.Vector3(0, 0.12, -1).normalize() } };
-  const backdrop = new THREE.Mesh(new THREE.SphereGeometry(95, 48, 24), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: bgU,
-    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec3 top, hor, glow; uniform float glowI; uniform vec3 glowDir; varying vec3 vD;
-      void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.0);
-        vec3 c = mix(hor, top, smoothstep(0.0, 0.62, y));
-        float g = pow(max(dot(d, glowDir), 0.0), 5.0) * glowI; c = mix(c, glow, clamp(g, 0.0, 1.0) * smoothstep(0.0, 0.09, y) * (1.0 - smoothstep(0.12, 0.6, y)));
-        gl_FragColor = vec4(c, 1.0); }`,
-  }));
-  backdrop.renderOrder = -10; scene.add(backdrop);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(90, 96), new THREE.MeshStandardMaterial({ color: '#0a141c', roughness: 0.4, metalness: 0.0, envMapIntensity: 0.4 }));
-  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-  // ---- the turntable: a low dark platter with a thin magenta ring light round its edge (the course line's color)
-  const turn = new THREE.Group(); scene.add(turn);
-  const PLR = 6.3, PLH = 0.16;
-  const platter = new THREE.Mesh(new THREE.CylinderGeometry(PLR, PLR + 0.06, PLH, 128, 1), new THREE.MeshStandardMaterial({ color: '#0d1822', roughness: 0.28, metalness: 0.4, envMapIntensity: 0.55 }));
-  platter.position.y = PLH / 2; platter.receiveShadow = true; platter.castShadow = false; turn.add(platter);
-  const ringMat = new THREE.MeshStandardMaterial({ color: '#2a0b1c', emissive: new THREE.Color('#e0469a'), emissiveIntensity: 1.25, roughness: 0.4 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(PLR + 0.035, 0.016, 10, 220), ringMat); ring.rotation.x = Math.PI / 2; ring.position.y = PLH - 0.012; turn.add(ring);
-  const ring2Mat = new THREE.MeshBasicMaterial({ color: '#7db1ec', transparent: true, opacity: 0.32 });
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(PLR - 0.5, 0.006, 6, 220), ring2Mat); ring2.rotation.x = Math.PI / 2; ring2.position.y = PLH + 0.002; turn.add(ring2);
-  // the ring's light on the floor: a faint magenta halo just outside the platter
-  const haloTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'); const gr = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-    const r0 = PLR / (PLR + 2.2); gr.addColorStop(0, 'rgba(224,70,154,0)'); gr.addColorStop(r0 * 0.985, 'rgba(224,70,154,0)'); gr.addColorStop(r0, 'rgba(224,70,154,0.55)'); gr.addColorStop(Math.min(1, r0 + 0.05), 'rgba(224,70,154,0.16)'); gr.addColorStop(1, 'rgba(224,70,154,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry((PLR + 2.2) * 2, (PLR + 2.2) * 2), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }));
-  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.004; turn.add(halo);
-
-  // ---- light
-  const key = new THREE.SpotLight(M.key, 2600, 0, 0.5, 1, 2); key.position.set(-9, 17, 11); key.target.position.set(0, 0.6, 0);
-  key.castShadow = true; key.shadow.mapSize.set(shadow, shadow); key.shadow.bias = -0.00012; key.shadow.normalBias = 0.025; key.shadow.camera.near = 8; key.shadow.camera.far = 45; key.shadow.radius = 3;
-  scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(M.rim, 2.2); rim.position.set(10, 7, -13); scene.add(rim);
-  const fill = new THREE.DirectionalLight(M.fill, 0.25); fill.position.set(12, 4, 9); scene.add(fill);
-  const hemi = new THREE.HemisphereLight('#a9c4e0', '#0b1520', 0.25); scene.add(hemi);
-  // a soft lamp inside the cabin, for the shots that look in through the door
-  const cabin = new THREE.PointLight('#fff1dc', 0, 2.1, 1.6);
-  const BASE = { key: 3000, rim: 2.4, fill: 0.25, hemi: 0.2 };
-
-  // ---- the airplane
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 400);
-  if (onProgress) onProgress('model');
-  const np = await loadPlane2({ base });
-  const holder = new THREE.Group(); holder.add(np.group); turn.add(holder);
-  cabin.position.set(-2.35, 1.55, -0.05); holder.add(cabin);
-  // centre it on the turntable (round the middle of its footprint), wheels on the platter
+  // ---- the airplane and the world
+  const haze = { uHaze: { value: new THREE.Color() }, uHazeI: { value: 0.5 } };
+  const [np, map] = await Promise.all([loadPlane2({ base, keep: ['Propeller'] }), new THREE.TextureLoader().loadAsync(art + 'planet.webp')]);
+  map.colorSpace = THREE.SRGBColorSpace; map.wrapS = THREE.RepeatWrapping; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
   np.group.updateMatrixWorld(true);
-  const bb = new THREE.Box3().setFromObject(np.group); const mid = bb.getCenter(new THREE.Vector3());
-  const CEN = new THREE.Vector3(mid.x, 0, mid.z); holder.position.set(-mid.x, PLH, -mid.z); // the model's tyres stand on its own y = 0
-  np.group.traverse((o) => { if (o.isMesh && o.material && /Paint_White/.test(o.material.name || '')) { o.material.envMapIntensity = 1.0; } });
+  const box = new THREE.Box3().setFromObject(np.group), mid = box.getCenter(new THREE.Vector3()); mid.y = 1.25;
+  const craft = new THREE.Group(); np.group.position.sub(mid); craft.add(np.group); craft.rotation.order = 'YZX'; scene.add(craft);
+  const world = buildPlanet({ map, haze }); world.position.y = -(R + GAP); world.rotation.z = -0.5; scene.add(world);
+  const cloudMat = cloudMaterial(), sky = new THREE.Group(); sky.position.copy(world.position); scene.add(sky);
+  // clouds: angle round the world, height above the ground, distance along the wings (minus: behind the airplane), size
+  for (const [a, h, z, k, sd] of [[8, 1.5, 4.8, 0.9, 1], [-58, 3.2, -9.5, 1.8, 2], [27, 5.2, -11.5, 2.0, 3], [62, 1.6, -4.4, 1.1, 4], [104, 3.6, 7.6, 1.0, 5], [141, 5.0, -10.5, 2.0, 1], [178, 1.8, 2.0, 1.2, 2], [212, 3.9, -8.4, 1.7, 4], [251, 4.4, -12.0, 2.3, 5], [287, 1.7, 6.4, 1.0, 3], [318, 5.4, -10.2, 1.5, 1]]) {
+    const c = new THREE.Mesh(cloudGeometry(sd), cloudMat), hold = new THREE.Group(); c.scale.setScalar(k); c.position.set(0, R + h, z); c.rotation.y = sd * 0.37; c.castShadow = h < 3; hold.add(c); hold.rotation.z = -a * D2R; sky.add(hold);
+  }
 
-  // ---- camera and shots
-  const S = { yaw: 0, el: 9, dist: 21, at: new THREE.Vector3(...SHOTS.home.at), fov: 24 }; // the state now
-  const G = { ...S, at: S.at.clone() }; // the goal
-  const moodNow = {}, moodGoal = {};
-  const cols = ['key', 'rim', 'fill', 'top', 'hor', 'glow']; const nums = ['keyI', 'rimI', 'fillI', 'env', 'glowI', 'ring', 'exp'];
-  const setMoodVals = (dst, m) => { for (const k of cols) dst[k] = new THREE.Color(m[k]); for (const k of nums) dst[k] = m[k]; };
-  setMoodVals(moodNow, M); setMoodVals(moodGoal, M);
-  let cabinNow = 0, cabinGoal = 0, spinOn = true, shot = 'home', idle = true, touched = new Set(), spin = 0, user = 0, animT = 0;
-  const yawFor = (from) => (from - 90); // the turntable turn that brings that side of the airplane to the camera
+  // ---- the camera, the pose and the light: what they are now (S) and where they are going (G)
+  const S = { from: 0, el: 0, span: 14, at: new THREE.Vector3(), bank: 0, run: 1, side: 0 }, G = { from: 0, el: 0, span: 14, at: new THREE.Vector3(), bank: 0, run: 1, side: 0 };
+  const cols = ['sun', 'sky', 'gnd', 'rim', 'haze'], nums = ['sunI', 'hemiI', 'env', 'rimI', 'hazeI', 'windows', 'exp'];
+  const moodOf = (n) => { const o = {}; for (const k of cols) o[k] = new THREE.Color(MOODS[n][k]); for (const k of nums) o[k] = MOODS[n][k]; return o; };
+  const now = moodOf('day'); let goal = moodOf('day'), shot = 'home', touched = new Set(), user = 0, moving = true, clock = 0, animT = 0, look = { x: 0, y: 0 }, lookNow = { x: 0, y: 0 };
   function focus(id) {
-    const s = SHOTS[id] || SHOTS.home; shot = SHOTS[id] ? id : 'home'; idle = shot === 'home';
-    // props: put back what the last shot moved, then set this one's
-    for (const k of touched) if (!(k in s.props)) np.set(k, k === 'fuel_L' || k === 'fuel_R' ? 26.5 : 0);
-    touched = new Set(Object.keys(s.props)); if (s.anim) touched.add('yoke_roll').add('yoke_pitch').add('rudder');
+    const s = SHOTS[id] || SHOTS.home; shot = SHOTS[id] ? id : 'home'; user = 0;
+    for (const k of touched) if (!(k in s.props)) np.set(k, 0);
+    touched = new Set([...Object.keys(s.props), 'yoke_roll', 'yoke_pitch', 'rudder']);
     for (const [k, v] of Object.entries(s.props)) np.set(k, v);
-    if (!s.anim) { np.set('yoke_roll', 0); np.set('yoke_pitch', 0); np.set('rudder', 0); }
-    if (!idle) { let y = yawFor(s.from); const cur = S.yaw; y += Math.round((cur - y) / 360) * 360; G.yaw = y; } // the short way round
-    G.el = s.el; G.dist = s.dist; G.at.set(...s.at); cabinGoal = s.cabin || 0; setMoodVals(moodGoal, MOODS[s.mood] || M);
+    if (!s.anim) for (const k of ['yoke_roll', 'yoke_pitch', 'rudder']) np.set(k, 0);
+    G.from = s.from + Math.round((S.from - s.from) / 360) * 360; G.el = s.el; G.span = s.span; G.bank = s.bank; G.side = s.side || 0; G.run = s.still ? 0 : 1; goal = moodOf(s.mood);
+    if (s.at) G.at.set(...s.at).sub(mid); else G.at.set(-0.62, -0.1, 0.6); // the whole airplane, wings and all, in the middle
   }
-  function frame() { // place the camera from the state: it stands on the +z side and the turntable brings the airplane round
-    turn.rotation.y = S.yaw * D2R;
-    const at = S.at.clone().sub(CEN).applyAxisAngle(new THREE.Vector3(0, 1, 0), S.yaw * D2R); at.y = S.at.y + PLH;
-    const tall = shot === 'home' ? 1 : Math.max(1, 1 / camera.aspect) ** 0.85, d = S.dist * tall;
-    const e = S.el * D2R; camera.position.set(at.x, at.y + d * Math.sin(e), at.z + d * Math.cos(e)); camera.lookAt(at);
-    camera.fov = S.fov; if (vw) camera.setViewOffset(vw, vh, 0, vh * lift, vw, vh); camera.updateProjectionMatrix();
+  let W = 1, H = 1, lift = 0;
+  function resize(w, h, l = lift) { renderer.setSize(w, h, false); W = w; H = h; lift = l; }
+  function frame() {
+    const e = (S.el + lookNow.y) * D2R, a = (S.from + lookNow.x) * D2R, asp = W / H;
+    const span = S.span * (asp < 1 ? 0.8 : 1), d = span / (2 * Math.tan(camera.fov * D2R / 2) * Math.min(asp, 1.28));
+    camera.position.set(S.at.x + d * Math.cos(e) * Math.cos(a), S.at.y + d * Math.sin(e), S.at.z + d * Math.cos(e) * Math.sin(a)); camera.lookAt(S.at);
+    camera.aspect = asp; camera.setViewOffset(W, H, asp < 1.2 ? 0 : -W * S.side, H * lift, W, H); camera.updateProjectionMatrix();
   }
-  // the opening view fits the whole airplane, whatever the shape of the stage
-  function fitHome() {
-    const r = 6.4, vf = camera.fov * D2R, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), f = Math.min(vf, hf);
-    return Math.max(15, r / Math.tan(f / 2) * 0.9);
+  function light(k) {
+    for (const c of cols) now[c].lerp(goal[c], k); for (const n of nums) now[n] += (goal[n] - now[n]) * k;
+    sun.color.copy(now.sun); sun.intensity = now.sunI; rim.color.copy(now.rim); rim.intensity = now.rimI; hemi.color.copy(now.sky); hemi.groundColor.copy(now.gnd); hemi.intensity = now.hemiI;
+    scene.environmentIntensity = now.env; haze.uHaze.value.copy(now.haze); haze.uHazeI.value = now.hazeI; world.userData.winMat.emissiveIntensity = 5 * now.windows; cloudMat.emissiveIntensity = 0.34 * (1 - 0.86 * now.windows); renderer.toneMappingExposure = now.exp;
   }
-  function applyMood(k) {
-    for (const c of cols) moodNow[c].lerp(moodGoal[c], k); for (const n of nums) moodNow[n] += (moodGoal[n] - moodNow[n]) * k;
-    key.color.copy(moodNow.key); key.intensity = BASE.key * moodNow.keyI; rim.color.copy(moodNow.rim); rim.intensity = BASE.rim * moodNow.rimI; fill.color.copy(moodNow.fill); fill.intensity = BASE.fill * moodNow.fillI;
-    hemi.intensity = BASE.hemi * (0.4 + 0.6 * moodNow.fillI); scene.environmentIntensity = moodNow.env;
-    const tv = (c) => { const o = {}; c.getRGB(o, THREE.SRGBColorSpace); return o; };
-    const t = tv(moodNow.top), h = tv(moodNow.hor), g = tv(moodNow.glow); bgU.top.value.set(t.r, t.g, t.b); bgU.hor.value.set(h.r, h.g, h.b); bgU.glow.value.set(g.r, g.g, g.b); bgU.glowI.value = moodNow.glowI;
-    scene.fog.color.copy(moodNow.hor); ringMat.emissiveIntensity = 1.25 * moodNow.ring; halo.material.opacity = Math.min(1, moodNow.ring) * 0.75; renderer.toneMappingExposure = moodNow.exp;
-  }
-  let vw = 0, vh = 0, lift = 0;
-  // lift: how far the subject sits above the middle, as a share of the height (the page's caption covers the bottom)
-  function resize(w, h, l = lift) { renderer.setSize(w, h, false); camera.aspect = w / h; vw = w; vh = h; lift = l; camera.setViewOffset(w, h, 0, h * lift, w, h); camera.updateProjectionMatrix(); if (shot === 'home') { G.dist = fitHome(); } }
-
-  let last = 0, clock = 0;
-  // dt in seconds; snap: jump straight to the goal (the still picture, a reduced-motion visitor)
+  // the propeller: a blur while it turns at cruise speed, two blades when it stops for the look under the cowling
+  const blades = np.byName('Propeller'), blur = new THREE.Mesh(new THREE.CircleGeometry(0.98, 72), new THREE.MeshBasicMaterial({ map: propBlur(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  { const b = np.partBox('Propeller'), c = b.getCenter(new THREE.Vector3()); craft.updateMatrixWorld(true); craft.worldToLocal(c); blur.position.copy(c); blur.rotation.y = Math.PI / 2; blur.renderOrder = 3; craft.add(blur); }
+  let spin = 0;
+  np.eng.ext = (dt) => { const fast = S.run > 0.45; np.P.rpm = S.run < 0.02 ? 0 : 420 * S.run; np.P.prop_angle = S.run < 0.02 ? 62 : (np.P.prop_angle + np.P.rpm * 6 * dt) % 360; blades.visible = !fast; blur.visible = fast; spin += dt * 9; blur.rotation.z = spin; blur.material.opacity = Math.min(1, (S.run - 0.45) / 0.3) * (1 - 0.55 * now.windows); };
+  // dt in seconds; snap: go straight to the goal (a still picture, or a visitor who asked for less motion)
   function update(dt, { snap = false } = {}) {
-    clock += dt;
-    if (shot === 'home') G.dist = fitHome();
-    if (idle && user <= 0 && spinOn) { G.yaw += IDLE_SPIN * dt; }
-    if (user > 0) user -= dt;
-    const k = snap ? 1 : 1 - Math.exp(-dt * 2.2), km = snap ? 1 : 1 - Math.exp(-dt * 1.6);
-    if (idle && user <= 0 && !snap) S.yaw += (G.yaw - S.yaw) * Math.min(1, dt * 6); else S.yaw += (G.yaw - S.yaw) * k;
-    S.el += (G.el - S.el) * k; S.dist += (G.dist - S.dist) * k; S.at.lerp(G.at, k); applyMood(km); cabinNow += (cabinGoal - cabinNow) * km; cabin.intensity = 9 * cabinNow;
-    if (SHOTS[shot].anim) { animT += dt; const t = animT; np.set('yoke_roll', Math.sin(t * 1.3) * 0.85); np.set('yoke_pitch', Math.sin(t * 0.9 + 1) * 0.7); np.set('rudder', Math.sin(t * 0.7 + 2) * 0.8); }
+    clock += dt; if (user > 0) { user -= dt; if (user <= 0) focus(shot); }
+    const k = snap ? 1 : 1 - Math.exp(-dt * 2.6), kl = snap ? 1 : 1 - Math.exp(-dt * 3);
+    for (const p of ['from', 'el', 'span', 'bank', 'side']) S[p] += (G[p] - S[p]) * k; S.run += (G.run - S.run) * (snap ? 1 : 1 - Math.exp(-dt * 1.4)); S.at.lerp(G.at, k); light(k);
+    for (const p of ['x', 'y']) lookNow[p] += ((shot === 'home' || shot === 'night' ? look[p] : 0) - lookNow[p]) * kl;
+    const turn = moving ? S.run * dt : 0; world.rotation.z += GROUND_RATE * D2R * turn; sky.rotation.z += GROUND_RATE * 1.25 * D2R * turn;
+    const air = moving ? S.run : 0; // the airplane rides the air a little
+    craft.position.y = 0.09 * Math.sin(clock * 0.9) * air; craft.rotation.set((S.bank + 1.6 * Math.sin(clock * 0.62) * air) * D2R, 0, (1.0 * Math.sin(clock * 0.75 + 1) * air + 1.5) * D2R);
+    if (SHOTS[shot].anim) { animT += dt; const t = animT; np.set('yoke_roll', Math.sin(t * 1.5) * 0.95); np.set('yoke_pitch', Math.sin(t * 1.05 + 1) * 0.8); np.set('rudder', Math.sin(t * 0.8 + 2) * 0.9); }
     np.step(snap ? 30 : dt, clock); if (snap) for (let i = 0; i < 40; i++) np.step(0.25, clock);
     frame();
   }
-  function render() { renderer.render(scene, camera); }
-  // dragging turns the turntable (and tips the view a little); it lets go to the idle spin a few seconds later
-  function drag(dx, dy) { G.yaw += dx * 0.32; S.yaw += dx * 0.32; G.el = Math.max(3, Math.min(48, G.el + dy * 0.12)); user = 3.5; }
-  function setYaw(y) { S.yaw = G.yaw = y; }
-
-  focus('home'); S.dist = G.dist = fitHome(); setYaw(SHOTS.home.from - 90); applyMood(1); frame();
-  return { renderer, scene, camera, np, focus, setSpin: (on) => { spinOn = !!on; }, update, render, resize, drag, setYaw, get shot() { return shot; }, S, G, turn };
+  const render = () => renderer.render(scene, camera);
+  // dragging swings the camera round the airplane; a few seconds after the last drag it goes back
+  function drag(dx, dy) { G.from += dx * 0.3; G.el = Math.max(-12, Math.min(62, G.el + dy * 0.2)); user = 6; }
+  function parallax(x, y) { look.x = -x * 7; look.y = y * 4; }
+  focus('home'); S.from = G.from; light(1);
+  return { renderer, scene, camera, np, sun, world, sky, focus, update, render, resize, drag, parallax, setMoving: (on) => { moving = !!on; }, get shot() { return shot; }, S, G };
 }

@@ -169,8 +169,8 @@ async function failCase(mode, name) {
       await p.evaluate(() => localStorage.clear()); await p.reload();
       await p.waitForSelector('#wbp');
       const top = await p.evaluate(() => { const r = document.querySelector('.start-btn, .start-card').getBoundingClientRect(); return r.top; });
-      ok(await p.isVisible('.start-card') && /Start Section 1|Start here/.test(await p.textContent('.start-card')), `${name}: "Start Section 1" stays the main action in the card`);
-      const h0 = await p.evaluate(() => document.querySelector('.hero-card').getBoundingClientRect().height);
+      ok(await p.isVisible('.start-card .start-btn') && /Start section 1/i.test(await p.textContent('.start-card')) && top < h, `${name}: "Start section 1" stays the main action, on the first screen`);
+      const h0 = await p.evaluate(() => document.querySelector('#wbp').getBoundingClientRect().height);
       await p.evaluate(() => document.querySelector('#wbp').scrollIntoView({ block: 'center' }));
       if (!reduced) {
         const first = await p.evaluate(() => ({ ph: document.querySelector('#wbp').dataset.phase, cg: document.querySelector('.wbp-cgv').textContent, w: document.querySelector('#wbp').textContent.includes('2,451 lb') }));
@@ -189,8 +189,8 @@ async function failCase(mode, name) {
         ok(s.ph === 'still' && /47\.60/.test(s.t) && /47\.02/.test(s.t) && /Outside limit/.test(s.t) && /Inside limit/.test(s.t), 'reduced motion: a still before/after (47.60 in outside, 47.02 in inside), no animation');
         await shot(p, 'home-reduced');
       }
-      const h1 = await p.evaluate(() => document.querySelector('.hero-card').getBoundingClientRect().height);
-      ok(Math.abs(h1 - h0) < 0.5, `${name}: no layout shift while it plays (card height ${h0.toFixed(1)} → ${h1.toFixed(1)} px)`);
+      const h1 = await p.evaluate(() => document.querySelector('#wbp').getBoundingClientRect().height);
+      ok(Math.abs(h1 - h0) < 0.5, `${name}: no layout shift while it plays (preview height ${h0.toFixed(1)} → ${h1.toFixed(1)} px)`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no horizontal scroll`);
       ok(await p.locator('.outline li').count() >= 11, `${name}: the 11-section path is still on the page`);
       ok(await p.evaluate(() => !document.querySelector('#wbp audio, #wbp video') && !document.querySelector('#wbp canvas')), `${name}: the preview is silent and draws no 3D`);
@@ -270,8 +270,12 @@ async function failCase(mode, name) {
     await p.waitForSelector('.outline li');
     const fresh = await L.open({ w: 1280, h: 800, url: 'index.html#/' });
     await fresh.p.evaluate(() => localStorage.clear()); await fresh.p.reload(); await fresh.p.waitForSelector('.outline li');
-    const row = await fresh.p.evaluate(() => [...document.querySelectorAll('.outline li')].find((l) => /Pilot judgment/i.test(l.textContent))?.textContent || '');
-    ok(/Study and guided flight/.test(row) && !/Question bank/.test(row), `the homepage path says "Study and guided flight" for Section 10 (${row.replace(/\s+/g, ' ').trim()})`);
+    const rowsOf = (pg, sel) => pg.evaluate((sel) => [...document.querySelectorAll(sel)].find((l) => /Pilot judgment/i.test(l.textContent))?.textContent || '', sel);
+    const card = await rowsOf(fresh.p, '.path-ahead .outline li');
+    ok(card && !/Question bank/.test(card), `the homepage does not call Section 10 a question bank (${card.replace(/\s+/g, ' ').trim()})`);
+    await fresh.p.click('#outline-btn'); await fresh.p.waitForSelector('#outline-dlg[open] .outline li');
+    const row = await rowsOf(fresh.p, '#outline-dlg .outline li');
+    ok(/Study and guided flight/.test(row) && !/Question bank/.test(row), `the course outline says "Study and guided flight" for Section 10 (${row.replace(/\s+/g, ' ').trim()})`);
     await fresh.b.close();
     const row2 = await p.evaluate(() => [...document.querySelectorAll('.outline li')].find((l) => /Pilot judgment/i.test(l.textContent))?.textContent || '');
     ok(/3 answered/.test(row2), `a returning student still sees their progress on the path (${row2.replace(/\s+/g, ' ').trim()})`);

@@ -59,7 +59,7 @@ export const LESSONS = [
     steps: [
       { k: 'see', title: 'Where every arm is measured from', terms: ['datum', 'station', 'arm'],
         setup: { S: LOADS.core, view: 'side', panes: WB, ruler: true, datum: true },
-        body: 'The pink plane is the 172S’s {datum}: the lower front face of the firewall, station 0. A {station} is a distance aft of it in inches, shown on the ruler. A load’s {arm} is the station of its center: the pilot rides at about 37, the rear seats at 73, Baggage Area 1 at 95 and Area 2 at 123.',
+        body: 'The orange plane is the 172S’s {datum}: the lower front face of the firewall, station 0. A {station} is a distance aft of it in inches, shown on the ruler. A load’s {arm} is the station of its center: the pilot rides at about 37, the rear seats at 73, Baggage Area 1 at 95 and Area 2 at 123.',
         task: { edit: false, ask: 'Select Baggage Area 2: click it on the airplane, or its row in the worksheet.', goal: (x) => x.sel === 'b2', done: 'Area 2 runs from station 108 to 142; the worksheet uses its center, 123 in.' } },
       { k: 'worked', title: 'The pilot’s moment', terms: ['moment', 'index'],
         setup: { S: LOADS.core, view: 'side', panes: WB, sel: 'front', ruler: true },
@@ -231,7 +231,7 @@ export const LESSONS = [
           { t: 'Dry grass: 15% of the ground roll = 0.15 × 1,110', v: '+167 ft to both', from: 'note:takeoff' }, { t: 'Total: 1,890 + 167', v: '2,057 ft', from: 'rwy:total', res: true }] },
       { k: 'judge', title: 'The runway, to scale', terms: ['margin'],
         setup: { S: LOADS.fixed, P: { elev: 2000, altim: 29.92, oat: 10, kind: 'takeoff', rwy: 2800, grass: true, margin: 0.5 }, view: 'exterior', panes: ['table', 'rwy'] },
-        body: 'The runway picture is drawn to scale: the yellow bar is the ground roll, the blue line climbs to 50 ft, and the pink line adds a {margin}.',
+        body: 'The runway picture is drawn to scale: the yellow bar is the ground roll, the blue line climbs to 50 ft, and the orange line adds a {margin}.',
         ask: 'The runway is 2,800 ft with 50 ft trees at the end. The corrected total is 2,057 ft and your personal margin is 50%. Go?',
         choices: [{ t: 'No: with the margin, about 3,085 ft is needed and only 2,800 ft is available.', ok: true, why: 'The chart distance fits, but nothing is left over for an imperfect takeoff in a used airplane. The margin is yours to set; this course uses 50%.' },
           { t: 'Yes: 2,057 ft fits on a 2,800 ft runway.', why: 'It fits on paper. The handbook numbers come from a new airplane flown by a test pilot (PHAK p. 11-19); your margin is what covers the difference.' },

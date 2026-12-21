@@ -322,7 +322,7 @@ for (const [name, route] of Object.entries(PAGES)) {
   const { body } = splitFrontmatter(read(path.join(VAULT, name + '.md')), name);
   let b = body.replace(/^\s*# .*\n/, '');
   if (route === 'map') b = b.replace(/```mermaid[\s\S]*?```\n?/, '').replace(/## Dependency overview\n/, '');
-  pages[route] = renderMd(b, name);
+  pages[route] = renderMd(b.replace(/^Back to \[\[00 Curriculum Map\]\]\.?\s*$/m, ''), name); // that link is for reading in Obsidian
 }
 
 // ---------- output ----------

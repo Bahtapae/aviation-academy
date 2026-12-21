@@ -32,8 +32,8 @@ await page.goto(BASE + '#/'); await page.evaluate(() => localStorage.clear()); a
 const startCard = page.locator('.start-card');
 const box = await startCard.boundingBox();
 ok(box && box.y + box.height < 900, 'the "Start here" card is fully visible on arrival (desktop)');
-ok(/Start here/.test(await text(startCard)) && /Becoming a private pilot/.test(await text(startCard)), 'it says "Start here — Becoming a private pilot"');
-ok(await page.locator('.path-ahead .outline li').count() === 11, 'the path ahead lists all 11 sections in order');
+ok(/Start here/.test(await text(startCard)) && /Becoming a private pilot/.test(await text(startCard)), 'it says "Start here" and names Becoming a private pilot');
+ok(await page.locator('.path-ahead .outline li').count() === 11, 'the course list has all 11 sections in order');
 ok(await page.locator('.outline li.later a').count() === 0, 'sections 2–11 are shown as an outline, not as links to empty pages');
 await page.click('#outline-btn');
 ok(await page.locator('#outline-dlg[open] .outline li').count() === 11, 'the "Course outline" button opens the outline from the top bar');
@@ -42,7 +42,7 @@ ok(!(await page.locator('#outline-dlg[open]').count()), 'Escape closes the outli
 ok(await page.locator('a[href="walkaround/"]', { hasText: 'Explore the Cessna' }).first().isVisible(), '"Explore the Cessna" link is in the top bar');
 
 console.log('Part 1: predict, then see why');
-await startCard.click(); await page.waitForURL(/#\/course\/1/);
+await page.locator('.start-btn').click(); await page.waitForURL(/#\/course\/1/);
 ok(await page.locator('h2', { hasText: 'What could I do as a private pilot?' }).waitFor({ timeout: 5000 }).then(() => true).catch(() => false), 'section opens on question 1');
 ok(await page.locator('.scard').count() === 1, 'one situation on screen at a time');
 await page.click('.pick[data-v="no"]');                // lunch: wrong on purpose
@@ -111,7 +111,7 @@ const phone = await newPage({ width: 390, height: 844 }, { hasTouch: true, isMob
 await phone.goto(BASE + '#/'); await phone.evaluate(() => localStorage.clear()); await phone.reload(); await phone.waitForTimeout(300);
 const pb = await phone.locator('.start-btn').boundingBox();
 ok(pb && pb.y + pb.height < 844, 'the Start button is visible on arrival on a phone');
-await phone.locator('.start-card').tap();
+await phone.locator('.start-btn').tap();
 for (const v of ['yes', 'no', 'no', 'yes']) { await phone.locator(`.pick[data-v="${v}"]`).tap(); const n = phone.locator('#next-s'); if (await n.count()) await n.tap(); }
 await phone.locator('[data-go="1"]').tap();
 for (const id of ['gs', 'solo', 'kt']) { if (await phone.locator('.ms-panel.has').count()) await phone.locator('.panel-close').tap(); await phone.locator(`.ms[data-id="${id}"]`).tap(); await phone.waitForTimeout(350); }
@@ -128,7 +128,7 @@ ok(/5 of 5/.test(await text(phone.locator('.score'))), 'a full run on a phone fi
 ok(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'no sideways scrolling on the phone');
 ok(phone.errors.length === 0, `no JavaScript errors on phone (${phone.errors.join(' | ') || 'none'})`);
 
-console.log('Reduced motion and dark theme');
+console.log('Reduced motion, on a computer set to a dark theme');
 const calm = await newPage({ width: 1280, height: 900 }, { reducedMotion: 'reduce', colorScheme: 'dark' });
 await calm.goto(BASE + '#/course/1/3'); await calm.waitForTimeout(300);
 await calm.locator('.bin-btn[data-bin="kt"]').click();

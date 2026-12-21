@@ -125,7 +125,7 @@ export function createUI(A, S) {
     mode = 'start'; cur = null; test = null; savedTest = null; clearAll(); S.setup('cold'); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
-    start.innerHTML = `<figure class="app-cover"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 04</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
+    start.innerHTML = `<figure class="app-cover" style="--sky:#39454F"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
       <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.best ? `Best ${p.best.right} of ${p.best.of}` : 'New situations, shuffled'}</small></button></div>`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };
@@ -175,7 +175,7 @@ export function createUI(A, S) {
     if (T.t === 'pick' || T.t === 'explore') {
       const parts = Object.fromEntries(Object.entries(T.cands).filter(([, c]) => c.parts).map(([id, c]) => [id, c.parts]));
       A.pickable({ parts, on: pickChoose, hover: (id) => hoverCand(T, id) });
-      if (T.show) for (const [id, c] of Object.entries(T.cands)) { A.hl('cand:' + id, c.parts, { pulse: true, xray: false }); A.label('cand:' + id, { text: c.label, at: c.parts[0], color: '#A8236E' }); }
+      if (T.show) for (const [id, c] of Object.entries(T.cands)) { A.hl('cand:' + id, c.parts, { pulse: true, xray: false }); A.label('cand:' + id, { text: c.label, at: c.parts[0], color: '#FF5E1A' }); }
     } else if (T.t === 'do' || (T.t === 'predict' && T.multi && nextDo())) {
       // a multi-choice prediction is locked in by working the control that follows it, on the panel or on the airplane
       const D = T.t === 'do' ? T : nextDo(), parts = {}; for (const id of [].concat(D.ctl || [])) if (CTL[id]?.parts) parts[id] = CTL[id].parts;
@@ -403,7 +403,7 @@ export function createUI(A, S) {
       return;
     }
     cur.tk.seq++; markNode(id, 'traced');
-    if (T.parts?.[id]) { A.hl('trace:' + id, T.parts[id], { xray: true, color: '#A8236E', pulse: false, opacity: 0.4 }); }
+    if (T.parts?.[id]) { A.hl('trace:' + id, T.parts[id], { xray: true, color: '#FF5E1A', pulse: false, opacity: 0.4 }); }
     if (T.wires) dimWires(T.wires.slice(0, cur.tk.seq).flat());
     try { T.onStep?.(A, S, cur.st, cur.tk.seq - 1); } catch (e) { console.error(e); }
     if (cur.tk.seq >= T.order.length) { dimWires(null); rec(`<p class="verdict ok">Traced: ${T.order.map((o) => esc(T.names?.[o] || o)).join(', ')}.</p>`); return doneTask(); }

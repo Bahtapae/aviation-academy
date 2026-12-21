@@ -55,7 +55,7 @@ export async function preview(c) {
   tab('diagram'); setView('shot', 'ramp'); dg.mode('spots'); dg.zoom({ x: -230, y: 300 }, 0.42);
   show({ step: stepLabel('On the ramp'), title: 'Find your airplane', html: `<p>Your airplane is <b>${ME.short}</b>, a Cessna 172S. It is parked at spot 6 on the main ramp (the parking area) of Aviationary Field. Each parking spot has its number painted on the ramp.</p><p class="do">In the Diagram tab below, press spot 6.</p>` });
   await Promise.race([c.r.dead, new Promise((r) => { c.onSpot((n) => { if (n === 6) { c.onSpot(null); r(); } else fb(`<b>Not this one.</b> That is spot ${n}. The spots are numbered from 1 at the south end (the bottom of the diagram), so spot 6 is the sixth one up.`, 'no'); }); })]);
-  record('Found your spot', true); fb('<b>Correct.</b> That is spot 6. From now on, the magenta arrow on the diagram shows your airplane.', 'ok'); dg.mode(''); await sleep(1400); dg.zoom(null);
+  record('Found your spot', true); fb('<b>Correct.</b> That is spot 6. From now on, the orange arrow on the diagram shows your airplane.', 'ok'); dg.mode(''); await sleep(1400); dg.zoom(null);
   setView('seat');
 
   // 2. ATIS
@@ -99,7 +99,7 @@ export async function preview(c) {
 
   // 5. trace the route
   tab('diagram'); dg.clearRoute(); dg.mode('trace');
-  show({ step: stepLabel('The clearance'), title: 'Trace your route on the diagram', html: `<p>Ground gave you this taxi clearance (your permission to taxi, and the route):</p><p class="quote">“${esc(writtenOf(clr))}”</p><p class="do">In the Diagram tab below, press the pieces of your route in order, starting at your airplane (the magenta arrow). Then press the red bar where you must stop.</p><p class="small">The short red bars across the taxiways are the runway holding positions: the places where you stop before a runway. Press the last piece again to take it back. When you are done, press Check my route.</p>`, buttons: [{ id: 'check', t: 'Check my route', primary: true }, { id: 'replay', t: 'Replay the clearance' }, { id: 'reset', t: 'Start over' }] });
+  show({ step: stepLabel('The clearance'), title: 'Trace your route on the diagram', html: `<p>Ground gave you this taxi clearance (your permission to taxi, and the route):</p><p class="quote">“${esc(writtenOf(clr))}”</p><p class="do">In the Diagram tab below, press the pieces of your route in order, starting at your airplane (the orange arrow). Then press the red bar where you must stop.</p><p class="small">The short red bars across the taxiways are the runway holding positions: the places where you stop before a runway. Press the last piece again to take it back. When you are done, press Check my route.</p>`, buttons: [{ id: 'check', t: 'Check my route', primary: true }, { id: 'replay', t: 'Replay the clearance' }, { id: 'reset', t: 'Start over' }] });
   c.onEdge((id) => { const r = dg.addEdge(id); if (!r.ok) fb(r.why, 'no'); else fb('', ''); });
   c.onHold((id) => { dg.setStop(id); });
   const GOOD = ['stub380', 'A:380-520', 'A:520-640', 'A:640-962'], STOP = 'hold:A:9/27:S';

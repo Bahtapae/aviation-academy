@@ -37,11 +37,11 @@ export function createPlotter(chart, { tools = null } = {}) {
 .plotter .pl-body{fill:rgba(236,244,250,.42);stroke:rgba(20,40,60,.75);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .plotter .pl-band{fill:rgba(236,244,250,.5);stroke:rgba(20,40,60,.55);stroke-width:1px;vector-effect:non-scaling-stroke}
 .plotter .tk{stroke:#14283c;vector-effect:non-scaling-stroke;stroke-width:1px}.plotter .tk.b{stroke-width:1.4px}
-.plotter .sm .tk{stroke:#7a2a12}.plotter text{font-family:"B612",system-ui,sans-serif;fill:#14283c;font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:.12px;stroke-linejoin:round}
+.plotter .sm .tk{stroke:#7a2a12}.plotter text{font-family:"Archivo",system-ui,sans-serif;fill:#14283c;font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:.12px;stroke-linejoin:round}
 .plotter .sm text{fill:#7a2a12}.plotter .pin text{fill:#7a2a12}
-.plotter .hole{fill:rgba(255,255,255,.2);stroke:#d4145a;stroke-width:1.6px;vector-effect:non-scaling-stroke}
-.plotter .cross{stroke:#d4145a;stroke-width:1px;vector-effect:non-scaling-stroke}
-.plotter .handle{fill:#E0559F;stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke;cursor:alias}
+.plotter .hole{fill:rgba(255,255,255,.2);stroke:#D94A0C;stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.plotter .cross{stroke:#D94A0C;stroke-width:1px;vector-effect:non-scaling-stroke}
+.plotter .handle{fill:#FF5E1A;stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke;cursor:alias}
 .plotter .handle-hit{fill:transparent;cursor:alias}
 .plotter .lbl{font-weight:400}`;
   const body = el('g', {}, g);

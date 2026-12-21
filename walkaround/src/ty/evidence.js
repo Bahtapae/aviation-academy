@@ -32,7 +32,7 @@ export function sampleSVG({ fuel = 'blue', water = 0, sediment = false, light = 
   b += `<rect x="163" y="14" width="14" height="22" rx="3" fill="#c9ced3" stroke="#8b939a"/><rect x="167" y="4" width="6" height="12" rx="2" fill="#aeb5bb"/>`;
   for (let i = 0; i < 6; i++) b += `<line x1="${x1 - 1}" x2="${x1 + 7}" y1="${top + 22 + i * 24}" y2="${top + 22 + i * 24}" stroke="rgba(235,245,255,.55)"/>`;
   const txt = light ? '#203040' : '#c4ccd4';
-  b += `<text x="16" y="26" font-size="12" fill="${txt}" font-family="B612,sans-serif">${light ? 'Held up against the sky' : 'On the ramp, in the shade of the wing'}</text>`;
+  b += `<text x="16" y="26" font-size="12" fill="${txt}" font-family="Archivo,sans-serif">${light ? 'Held up against the sky' : 'On the ramp, in the shade of the wing'}</text>`;
   return svg(b, `Fuel sample in a clear cup${light ? ', held up to the light' : ''}`);
 }
 
@@ -46,9 +46,9 @@ export function dipstickSVG({ qt = 7, wiped = false }) {
   b += `<rect x="158" y="${lvl}" width="24" height="${y4 + 14 - lvl}" rx="3" fill="url(#oil)" opacity=".92"/>`;
   b += `<path d="M158 ${lvl} q6 -3 12 0 t12 0" fill="none" stroke="#e9b35a" stroke-width="1.4" opacity=".8"/>`;
   if (!wiped) { for (let i = 0; i < 6; i++) b += `<ellipse cx="${163 + (i * 7) % 16}" cy="${y8 + 6 + i * 15}" rx="${3 + (i % 3)}" ry="${5 + (i % 2) * 4}" fill="#b07a26" opacity=".75"/>`; }
-  for (let q = 4; q <= 8; q++) { const y = yq(q); b += `<line x1="150" x2="190" y1="${y}" y2="${y}" stroke="#20262b" stroke-width="1.6"/><text x="${q % 2 ? 132 : 198}" y="${y + 4}" font-size="13" fill="#dfe6ec" font-family="B612 Mono,monospace">${q}</text>`; }
-  b += '<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="B612,sans-serif">Quarts (illustration)</text>';
-  b += `<text x="16" y="198" font-size="12" fill="#c4ccd4" font-family="B612,sans-serif">${wiped ? 'Wiped, pushed fully in, pulled again' : 'First pull: oil splashed up the blade'}</text>`;
+  for (let q = 4; q <= 8; q++) { const y = yq(q); b += `<line x1="150" x2="190" y1="${y}" y2="${y}" stroke="#20262b" stroke-width="1.6"/><text x="${q % 2 ? 132 : 198}" y="${y + 4}" font-size="13" fill="#dfe6ec" font-family="IBM Plex Mono,monospace">${q}</text>`; }
+  b += '<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="Archivo,sans-serif">Quarts (illustration)</text>';
+  b += `<text x="16" y="198" font-size="12" fill="#c4ccd4" font-family="Archivo,sans-serif">${wiped ? 'Wiped, pushed fully in, pulled again' : 'First pull: oil splashed up the blade'}</text>`;
   return svg(b, `Oil dipstick, ${wiped ? 'a clean reading' : 'oil smeared up the blade'}`);
 }
 
@@ -64,8 +64,8 @@ export function tireSVG({ cond = 'ok', view = 'tread' }) {
       for (let i = 0; i < 22; i++) b += `<line x1="${108 + i * 7}" y1="88" x2="${98 + i * 7}" y2="134" stroke="#d6c7ad" stroke-width="0.9"/>`;
       b += '<path d="M96 88 Q170 70 244 88" fill="none" stroke="#3a3f44" stroke-width="3"/><path d="M96 132 Q170 150 244 132" fill="none" stroke="#3a3f44" stroke-width="3"/>';
     }
-    if (cond === 'low') b += '<text x="170" y="112" font-size="12" fill="#8f979e" text-anchor="middle" font-family="B612,sans-serif">tread looks normal</text>';
-    b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="B612,sans-serif">The tread, where it meets the ground</text>`;
+    if (cond === 'low') b += '<text x="170" y="112" font-size="12" fill="#8f979e" text-anchor="middle" font-family="Archivo,sans-serif">tread looks normal</text>';
+    b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="Archivo,sans-serif">The tread, where it meets the ground</text>`;
   } else {
     const flat = cond === 'low' ? 26 : 6;
     b += '<rect x="0" y="176" width="340" height="34" fill="#3b4045"/>';
@@ -74,8 +74,8 @@ export function tireSVG({ cond = 'ok', view = 'tread' }) {
     b += `<path d="M${170 - 70 - (flat - 6) * 0.9} ${168} Q170 ${178} ${170 + 70 + (flat - 6) * 0.9} ${168}" fill="none" stroke="#0c0d0e" stroke-width="2"/>`;
     b += '<circle cx="170" cy="106" r="34" fill="#9aa3ab" stroke="#6d757c" stroke-width="3"/><circle cx="170" cy="106" r="9" fill="#5c646b"/>';
     for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; b += `<circle cx="${170 + Math.cos(a) * 21}" cy="${106 + Math.sin(a) * 21}" r="2.6" fill="#596168"/>`; }
-    b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="B612,sans-serif">From the side: how it sits on the ramp</text>`;
-    if (cond === 'low') b += '<text x="170" y="200" font-size="12" fill="#ffcf7a" text-anchor="middle" font-family="B612,sans-serif">The bottom of the tire bulges out</text>';
+    b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="Archivo,sans-serif">From the side: how it sits on the ramp</text>`;
+    if (cond === 'low') b += '<text x="170" y="200" font-size="12" fill="#ffcf7a" text-anchor="middle" font-family="Archivo,sans-serif">The bottom of the tire bulges out</text>';
   }
   return svg(b, `Main wheel tire, ${view === 'tread' ? 'tread' : 'side view'}`);
 }
@@ -92,9 +92,9 @@ export function tabSVG({ cond = 'ok', wiggle = false }) {
   b += '<line x1="236" y1="143" x2="120" y2="182" stroke="#6f777e" stroke-width="5" stroke-linecap="round"/>';
   b += '<circle cx="236" cy="143" r="7" fill="#b7bec4" stroke="#5f676e" stroke-width="1.5"/>';
   if (cond !== 'loose') b += '<path d="M231 143 h10 M236 138 v10" stroke="#3b4248" stroke-width="1.5"/><path d="M243 140 q8 3 4 10" fill="none" stroke="#c9a23a" stroke-width="2"/>';
-  else b += '<circle cx="248" cy="150" r="5" fill="#b7bec4" stroke="#5f676e"/><text x="258" y="196" font-size="11.5" fill="#ffcf7a" font-family="B612,sans-serif">no cotter pin, nut backed off</text>';
-  b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="B612,sans-serif">Right elevator, trim tab and its push rod</text>`;
-  if (wiggle) b += `<text x="16" y="198" font-size="12" fill="${cond === 'loose' ? '#ffcf7a' : '#9fe3b5'}" font-family="B612,sans-serif">${cond === 'loose' ? 'The tab moves freely by hand: there is play in it' : 'The tab is firm: no play'}</text>`;
+  else b += '<circle cx="248" cy="150" r="5" fill="#b7bec4" stroke="#5f676e"/><text x="258" y="196" font-size="11.5" fill="#ffcf7a" font-family="Archivo,sans-serif">no cotter pin, nut backed off</text>';
+  b += `<text x="16" y="26" font-size="12" fill="#c4ccd4" font-family="Archivo,sans-serif">Right elevator, trim tab and its push rod</text>`;
+  if (wiggle) b += `<text x="16" y="198" font-size="12" fill="${cond === 'loose' ? '#ffcf7a' : '#9fe3b5'}" font-family="Archivo,sans-serif">${cond === 'loose' ? 'The tab moves freely by hand: there is play in it' : 'The tab is firm: no play'}</text>`;
   return svg(b, 'Elevator trim tab close-up');
 }
 
@@ -105,13 +105,13 @@ export function pitotSVG({ cover = false, blocked = false }) {
   b += '<circle cx="170" cy="130" r="42" fill="#c7ced3" stroke="#8a939a" stroke-width="3"/>';
   if (cover) {
     b += '<circle cx="170" cy="130" r="46" fill="#d62a1f" stroke="#8f1510" stroke-width="3"/>';
-    b += '<path d="M200 160 q40 20 30 46 l26 -6 q8 -30 -40 -50 Z" fill="#d62a1f"/><text x="236" y="196" font-size="8.5" fill="#fff" transform="rotate(-62 236 196)" font-family="B612,sans-serif" font-weight="700">REMOVE BEFORE FLIGHT</text>';
+    b += '<path d="M200 160 q40 20 30 46 l26 -6 q8 -30 -40 -50 Z" fill="#d62a1f"/><text x="236" y="196" font-size="8.5" fill="#fff" transform="rotate(-62 236 196)" font-family="Archivo,sans-serif" font-weight="700">REMOVE BEFORE FLIGHT</text>';
   } else if (blocked) {
     b += '<circle cx="170" cy="130" r="22" fill="#7a5a36"/>';
     for (let i = 0; i < 9; i++) b += `<circle cx="${160 + (i * 7) % 22}" cy="${120 + (i * 11) % 22}" r="${2 + (i % 3)}" fill="#5d4126"/>`;
-    b += '<text x="170" y="196" font-size="12" fill="#ffcf7a" text-anchor="middle" font-family="B612,sans-serif">Dried mud in the opening (a wasp nest)</text>';
+    b += '<text x="170" y="196" font-size="12" fill="#ffcf7a" text-anchor="middle" font-family="Archivo,sans-serif">Dried mud in the opening (a wasp nest)</text>';
   } else b += '<circle cx="170" cy="130" r="22" fill="#121416"/><circle cx="163" cy="122" r="5" fill="#2a2f33"/>';
-  b += `<text x="16" y="26" font-size="12" fill="#3a434a" font-family="B612,sans-serif">Pitot tube, under the left wing, from the front</text>`;
+  b += `<text x="16" y="26" font-size="12" fill="#3a434a" font-family="Archivo,sans-serif">Pitot tube, under the left wing, from the front</text>`;
   return svg(b, 'Pitot tube from the front', '#9aa5ad');
 }
 
@@ -121,12 +121,12 @@ export function fuelSVG({ L = 20, R = 20, dipped = { L: false, R: false } }) {
   const stick = (x, gal, on, name) => {
     let s = `<rect x="${x}" y="30" width="26" height="150" rx="4" fill="rgba(235,245,255,.12)" stroke="rgba(235,245,255,.6)"/>`;
     if (on) { const h = Math.min(1, gal / 26.5) * 146; s += `<rect x="${x + 2}" y="${178 - h}" width="22" height="${h}" rx="3" fill="#3d9bff" opacity=".75"/>`; }
-    for (let g = 0; g <= 25; g += 5) { const y = 178 - (g / 26.5) * 146; s += `<line x1="${x + 26}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="#c4ccd4"/><text x="${x + 37}" y="${y + 4}" font-size="11" fill="#c4ccd4" font-family="B612 Mono,monospace">${g}</text>`; }
-    s += `<text x="${x + 13}" y="198" font-size="12" fill="#dfe6ec" text-anchor="middle" font-family="B612,sans-serif">${name}</text>`;
-    s += on ? `<text x="${x + 13}" y="22" font-size="13" fill="#9fd0ff" text-anchor="middle" font-family="B612 Mono,monospace">${gal.toFixed(0)} gal</text>` : `<text x="${x + 13}" y="22" font-size="11" fill="#8f979e" text-anchor="middle" font-family="B612,sans-serif">not dipped</text>`;
+    for (let g = 0; g <= 25; g += 5) { const y = 178 - (g / 26.5) * 146; s += `<line x1="${x + 26}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="#c4ccd4"/><text x="${x + 37}" y="${y + 4}" font-size="11" fill="#c4ccd4" font-family="IBM Plex Mono,monospace">${g}</text>`; }
+    s += `<text x="${x + 13}" y="198" font-size="12" fill="#dfe6ec" text-anchor="middle" font-family="Archivo,sans-serif">${name}</text>`;
+    s += on ? `<text x="${x + 13}" y="22" font-size="13" fill="#9fd0ff" text-anchor="middle" font-family="IBM Plex Mono,monospace">${gal.toFixed(0)} gal</text>` : `<text x="${x + 13}" y="22" font-size="11" fill="#8f979e" text-anchor="middle" font-family="Archivo,sans-serif">not dipped</text>`;
     return s;
   };
   b += stick(60, L, dipped.L, 'Left tank') + stick(210, R, dipped.R, 'Right tank');
-  b += '<text x="170" y="104" font-size="11" fill="#8f979e" text-anchor="middle" font-family="B612,sans-serif">gallons</text>';
+  b += '<text x="170" y="104" font-size="11" fill="#8f979e" text-anchor="middle" font-family="Archivo,sans-serif">gallons</text>';
   return svg(b, 'Fuel stick readings for the two tanks');
 }

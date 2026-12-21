@@ -115,7 +115,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     const P = await p.evaluate(() => __as.store && JSON.parse(JSON.stringify({ n: document.querySelectorAll('#panel .part').length })));
     let s = await p.evaluate(() => ({ mode: __as.mode, cur: document.querySelector('#modes [aria-current="page"]')?.dataset.mode, h2: document.querySelector('#panel h2')?.textContent, kick: document.querySelector('#title .kick').textContent }));
     ok(s.mode === 'study' && s.cur === 'study' && /part at a time/.test(s.h2), `#study opens the Study home ("${s.h2}")`);
-    ok(s.kick === 'Section 08', `kicker "${s.kick}"`);
+    ok(s.kick === 'Section 8', `kicker "${s.kick}"`);
     ok(await shown(p, '#panel') && !(await shown(p, '#info')) && !(await shown(p, '#pieces')) && !(await shown(p, '#t-day')) && !(await shown(p, '#tfr')) && await shown(p, '#drape'), 'Study: the panel replaces the card; pieces, clock and TFR switch hidden; chart-on-land kept');
     ok(await p.evaluate(() => document.querySelector('#panel').getBoundingClientRect().top < document.querySelector('#chartcard').getBoundingClientRect().top), 'Study: the panel sits above the chart');
     ok(P.n >= 2 && await p.evaluate(() => [...document.querySelectorAll('#panel .part .btn')].every((a) => /^Start/.test(a.textContent))), `Study home: ${P.n} part cards, each with Start`);

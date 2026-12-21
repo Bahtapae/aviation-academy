@@ -215,7 +215,7 @@ export const LESSONS = [
           { t: 'It cannot have moved in 12 minutes', w: '15 knots for 12 minutes is 3 NM, and the scan itself can be 15 to 20 minutes older than the stamp.' }],
           ex: '12 minutes at 15 knots is 3 NM. Add up to 20 minutes for the age of the scans behind the mosaic and it is about 8 NM. A radar picture shows where the storm was.', rv: { ev: ['map#radar'] } } } },
       { k: 'see', h: 'A microburst on take-off', sc: { place: 'storm', views: ['micro'], p: { stage: 1.5 }, mk: ['micro'] }, src: 'FAA-H-8083-28B, 22.7.3 and 22.7.3.1',
-        t: ['A [[microburst]] is a small, violent downdraft that spreads out when it hits the ground. It is usually less than 2.5 miles across and over in 5 to 15 minutes.', 'Follow the magenta path of an airplane taking off through one.'],
+        t: ['A [[microburst]] is a small, violent downdraft that spreads out when it hits the ground. It is usually less than 2.5 miles across and over in 5 to 15 minutes.', 'Follow the orange path of an airplane taking off through one.'],
         ok: 'First a headwind and a jump in airspeed, then the downdraft, then a tailwind that takes away airspeed and climb close to the ground. The gain at the start is the warning.' },
       { k: 'fresh', h: 'Pick the plan', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 1.5 } }, pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }]], src: 'FAA-H-8083-28B, 22.8.2 (thunderstorm avoidance guidance)',
         t: 'You are 25 NM south-east of KXYZ at 5,500 ft, bound for an airport north of the storm.',

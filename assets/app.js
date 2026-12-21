@@ -541,28 +541,8 @@
   document.getElementById('dev-off').addEventListener('click', () => { setDev(false); document.getElementById('dev-pass').focus(); });
   paintDev();
 
-  // ---------- theme ----------
-  function initTheme() {
-    const btn = document.getElementById('theme-toggle');
-    let pref = null;
-    try { pref = localStorage.getItem('aa-theme'); } catch (e) {}
-    const apply = (t) => {
-      if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
-      const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      btn.textContent = dark ? 'Light' : 'Dark';
-      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    };
-    apply(pref);
-    btn.addEventListener('click', () => {
-      const dark = document.documentElement.getAttribute('data-theme') ? document.documentElement.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      pref = dark ? 'light' : 'dark';
-      try { localStorage.setItem('aa-theme', pref); } catch (e) {}
-      apply(pref);
-    });
-  }
-
   // ---------- boot ----------
-  load(); initTheme();
+  load();
   // The course doesn't need the lesson data, so it renders right away (and still works if that data fails to load).
   let early = null;
   if (!location.hash.replace(/^#\/?/, '') || /^#\/course/.test(location.hash)) {

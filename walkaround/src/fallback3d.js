@@ -235,28 +235,28 @@ function restoreInputs() {
   setTimeout(put, 200);
 }
 
-// ------------------------------------------------------------------ the look (the site's navy, magenta and paper)
+// ------------------------------------------------------------------ the look (the site's charcoal, orange and white)
 function injectCSS() {
   if (document.getElementById('fb3d-css')) return;
   const st = document.createElement('style'); st.id = 'fb3d-css';
   st.textContent = `
 .fb3d-on canvas.fb3d-stub{display:none!important}
-.fb3d{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:10px;padding:14px;box-sizing:border-box;overflow:auto;background:#EEF3EF;color:#18232B;font-family:B612,"Segoe UI",system-ui,sans-serif}
+.fb3d{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:10px;padding:14px;box-sizing:border-box;overflow:auto;background:#EEF1F3;color:#18232B;font-family:Archivo,"Segoe UI",system-ui,sans-serif}
 .fb3d[hidden]{display:none}
-.fb3d-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #CFD9D2;border-left:5px solid #A8236E;border-radius:10px;padding:10px 12px;box-shadow:0 2px 10px rgba(16,32,44,.08)}
-.fb3d-bar svg{width:22px;height:22px;color:#A8236E;flex:none}
+.fb3d-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #D5DBDE;border-left:5px solid #FF5E1A;border-radius:10px;padding:10px 12px;box-shadow:0 2px 10px rgba(16,32,44,.08)}
+.fb3d-bar svg{width:22px;height:22px;color:#D94A0C;flex:none}
 .fb3d-bar p{margin:0;flex:1 1 240px;font-size:.95rem;line-height:1.4}
 .fb3d-bar b{font-weight:700}
 .fb3d-retry{font:inherit;font-weight:700;font-size:.92rem;background:#18232B;color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
 .fb3d-retry:hover{background:#2A3A46}.fb3d-retry:focus-visible{outline:3px solid #1D5FA8;outline-offset:2px}
 .fb3d-note{margin:0;font-size:.88rem;color:#52626A;background:#fff;border-radius:8px;padding:8px 12px}
 .fb3d-alt{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
-.fb3d-alt .fb-card{background:#fff;border:1px solid #CFD9D2;border-radius:10px;padding:12px 14px}
+.fb3d-alt .fb-card{background:#fff;border:1px solid #D5DBDE;border-radius:10px;padding:12px 14px}
 .fb3d-alt h3{margin:0 0 6px;font-size:1rem}
 .fb3d-alt p{margin:0 0 6px;line-height:1.45;font-size:.93rem}
 .fb3d-alt .fb-need{border-left:4px solid #8A6400;background:#FFF8E1}
-.fb3d-alt button.fb-go{font:inherit;font-weight:700;background:#A8236E;color:#fff;border:0;border-radius:8px;padding:8px 13px;cursor:pointer;min-height:38px}
-.fb3d-alt button.fb-go.ghost{background:#fff;color:#18232B;border:1px solid #CFD9D2}
+.fb3d-alt button.fb-go{font:inherit;font-weight:700;background:#FF5E1A;color:#14181B;border:0;border-radius:8px;padding:8px 13px;cursor:pointer;min-height:38px}
+.fb3d-alt button.fb-go.ghost{background:#fff;color:#18232B;border:1px solid #D5DBDE}
 .fb3d-alt figure{margin:0}
 .fb3d-alt figcaption{font-size:.85rem;color:#52626A;margin-top:4px}
 @media (max-width:760px){.fb3d{padding:10px;gap:8px}.fb3d-bar{padding:8px 10px}.fb3d-bar p{font-size:.9rem}}

@@ -343,7 +343,7 @@ export const DIAGRAMS = {
         <text x="120" y="247" class="t mute" font-size="9" text-anchor="middle">crankshaft (propeller)</text>
         <text id="sname" x="196" y="40" class="t" font-size="19" font-weight="700"></text>
         <text id="sturn" x="196" y="58" class="t mute" font-size="10.5"></text>
-        <foreignObject x="192" y="66" width="186" height="110"><div xmlns="http://www.w3.org/1999/xhtml" id="sdesc" style="font:11.5px/1.4 B612,system-ui,sans-serif;color:#18232B"></div></foreignObject>
+        <foreignObject x="192" y="66" width="186" height="110"><div xmlns="http://www.w3.org/1999/xhtml" id="sdesc" style="font:11.5px/1.4 Archivo,system-ui,sans-serif;color:#18232B"></div></foreignObject>
         ${st.map((n, i) => `<g id="sb${i}"><rect x="${196 + i * 46}" y="186" width="42" height="24" rx="5" fill="#fff" stroke="#C5CDD2"/><text x="${217 + i * 46}" y="202" class="t" font-size="${i === 1 ? 8 : 9}" text-anchor="middle">${n}</text></g>`).join('')}
         <text id="sang" x="196" y="230" class="t mute" font-size="10"></text>
       </svg>`;
@@ -376,7 +376,7 @@ export const DIAGRAMS = {
       const lanes = [['Battery current', 'amps'], ['Starter turning', 'crank'], ['Magneto sparks', 'spark'], ['Fuel flow', 'ff'], ['RPM', 'rpm'], ['Oil pressure', 'oil']];
       return `<svg viewBox="0 0 380 236" class="dg" data-dg="timeline" role="img" aria-label="Time line of the engine start">
         ${lanes.map(([n, id], i) => `<text x="4" y="${28 + i * 34}" class="t" font-size="10">${n}</text><line x1="96" x2="372" y1="${30 + i * 34}" y2="${30 + i * 34}" stroke="#E1E6E9"/><path id="tl-${id}" d="" fill="none" stroke-width="2.4"/>`).join('')}
-        <line id="tl-now" x1="96" x2="96" y1="8" y2="214" stroke="#A8236E" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line id="tl-now" x1="96" x2="96" y1="8" y2="214" stroke="#D94A0C" stroke-width="1.5" stroke-dasharray="3 3"/>
         <text x="96" y="230" class="t mute" font-size="9">0 s</text><text id="tl-end" x="372" y="230" class="t mute" font-size="9" text-anchor="end">60 s</text>
       </svg>`;
     },

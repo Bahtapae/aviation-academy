@@ -854,7 +854,7 @@ export async function start() {
     if (teach() && A.pending === 'hsa') dg.highlight(-132, 380);
     else if (teach() && (sid === 'taxiin' || sid === 'park')) dg.highlight(ps.x, ps.y);
     else dg.highlight(null);
-    $('#dgnote').textContent = teach() && r ? 'Blue: your route. Pink bar: where you stop.' : '';
+    $('#dgnote').textContent = teach() && r ? 'Blue: your route. Orange bar: where you stop.' : '';
   }
 
   // ---- clicking a switch in the 3D cockpit
@@ -1025,15 +1025,15 @@ export async function start() {
     for (const b of GROUND.obstacles) { mg.fillStyle = '#5a5f66'; mg.fillRect(X(b.x - b.w / 2), Y(b.y + b.d / 2), b.w * k, b.d * k); }
     if (o.onGround) { // taxiway centrelines and names, hold lines (across the taxiway, on the side where you wait)
       mg.strokeStyle = '#e8c33a'; mg.lineWidth = 1.5; for (const t of GROUND.twys) { mg.beginPath(); mg.moveTo(X(t.a[0]), Y(t.a[1])); mg.lineTo(X(t.b[0]), Y(t.b[1])); mg.stroke(); }
-      mg.fillStyle = '#f4d547'; mg.font = 'bold 22px B612, sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle';
+      mg.fillStyle = '#f4d547'; mg.font = 'bold 22px Archivo, sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle';
       for (const t of AP.taxiways) { const a = t.pts[0], b = t.pts[1], mx2 = t.id === 'A' ? -120 : (a[0] + b[0]) / 2, my = t.id === 'A' ? clamp(o.y + 120, -20, 1540) : (a[1] + b[1]) / 2; mg.fillText(t.id, X(mx2) + (t.id === 'A' ? -16 : 0), Y(my) - (t.id === 'A' ? 0 : 16)); }
       mg.strokeStyle = '#f4d547'; mg.lineWidth = 3;
       for (const h of AP.holds) { mg.beginPath(); if (h.hold === 'W' || h.hold === 'E') { mg.moveTo(X(h.x), Y(h.y - 6)); mg.lineTo(X(h.x), Y(h.y + 6)); } else { mg.moveTo(X(h.x - 6), Y(h.y)); mg.lineTo(X(h.x + 6), Y(h.y)); } mg.stroke(); }
-      if (teach() && atc && (steps[step]?.id === 'taxiin' || steps[step]?.id === 'park')) { const p = parkSpot(mis); mg.strokeStyle = '#E58BD0'; mg.lineWidth = 3; mg.beginPath(); mg.arc(X(p.x), Y(p.y), Math.max(6, p.tol * k), 0, 7); mg.stroke(); }
+      if (teach() && atc && (steps[step]?.id === 'taxiin' || steps[step]?.id === 'park')) { const p = parkSpot(mis); mg.strokeStyle = '#FF8A57'; mg.lineWidth = 3; mg.beginPath(); mg.arc(X(p.x), Y(p.y), Math.max(6, p.tol * k), 0, 7); mg.stroke(); }
     } else if (teach()) { // the pattern for runway 36
-      mg.setLineDash([8, 8]); mg.strokeStyle = 'rgba(229,139,208,.9)'; mg.lineWidth = 2; mg.beginPath(); mg.moveTo(X(0), Y(1700)); mg.lineTo(X(-1100), Y(1700)); mg.lineTo(X(-1100), Y(-1150)); mg.lineTo(X(0), Y(-1150)); mg.lineTo(X(0), Y(0)); mg.stroke(); mg.setLineDash([]);
+      mg.setLineDash([8, 8]); mg.strokeStyle = 'rgba(255,138,87,.9)'; mg.lineWidth = 2; mg.beginPath(); mg.moveTo(X(0), Y(1700)); mg.lineTo(X(-1100), Y(1700)); mg.lineTo(X(-1100), Y(-1150)); mg.lineTo(X(0), Y(-1150)); mg.lineTo(X(0), Y(0)); mg.stroke(); mg.setLineDash([]);
     }
-    mg.fillStyle = '#fff'; mg.font = 'bold 20px B612, sans-serif'; mg.textAlign = 'center'; mg.fillText('36', X(0), Y(-60) + (o.onGround ? 0 : 6)); mg.fillText('18', X(0), Y(1590));
+    mg.fillStyle = '#fff'; mg.font = 'bold 20px Archivo, sans-serif'; mg.textAlign = 'center'; mg.fillText('36', X(0), Y(-60) + (o.onGround ? 0 : 6)); mg.fillText('18', X(0), Y(1590));
     if (o.onGround) { mg.fillText('27', X(400 - 40), Y(1000) - 14); mg.fillText('9', X(-560 + 30), Y(1000) - 14); }
     // the other airplanes, then you
     if (atc) for (const [, a] of others()) { mg.save(); mg.translate(X(a.x), Y(a.y)); mg.rotate((a.hdg || 0) * D2R); mg.fillStyle = '#cfe3ff'; mg.strokeStyle = '#111'; mg.lineWidth = 1.5; mg.beginPath(); mg.moveTo(0, -10); mg.lineTo(7, 8); mg.lineTo(0, 4); mg.lineTo(-7, 8); mg.closePath(); mg.fill(); mg.stroke(); mg.restore(); }

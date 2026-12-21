@@ -130,7 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let wrongN = 0; const wrongIds = [];
     for (let i = 0; i < 6; i++) {
       const s = await question((kind, id) => kind === 'choice' || WRONG.includes(id)); const w = s.wrong;
-      if (w) { wrongN++; wrongIds.push(s.id); ok(/Not this one/.test(s.verdict) && /The answer is|is pulsing|now shows|magenta arrow/.test(await p.locator('#fb').textContent()) && s.ev, `${s.id}: a wrong answer is marked, the right one named, and the evidence shown`); if (SHOTS) await shot(`wrong-${s.id}`); }
+      if (w) { wrongN++; wrongIds.push(s.id); ok(/Not this one/.test(s.verdict) && /The answer is|is pulsing|now shows|orange arrow/.test(await p.locator('#fb').textContent()) && s.ev, `${s.id}: a wrong answer is marked, the right one named, and the evidence shown`); if (SHOTS) await shot(`wrong-${s.id}`); }
       await finishQ(s.st);
     }
     const saved = await p.evaluate(() => Object.keys(__ap.store.test.res).length);

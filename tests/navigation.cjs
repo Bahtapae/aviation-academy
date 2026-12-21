@@ -601,10 +601,10 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(/reverse sensing/.test(await p.textContent('#panel')), 'VOR playground: flying opposite the course set, it explains reverse sensing');
     await p.click('[data-x=to]'); await p.waitForTimeout(200); x = await p.evaluate(() => __nav.explore.state());
     ok(x.vor.flag === 'TO' && Math.abs(x.vor.dev) < 1, `VOR playground: "Center it with TO" (${x.vor.obs}, TO)`);
-    // ---- the dark theme, and the course page
+    // ---- the panel is dark with light text, and the course page
     await p.emulateMedia({ colorScheme: 'dark' }); await p.evaluate(() => { location.hash = 'test'; }); await p.waitForTimeout(300);
     const lum = await p.evaluate(() => { const L = (c) => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }; return { bg: L(getComputedStyle(document.body).backgroundColor), fg: L(getComputedStyle(document.querySelector('#panel h2')).color) }; });
-    ok(lum.bg < 0.12 && lum.fg > 0.7, `dark theme: dark page, light text (${lum.bg.toFixed(2)} / ${lum.fg.toFixed(2)})`);
+    ok(lum.bg < 0.12 && lum.fg > 0.7, `panel colors: dark page, light text (${lum.bg.toFixed(2)} / ${lum.fg.toFixed(2)})`);
     await p.goto('http://site.test/#/course/9'); await p.waitForTimeout(600);
     const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('#nv-status')?.textContent, real: /What’s real and what’s made up/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
     ok(cp.s === 'navigation/#study' && cp.t === 'navigation/#test' && cp.x === 'navigation/#explore' && cp.real && !cp.later, 'course page: Section 9 is open, with Study, Test and Explore and "What’s real and what’s made up"');

@@ -74,7 +74,7 @@ export const CARD_VISUALS = {
 
   workload(v) {
     const W = 440, base = 150, bw = 70;
-    const g = v.phases.map(([n, h], i) => { const x = 14 + i * 85, hh = Math.round(h * 110); return zone(i, `<rect x="${x}" y="${base - hh}" width="${bw}" height="${hh}" rx="5" fill="${h > 0.8 ? '#A8236E' : h > 0.5 ? '#C98A2B' : '#6FA06B'}" opacity=".85"/><text x="${x + bw / 2}" y="${base + 16}" font-size="10.5" text-anchor="middle" fill="${INK}">${n.split(' and ').map((s, k) => `<tspan x="${x + bw / 2}" dy="${k ? 12 : 0}">${esc(k ? 'and ' + s : s)}</tspan>`).join('')}</text>`, n); }).join('');
+    const g = v.phases.map(([n, h], i) => { const x = 14 + i * 85, hh = Math.round(h * 110); return zone(i, `<rect x="${x}" y="${base - hh}" width="${bw}" height="${hh}" rx="5" fill="${h > 0.8 ? '#D94A0C' : h > 0.5 ? '#C98A2B' : '#6FA06B'}" opacity=".85"/><text x="${x + bw / 2}" y="${base + 16}" font-size="10.5" text-anchor="middle" fill="${INK}">${n.split(' and ').map((s, k) => `<tspan x="${x + bw / 2}" dy="${k ? 12 : 0}">${esc(k ? 'and ' + s : s)}</tspan>`).join('')}</text>`, n); }).join('');
     return svg(W, 190, v.alt, `<path d="M8 ${base} H${W - 8}" stroke="${MUTE}"/>${T(8, 14, 'How busy the pilot is', { size: 11, bold: true, fill: MUTE })}${g}`);
   },
 
@@ -95,7 +95,7 @@ export const CARD_VISUALS = {
       <path d="M40 74 H200" stroke="#59636B" stroke-width="5"/>${T(120, 92, 'runway, 800 feet above sea level', { anchor: 'middle', size: 10.5 })}
       <path d="M200 74 L252 41" stroke="${BLUE}" stroke-width="2" stroke-dasharray="5 4"/><path d="M247 34 l14 1 -7 12z" fill="${BLUE}"/><path d="M262 38 H296" stroke="${MUTE}" stroke-width="1" stroke-dasharray="2 3"/>
       <path d="M278 38 V170" stroke="${MUTE}" stroke-width="1.5"/><path d="M272 38 h12 M272 170 h12" stroke="${MUTE}" stroke-width="1.5"/>${T(300, 132, 'altimeter: 1,100 feet', { size: 10.5, bold: true })}${T(300, 146, '(above sea level)', { size: 10 })}
-      <path d="M292 38 V74" stroke="#A8236E" stroke-width="2.5"/><path d="M287 74 h10" stroke="#A8236E" stroke-width="2"/>${T(300, 56, '300 feet above', { size: 10.5, bold: true, fill: '#8A1D5B' })}${T(300, 69, 'the runway', { size: 10.5, bold: true, fill: '#8A1D5B' })}`;
+      <path d="M292 38 V74" stroke="#D94A0C" stroke-width="2.5"/><path d="M287 74 h10" stroke="#D94A0C" stroke-width="2"/>${T(300, 56, '300 feet above', { size: 10.5, bold: true, fill: '#A03400' })}${T(300, 69, 'the runway', { size: 10.5, bold: true, fill: '#A03400' })}`;
     return `<figure class="jfig2">${svg(440, 192, 'A side view drawn to scale: the runway sits 800 feet above sea level. The airplane climbing above it is 1,100 feet above sea level on the altimeter, which is 300 feet above the runway.', g)}<figcaption>The altimeter counts from sea level, not from the runway: 1,100 − 800 = 300 feet.</figcaption></figure>`;
   },
 
@@ -103,7 +103,7 @@ export const CARD_VISUALS = {
     // to scale along the track: 8.8 px a mile, the airplane's nose at x 66, the storm line at x 330 (30 miles)
     const g = `<rect width="440" height="170" rx="10" fill="#EEF3F7"/>
       <path d="M330 18 v134" stroke="#5B6470" stroke-width="16" stroke-linecap="round" opacity=".55"/>${T(330, 166, 'storm line', { anchor: 'middle', size: 10.5, bold: true })}
-      <path d="M154 18 v134" stroke="#A8236E" stroke-width="2" stroke-dasharray="6 5"/>${T(154, 14, '20 miles from the line', { anchor: 'middle', size: 10, fill: '#8A1D5B', bold: true })}
+      <path d="M154 18 v134" stroke="#D94A0C" stroke-width="2" stroke-dasharray="6 5"/>${T(154, 14, '20 miles from the line', { anchor: 'middle', size: 10, fill: '#A03400', bold: true })}
       <path d="M66 86 l-26 -8 v16z" fill="${BLUE}"/>${T(36, 112, 'you, 105 knots →', { anchor: 'start', size: 10.5, fill: BLUE, bold: true })}
       <path d="M66 86 H318" stroke="${MUTE}" stroke-width="1.2"/>${T(242, 80, '30 miles', { anchor: 'middle', size: 11, bold: true })}
       ${T(392, 90, '← 15 knots', { anchor: 'middle', size: 10.5, bold: true, fill: '#5B6470' })}

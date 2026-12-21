@@ -1,4 +1,4 @@
-/* Aviation Academy — the self-paced course: outline, home page, and Section 1.
+/* Aviation Academy: the self-paced course: outline, home page, and Section 1.
    Facts here were checked against FAA sources on 2026-12-02 (see SOURCES at the bottom of SECTION 1).
    Progress lives in this browser only. */
 window.AACourse = (() => {
@@ -96,193 +96,127 @@ window.AACourse = (() => {
     const places = SECTIONS.filter((s) => s.built).map((s) => ({ s, p: placeOf(s) })).filter((x) => x.p);
     return { any: places.some((x) => x.p.started), next: places.find((x) => !x.p.done) || null, done: places.filter((x) => x.p.done).map((x) => x.s) };
   }
-  const ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
-  function nextCardHTML(ns) {
-    const { s, p } = ns.next, pct = Math.round(Math.min(1, p.frac) * 100);
-    const hint = p.done ? '' : p.frac >= 1 ? ' · Study is done: the test is next' : '';
-    const nums = ns.done.map((x) => x.n), doneLine = nums.length ? `<span class="next-done">Finished: ${nums.length === 1 ? `Section ${nums[0]}` : `Sections ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`}</span>` : '';
-    return `<a class="start-card next-card" href="#/course/${s.n}" aria-describedby="start-desc">
-          <span class="start-tag">${p.started ? 'Continue where you are' : 'Your next section'}</span>
-          <span class="next-sec">Section ${s.n} of ${SECTIONS.length}</span>
-          <h2 class="start-h">${esc(s.title)}</h2>
-          <span class="start-desc" id="start-desc">${esc(s.about)}</span>
-          <span class="next-prog"><span class="next-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span>${esc(p.line)}${hint}</span></span>
-          ${doneLine}
-          <span class="btn start-btn">${p.started ? 'Continue' : 'Start'} section ${s.n}${ARROW}</span>
-        </a>`;
-  }
-
   // ---------- home ----------
-  // Two halves on a wide screen: on the left, the "hangar stage", the course's Cessna 172S on a turntable (a still
-  // picture first, then live 3D from assets/home3d.js when the screen can show it); on the right, where the student
-  // is, the Section 5 preview, and the eleven sections, each on its own card with a picture made from the course's own
-  // 3D models (walkaround/capture-home.cjs). As a card comes to the middle of the screen, the stage poses the airplane
-  // for it. On a phone the stage is a picture at the top, with a button that turns it into 3D.
-  const SEC_PIC = { becoming: 'The Cessna lined up on a runway at sunrise, on a small round world', basics: 'The Cessna parked on a small round world, its ailerons, elevator and rudder in magenta and deflected', flight: 'The Cessna in a climbing turn over a small round world, with arrows for lift, weight, thrust and drag',
-    systems: 'The Cessna parked with its top cowling off and set on the ground, the engine bay lit', performance: 'The Cessna balanced on a magenta wedge under its center of gravity, two bags beside it', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
-    airports: 'The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'A magenta course line over farmland, with a barn, a silo and a water tower as checkpoints',
-    judgment: 'The Cessna on the ramp facing a building thunderstorm', planning: 'A dashed route between two airports, with checkpoints along the way', explore: 'The Cessna parked with the pilot’s door open and the cabin lit', test: 'The Cessna on short final for runway 36, flaps down' };
-  // a section page's title block and its cover (the same picture as its homepage card, larger)
+  // The opening screen: the course's Cessna 172S flying over a small round world that turns under it, with the headline in
+  // the sky behind the airplane. A still picture first (assets/home/stage-*.webp), then the same scene live in 3D
+  // (assets/home3d.js) when the screen can show it; on a phone, a button turns it into 3D. Under it: where the student is,
+  // and the views of the airplane. Then the eleven sections, each on its own color with a picture made from the course's
+  // own 3D models (walkaround/capture-home.cjs), the Section 5 preview, and the two flying pages.
+  const SEC_PIC = { becoming: 'The Cessna lined up on a runway in the early sun, beside an orange windsock', basics: 'The Cessna parked on a small round world, its ailerons, elevator and rudder in orange and deflected', flight: 'The Cessna flying over a small round world, with arrows for lift, weight, thrust and drag',
+    systems: 'The Cessna parked with its top cowling off, showing the engine', performance: 'The Cessna balanced on a wedge under its center of gravity, two bags beside it', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
+    airports: 'The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'An orange course line over farmland, with a barn, a silo and a water tower as checkpoints',
+    judgment: 'The Cessna on the ramp with a thunderstorm building behind it', planning: 'A dashed route between two airports, with checkpoints along the way', explore: 'The Cessna parked with the pilot’s door open', test: 'The Cessna on short final for runway 36, flaps down' };
+  // each section's own color: the sky behind its picture, and the ink that reads on it
+  const SEC_SKY = { becoming: '#FFC46B', basics: '#8CCBF2', flight: '#DCEEF8', systems: '#39454F', performance: '#FF8244', weather: '#5AA5E3', airports: '#FFD84D', airspace: '#12407A', navigation: '#F4E3A6', judgment: '#B7C2CB', planning: '#8CCBF2', explore: '#8CCBF2', test: '#FF8A4C' };
+  const DARK_SKY = new Set(['systems', 'airspace']);
+  const skyOf = (id) => `class="on-sky${DARK_SKY.has(id) ? ' dark-sky' : ''}" style="--sky:${SEC_SKY[id] || '#8CCBF2'}"`;
+  const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-s.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="${sizes}" width="1120" height="700" decoding="async" ${extra}>`;
+  // a section page's title block: the section's own color across the page, with its picture
   function secTop(id) {
-    const s = byId(id), fin = finished(s), st = s.built ? statusOf(s) : 'Coming later';
-    return `<header class="sec-top${s.built ? '' : ' is-later-top'}"><div class="st-text"><div class="crumbs"><a href="#/">Course</a> / Section ${s.n}</div>
-      <p class="sec-kick"><span>Section ${pad2(s.n)}</span><span class="sec-st${fin ? ' done' : ''}">${esc(fin ? 'Complete' : st)}</span></p>
-      <h1>${esc(s.title)}</h1><p class="sec-about">${esc(s.about)}</p></div>${coverHTML(id)}</header>`;
+    const s = byId(id), fin = finished(s), p = s.built ? placeOf(s) : null, st = !s.built ? 'Coming later' : fin ? 'Complete' : p && p.started ? statusOf(s) : '';
+    return `<header class="sec-top${s.built ? '' : ' is-later-top'}"><div ${skyOf(id)}><div class="st-text"><div class="crumbs"><a href="#/">Course</a> <span>Section ${s.n} of ${SECTIONS.length}</span>${st ? `<span class="sec-st${fin ? ' done' : ''}">${esc(st)}</span>` : ''}</div>
+      <h1>${esc(s.title)}</h1><p class="sec-about">${esc(s.about)}</p></div><figure class="ck-cover"><picture><source media="(min-width: 1100px)" srcset="assets/home/sec-${id}-w.webp">${picHTML(id, '100vw', `alt="${esc(SEC_PIC[id] || '')}" fetchpriority="high"`)}</picture></figure></div></header>`;
   }
-  // where each cover's subject sits, so a narrow crop keeps it in view
-  const COVER_FOCUS = { becoming: '30% 62%', basics: '50% 56%', flight: '60% 42%', systems: '44% 58%', performance: '52% 56%', weather: '42% 46%', airports: '50% 62%', airspace: '50% 50%', navigation: '56% 52%', judgment: '36% 56%', planning: '46% 52%' };
-  const coverHTML = (id) => `<figure class="ck-cover" style="--focus:${COVER_FOCUS[id] || '50% 50%'}"><img src="assets/home/sec-${id}.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="(min-width: 980px) 56vw, 100vw" width="1600" height="1000" alt="${esc(SEC_PIC[id] || '')}" fetchpriority="high" decoding="async"></figure>`;
-  // what the stage shows for each section (the airplane's pose is set in walkaround/src/home/stage.js)
-  const STAGE_CAP = {
-    home: 'The airplane this whole course is built around.',
-    becoming: 'The pilot’s door, open. The left seat is where this course is headed.',
-    basics: 'Ailerons, elevator and rudder, moving the way the controls move them.',
-    flight: 'Flaps down, 30°: more lift and more drag, for a slower, steeper approach.',
-    systems: 'Top cowling raised: the engine bay. The 172S has a 180-horsepower Lycoming IO-360.',
-    performance: 'Baggage door open. Where you put the load moves the center of gravity.',
-    weather: 'Weather decides many flights before the engine ever starts.',
-    airports: 'Anti-collision, position and landing lights on, as for a flight at night.',
-    airspace: 'Seen from above. Airspace is the map you can’t see, drawn around every airport.',
-    navigation: 'Master and avionics on: the radios and instruments you navigate with.',
-    judgment: 'Every flight starts with one decision: go, or no-go.',
-    planning: 'Fuel cap open. Every cross-country plan starts with the fuel on board.',
-  };
-  const pad2 = (n) => String(n).padStart(2, '0');
+  // the views of the airplane on the opening screen (the camera and the pose are set in walkaround/src/home/stage.js)
+  const VIEWS = [
+    { id: 'home', name: 'In flight' },
+    { id: 'controls', name: 'Controls', say: 'Ailerons, elevator and rudder, moving the way the controls move them.' },
+    { id: 'flaps', name: 'Flaps', say: 'Flaps down 30°: more lift and more drag, for a slower, steeper approach.' },
+    { id: 'engine', name: 'Engine', say: 'The top cowling is off. The 172S has a 180-horsepower Lycoming IO-360.' },
+    { id: 'night', name: 'At night', say: 'Position lights, beacon, strobes and landing light on.' },
+  ];
   function secCardsHTML() {
     return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
-      const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = finished(s), st = statusOf(s);
-      const pct = p ? Math.round(Math.min(1, p.done ? 1 : p.frac) * 100) : 0;
-      const pic = `<span class="sc-pic"><img src="assets/home/sec-${s.id}-s.webp" srcset="assets/home/sec-${s.id}-s.webp 560w, assets/home/sec-${s.id}.webp 1120w" sizes="(min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">${open ? '' : '<span class="sc-soon">In production</span>'}</span>`;
-      const body = `<span class="sc-body"><span class="sc-top"><span class="wp" aria-hidden="true">${s.n}</span><span class="sc-k">Section ${pad2(s.n)}</span><span class="os">${esc(st)}</span></span>
-          <span class="ot"><b>${esc(s.title)}</b><span class="oa">${esc(s.about)}</span></span>
-          ${open ? `<span class="sc-foot"><span class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sc-go">${fin ? 'Review' : p && p.started ? 'Continue' : 'Open'}${ARROW}</span></span>` : '<span class="sc-foot"><span class="sc-later">Opens once it’s built and checked against FAA sources</span></span>'}</span>`;
-      return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="#/course/${s.n}">${pic}${body}</a>` : `<div aria-disabled="true">${pic}${body}</div>`}</li>`;
+      const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = finished(s), on = p && p.started && !fin;
+      const pct = p ? Math.round(Math.min(1, p.frac) * 100) : 0, big = i < 2;
+      const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? '<span class="os">Complete</span>' : on ? `<span class="os">${esc(statusOf(s))}<i class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></i></span>` : ''}</span>
+          <span class="sc-pic">${picHTML(s.id, big ? '(min-width: 1000px) 48vw, 94vw' : '(min-width: 1000px) 32vw, (min-width: 640px) 47vw, 94vw', `alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}"`)}</span>`;
+      return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="#/course/${s.n}" ${skyOf(s.id)}>${inner}</a>` : `<div aria-disabled="true" ${skyOf(s.id)}>${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
-  function stageHTML() {
-    return `<aside class="hstage" id="stage" aria-label="The course’s Cessna 172S" data-shot="home">
-        <div class="stage-media"><picture><source media="(max-width: 899px)" srcset="assets/home/stage-phone.webp"><img class="stage-poster" src="assets/home/stage-wide.webp" width="840" height="1000" alt="The Cessna 172S Skyhawk this course is built around, on a turntable in a dark studio" decoding="async" fetchpriority="high"></picture></div>
-        <div class="stage-hud">
-          <div class="stage-top"><span class="stage-id"><b>Cessna 172S</b> Skyhawk</span><span class="stage-reg">N172AV</span></div>
-          <div class="stage-cap"><span class="cap-k" id="stage-k">The airplane</span><span class="cap-t" id="stage-t">${esc(STAGE_CAP.home)}</span></div>
-          <div class="stage-ctl"><button class="stage-3d" type="button" id="stage-3d">Turn it in 3D</button><span class="stage-load" aria-hidden="true"><i></i></span><a class="stage-walk" href="walkaround/">Walk around it${ARROW}</a></div>
-        </div>
-      </aside>`;
-  }
-  // where the student is, from this browser's saved progress (no account yet: it stays on this device)
-  function dashHTML() {
-    const open = SECTIONS.filter((s) => s.built), done = open.filter(finished).length, started = open.filter((s) => placeOf(s)?.started).length;
-    const pct = Math.round((done / open.length) * 100), R = 26, C = 2 * Math.PI * R;
-    return `<div class="dash">
-        <div class="dash-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" class="dr-bg"/><circle cx="32" cy="32" r="${R}" class="dr-fg" style="stroke-dasharray:${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg><span aria-hidden="true">${done}<small>/${open.length}</small></span></div>
-        <div class="dash-t"><b>${done ? `${done} of ${open.length} open sections finished` : `${started} section${started === 1 ? '' : 's'} started, none finished yet`}</b><span>Your progress is saved in this browser, on this device.</span></div>
-      </div>`;
+  // the next step: Section 1 for a new student, then the first section (in order) that is not finished
+  function startHTML(ns, pr) {
+    const resume = ns.any && ns.next && ns.next.s.id !== 'becoming';
+    if (!ns.any) return `<div class="start-card"><p class="start-desc">Ground school for the FAA private pilot knowledge test, taught on one 3D Cessna 172 and checked against FAA sources.</p>
+          <div class="start-act"><a class="btn go start-btn" href="#/course/1">Start section 1</a><span class="start-note"><b>Becoming a private pilot</b> Start here. About 15 minutes.</span></div></div>`;
+    if (!ns.next) return `<div class="start-card"><p class="start-desc">You have finished every section. Go back over anything you like, or fly the whole trip yourself.</p>
+          <div class="start-act"><a class="btn go start-btn" href="test-yourself/">Test Yourself</a><span class="start-note"><b>${ns.done.length} of ${SECTIONS.length} sections finished</b> Saved in this browser.</span></div></div>`;
+    const { s, p } = ns.next, pct = Math.round(Math.min(1, p.frac) * 100), nums = ns.done.map((x) => x.n);
+    const doneLine = nums.length ? `Finished: ${nums.length === 1 ? `Section ${nums[0]}` : `Sections ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`}. ` : '';
+    return `<div class="start-card next-card"><div class="start-next"><span class="next-k">${p.started ? 'Continue where you are' : 'Your next section'}: Section ${s.n} of ${SECTIONS.length}</span><b class="start-h">${esc(s.title)}</b>
+            <span class="next-prog"><span class="next-bar" aria-hidden="true"><i style="width:${resume || p.started ? pct : 0}%"></i></span><span>${esc(p.line)}${!p.done && p.frac >= 1 ? '. Study is done: the test is next' : ''}</span></span></div>
+          <div class="start-act"><a class="btn go start-btn" href="#/course/${s.n}">${p.started ? 'Continue' : 'Start'} section ${s.n}</a><span class="start-note">${doneLine}Your progress is saved in this browser.</span></div></div>`;
   }
   function renderHome($main, extras = '') {
-    const pr = s1Progress();
-    const label = pr.done ? 'Review section 1' : pr.started ? 'Continue section 1' : 'Start section 1';
-    // once Section 1 is finished, the hero shows the next step (the first section, in order, not finished); until then, Section 1's own card
-    const ns = nextStep(), resume = ns.any && ns.next && ns.next.s.id !== 'becoming';
-    const pips = ['What could I do?', 'How do people become pilots?', 'Written test or checkride?', 'Quick check'];
-    const openN = SECTIONS.filter((s) => s.built).length;
+    const ns = nextStep(), openN = SECTIONS.filter((s) => s.built).length;
     document.documentElement.classList.add('is-home');
-    $main.innerHTML = `${extras}<div class="home3">
-      ${stageHTML()}
-      <div class="hdeck">
-      <section class="hero" aria-labelledby="hero-h">
-        <p class="hero-kicker"><span>Private pilot ground school</span><span>FAA Airplane knowledge test</span></p>
-        <h1 id="hero-h" class="hero-title">${ns.any ? 'Welcome back. <em>Pick up where you left off.</em>' : 'Learn to fly, <em>from the ground up.</em>'}</h1>
-        ${ns.any ? dashHTML() : `<p class="hero-lede">An interactive ground school built around one real airplane, the Cessna 172S. Every lesson is checked against FAA sources.</p>`}
-        ${resume ? nextCardHTML(ns) : `<div class="hero-card"><a class="start-card" href="#/course/1" aria-describedby="start-desc">
-          <span class="start-tag">${pr.started ? 'Continue where you are' : 'Start here'}</span>
-          <h2 class="start-h">Becoming a private pilot</h2>
-          <span class="start-desc" id="start-desc">Three questions, about 15 minutes. By the end you can say what a private pilot can do, what you’ll study here, and what you’ll learn at flight school.</span>
-          <span class="start-qs">${pips.map((p, i) => `<span class="pip${pr.parts[i] ? ' on' : ''}"><i aria-hidden="true">${i + 1}</i>${esc(p)}</span>`).join('')}</span>
-          <span class="btn start-btn">${label}${ARROW}</span>
-        </a>${wbPreviewHTML()}</div>`}
+    $main.innerHTML = `${extras}<div class="home4">
+      <section class="hstage" id="stage" aria-labelledby="hero-h" data-shot="home">
+        <div class="stage-sky">
+          <h1 id="hero-h" class="hero-title">Learn to fly</h1>
+          <div class="stage-media"><picture><source media="(max-width: 699px)" srcset="assets/home/stage-phone.webp"><img class="stage-poster" src="assets/home/stage-wide.webp" width="2000" height="1100" alt="The Cessna 172 this course is built around, flying over a small round world of farmland" decoding="async" fetchpriority="high"></picture></div>
+          <p class="stage-cap" id="stage-cap" aria-live="polite"></p>
+          <div class="stage-views"><div class="views" role="group" aria-label="Look closer at the airplane">${VIEWS.map((v) => `<button type="button" data-view="${v.id}" aria-pressed="${v.id === 'home'}">${v.name}</button>`).join('')}</div><button class="stage-3d" type="button" id="stage-3d">Fly it in 3D</button></div>
+        </div>
+        <div class="stage-bar">${startHTML(ns, s1Progress())}</div>
       </section>
       <section class="path-ahead" aria-labelledby="ahead-h">
-        <div class="ahead-head"><p class="eyebrow">The course</p><h2 id="ahead-h">Eleven sections. One airplane.</h2><p class="ahead-sub">${openN === SECTIONS.length ? 'All eleven are open, each checked against FAA sources before it opened.' : `${openN} are open now. The rest open one at a time, each checked against FAA sources first.`}</p></div>
+        <div class="ahead-head"><h2 id="ahead-h">Eleven sections, in order</h2><p>${openN === SECTIONS.length ? 'From what a certificate lets you do to planning a whole flight. All of them are open.' : `${openN} are open now. The rest open one at a time.`}</p></div>
         ${secCardsHTML()}
       </section>
+      <section class="wb-band">${wbPreviewHTML()}</section>
       <section class="more" aria-labelledby="more-h">
-        <div class="ahead-head"><p class="eyebrow">Beyond the lessons</p><h2 id="more-h">Climb in. Then prove it.</h2></div>
+        <div class="ahead-head"><h2 id="more-h">Get in the airplane</h2></div>
         <div class="side-cards">
-          <a class="cessna-card" href="walkaround/"><span class="sc-pic"><img src="assets/home/sec-explore-s.webp" srcset="assets/home/sec-explore-s.webp 560w, assets/home/sec-explore.webp 1120w" sizes="(min-width: 1400px) 22vw, (min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="" loading="lazy" decoding="async"></span>
-            <span class="side-body"><b>Explore the Cessna</b><span>Walk around a 3D Cessna 172, open the door, and sit in the pilot’s seat.</span></span></a>
-          <a class="cessna-card ty-card" href="test-yourself/"><span class="sc-pic"><img src="assets/home/sec-test-s.webp" srcset="assets/home/sec-test-s.webp 560w, assets/home/sec-test.webp 1120w" sizes="(min-width: 1400px) 22vw, (min-width: 900px) 44vw, 94vw" width="1120" height="700" alt="" loading="lazy" decoding="async"></span>
-            <span class="side-body"><b>Test Yourself</b><span>Be the pilot from parking to parking: walkaround, radio, taxi, the pattern, the landing. Then a debrief of every key moment.</span></span></a>
+          <a href="walkaround/" class="cessna-card on-sky" style="--sky:${SEC_SKY.explore}"><span class="sc-body"><b>Explore the Cessna</b><span class="oa">Walk around it, open the doors and sit in the pilot’s seat.</span></span><span class="sc-pic">${picHTML('explore', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
+          <a href="test-yourself/" class="cessna-card ty-card on-sky" style="--sky:${SEC_SKY.test}"><span class="sc-body"><b>Test Yourself</b><span class="oa">Fly it from parking to parking: walkaround, radio, taxi, pattern and landing, then a debrief.</span></span><span class="sc-pic">${picHTML('test', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
         </div>
       </section>
-      </div>
     </div>`;
     wbPreviewRun($main);
     bindHome($main);
   }
 
-  // the stage: load the live 3D when the screen can show it, and pose the airplane for the card in the middle of the screen
+  // the opening scene: load the live 3D when the screen can show it, and move the camera to the view the student picks
   let homeOff = null;
   function bindHome($main) {
     homeOff?.();
-    const stage = $main.querySelector('#stage'); if (!stage) return;
+    const stage = $main.querySelector('.hstage'); if (!stage) return;
     const wide = matchMedia('(min-width: 900px)'), still = reduced();
     const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
     const saver = !!(navigator.connection && navigator.connection.saveData);
     let no3d = false; try { no3d = localStorage.getItem('aa-home3d') === '0' || /[?&]no3d\b/.test(location.search); } catch { /* ignore */ }
-    const btn = stage.querySelector('#stage-3d');
+    const btn = stage.querySelector('#stage-3d'), cap = stage.querySelector('#stage-cap'), views = [...stage.querySelectorAll('[data-view]')];
     if (!gl || no3d) { stage.classList.add('no3d'); btn.hidden = true; }
+    // the opening scene on the page now, if it is still the home page (Section 1 has a #stage of its own)
+    const here = () => document.querySelector('.hstage');
     const load = () => {
       if (!gl || no3d) return;
-      if (window.AAStage) { window.AAStage.mount(document.getElementById('stage')); return; }
+      if (window.AAStage) { window.AAStage.mount(here()); return; }
       if (document.getElementById('home3d-js')) return;
       const sc = document.createElement('script'); sc.id = 'home3d-js'; sc.src = 'assets/home3d.js'; sc.async = true;
-      sc.onload = () => { const el = document.getElementById('stage'); if (window.AAStage && el) window.AAStage.mount(el); };
-      sc.onerror = () => document.getElementById('stage')?.classList.add('no3d');
+      sc.onload = () => { const el = here(); if (window.AAStage && el) window.AAStage.mount(el); };
+      sc.onerror = () => here()?.classList.add('no3d');
       document.head.appendChild(sc);
     };
-    btn.addEventListener('click', () => { btn.hidden = true; stage.classList.add('want3d'); load(); });
+    btn.addEventListener('click', () => { btn.hidden = true; load(); });
     if (window.AAStage && window.AAStage.ready) { btn.hidden = true; load(); }
     else if (wide.matches && !still && !saver && gl && !no3d) {
       btn.hidden = true;
       const go = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1800 }) : setTimeout(load, 600));
       if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     }
-    // which section the stage shows: the card under the pointer or keyboard focus, else the one nearest the middle
-    const cards = [...$main.querySelectorAll('.sec-card')], k = stage.querySelector('#stage-k'), t = stage.querySelector('#stage-t');
-    let shown = 'home', hover = null, raf = 0;
     const show = (id) => {
-      if (id === shown) return; shown = id; stage.dataset.shot = id;
-      const s = byId(id);
-      k.textContent = s ? `Section ${s.n} · ${s.title}` : 'The airplane'; t.textContent = STAGE_CAP[id] || STAGE_CAP.home;
-      stage.classList.remove('cap-in'); void stage.offsetWidth; stage.classList.add('cap-in');
-      for (const c of cards) c.classList.toggle('shown', c.dataset.sec === id);
-      if (window.AAStage) window.AAStage.focus(id);
+      const v = VIEWS.find((x) => x.id === id) || VIEWS[0]; stage.dataset.shot = v.id; cap.textContent = v.say || '';
+      for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === v.id));
+      if (window.AAStage) window.AAStage.focus(v.id);
     };
-    const pick = () => {
-      raf = 0; if (!stage.isConnected) return;
-      if (!stage.classList.contains('live') || !wide.matches) { show('home'); return; }
-      if (hover) { show(hover); return; }
-      const vh = innerHeight; let best = null, bd = Infinity;
-      for (const c of cards) { const r = c.getBoundingClientRect(), m = r.top + r.height / 2, d = Math.abs(m - vh * 0.5); if (r.bottom > vh * 0.3 && r.top < vh * 0.7 && d < bd) { bd = d; best = c; } }
-      show(best ? best.dataset.sec : 'home');
-    };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(pick); };
-    for (const c of cards) {
-      c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = c.dataset.sec; ask(); } });
-      c.addEventListener('pointerleave', () => { if (hover === c.dataset.sec) { hover = null; ask(); } });
-      c.addEventListener('focusin', () => { hover = c.dataset.sec; ask(); });
-      c.addEventListener('focusout', () => { if (hover === c.dataset.sec) { hover = null; ask(); } });
-    }
-    stage.addEventListener('stage:live', ask);
-    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-    // the cards rise into place as they arrive (not with reduced motion)
-    let io = null;
-    if (!still && 'IntersectionObserver' in window) {
-      const home = $main.querySelector('.home3'), items = [...$main.querySelectorAll('.sec-card, .side-cards > a')];
-      io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      home.classList.add('rise'); for (const el of items) io.observe(el);
-    }
-    homeOff = () => { removeEventListener('scroll', ask); removeEventListener('resize', ask); cancelAnimationFrame(raf); io?.disconnect(); };
+    for (const b of views) b.addEventListener('click', () => show(b.dataset.view));
+    show('home');
+    // the bar at the top is clear over the sky and turns white once the page moves
+    const root = document.documentElement, onScroll = () => root.classList.toggle('scrolled', scrollY > 24);
+    onScroll(); addEventListener('scroll', onScroll, { passive: true });
+    homeOff = () => { removeEventListener('scroll', onScroll); root.classList.remove('scrolled'); homeOff = null; };
   }
 
   // ---------- the homepage preview: "Same weight. Different balance." ----------
@@ -340,7 +274,7 @@ window.AACourse = (() => {
             <div class="wbp-num wbp-cg"><small>Center of gravity</small><b><span class="wbp-was-cg">${P.before.cgText} in → </span><span class="wbp-cgv">${P.before.cgText}</span> in</b><em class="wbp-chip">Outside limit</em></div>
             <div class="wbp-graph"><small>CG envelope, close-up</small>${wbGraphSVG(P)}</div>
           </div>
-          <figcaption class="wbp-foot"><span class="wbp-say" aria-hidden="true"></span><span class="wbp-acts"><button type="button" class="wbp-replay" disabled>Play again</button><a class="wbp-try" href="performance/#try">Try the loading exercise${ARROW}</a></span></figcaption>
+          <figcaption class="wbp-foot"><span class="wbp-say" aria-hidden="true"></span><span class="wbp-acts"><button type="button" class="wbp-replay" disabled>Play again</button><a class="wbp-try" href="performance/#try">Try the loading exercise</a></span></figcaption>
         </figure>`;
   }
   function wbPreviewRun(root) {
@@ -398,7 +332,7 @@ window.AACourse = (() => {
           <h2 id="ab-h">Learn the airplane on the airplane</h2>
           <p>The ${BASICS_PARTS} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. You start beside the airplane and choose Study or Test. For each part, the camera takes you to it and outlines it, in a new order every time.</p>
           <div class="ck-ways">
-            <div><a class="btn enter-btn" href="basics/" id="start-basics">Open Airplane Basics</a><small>Study first if the parts are new to you, then Test. Study shows how each part works on the model; Test hides every label until you answer.</small></div>
+            <div><a class="btn enter-btn" href="basics/" id="start-basics">Open the lessons</a><small>Study first if the parts are new to you, then Test. Study shows how each part works on the model; Test hides every label until you answer.</small></div>
           </div>
           <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}${b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? `Your test is paused after ${b.run.done} of ${BASICS_PARTS} questions. ` : ''}Progress is saved in this browser.</p>
         </div>
@@ -433,7 +367,7 @@ window.AACourse = (() => {
           <h2 id="hf-h">See what the airplane does, predict it, explain why</h2>
           <p>Nine short lessons on the Cessna 172S in flight: the four forces, the controls and coordination (with trim, stability and the left-turning tendencies), angle of attack, drag, turns and load factor, slow flight and stalls, flaps, ground effect and wake turbulence. Each one gives you a prediction, one control to try and the result on the airplane, then a plain-English explanation.</p>
           <div class="ck-ways">
-            <div><a class="btn enter-btn" href="aero/" id="start-flight-aero">Open How Airplanes Fly</a><small>Study teaches the ideas in order. Test gives you fresh situations in a shuffled order and hides the evidence until you answer.</small></div>
+            <div><a class="btn enter-btn" href="aero/" id="start-flight-aero">Open the lessons</a><small>Study teaches the ideas in order. Test gives you fresh situations in a shuffled order and hides the evidence until you answer.</small></div>
           </div>
           <p class="ck-count" id="hf-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have studied ${d} of ${FLIGHT_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
         </div>
@@ -468,7 +402,7 @@ window.AACourse = (() => {
           <h2 id="sy-h">Switch it on, follow it behind the panel, check it in the handbook</h2>
           <p>Ten lessons in the pilot’s seat of the parked Cessna 172S: electrical power, the engine, fuel, starting and ignition, oil and cooling, the pitot-static instruments, the gyro instruments and avionics, flaps, trim and brakes, cabin heat and carbon monoxide, and how to use the manuals; then a final challenge on a frozen panel. You work the real controls, watch what responds, trace the path on a diagram, and look it up in the handbook drawer.</p>
           <div class="ck-ways">
-            <div><a class="btn enter-btn" href="systems/" id="start-systems">Open Aircraft Systems and Manuals</a><small>Study takes each system in six moments: find it, its job, normal, one change, the evidence, a fresh case. Test gives you new situations, shuffled, and hides the answer until you commit.</small></div>
+            <div><a class="btn enter-btn" href="systems/" id="start-systems">Open the lessons</a><small>Study takes each system in six moments: find it, its job, normal, one change, the evidence, a fresh case. Test gives you new situations, shuffled, and hides the answer until you commit.</small></div>
           </div>
           <p class="ck-count" id="sy-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have done ${d} of ${SYSTEMS_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
         </div>
@@ -505,7 +439,7 @@ window.AACourse = (() => {
           <h2 id="wb-h">Load the airplane, check the balance, then check the runway</h2>
           <p>Eight skills beside the parked Cessna 172S: datum, arm and moment; the loading worksheet and the CG envelope; moving a load without changing the weight; pressure and density altitude; takeoff and landing distance from the handbook tables; climb and cruise; and a complete departure decision. You load people, bags and fuel on the model or type exact values, and the worksheet, the envelope, the handbook table and the runway all follow the same numbers.</p>
           <div class="ck-ways">
-            <div><a class="btn enter-btn" href="performance/" id="start-performance">Open Weight, Balance and Performance</a><small>Study gives each skill a worked example, a guided attempt with clues and an attempt of your own with fresh values. Test has 50 scored questions, shuffled, with the computed points hidden until you answer.</small></div>
+            <div><a class="btn enter-btn" href="performance/" id="start-performance">Open the lessons</a><small>Study gives each skill a worked example, a guided attempt with clues and an attempt of your own with fresh values. Test has 50 scored questions, shuffled, with the computed points hidden until you answer.</small></div>
           </div>
           <p class="ck-count" id="wb-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${PERFORMANCE_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
         </div>
@@ -528,9 +462,10 @@ window.AACourse = (() => {
     const s = byId(id), prev = SECTIONS[s.n - 2], next = SECTIONS[s.n];
     const link = (x, dir) => {
       if (!x) return '<span></span>';
-      const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-s.webp" alt="" width="560" height="350" loading="lazy" decoding="async"></span>`;
+      const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-ws.webp" alt="" width="1000" height="359" loading="lazy" decoding="async"></span>`;
       const t = `<span class="sn-t"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b>${open ? '' : '<i>Coming later</i>'}</span>`;
-      return open ? `<a class="sec-nav-${dir}" href="#/course/${x.n}">${pic}${t}</a>` : `<span class="sec-nav-${dir} later">${pic}${t}</span>`;
+      const cls = `sec-nav-${dir}${DARK_SKY.has(x.id) ? ' dark-sky' : ''}`, sky = `style="--sky:${SEC_SKY[x.id]}"`;
+      return open ? `<a class="${cls}" ${sky} href="#/course/${x.n}">${pic}${t}</a>` : `<span class="${cls} later" ${sky}>${pic}${t}</span>`;
     };
     return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
   }
@@ -608,18 +543,18 @@ window.AACourse = (() => {
 
   // ---------- SECTION 1 content ----------
   const SRC = {
-    '61.113': ['14 CFR 61.113 — Private pilot privileges and limitations', 'https://www.law.cornell.edu/cfr/text/14/61.113'],
-    '61.3': ['14 CFR 61.3(e) — Instrument rating requirement', 'https://www.law.cornell.edu/cfr/text/14/61.3'],
-    '61.89': ['14 CFR 61.89 — Student pilot limitations', 'https://www.law.cornell.edu/cfr/text/14/61.89'],
-    '61.105': ['14 CFR 61.105 — Private pilot aeronautical knowledge', 'https://www.ecfr.gov/current/title-14/part-61/section-61.105'],
-    '61.35': ['14 CFR 61.35 — Knowledge test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.35'],
-    '61.39': ['14 CFR 61.39 — Practical test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.39'],
-    '61.23': ['14 CFR 61.23 — Medical certificates', 'https://www.law.cornell.edu/cfr/text/14/61.23'],
-    '61.83': ['14 CFR 61.83 — Student pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.83'],
-    '61.87': ['14 CFR 61.87 — Solo requirements for student pilots', 'https://www.law.cornell.edu/cfr/text/14/61.87'],
-    '61.93': ['14 CFR 61.93 — Solo cross-country requirements', 'https://www.law.cornell.edu/cfr/text/14/61.93'],
-    '61.103': ['14 CFR 61.103 — Private pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.103'],
-    '61.109': ['14 CFR 61.109 — Aeronautical experience', 'https://www.law.cornell.edu/cfr/text/14/61.109'],
+    '61.113': ['14 CFR 61.113: Private pilot privileges and limitations', 'https://www.law.cornell.edu/cfr/text/14/61.113'],
+    '61.3': ['14 CFR 61.3(e): Instrument rating requirement', 'https://www.law.cornell.edu/cfr/text/14/61.3'],
+    '61.89': ['14 CFR 61.89: Student pilot limitations', 'https://www.law.cornell.edu/cfr/text/14/61.89'],
+    '61.105': ['14 CFR 61.105: Private pilot aeronautical knowledge', 'https://www.ecfr.gov/current/title-14/part-61/section-61.105'],
+    '61.35': ['14 CFR 61.35: Knowledge test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.35'],
+    '61.39': ['14 CFR 61.39: Practical test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.39'],
+    '61.23': ['14 CFR 61.23: Medical certificates', 'https://www.law.cornell.edu/cfr/text/14/61.23'],
+    '61.83': ['14 CFR 61.83: Student pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.83'],
+    '61.87': ['14 CFR 61.87: Solo requirements for student pilots', 'https://www.law.cornell.edu/cfr/text/14/61.87'],
+    '61.93': ['14 CFR 61.93: Solo cross-country requirements', 'https://www.law.cornell.edu/cfr/text/14/61.93'],
+    '61.103': ['14 CFR 61.103: Private pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.103'],
+    '61.109': ['14 CFR 61.109: Aeronautical experience', 'https://www.law.cornell.edu/cfr/text/14/61.109'],
     'matrix': ['FAA Airman Knowledge Testing Matrix (PAR: 60 questions, 2.0 hours, 70%, age 15)', 'https://www.faa.gov/training_testing/testing/testing_matrix'],
     'acs': ['Private Pilot Airplane ACS, FAA-S-ACS-6C (effective May 31, 2024), Appendix 1', 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf'],
     'phak1': ['Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Ch. 1, pp. 1-16 to 1-24', 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak'],

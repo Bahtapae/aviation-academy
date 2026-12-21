@@ -61,7 +61,7 @@ export const POSES = {
 };
 const GROUP_OF_LAYER = { b: ['b'], c: ['c'], d: ['d'], esfc: ['esfc'], e: ['e', 'e700'], g: ['g'], a: ['a'], veil: ['veil'], sua: ['sua'], tfr: ['tfr'] };
 
-export async function createScene({ canvas, labels, models = (typeof window !== 'undefined' && window.__AA_MODELS) || '../walkaround/models/', onProgress } = {}) {
+export async function createScene({ canvas, labels, models = (typeof window !== 'undefined' && window.__AA_MODELS) || '../walkaround/models/', onProgress, backdrop } = {}) {
   if (!canWebGL()) throw new Error('nogl');
   const prog = (f, what) => { try { onProgress && onProgress(f, what); } catch { /* ignore */ } };
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,7 +75,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 6000);
-  const lights = studio(renderer, scene, { shadow: small ? 2048 : 4096 });
+  const lights = studio(renderer, scene, { shadow: small ? 2048 : 4096, sky: backdrop });
   prog(0.1, 'land');
   await new Promise((r) => setTimeout(r, 0));
 
@@ -115,13 +115,13 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   if (!host) { host = document.createElement('div'); host.className = 'as-labels'; host.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden'; (canvas.parentElement || document.body).appendChild(host); }
   const tags = [];
   const TAGCSS = {
-    group: 'font:600 12px/1.25 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(9,18,28,.8);padding:3px 8px 3px 7px;border-radius:6px;border-left:3px solid var(--c);box-shadow:0 6px 16px -8px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)',
-    airport: 'font:600 10.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#e3eaf0;background:rgba(9,18,28,.62);padding:2px 6px;border-radius:5px;pointer-events:none',
-    alt: 'font:700 10.5px/1.2 "B612 Mono",ui-monospace,monospace;color:var(--c);background:rgba(6,12,19,.82);padding:2px 6px;border-radius:4px;border:1px solid var(--c);pointer-events:none',
-    ruler: 'font:600 10px/1.2 "Inter Tight",system-ui,sans-serif;color:#a9bccb;padding:1px 4px;pointer-events:none;text-shadow:0 1px 3px #000',
-    plane: 'font:700 11px/1.2 "Inter Tight",system-ui,sans-serif;color:#0b1825;background:#fff;padding:2px 7px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.6)',
-    wx: 'font:600 11px/1.2 "Inter Tight",system-ui,sans-serif;color:#0b1825;background:rgba(236,242,247,.94);padding:2px 7px;border-radius:5px;pointer-events:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.6)',
-    dim: 'font:700 10.5px/1.2 "B612 Mono",ui-monospace,monospace;color:#fff;background:rgba(6,12,19,.86);padding:2px 6px;border-radius:4px;border:1px solid rgba(207,230,255,.7);pointer-events:none',
+    group: 'font:600 12px/1.25 "Archivo",system-ui,sans-serif;color:#fff;background:rgba(20,24,27,.8);padding:3px 8px 3px 7px;border-radius:6px;border-left:3px solid var(--c);box-shadow:0 6px 16px -8px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)',
+    airport: 'font:600 10.5px/1.2 "Archivo",system-ui,sans-serif;color:#e3eaf0;background:rgba(20,24,27,.62);padding:2px 6px;border-radius:5px;pointer-events:none',
+    alt: 'font:700 10.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:var(--c);background:rgba(20,24,27,.82);padding:2px 6px;border-radius:4px;border:1px solid var(--c);pointer-events:none',
+    ruler: 'font:600 10px/1.2 "Archivo",system-ui,sans-serif;color:#a9bccb;padding:1px 4px;pointer-events:none;text-shadow:0 1px 3px #000',
+    plane: 'font:700 11px/1.2 "Archivo",system-ui,sans-serif;color:#14181B;background:#fff;padding:2px 7px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.6)',
+    wx: 'font:600 11px/1.2 "Archivo",system-ui,sans-serif;color:#14181B;background:rgba(236,242,247,.94);padding:2px 7px;border-radius:5px;pointer-events:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.6)',
+    dim: 'font:700 10.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#fff;background:rgba(20,24,27,.86);padding:2px 6px;border-radius:4px;border:1px solid rgba(207,230,255,.7);pointer-events:none',
   };
   // align: where the tag sits relative to its anchor (above, right, left)
   function addTag({ text, kind = 'group', color = '#fff', at, prio = 5, id = null, align = 'above', dx = 0, occlude = false }) {

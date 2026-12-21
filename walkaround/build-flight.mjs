@@ -9,7 +9,6 @@ const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('template change
 let tpl = fs.readFileSync('template.html', 'utf8');
 tpl = swap(tpl, '<title>Cessna 172S Walkaround</title>', '<title>Guided flight: Pilot judgment and risk</title>');
 tpl = swap(tpl, '</style>', fs.readFileSync('flight.css', 'utf8') + fs.readFileSync('judgment.css', 'utf8') + fs.readFileSync('flight-studio.css', 'utf8') + '</style>');
-tpl = swap(tpl, 'family=Inter+Tight:wght@500;600;700&display=swap', 'family=Inter+Tight:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
 tpl = swap(tpl, '<div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>',
   `<div id="title" class="placard"><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../#/course/10">Back to the course</a></p>
 <ol id="fsteps" aria-label="Phases of the flight"><li data-phase="preflight">Preflight</li><li data-phase="taxi">Taxi</li><li data-phase="takeoff">Takeoff</li><li data-phase="enroute">In flight</li><li data-phase="approach">Approach</li><li data-phase="landing">Landing</li></ol>

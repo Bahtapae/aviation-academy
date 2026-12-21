@@ -1,4 +1,4 @@
-// The eleven section pages (#/course/N) in the studio look: each opens with its title beside its cover, keeps the
+// The eleven section pages (#/course/N) in the clear-day look: each opens with its title and its cover, keeps the
 // buttons the other suites and links use, and has no sideways scrolling, on wide, laptop, tablet and phone screens.
 // Run: CHROME=/usr/bin/google-chrome node tests/section-pages.cjs   (SIZES=1440x900,390x844 to pick screens)
 const { open, OUT } = require('./guided-lib.cjs'); const path = require('path');
@@ -31,14 +31,14 @@ const COVER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weathe
         return { h1: h1.textContent, crumbs: document.querySelector('.sec-top .crumbs').textContent, src: img.currentSrc, nat: img.naturalWidth, alt: img.alt, sx: document.documentElement.scrollWidth - innerWidth,
           coverOnScreen: ib.top < innerHeight && ib.bottom > 0 && ib.height > 120, h1OnScreen: hb.top >= 0 && hb.bottom <= innerHeight, oldDrawing: !!document.querySelector('.ck-view'),
           prev: document.querySelector('.sec-nav-prev')?.textContent || '', next: document.querySelector('.sec-nav-next')?.textContent || '', main: document.querySelector('main').textContent,
-          navPics: [...document.querySelectorAll('.sec-nav img')].map((i) => i.getAttribute('src')), dark: getComputedStyle(document.body).backgroundColor };
+          navPics: [...document.querySelectorAll('.sec-nav img')].map((i) => i.getAttribute('src')), page: getComputedStyle(document.body).backgroundColor };
       });
       const tag = `${size} Section ${n}:`;
-      ok(r.h1 === P.h1 && new RegExp(`Section ${n}$`).test(r.crumbs.trim()), `${tag} title “${r.h1}”, crumbs “${r.crumbs.trim()}”`);
+      ok(r.h1 === P.h1 && new RegExp(`Section ${n} of 11$`).test(r.crumbs.trim()), `${tag} title “${r.h1}”, crumbs “${r.crumbs.trim()}”`);
       ok(r.nat > 0 && r.src.includes(`sec-${COVER[n - 1]}`) && r.alt.length > 20, `${tag} its own cover loads (${r.src.split('/').pop()}) with a description`);
       ok(r.coverOnScreen && r.h1OnScreen && !r.oldDrawing, `${tag} cover and title are on the first screen, the old flat drawing is gone`);
       ok(r.sx <= 0, `${tag} no sideways scrolling (${r.sx})`);
-      ok(r.dark === 'rgb(7, 16, 26)', `${tag} page has the studio's dark background (${r.dark})`);
+      ok(r.page === 'rgb(255, 255, 255)', `${tag} the page is white (${r.page})`);
       const nn = +n, prevOk = nn === 1 ? r.prev === '' : new RegExp(`Previous: Section ${nn - 1}`).test(r.prev), nextOk = nn === 11 ? r.next === '' : new RegExp(`Next: Section ${nn + 1}`).test(r.next);
       ok(prevOk && nextOk && r.navPics.length === (nn === 1 || nn === 11 ? 1 : 2), `${tag} previous/next name the right sections, each with its cover`);
       if (P.later) ok(/coming later/.test(r.main), `${tag} says it is coming later`);

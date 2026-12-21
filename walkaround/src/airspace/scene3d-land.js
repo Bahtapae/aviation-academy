@@ -1,4 +1,5 @@
-// Section 8, Airspace, 3D: the land of the region as a cut block on a plinth in the homepage's dark studio.
+// Section 8, Airspace, 3D: the land of the region as a cut block on a plinth, against the section's deep blue (Section 9
+// flies low over the same land, so it asks for a daylight sky).
 // The block's top is the real terrain of region.json (geo.js heights, stretched VEX times like the airspace), coloured
 // in the shader from height, slope and the dry west: a patchwork of fields on the valley floors, center pivots in the
 // dry west, forests on the hill flanks and along the rivers, bare rock on the steep slopes and the high ridge (no snow).
@@ -7,7 +8,7 @@
 // buildings, trees, runways, roads and rivers themselves are geometry (scene3d-dress.js). Its four sides are cut earth.
 import * as THREE from 'three';
 import { REGION, BOUNDS, heightGrid, elevFt, ftToUnits, fbm, isWater } from './geo.js';
-import { studioEnv } from '../home/stage.js';
+import { studioEnv } from './env.js';
 
 const [X0, Y0, X1, Y1] = BOUNDS, WNM = X1 - X0, HNM = Y1 - Y0;
 const U = (ft) => ftToUnits(ft);
@@ -17,18 +18,20 @@ const srgb = (hex) => { const o = {}; new THREE.Color(hex).getRGB(o, THREE.SRGBC
 export const BASE_Y = 0;                       // the bottom of the block: sea level
 export const PLINTH_H = 3.2;
 
-// ---------------------------------------------------------------- the studio (as in the homepage dioramas, ten times larger)
+// ---------------------------------------------------------------- the light and what is behind the land
 // Two moods: day (the studio's warm key light, low enough for the ridge to throw a shadow) and night (moonlight,
 // a darker room; the airport and town lights are in scene3d-dress.js). mood(t) blends them, t = 0 day .. 1 night.
 const MOODS = {
-  day:   { top: '#08131c', hor: '#16293a', glow: '#2f5470', key: '#fff1dc', keyI: 3.1, rim: '#9cc4ff', rimI: 1.4, sky: '#b7d3ee', gnd: '#2a2418', hemiI: 0.62, env: 0.5, floor: '#0a141c' },
+  day:   { top: '#0E3F7C', hor: '#3179BF', glow: '#6FB2E6', key: '#fff1dc', keyI: 3.1, rim: '#9cc4ff', rimI: 1.4, sky: '#b7d3ee', gnd: '#2a2418', hemiI: 0.62, env: 0.5, floor: '#15508F' },
   night: { top: '#02060b', hor: '#081320', glow: '#16304e', key: '#9db4e6', keyI: 0.5, rim: '#5f84c8', rimI: 0.55, sky: '#3b5a8e', gnd: '#07090d', hemiI: 0.3, env: 0.16, floor: '#05090e' },
 };
-export function studio(renderer, scene, { shadow = 4096 } = {}) {
+const DAYLIGHT = { ...MOODS.day, top: '#2A7FCE', hor: '#CFE6F6', glow: '#EAF5FC', sky: '#cfe4f7', hemiI: 0.8, floor: '#A9C9DE' };
+export function studio(renderer, scene, { shadow = 4096, sky = 'deep' } = {}) {
+  const BASE = sky === 'day' ? DAYLIGHT : MOODS.day;
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(studioEnv(), 0.02).texture; pm.dispose();
-  scene.environmentIntensity = MOODS.day.env;
-  scene.fog = new THREE.Fog(new THREE.Color(MOODS.day.hor), 250, 820);
-  const bgU = { top: { value: srgb(MOODS.day.top) }, hor: { value: srgb(MOODS.day.hor) }, glow: { value: srgb(MOODS.day.glow) }, glowDir: { value: new THREE.Vector3(0, 0.1, -1).normalize() } };
+  scene.environmentIntensity = BASE.env;
+  scene.fog = new THREE.Fog(new THREE.Color(BASE.hor), 250, 820);
+  const bgU = { top: { value: srgb(BASE.top) }, hor: { value: srgb(BASE.hor) }, glow: { value: srgb(BASE.glow) }, glowDir: { value: new THREE.Vector3(0, 0.1, -1).normalize() } };
   const backdrop = new THREE.Mesh(new THREE.SphereGeometry(2400, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: bgU,
     vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform vec3 top, hor, glow, glowDir; varying vec3 vD;
@@ -36,21 +39,21 @@ export function studio(renderer, scene, { shadow = 4096 } = {}) {
         float g = pow(max(dot(d, glowDir), 0.0), 4.0); c = mix(c, glow, clamp(g, 0.0, 1.0) * smoothstep(0.0, 0.09, y) * (1.0 - smoothstep(0.15, 0.65, y)));
         gl_FragColor = vec4(c, 1.0); }` }));
   backdrop.renderOrder = -10; backdrop.frustumCulled = false; scene.add(backdrop);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(1400, 96), new THREE.MeshLambertMaterial({ color: MOODS.day.floor }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1400, 96), new THREE.MeshLambertMaterial({ color: BASE.floor }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = BASE_Y - PLINTH_H - 0.02; scene.add(floor);
   const cx = (X0 + X1) / 2, cz = -(Y0 + Y1) / 2;
   // the key light from the west-south-west, about 33 degrees up: the ridge and the hills throw soft shadows east
-  const key = new THREE.DirectionalLight(MOODS.day.key, MOODS.day.keyI); key.position.set(cx - 80, 66, cz + 62); key.target.position.set(cx, 0, cz);
+  const key = new THREE.DirectionalLight(BASE.key, BASE.keyI); key.position.set(cx - 80, 66, cz + 62); key.target.position.set(cx, 0, cz);
   key.castShadow = true; key.shadow.mapSize.set(shadow, shadow);
   Object.assign(key.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 330 }); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.05; key.shadow.radius = 3;
   scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(MOODS.day.rim, MOODS.day.rimI); rim.position.set(cx + 90, 60, cz - 120); scene.add(rim);
-  const hemi = new THREE.HemisphereLight(MOODS.day.sky, MOODS.day.gnd, MOODS.day.hemiI); scene.add(hemi);
+  const rim = new THREE.DirectionalLight(BASE.rim, BASE.rimI); rim.position.set(cx + 90, 60, cz - 120); scene.add(rim);
+  const hemi = new THREE.HemisphereLight(BASE.sky, BASE.gnd, BASE.hemiI); scene.add(hemi);
   const sunDir = key.position.clone().sub(key.target.position).normalize();
   const cA = new THREE.Color(), cB = new THREE.Color(), lerpC = (target, a, b, t) => target.copy(cA.set(a)).lerp(cB.set(b), t);
   const vA = new THREE.Vector3();
   function mood(t) {
-    const D = MOODS.day, N = MOODS.night, l = (a, b) => a + (b - a) * t;
+    const D = BASE, N = MOODS.night, l = (a, b) => a + (b - a) * t;
     lerpC(key.color, D.key, N.key, t); key.intensity = l(D.keyI, N.keyI);
     lerpC(rim.color, D.rim, N.rim, t); rim.intensity = l(D.rimI, N.rimI);
     lerpC(hemi.color, D.sky, N.sky, t); lerpC(hemi.groundColor, D.gnd, N.gnd, t); hemi.intensity = l(D.hemiI, N.hemiI);
@@ -328,11 +331,11 @@ export function buildBlock(T) {
   lakeMat.customProgramCacheKey = () => 'as-lake-2';
   const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 96), lakeMat);
   lake.rotation.x = -Math.PI / 2; lake.scale.set(k.rx * 0.985, k.ry * 0.985, 1); lake.position.set(k.x, U(k.elev) + 0.006, -k.y); lake.receiveShadow = true; g.add(lake);
-  // the plinth: a dark drum, square here, with the thin magenta light round its top edge (as on the homepage)
+  // the plinth: a dark drum, square here, with a thin orange light round its top edge
   const PW = WNM + 3, PD = HNM + 3, cx = (X0 + X1) / 2, cz = -(Y0 + Y1) / 2;
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(PW, PLINTH_H, PD), new THREE.MeshStandardMaterial({ color: '#0d1822', roughness: 0.3, metalness: 0.45, envMapIntensity: 0.6 }));
   plinth.position.set(cx, BASE_Y - PLINTH_H / 2 - 0.004, cz); plinth.receiveShadow = true; g.add(plinth);
-  const ringM = new THREE.MeshStandardMaterial({ color: '#2a0b1c', emissive: '#e0469a', emissiveIntensity: 1.4 });
+  const ringM = new THREE.MeshStandardMaterial({ color: '#2a1206', emissive: '#FF5E1A', emissiveIntensity: 1.4 });
   for (const [x, z, w, d] of [[cx, cz + PD / 2, PW + 0.12, 0.12], [cx, cz - PD / 2, PW + 0.12, 0.12], [cx + PW / 2, cz, 0.12, PD + 0.12], [cx - PW / 2, cz, 0.12, PD + 0.12]]) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), ringM); b.position.set(x, BASE_Y - 0.2, z); g.add(b); }
   return { group: g, lake, plinth };

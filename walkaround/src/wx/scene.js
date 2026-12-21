@@ -315,7 +315,7 @@ export async function createScene({ stage, over }) {
     if (iceRoot && P === 'ice') iceRoot.traverse((o) => { if (o.isMesh && o.morphTargetInfluences) o.morphTargetInfluences[0] = clamp(p.ice || 0, 0, 1); });
   }
   // the air parcel of the cloud scene, and the rain shafts of the storm
-  const parcel = new THREE.Mesh(new THREE.SphereGeometry(230, 24, 16), new THREE.MeshBasicMaterial({ color: 0xa8236e, transparent: true, opacity: 0.85, fog: false })); parcel.visible = false; scene.add(parcel);
+  const parcel = new THREE.Mesh(new THREE.SphereGeometry(230, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff5e1a, transparent: true, opacity: 0.85, fog: false })); parcel.visible = false; scene.add(parcel);
   const rainMat = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { dens: { value: 0.9 }, t: { value: 0 } },
     vertexShader: 'varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ vU = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform float dens, t; varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ float s = 0.72 + 0.28 * sin(vU.x * 150.0 + sin(vU.y * 5.0 + t) * 1.5); float f = abs(dot(normalize(vN), normalize(vV))); float a = dens * s * smoothstep(0.0, 0.5, f) * smoothstep(1.0, 0.86, vU.y) * (0.75 + 0.25 * vU.y); gl_FragColor = vec4(0.20, 0.25, 0.33, a * 0.85);\n#include <colorspace_fragment>\n }' });

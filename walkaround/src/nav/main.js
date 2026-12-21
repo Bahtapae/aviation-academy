@@ -305,7 +305,7 @@ async function start3d() {
   const veilBar = $('#veil b');
   try {
     const [{ createScene }, { createWorld }] = await Promise.all([import('../airspace/scene3d.js'), import('./world.js')]);
-    const S = await createScene({ canvas: $('#c'), labels: $('#labels'), onProgress: (f) => { veilBar.style.width = Math.round(f * 100) + '%'; } });
+    const S = await createScene({ canvas: $('#c'), labels: $('#labels'), backdrop: 'day', onProgress: (f) => { veilBar.style.width = Math.round(f * 100) + '%'; } });
     // the airspace is Section 8's lesson: here the land, the towns, the roads, the airports and the route landmarks
     S.setLayers({ b: false, c: false, d: false, esfc: false, e: false, g: false, a: false, veil: false, sua: false, tfr: false });
     S.setPlane(null, { animate: false });

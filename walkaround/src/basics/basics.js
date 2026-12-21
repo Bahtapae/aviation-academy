@@ -52,8 +52,8 @@ export function createBasics(ctx) {
   // ---- the two choices, beside the airplane ----
   const startEl = document.createElement('section');
   startEl.id = 'bstart'; startEl.className = 'placard'; startEl.setAttribute('aria-labelledby', 'bs-h');
-  startEl.innerHTML = `<figure class="app-cover"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
-    <span class="app-kick">Section 02</span><h2 id="bs-h">Airplane Basics</h2>
+  startEl.innerHTML = `<figure class="app-cover" style="--sky:#8CCBF2"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
+    <span class="app-kick">Section 2</span><h2 id="bs-h">Airplane Basics</h2>
     <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
     <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>One question per part</small></button></div>
     <p class="where" hidden></p>
@@ -122,7 +122,7 @@ export function createBasics(ctx) {
     if (mode === 'study') {
       const demo = card.demo ? `<div class="demo"><p>${card.pip ? 'Try it. The small window shows what moves outside.' : 'Try it on the airplane:'}</p>${card.demo.map(([label], k) => `<button type="button" data-demo="${k}">${esc(label)}</button>`).join('')}</div>` : '';
       // where it is on the airplane, seen from above, with where you stand (drawn by the scene: locate())
-      const where = locate ? `<figure class="locmap"><canvas role="img" aria-label="The airplane seen from above, nose up: ${esc(card.name.toLowerCase())} marked in magenta, where you are looking from in blue"></canvas><figcaption><b>Seen from above</b><span><i class="lk p"></i>this part</span><span><i class="lk y"></i>you</span></figcaption></figure>` : '';
+      const where = locate ? `<figure class="locmap"><canvas role="img" aria-label="The airplane seen from above, nose up: ${esc(card.name.toLowerCase())} marked in orange, where you are looking from in blue"></canvas><figcaption><b>Seen from above</b><span><i class="lk p"></i>this part</span><span><i class="lk y"></i>you</span></figcaption></figure>` : '';
       html += `<header class="phead"><div><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><h2 id="ptitle" tabindex="-1">${esc(card.name)}</h2></div></header>${where}${studyHTML(card)}${demo}
         <div class="bnext"><button type="button" data-prev ${i === 0 ? 'disabled' : ''}>Previous</button><button type="button" class="primary" data-next>Next part</button></div>`;
     } else {

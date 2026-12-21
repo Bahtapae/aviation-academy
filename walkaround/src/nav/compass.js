@@ -75,9 +75,9 @@ export function createCompassPanel(host, { base = 'models/', onClose, live } = {
     for (let d = Math.floor(v - 40); d <= v + 40; d++) {
       const x = 160 + (d - v) * 4, n = norm360(d);
       if (n % 5 === 0) h += `<line x1="${x.toFixed(1)}" y1="${n % 10 === 0 ? 4 : 4}" x2="${x.toFixed(1)}" y2="${n % 10 === 0 ? 16 : 11}" stroke="#e8eef3" stroke-width="${n % 10 === 0 ? 1.6 : 1}"/>`;
-      if (n % 30 === 0) h += `<text x="${x.toFixed(1)}" y="36" text-anchor="middle" fill="#fff" font-family="B612 Mono,monospace" font-size="15" font-weight="700">${({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' })[n] ?? String(n / 10)}</text>`;
+      if (n % 30 === 0) h += `<text x="${x.toFixed(1)}" y="36" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="700">${({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' })[n] ?? String(n / 10)}</text>`;
     }
-    h += '<line x1="160" y1="0" x2="160" y2="46" stroke="#E0559F" stroke-width="2.4"/><rect x="0" y="0" width="320" height="46" rx="8" fill="none" stroke="rgba(255,255,255,.18)"/>';
+    h += '<line x1="160" y1="0" x2="160" y2="46" stroke="#FF6B2C" stroke-width="2.4"/><rect x="0" y="0" width="320" height="46" rx="8" fill="none" stroke="rgba(255,255,255,.18)"/>';
     tape.innerHTML = h;
   }
   function readouts() {

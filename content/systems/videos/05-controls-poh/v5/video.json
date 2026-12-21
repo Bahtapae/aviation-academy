@@ -1,0 +1,367 @@
+{
+ "id": "sy-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five mistakes, and the section in review",
+ "music": 1,
+ "poster": 15.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Lever, not flaps",
+   "about": "3D from the seat: the lever at 20 degrees, the pointer still at 10",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     4
+    ],
+    "acts": [
+     {
+      "t": "@e1>Mistake one: trusting the flap lever-0.3",
+      "hl": [
+       "l",
+       [
+        "Flap_Selector_Lever"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: trusting the flap lever-0.3",
+      "label": [
+       "l",
+       {
+        "text": "The lever: what you asked for",
+        "at": "Flap_Selector_Lever",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: trusting the flap lever. It shows what you asked for, not what the flaps did. Check the pointer-0.3",
+      "hl": [
+       "p",
+       [
+        "Flap_Position_Pointer"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: trusting the flap lever. It shows what you asked for, not what the flaps did. Check the pointer-0.3",
+      "label": [
+       "p",
+       {
+        "text": "The pointer: what the flaps did",
+        "at": "Flap_Position_Pointer",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Mistake 1: trusting the lever"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake one: trusting the flap lever. It shows what you asked for, not what the flaps did. Check the pointer, or look at the flap. If they did not move, check the master and the FLAP breaker.",
+     "cite": [
+      "s7-sys",
+      "acs-ixc"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flap speed, and trim",
+   "about": "3D from the seat: the airspeed indicator; then the tail, the trim tab moving to nose-up",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "asiPip",
+    "acts": [
+     {
+      "t": "@e2>Mistake two: lowering the flaps too fast. The top of the white arc-0.4",
+      "hl": [
+       "a",
+       [
+        "Airspeed_Indicator"
+       ],
+       {
+        "pulse": false,
+        "opacity": 0.25
+       }
+      ]
+     },
+     {
+      "t": "@e3>Mistake three-0.6",
+      "view": "tail",
+      "instant": true
+     },
+     {
+      "t": "@e3>Mistake three-0.6",
+      "hl": [
+       "a",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@e3>Mistake three: holding pressure on the yoke instead of trimming. If you keep pulling back, you need nose-up trim-0.3",
+      "hl": [
+       "t",
+       [
+        "Elevator_Trim_Tab"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e3>Mistake three: holding pressure on the yoke instead of trimming. If you keep pulling back, you need nose-up trim-0.3",
+      "label": [
+       "t",
+       {
+        "text": "Nose-up trim: tab down",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@e3>Mistake three: holding pressure on the yoke instead of trimming. If you keep pulling back, you need nose-up trim. Trim it off-0.3",
+      "id": "trim",
+      "to": 1.0,
+      "dur": 2.5
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@e3>Mistake three-0.6",
+      "Mistake 2: flaps above the white arc"
+     ],
+     [
+      "@e3>Mistake three-0.6",
+      "@end",
+      "Mistake 3: holding pressure, not trimming"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Mistake two: lowering the flaps too fast. The top of the white arc is the maximum flap speed, a limitation you must follow. Check the airspeed before you move the lever.",
+     "cite": [
+      "phak-8-9",
+      "cfr-91-9"
+     ]
+    },
+    {
+     "id": "e3",
+     "text": "Mistake three: holding pressure on the yoke instead of trimming. If you keep pulling back, you need nose-up trim. Trim it off, and the airplane holds its pitch for you.",
+     "cite": [
+      "phak-6-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Carbon monoxide",
+   "about": "3D: under the engine, the cracked muffler sending exhaust into the warm air",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "heat",
+     3
+    ],
+    "cond": {
+     "crack": true
+    },
+    "acts": [
+     {
+      "t": "@e4>Mistake four: shrugging off a headache with the heater on. Carbon monoxide has no color-0.3",
+      "label": [
+       "c",
+       {
+        "text": "Exhaust in the cabin air",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Mistake 4: ignoring the symptoms"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "Mistake four: shrugging off a headache with the heater on. Carbon monoxide has no color or smell; an exhaust odor, a headache, drowsiness or dizziness are your clues. Heater off, vents open, at once.",
+     "cite": [
+      "aim-8-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The right book",
+   "about": "Board: an information manual against the airplane's own POH/AFM",
+   "demo": "board",
+   "cfg": {
+    "kicker": "The handbook",
+    "title": "Which book?",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e5>Mistake five: flying by the wrong book. An information manual-0.3",
+      "head": "Information manual",
+      "body": "General study only: not for one airplane",
+      "tone": "no"
+     },
+     {
+      "t": "@e5>Mistake five: flying by the wrong book. An information manual, like the one this site uses, is for study only. Use the POH or AFM-0.3",
+      "head": "This airplane's POH/AFM",
+      "body": "Its serial number and registration"
+     },
+     {
+      "t": "@e5>Mistake five: flying by the wrong book. An information manual, like the one this site uses, is for study only. Use the POH or AFM for the airplane you fly, with its own supplements, in Section {9|nine}-0.3",
+      "head": "Section 9",
+      "body": "Supplements: the equipment installed",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "Mistake five: flying by the wrong book. An information manual, like the one this site uses, is for study only. Use the POH or AFM for the airplane you fly, with its own supplements, in Section {9|nine}.",
+     "cite": [
+      "phak-9-2",
+      "phak-9-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Section recap",
+   "about": "Board: the whole section in five cards",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "Aircraft systems and manuals",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e6>That completes the section. The engine needs fuel-0.3",
+      "head": "Engine",
+      "body": "Fuel, air, spark; magnetos fire it"
+     },
+     {
+      "t": "@e6>That completes the section. The engine needs fuel, air and spark; two magnetos fire it, with no help from the battery. Check fuel by sight-0.3",
+      "head": "Fuel and oil",
+      "body": "Look in the tanks, sample every drain, oil above minimum"
+     },
+     {
+      "t": "@e6>That completes the section. The engine needs fuel, air and spark; two magnetos fire it, with no help from the battery. Check fuel by sight, sample every drain, and keep the oil above its minimum. Electricity runs the flaps-0.3",
+      "head": "Electrical",
+      "body": "Flaps, lights, radios, turn coordinator; not the engine"
+     },
+     {
+      "t": "@e6>That completes the section. The engine needs fuel, air and spark; two magnetos fire it, with no help from the battery. Check fuel by sight, sample every drain, and keep the oil above its minimum. Electricity runs the flaps, lights, radios and turn coordinator, but not the engine. Pitot and static pressure-0.3",
+      "head": "Instruments",
+      "body": "Pitot-static: three. Vacuum: two gyros"
+     },
+     {
+      "t": "@e6>That completes the section. The engine needs fuel, air and spark; two magnetos fire it, with no help from the battery. Check fuel by sight, sample every drain, and keep the oil above its minimum. Electricity runs the flaps, lights, radios and turn coordinator, but not the engine. Pitot and static pressure feed three instruments; vacuum spins two gyros. And the handbook-0.3",
+      "head": "Handbook",
+      "body": "Your airplane's POH/AFM: the final word",
+      "tone": "amber"
+     },
+     {
+      "t": "@e7>Now open the lessons-0.2",
+      "head": "Next",
+      "body": "Work each system in the lessons",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e6",
+     "text": "That completes the section. The engine needs fuel, air and spark; two magnetos fire it, with no help from the battery. Check fuel by sight, sample every drain, and keep the oil above its minimum. Electricity runs the flaps, lights, radios and turn coordinator, but not the engine. Pitot and static pressure feed three instruments; vacuum spins two gyros. And the handbook for your airplane has the final word.",
+     "cite": []
+    },
+    {
+     "id": "e7",
+     "text": "Now open the lessons, and work each system yourself: the page lets you break things safely.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

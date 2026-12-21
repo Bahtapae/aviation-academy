@@ -1,0 +1,648 @@
+{
+ "id": "sy-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words for the engine and its spark",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Cylinder and strokes",
+   "about": "3D: one cylinder lit on the stopped engine; the crankshaft turns two full turns while the card shows the four strokes",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "engine",
+     2
+    ],
+    "slide": [
+     {
+      "t": "@b1>A reciprocating engine works with pistons moving up and down inside cylinders, and a crankshaft-0.2",
+      "id": "crank",
+      "to": 170,
+      "dur": 3.0
+     },
+     {
+      "t": "@b2>Each cylinder works in four strokes: intake-0.3",
+      "id": "crank",
+      "to": 200,
+      "dur": 0.8
+     },
+     {
+      "t": "@b2>Each cylinder works in four strokes: intake, compression-0.3",
+      "id": "crank",
+      "to": 380,
+      "dur": 1.2
+     },
+     {
+      "t": "@b2>Each cylinder works in four strokes: intake, compression, power-0.3",
+      "id": "crank",
+      "to": 560,
+      "dur": 1.0
+     },
+     {
+      "t": "@b2>Each cylinder works in four strokes: intake, compression, power and exhaust-0.3",
+      "id": "crank",
+      "to": 715,
+      "dur": 1.2
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Reciprocating engine"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A reciprocating engine works with pistons moving up and down inside cylinders, and a crankshaft that turns that motion into rotation.",
+     "cite": [
+      "phak-7-2",
+      "phak-7-3"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Each cylinder works in four strokes: intake, compression, power and exhaust. That is the four-stroke cycle.",
+     "cite": [
+      "phak-7-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Propeller",
+   "about": "3D: the stopped propeller from the side, the twist of the blade visible as the camera moves round",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "nose",
+    "acts": [
+     {
+      "t": "@b3>The propeller is a rotating airfoil: each blade-0.3",
+      "hl": [
+       "p",
+       [
+        "Propeller"
+       ],
+       {
+        "pulse": false,
+        "opacity": 0.35
+       }
+      ]
+     },
+     {
+      "t": "@b3>The propeller is a rotating airfoil: each blade is a small wing that makes thrust. This one is fixed pitch-0.3",
+      "label": [
+       "p",
+       {
+        "text": "Fixed-pitch propeller",
+        "at": "Propeller",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -14,
+      "pitch": -2,
+      "zoom": 0.8
+     },
+     {
+      "t": "@end",
+      "yaw": 12,
+      "pitch": 4,
+      "zoom": 0.75
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Propeller"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "The propeller is a rotating airfoil: each blade is a small wing that makes thrust. This one is fixed pitch: the blade angle is set by the maker and cannot be changed in flight.",
+     "cite": [
+      "phak-7-4",
+      "phak-7-5",
+      "im-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Throttle and tachometer",
+   "about": "3D from the seat: the throttle goes in and the tachometer in the small picture rises",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "engine",
+     3
+    ],
+    "acts": [
+     {
+      "t": 0.3,
+      "hl": [
+       "t",
+       [
+        "Throttle"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": 0.3,
+      "label": [
+       "th",
+       {
+        "text": "Throttle",
+        "at": "Throttle",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@b4>The throttle sets the engine speed, in {RPM|R P M}: revolutions per minute. With a fixed-pitch propeller, the tachometer-0.6",
+      "id": "thr",
+      "to": 0.52,
+      "dur": 3.0
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Throttle and tachometer"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "The throttle sets the engine speed, in {RPM|R P M}: revolutions per minute. With a fixed-pitch propeller, the tachometer is the power gauge. At a given altitude, more RPM means more power.",
+     "cite": [
+      "phak-7-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mixture",
+   "about": "3D: under the engine, the mixture arm on the fuel control unit; the red knob in the small picture comes out",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "engine",
+     5
+    ],
+    "slide": [
+     {
+      "t": "@b5>The mixture control sets how much fuel goes with that air. Full rich is all the way in. Pulling it out-0.2",
+      "id": "mix",
+      "to": 0.7,
+      "dur": 1.6
+     },
+     {
+      "t": "@b5>The mixture control sets how much fuel goes with that air. Full rich is all the way in. Pulling it out leans the mixture. All the way out-0.2",
+      "id": "mix",
+      "to": 0.0,
+      "dur": 1.8
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Mixture"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "The mixture control sets how much fuel goes with that air. Full rich is all the way in. Pulling it out leans the mixture. All the way out is idle cutoff: the fuel stops, and so does the engine.",
+     "cite": [
+      "phak-7-9",
+      "phak-7-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Carburetor or injection",
+   "about": "Board: the two ways an engine gets its fuel",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Induction systems",
+    "title": "Where fuel meets air",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b6>Engines get their fuel one of two ways. A carburetor-0.3",
+      "head": "Carburetor",
+      "body": "Mixes fuel and air before they reach the cylinders"
+     },
+     {
+      "t": "@b6>Engines get their fuel one of two ways. A carburetor mixes fuel and air before they reach the cylinders. Fuel injection-0.3",
+      "head": "Fuel injection",
+      "body": "Meters fuel in at each cylinder"
+     },
+     {
+      "t": "@b6>Engines get their fuel one of two ways. A carburetor mixes fuel and air before they reach the cylinders. Fuel injection meters the fuel into each cylinder's intake. This 172S is fuel injected-0.3",
+      "head": "This 172S",
+      "body": "Fuel injected: no carburetor",
+      "tone": "amber"
+     },
+     {
+      "t": "@b6>Engines get their fuel one of two ways. A carburetor mixes fuel and air before they reach the cylinders. Fuel injection meters the fuel into each cylinder's intake. This 172S is fuel injected, but many trainers-0.3",
+      "head": "Many trainers",
+      "body": "Carburetor: learn both",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "b6",
+     "text": "Engines get their fuel one of two ways. A carburetor mixes fuel and air before they reach the cylinders. Fuel injection meters the fuel into each cylinder's intake. This 172S is fuel injected, but many trainers have carburetors, so you need to know both.",
+     "cite": [
+      "phak-7-8",
+      "im-1-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Magnetos",
+   "about": "3D: the two magnetos at the back of the engine, then the spark plugs on every cylinder",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "cowl": 1
+    },
+    "view": "mags",
+    "acts": [
+     {
+      "t": "@b7>A magneto-0.3",
+      "hl": [
+       "m",
+       [
+        "Magneto_Left",
+        "Magneto_Right"
+       ],
+       {
+        "xray": true
+       }
+      ]
+     },
+     {
+      "t": "@b7>A magneto-0.3",
+      "label": [
+       "ml",
+       {
+        "text": "Left magneto",
+        "at": "Magneto_Left",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "t": "@b7>A magneto-0.1",
+      "label": [
+       "mr",
+       {
+        "text": "Right magneto",
+        "at": "Magneto_Right",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b7>A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition-0.4",
+      "view": "engine"
+     },
+     {
+      "t": "@b7>A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition-0.4",
+      "label": [
+       "ml",
+       {}
+      ]
+     },
+     {
+      "t": "@b7>A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition-0.4",
+      "label": [
+       "mr",
+       {}
+      ]
+     },
+     {
+      "t": "@b7>A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition means two magnetos, each firing one of the two spark plugs-0.3",
+      "hl": [
+       "s",
+       [
+        "Spark_Plug_1_Top",
+        "Spark_Plug_2_Top",
+        "Spark_Plug_3_Top",
+        "Spark_Plug_4_Top",
+        "Spark_Plug_1_Bottom",
+        "Spark_Plug_2_Bottom",
+        "Spark_Plug_3_Bottom",
+        "Spark_Plug_4_Bottom"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition means two magnetos, each firing one of the two spark plugs-0.3",
+      "label": [
+       "s",
+       {
+        "text": "Spark plugs: two per cylinder",
+        "at": "Spark_Plug_1_Top",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Magnetos and spark plugs"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b7",
+     "text": "A magneto is a generator turned by the engine that makes the spark on its own, with no help from the battery. Dual ignition means two magnetos, each firing one of the two spark plugs in every cylinder.",
+     "cite": [
+      "phak-7-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ignition switch",
+   "about": "3D close-up: the key turns through R, L and BOTH; the label names each position",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "keyClose",
+    "acts": [
+     {
+      "t": "@b8>The ignition switch has five positions: OFF-0.2",
+      "label": [
+       "k",
+       {
+        "text": "OFF",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right-0.2",
+      "set": {
+       "key": 1
+      }
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right-0.2",
+      "label": [
+       "k",
+       {
+        "text": "R: right magneto",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left-0.2",
+      "set": {
+       "key": 2
+      }
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left-0.2",
+      "label": [
+       "k",
+       {
+        "text": "L: left magneto",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left, BOTH-0.2",
+      "set": {
+       "key": 3
+      }
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left, BOTH-0.2",
+      "label": [
+       "k",
+       {
+        "text": "BOTH",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left, BOTH and START-0.2",
+      "label": [
+       "k",
+       {
+        "text": "START: the starter (spring-loaded)",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>The ignition switch has five positions: OFF, right, left, BOTH and START. START turns the starter. You fly on BOTH-0.2",
+      "label": [
+       "k",
+       {
+        "text": "Fly on BOTH",
+        "at": "Ignition_Switch",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Ignition switch"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b8",
+     "text": "The ignition switch has five positions: OFF, right, left, BOTH and START. START turns the starter. You fly on BOTH.",
+     "cite": [
+      "phak-7-15",
+      "phak-7-18s"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D: the engine running with its cowling off, from above the nose",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "set": {
+     "cowl": 1
+    },
+    "view": "engine",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 6,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -4,
+      "pitch": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b9",
+     "text": "Next: how these parts work together.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

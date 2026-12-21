@@ -2,6 +2,8 @@
 //   Section 2, Airplane basics: 15 videos (content/basics/videos/), #/course/basics, AABasicsVideos
 //   Section 3, How Airplanes Fly: 25 videos (content/flight/videos/), #/course/flight, AAFlightVideos
 //   Section 6, Weather and weather reports: 25 videos (content/weather/videos/), #/course/weather, AAWeatherVideos.
+//   Section 4, Aircraft Systems and Manuals: 25 videos (content/systems/videos/), #/course/systems, AASystemsVideos.
+//     Hosted on Bunny Stream like Section 6.
 //     Its video files are on Bunny Stream (the Pages site is near its 1 GB limit): index.json gives each one a `url`;
 //     captions, posters and transcripts are still served from the repo.
 // The list (index.json) is fetched once, the posters load lazily, and a video file is only requested when the student
@@ -124,4 +126,5 @@
   window.AABasicsVideos = player({ base: 'content/basics/videos/', key: 'aviation-academy-basics-videos-v1', name: 'Airplane Basics', tryHref: 'basics/', tryText: 'Try it on the 3D Cessna' });
   window.AAFlightVideos = player({ base: 'content/flight/videos/', key: 'aviation-academy-flight-videos-v1', name: 'How Airplanes Fly', tryHref: 'aero/', tryText: 'Try it in How Airplanes Fly' });
   window.AAWeatherVideos = player({ base: 'content/weather/videos/', key: 'aviation-academy-weather-videos-v1', name: 'The weather section', tryHref: 'weather/#study', tryText: 'Try it on the weather page' });
+  window.AASystemsVideos = player({ base: 'content/systems/videos/', key: 'aviation-academy-systems-videos-v1', name: 'The systems section', tryHref: 'systems/#study', tryText: 'Try it on the 3D Cessna' });
 })();

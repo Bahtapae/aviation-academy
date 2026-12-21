@@ -1,0 +1,621 @@
+{
+ "id": "sy-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words for the flight instruments",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Pitot and static",
+   "about": "3D: the pitot tube close up; then the static port on the fuselage",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "pitotClose",
+    "acts": [
+     {
+      "t": "@b1>The pitot tube-0.3",
+      "hl": [
+       "pt",
+       [
+        "Pitot_Tube"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b1>The pitot tube-0.3",
+      "label": [
+       "pt",
+       {
+        "text": "Pitot tube: ram air",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b1>The pitot tube, under the left wing, faces into the wind and takes in ram air pressure. A small drain hole-0.3",
+      "label": [
+       "pt",
+       {
+        "text": "Drain hole underneath",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b2>The static port-0.6",
+      "view": "static"
+     },
+     {
+      "t": "@b2>The static port-0.6",
+      "label": [
+       "pt",
+       {}
+      ]
+     },
+     {
+      "t": "@b2>The static port-0.2",
+      "hl": [
+       "sp",
+       [
+        "Static_Port"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b2>The static port-0.2",
+      "label": [
+       "sp",
+       {
+        "text": "Static port: still air",
+        "at": "Static_Port",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@b2>The static port-0.6",
+      "Pitot tube"
+     ],
+     [
+      "@b2>The static port-0.6",
+      "@end",
+      "Static port"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The pitot tube, under the left wing, faces into the wind and takes in ram air pressure. A small drain hole lets water out.",
+     "cite": [
+      "phak-8-2",
+      "phak-8-10",
+      "s7-sys"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The static port, a flush hole in the left side of this 172S's fuselage, senses the still air pressure around the airplane, without the push of the wind.",
+     "cite": [
+      "phak-8-2",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three instruments",
+   "about": "3D from the seat: the three air-pressure instruments; then the airspeed indicator close up, its arcs named in turn",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@b3>The airspeed indicator-0.3",
+      "hl": [
+       "a",
+       [
+        "Airspeed_Indicator"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b3>The airspeed indicator compares the two-0.3",
+      "label": [
+       "a",
+       {
+        "text": "Pitot and static",
+        "at": "Airspeed_Indicator",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b3>The airspeed indicator compares the two pressures. The altimeter-0.3",
+      "hl": [
+       "s",
+       [
+        "Altimeter",
+        "Vertical_Speed_Indicator"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b3>The airspeed indicator compares the two pressures. The altimeter and the vertical speed indicator use static pressure alone-0.6",
+      "label": [
+       "s",
+       {
+        "text": "Static only",
+        "at": "Altimeter",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b4>The airspeed indicator has-0.6",
+      "view": "asiPip"
+     },
+     {
+      "t": "@b4>The airspeed indicator has-0.6",
+      "hl": [
+       "a",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@b4>The airspeed indicator has-0.6",
+      "hl": [
+       "s",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@b4>The airspeed indicator has-0.6",
+      "label": [
+       "a",
+       {}
+      ]
+     },
+     {
+      "t": "@b4>The airspeed indicator has-0.6",
+      "label": [
+       "s",
+       {}
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@b4>The airspeed indicator has color markings. The white arc-0.3",
+      "Which pressure each one uses"
+     ],
+     [
+      "@b4>The airspeed indicator has color markings. The white arc-0.3",
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc-0.3",
+      "White arc: flap operating range"
+     ],
+     [
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc-0.3",
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc is normal operation. The yellow arc-0.3",
+      "Green arc: normal operation"
+     ],
+     [
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc is normal operation. The yellow arc-0.3",
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc is normal operation. The yellow arc is the caution range: smooth air only. And the red line-0.3",
+      "Yellow arc: caution, smooth air only"
+     ],
+     [
+      "@b4>The airspeed indicator has color markings. The white arc is the flap operating range. The green arc is normal operation. The yellow arc is the caution range: smooth air only. And the red line-0.3",
+      "@end",
+      "Red line: never exceed"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "The airspeed indicator compares the two pressures. The altimeter and the vertical speed indicator use static pressure alone.",
+     "cite": [
+      "phak-8-2"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "The airspeed indicator has color markings. The white arc is the flap operating range. The green arc is normal operation. The yellow arc is the caution range: smooth air only. And the red line is the never-exceed speed.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Lag and gyros",
+   "about": "Board: lag, rigidity in space and precession",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Three words",
+    "title": "Lag, rigidity, precession",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@b5>The vertical speed indicator-0.3",
+      "head": "Lag",
+      "body": "The vertical speed indicator settles late",
+      "num": "6 to 9 seconds",
+      "tn": "@b5>The vertical speed indicator shows the trend at once, but takes {6|six} to {9|nine} seconds to settle-0.9"
+     },
+     {
+      "t": "@b6>A gyroscope is a fast-spinning wheel. Rigidity in space-0.3",
+      "head": "Rigidity in space",
+      "body": "A spinning gyro holds its position"
+     },
+     {
+      "t": "@b6>A gyroscope is a fast-spinning wheel. Rigidity in space: it holds its position while the airplane moves around it. Precession-0.3",
+      "head": "Precession",
+      "body": "Pushed, it tilts: gyros drift",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "The vertical speed indicator shows the trend at once, but takes {6|six} to {9|nine} seconds to settle on the new rate. That delay is called lag.",
+     "cite": [
+      "phak-8-7"
+     ]
+    },
+    {
+     "id": "b6",
+     "text": "A gyroscope is a fast-spinning wheel. Rigidity in space: it holds its position while the airplane moves around it. Precession: pushed, it tilts, and friction makes it drift.",
+     "cite": [
+      "phak-8-15",
+      "phak-8-20"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The gyro instruments",
+   "about": "3D from the seat: the attitude indicator, the heading indicator with the compass above, then the turn coordinator, each lit in turn",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@b7>The attitude indicator-0.3",
+      "hl": [
+       "ai",
+       [
+        "Attitude_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator-0.3",
+      "label": [
+       "ai",
+       {
+        "text": "Attitude: pitch and bank",
+        "at": "Attitude_Indicator",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator-0.3",
+      "hl": [
+       "ai",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator-0.3",
+      "label": [
+       "ai",
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator-0.3",
+      "hl": [
+       "hi",
+       [
+        "Heading_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator-0.3",
+      "label": [
+       "hi",
+       {
+        "text": "Heading: set to the compass",
+        "at": "Heading_Indicator",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator-0.3",
+      "hl": [
+       "hi",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator-0.3",
+      "label": [
+       "hi",
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator-0.3",
+      "hl": [
+       "tc",
+       [
+        "Turn_Coordinator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator-0.3",
+      "label": [
+       "tc",
+       {
+        "text": "Turn coordinator: rate of turn",
+        "at": "Turn_Coordinator",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@b7>The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator shows the rate of turn, and its ball-0.3",
+      "label": [
+       "tc",
+       {
+        "text": "The ball: coordination",
+        "at": "Turn_Coordinator",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "The gyro instruments"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b7",
+     "text": "The attitude indicator shows pitch and bank against a horizon bar. The heading indicator shows heading, and must be set to the magnetic compass. The turn coordinator shows the rate of turn, and its ball, the inclinometer, shows whether the turn is coordinated: step on the ball to center it.",
+     "cite": [
+      "phak-8-18",
+      "phak-8-20",
+      "phak-8-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Vacuum and alternate static",
+   "about": "3D: the vacuum pump on the back of the engine; then, from the seat, the suction gauge and the alternate static knob",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "set": {
+     "cowl": 1
+    },
+    "view": "engine",
+    "acts": [
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps-0.4",
+      "hl": [
+       "vp",
+       [
+        "Vacuum_Pump"
+       ],
+       {
+        "xray": true
+       }
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps-0.4",
+      "label": [
+       "vp",
+       {
+        "text": "Vacuum pump (the 172S has two)",
+        "at": "Vacuum_Pump",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge-0.6",
+      "view": "engcol",
+      "instant": true
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge-0.6",
+      "label": [
+       "vp",
+       {}
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge-0.2",
+      "hl": [
+       "g",
+       [
+        "Vacuum_Ammeter_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge-0.2",
+      "label": [
+       "g",
+       {
+        "text": "Suction gauge (left needle)",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.5",
+      "view": "lowcenter"
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.5",
+      "label": [
+       "g",
+       {}
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.2",
+      "hl": [
+       "as",
+       [
+        "Added_Alt_Static_Knob"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.2",
+      "label": [
+       "as",
+       {
+        "text": "Alternate static air",
+        "at": "Added_Alt_Static_Knob",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.5",
+      "Vacuum system"
+     ],
+     [
+      "@b8>In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static-0.5",
+      "@end",
+      "Alternate static source"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b8",
+     "text": "In this 172S, two engine-driven vacuum pumps spin the attitude and heading gyros, and the suction gauge shows they are working. And the alternate static source, a valve in the cabin, takes over if the static port is blocked.",
+     "cite": [
+      "s7-sys",
+      "phak-8-16",
+      "phak-8-11",
+      "im-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

@@ -1,0 +1,400 @@
+{
+ "id": "sy-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five electrical mistakes",
+ "music": 4,
+ "poster": 12.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Master off, propeller live",
+   "about": "3D from the seat: the master switch off; the propeller in the small picture",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "switches",
+    "acts": [
+     {
+      "t": "@e1>Mistake one: thinking the master switch-0.4",
+      "hl": [
+       "m",
+       [
+        "Master_Switch_BAT",
+        "Master_Switch_ALT"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: thinking the master switch makes the propeller safe-0.6",
+      "pip": {
+       "view": "propPip",
+       "label": "Propeller: still live"
+      }
+     },
+     {
+      "t": "@e1>Mistake one: thinking the master switch makes the propeller safe. It does not touch the ignition: the magnetos still fire. Turn the key off-0.3",
+      "hl": [
+       "k",
+       [
+        "Ignition_Switch",
+        "Ignition_Key"
+       ],
+       {}
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1: master off is not safe"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake one: thinking the master switch makes the propeller safe. It does not touch the ignition: the magnetos still fire. Turn the key off after every flight.",
+     "cite": [
+      "phak-7-30",
+      "phak-7-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A silent failure",
+   "about": "3D from the seat in cruise: the ammeter needle on the discharge side, VOLTS lit",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "set": {
+     "alt": 0
+    },
+    "view": "ammvolts",
+    "acts": [
+     {
+      "t": "@e2>Mistake two: missing the discharge-0.4",
+      "hl": [
+       "g",
+       [
+        "Vacuum_Ammeter_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e2>Mistake two: missing the discharge. An alternator failure is silent: everything keeps working on the battery. Scan the ammeter-0.3",
+      "hl": [
+       "v",
+       [
+        "Annunciator_Lamp_3_Label"
+       ],
+       {}
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2: missing the discharge"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Mistake two: missing the discharge. An alternator failure is silent: everything keeps working on the battery. Scan the ammeter and the warning lights, so you catch it while the battery is still strong. A glance at them belongs in every scan.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Shed the load",
+   "about": "3D from the seat: the light and avionics switches lit",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "set": {
+     "alt": 0
+    },
+    "view": "switches",
+    "acts": [
+     {
+      "t": "@e3>Mistake three: leaving everything on after it fails. Turn off what you do not need-0.4",
+      "hl": [
+       "s",
+       [
+        "Avionics_Master_BUS1",
+        "Avionics_Master_BUS2",
+        "Beacon_Switch",
+        "Pitot_Heat_Switch"
+       ],
+       {}
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3: not shedding the load"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e3",
+     "text": "Mistake three: leaving everything on after it fails. Turn off what you do not need, and save the battery for what matters. This handbook names the flaps and, at night, the landing light. Every light, radio and heater you switch off buys time.",
+     "cite": [
+      "phak-7-31",
+      "im-3-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What still works",
+   "about": "3D from the seat: the six flight instruments; the ones that need no electricity lit",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@e4>Mistake four: thinking every instrument dies with the electricity. The airspeed indicator-0.4",
+      "hl": [
+       "ok",
+       [
+        "Airspeed_Indicator",
+        "Altimeter",
+        "Vertical_Speed_Indicator"
+       ],
+       {
+        "color": "#2E8B57"
+       }
+      ]
+     },
+     {
+      "t": "@e4>Mistake four: thinking every instrument dies with the electricity. The airspeed indicator, altimeter and vertical speed indicator need no power, and the vacuum-driven-0.4",
+      "hl": [
+       "vg",
+       [
+        "Attitude_Indicator",
+        "Heading_Indicator"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@e4>Mistake four: thinking every instrument dies with the electricity. The airspeed indicator, altimeter and vertical speed indicator need no power, and the vacuum-driven attitude and heading indicators keep working. Once the battery is flat, you lose the electric ones: the turn coordinator-0.4",
+      "hl": [
+       "tc",
+       [
+        "Turn_Coordinator"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 4"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 4: \"everything is dead\""
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "Mistake four: thinking every instrument dies with the electricity. The airspeed indicator, altimeter and vertical speed indicator need no power, and the vacuum-driven attitude and heading indicators keep working. Once the battery is flat, you lose the electric ones: the turn coordinator, the radios, the fuel gauges and the flaps. Fly with what you have, and land.",
+     "cite": [
+      "phak-8-2",
+      "phak-8-16",
+      "phak-7-30"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two VOLTS cases",
+   "about": "Board: VOLTS on a slow taxi and VOLTS in flight",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mistake 5",
+    "title": "Two VOLTS cases",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@e5>Mistake five: mixing up the two VOLTS cases. If it goes out-0.3",
+      "head": "Slow taxi, lights on",
+      "body": "Goes out with more power: can be normal"
+     },
+     {
+      "t": "@e5>Mistake five: mixing up the two VOLTS cases. If it goes out when you add power on a slow taxi, that can be normal. If it stays on-0.3",
+      "head": "In flight, with a discharge",
+      "body": "Run the checklist",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "Mistake five: mixing up the two VOLTS cases. If it goes out when you add power on a slow taxi, that can be normal. If it stays on with a discharge in flight, run the checklist, every time.",
+     "cite": [
+      "im-3-11"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "The electrical system",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e6>To recap. The alternator supplies-0.3",
+      "head": "Alternator",
+      "body": "Supplies the bus, charges the battery"
+     },
+     {
+      "t": "@e6>To recap. The alternator supplies the bus and charges the battery; the battery starts-0.3",
+      "head": "Battery",
+      "body": "Starts the engine; a limited backup"
+     },
+     {
+      "t": "@e6>To recap. The alternator supplies the bus and charges the battery; the battery starts the engine and is the backup. The ammeter shows-0.3",
+      "head": "Ammeter",
+      "body": "Plus: charge. Minus: discharge"
+     },
+     {
+      "t": "@e6>To recap. The alternator supplies the bus and charges the battery; the battery starts the engine and is the backup. The ammeter shows charge or discharge, and VOLTS warns-0.3",
+      "head": "VOLTS",
+      "body": "Low voltage",
+      "tone": "amber"
+     },
+     {
+      "t": "@e6>To recap. The alternator supplies the bus and charges the battery; the battery starts the engine and is the backup. The ammeter shows charge or discharge, and VOLTS warns of low voltage. If the alternator fails-0.3",
+      "head": "Alternator failed",
+      "body": "Shed the load, checklist, land",
+      "tone": "no"
+     },
+     {
+      "t": "@e7>Next-0.2",
+      "head": "Next",
+      "body": "Module 4: flight instruments"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e6",
+     "text": "To recap. The alternator supplies the bus and charges the battery; the battery starts the engine and is the backup. The ammeter shows charge or discharge, and VOLTS warns of low voltage. If the alternator fails, shed the load, run the checklist, and land as soon as practical.",
+     "cite": [
+      "phak-7-30",
+      "phak-7-31",
+      "im-3-11"
+     ]
+    },
+    {
+     "id": "e7",
+     "text": "Next, in module four: the flight instruments.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

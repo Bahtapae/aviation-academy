@@ -1,0 +1,568 @@
+{
+ "id": "sy-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Checking flaps, brakes, heat and the book",
+ "music": 0,
+ "poster": 50.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The book on board",
+   "about": "3D from the seat: the panel; then the operating limitations placard",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "panel",
+    "acts": [
+     {
+      "t": "@d1>Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards-0.8",
+      "view": "placard"
+     },
+     {
+      "t": "@d1>Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards-0.2",
+      "hl": [
+       "p",
+       [
+        "Placard_Operating_Limitations"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d1>Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards-0.2",
+      "label": [
+       "p",
+       {
+        "text": "Operating limitations placard",
+        "at": "Placard_Operating_Limitations",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2
+     },
+     {
+      "t": "@end",
+      "yaw": 2
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d1>Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards-0.8",
+      "The airplane's own POH or AFM, on board"
+     ],
+     [
+      "@d1>Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards-0.8",
+      "@end",
+      "Placards in place"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Before you fly, make sure the airplane's own POH or AFM is on board; the rules require it. Its title page should carry this airplane's serial number and registration. Check the placards are in place too. And use its checklists every time: they keep you from missing a step.",
+     "cite": [
+      "cfr-91-9",
+      "phak-9-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Extend the flaps",
+   "about": "3D: the flaps from behind the wing go down; inset: the lever and pointer",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@d2>In the cabin, with the master on, this 172S's checklist has you extend the flaps-0.2",
+      "set": {
+       "flapLever": 30
+      }
+     },
+     {
+      "t": "@d2>In the cabin, with the master on, this 172S's checklist has you extend the flaps. They are electric, so the master must be on. Watch them go down-0.3",
+      "hl": [
+       "f",
+       [
+        "Flap_L",
+        "Flap_R"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d2>In the cabin, with the master on, this 172S's checklist has you extend the flaps. They are electric, so the master must be on. Watch them go down, both sides together-0.3",
+      "label": [
+       "f",
+       {
+        "text": "Both flaps, together",
+        "at": "Flap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Cabin preflight: flaps extend"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "In the cabin, with the master on, this 172S's checklist has you extend the flaps. They are electric, so the master must be on. Watch them go down, both sides together, and check the pointer agrees.",
+     "cite": [
+      "im-4-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Test the brakes",
+   "about": "3D: the left main wheel; the left toe brake is pressed, then released",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     5
+    ],
+    "acts": [
+     {
+      "t": "@d3>As soon as the airplane starts to move, test the brakes. Reduce power, and press one side-0.2",
+      "set": {
+       "brakeL": 1
+      }
+     },
+     {
+      "t": "@d3>As soon as the airplane starts to move, test the brakes. Reduce power, and press one side, then the other-0.2",
+      "set": {
+       "brakeL": 0
+      }
+     },
+     {
+      "t": "@d3>As soon as the airplane starts to move, test the brakes. Reduce power, and press one side-0.2",
+      "label": [
+       "b",
+       {
+        "text": "One side...",
+        "at": "Brake_Disc_L",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@d3>As soon as the airplane starts to move, test the brakes. Reduce power, and press one side, then the other-0.2",
+      "label": [
+       "b",
+       {
+        "text": "...then the other",
+        "at": "Brake_Disc_L",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Taxi: test the brakes at once"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "As soon as the airplane starts to move, test the brakes. Reduce power, and press one side, then the other. If braking is not right, shut the engine down. Steer with the rudder pedals, and use differential braking to help.",
+     "cite": [
+      "afh-2-19"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Run-up",
+   "about": "3D from the seat: the parking brake handle; then the trim wheel set for takeoff",
+   "demo": "sys",
+   "cfg": {
+    "setup": "runup",
+    "view": "lowcenter",
+    "acts": [
+     {
+      "t": "@d4>At the run-up, set the parking brake-0.3",
+      "hl": [
+       "pb",
+       [
+        "Parking_Brake_Handle"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d4>At the run-up, set the parking brake-0.3",
+      "label": [
+       "pb",
+       {
+        "text": "Parking brake",
+        "at": "Parking_Brake_Handle",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@d4>At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff-0.9",
+      "view": "floor",
+      "instant": true
+     },
+     {
+      "t": "@d4>At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff-0.9",
+      "label": [
+       "pb",
+       {}
+      ]
+     },
+     {
+      "t": "@d4>At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff-0.4",
+      "hl": [
+       "w",
+       [
+        "Elevator_Trim_Wheel"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d4>At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff-0.4",
+      "label": [
+       "w",
+       {
+        "text": "Trim: set for takeoff",
+        "at": "Elevator_Trim_Wheel",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Run-up: brake, controls, trim"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d4",
+     "text": "At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff.",
+     "cite": [
+      "afh-2-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Suspect carbon monoxide",
+   "about": "3D from the seat in cruise: the CABIN HT knob goes in, the CABIN AIR knob comes out",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "set": {
+     "cabinHt": 1
+    },
+    "view": "knobs",
+    "acts": [
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater-0.3",
+      "hl": [
+       "h",
+       [
+        "Added_Cabin_Heat_Knob"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater+0.2",
+      "set": {
+       "cabinHt": 0
+      }
+     },
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater-0.3",
+      "label": [
+       "h",
+       {
+        "text": "CABIN HT: in (off)",
+        "at": "Added_Cabin_Heat_Knob",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater and open the air vents-0.3",
+      "hl": [
+       "a",
+       [
+        "Added_Cabin_Air_Knob"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater and open the air vents+0.2",
+      "set": {
+       "cabinAir": 1
+      }
+     },
+     {
+      "t": "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater and open the air vents-0.3",
+      "label": [
+       "a",
+       {
+        "text": "CABIN AIR: out (open)",
+        "at": "Added_Cabin_Air_Knob",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater-0.3",
+      "Headache with the heat on? Suspect CO"
+     ],
+     [
+      "@d5>In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater-0.3",
+      "@end",
+      "Heater off, vents open"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d5",
+     "text": "In flight with the heat on, a headache, drowsiness, dizziness or an exhaust smell means suspect carbon monoxide. Shut off the heater and open the air vents at once, and get medical help if the symptoms are severe or last after landing.",
+     "cite": [
+      "aim-8-1-4",
+      "acs-ih"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fire, and a lookup",
+   "about": "3D from the seat: both knobs in; then the oil pressure gauge and its green arc",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "knobs",
+    "acts": [
+     {
+      "t": "@d6>In this 172S's engine fire checklist, cabin heat and air go off-0.3",
+      "hl": [
+       "k",
+       [
+        "Added_Cabin_Heat_Knob",
+        "Added_Cabin_Air_Knob"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d6>In this 172S's engine fire checklist, cabin heat and air go off-0.3",
+      "label": [
+       "k",
+       {
+        "text": "Engine fire: heat and air OFF",
+        "at": "Added_Cabin_Heat_Knob",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc-0.8",
+      "view": "engcol",
+      "instant": true
+     },
+     {
+      "t": "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc-0.8",
+      "label": [
+       "k",
+       {}
+      ]
+     },
+     {
+      "t": "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc-0.8",
+      "hl": [
+       "k",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc-0.3",
+      "hl": [
+       "g",
+       [
+        "Oil_Temp_Pressure_Gauge"
+       ],
+       {
+        "color": "#2E8B57",
+        "pulse": false,
+        "opacity": 0.25
+       }
+      ]
+     },
+     {
+      "t": "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc, for example, is {50|fifty} to {90|ninety} PSI-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Green arc: 50 to 90 PSI",
+        "at": "Oil_Temp_Pressure_Gauge",
+        "pin": true,
+        "color": "#2E8B57",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      "@d7>Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc, for example, is {50|fifty} to {90|ninety} PSI-0.3",
+      "@end",
+      "50 to 90"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d7>Limitations show up-0.3",
+      "Engine fire: cabin heat and air off"
+     ],
+     [
+      "@d7>Limitations show up-0.3",
+      "@end",
+      "Limits: Section 2 of the handbook"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d6",
+     "text": "In this 172S's engine fire checklist, cabin heat and air go off too, except the overhead vents.",
+     "cite": [
+      "im-3-8",
+      "acs-ixc"
+     ]
+    },
+    {
+     "id": "d7",
+     "text": "Limitations show up three ways: in Section {2|two} of the handbook, as markings on the instruments, and on placards. The oil pressure green arc, for example, is {50|fifty} to {90|ninety} PSI, in the book and on the gauge.",
+     "cite": [
+      "phak-9-4",
+      "im-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

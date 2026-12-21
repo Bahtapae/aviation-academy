@@ -6,6 +6,7 @@
 // Coordinates: lessons give points on the airplane in the model's build frame (s metres aft of the spinner, h metres
 // above the ramp, r metres toward the right wing). The airplane stays at the centre of its own scene and the world
 // moves round it (world.js from Section 3), so the same lesson works parked or in flight.
+import '../wx/clock.js';   // recording mode only (?rec=1): a page clock that stands still between video frames
 import * as THREE from 'three';
 import { loadPlane2 } from '../plane2.js';
 import { HAZE } from '../cockpit/sky.js';
@@ -16,6 +17,7 @@ import { createUI } from './ui.js';
 import { DIAGRAMS, diagramSVG } from './diagrams.js';
 import { makeRenderer, trackLoads, initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
+import { startRec } from './rec.js';
 
 const $ = (s) => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -172,6 +174,7 @@ const VIEWS = {
   knobPip: { seat: true, look: [1.955, 1.106, 0.112], fov: 12, lean: [-0.26, -0.15, 0.12] },
 };
 const cam = { eye: V(), at: V(), fov: 50, view: 'hero', spec: VIEWS.hero, tw: null, orbit: { yaw: 0, pitch: 0 } };
+let recZoom = 1, recSkip = false;
 const val = (x) => (typeof x === 'function' ? x() : x);
 const free = { x: 0, y: 0, w: 1, h: 1 };
 let held = false; addEventListener('resize', () => { held = false; });
@@ -235,6 +238,7 @@ function placeCamera(dt, R = free) {
     v = { eye: a.eye.lerp(v.eye, k), at: a.at.lerp(v.at, k), fov: lerp(a.fov, v.fov, k) };
     if (cam.tw.t >= cam.tw.T) cam.tw = null;
   }
+  if (recZoom !== 1) v = { ...v, fov: clamp((2 * Math.atan(Math.tan((v.fov / 2) * D2R) * recZoom)) / D2R, 2, 85) };   // recording mode's slow zoom
   const o = cam.orbit; if (!drag) { o.yaw *= Math.exp(-dt * 0.6); o.pitch *= Math.exp(-dt * 0.6); if (Math.abs(o.yaw) < 1e-4) o.yaw = 0; if (Math.abs(o.pitch) < 1e-4) o.pitch = 0; }
   cam.eye.copy(v.eye); cam.at.copy(v.at); cam.fov = v.fov;
   // centre the subject in the open rectangle: a virtual frame centred on it
@@ -437,6 +441,7 @@ const A = {
   pickable(o) { pickable = o ? { ...o, names: new Map(Object.entries(o.parts).flatMap(([id, ns]) => [].concat(ns).map((n) => [n, id]))) } : null; if (!pickable) { cv.style.cursor = ''; hoverId = null; } },
   clear() { clearThings(); A.pip(null); A.pickable(null); A.showAll(); held = false; },
   project(p) { _v.copy(P3(p)).project(nearCam); return { x: (_v.x * 0.5 + 0.5) * innerWidth, y: (-_v.y * 0.5 + 0.5) * innerHeight, on: _v.z < 1 }; },
+  set recZoom(k) { recZoom = k; }, set recSkip(v) { recSkip = !!v; },
   get moving() { return !!cam.tw || fade > 0.05 || sim.place !== placed; },
   hold(v) { held = !!v; }, keys: () => [...things.keys()],
   get time() { return t; }, freeRect: () => ({ ...free }),
@@ -493,9 +498,9 @@ function frame() {
   for (const g of glass) { g.m.opacity = seat ? g.o * 0.28 : g.o; g.m.envMapIntensity = seat ? 0.25 : g.e; }
   // paths are drawn through the airplane (x-ray); from the seat they would lie across the panel, so they show outside only
   showPaths(!seat);
-  renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam);
+  if (!recSkip) { renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam); }   // recording mode draws only the frames it keeps
   drawLabels();
-  drawPip(dt);
+  if (!recSkip) drawPip(dt);
   ui?.frame(dt, t);
   if (isFallback()) fbFrame();
   frames++;
@@ -516,6 +521,7 @@ loadPlane2({ base: MODELS, keep: KEEP }).then((m) => {
   ui = createUI(A, sys);
   setView('hero', { instant: true });
   renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
+  if (/[?&]rec=1\b/.test(location.search)) startRec({ A, ui, sys, cam, renderer });
   requestAnimationFrame(() => { $('#loading').classList.add('done'); setTimeout(() => ($('#loading').hidden = true), 600); requestAnimationFrame(threeReady); });
 }).catch((e) => { console.error(e); $('#loading div').textContent = 'The airplane did not load. Check your connection and reload the page.'; fail3d('model'); });
 

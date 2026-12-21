@@ -1,0 +1,606 @@
+{
+ "id": "sy-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Instrument checks, walkaround to run-up",
+ "music": 3,
+ "poster": 20.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.",
+  "Pitot heat check: 172S Information Manual p. 4-7; suction range: 172S Section 7 p. 7-43 (4.5 to 5.5 in. Hg)."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The openings",
+   "about": "3D: the pitot tube close up, then the static port",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "pitotClose",
+    "acts": [
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover-0.4",
+      "hl": [
+       "pt",
+       [
+        "Pitot_Tube"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover-0.4",
+      "label": [
+       "pt",
+       {
+        "text": "Cover off",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover comes off. Check the pitot tube-0.2",
+      "label": [
+       "pt",
+       {
+        "text": "Inlet and drain clear",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port-0.6",
+      "view": "static"
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port-0.6",
+      "label": [
+       "pt",
+       {}
+      ]
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port-0.2",
+      "hl": [
+       "sp",
+       [
+        "Static_Port"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d1>On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port-0.2",
+      "label": [
+       "sp",
+       {
+        "text": "Static port clear",
+        "at": "Static_Port",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Walkaround: the openings"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port for anything blocking them: water, ice, dirt or insects. A blocked opening gives wrong readings with no warning.",
+     "cite": [
+      "phak-8-10c",
+      "phak-8-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pitot heat",
+   "about": "3D from the seat: the pitot heat switch goes on; the pitot tube in the small picture",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "bat": 1
+    },
+    "view": "switches",
+    "defs": {
+     "pitotPip": {
+      "at": [
+       2.445,
+       1.985,
+       -2.25
+      ],
+      "from": [
+       0.62,
+       -0.32,
+       -0.72
+      ],
+      "r": 0.36,
+      "d": 3
+     }
+    },
+    "acts": [
+     {
+      "t": "@d2>This handbook also checks the pitot heat-0.4",
+      "hl": [
+       "ph",
+       [
+        "Pitot_Heat_Switch"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d2>This handbook also checks the pitot heat-0.4",
+      "label": [
+       "ph",
+       {
+        "text": "Pitot heat",
+        "at": "Pitot_Heat_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@d2>This handbook also checks the pitot heat: switch it on-0.2",
+      "set": {
+       "pitotHeat": 1
+      }
+     },
+     {
+      "t": "@d2>This handbook also checks the pitot heat: switch it on, and the tube should be warm-0.5",
+      "pip": {
+       "view": "pitotPip",
+       "label": "Pitot tube: warm within 30 seconds"
+      }
+     },
+     {
+      "t": "@d2>This handbook also checks the pitot heat: switch it on, and the tube should be warm to the touch within {30|thirty} seconds. Then off-0.2",
+      "set": {
+       "pitotHeat": 0
+      }
+     }
+    ],
+    "num": [
+     [
+      "@d2>This handbook also checks the pitot heat: switch it on, and the tube should be warm to the touch within {30|thirty}-0.4",
+      "@end",
+      "30"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Preflight: pitot heat"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "This handbook also checks the pitot heat: switch it on, and the tube should be warm to the touch within {30|thirty} seconds. Then off.",
+     "cite": [
+      "im-4-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Altimeter, VSI, airspeed",
+   "about": "3D from the seat on the ground: the altimeter lit with its setting knob, then the vertical speed indicator and the airspeed indicator",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@d3>In the cabin, set the altimeter-0.4",
+      "hl": [
+       "al",
+       [
+        "Altimeter"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d3>In the cabin, set the altimeter-0.4",
+      "label": [
+       "al",
+       {
+        "text": "Altimeter",
+        "at": "Altimeter",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d3>In the cabin, set the altimeter to the current altimeter setting-0.5",
+      "hl": [
+       "kn",
+       [
+        "Altimeter_Setting_Knob"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d3>In the cabin, set the altimeter to the current altimeter setting, from the tower, ATIS, AWOS or ASOS. It should read the field elevation, within {75|seventy-five} feet-0.5",
+      "label": [
+       "al",
+       {
+        "text": "Field elevation, within 75 feet",
+        "at": "Altimeter",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed-0.3",
+      "hl": [
+       "al",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed-0.3",
+      "hl": [
+       "kn",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed-0.3",
+      "label": [
+       "al",
+       {}
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed-0.3",
+      "hl": [
+       "vs",
+       [
+        "Vertical_Speed_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed-0.3",
+      "label": [
+       "vs",
+       {
+        "text": "Near zero",
+        "at": "Vertical_Speed_Indicator",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed indicator should read near zero, and the airspeed zero-0.4",
+      "hl": [
+       "as",
+       [
+        "Airspeed_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d4>The vertical speed indicator should read near zero, and the airspeed zero-0.4",
+      "label": [
+       "as",
+       {
+        "text": "Airspeed: zero",
+        "at": "Airspeed_Indicator",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      "@d3>In the cabin, set the altimeter to the current altimeter setting, from the tower, ATIS, AWOS or ASOS. It should read the field elevation, within {75|seventy-five} feet-0.5",
+      "@d4>The vertical speed-0.3",
+      "75"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d4>The vertical speed-0.3",
+      "Altimeter check"
+     ],
+     [
+      "@d4>The vertical speed-0.3",
+      "@end",
+      "Before takeoff"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "In the cabin, set the altimeter to the current altimeter setting, from the tower, ATIS, AWOS or ASOS. It should read the field elevation, within {75|seventy-five} feet. If not, it goes to a repair station. Set it, and read it, before every flight.",
+     "cite": [
+      "phak-8-7a"
+     ]
+    },
+    {
+     "id": "d4",
+     "text": "The vertical speed indicator should read near zero, and the airspeed zero, though a strong wind into the pitot tube can lift it. On the takeoff roll, make sure the airspeed comes alive and rises at a normal rate.",
+     "cite": [
+      "phak-8-8c",
+      "phak-8-10c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Taxi checks",
+   "about": "Board: the instrument checks while taxiing",
+   "demo": "board",
+   "cfg": {
+    "kicker": "While taxiing",
+    "title": "Turn left, then right",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@d5>Check that the ball-0.3",
+      "head": "The ball's tube",
+      "body": "Full of fluid, no bubbles"
+     },
+     {
+      "t": "@d5>Check that the ball's tube is full of fluid, with no bubbles. Then, while taxiing, turn left and right: the turn coordinator shows-0.3",
+      "head": "Turn coordinator",
+      "body": "Shows each turn the right way"
+     },
+     {
+      "t": "@d5>Check that the ball's tube is full of fluid, with no bubbles. Then, while taxiing, turn left and right: the turn coordinator shows each turn the right way while the ball moves-0.3",
+      "head": "The ball",
+      "body": "Moves the opposite way",
+      "tone": "amber"
+     },
+     {
+      "t": "@d5>Check that the ball's tube is full of fluid, with no bubbles. Then, while taxiing, turn left and right: the turn coordinator shows each turn the right way while the ball moves the opposite way, and the heading indicator-0.3",
+      "head": "Heading indicator",
+      "body": "Turns the right way"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "d5",
+     "text": "Check that the ball's tube is full of fluid, with no bubbles. Then, while taxiing, turn left and right: the turn coordinator shows each turn the right way while the ball moves the opposite way, and the heading indicator turns the right way too.",
+     "cite": [
+      "phak-8-18c",
+      "phak-8-22"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Suction and heading",
+   "about": "3D from the seat at the run-up: the suction gauge lit; then the heading indicator and the compass above the panel",
+   "demo": "sys",
+   "cfg": {
+    "setup": "runup",
+    "view": "engcol",
+    "acts": [
+     {
+      "t": "@d6>At the run-up, check the suction gauge-0.4",
+      "hl": [
+       "g",
+       [
+        "Vacuum_Ammeter_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d6>At the run-up, check the suction gauge-0.4",
+      "label": [
+       "g",
+       {
+        "text": "Suction gauge",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.6",
+      "label": [
+       "g",
+       {
+        "text": "Suction: 4.5 to 5.5 in. Hg",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@d7>And set the heading-0.5",
+      "view": "panel"
+     },
+     {
+      "t": "@d7>And set the heading-0.5",
+      "label": [
+       "g",
+       {}
+      ]
+     },
+     {
+      "t": "@d7>And set the heading-0.5",
+      "hl": [
+       "g",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@d7>And set the heading indicator-0.3",
+      "hl": [
+       "hi",
+       [
+        "Heading_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d7>And set the heading indicator to the magnetic compass-0.4",
+      "hl": [
+       "cp",
+       [
+        "Magnetic_Compass"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d7>And set the heading indicator to the magnetic compass-0.4",
+      "label": [
+       "cp",
+       {
+        "text": "Magnetic compass",
+        "at": "Magnetic_Compass",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@d7>And set the heading indicator to the magnetic compass. Even a good one drifts: the Earth's rotation alone can add up to {15|fifteen} degrees an hour. In flight, check it about every {15|fifteen} minutes-0.5",
+      "label": [
+       "hi",
+       {
+        "text": "Check every 15 minutes",
+        "at": "Heading_Indicator",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.6",
+      "@d7>And set-0.5",
+      "4.5"
+     ],
+     [
+      "@d7>And set the heading indicator to the magnetic compass. Even a good one drifts: the Earth's rotation alone can add up to {15|fifteen} degrees an hour. In flight, check it about every {15|fifteen} minutes-0.5",
+      "@end",
+      "15 minutes"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d7>And set-0.5",
+      "Run-up: suction"
+     ],
+     [
+      "@d7>And set-0.5",
+      "@end",
+      "Heading indicator: set to the compass"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d6",
+     "text": "At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five} inches of mercury, and the L VAC R light should be out.",
+     "cite": [
+      "s7-sys",
+      "phak-8-16",
+      "im-4-15"
+     ]
+    },
+    {
+     "id": "d7",
+     "text": "And set the heading indicator to the magnetic compass. Even a good one drifts: the Earth's rotation alone can add up to {15|fifteen} degrees an hour. In flight, check it about every {15|fifteen} minutes, and reset it while straight and level at a steady speed.",
+     "cite": [
+      "phak-8-20",
+      "phak-8-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

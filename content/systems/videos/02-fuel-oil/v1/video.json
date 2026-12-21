@@ -1,0 +1,493 @@
+{
+ "id": "sy-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Two fluids the engine lives on",
+ "music": 0,
+ "poster": 30.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two fluids",
+   "about": "3D: the 172S idling on the ramp; the camera drifts along the wing that holds the fuel",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "hero",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -8,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": 8,
+      "pitch": 3
+     }
+    ],
+    "chip": [
+     [
+      0.6,
+      "@end",
+      "Fuel and oil"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "An engine lives on two fluids. Fuel, to burn. And oil, to stop its moving parts wearing each other away, and to carry heat out. Run short of either one, or let the wrong thing into it, and the engine can stop.",
+     "cite": [
+      "phak-7-25",
+      "phak-7-16o"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The fuel system",
+   "about": "3D: the fuel lines lit from both wing tanks down to the engine, the fuel flowing; the fuel card beside it",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "fuel",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@a2>The fuel system has one job: an uninterrupted flow-0.6",
+      "path": [
+       "fl",
+       "fuelL",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@a2>The fuel system has one job: an uninterrupted flow-0.6",
+      "path": [
+       "fr",
+       "fuelR",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@a2>The fuel system has one job: an uninterrupted flow-0.6",
+      "path": [
+       "f1",
+       "fuelFwd",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@a2>The fuel system has one job: an uninterrupted flow-0.6",
+      "path": [
+       "f2",
+       "fuelEng",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@a2>The fuel system has one job: an uninterrupted flow-0.6",
+      "path": [
+       "f3",
+       "fuelTop",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": 0.1,
+      "pip": null
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "The fuel system has one job: an uninterrupted flow of clean fuel from the tanks to the engine, at every power setting and in every attitude you fly.",
+     "cite": [
+      "phak-7-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The oil system",
+   "about": "3D: the running engine with its cowling off; the oil loop lights up, then the filter",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "set": {
+     "cowl": 1
+    },
+    "view": "engine",
+    "diagram": "oil",
+    "acts": [
+     {
+      "t": 0.1,
+      "hide": [
+       [
+        "Cowl_Lower"
+       ],
+       true
+      ]
+     },
+     {
+      "t": "@a3>The oil works-0.2",
+      "path": [
+       "o",
+       "oil",
+       "oil",
+       {
+        "flow": 0.35
+       }
+      ]
+     },
+     {
+      "t": "@a3>The oil works inside the engine. It lubricates the moving parts, cools them, seals the pistons against the cylinder walls, and carries dirt away to the filter-0.4",
+      "hl": [
+       "fi",
+       [
+        "Oil_Filter"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a3>The oil works inside the engine. It lubricates the moving parts, cools them, seals the pistons against the cylinder walls, and carries dirt away to the filter-0.4",
+      "label": [
+       "fi",
+       {
+        "text": "Oil filter",
+        "at": "Oil_Filter",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 5,
+      "pitch": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "The oil works inside the engine. It lubricates the moving parts, cools them, seals the pistons against the cylinder walls, and carries dirt away to the filter.",
+     "cite": [
+      "phak-7-16o"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Contaminated fuel",
+   "about": "Board: what engine failures from contaminated fuel have often been traced to (PHAK)",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Pilot's Handbook of Aeronautical Knowledge",
+    "title": "Engine failures from contaminated fuel, traced to",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@a4>Why does a pilot care? The FAA's handbook lists what engine failures from contaminated fuel have often been traced to. First on the list: an inadequate preflight-0.3",
+      "head": "Inadequate preflight",
+      "body": "By the pilot",
+      "tone": "no"
+     },
+     {
+      "t": "@a4>Why does a pilot care? The FAA's handbook lists what engine failures from contaminated fuel have often been traced to. First on the list: an inadequate preflight inspection by the pilot. Then badly filtered fuel-0.3",
+      "head": "Badly filtered fuel",
+      "body": "From small tanks or drums"
+     },
+     {
+      "t": "@a4>Why does a pilot care? The FAA's handbook lists what engine failures from contaminated fuel have often been traced to. First on the list: an inadequate preflight inspection by the pilot. Then badly filtered fuel, tanks left partly full-0.4",
+      "head": "Tanks left partly full",
+      "body": "Water condenses inside"
+     },
+     {
+      "t": "@a4>Why does a pilot care? The FAA's handbook lists what engine failures from contaminated fuel have often been traced to. First on the list: an inadequate preflight inspection by the pilot. Then badly filtered fuel, tanks left partly full, and poor maintenance-0.3",
+      "head": "Poor maintenance"
+     },
+     {
+      "t": "@a5>So the fuel check on your preflight is not a formality. It is where you find water-0.3",
+      "head": "Your fuel check",
+      "body": "Find the water before the engine does",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "Why does a pilot care? The FAA's handbook lists what engine failures from contaminated fuel have often been traced to. First on the list: an inadequate preflight inspection by the pilot. Then badly filtered fuel, tanks left partly full, and poor maintenance.",
+     "cite": [
+      "phak-7-27f"
+     ]
+    },
+    {
+     "id": "a5",
+     "text": "So the fuel check on your preflight is not a formality. It is where you find water before the engine does.",
+     "cite": [
+      "phak-7-28"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about fuel and oil",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS",
+    "title": "Fuel and oil on the checkride",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the fuel and oil-0.3",
+      "head": "Fuel and oil systems",
+      "body": "Explain them in your airplane (PA.I.G.K1e)"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the fuel and oil systems of the airplane you fly, to know what to inspect-0.3",
+      "head": "The preflight",
+      "body": "What to inspect, why, how to find defects (PA.II.A.K3)",
+      "tone": "amber"
+     },
+     {
+      "t": "@a6>On the checkride, the ACS asks you to explain the fuel and oil systems of the airplane you fly, to know what to inspect on the preflight and why, and to know the causes of a partial-0.3",
+      "head": "Power loss",
+      "body": "Its causes in your engine (PA.IX.C.K1)",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "On the checkride, the ACS asks you to explain the fuel and oil systems of the airplane you fly, to know what to inspect on the preflight and why, and to know the causes of a partial or complete power loss.",
+     "cite": [
+      "acs-ig",
+      "acs-iia",
+      "acs-ixc1"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The gauges",
+   "about": "3D from the seat: the fuel quantity gauge, then the oil temperature and pressure gauge, lit in turn",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "engcol",
+    "acts": [
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity-0.4",
+      "hl": [
+       "f",
+       [
+        "Fuel_Quantity_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity-0.4",
+      "label": [
+       "f",
+       {
+        "text": "Fuel quantity",
+        "at": "Fuel_Quantity_Gauge",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity, and oil pressure-0.4",
+      "hl": [
+       "o",
+       [
+        "Oil_Temp_Pressure_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity, and oil pressure-0.4",
+      "label": [
+       "o",
+       {
+        "text": "Oil temperature and pressure",
+        "at": "Oil_Temp_Pressure_Gauge",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity, and oil pressure and temperature. But, as you-0.2",
+      "hl": [
+       "o",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity, and oil pressure and temperature. But, as you-0.2",
+      "label": [
+       "o",
+       {}
+      ]
+     },
+     {
+      "t": "@a7>In the air, gauges watch the fluids for you: fuel quantity, and oil pressure and temperature. But, as you will see, a fuel gauge alone is not proof-0.6",
+      "label": [
+       "f",
+       {
+        "text": "Fuel quantity: not proof on its own",
+        "at": "Fuel_Quantity_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "In the air, gauges watch the fluids for you: fuel quantity, and oil pressure and temperature. But, as you will see, a fuel gauge alone is not proof that the fuel is there.",
+     "cite": [
+      "phak-7-26",
+      "phak-7-16o"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the left wing and its fuel cap from above, the engine idling",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "leftwing",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": 6,
+      "pitch": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a8",
+     "text": "In this module: the words, the paths fuel and oil take through this 172S, a fuel and oil preflight, and the mistakes that stop engines.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

@@ -1,0 +1,442 @@
+{
+ "id": "sy-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five engine and ignition mistakes",
+ "music": 4,
+ "poster": 12.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "A live propeller",
+   "about": "3D: the stopped propeller close up; the magnetos behind it marked",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "cowl": 1
+    },
+    "view": "engine",
+    "acts": [
+     {
+      "t": "@e1>Mistake one: treating a stopped propeller as safe. If a magneto-0.3",
+      "hl": [
+       "m",
+       [
+        "Magneto_Left",
+        "Magneto_Right"
+       ],
+       {
+        "xray": true
+       }
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: treating a stopped propeller as safe. If a magneto's ground wire is broken, the engine can fire when the propeller is moved-0.3",
+      "hl": [
+       "p",
+       [
+        "Propeller"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e1>Mistake one: treating a stopped propeller as safe. If a magneto's ground wire is broken, the engine can fire when the propeller is moved, even with the key off. Treat every propeller-0.4",
+      "pip": {
+       "view": "propPip",
+       "label": "Treat it as live"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 4
+     },
+     {
+      "t": "@end",
+      "yaw": -4
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1: a \"safe\" propeller"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake one: treating a stopped propeller as safe. If a magneto's ground wire is broken, the engine can fire when the propeller is moved, even with the key off. Treat every propeller as live, and turn the key off after every shutdown.",
+     "cite": [
+      "phak-7-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No drop",
+   "about": "3D from the seat: the key goes to R and the tachometer in the small picture does not move",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "start",
+     3
+    ],
+    "cond": {
+     "magNoDrop": true
+    },
+    "acts": [
+     {
+      "t": 0.2,
+      "ghost": [
+       "Tachometer_Needle",
+       true
+      ]
+     },
+     {
+      "t": "@e2>Mistake two: calling no drop-0.2",
+      "set": {
+       "key": 1
+      }
+     },
+     {
+      "t": "@e2>Mistake two: calling no drop on the magneto check good news. No drop is not normal+0.4",
+      "set": {
+       "key": 3
+      }
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2: no drop"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Mistake two: calling no drop on the magneto check good news. No drop is not normal, and the airplane should not be flown until it has been checked.",
+     "cite": [
+      "phak-7-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The mixture",
+   "about": "3D: the mixture knob from the seat",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "lowcenter",
+    "acts": [
+     {
+      "t": 0.3,
+      "hl": [
+       "mx",
+       [
+        "Mixture"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": 0.3,
+      "label": [
+       "mx",
+       {
+        "text": "Mixture",
+        "at": "Mixture",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@e3>Mistake three: forgetting the mixture. Too rich at altitude runs rough and fouls the plugs. Too lean-0.2",
+      "id": "mix",
+      "to": 0.55,
+      "dur": 2.0
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2
+     },
+     {
+      "t": "@end",
+      "yaw": 2
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3: the mixture"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e3",
+     "text": "Mistake three: forgetting the mixture. Too rich at altitude runs rough and fouls the plugs. Too lean, especially after a descent without enriching it, can cause detonation.",
+     "cite": [
+      "phak-7-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Carburetor ice",
+   "about": "Board: when carburetor ice forms, its first sign and the cure; and the injected engine's own risk",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Mistake 4",
+    "title": "Carburetor ice is not only a winter problem",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely-0.3",
+      "head": "Most likely",
+      "body": "Humid air",
+      "num": "below 70 °F",
+      "tn": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit-1.0"
+     },
+     {
+      "t": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit with humid air, but it can form-0.3",
+      "head": "Still possible",
+      "body": "Even on a warm day",
+      "num": "up to 100 °F",
+      "tn": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit with humid air, but it can form at up to {100|one hundred} degrees. With-1.6",
+      "tone": "amber"
+     },
+     {
+      "t": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit with humid air, but it can form at up to {100|one hundred} degrees. With a fixed-pitch propeller, the first sign-0.3",
+      "head": "First sign",
+      "body": "Fixed pitch: RPM drops, then roughness",
+      "tone": "no"
+     },
+     {
+      "t": "@e4>Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit with humid air, but it can form at up to {100|one hundred} degrees. With a fixed-pitch propeller, the first sign is a drop in RPM, then roughness. Apply full carburetor heat-0.3",
+      "head": "The cure",
+      "body": "Full carburetor heat, until the ice is gone"
+     },
+     {
+      "t": "@e4b>Fuel injection-0.3",
+      "head": "Fuel injected (this 172S)",
+      "body": "Ice outside can still block the air intake",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "Mistake four, in a carbureted trainer: thinking carburetor ice needs cold weather. It is most likely below {70|seventy} degrees Fahrenheit with humid air, but it can form at up to {100|one hundred} degrees. With a fixed-pitch propeller, the first sign is a drop in RPM, then roughness. Apply full carburetor heat, and leave it on until the ice is gone.",
+     "cite": [
+      "phak-7-9c",
+      "phak-7-10"
+     ]
+    },
+    {
+     "id": "e4b",
+     "text": "Fuel injection removes most of that risk, but ice on the outside can still block the air intake.",
+     "cite": [
+      "phak-7-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "RPM and altitude",
+   "about": "3D: the 172S in cruise over the valley; the tachometer in the small picture",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "cruiseOut",
+    "acts": [
+     {
+      "t": 0.3,
+      "pip": {
+       "view": "tachPip",
+       "label": "Tachometer"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6
+     },
+     {
+      "t": "@end",
+      "yaw": 6
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 5"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 5: RPM is not power everywhere"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "Mistake five: expecting the same power from the same RPM everywhere. Higher up, the air is thinner, so the same RPM at {5,000|five thousand} feet makes less power than at sea level.",
+     "cite": [
+      "phak-7-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "Engine, propeller and ignition",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e6>To recap. Four strokes-0.3",
+      "head": "Four strokes",
+      "body": "Intake, compression, power, exhaust"
+     },
+     {
+      "t": "@e6>To recap. Four strokes turn the crankshaft and the fixed-pitch propeller, and the tachometer-0.3",
+      "head": "Tachometer",
+      "body": "The power gauge with a fixed-pitch propeller"
+     },
+     {
+      "t": "@e6>To recap. Four strokes turn the crankshaft and the fixed-pitch propeller, and the tachometer shows the power. The mixture-0.3",
+      "head": "Mixture",
+      "body": "Match the fuel to the air; idle cutoff stops it"
+     },
+     {
+      "t": "@e6>To recap. Four strokes turn the crankshaft and the fixed-pitch propeller, and the tachometer shows the power. The mixture matches the fuel to the air. Two magnetos-0.3",
+      "head": "Magnetos",
+      "body": "Their own spark: no battery needed",
+      "tone": "amber"
+     },
+     {
+      "t": "@e6>To recap. Four strokes turn the crankshaft and the fixed-pitch propeller, and the tachometer shows the power. The mixture matches the fuel to the air. Two magnetos make the spark without the battery, so the engine runs with the master switch off, and a propeller-0.3",
+      "head": "Every propeller",
+      "body": "Treat it as live",
+      "tone": "no"
+     },
+     {
+      "t": "@e7>Next-0.2",
+      "head": "Next",
+      "body": "Module 2: fuel and oil"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e6",
+     "text": "To recap. Four strokes turn the crankshaft and the fixed-pitch propeller, and the tachometer shows the power. The mixture matches the fuel to the air. Two magnetos make the spark without the battery, so the engine runs with the master switch off, and a propeller can always fire.",
+     "cite": [
+      "phak-7-3",
+      "phak-7-5",
+      "phak-7-9",
+      "phak-7-15",
+      "phak-7-16"
+     ]
+    },
+    {
+     "id": "e7",
+     "text": "Next, in module two: fuel and oil.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

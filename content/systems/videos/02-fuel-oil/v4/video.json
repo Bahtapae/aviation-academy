@@ -1,0 +1,526 @@
+{
+ "id": "sy-2-v4",
+ "module": 2,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A fuel and oil preflight",
+ "music": 3,
+ "poster": 50.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.",
+  "Preflight items from the 172S Information Manual p. 4-8 to 4-10 (fuel samples, oil quantity); use the checklist in your airplane's POH/AFM.",
+  "Low oil pressure: 172S Information Manual p. 3-21."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Look in the tank",
+   "about": "3D: the left wing from above, its fuel cap marked; then the fuel gauge from the seat in the small picture",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "leftwing",
+    "acts": [
+     {
+      "t": "@d1>First, how much fuel? Certification rules only require a fuel gauge to be accurate when it reads empty. So on the preflight, look into each tank-0.4",
+      "hl": [
+       "cap",
+       [
+        "Fuel_Cap_L"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d1>First, how much fuel? Certification rules only require a fuel gauge to be accurate when it reads empty. So on the preflight, look into each tank-0.4",
+      "label": [
+       "cap",
+       {
+        "text": "Fuel cap: look in",
+        "at": "Fuel_Cap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d1>First, how much fuel? Certification rules only require a fuel gauge to be accurate when it reads empty. So on the preflight, look into each tank, and compare what you see-0.4",
+      "pip": {
+       "view": "fuelPip",
+       "label": "Fuel quantity gauge"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Fuel: check it with your eyes"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "First, how much fuel? Certification rules only require a fuel gauge to be accurate when it reads empty. So on the preflight, look into each tank, and compare what you see with the gauge.",
+     "cite": [
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Sample every drain",
+   "about": "3D: under the left wing, its three quick drains lit; then the fuel strainer under the engine",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "underwing",
+    "acts": [
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain-0.4",
+      "hl": [
+       "d",
+       [
+        "Fuel_Quick_Drain_L_1",
+        "Fuel_Quick_Drain_L_2",
+        "Fuel_Quick_Drain_L_3"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain-0.4",
+      "label": [
+       "d",
+       {
+        "text": "Tank sump drains (each wing)",
+        "at": "Fuel_Quick_Drain_L_1",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer-0.5",
+      "view": "fuelside"
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer-0.5",
+      "hide": [
+       [
+        "Cowl_Lower"
+       ],
+       true
+      ]
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer-0.5",
+      "label": [
+       "d",
+       {}
+      ]
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer-0.2",
+      "hl": [
+       "st",
+       [
+        "Fuel_Strainer"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d2>Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer-0.2",
+      "label": [
+       "st",
+       {
+        "text": "Fuel strainer drain",
+        "at": "Fuel_Strainer",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Sample every drain"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Then sample it. This handbook says to drain at least a cupful from every tank sump drain and from the strainer drain, into a clear container.",
+     "cite": [
+      "im-4-8",
+      "phak-7-27f"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Read the sample",
+   "about": "Board: what to look for in a fuel sample, and what to do about water",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Fuel sample",
+    "title": "Three things to check",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@d3>Check each sample for three things. Water:-0.2",
+      "head": "Water",
+      "body": "Sinks and sits apart, or turns the fuel cloudy",
+      "tone": "no"
+     },
+     {
+      "t": "@d3>Check each sample for three things. Water: it sinks and sits apart from the colored fuel, or makes the fuel look cloudy. Dirt.-0.2",
+      "head": "Dirt",
+      "body": "Sediment in the bottom"
+     },
+     {
+      "t": "@d3>Check each sample for three things. Water: it sinks and sits apart from the colored fuel, or makes the fuel look cloudy. Dirt. And the color-0.2",
+      "head": "Color",
+      "body": "The right grade, by its dye"
+     },
+     {
+      "t": "@d3>Check each sample for three things. Water: it sinks and sits apart from the colored fuel, or makes the fuel look cloudy. Dirt. And the color, for the right grade. If you find water-0.3",
+      "head": "Water found",
+      "body": "Keep draining until no trace appears",
+      "tone": "amber"
+     },
+     {
+      "t": "@d3>Check each sample for three things. Water: it sinks and sits apart from the colored fuel, or makes the fuel look cloudy. Dirt. And the color, for the right grade. If you find water, keep draining until no trace appears. Never take off-0.3",
+      "head": "Never take off",
+      "body": "With water in the system",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "Check each sample for three things. Water: it sinks and sits apart from the colored fuel, or makes the fuel look cloudy. Dirt. And the color, for the right grade. If you find water, keep draining until no trace appears. Never take off with water in the system.",
+     "cite": [
+      "phak-7-28",
+      "phak-7-27f",
+      "phak-7-26"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The dipstick",
+   "about": "3D: the oil door on top of the cowling opens; the dipstick comes out and is marked",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "cond": {
+     "oilQt": 5
+    },
+    "view": "nose",
+    "acts": [
+     {
+      "t": "@d4>Then the oil. Open the oil door+0.6",
+      "view": "dipstick"
+     },
+     {
+      "t": "@d4>Then the oil. Open the oil door and pull the dipstick-0.2",
+      "set": {
+       "dipstick": 1
+      }
+     },
+     {
+      "t": "@d4>Then the oil. Open the oil door and pull the dipstick+0.2",
+      "label": [
+       "d",
+       {
+        "text": "Dipstick",
+        "at": "Oil_Filler_Dipstick",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d4>Then the oil. Open the oil door and pull the dipstick. This handbook says never operate with less than {5|five} quarts-0.4",
+      "label": [
+       "d",
+       {
+        "text": "Minimum: 5 quarts",
+        "at": "Oil_Filler_Dipstick",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@d4>Then the oil. Open the oil door and pull the dipstick. This handbook says never operate with less than {5|five} quarts, and fill to {8|eight}-0.3",
+      "label": [
+       "d",
+       {
+        "text": "Long flight: fill to 8 quarts",
+        "at": "Oil_Filler_Dipstick",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@d4>Then the oil. Open the oil door-0.4",
+      "id": "oilDoor",
+      "to": 1,
+      "dur": 1.2
+     }
+    ],
+    "num": [
+     [
+      "@d4>Then the oil. Open the oil door and pull the dipstick. This handbook says never operate with less than {5|five} quarts-0.4",
+      "@end",
+      "5 quarts"
+     ],
+     [
+      "@d4>Then the oil. Open the oil door and pull the dipstick. This handbook says never operate with less than {5|five} quarts, and fill to {8|eight}-0.3",
+      "@end",
+      "8 quarts"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Oil: check the quantity"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d4",
+     "text": "Then the oil. Open the oil door and pull the dipstick. This handbook says never operate with less than {5|five} quarts, and fill to {8|eight} for a long flight.",
+     "cite": [
+      "im-4-8",
+      "im-2-13",
+      "phak-7-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "An oil leak",
+   "about": "3D from the seat, time sped up six times: the oil leaks away; the pressure needle falls below its faint copy first, then the temperature needle rises",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "oil",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking away-1.0",
+      "cond": {
+       "oilQt": 5.0
+      }
+     },
+     {
+      "t": "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking away-1.0",
+      "run": "leak"
+     },
+     {
+      "t": "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking away. The pressure needle-0.3",
+      "hl": [
+       "p",
+       [
+        "Oil_Temp_Pressure_Gauge_Needle_Pressure"
+       ],
+       {
+        "pulse": false
+       }
+      ]
+     },
+     {
+      "t": "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking away. The pressure needle drops first, below its faint copy. The temperature climbs-0.3",
+      "hl": [
+       "t",
+       [
+        "Oil_Temp_Pressure_Gauge_Needle_Temp"
+       ],
+       {
+        "pulse": false
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking-0.6",
+      "In flight: two needles"
+     ],
+     [
+      "@d5>In flight, read the two oil needles together. Here the time is sped up. Oil is leaking-0.6",
+      "@d6>Losing oil pressure-0.3",
+      "Oil leak, time sped up"
+     ],
+     [
+      "@d6>Losing oil pressure-0.3",
+      "@end",
+      "Expect an engine failure"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d5",
+     "text": "In flight, read the two oil needles together. Here the time is sped up. Oil is leaking away. The pressure needle drops first, below its faint copy. The temperature climbs later.",
+     "cite": [
+      "phak-7-17"
+     ]
+    },
+    {
+     "id": "d6",
+     "text": "Losing oil pressure while the temperature rises means the oil really is going. This handbook calls that good reason to suspect an engine failure is coming: reduce power at once, and pick a field for a forced landing.",
+     "cite": [
+      "im-3-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "After the flight",
+   "about": "3D: the parked 172S, its left fuel cap marked",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "leftwing",
+    "acts": [
+     {
+      "t": "@d7>After the last flight of the day, fill the tanks-0.3",
+      "hl": [
+       "cap",
+       [
+        "Fuel_Cap_L"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@d7>After the last flight of the day, fill the tanks, so moisture cannot condense inside them. And whoever fuels-0.3",
+      "label": [
+       "cap",
+       {
+        "text": "Ground it before the cap comes off",
+        "at": "Fuel_Cap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 6,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -4,
+      "pitch": 2
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@d7>After the last flight of the day, fill the tanks, so moisture cannot condense inside them. And whoever fuels-0.3",
+      "After the last flight: fill up"
+     ],
+     [
+      "@d7>After the last flight of the day, fill the tanks, so moisture cannot condense inside them. And whoever fuels-0.3",
+      "@end",
+      "Refueling: ground and bond"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "d7",
+     "text": "After the last flight of the day, fill the tanks, so moisture cannot condense inside them. And whoever fuels, the airplane is grounded before a cap comes off, and the nozzle stays bonded to it, so static cannot spark the fumes.",
+     "cite": [
+      "phak-7-28",
+      "phak-7-29"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

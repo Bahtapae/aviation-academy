@@ -8,6 +8,7 @@
 // CHROME=/path/to/chrome picks the browser (default: Playwright's own).
 // Demo 'aero' is Section 3's own page (aero/?rec=1, walkaround/src/aero/rec.js): drawn at 1280x720 and 1.5x, so its labels and
 // cards are the size they are on a laptop, with Math.random seeded so the same settings always give the same frames.
+// Demo 'sys' is Section 4's own page (systems/?rec=1, walkaround/src/systems/rec.js); SYS_PATH works like AERO_PATH.
 // Demo 'wx' is Section 6's own page the same way (weather/?rec=1, walkaround/src/wx/rec.js); WX_PATH works like AERO_PATH.
 // AERO_PATH=aero-next/ records a test build of that page from another folder instead (stills only; renders use aero/).
 const { chromium } = require('playwright');
@@ -20,14 +21,14 @@ const jpeg = args.includes('--jpeg');
 (async () => {
   // WebGL through SwiftShader (no GPU here): the 3D shots draw in software, about a second a frame at 1080p
   const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const aero = id === 'aero' || id === 'wx';
+  const aero = id === 'aero' || id === 'wx' || id === 'sys';
   const p = await b.newPage(aero ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 } : { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   if (aero) await p.addInitScript(() => { let a = 20261216; Math.random = () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; });
   const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   p.on('response', (r) => { if (r.status() >= 400 && !/favicon\.ico$/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
   // --cfg file.json: the demo's settings (tour, board, plane3d), handed over before the page's own script runs
   const cfgFile = opt('cfg'); if (cfgFile) await p.addInitScript((c) => { window.__demoCfg = c; }, JSON.parse(fs.readFileSync(cfgFile, 'utf8')));
-  await p.goto(id === 'wx' ? `${base}${process.env.WX_PATH || 'weather/'}?rec=1` : aero ? `${base}${process.env.AERO_PATH || 'aero/'}?rec=1` : `${base}planning/demo/?demo=${id}&rec=1`);
+  await p.goto(id === 'sys' ? `${base}${process.env.SYS_PATH || 'systems/'}?rec=1` : id === 'wx' ? `${base}${process.env.WX_PATH || 'weather/'}?rec=1` : aero ? `${base}${process.env.AERO_PATH || 'aero/'}?rec=1` : `${base}planning/demo/?demo=${id}&rec=1`);
   await p.waitForFunction(() => window.__demoReady || window.__demoError, null, { timeout: 180000, polling: 200 });   // timed polling: the 'wx' page holds requestAnimationFrame for its own clock
   const err = await p.evaluate(() => window.__demoError); if (err) throw new Error(err);
   const dur = await p.evaluate(() => window.__demo.duration), info = await p.evaluate(() => window.__demo.info());

@@ -1,0 +1,530 @@
+{
+ "id": "sy-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Flaps, brakes, heat and the handbook",
+ "music": 0,
+ "poster": 20.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The rest of the airplane",
+   "about": "3D: the parked 172S, the camera circling slowly",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "hero",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -8,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": 8,
+      "pitch": 2
+     }
+    ],
+    "chip": [
+     [
+      0.6,
+      "@end",
+      "Controls, heat and the handbook"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This last module covers the rest of the airplane: the flaps and trim that change how it flies, the gear and brakes that carry it on the ground, the heater that warms the cabin, and the handbook that explains all of it.",
+     "cite": [
+      "acs-ig"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps",
+   "about": "3D: the left flap from behind the wing; the flap lever goes to 20 degrees and the flap follows",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@a2>The flaps, on the back-0.3",
+      "hl": [
+       "f",
+       [
+        "Flap_L",
+        "Flap_R"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a2>The flaps, on the back-0.3",
+      "label": [
+       "f",
+       {
+        "text": "Flaps",
+        "at": "Flap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@a2>The flaps, on the back of each wing, increase both lift and drag-0.6",
+      "set": {
+       "flapLever": 20
+      }
+     },
+     {
+      "t": "@a2>The flaps, on the back of each wing, increase both lift and drag. That lets an airplane built to cruise fast still land slowly. In this 172S, an electric motor-0.3",
+      "label": [
+       "f",
+       {
+        "text": "Flaps: moved by an electric motor",
+        "at": "Flap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Flaps: more lift and more drag"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "The flaps, on the back of each wing, increase both lift and drag. That lets an airplane built to cruise fast still land slowly. In this 172S, an electric motor moves them, so they need electrical power.",
+     "cite": [
+      "phak-6-8",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim",
+   "about": "3D: the tail; the trim tab on the elevator moves as the trim is set",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "tail",
+    "acts": [
+     {
+      "t": "@a3>The trim tab-0.3",
+      "hl": [
+       "t",
+       [
+        "Elevator_Trim_Tab"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a3>The trim tab-0.3",
+      "label": [
+       "t",
+       {
+        "text": "Trim tab",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@a3>The trim tab, on the elevator, holds the nose-0.2",
+      "id": "trim",
+      "to": -0.8,
+      "dur": 2.5
+     },
+     {
+      "t": "@a3>The trim tab, on the elevator, holds the nose where you set it, so you do not have to keep pushing or pulling on the yoke. Trim does not steer",
+      "id": "trim",
+      "to": 0.0,
+      "dur": 2.5
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Trim: takes the pressure off"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "The trim tab, on the elevator, holds the nose where you set it, so you do not have to keep pushing or pulling on the yoke. Trim does not steer the airplane; it takes the pressure off.",
+     "cite": [
+      "phak-6-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Gear and brakes",
+   "about": "3D: the left main wheel and its brake; the left toe brake is pressed and the brake line fills",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     5
+    ],
+    "acts": [
+     {
+      "t": "@a4>On the ground, this 172S rolls on fixed tricycle gear-0.3",
+      "hl": [
+       "g",
+       [
+        "Main_Wheel_L",
+        "Main_Tire_L",
+        "Main_Gear_Leg_L"
+       ],
+       {
+        "color": "#00A6D6",
+        "pulse": false,
+        "opacity": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@a4>On the ground, this 172S rolls on fixed tricycle gear-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Fixed gear: left main wheel",
+        "at": "Main_Tire_L",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@a4>On the ground, this 172S rolls on fixed tricycle gear: two main wheels and a nosewheel. The brakes are on the main wheels-0.3",
+      "hl": [
+       "d",
+       [
+        "Brake_Disc_L",
+        "Brake_Caliper_L"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@a4>On the ground, this 172S rolls on fixed tricycle gear: two main wheels and a nosewheel. The brakes are on the main wheels-0.3",
+      "label": [
+       "d",
+       {
+        "text": "Disc brake",
+        "at": "Brake_Disc_L",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@a4>On the ground, this 172S rolls on fixed tricycle gear: two main wheels and a nosewheel. The brakes are on the main wheels, and each pedal brakes-0.3",
+      "set": {
+       "brakeL": 1
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Gear and brakes"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "On the ground, this 172S rolls on fixed tricycle gear: two main wheels and a nosewheel. The brakes are on the main wheels, and each pedal brakes its own side, so you can steer with them.",
+     "cite": [
+      "phak-7-33",
+      "phak-7-34",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cabin heat",
+   "about": "3D: under the engine, cabin heat on: outside air warms round the muffler; then the muffler cracks and grey exhaust joins the warm air",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "heat",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@a5>The cabin heat-0.3",
+      "set": {
+       "cabinHt": 1
+      }
+     },
+     {
+      "t": "@a5>The cabin heat is outside air warmed around the exhaust muffler-0.4",
+      "hl": [
+       "m",
+       [
+        "Muffler",
+        "Muffler_Heat_Shroud"
+       ],
+       {
+        "pulse": false
+       }
+      ]
+     },
+     {
+      "t": "@a5>The cabin heat is outside air warmed around the exhaust muffler-0.4",
+      "label": [
+       "m",
+       {
+        "text": "Muffler and heater shroud",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@a5>The cabin heat is outside air warmed around the exhaust muffler. If the muffler cracks-0.2",
+      "run": "crack"
+     },
+     {
+      "t": "@a5>The cabin heat is outside air warmed around the exhaust muffler. If the muffler cracks, carbon monoxide-0.3",
+      "label": [
+       "m",
+       {
+        "text": "Crack: exhaust in the cabin air",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Cabin heat, and carbon monoxide"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a5",
+     "text": "The cabin heat is outside air warmed around the exhaust muffler. If the muffler cracks, carbon monoxide can ride in with it, and you cannot see or smell it. A headache or drowsiness with the heater on is your warning.",
+     "cite": [
+      "phak-7-18",
+      "aim-8-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The handbook",
+   "about": "3D from the seat: the operating limitations placard on the panel",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "rightpanel",
+    "acts": [
+     {
+      "t": "@a6>And the handbook, the POH or AFM, holds this airplane's limits, checklists and systems. The rules require it-0.8",
+      "view": "placard"
+     },
+     {
+      "t": "@a6>And the handbook, the POH or AFM, holds this airplane's limits, checklists and systems. The rules require it-0.3",
+      "hl": [
+       "p",
+       [
+        "Placard_Operating_Limitations"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a6>And the handbook, the POH or AFM, holds this airplane's limits, checklists and systems. The rules require it on board, and you must follow its limitations, markings and placards-0.6",
+      "label": [
+       "p",
+       {
+        "text": "A placard: limits in the cockpit",
+        "at": "Placard_Operating_Limitations",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "The POH/AFM: limits you must follow"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "And the handbook, the POH or AFM, holds this airplane's limits, checklists and systems. The rules require it on board, and you must follow its limitations, markings and placards.",
+     "cite": [
+      "phak-9-2",
+      "cfr-91-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about these systems",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS",
+    "title": "Controls, heat and the handbook on the checkride",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a7>The ACS lists every one of these: secondary flight controls-0.3",
+      "head": "Flaps and trim",
+      "body": "Secondary flight controls (PA.I.G.K1b)"
+     },
+     {
+      "t": "@a7>The ACS lists every one of these: secondary flight controls, landing gear-0.3",
+      "head": "Gear and brakes",
+      "body": "Landing gear, hydraulic (PA.I.G.K1d, K1e)"
+     },
+     {
+      "t": "@a7>The ACS lists every one of these: secondary flight controls, landing gear, hydraulics, the cabin environment-0.3",
+      "head": "Cabin heat",
+      "body": "Environmental (PA.I.G.K1i)"
+     },
+     {
+      "t": "@a7>The ACS lists every one of these: secondary flight controls, landing gear, hydraulics, the cabin environment and carbon monoxide-0.3",
+      "head": "Carbon monoxide",
+      "body": "Human factors (PA.I.H.K1f)",
+      "tone": "amber"
+     },
+     {
+      "t": "@a7>The ACS lists every one of these: secondary flight controls, landing gear, hydraulics, the cabin environment and carbon monoxide. In this module-0.2",
+      "head": "This module",
+      "body": "Words, how it works, checks, mistakes",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "The ACS lists every one of these: secondary flight controls, landing gear, hydraulics, the cabin environment and carbon monoxide. In this module: the words, how each works, the checks, and the mistakes to avoid.",
+     "cite": [
+      "acs-ig",
+      "acs-ih"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

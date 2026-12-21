@@ -9,6 +9,7 @@ import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbo
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
 
 const KEY = 'aviation-academy-systems-v1';
+const REC = /[?&]rec=1\b/.test(location.search);
 const ALL = [...LESSONS, CHALLENGE];
 const lessonById = (id) => ALL.find((l) => l.id === id);
 const $ = (s) => document.querySelector(s);
@@ -446,6 +447,7 @@ export function createUI(A, S) {
     if (cur.mi >= L.moments.length - 1) { cur.finished = true; cur.last = null; cur.log.push({ k: M.k, sum: M.sum }); cur.rec = [`<div class="after">${html}</div>`]; A.pickable(null); return renderLesson(); }
     // the result stays in view for a moment before the next one starts
     cur.advancing = true; renderLessonKeepScroll();
+    if (REC) return;   // recording mode: a shot opens each moment itself (a real-time timer would not land on the same frame)
     setTimeout(() => {
       if (!cur || cur.L !== L || !cur.advancing) return;
       cur.log.push({ k: M.k, sum: M.sum }); cur.last = { k: M.k, html };
@@ -764,7 +766,7 @@ export function createUI(A, S) {
   Object.assign(U, { say, showDiagram });
   return {
     frame, layout, get mode() { return mode; }, get cur() { return cur; }, get test() { return test; }, get book() { return bk; },
-    openLesson, showMenu, startTest, showStart, openBook, closeBook, curTask, CTL, bank: BANK, lessons: ALL, concepts: CONCEPTS,
+    openLesson, showMenu, startTest, showDiagram, showStart, openBook, closeBook, curTask, CTL, bank: BANK, lessons: ALL, concepts: CONCEPTS,
     state: () => ({ mode, lesson: cur?.L.id, mi: cur?.mi, ti: cur?.ti, task: curTask()?.t, finished: cur?.finished, advancing: cur?.advancing, q: test?.q?.id, qi: test?.i, n: test?.queue.length, checked: test?.checked, right: test?.right, book: !!bk?.open, frozen: S.frozen }),
   };
 }

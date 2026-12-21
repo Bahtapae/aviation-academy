@@ -1,0 +1,567 @@
+{
+ "id": "sy-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "How the flaps, trim, brakes and heat work",
+ "music": 2,
+ "poster": 60.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Lever, motor, flaps",
+   "about": "3D: the left flap from behind; the lever goes to 10 degrees, the wire to the motor lights, the flap follows; inset: the lever and pointer",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@c1>Move the flap lever",
+      "set": {
+       "flapLever": 10
+      }
+     },
+     {
+      "t": "@c1>Move the flap lever, and it tells an electric motor-0.3",
+      "hl": [
+       "mo",
+       [
+        "Flap_Motor"
+       ],
+       {
+        "color": "#00A6D6",
+        "xray": true
+       }
+      ]
+     },
+     {
+      "t": "@c1>Move the flap lever, and it tells an electric motor-0.3",
+      "label": [
+       "mo",
+       {
+        "text": "Flap motor",
+        "at": "Flap_Motor",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@c1>Move the flap lever, and it tells an electric motor where to drive the flaps. The motor runs-0.3",
+      "hl": [
+       "f",
+       [
+        "Flap_L",
+        "Flap_R"
+       ],
+       {}
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Lever, then motor, then flaps"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Move the flap lever, and it tells an electric motor where to drive the flaps. The motor runs until the flaps match the lever, then stops, and the pointer beside the lever follows the flaps themselves.",
+     "cite": [
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No power, no flaps",
+   "about": "3D: the flaps at 10 degrees; the master goes off and the lever goes to 20, the flaps stay",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@c2>Now switch the master off",
+      "set": {
+       "bat": 0
+      }
+     },
+     {
+      "t": "@c2>Now switch the master off, and move the lever again",
+      "set": {
+       "flapLever": 20
+      }
+     },
+     {
+      "t": "@c2>Now switch the master off, and move the lever again. Nothing moves-0.3",
+      "hl": [
+       "f",
+       [
+        "Flap_L",
+        "Flap_R"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c2>Now switch the master off, and move the lever again. Nothing moves-0.3",
+      "label": [
+       "f",
+       {
+        "text": "Flaps stay put",
+        "at": "Flap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c2>Now switch the master off, and move the lever again. Nothing moves: the lever only asks. With no electrical power, a popped FLAP-0.3",
+      "label": [
+       "f",
+       {
+        "text": "No power, FLAP breaker, or motor",
+        "at": "Flap_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "No electrical power: no flaps"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Now switch the master off, and move the lever again. Nothing moves: the lever only asks. With no electrical power, a popped FLAP circuit breaker, or a failed motor, the flaps stay where they are.",
+     "cite": [
+      "s7-sys",
+      "acs-ixc"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How trim works",
+   "about": "3D: the tail; the trim is rolled nose down and the tab rises",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "tail",
+    "acts": [
+     {
+      "t": "@c3>The trim needs no electricity: its wheel moves the tab-0.3",
+      "hl": [
+       "t",
+       [
+        "Elevator_Trim_Tab"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c3>The trim needs no electricity: its wheel moves the tab-0.3",
+      "label": [
+       "t",
+       {
+        "text": "Trim tab",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c3>The trim needs no electricity: its wheel moves the tab through cables. Roll it nose down-0.2",
+      "label": [
+       "t",
+       {
+        "text": "Nose-down trim: tab up",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c3>The trim needs no electricity: its wheel moves the tab through cables. Roll it nose down, and the tab goes up. The air pushes-0.3",
+      "label": [
+       "t",
+       {
+        "text": "Air pushes the elevator down",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@c3>The trim needs no electricity: its wheel moves the tab through cables. Roll it nose down-0.2",
+      "id": "trim",
+      "to": -1.0,
+      "dur": 2.5
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3,
+      "zoom": 1.0
+     },
+     {
+      "t": "@end",
+      "yaw": 3,
+      "zoom": 0.8
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Trim: cables, no electricity"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c3",
+     "text": "The trim needs no electricity: its wheel moves the tab through cables. Roll it nose down, and the tab goes up. The air pushes the elevator's trailing edge down, the tail rises, and the nose goes down.",
+     "cite": [
+      "phak-6-10",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hydraulic brakes",
+   "about": "3D: the left main wheel; the left toe brake is pressed and its line fills to the disc",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     5
+    ],
+    "acts": [
+     {
+      "t": "@c4>The brakes need no electricity either. Press the left toe brake+0.2",
+      "set": {
+       "brakeL": 1
+      }
+     },
+     {
+      "t": "@c4>The brakes need no electricity either. Press the left toe brake, and its master cylinder pushes fluid down a line to the left main wheel's disc brake-0.3",
+      "hl": [
+       "d",
+       [
+        "Brake_Disc_L",
+        "Brake_Caliper_L"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c4>The brakes need no electricity either. Press the left toe brake, and its master cylinder-0.3",
+      "label": [
+       "b",
+       {
+        "text": "Fluid from the left pedal",
+        "at": "Brake_Disc_L",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@c4>The brakes need no electricity either. Press the left toe brake, and its master cylinder pushes fluid down a line to the left main wheel's disc brake. Only that wheel slows-0.3",
+      "label": [
+       "b",
+       {
+        "text": "Left wheel only: turns left",
+        "at": "Brake_Disc_L",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Brakes: hydraulic, one side each"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c4",
+     "text": "The brakes need no electricity either. Press the left toe brake, and its master cylinder pushes fluid down a line to the left main wheel's disc brake. Only that wheel slows, so the airplane turns left. The parking brake handle holds the brakes on when you park.",
+     "cite": [
+      "phak-7-34",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cabin heat",
+   "about": "3D: inset the CABIN HT knob; under the engine, the exhaust (grey), outside air (blue) through the shroud and, once the knob is out, warm air (orange) to the cabin",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "heat",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@c5>Pull the CABIN HT knob+0.3",
+      "set": {
+       "cabinHt": 1
+      }
+     },
+     {
+      "t": "@c5>Pull the CABIN HT knob, and a valve on the firewall-0.3",
+      "hl": [
+       "v",
+       [
+        "Cabin_Heat_Valve"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@c5>Pull the CABIN HT knob, and a valve on the firewall-0.3",
+      "label": [
+       "v",
+       {
+        "text": "Cabin heat valve",
+        "at": "Cabin_Heat_Valve",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@c5>Pull the CABIN HT knob, and a valve on the firewall opens. Outside air passes through the shroud-0.3",
+      "hl": [
+       "s",
+       [
+        "Muffler_Heat_Shroud"
+       ],
+       {
+        "color": "#A8236E",
+        "pulse": false
+       }
+      ]
+     },
+     {
+      "t": "@c5>Pull the CABIN HT knob, and a valve on the firewall opens. Outside air passes through the shroud-0.3",
+      "label": [
+       "s",
+       {
+        "text": "Heater shroud",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Heat: air warmed round the muffler"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c5",
+     "text": "Pull the CABIN HT knob, and a valve on the firewall opens. Outside air passes through the shroud around the hot muffler, never touching the exhaust, and flows into the cabin. The exhaust goes out the tailpipe. The CABIN AIR knob lets in fresh air.",
+     "cite": [
+      "phak-7-18",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A cracked muffler",
+   "about": "3D: the muffler cracks; grey exhaust joins the warm air to the cabin",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "heat",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@c6>If the muffler cracks",
+      "run": "crack"
+     },
+     {
+      "t": "@c6>If the muffler cracks inside the shroud, exhaust leaks-0.3",
+      "label": [
+       "c",
+       {
+        "text": "Exhaust in the cabin air",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "A crack lets in carbon monoxide"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c6",
+     "text": "If the muffler cracks inside the shroud, exhaust leaks into that warm air and carries carbon monoxide into the cabin. That is why the exhaust system must be free of cracks.",
+     "cite": [
+      "phak-7-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three ways to move",
+   "about": "Board: what moves each system",
+   "demo": "board",
+   "cfg": {
+    "kicker": "How it works",
+    "title": "What moves each one",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@c7>So: the flaps need electricity-0.4",
+      "head": "Flaps",
+      "body": "Electric motor: needs power",
+      "tone": "amber"
+     },
+     {
+      "t": "@c7>So: the flaps need electricity; the trim-0.2",
+      "head": "Trim",
+      "body": "Cables: no electricity"
+     },
+     {
+      "t": "@c7>So: the flaps need electricity; the trim and brakes do not-0.3",
+      "head": "Brakes",
+      "body": "Hydraulic: no electricity"
+     },
+     {
+      "t": "@c7>So: the flaps need electricity; the trim and brakes do not. Next-0.2",
+      "head": "Next",
+      "body": "The checks"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "c7",
+     "text": "So: the flaps need electricity; the trim and brakes do not. Next: the checks, from the cabin to the run-up.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

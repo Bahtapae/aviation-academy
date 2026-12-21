@@ -1,0 +1,575 @@
+{
+ "id": "sy-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words for the electrical system",
+ "music": 1,
+ "poster": 30.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Alternator and battery",
+   "about": "3D: the alternator and its belt at the front of the engine; then the battery behind the engine",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "set": {
+     "cowl": 1
+    },
+    "view": "engine",
+    "acts": [
+     {
+      "t": "@b1>The alternator-0.3",
+      "hl": [
+       "a",
+       [
+        "Alternator",
+        "Alternator_Belt"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b1>The alternator-0.3",
+      "label": [
+       "a",
+       {
+        "text": "Alternator",
+        "at": "Alternator",
+        "pin": true,
+        "color": "#A8236E",
+        "sub": "driven by the engine"
+       }
+      ]
+     },
+     {
+      "t": "@b2>The battery-0.5",
+      "view": "battery"
+     },
+     {
+      "t": "@b2>The battery-0.5",
+      "label": [
+       "a",
+       {}
+      ]
+     },
+     {
+      "t": "@b2>The battery-0.2",
+      "hl": [
+       "b",
+       [
+        "Battery",
+        "Battery_Box"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b2>The battery-0.2",
+      "label": [
+       "b",
+       {
+        "text": "Battery",
+        "at": "Battery",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Alternator and battery"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The alternator is driven by the engine. It supplies the electrical system, and keeps the battery charged.",
+     "cite": [
+      "phak-7-30"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The battery stores power for starting the engine, and gives a limited supply if the alternator fails. With the engine stopped, it is the only source.",
+     "cite": [
+      "phak-7-30"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The master switch",
+   "about": "3D close-up: the split master switch; the BAT half goes on, then the ALT half",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "switches",
+    "acts": [
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT-0.3",
+      "hl": [
+       "b",
+       [
+        "Master_Switch_BAT"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT-0.3",
+      "label": [
+       "b",
+       {
+        "text": "BAT: the battery",
+        "at": "Master_Switch_BAT",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT, connects the battery-0.2",
+      "set": {
+       "bat": 1
+      }
+     },
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT, connects the battery. The left half, ALT-0.3",
+      "hl": [
+       "a",
+       [
+        "Master_Switch_ALT"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT, connects the battery. The left half, ALT-0.3",
+      "label": [
+       "a",
+       {
+        "text": "ALT: the alternator",
+        "at": "Master_Switch_ALT",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "t": "@b3>The master switch has two halves. The right half, BAT, connects the battery. The left half, ALT, brings the alternator in-0.2",
+      "set": {
+       "alt": 1
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Master switch: BAT and ALT"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "The master switch has two halves. The right half, BAT, connects the battery. The left half, ALT, brings the alternator in, and lets you take it out if it fails.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Bus and breakers",
+   "about": "3D from the seat: the circuit breaker row, with the electrical card showing the bus",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "bat": 1
+    },
+    "view": "switches",
+    "diagram": "elec",
+    "acts": [
+     {
+      "t": "@b4>Behind the panel, the bus bar-0.3",
+      "hl": [
+       "bus",
+       [
+        "Panel_Wiring_Branches"
+       ],
+       {
+        "opacity": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@b4>Behind the panel, the bus bar-0.3",
+      "label": [
+       "bus",
+       {
+        "text": "Bus (behind the panel)",
+        "at": "Panel_Wiring_Branches",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b4>Behind the panel, the bus bar is the common point that feeds all the equipment, like a power strip. Each circuit-0.3",
+      "label": [
+       "bus",
+       {}
+      ]
+     },
+     {
+      "t": "@b4>Behind the panel, the bus bar is the common point that feeds all the equipment, like a power strip. Each circuit-0.3",
+      "hl": [
+       "bus",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@b4>Behind the panel, the bus bar is the common point that feeds all the equipment, like a power strip. Each circuit is protected by a fuse or a circuit breaker-0.4",
+      "hl": [
+       "cb",
+       [
+        "Switch_Bezels_and_Circuit_Breakers",
+        "Label_Circuit_Breakers"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b4>Behind the panel, the bus bar is the common point that feeds all the equipment, like a power strip. Each circuit is protected by a fuse or a circuit breaker-0.4",
+      "label": [
+       "cb",
+       {
+        "text": "Circuit breakers",
+        "at": "Switch_Bezels_and_Circuit_Breakers",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Bus, fuses and breakers"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "Behind the panel, the bus bar is the common point that feeds all the equipment, like a power strip. Each circuit is protected by a fuse or a circuit breaker, which stops an overload. A fuse must be replaced; a breaker pops out and can be reset. Placards name each one.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The ammeter",
+   "about": "3D from the seat: the ammeter, the right-hand needle of the lower left gauge; the master goes on and the needle moves to the minus side",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "ammvolts",
+    "acts": [
+     {
+      "t": "@b5>The ammeter-0.3",
+      "hl": [
+       "g",
+       [
+        "Vacuum_Ammeter_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b5>The ammeter-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Ammeter",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b5>The ammeter shows current into or out of the battery, with zero in the middle. On the plus side-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Plus: charging",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b5>The ammeter shows current into or out of the battery, with zero in the middle. On the plus side, the battery is charging. On the minus side-0.4",
+      "set": {
+       "bat": 1
+      }
+     },
+     {
+      "t": "@b5>The ammeter shows current into or out of the battery, with zero in the middle. On the plus side, the battery is charging. On the minus side-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Minus: a discharge",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b5>The ammeter shows current into or out of the battery, with zero in the middle. On the plus side, the battery is charging. On the minus side, a discharge: more is being drawn from the battery than is being put back. Full scale on the minus-0.3",
+      "label": [
+       "g",
+       {
+        "text": "Full minus: the alternator has failed",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@b5>The ammeter shows current into or out of the battery, with zero in the middle. On the plus side, the battery is charging. On the minus side, a discharge: more is being drawn from the battery than is being put back. Full scale on the minus side means the alternator has failed; full scale on the plus side, the regulator-0.5",
+      "label": [
+       "g",
+       {
+        "text": "Full plus: the regulator has failed",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Ammeter: charge or discharge"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "The ammeter shows current into or out of the battery, with zero in the middle. On the plus side, the battery is charging. On the minus side, a discharge: more is being drawn from the battery than is being put back. Full scale on the minus side means the alternator has failed; full scale on the plus side, the regulator.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Loadmeter and regulator",
+   "about": "Board: the loadmeter and the voltage regulator",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Two more parts",
+    "title": "Loadmeter and voltage regulator",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@b6>Some airplanes have a loadmeter instead-0.3",
+      "head": "Loadmeter",
+      "body": "Some airplanes: starts at zero, shows the load on the alternator"
+     },
+     {
+      "t": "@b6>Some airplanes have a loadmeter instead: it starts at zero, and shows the load on the alternator. And a voltage regulator-0.3",
+      "head": "Voltage regulator",
+      "body": "Holds the alternator's output steady"
+     },
+     {
+      "t": "@b6>Some airplanes have a loadmeter instead: it starts at zero, and shows the load on the alternator. And a voltage regulator holds the alternator's output steady, a little above the battery-0.3",
+      "head": "A little above the battery",
+      "body": "That difference keeps it charged",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "b6",
+     "text": "Some airplanes have a loadmeter instead: it starts at zero, and shows the load on the alternator. And a voltage regulator holds the alternator's output steady, a little above the battery's voltage, so the battery stays charged.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "VOLTS and avionics",
+   "about": "3D from the seat: the VOLTS light in the annunciator row lit; then the avionics master switch",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "bat": 1
+    },
+    "view": "annunc",
+    "acts": [
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light-0.4",
+      "hl": [
+       "v",
+       [
+        "Annunciator_Lamp_3_Label"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light-0.4",
+      "label": [
+       "v",
+       {
+        "text": "VOLTS: low voltage",
+        "at": "Annunciator_Lamp_3_Label",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light, which comes on when the voltage is low, and the avionics master-0.5",
+      "view": "switches"
+     },
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light, which comes on when the voltage is low, and the avionics master-0.5",
+      "label": [
+       "v",
+       {}
+      ]
+     },
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light, which comes on when the voltage is low, and the avionics master-0.2",
+      "hl": [
+       "av",
+       [
+        "Avionics_Master_BUS1",
+        "Avionics_Master_BUS2"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b7>And on this panel: the VOLTS warning light, which comes on when the voltage is low, and the avionics master-0.2",
+      "label": [
+       "av",
+       {
+        "text": "Avionics master: the radios",
+        "at": "Avionics_Master_BUS1",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "VOLTS light and avionics master"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b7",
+     "text": "And on this panel: the VOLTS warning light, which comes on when the voltage is low, and the avionics master switch, which powers the radios. Next: how the current flows, from the battery to the bus and back.",
+     "cite": [
+      "im-3-11",
+      "im-4-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

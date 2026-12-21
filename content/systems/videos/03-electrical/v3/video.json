@@ -1,0 +1,373 @@
+{
+ "id": "sy-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "Follow the current",
+ "music": 2,
+ "poster": 60.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.",
+  "The 172S has more buses and circuit breakers than the simplified picture shown; the battery contactor is from its Section 7 description."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Battery to bus",
+   "about": "3D: the battery behind the engine; the current's path lights up to the bus and on to the fuel gauges, shown in the small picture; the electrical card beside it",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "elec",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@c1>Follow the current. With the engine stopped, switch on BAT. Current flows-0.3",
+      "path": [
+       "p1",
+       "batToBus",
+       "elec",
+       {
+        "flow": 0.5
+       }
+      ]
+     },
+     {
+      "t": "@c1>Follow the current. With the engine stopped, switch on BAT. Current flows from the battery, through a heavy relay called the contactor-0.4",
+      "hl": [
+       "k",
+       [
+        "Master_Contactor"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c1>Follow the current. With the engine stopped, switch on BAT. Current flows from the battery, through a heavy relay called the contactor-0.4",
+      "label": [
+       "k",
+       {
+        "text": "Battery contactor",
+        "at": "Master_Contactor",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@c1>Follow the current. With the engine stopped, switch on BAT. Current flows from the battery, through a heavy relay called the contactor, to the bus, and from the bus to each device that is switched on, like the fuel gauges-0.6",
+      "path": [
+       "p2",
+       "busToFuelG",
+       "elec",
+       {
+        "flow": 0.5
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 4
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Battery, contactor, bus, device"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Follow the current. With the engine stopped, switch on BAT. Current flows from the battery, through a heavy relay called the contactor, to the bus, and from the bus to each device that is switched on, like the fuel gauges. The switch itself carries very little; it just closes the contactor.",
+     "cite": [
+      "s7-sys",
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The alternator takes over",
+   "about": "3D from the seat: the ammeter on the discharge side with the engine running and ALT off; ALT goes on and the needle swings to charge",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "set": {
+     "thr": 0.35,
+     "alt": 0
+    },
+    "view": "ammvolts",
+    "acts": [
+     {
+      "t": 0.3,
+      "ghost": [
+       "Vacuum_Ammeter_Gauge_Needle_Amps",
+       true
+      ]
+     },
+     {
+      "t": "@c2>The battery is supplying everything, so the ammeter-0.4",
+      "hl": [
+       "g",
+       [
+        "Vacuum_Ammeter_Gauge"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c2>The battery is supplying everything, so the ammeter-0.4",
+      "label": [
+       "g",
+       {
+        "text": "Discharge",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "t": "@c3>With the engine running, the ALT half brings the alternator online-0.4",
+      "set": {
+       "alt": 1
+      }
+     },
+     {
+      "t": "@c3>With the engine running, the ALT half brings the alternator online. Its voltage is a little higher than the battery's, so it supplies the bus and pushes current back into the battery: the needle moves to the charge side-0.8",
+      "label": [
+       "g",
+       {
+        "text": "Charge",
+        "at": "Vacuum_Ammeter_Gauge",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c3>With the engine running-0.2",
+      "Battery only: discharge"
+     ],
+     [
+      "@c3>With the engine running-0.2",
+      "@end",
+      "Alternator online: charge"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "The battery is supplying everything, so the ammeter shows a discharge. Before a start, that is normal, but a long wait with the master on runs the battery down, and can leave you unable to start.",
+     "cite": [
+      "phak-7-31"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "With the engine running, the ALT half brings the alternator online. Its voltage is a little higher than the battery's, so it supplies the bus and pushes current back into the battery: the needle moves to the charge side. The faint needle shows where it was.",
+     "cite": [
+      "phak-7-30",
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "ALT off in cruise",
+   "about": "3D from the seat in cruise: the master switch in the small picture; the ALT half goes off; the ammeter swings to discharge and VOLTS comes on",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "elec",
+     3
+    ],
+    "acts": [
+     {
+      "t": 0.2,
+      "ghost": [
+       "Vacuum_Ammeter_Gauge_Needle_Amps",
+       true
+      ]
+     },
+     {
+      "t": 0.2,
+      "pip": {
+       "view": "switchPip",
+       "label": "Master switch"
+      }
+     },
+     {
+      "t": "@c4>Now, in cruise, switch the ALT half off-0.5",
+      "hl": [
+       "a",
+       [
+        "Master_Switch_ALT"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c4>Now, in cruise, switch the ALT half off-0.1",
+      "set": {
+       "alt": 0
+      }
+     },
+     {
+      "t": "@c4>Now, in cruise, switch the ALT half off. The needle swings from its faint copy over to discharge, and the VOLTS light comes on-0.6",
+      "hl": [
+       "v",
+       [
+        "Annunciator_Lamp_3_Label"
+       ],
+       {}
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c4>Now, in cruise, switch the ALT half off-0.1",
+      "Cruise: ALT on"
+     ],
+     [
+      "@c4>Now, in cruise, switch the ALT half off-0.1",
+      "@c5>That is exactly-0.2",
+      "ALT off: discharge, VOLTS"
+     ],
+     [
+      "@c5>That is exactly-0.2",
+      "@end",
+      "Looks like an alternator failure"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c4",
+     "text": "Now, in cruise, switch the ALT half off. The needle swings from its faint copy over to discharge, and the VOLTS light comes on. Everything still works, for now, because the whole load has moved to the battery.",
+     "cite": [
+      "phak-7-31",
+      "im-3-11"
+     ]
+    },
+    {
+     "id": "c5",
+     "text": "That is exactly what an alternator failure looks like. So the moment you see it, turn off everything you do not need, to make the battery last. And even if the battery goes flat, the engine keeps running: its spark comes from the magnetos.",
+     "cite": [
+      "phak-7-31",
+      "phak-7-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A popped breaker",
+   "about": "3D from the seat: the circuit breaker row lit, with the electrical card",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "switches",
+    "diagram": "elec",
+    "acts": [
+     {
+      "t": "@c6>One more piece. If a single circuit draws too much current, its breaker pops out-0.4",
+      "hl": [
+       "cb",
+       [
+        "Switch_Bezels_and_Circuit_Breakers",
+        "Label_Circuit_Breakers"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c6>One more piece. If a single circuit draws too much current, its breaker pops out-0.4",
+      "label": [
+       "cb",
+       {
+        "text": "One breaker per circuit",
+        "at": "Switch_Bezels_and_Circuit_Breakers",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Circuit breakers"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c6",
+     "text": "One more piece. If a single circuit draws too much current, its breaker pops out and cuts that circuit, while the rest of the bus keeps working. Next: the checks you make on the ground, and a VOLTS light in flight.",
+     "cite": [
+      "phak-7-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

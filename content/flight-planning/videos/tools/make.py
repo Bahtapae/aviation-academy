@@ -142,10 +142,12 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             # Section 3's own page, recorded as built (aero/?rec=1): the built file holds all of its code
             'aero': ['../../../../aero/index.html'],
             # Section 6's own page, the same way (weather/?rec=1)
-            'wx': ['../../../../weather/index.html']}
+            'wx': ['../../../../weather/index.html'],
+            # Section 4's own page (systems/?rec=1)
+            'sys': ['../../../../systems/index.html']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
-    files = ([] if demo in ('aero', 'wx') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    files = ([] if demo in ('aero', 'wx', 'sys') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
     return hashlib.sha1(b''.join(open(f, 'rb').read() for f in files)).hexdigest()[:10]
 
 # ------------------------------------------------------------------ captions
@@ -231,7 +233,7 @@ def main():
         # 3D drawn at 3/4 of 1080p (software rendering: about 1 s a frame), shown full size; words on top stay sharp
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
-        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx')))
+        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys')))
     # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
     ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
     endf = os.path.join(BUILD, '_end', f'endcard-{demo_build_hash("endcard")}' + (f'-{H(ecfg)}' if ecfg else '') + '.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)

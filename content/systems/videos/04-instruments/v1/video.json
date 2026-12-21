@@ -1,0 +1,438 @@
+{
+ "id": "sy-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Six instruments, three sources",
+ "music": 0,
+ "poster": 30.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Six instruments",
+   "about": "3D from the seat in cruise: the six flight instruments",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": 2,
+      "pitch": 1
+     }
+    ],
+    "chip": [
+     [
+      0.6,
+      "@end",
+      "The flight instruments"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "These six instruments tell you your airspeed, attitude, altitude, turn, heading and vertical speed. In cloud or haze, they may be all you have to go on. And each one is only as good as what feeds it.",
+     "cite": [
+      "phak-8-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Air pressure",
+   "about": "3D: the three air-pressure instruments lit; then outside, the pitot tube under the left wing and the static port on the fuselage",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@a2>Three work on air pressure-0.3",
+      "hl": [
+       "ps",
+       [
+        "Airspeed_Indicator",
+        "Altimeter",
+        "Vertical_Speed_Indicator"
+       ],
+       {
+        "color": "#2E8B57"
+       }
+      ]
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings-0.6",
+      "view": "pitotstatic"
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings-0.6",
+      "setup": "cold"
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings-0.6",
+      "hl": [
+       "ps",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings outside. The pitot tube-0.3",
+      "hl": [
+       "pt",
+       [
+        "Pitot_Tube"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings outside. The pitot tube-0.3",
+      "label": [
+       "pt",
+       {
+        "text": "Pitot tube",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings outside. The pitot tube faces into the wind; the static port-0.3",
+      "hl": [
+       "sp",
+       [
+        "Static_Port"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a2>Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings outside. The pitot tube faces into the wind; the static port-0.3",
+      "label": [
+       "sp",
+       {
+        "text": "Static port",
+        "at": "Static_Port",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Pitot-static: air pressure"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "Three work on air pressure: the airspeed indicator, the altimeter and the vertical speed indicator. Air reaches them through two openings outside. The pitot tube faces into the wind; the static port is a flush hole in the side. Neither needs any power.",
+     "cite": [
+      "phak-8-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Gyros",
+   "about": "3D from the seat: the attitude and heading indicators lit, then the turn coordinator",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "sixpack",
+    "acts": [
+     {
+      "t": "@a3>The other three are gyros-0.4",
+      "hl": [
+       "g",
+       [
+        "Attitude_Indicator",
+        "Heading_Indicator",
+        "Turn_Coordinator"
+       ],
+       {
+        "pulse": false,
+        "opacity": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@a3>The other three are gyros. In this 172S-0.2",
+      "hl": [
+       "g",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@a3>The other three are gyros. In this 172S, suction from engine-driven vacuum pumps spins the attitude and heading-0.6",
+      "hl": [
+       "vg",
+       [
+        "Attitude_Indicator",
+        "Heading_Indicator"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@a3>The other three are gyros. In this 172S, suction from engine-driven vacuum pumps spins the attitude and heading-0.6",
+      "label": [
+       "vg",
+       {
+        "text": "Vacuum",
+        "at": "Attitude_Indicator",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@a3>The other three are gyros. In this 172S, suction from engine-driven vacuum pumps spins the attitude and heading indicators, and electricity-0.3",
+      "hl": [
+       "tc",
+       [
+        "Turn_Coordinator"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@a3>The other three are gyros. In this 172S, suction from engine-driven vacuum pumps spins the attitude and heading indicators, and electricity-0.3",
+      "label": [
+       "tc",
+       {
+        "text": "Electric",
+        "at": "Turn_Coordinator",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Gyros: vacuum and electric"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a3",
+     "text": "The other three are gyros. In this 172S, suction from engine-driven vacuum pumps spins the attitude and heading indicators, and electricity spins the turn coordinator. Two power sources mean one failure still leaves you a gyro for bank.",
+     "cite": [
+      "phak-8-15",
+      "phak-8-16",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wrong, not off",
+   "about": "3D: the pitot tube close up, its inlet and its drain hole",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "pitotClose",
+    "acts": [
+     {
+      "t": "@a4>Why it matters: a blocked tube-0.4",
+      "hl": [
+       "pt",
+       [
+        "Pitot_Tube"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@a4>Why it matters: a blocked tube or a failed pump does not switch an instrument off. It keeps showing something, and the wrong reading looks just as convincing. Sometimes it moves the wrong way, like an airspeed that climbs with the altitude. Blockages come from-0.3",
+      "label": [
+       "pt",
+       {
+        "text": "Water, ice, dirt, insects",
+        "at": "Pitot_Tube",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6
+     },
+     {
+      "t": "@end",
+      "yaw": 6
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "A blocked instrument still shows something"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "a4",
+     "text": "Why it matters: a blocked tube or a failed pump does not switch an instrument off. It keeps showing something, and the wrong reading looks just as convincing. Sometimes it moves the wrong way, like an airspeed that climbs with the altitude. Blockages come from water, ice, dirt, even insects.",
+     "cite": [
+      "phak-8-10"
+     ]
+    },
+    {
+     "id": "a5",
+     "text": "Know what feeds each instrument, and when one disagrees with the others, you can work out which ones to believe. That is what this module is for.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the checkride",
+   "about": "Board: where the ACS asks about the flight instruments",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Private Pilot ACS",
+    "title": "Flight instruments on the checkride",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@a6>The ACS asks you to explain your airplane-0.3",
+      "head": "Pitot-static and vacuum",
+      "body": "Explain the systems and instruments (PA.I.G.K1h)"
+     },
+     {
+      "t": "@a6>The ACS asks you to explain your airplane's pitot-static and vacuum systems and their instruments, and to handle a vacuum-0.3",
+      "head": "Vacuum malfunction",
+      "body": "And its instruments (PA.IX.C.K2b)",
+      "tone": "amber"
+     },
+     {
+      "t": "@a6>The ACS asks you to explain your airplane's pitot-static and vacuum systems and their instruments, and to handle a vacuum or pitot-static malfunction-0.4",
+      "head": "Pitot-static malfunction",
+      "body": "(PA.IX.C.K2c)",
+      "tone": "no"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "a6",
+     "text": "The ACS asks you to explain your airplane's pitot-static and vacuum systems and their instruments, and to handle a vacuum or pitot-static malfunction, using the checklist and the instruments that still work.",
+     "cite": [
+      "acs-ig",
+      "acs-ixc"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "This module",
+   "about": "3D: the 172S in cruise over the valley",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "cruiseOut",
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -6,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": 6,
+      "pitch": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a7",
+     "text": "In this module: the words, how each instrument reads its source, the checks from walkaround to run-up, and the mistakes that fool pilots.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

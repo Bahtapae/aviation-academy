@@ -1,0 +1,431 @@
+{
+ "id": "sy-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five instrument mistakes",
+ "music": 4,
+ "poster": 12.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The openings",
+   "about": "3D: the pitot tube close up",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "pitotClose",
+    "acts": [
+     {
+      "t": "@e1>Mistake one: leaving the pitot cover on-0.4",
+      "hl": [
+       "pt",
+       [
+        "Pitot_Tube"
+       ],
+       {}
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 4
+     },
+     {
+      "t": "@end",
+      "yaw": -4
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 1: the cover and the openings"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake one: leaving the pitot cover on, or never looking at the openings. Water, ice, dirt and insects block them, and the instruments give wrong readings with no warning. Check both on every walkaround.",
+     "cite": [
+      "phak-8-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A rising airspeed",
+   "about": "3D in a climb shown three times faster, the pitot tube blocked: the airspeed needle in the small picture creeps above its faint copy",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "pitot",
+     3
+    ],
+    "cond": {
+     "pitotIn": true,
+     "pitotDrain": true
+    },
+    "acts": [
+     {
+      "t": 0.3,
+      "ghost": [
+       "Airspeed_Indicator_Needle",
+       true
+      ]
+     },
+     {
+      "t": 0.4,
+      "air": {
+       "climbScale": 3
+      }
+     },
+     {
+      "t": 0.6,
+      "run": "climb"
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 2: a rising airspeed"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Mistake two: believing an airspeed that rises in a climb. With the pitot tube and drain blocked, the airspeed climbs with the altitude. Raise the nose to slow down, and the real airplane slows toward a stall. If the altimeter is climbing too, suspect the pitot tube.",
+     "cite": [
+      "phak-8-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pitot heat",
+   "about": "3D from the seat: the pitot heat switch",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "switches",
+    "acts": [
+     {
+      "t": "@e3>Mistake three: flying in visible moisture without pitot heat-0.4",
+      "hl": [
+       "ph",
+       [
+        "Pitot_Heat_Switch"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e3>Mistake three: flying in visible moisture without pitot heat-0.4",
+      "label": [
+       "ph",
+       {
+        "text": "Pitot heat",
+        "at": "Pitot_Heat_Switch",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@e3>Mistake three: flying in visible moisture without pitot heat. Ice can block the pitot tube. This handbook's icing procedure starts with pitot heat on-0.3",
+      "set": {
+       "pitotHeat": 1
+      }
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 3: no pitot heat"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e3",
+     "text": "Mistake three: flying in visible moisture without pitot heat. Ice can block the pitot tube. This handbook's icing procedure starts with pitot heat on. Turn it on before you fly into visible moisture, not after.",
+     "cite": [
+      "phak-8-11",
+      "im-3-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A wandering gyro",
+   "about": "3D from the seat: the vacuum pumps fail; the attitude indicator tilts; the turn coordinator stays right",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "inst",
+     3
+    ],
+    "acts": [
+     {
+      "t": 0.3,
+      "run": "failVac"
+     },
+     {
+      "t": "@e4>Mistake four: trusting a wandering attitude indicator. A tilted one alone does not tell you why. Check the suction gauge-0.4",
+      "hl": [
+       "w",
+       [
+        "Annunciator_Lamp_2_Label"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e4>Mistake four: trusting a wandering attitude indicator. A tilted one alone does not tell you why. Check the suction gauge and the L VAC R light, and cross-check-0.3",
+      "hl": [
+       "ok",
+       [
+        "Turn_Coordinator",
+        "Airspeed_Indicator",
+        "Altimeter"
+       ],
+       {
+        "color": "#2E8B57",
+        "pulse": false,
+        "opacity": 0.3
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 4"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 4: a wandering gyro"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e4",
+     "text": "Mistake four: trusting a wandering attitude indicator. A tilted one alone does not tell you why. Check the suction gauge and the L VAC R light, and cross-check the turn coordinator, airspeed and altimeter, which need no vacuum.",
+     "cite": [
+      "im-3-12",
+      "phak-8-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Heading drift",
+   "about": "3D from the seat: the heading indicator and the compass",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "panel",
+    "acts": [
+     {
+      "t": 0.2,
+      "ind": {
+       "driftH": 12
+      }
+     },
+     {
+      "t": "@e5>Mistake five: never resetting the heading indicator-0.6",
+      "hl": [
+       "hi",
+       [
+        "Heading_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@e5>Mistake five: never resetting the heading indicator. Friction makes it drift, and the Earth's rotation adds up to {15|fifteen} degrees an hour. Set it to the compass-0.3",
+      "hl": [
+       "cp",
+       [
+        "Magnetic_Compass"
+       ],
+       {}
+      ]
+     }
+    ],
+    "num": [
+     [
+      0.4,
+      "@end",
+      "Mistake 5"
+     ]
+    ],
+    "chip": [
+     [
+      0.4,
+      "@end",
+      "Mistake 5: a drifting heading"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "e5",
+     "text": "Mistake five: never resetting the heading indicator. Friction makes it drift, and the Earth's rotation adds up to {15|fifteen} degrees an hour. Set it to the compass about every {15|fifteen} minutes. A heading indicator that is off sends you off course.",
+     "cite": [
+      "phak-8-20",
+      "phak-8-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module recap",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Recap",
+    "title": "The flight instruments",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@e6>To recap. Pitot pressure feeds-0.3",
+      "head": "Pitot",
+      "body": "Airspeed indicator only"
+     },
+     {
+      "t": "@e6>To recap. Pitot pressure feeds only the airspeed indicator; static pressure feeds all three-0.4",
+      "head": "Static",
+      "body": "Airspeed, altimeter, vertical speed"
+     },
+     {
+      "t": "@e6>To recap. Pitot pressure feeds only the airspeed indicator; static pressure feeds all three. A blocked pitot tube-0.3",
+      "head": "Pitot blocked",
+      "body": "Airspeed wrong",
+      "tone": "amber"
+     },
+     {
+      "t": "@e6>To recap. Pitot pressure feeds only the airspeed indicator; static pressure feeds all three. A blocked pitot tube affects the airspeed; a blocked static port-0.3",
+      "head": "Static blocked",
+      "body": "All three wrong: alternate static",
+      "tone": "no"
+     },
+     {
+      "t": "@e6>To recap. Pitot pressure feeds only the airspeed indicator; static pressure feeds all three. A blocked pitot tube affects the airspeed; a blocked static port affects all three, and the alternate static source is the fix. Vacuum spins-0.3",
+      "head": "Gyros",
+      "body": "Vacuum: attitude, heading. Electric: turn coordinator"
+     },
+     {
+      "t": "@e7>Next-0.2",
+      "head": "Next",
+      "body": "Module 5: flaps, brakes, heat, the handbook"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "e6",
+     "text": "To recap. Pitot pressure feeds only the airspeed indicator; static pressure feeds all three. A blocked pitot tube affects the airspeed; a blocked static port affects all three, and the alternate static source is the fix. Vacuum spins the attitude and heading indicators; electricity, the turn coordinator.",
+     "cite": [
+      "phak-8-2",
+      "phak-8-10",
+      "phak-8-11",
+      "phak-8-16"
+     ]
+    },
+    {
+     "id": "e7",
+     "text": "Next, in module five: flaps, brakes, cabin heat, and the airplane's own handbook.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

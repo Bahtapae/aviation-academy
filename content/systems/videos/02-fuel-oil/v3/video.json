@@ -1,0 +1,491 @@
+{
+ "id": "sy-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "Follow the fuel, then the oil",
+ "music": 2,
+ "poster": 24.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.",
+  "The fuel path is the 172S Section 7 description (p. 7-38 to 7-46), simplified; check the systems section of your airplane's POH/AFM."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Follow the fuel",
+   "about": "3D: the 172S from the side, the lower cowling hidden; the fuel path lights up a stretch at a time as the voice follows it, the fuel card beside it",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "fuel",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@c2>From the selector-0.3",
+      "path": [
+       "f1",
+       "fuelFwd",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@c2>From the selector, it passes a small reservoir tank, the electric auxiliary pump and the shutoff valve, then the fuel strainer-0.3",
+      "hl": [
+       "st",
+       [
+        "Fuel_Strainer"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c3>On the engine-0.3",
+      "path": [
+       "f2",
+       "fuelEng",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@c3>On the engine, the engine-driven pump-0.3",
+      "hl": [
+       "p",
+       [
+        "Engine_Driven_Fuel_Pump"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c3>On the engine, the engine-driven pump pushes it to the fuel control unit-0.3",
+      "hl": [
+       "u",
+       [
+        "Fuel_Injector_Servo"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c3>On the engine, the engine-driven pump pushes it to the fuel control unit, which meters it to match the throttle and the mixture. A flow divider-0.3",
+      "path": [
+       "f3",
+       "fuelTop",
+       "fuel",
+       {
+        "flow": 0.4
+       }
+      ]
+     },
+     {
+      "t": "@c3>On the engine, the engine-driven pump pushes it to the fuel control unit, which meters it to match the throttle and the mixture. A flow divider then sends it to one nozzle in each-0.4",
+      "hl": [
+       "n",
+       [
+        "Fuel_Injector_Nozzle_1",
+        "Fuel_Injector_Nozzle_2",
+        "Fuel_Injector_Nozzle_3",
+        "Fuel_Injector_Nozzle_4"
+       ],
+       {}
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 5
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c2>From the selector-0.3",
+      "Tanks to selector"
+     ],
+     [
+      "@c2>From the selector-0.3",
+      "@c3>On the engine-0.3",
+      "Selector to strainer"
+     ],
+     [
+      "@c3>On the engine-0.3",
+      "@end",
+      "Pump, control unit, nozzles"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Follow the fuel. It starts in the two wing tanks, and runs down to the selector on the floor between the front seats.",
+     "cite": [
+      "s7-sys"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "From the selector, it passes a small reservoir tank, the electric auxiliary pump and the shutoff valve, then the fuel strainer.",
+     "cite": [
+      "s7-sys"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "On the engine, the engine-driven pump pushes it to the fuel control unit, which meters it to match the throttle and the mixture. A flow divider then sends it to one nozzle in each cylinder.",
+     "cite": [
+      "s7-sys",
+      "phak-7-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Selecting a tank",
+   "about": "3D: the fuel lines from both tanks; the selector in the small picture turns to LEFT and the right tank's line goes still",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "fuel",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT-0.2",
+      "set": {
+       "sel": 1
+      }
+     },
+     {
+      "t": "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT, and only the left tank feeds; the engine runs on as before. This handbook allows+0.2",
+      "set": {
+       "sel": 0
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -2
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT-0.2",
+      "Selector: BOTH"
+     ],
+     [
+      "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT-0.2",
+      "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT, and only the left tank feeds; the engine runs on as before. This handbook allows+0.2",
+      "Selector: LEFT"
+     ],
+     [
+      "@c4>The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT, and only the left tank feeds; the engine runs on as before. This handbook allows+0.2",
+      "@end",
+      "Takeoff and landing: BOTH"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c4",
+     "text": "The selector decides which tank feeds. On BOTH, both do. Turn it to LEFT, and only the left tank feeds; the engine runs on as before. This handbook allows one tank only in level flight, and wants BOTH for takeoff and landing.",
+     "cite": [
+      "im-2-11",
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The vent",
+   "about": "3D: the fuel vent tube under the left wing",
+   "demo": "sys",
+   "cfg": {
+    "setup": "idle",
+    "view": "underwing",
+    "acts": [
+     {
+      "t": "@c5>Each tank is vented-0.3",
+      "hl": [
+       "v",
+       [
+        "Fuel_Vent"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c5>Each tank is vented-0.3",
+      "label": [
+       "v",
+       {
+        "text": "Fuel tank vent",
+        "at": "Fuel_Vent",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -3
+     },
+     {
+      "t": "@end",
+      "yaw": 3
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Tank vent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c5",
+     "text": "Each tank is vented to the outside air, so air can take the place of the fuel you burn.",
+     "cite": [
+      "phak-7-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Oil and cooling",
+   "about": "3D: the running engine with its cowling off; the oil loop lights up; the oil gauge in the small picture; then the baffles",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "oil",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@c6>Now the oil. The pump draws-0.3",
+      "path": [
+       "o",
+       "oil",
+       "oil",
+       {
+        "flow": 0.35
+       }
+      ]
+     },
+     {
+      "t": "@c6>Now the oil. The pump draws it from the sump-0.4",
+      "hl": [
+       "su",
+       [
+        "Oil_Sump"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c6>Now the oil. The pump draws it from the sump, through the filter-0.4",
+      "hl": [
+       "fi",
+       [
+        "Oil_Filter"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c6>Now the oil. The pump draws it from the sump, through the filter and the oil cooler-0.4",
+      "hl": [
+       "co",
+       [
+        "Oil_Cooler"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c7>Cooling air-0.3",
+      "hl": [
+       "su",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c7>Cooling air-0.3",
+      "hl": [
+       "fi",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c7>Cooling air-0.3",
+      "hl": [
+       "co",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c7>Cooling air comes in at the front of the cowling, baffles steer it-0.4",
+      "hl": [
+       "b",
+       [
+        "Engine_Baffles",
+        "Baffle_Seals"
+       ],
+       {}
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": -4
+     },
+     {
+      "t": "@end",
+      "yaw": 5,
+      "pitch": 2
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c7>Cooling air-0.3",
+      "The oil loop"
+     ],
+     [
+      "@c7>Cooling air-0.3",
+      "@end",
+      "Cooling air and baffles"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c6",
+     "text": "Now the oil. The pump draws it from the sump, through the filter and the oil cooler, to the bearings and cylinders, and it drains back to the sump, round and round.",
+     "cite": [
+      "phak-7-16o",
+      "s7-sys"
+     ]
+    },
+    {
+     "id": "c7",
+     "text": "Cooling air comes in at the front of the cowling, baffles steer it over the cylinder fins, and it leaves at the bottom. That works least well on the ground, and at high power and low airspeed, such as a takeoff or a go-around.",
+     "cite": [
+      "phak-7-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Running hot",
+   "about": "Board: the three ways to cool a hot engine",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Engine running hot",
+    "title": "Three remedies",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@c8>If the engine runs hot, the FAA's handbook gives three remedies: more airspeed-0.3",
+      "head": "More airspeed",
+      "body": "More cooling air"
+     },
+     {
+      "t": "@c8>If the engine runs hot, the FAA's handbook gives three remedies: more airspeed, a richer mixture-0.3",
+      "head": "Richer mixture",
+      "body": "Fuel cools the cylinders"
+     },
+     {
+      "t": "@c8>If the engine runs hot, the FAA's handbook gives three remedies: more airspeed, a richer mixture, or less power-0.3",
+      "head": "Less power",
+      "body": "Less heat made"
+     },
+     {
+      "t": "@c8>If the engine runs hot, the FAA's handbook gives three remedies: more airspeed, a richer mixture, or less power. Pressure and temperature-0.3",
+      "head": "Watch the oil gauges",
+      "body": "Pressure and temperature, together",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "c8",
+     "text": "If the engine runs hot, the FAA's handbook gives three remedies: more airspeed, a richer mixture, or less power. Pressure and temperature tell you how the oil is doing, and the next video shows what to check before you fly.",
+     "cite": [
+      "phak-7-18"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

@@ -1,0 +1,626 @@
+{
+ "id": "sy-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key terms",
+ "title": "The words for controls, heat and the handbook",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Primary and secondary",
+   "about": "Board: the primary and secondary flight controls",
+   "demo": "board",
+   "cfg": {
+    "kicker": "Flight controls",
+    "title": "Primary and secondary",
+    "layout": "grid",
+    "cols": 3,
+    "items": [
+     {
+      "t": "@b1>Primary flight controls, the ailerons-0.2",
+      "head": "Ailerons",
+      "body": "Primary: roll"
+     },
+     {
+      "t": "@b1>Primary flight controls, the ailerons, elevator-0.2",
+      "head": "Elevator",
+      "body": "Primary: pitch"
+     },
+     {
+      "t": "@b1>Primary flight controls, the ailerons, elevator and rudder-0.2",
+      "head": "Rudder",
+      "body": "Primary: yaw"
+     },
+     {
+      "t": "@b1>Primary flight controls, the ailerons, elevator and rudder, move the airplane about its three axes. Secondary flight controls-0.3",
+      "head": "Flaps",
+      "body": "Secondary",
+      "tone": "amber"
+     },
+     {
+      "t": "@b1>Primary flight controls, the ailerons, elevator and rudder, move the airplane about its three axes. Secondary flight controls include the flaps and the trim-0.3",
+      "head": "Trim",
+      "body": "Secondary",
+      "tone": "amber"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Primary flight controls, the ailerons, elevator and rudder, move the airplane about its three axes. Secondary flight controls include the flaps and the trim. In small airplanes, cables, rods and pulleys connect them.",
+     "cite": [
+      "phak-6-2",
+      "phak-6-8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flap lever and pointer",
+   "about": "3D: the flap from behind the wing; then, from the seat, the flap lever and its position pointer",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "controls",
+     2
+    ],
+    "acts": [
+     {
+      "t": "@b2>Flaps are hinged-0.3",
+      "hl": [
+       "f",
+       [
+        "Flap_L",
+        "Flap_R"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b2>Flaps are hinged+0.2",
+      "set": {
+       "flapLever": 10
+      }
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever-0.6",
+      "view": "flapClose",
+      "instant": true
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever-0.6",
+      "pip": null
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever-0.3",
+      "hl": [
+       "l",
+       [
+        "Flap_Selector_Lever"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever has stops at {10|ten}, {20|twenty} degrees and FULL-0.3",
+      "label": [
+       "l",
+       {
+        "text": "Flap lever: stops at 10°, 20°, FULL",
+        "at": "Flap_Selector_Lever",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever has stops at {10|ten}, {20|twenty} degrees and FULL, and a pointer-0.3",
+      "hl": [
+       "p",
+       [
+        "Flap_Position_Pointer"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever has stops at {10|ten}, {20|twenty} degrees and FULL, and a pointer-0.3",
+      "label": [
+       "p",
+       {
+        "text": "Pointer: where the flaps are",
+        "at": "Flap_Position_Pointer",
+        "pin": true,
+        "color": "#00A6D6",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "num": [
+     [
+      "@b2>Flaps are hinged surfaces on the trailing edge of the wing. Their lever has stops at {10|ten}, {20|twenty} degrees and FULL-0.3",
+      "@end",
+      "10°, 20°"
+     ]
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Flaps: lever and pointer"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Flaps are hinged surfaces on the trailing edge of the wing. Their lever has stops at {10|ten}, {20|twenty} degrees and FULL, and a pointer beside it shows where the flaps really are.",
+     "cite": [
+      "phak-6-8",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "White arc",
+   "about": "3D from the seat: the airspeed indicator, its white arc marked",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "asiPip",
+    "acts": [
+     {
+      "t": "@b3>On the airspeed indicator, the white arc-0.4",
+      "hl": [
+       "a",
+       [
+        "Airspeed_Indicator"
+       ],
+       {
+        "pulse": false,
+        "opacity": 0.25
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@b3>On the airspeed indicator, the white arc is the flap operating range. Its top-0.3",
+      "White arc: the flap range"
+     ],
+     [
+      "@b3>On the airspeed indicator, the white arc is the flap operating range. Its top-0.3",
+      "@end",
+      "Top of the white arc: maximum flap speed"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "On the airspeed indicator, the white arc is the flap operating range. Its top is the maximum speed with the flaps extended. Approaches and landings are usually flown at speeds within it.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trim tab and wheel",
+   "about": "3D: the trim tab on the elevator; then, from the seat, the trim wheel between the seats",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "tail",
+    "acts": [
+     {
+      "t": "@b4>A trim tab-0.3",
+      "hl": [
+       "t",
+       [
+        "Elevator_Trim_Tab"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b4>A trim tab-0.3",
+      "label": [
+       "t",
+       {
+        "text": "Trim tab",
+        "at": "Elevator_Trim_Tab",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b4>A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats-0.7",
+      "view": "floor",
+      "instant": true
+     },
+     {
+      "t": "@b4>A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats-0.7",
+      "label": [
+       "t",
+       {}
+      ]
+     },
+     {
+      "t": "@b4>A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats-0.3",
+      "hl": [
+       "w",
+       [
+        "Elevator_Trim_Wheel"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b4>A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats-0.3",
+      "label": [
+       "w",
+       {
+        "text": "Elevator trim wheel",
+        "at": "Elevator_Trim_Wheel",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "slide": [
+     {
+      "t": "@b4>A trim tab is a small hinged surface",
+      "id": "trim",
+      "to": -0.7,
+      "dur": 2.5
+     },
+     {
+      "t": "@b4>A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats moves it through cables-0.5",
+      "id": "trim",
+      "to": 0.3,
+      "dur": 2.5
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Trim tab and trim wheel"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "A trim tab is a small hinged surface on the trailing edge of the elevator. In this 172S, a wheel between the seats moves it through cables.",
+     "cite": [
+      "phak-6-10",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Gear and toe brakes",
+   "about": "3D from the seat: the rudder pedals and their brake master cylinders",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "view": "pedals",
+    "acts": [
+     {
+      "t": "@b5>Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes-0.3",
+      "hl": [
+       "b",
+       [
+        "Rudder_Pedal_Pilot_Left",
+        "Rudder_Pedal_Pilot_Right",
+        "Brake_Master_Cylinder_L",
+        "Brake_Master_Cylinder_R"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@b5>Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes-0.3",
+      "label": [
+       "b",
+       {
+        "text": "Toe brakes and master cylinders",
+        "at": "Brake_Master_Cylinder_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b5>Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes, on top of the rudder pedals, are hydraulic: pressing one harder than the other is differential braking-0.5",
+      "label": [
+       "b",
+       {
+        "text": "One side harder: differential braking",
+        "at": "Brake_Master_Cylinder_L",
+        "pin": true,
+        "color": "#A8236E"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@b5>Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes-0.3",
+      "Fixed landing gear"
+     ],
+     [
+      "@b5>Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes-0.3",
+      "@end",
+      "Toe brakes: hydraulic"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b5",
+     "text": "Landing gear is fixed or retractable; this 172S's is fixed, and the nosewheel steers with the rudder pedals. The toe brakes, on top of the rudder pedals, are hydraulic: pressing one harder than the other is differential braking. The parking brake holds them on.",
+     "cite": [
+      "phak-7-33",
+      "phak-7-34",
+      "s7-sys"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Muffler and shroud",
+   "about": "3D: under the engine, the muffler and its heater shroud",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "heat",
+     1
+    ],
+    "acts": [
+     {
+      "t": "@b6>The muffler-0.3",
+      "hl": [
+       "m",
+       [
+        "Muffler"
+       ],
+       {
+        "color": "#A8236E"
+       }
+      ]
+     },
+     {
+      "t": "@b6>The muffler-0.3",
+      "label": [
+       "m",
+       {
+        "text": "Muffler (exhaust)",
+        "at": "Muffler",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     },
+     {
+      "t": "@b6>The muffler quiets the exhaust. The heater shroud-0.3",
+      "hl": [
+       "s",
+       [
+        "Muffler_Heat_Shroud"
+       ],
+       {
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b6>The muffler quiets the exhaust. The heater shroud-0.3",
+      "label": [
+       "s",
+       {
+        "text": "Heater shroud",
+        "at": "Muffler_Heat_Shroud",
+        "pin": true,
+        "color": "#00A6D6"
+       }
+      ]
+     },
+     {
+      "t": "@b6>The muffler quiets the exhaust. The heater shroud, a jacket around it, warms outside air for the cabin. And carbon monoxide-0.3",
+      "label": [
+       "m",
+       {
+        "text": "Exhaust: carbon monoxide",
+        "at": "Muffler",
+        "pin": true,
+        "color": "#A8236E",
+        "side": "down"
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Muffler, shroud, carbon monoxide"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "b6",
+     "text": "The muffler quiets the exhaust. The heater shroud, a jacket around it, warms outside air for the cabin. And carbon monoxide is a gas in the exhaust with no color, smell or taste.",
+     "cite": [
+      "phak-7-18",
+      "aim-8-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The documents",
+   "about": "Board: AFM, POH, title page and placards",
+   "demo": "board",
+   "cfg": {
+    "kicker": "The handbook",
+    "title": "AFM, POH and placards",
+    "layout": "grid",
+    "cols": 2,
+    "items": [
+     {
+      "t": "@b7>The AFM-0.2",
+      "head": "AFM",
+      "body": "Airplane Flight Manual: FAA approved"
+     },
+     {
+      "t": "@b7>The AFM is the FAA-approved Airplane Flight Manual. The POH-0.2",
+      "head": "POH",
+      "body": "Pilot's Operating Handbook: holds the approved AFM material"
+     },
+     {
+      "t": "@b7>The AFM is the FAA-approved Airplane Flight Manual. The POH, the Pilot's Operating Handbook, holds that approved material for most light airplanes. Each belongs to one airplane-0.3",
+      "head": "Title page",
+      "body": "Serial number and registration of one airplane",
+      "tone": "amber"
+     },
+     {
+      "t": "@b7>The AFM is the FAA-approved Airplane Flight Manual. The POH, the Pilot's Operating Handbook, holds that approved material for most light airplanes. Each belongs to one airplane, named on its title page by serial number and registration. Placards-0.2",
+      "head": "Placards",
+      "body": "Limitations, posted in the cockpit"
+     }
+    ],
+    "train": "Simplified systems, for training only"
+   },
+   "lines": [
+    {
+     "id": "b7",
+     "text": "The AFM is the FAA-approved Airplane Flight Manual. The POH, the Pilot's Operating Handbook, holds that approved material for most light airplanes. Each belongs to one airplane, named on its title page by serial number and registration. Placards are signs in the cockpit that state limitations.",
+     "cite": [
+      "phak-9-2",
+      "phak-9-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D: the 172S from behind the left wing, flaps going down",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cold",
+    "set": {
+     "bat": 1
+    },
+    "view": "flaps",
+    "acts": [
+     {
+      "t": 0.2,
+      "set": {
+       "flapLever": 10
+      }
+     }
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "yaw": 4,
+      "pitch": 0
+     },
+     {
+      "t": "@end",
+      "yaw": -3,
+      "pitch": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b8",
+     "text": "Next: how the flaps, trim, brakes and heat work.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

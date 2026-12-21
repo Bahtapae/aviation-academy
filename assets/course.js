@@ -473,6 +473,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="sy-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have done ${d} of ${SYSTEMS_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="sy-videos" aria-labelledby="syv-h">
+        <div class="bv-hd"><h2 id="syv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, on the same Cessna 172S as the lessons. Watch a module, then work its lessons. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="sy-src-h">
         <h2 id="sy-src-h">Where the facts come from</h2>
         <ul>
@@ -484,6 +488,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('systems')}
     </div>`;
+    if (window.AASystemsVideos) window.AASystemsVideos.mount($main.querySelector('#sy-videos'));
   }
   // ---------- SECTION 5: Weight, balance and performance, beside the parked Cessna (performance/) ----------
   function performanceProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-performance-v1')) || {}; } catch { return {}; } }

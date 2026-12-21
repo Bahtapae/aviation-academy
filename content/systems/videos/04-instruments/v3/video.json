@@ -1,0 +1,420 @@
+{
+ "id": "sy-4-v3",
+ "module": 4,
+ "n": 3,
+ "type": "How it works",
+ "title": "How each instrument reads its source",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [
+  "Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.",
+  "Climbs are shown three times faster than real time, and the gyros run down faster than real ones, as on the Section 4 page."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "A normal climb",
+   "about": "3D: the 172S in cruise with its pitot and static lines shaded by pressure; the three instruments in the small picture; a climb, shown three times faster",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "pitot",
+     2
+    ],
+    "acts": [
+     {
+      "t": 0.1,
+      "air": {
+       "climbScale": 3
+      }
+     },
+     {
+      "t": "@c1>Watch the pressures in a climb. The lines are shaded by pressure: lighter is lower. As the airplane climbs-0.8",
+      "run": "climb"
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c1>Watch the pressures in a climb. The lines are shaded by pressure: lighter is lower. As the airplane climbs-0.8",
+      "Pitot line solid, static lines dashed"
+     ],
+     [
+      "@c1>Watch the pressures in a climb. The lines are shaded by pressure: lighter is lower. As the airplane climbs-0.8",
+      "@end",
+      "A climb, time sped up"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Watch the pressures in a climb. The lines are shaded by pressure: lighter is lower. As the airplane climbs, static pressure falls. The altimeter winds up, and the vertical speed indicator shows the climb, a moment late. The airspeed holds, because the difference between the two pressures has not changed.",
+     "cite": [
+      "phak-8-2",
+      "phak-8-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pitot tube blocked",
+   "about": "3D in cruise with the airspeed indicator in the small picture: ice blocks the pitot inlet and drain; a faint copy keeps the old reading; in the climb the needle creeps above it",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "pitot",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@c2>Now ice closes+0.2",
+      "run": "icePitot"
+     },
+     {
+      "t": "@c2>Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line-0.3",
+      "ghost": [
+       "Airspeed_Indicator_Needle",
+       true
+      ]
+     },
+     {
+      "t": "@c2>Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line is trapped. Climb again-0.8",
+      "air": {
+       "climbScale": 3
+      }
+     },
+     {
+      "t": "@c2>Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line is trapped. Climb again-0.6",
+      "run": "climb"
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c2>Now ice closes+0.2",
+      "Level flight"
+     ],
+     [
+      "@c2>Now ice closes+0.2",
+      "@c2>Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line is trapped. Climb again-0.6",
+      "Pitot inlet and drain blocked"
+     ],
+     [
+      "@c2>Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line is trapped. Climb again-0.6",
+      "@end",
+      "Climbing: the airspeed rises"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Now ice closes the pitot tube, inlet and drain hole together. The pressure in the pitot line is trapped. Climb again: the static pressure falls, the trapped pressure does not, so the airspeed rises, though the airplane has not sped up. It is acting like an altimeter. In a descent, it would read low.",
+     "cite": [
+      "phak-8-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Drain open",
+   "about": "3D from the seat: the airspeed indicator close up; with only the inlet blocked, the needle falls to zero",
+   "demo": "sys",
+   "cfg": {
+    "setup": "cruise",
+    "view": "asiPip",
+    "acts": [
+     {
+      "t": 0.2,
+      "ghost": [
+       "Airspeed_Indicator_Needle",
+       true
+      ]
+     },
+     {
+      "t": "@c3>If only the inlet blocks",
+      "cond": {
+       "pitotIn": true,
+       "pitotDrain": false
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@end",
+      "Inlet blocked, drain open: zero"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c3",
+     "text": "If only the inlet blocks and the drain stays open, the pressure bleeds away, and the airspeed drops to zero: quickly, though not instantly.",
+     "cite": [
+      "phak-8-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Static port blocked",
+   "about": "3D from the seat: the static port in the small picture; it blocks, then a climb shown three times faster: altimeter frozen, vertical speed at zero; then the alternate static source",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "pitot",
+     5
+    ],
+    "acts": [
+     {
+      "t": "@c4>Block the static port",
+      "cond": {
+       "staticPort": true
+      }
+     },
+     {
+      "t": "@c4>Block the static port instead. The static pressure is trapped-0.2",
+      "air": {
+       "climbScale": 3
+      }
+     },
+     {
+      "t": "@c4>Block the static port instead. The static pressure is trapped",
+      "run": "climb"
+     },
+     {
+      "t": "@c4>Block the static port instead. The static pressure is trapped, so the altimeter freezes-0.5",
+      "hl": [
+       "al",
+       [
+        "Altimeter"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c4>Block the static port instead. The static pressure is trapped, so the altimeter freezes, the vertical speed indicator-0.4",
+      "hl": [
+       "vs",
+       [
+        "Vertical_Speed_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c4>Block the static port instead. The static pressure is trapped, so the altimeter freezes, the vertical speed indicator stays at zero, and the airspeed goes wrong-0.4",
+      "hl": [
+       "as",
+       [
+        "Airspeed_Indicator"
+       ],
+       {}
+      ]
+     },
+     {
+      "t": "@c5>The fix-0.3",
+      "hl": [
+       "al",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c5>The fix-0.3",
+      "hl": [
+       "vs",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c5>The fix-0.3",
+      "hl": [
+       "as",
+       null,
+       {}
+      ]
+     },
+     {
+      "t": "@c5>The fix-0.3",
+      "pip": {
+       "view": "knobPip",
+       "label": "Alternate static air"
+      }
+     },
+     {
+      "t": "@c5>The fix is the alternate static source. It takes pressure",
+      "set": {
+       "altStatic": 1
+      }
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c4>Block the static port",
+      "Level flight"
+     ],
+     [
+      "@c4>Block the static port",
+      "@c5>The fix-0.3",
+      "Static port blocked"
+     ],
+     [
+      "@c5>The fix-0.3",
+      "@end",
+      "Alternate static: ON"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c4",
+     "text": "Block the static port instead. The static pressure is trapped, so the altimeter freezes, the vertical speed indicator stays at zero, and the airspeed goes wrong: in a climb, it reads too low.",
+     "cite": [
+      "phak-8-11"
+     ]
+    },
+    {
+     "id": "c5",
+     "text": "The fix is the alternate static source. It takes pressure from inside the cabin, which is a little lower, so the altimeter and the airspeed read a little high.",
+     "cite": [
+      "phak-8-3",
+      "phak-8-11",
+      "im-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Vacuum failure",
+   "about": "3D from the seat: both vacuum pumps fail; the suction gauge in the small picture drops; the attitude indicator tilts while the turn coordinator stays right",
+   "demo": "sys",
+   "cfg": {
+    "lesson": [
+     "inst",
+     3
+    ],
+    "acts": [
+     {
+      "t": "@c6>And the gyros. Fail both vacuum pumps-0.2",
+      "run": "failVac"
+     },
+     {
+      "t": "@c6>And the gyros. Fail both vacuum pumps: suction falls, the L VAC R light comes on, and the attitude and heading-0.4",
+      "hl": [
+       "vg",
+       [
+        "Attitude_Indicator",
+        "Heading_Indicator"
+       ],
+       {
+        "pulse": false,
+        "opacity": 0.3
+       }
+      ]
+     },
+     {
+      "t": "@c6>And the gyros. Fail both vacuum pumps: suction falls, the L VAC R light comes on, and the attitude and heading indicators slowly wander. The turn coordinator-0.3",
+      "hl": [
+       "tc",
+       [
+        "Turn_Coordinator"
+       ],
+       {
+        "color": "#2E8B57",
+        "pulse": false,
+        "opacity": 0.3
+       }
+      ]
+     }
+    ],
+    "chip": [
+     [
+      0.5,
+      "@c6>And the gyros. Fail both-0.2",
+      "Vacuum normal"
+     ],
+     [
+      "@c6>And the gyros. Fail both-0.2",
+      "@c7>So read-0.3",
+      "Both vacuum pumps failed"
+     ],
+     [
+      "@c7>So read-0.3",
+      "@end",
+      "Read them as a team"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "id": "c6",
+     "text": "And the gyros. Fail both vacuum pumps: suction falls, the L VAC R light comes on, and the attitude and heading indicators slowly wander. The turn coordinator, on electricity, keeps working. Real gyros take minutes to run down; here it is sped up.",
+     "cite": [
+      "s7-sys",
+      "im-3-12",
+      "phak-8-16"
+     ]
+    },
+    {
+     "id": "c7",
+     "text": "So read the instruments as a team. When one disagrees, ask what feeds it, and check the ones fed by something else.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "course": "systems",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+}

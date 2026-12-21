@@ -341,7 +341,7 @@ const BUILD = {
     const n = paint('36', 0.8, 0.5); n.position.set(0, hhAt(w, 0, 2.7) + 0.06, 2.7); scene.add(n);
     const c = await cessna(0.4, { nav_lights: 1, master: 1, landing_light: 1, beacon: 1, strobe: 1, flaps: 30 }); blurProp(c);
     c.position.set(0.1, 1.55, 2.6); c.rotation.set(0.04, Math.PI / 2 - 0.12, 0.05, 'YXZ'); scene.add(c);
-    scene.add(windsock(-1.9, 0.02, -0.6, 1.2, 0.4)); puffs([[5.4, 3.6, -7, 1.6, 2, -0.3]]);
+    scene.add(windsock(-1.9, 0.02, -0.6, 1.2, 0.4)); puffs([[2.9, 2.35, -7, 1.25, 2, -0.3]]);
     look([2.2, 3.9, 10.6], [0, 1.15, 0], 30);
   },
 };

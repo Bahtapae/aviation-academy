@@ -42,14 +42,14 @@
     ],
     "num": [
      [
-      0.4,
+      "@e1>Mistake one",
       "@end",
       "Mistake 1"
      ]
     ],
     "chip": [
      [
-      0.4,
+      "@e1>Mistake one",
       "@end",
       "Mistake 1: the cover and the openings"
      ]
@@ -58,7 +58,7 @@
    "lines": [
     {
      "id": "e1",
-     "text": "Mistake one: leaving the pitot cover on, or never looking at the openings. Water, ice, dirt and insects block them, and the instruments give wrong readings with no warning. Check both on every walkaround.",
+     "text": "Mistake one: leaving the pitot cover on, or never looking at the openings. Water, ice, dirt and even insects can block them, and then the instruments read wrong. Check both on every walkaround.",
      "cite": [
       "phak-8-10"
      ]
@@ -108,14 +108,14 @@
     ],
     "num": [
      [
-      0.4,
+      "@e2>Mistake two",
       "@end",
       "Mistake 2"
      ]
     ],
     "chip": [
      [
-      0.4,
+      "@e2>Mistake two",
       "@end",
       "Mistake 2: a rising airspeed"
      ]
@@ -124,7 +124,7 @@
    "lines": [
     {
      "id": "e2",
-     "text": "Mistake two: believing an airspeed that rises in a climb. With the pitot tube and drain blocked, the airspeed climbs with the altitude. Raise the nose to slow down, and the real airplane slows toward a stall. If the altimeter is climbing too, suspect the pitot tube.",
+     "text": "Mistake two: believing an airspeed that rises in a climb. With the pitot tube and its drain both blocked, the airspeed reading rises with altitude, not with speed. If the altimeter is climbing too, suspect the pitot tube.",
      "cite": [
       "phak-8-10"
      ]
@@ -180,14 +180,14 @@
     ],
     "num": [
      [
-      0.4,
+      "@e3>Mistake three",
       "@end",
       "Mistake 3"
      ]
     ],
     "chip": [
      [
-      0.4,
+      "@e3>Mistake three",
       "@end",
       "Mistake 3: no pitot heat"
      ]
@@ -215,7 +215,7 @@
   {
    "kind": "TEACH",
    "chapter": "A wandering gyro",
-   "about": "3D from the seat: the vacuum pumps fail; the attitude indicator tilts; the turn coordinator stays right",
+   "about": "3D from the seat: the vacuum pumps have failed and the gyros are running down (the run-down shortened); the attitude indicator tilts; the turn coordinator stays right",
    "demo": "sys",
    "cfg": {
     "lesson": [
@@ -226,6 +226,19 @@
      {
       "t": 0.3,
       "run": "failVac"
+     },
+     {
+      "t": 0.35,
+      "vac": {
+       "gyro": 0.5
+      }
+     },
+     {
+      "t": 0.4,
+      "ind": {
+       "driftB": 8,
+       "driftP": -2
+      }
      },
      {
       "t": "@e4>Mistake four: trusting a wandering attitude indicator. A tilted one alone does not tell you why. Check the suction gauge-0.4",
@@ -256,14 +269,14 @@
     ],
     "num": [
      [
-      0.4,
+      "@e4>Mistake four",
       "@end",
       "Mistake 4"
      ]
     ],
     "chip": [
      [
-      0.4,
+      "@e4>Mistake four",
       "@end",
       "Mistake 4: a wandering gyro"
      ]
@@ -296,6 +309,22 @@
    "cfg": {
     "setup": "cruise",
     "view": "panel",
+    "defs": {
+     "compassPip": {
+      "seat": true,
+      "look": [
+       2.03,
+       1.85,
+       0.0
+      ],
+      "fov": 26,
+      "lean": [
+       -0.12,
+       0.02,
+       0.1
+      ]
+     }
+    },
     "acts": [
      {
       "t": 0.2,
@@ -322,18 +351,25 @@
        ],
        {}
       ]
+     },
+     {
+      "t": "@e5>Mistake five: never resetting the heading indicator. Friction makes it drift, and the Earth's rotation adds up to {15|fifteen} degrees an hour. Set it to the compass-0.3",
+      "pip": {
+       "view": "compassPip",
+       "label": "Magnetic compass"
+      }
      }
     ],
     "num": [
      [
-      0.4,
+      "@e5>Mistake five",
       "@end",
       "Mistake 5"
      ]
     ],
     "chip": [
      [
-      0.4,
+      "@e5>Mistake five",
       "@end",
       "Mistake 5: a drifting heading"
      ]
@@ -397,7 +433,7 @@
       "body": "Vacuum: attitude, heading. Electric: turn coordinator"
      },
      {
-      "t": "@e7>Next-0.2",
+      "t": "@e7>Next, in module five-0.2",
       "head": "Next",
       "body": "Module 5: flaps, brakes, heat, the handbook"
      }
@@ -427,5 +463,5 @@
  "course": "systems",
  "hold": 2.0,
  "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens and the compass deviation card are blanked while recording. Printed instrument scales and the panel's printed placards (such as the maneuvering speed placard) stay, as in the real cockpit."
 }

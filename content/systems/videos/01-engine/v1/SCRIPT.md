@@ -34,7 +34,7 @@ Each line with its sources. Words in captions match the voice word for word.
 
 ## Shot list
 
-3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges.
+3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens and the compass deviation card are blanked while recording. Printed instrument scales and the panel's printed placards (such as the maneuvering speed placard) stay, as in the real cockpit.
 
 | # | Kind | Starts | Length | Shows | Narration |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 1: SCENE, demo `sys`
 
 ```json
-{"setup": "idle", "view": "hero", "cam": [{"t": 0, "yaw": -6, "pitch": 0}, {"t": 15.2, "yaw": 10, "pitch": 2}], "chip": [[0.6, 15.2, "Module 1: the engine"]], "duration": 15.55}
+{"setup": "idle", "view": "hero", "cam": [{"t": 0, "yaw": -6, "pitch": 0}, {"t": 15.2, "yaw": 10, "pitch": 2}], "chip": [[0.6, 15.2, "The engine, propeller and ignition"]], "duration": 15.55}
 ```
 
 ### Shot 2: TEACH, demo `sys`

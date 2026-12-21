@@ -22,7 +22,7 @@ Covers Section 4 lessons 8 (Flaps, trim, landing gear and brakes), 9 (Cabin heat
 | Fixed / retractable gear | Fixed always stays down | Tricycle gear: nosewheel steered through the rudder pedals. PHAK 7-33 |
 | Toe brakes, differential braking | Brakes on the main wheels, one pedal per side | Pedals work independently; differential braking can help steering. PHAK 7-34 |
 | Muffler and heater shroud | Outside air warmed around the muffler for the cabin | PHAK 7-18 |
-| Carbon monoxide | In the exhaust: no color, smell or taste | PHAK 7-18; AIM 8-1-4 |
+| Carbon monoxide | In the exhaust: no color or smell | PHAK 7-18; AIM 8-1-4 |
 | AFM / POH | The FAA-approved manual for one airplane | Nine sections; serial number and registration on the title page. PHAK 9-2 |
 | Information manual | General information about the model | Not FAA approved, not kept current, not for one airplane: study only. PHAK 9-2 |
 | Placards | Limitations posted in the cockpit | PHAK 9-4 |

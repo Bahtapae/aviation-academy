@@ -347,6 +347,22 @@
      "overcharge": true
     },
     "view": "ammvolts",
+    "defs": {
+     "compassPip": {
+      "seat": true,
+      "look": [
+       2.03,
+       1.85,
+       0.0
+      ],
+      "fov": 26,
+      "lean": [
+       -0.12,
+       0.02,
+       0.1
+      ]
+     }
+    },
     "acts": [
      {
       "t": "@d6>And the opposite warning: an ammeter at full scale-0.5",
@@ -400,21 +416,22 @@
      },
      {
       "t": "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off, this handbook warns, the compass-0.3",
-      "label": [
-       "cp",
-       {
-        "text": "Compass: up to 25° off",
-        "at": "Magnetic_Compass",
-        "pin": true,
-        "color": "#A8236E",
-        "side": "down"
-       }
-      ]
+      "pip": {
+       "view": "compassPip",
+       "label": "Magnetic compass"
+      }
+     },
+     {
+      "t": "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off, this handbook warns, the compass can be off by as much as {25|twenty-five}-0.1",
+      "pip": {
+       "view": "compassPip",
+       "label": "Compass: up to 25° off"
+      }
      }
     ],
     "num": [
      [
-      "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off, this handbook warns, the compass-0.3",
+      "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off, this handbook warns, the compass can be off by as much as {25|twenty-five}-0.1",
       "@end",
       "25°"
      ]
@@ -422,8 +439,13 @@
     "chip": [
      [
       0.5,
-      "@end",
+      "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off-0.4",
       "Ammeter: full charge"
+     ],
+     [
+      "@d6>And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off-0.4",
+      "@end",
+      "Alternator off: the compass errs"
      ]
     ]
    },
@@ -451,5 +473,5 @@
  "course": "systems",
  "hold": 2.0,
  "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens and the compass deviation card are blanked while recording. Printed instrument scales and the panel's printed placards (such as the maneuvering speed placard) stay, as in the real cockpit."
 }

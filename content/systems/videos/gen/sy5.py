@@ -122,7 +122,6 @@ def v2():
     b3 = v.line('b3', 'On the airspeed indicator, the white arc is the flap operating range. Its top is the maximum speed with the flaps extended. Approaches and landings are usually flown at speeds within it.', 'phak-8-9')
     v.shot('TEACH', 'White arc', '3D from the seat: the airspeed indicator, its white arc marked',
            'sys', sy(setup='cold', view='asiPip',
-                     acts=[hl(c('b3', 'the white arc', -0.4), 'a', ['Airspeed_Indicator'], pulse=False, opacity=0.25)],
                      chip=[(0.5, c('b3', 'Its top', -0.3), 'White arc: the flap range'), (c('b3', 'Its top', -0.3), '@end', 'Top of the white arc: maximum flap speed')]),
            [b3], sfx=WIND)
 
@@ -144,7 +143,7 @@ def v2():
                      chip=[(0.5, c('b5', 'The toe brakes', -0.3), 'Fixed landing gear'), (c('b5', 'The toe brakes', -0.3), '@end', 'Toe brakes: hydraulic')]),
            [b5], sfx=WIND)
 
-    b6 = v.line('b6', 'The muffler quiets the exhaust. The heater shroud, a jacket around it, warms outside air for the cabin. And carbon monoxide is a gas in the exhaust with no color, smell or taste.', 'phak-7-18', 'aim-8-1-4')
+    b6 = v.line('b6', 'The muffler quiets the exhaust. The heater shroud, a jacket around it, warms outside air for the cabin. And carbon monoxide is a gas in the exhaust with no color or smell.', 'phak-7-18', 'aim-8-1-4')
     v.shot('TEACH', 'Muffler and shroud', '3D: under the engine, the muffler and its heater shroud',
            'sys', sy(lesson=('heat', 1),
                      acts=[hl(c('b6', 'The muffler', -0.3), 'm', ['Muffler'], color=MAG), label(c('b6', 'The muffler', -0.3), 'm', 'Muffler (exhaust)', 'Muffler', color=MAG, side='down'),
@@ -162,7 +161,7 @@ def v2():
                item(c('b7', 'Placards', -0.2), 'Placards', 'Limitations, posted in the cockpit')], cols=2),
            [b7])
 
-    b8 = v.line('b8', 'Next: how the flaps, trim, brakes and heat work.')
+    b8 = v.line('b8', 'Next: how each one works.')
     v.shot('SCENE', 'Next', '3D: the 172S from behind the left wing, flaps going down',
            'sys', sy(setup='cold', set={'bat': 1}, view='flaps', acts=[flaps_to(0.2, 10)],
                      cam=[ck(0, yaw=4, pitch=0), ck('@end', yaw=-3, pitch=2)]),
@@ -273,7 +272,7 @@ def v4():
 
     d4 = v.line('d4', 'At the run-up, set the parking brake, but look outside too: it can slip. Split your attention: one item inside, then a look outside. Check the flight controls through their full range, and set the trim for takeoff.', 'afh-2-21')
     v.shot('TEACH', 'Run-up', '3D from the seat: the parking brake handle; then the trim wheel set for takeoff',
-           'sys', sy(setup='runup', view='lowcenter',
+           'sys', sy(setup='runup', view='pbrake', defs={'pbrake': {'seat': True, 'look': [2.019, 0.99, -0.31], 'fov': 18, 'lean': [-0.22, -0.2, -0.24]}},
                      acts=[hl(c('d4', 'set the parking brake', -0.3), 'pb', ['Parking_Brake_Handle']), label(c('d4', 'set the parking brake', -0.3), 'pb', 'Parking brake', 'Parking_Brake_Handle', color=MAG, side='down'),
                            view(c('d4', 'set the trim for takeoff', -0.9), 'floor', instant=True), unlabel(c('d4', 'set the trim for takeoff', -0.9), 'pb'),
                            hl(c('d4', 'set the trim for takeoff', -0.4), 'w', ['Elevator_Trim_Wheel']), label(c('d4', 'set the trim for takeoff', -0.4), 'w', 'Trim: set for takeoff', 'Elevator_Trim_Wheel', color=MAG)],
@@ -300,7 +299,7 @@ def v4():
                            hl(c('d7', 'The oil pressure green arc', -0.3), 'g', [OILG], color=GRN, pulse=False, opacity=0.25),
                            label(c('d7', '{90|ninety} PSI', -0.3), 'g', 'Green arc: 50 to 90 PSI', OILG, color=GRN, side='right')],
                      num=[(c('d7', '{90|ninety} PSI', -0.3), '@end', '50 to 90')],
-                     chip=[(0.5, c('d7', 'Limitations show up', -0.3), 'Engine fire: cabin heat and air off'), (c('d7', 'Limitations show up', -0.3), '@end', 'Limits: Section 2 of the handbook')]),
+                     chip=[(0.5, c('d7', 'Limitations show up three ways: in Section {2|two}', -0.1), 'Engine fire: cabin heat and air off'), (c('d7', 'Limitations show up three ways: in Section {2|two}', -0.1), '@end', 'Limits: Section 2 of the handbook')]),
            [d6, d7], sfx=CABIN)
     return v
 
@@ -321,11 +320,10 @@ def v5():
     e3 = v.line('e3', 'Mistake three: holding pressure on the yoke instead of trimming. If you keep pulling back, you need nose-up trim. Trim it off, and the airplane holds its pitch for you.', 'phak-6-10')
     v.shot('TEACH', 'Flap speed, and trim', '3D from the seat: the airspeed indicator; then the tail, the trim tab moving to nose-up',
            'sys', sy(setup='cold', view='asiPip',
-                     acts=[hl(c('e2', 'The top of the white arc', -0.4), 'a', ['Airspeed_Indicator'], pulse=False, opacity=0.25),
-                           view(c('e3', 'Mistake three', -0.6), 'tail', instant=True), unhl(c('e3', 'Mistake three', -0.6), 'a'),
+                     acts=[view(c('e3', 'Mistake three', -0.6), 'tail', instant=True),
                            hl(c('e3', 'you need nose-up trim', -0.3), 't', ['Elevator_Trim_Tab']), label(c('e3', 'you need nose-up trim', -0.3), 't', 'Nose-up trim: tab down', 'Elevator_Trim_Tab', color=MAG)],
                      slide=[move(c('e3', 'Trim it off', -0.3), 'trim', 1.0, 2.5)],
-                     chip=[(0.5, c('e3', 'Mistake three', -0.6), 'Mistake 2: flaps above the white arc'), (c('e3', 'Mistake three', -0.6), '@end', 'Mistake 3: holding pressure, not trimming')]),
+                     chip=[(0.5, c('e3', 'Mistake three', 0), 'Mistake 2: flaps above the white arc'), (c('e3', 'Mistake three', 0), '@end', 'Mistake 3: holding pressure, not trimming')]),
            [e2, e3], sfx=WIND)
 
     e4 = v.line('e4', 'Mistake four: shrugging off a headache with the heater on. Carbon monoxide has no color or smell; an exhaust odor, a headache, drowsiness or dizziness are your clues. Heater off, vents open, at once.', 'aim-8-1-4')

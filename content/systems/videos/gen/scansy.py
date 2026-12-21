@@ -36,23 +36,77 @@ def spoken(t):
 
 
 ACS = re.compile(r'PA\.[IVX]+\.[A-Z]\.[KRS]\d+[a-z]?|K\d+[a-z]?|R\d+|S\d+')
+NUMWORD = {v: k for k, v in WORDS.items()}
+CUE = re.compile(r'^@(?P<id>[\w-]+|end)(?P<end>\$)?(?:>(?P<pre>[^+]*?))?(?P<off>[+-]\d+(?:\.\d+)?)?$')
+CPS = 14.0   # spoken characters a second (about 135-140 words a minute)
+
+
+def said_only(t):
+    """the line as the voice says it, and, for each {shown|said} pair, (start, end, shown) in that said text"""
+    out, spans, i = '', [], 0
+    for m in re.finditer(r'\{([^|{}]*)\|([^{}]*)\}', t):
+        out += t[i:m.start()]; spans.append((len(out), len(out) + len(m[2]), m[1])); out += m[2]; i = m.end()
+    return out + t[i:], spans
+
+
+def spoken_at(line, d):
+    """character position in the said line where number d has been said (the end of its first mention), or None"""
+    txt, spans = said_only(line)
+    ends = [e for (b, e, shown) in spans if re.search(r'(?<![\d.])' + re.escape(d) + r'(?![\d])', shown.replace(',', ''))]
+    ends += [m.end() for m in re.finditer(r'(?<![\d.])' + re.escape(d) + r'(?![\d])', txt.replace(',', ' '))]
+    if d in NUMWORD: ends += [m.end() for m in re.finditer(r'\b' + NUMWORD[d] + r'\b', txt, re.I)]
+    return min(ends) if ends else None
+
+
+def when(t, sh):
+    """seconds from the shot's start, estimated from the text: lines start 0.8 s in, 0.45 s apart"""
+    starts, at = {}, 0.8
+    for L in sh['lines']:
+        starts[L['id']] = at; at += len(said_only(L['text'])[0]) / CPS + 0.45
+    if isinstance(t, (int, float)): return float(t)
+    if not isinstance(t, str): return None
+    m = CUE.match(t)
+    if not m: return None
+    off = float(m['off'] or 0)
+    if m['id'] == 'end': return at + off
+    L = next((L for L in sh['lines'] if L['id'] == m['id']), None)
+    if L is None: return None
+    if m['end']: return starts[L['id']] + len(said_only(L['text'])[0]) / CPS + off
+    if m['pre']: return starts[L['id']] + len(said_only(m['pre'].strip())[0]) / CPS + off
+    return starts[L['id']] + off
+
+
+def said_time(sh, d):
+    at = 0.8
+    for L in sh['lines']:
+        pos = spoken_at(L['text'], d)
+        if pos is not None: return at + pos / CPS
+        at += len(said_only(L['text'])[0]) / CPS + 0.45
+    return None
+
+
 for f in sorted(glob.glob('0*/v*/video.json')):
     j = json.load(open(f))
     for i, sh in enumerate(j['shots']):
-        norm = ' '.join(spoken(l['text']) for l in sh['lines'])
         c = sh.get('cfg', {}) or {}
-        strs = [('chip', ch[2]) for ch in c.get('chip', []) or []] + [('num', n[2]) for n in c.get('num', []) or []]
+        strs = [('chip', ch[2], ch[0]) for ch in c.get('chip', []) or []] + [('num', n[2], n[0]) for n in c.get('num', []) or []]
         for a in c.get('acts', []) or []:
-            if a.get('label') and a['label'][1].get('text'): strs.append(('label', a['label'][1]['text']))
+            if a.get('label') and a['label'][1].get('text'): strs.append(('label', a['label'][1]['text'], a.get('t')))
+            if isinstance(a.get('pip'), dict) and a['pip'].get('label'): strs.append(('pip', a['pip']['label'], a.get('t')))
         if sh.get('demo') == 'board':
             for it in c.get('items', []):
-                for k in ('h', 'b', 'num', 'title', 'sub'):
-                    if isinstance(it.get(k), str): strs.append(('board.' + k, it[k]))
+                for k in ('head', 'body', 'h', 'b', 'title', 'sub'):
+                    if isinstance(it.get(k), str): strs.append(('board.' + k, it[k], it.get('t')))
+                if isinstance(it.get('num'), str): strs.append(('board.num', it['num'], it.get('tn', it.get('t'))))
             for k in ('title', 'sub', 'h', 'kicker'):
-                if isinstance(c.get(k), str): strs.append(('board.' + k, c[k]))
-        for kind, s in strs:
+                if isinstance(c.get(k), str): strs.append(('board.' + k, c[k], 0.0))
+        for kind, s, t in strs:
             for d in re.findall(r'\d[\d,./]*', ACS.sub('', s)):
                 dd = d.replace(',', '').rstrip('.')
-                if not re.search(r'(?<![\d.])' + re.escape(dd) + r'(?![\d])', norm):
-                    print(f"{j['id']} shot{i+1} {kind}: {s!r} -> '{d}' not said in this shot")
+                st = said_time(sh, dd)
+                if st is None:
+                    print(f"{j['id']} shot{i+1} {kind}: {s!r} -> '{d}' not said in this shot"); continue
+                show = when(t, sh)
+                if show is not None and show < st - 0.5:
+                    print(f"{j['id']} shot{i+1} {kind}: {s!r} -> '{d}' shows at ~{show:.1f} s, said at ~{st:.1f} s")
 print('scan done')

@@ -216,13 +216,13 @@ def v4():
 
     d6 = v.line('d6', 'And the opposite warning: an ammeter at full scale on the charge side. Alternator off, nonessential equipment off, and end the flight as soon as practical. With the alternator off, this handbook warns, the compass can be off by as much as {25|twenty-five} degrees.', 'phak-7-31', 'im-3-11')
     v.shot('TEACH', 'Too much charge', '3D from the seat in cruise: the ammeter needle pinned on the charge side; then the compass',
-           'sys', sy(setup='cruise', view='ammvolts', cond={'overcharge': True},
+           'sys', sy(setup='cruise', view='ammvolts', defs=COMPIP, cond={'overcharge': True},
                      acts=[hl(c('d6', 'an ammeter at full scale', -0.5), 'g', [AMM]), label(c('d6', 'an ammeter at full scale', -0.5), 'g', 'Full scale: charge', AMM, color=MAG, side='right'),
                            sw(c('d6', 'Alternator off', -0.2), alt=0), unlabel(c('d6', 'Alternator off', -0.2), 'g'),
-                           view(c('d6', 'With the alternator off', -0.4), 'panel'), hl(c('d6', 'the compass', -0.3), 'cp', ['Magnetic_Compass']),
-                           label(c('d6', 'the compass', -0.3), 'cp', 'Compass: up to 25° off', 'Magnetic_Compass', color=MAG, side='down')],
-                     num=[(c('d6', 'the compass', -0.3), '@end', '25°')],
-                     chip=[(0.5, '@end', 'Ammeter: full charge')]),
+                           view(c('d6', 'With the alternator off', -0.4), 'panel'), hl(c('d6', 'the compass', -0.3), 'cp', ['Magnetic_Compass']), pip(c('d6', 'the compass', -0.3), 'compassPip', 'Magnetic compass'),
+                           pip(c('d6', 'as much as {25|twenty-five}', -0.1), 'compassPip', 'Compass: up to 25° off')],
+                     num=[(c('d6', 'as much as {25|twenty-five}', -0.1), '@end', '25°')],
+                     chip=[(0.5, c('d6', 'With the alternator off', -0.4), 'Ammeter: full charge'), (c('d6', 'With the alternator off', -0.4), '@end', 'Alternator off: the compass errs')]),
            [d6], sfx=CABIN)
     return v
 
@@ -274,7 +274,7 @@ def v5():
                item(c('e6', 'The ammeter shows', -0.3), 'Ammeter', 'Plus: charge. Minus: discharge'),
                item(c('e6', 'and VOLTS warns', -0.3), 'VOLTS', 'Low voltage', tone='amber'),
                item(c('e6', 'If the alternator fails', -0.3), 'Alternator failed', 'Shed the load, checklist, land', tone='no'),
-               item(c('e7', 'Next', -0.2), 'Next', 'Module 4: flight instruments')], cols=3),
+               item(c('e7', 'Next, in module four', -0.2), 'Next', 'Module 4: flight instruments')], cols=3),
            [e6, e7])
     return v
 

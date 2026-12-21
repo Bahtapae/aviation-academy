@@ -12,6 +12,8 @@ END = 'Aircraft Systems and Manuals'
 CABIN = [{'name': 'cabin', 'at': 0, 'gain_db': -21, 'duck_db': -6}]      # engine running, heard from the seat
 CRUISE = [{'name': 'cruise', 'at': 0, 'gain_db': -21, 'duck_db': -6}]    # engine running, heard from outside
 WIND = [{'name': 'wind', 'at': 0, 'gain_db': -22, 'duck_db': -6}]        # a quiet ramp
+# the magnetic compass sits high, at the top of the windshield, out of the panel views: a small second picture shows it
+COMPIP = {'compassPip': {'seat': True, 'look': [2.03, 1.85, 0.0], 'fov': 26, 'lean': [-0.12, 0.02, 0.1]}}
 VERIFY_POH = 'Airplane-specific numbers come from the Cessna 172S Information Manual (Revision 5), a study copy: check them in the POH/AFM of the airplane you fly.'
 
 
@@ -27,11 +29,24 @@ class SYVideo(Video):
                               'systems, driven by the page\'s own simulation, lesson scenes, labels, paths and schematic cards (no AI '
                               'footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card '
                               'entry holding a number appears only when the voice says it; the page\'s other numbers and the radio and '
-                              'clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges.')
+                              'clock screens and the compass deviation card are blanked while recording. Printed instrument scales and the '
+                              'panel\'s printed placards (such as the maneuvering speed placard) stay, as in the real cockpit.')
 
     def save(self):
-        import json
+        import json, re
         d = self.folder; os.makedirs(d, exist_ok=True)
+        # "Mistake 3" may show only once the voice has said "Mistake three": chips and number windows wait for those words,
+        # and a board's kicker (up from the board's first frame) does not carry the number
+        words = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five'}
+        for sh in self.V['shots']:
+            c = sh.get('cfg') or {}
+            for key in ('chip', 'num'):
+                for w in c.get(key, []) or []:
+                    m = re.match(r'Mistake (\d)\b', w[2])
+                    if not m or not isinstance(w[0], (int, float)): continue
+                    L = next((L for L in sh.get('lines', []) if L['text'].startswith('Mistake ' + words[m[1]])), None)
+                    if L: w[0] = '@%s>Mistake %s' % (L['id'], words[m[1]])
+            if sh.get('demo') == 'board' and re.match(r'^Mistake \d$', c.get('kicker') or ''): c['kicker'] = 'A common mistake'
         if self.V['poster'] is None: self.V.pop('poster')
         json.dump(self.V, open(os.path.join(d, 'video.json'), 'w'), indent=1, ensure_ascii=False)
         print('wrote', os.path.relpath(os.path.join(d, 'video.json'), REPO))

@@ -312,7 +312,7 @@ def v5():
                item(c('e6', 'Use the right grade', -0.3), 'Right grade', 'Never lower; next higher if needed'),
                item(c('e6', 'Keep the minimum oil', -0.3), 'Oil', 'Pressure moves first, temperature later'),
                item(c('e6', 'Fill the tanks', -0.3), 'Last flight', 'Fill the tanks: no condensation'),
-               item(c('e7', 'Next', -0.2), 'Next', 'Module 3: electrical')], cols=3),
+               item(c('e7', 'Next, in module three', -0.2), 'Next', 'Module 3: electrical')], cols=3),
            [e6, e7])
     return v
 

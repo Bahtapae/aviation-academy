@@ -99,7 +99,7 @@
    "lines": [
     {
      "id": "d1",
-     "text": "On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port for anything blocking them: water, ice, dirt or insects. A blocked opening gives wrong readings with no warning.",
+     "text": "On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port for anything blocking them: water, ice, dirt or insects. A blocked opening makes the instruments read wrong.",
      "cite": [
       "phak-8-10c",
       "phak-8-10"
@@ -173,7 +173,7 @@
       }
      },
      {
-      "t": "@d2>This handbook also checks the pitot heat: switch it on, and the tube should be warm-0.5",
+      "t": "@d2>This handbook also checks the pitot heat: switch it on, and the tube should be warm to the touch within {30|thirty} seconds-0.2",
       "pip": {
        "view": "pitotPip",
        "label": "Pitot tube: warm within 30 seconds"
@@ -441,6 +441,22 @@
    "cfg": {
     "setup": "runup",
     "view": "engcol",
+    "defs": {
+     "compassPip": {
+      "seat": true,
+      "look": [
+       2.03,
+       1.85,
+       0.0
+      ],
+      "fov": 26,
+      "lean": [
+       -0.12,
+       0.02,
+       0.1
+      ]
+     }
+    },
     "acts": [
      {
       "t": "@d6>At the run-up, check the suction gauge-0.4",
@@ -466,7 +482,7 @@
       ]
      },
      {
-      "t": "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.6",
+      "t": "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.1",
       "label": [
        "g",
        {
@@ -519,16 +535,10 @@
      },
      {
       "t": "@d7>And set the heading indicator to the magnetic compass-0.4",
-      "label": [
-       "cp",
-       {
-        "text": "Magnetic compass",
-        "at": "Magnetic_Compass",
-        "pin": true,
-        "color": "#A8236E",
-        "side": "down"
-       }
-      ]
+      "pip": {
+       "view": "compassPip",
+       "label": "Magnetic compass"
+      }
      },
      {
       "t": "@d7>And set the heading indicator to the magnetic compass. Even a good one drifts: the Earth's rotation alone can add up to {15|fifteen} degrees an hour. In flight, check it about every {15|fifteen} minutes-0.5",
@@ -546,7 +556,7 @@
     ],
     "num": [
      [
-      "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.6",
+      "@d6>At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five}-0.1",
       "@d7>And set-0.5",
       "4.5"
      ],
@@ -602,5 +612,5 @@
  "course": "systems",
  "hold": 2.0,
  "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens are hidden while recording. Printed instrument scales stay, as on the real gauges."
+ "shotnote": "3D shots are recorded frame by frame from Section 4's own lesson page (systems/?rec=1): the site's Cessna 172S model with its engine, fuel, oil, electrical, pitot-static, vacuum, flap, brake and cabin heat systems, driven by the page's own simulation, lesson scenes, labels, paths and schematic cards (no AI footage). Pipe and wire routes and the schematic cards are simplified, as the lessons say. A label or card entry holding a number appears only when the voice says it; the page's other numbers and the radio and clock screens and the compass deviation card are blanked while recording. Printed instrument scales and the panel's printed placards (such as the maneuvering speed placard) stay, as in the real cockpit."
 }

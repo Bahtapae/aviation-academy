@@ -76,6 +76,7 @@ export function startRec(ctx) {
     if (a.air) Object.assign(S.air, a.air);   // the flight: vs, levelAt, climbScale (a climb shown faster), hdg
     if (a.el) Object.assign(S.el, a.el);      // the electrical state, e.g. chg (how much the battery is owed after a start)
     if (a.ind) Object.assign(S.ind, a.ind);   // the instruments' own errors, e.g. driftH (heading indicator drift)
+    if (a.vac) Object.assign(S.vac, a.vac);   // the vacuum state, e.g. gyro (how fast the gyros still spin, 0..1: a run-down already under way)
     if (a.run) CTL[a.run].run(S, ui.cur?.st || {});
     if (a.crank != null) S.e.crank = a.crank;
     if (a.view) A.view(a.view, a.instant ? { instant: true } : undefined);
@@ -131,6 +132,12 @@ export function startRec(ctx) {
     // the radio, transponder and GPS screens and the clock carry numbers nobody says: in a recording they are plain dark glass
     if (cfg.screens !== true) for (const n of ['NavCom_1_Screen', 'NavCom_2_Screen', 'GPS_Receiver_Screen', 'Transponder_Screen', 'Clock_Face']) A.np?.byName(n)?.traverse((o) => {
       if (!o.isMesh) return; for (const m of [].concat(o.material)) { m.map = null; m.emissiveMap = null; m.color?.set('#0d1012'); m.emissive?.set('#1c1407'); m.needsUpdate = true; } });
+    // the clock face is not kept apart from the static parts (they are merged into one mesh per material): find its picture by material name
+    if (cfg.screens !== true) A.np?.root?.traverse((o) => {
+      if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m.name === 'TX_clock') { m.map = null; m.emissiveMap = null; m.color?.set('#0d1012'); m.emissive?.set('#1c1407'); m.needsUpdate = true; } });
+    // the compass deviation card is a table of headings nobody reads out: in a recording it is a plain card
+    if (cfg.screens !== true) A.np?.root?.traverse((o) => {
+      if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m.name === 'TX_lbl_deviation') { m.map = null; m.color?.set('#d9d4c4'); m.needsUpdate = true; } });
     if (cfg.lesson) openLesson(cfg.lesson[0], cfg.lesson[1]);
     else { ui.showDiagram(null); S.setup(cfg.setup || 'cold'); }
     if (cfg.set) for (const [k, v] of Object.entries(cfg.set)) ctlSet(k, v);

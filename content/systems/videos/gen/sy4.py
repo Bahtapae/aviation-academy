@@ -182,7 +182,7 @@ def v4():
     v = SYVideo(F + '/v4', 'sy-4-v4', 4, 4, 'Watch it done', 'Instrument checks, walkaround to run-up', music=3, poster=20.0,
                 verify=[VERIFY_POH, 'Pitot heat check: 172S Information Manual p. 4-7; suction range: 172S Section 7 p. 7-43 (4.5 to 5.5 in. Hg).'])
     c = v.cue
-    d1 = v.line('d1', 'On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port for anything blocking them: water, ice, dirt or insects. A blocked opening gives wrong readings with no warning.', 'phak-8-10c', 'phak-8-10')
+    d1 = v.line('d1', 'On the walkaround, the pitot tube cover comes off. Check the pitot tube and the static port for anything blocking them: water, ice, dirt or insects. A blocked opening makes the instruments read wrong.', 'phak-8-10c', 'phak-8-10')
     v.shot('TEACH', 'The openings', '3D: the pitot tube close up, then the static port',
            'sys', sy(setup='cold', view='pitotClose',
                      acts=[hl(c('d1', 'the pitot tube cover', -0.4), 'pt', ['Pitot_Tube']), label(c('d1', 'the pitot tube cover', -0.4), 'pt', 'Cover off', 'Pitot_Tube', color=MAG),
@@ -196,7 +196,7 @@ def v4():
     v.shot('TEACH', 'Pitot heat', '3D from the seat: the pitot heat switch goes on; the pitot tube in the small picture',
            'sys', sy(setup='cold', set={'bat': 1}, view='switches', defs={'pitotPip': {'at': [2.445, 1.985, -2.25], 'from': [0.62, -0.32, -0.72], 'r': 0.36, 'd': 3}},
                      acts=[hl(c('d2', 'checks the pitot heat', -0.4), 'ph', ['Pitot_Heat_Switch']), label(c('d2', 'checks the pitot heat', -0.4), 'ph', 'Pitot heat', 'Pitot_Heat_Switch', color=MAG, side='down'),
-                           sw(c('d2', 'switch it on', -0.2), pitotHeat=1), pip(c('d2', 'and the tube should be warm', -0.5), 'pitotPip', 'Pitot tube: warm within 30 seconds'),
+                           sw(c('d2', 'switch it on', -0.2), pitotHeat=1), pip(c('d2', 'within {30|thirty} seconds', -0.2), 'pitotPip', 'Pitot tube: warm within 30 seconds'),
                            sw(c('d2', 'Then off', -0.2), pitotHeat=0)],
                      num=[(c('d2', 'within {30|thirty}', -0.4), '@end', '30')],
                      chip=[(0.5, '@end', 'Preflight: pitot heat')]),
@@ -228,14 +228,14 @@ def v4():
     d6 = v.line('d6', 'At the run-up, check the suction gauge: this handbook wants {4.5|four point five} to {5.5|five point five} inches of mercury, and the L VAC R light should be out.', 's7-sys', 'phak-8-16', 'im-4-15')
     d7 = v.line('d7', 'And set the heading indicator to the magnetic compass. Even a good one drifts: the Earth\'s rotation alone can add up to {15|fifteen} degrees an hour. In flight, check it about every {15|fifteen} minutes, and reset it while straight and level at a steady speed.', 'phak-8-20', 'phak-8-22')
     v.shot('TEACH', 'Suction and heading', '3D from the seat at the run-up: the suction gauge lit; then the heading indicator and the compass above the panel',
-           'sys', sy(setup='runup', view='engcol',
+           'sys', sy(setup='runup', view='engcol', defs=COMPIP,
                      acts=[hl(c('d6', 'check the suction gauge', -0.4), 'g', ['Vacuum_Ammeter_Gauge']), label(c('d6', 'check the suction gauge', -0.4), 'g', 'Suction gauge', 'Vacuum_Ammeter_Gauge', color=MAG, side='right'),
-                           label(c('d6', 'to {5.5|five point five}', -0.6), 'g', 'Suction: 4.5 to 5.5 in. Hg', 'Vacuum_Ammeter_Gauge', color=MAG, side='right'),
+                           label(c('d6', 'to {5.5|five point five}', -0.1), 'g', 'Suction: 4.5 to 5.5 in. Hg', 'Vacuum_Ammeter_Gauge', color=MAG, side='right'),
                            view(c('d7', 'And set the heading', -0.5), 'panel'), unlabel(c('d7', 'And set the heading', -0.5), 'g'), unhl(c('d7', 'And set the heading', -0.5), 'g'),
                            hl(c('d7', 'the heading indicator', -0.3), 'hi', ['Heading_Indicator']), hl(c('d7', 'to the magnetic compass', -0.4), 'cp', ['Magnetic_Compass']),
-                           label(c('d7', 'to the magnetic compass', -0.4), 'cp', 'Magnetic compass', 'Magnetic_Compass', color=MAG, side='down'),
+                           pip(c('d7', 'to the magnetic compass', -0.4), 'compassPip', 'Magnetic compass'),
                            label(c('d7', 'every {15|fifteen} minutes', -0.5), 'hi', 'Check every 15 minutes', 'Heading_Indicator', color=MAG, side='down')],
-                     num=[(c('d6', 'to {5.5|five point five}', -0.6), c('d7', 'And set', -0.5), '4.5'), (c('d7', 'every {15|fifteen} minutes', -0.5), '@end', '15 minutes')],
+                     num=[(c('d6', 'to {5.5|five point five}', -0.1), c('d7', 'And set', -0.5), '4.5'), (c('d7', 'every {15|fifteen} minutes', -0.5), '@end', '15 minutes')],
                      chip=[(0.5, c('d7', 'And set', -0.5), 'Run-up: suction'), (c('d7', 'And set', -0.5), '@end', 'Heading indicator: set to the compass')]),
            [d6, d7], sfx=CABIN)
     return v
@@ -245,13 +245,13 @@ def v4():
 def v5():
     v = SYVideo(F + '/v5', 'sy-4-v5', 4, 5, 'Mistakes and recap', 'Five instrument mistakes', music=4, poster=12.0, verify=[VERIFY_POH])
     c = v.cue
-    e1 = v.line('e1', 'Mistake one: leaving the pitot cover on, or never looking at the openings. Water, ice, dirt and insects block them, and the instruments give wrong readings with no warning. Check both on every walkaround.', 'phak-8-10')
+    e1 = v.line('e1', 'Mistake one: leaving the pitot cover on, or never looking at the openings. Water, ice, dirt and even insects can block them, and then the instruments read wrong. Check both on every walkaround.', 'phak-8-10')
     v.shot('TEACH', 'The openings', '3D: the pitot tube close up',
            'sys', sy(setup='cold', view='pitotClose', acts=[hl(c('e1', 'leaving the pitot cover on', -0.4), 'pt', ['Pitot_Tube'])],
                      chip=[(0.4, '@end', 'Mistake 1: the cover and the openings')], num=[(0.4, '@end', 'Mistake 1')], cam=[ck(0, yaw=4), ck('@end', yaw=-4)]),
            [e1], sfx=WIND)
 
-    e2 = v.line('e2', 'Mistake two: believing an airspeed that rises in a climb. With the pitot tube and drain blocked, the airspeed climbs with the altitude. Raise the nose to slow down, and the real airplane slows toward a stall. If the altimeter is climbing too, suspect the pitot tube.', 'phak-8-10')
+    e2 = v.line('e2', 'Mistake two: believing an airspeed that rises in a climb. With the pitot tube and its drain both blocked, the airspeed reading rises with altitude, not with speed. If the altimeter is climbing too, suspect the pitot tube.', 'phak-8-10')
     v.shot('TEACH', 'A rising airspeed', '3D in a climb shown three times faster, the pitot tube blocked: the airspeed needle in the small picture creeps above its faint copy',
            'sys', sy(lesson=('pitot', 3), cond={'pitotIn': True, 'pitotDrain': True}, acts=[ghost(0.3, 'Airspeed_Indicator_Needle'), at(0.4, air=FAST), run(0.6, 'climb')],
                      chip=[(0.4, '@end', 'Mistake 2: a rising airspeed')], num=[(0.4, '@end', 'Mistake 2')]),
@@ -265,16 +265,16 @@ def v5():
            [e3], sfx=CABIN)
 
     e4 = v.line('e4', 'Mistake four: trusting a wandering attitude indicator. A tilted one alone does not tell you why. Check the suction gauge and the L VAC R light, and cross-check the turn coordinator, airspeed and altimeter, which need no vacuum.', 'im-3-12', 'phak-8-16')
-    v.shot('TEACH', 'A wandering gyro', '3D from the seat: the vacuum pumps fail; the attitude indicator tilts; the turn coordinator stays right',
-           'sys', sy(lesson=('inst', 3), acts=[run(0.3, 'failVac'), hl(c('e4', 'Check the suction gauge', -0.4), 'w', ['Annunciator_Lamp_2_Label']),
+    v.shot('TEACH', 'A wandering gyro', '3D from the seat: the vacuum pumps have failed and the gyros are running down (the run-down shortened); the attitude indicator tilts; the turn coordinator stays right',
+           'sys', sy(lesson=('inst', 3), acts=[run(0.3, 'failVac'), at(0.35, vac={'gyro': 0.5}), at(0.4, ind={'driftB': 8, 'driftP': -2}), hl(c('e4', 'Check the suction gauge', -0.4), 'w', ['Annunciator_Lamp_2_Label']),
                                               hl(c('e4', 'and cross-check', -0.3), 'ok', ['Turn_Coordinator', 'Airspeed_Indicator', 'Altimeter'], color=GRN, pulse=False, opacity=0.3)],
                      chip=[(0.4, '@end', 'Mistake 4: a wandering gyro')], num=[(0.4, '@end', 'Mistake 4')]),
            [e4], sfx=CABIN)
 
     e5 = v.line('e5', 'Mistake five: never resetting the heading indicator. Friction makes it drift, and the Earth\'s rotation adds up to {15|fifteen} degrees an hour. Set it to the compass about every {15|fifteen} minutes. A heading indicator that is off sends you off course.', 'phak-8-20', 'phak-8-22')
     v.shot('TEACH', 'Heading drift', '3D from the seat: the heading indicator and the compass',
-           'sys', sy(setup='cruise', view='panel', acts=[at(0.2, ind={'driftH': 12}), hl(c('e5', 'never resetting the heading indicator', -0.6), 'hi', ['Heading_Indicator']),
-                                                    hl(c('e5', 'Set it to the compass', -0.3), 'cp', ['Magnetic_Compass'])],
+           'sys', sy(setup='cruise', view='panel', defs=COMPIP, acts=[at(0.2, ind={'driftH': 12}), hl(c('e5', 'never resetting the heading indicator', -0.6), 'hi', ['Heading_Indicator']),
+                                                    hl(c('e5', 'Set it to the compass', -0.3), 'cp', ['Magnetic_Compass']), pip(c('e5', 'Set it to the compass', -0.3), 'compassPip', 'Magnetic compass')],
                      chip=[(0.4, '@end', 'Mistake 5: a drifting heading')], num=[(0.4, '@end', 'Mistake 5')]),
            [e5], sfx=CABIN)
 
@@ -287,7 +287,7 @@ def v5():
                item(c('e6', 'A blocked pitot tube', -0.3), 'Pitot blocked', 'Airspeed wrong', tone='amber'),
                item(c('e6', 'a blocked static port', -0.3), 'Static blocked', 'All three wrong: alternate static', tone='no'),
                item(c('e6', 'Vacuum spins', -0.3), 'Gyros', 'Vacuum: attitude, heading. Electric: turn coordinator'),
-               item(c('e7', 'Next', -0.2), 'Next', 'Module 5: flaps, brakes, heat, the handbook')], cols=3),
+               item(c('e7', 'Next, in module five', -0.2), 'Next', 'Module 5: flaps, brakes, heat, the handbook')], cols=3),
            [e6, e7])
     return v
 

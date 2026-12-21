@@ -273,10 +273,10 @@ def v5():
     v.shot('TEACH', 'Carburetor ice', 'Board: when carburetor ice forms, its first sign and the cure; and the injected engine\'s own risk',
            'board', syboard('Mistake 4', 'Carburetor ice is not only a winter problem', [
                item(c('e4', 'It is most likely', -0.3), 'Most likely', 'Humid air', num='below 70 °F', tn=c('e4', 'degrees Fahrenheit', -1.0)),
-               item(c('e4', 'but it can form', -0.3), 'Still possible', 'Even on a warm day', num='up to 100 °F', tn=c('e4', 'degrees. With', -1.6), tone='amber'),
+               item(c('e4', 'but it can form', -0.3), 'Still possible', 'Even on a warm day', num='up to 100 °F', tn=c('e4', 'up to {100|one hundred}', -0.1), tone='amber'),
                item(c('e4', 'the first sign', -0.3), 'First sign', 'Fixed pitch: RPM drops, then roughness', tone='no'),
                item(c('e4', 'Apply full carburetor heat', -0.3), 'The cure', 'Full carburetor heat, until the ice is gone'),
-               item(c('e4b', 'Fuel injection', -0.3), 'Fuel injected (this 172S)', 'Ice outside can still block the air intake', tone='amber')], cols=3),
+               item(c('e4b', 'Fuel injection', -0.3), 'Fuel injected', 'Ice outside can still block the air intake', tone='amber')], cols=3),
            [e4, e4b])
 
     e5 = v.line('e5', 'Mistake five: expecting the same power from the same RPM everywhere. Higher up, the air is thinner, so the same RPM at {5,000|five thousand} feet makes less power than at sea level.', 'phak-7-5')
@@ -294,7 +294,7 @@ def v5():
                item(c('e6', 'The mixture', -0.3), 'Mixture', 'Match the fuel to the air; idle cutoff stops it'),
                item(c('e6', 'Two magnetos', -0.3), 'Magnetos', 'Their own spark: no battery needed', tone='amber'),
                item(c('e6', 'and a propeller', -0.3), 'Every propeller', 'Treat it as live', tone='no'),
-               item(c('e7', 'Next', -0.2), 'Next', 'Module 2: fuel and oil')], cols=3),
+               item(c('e7', 'Next, in module two', -0.2), 'Next', 'Module 2: fuel and oil')], cols=3),
            [e6, e7])
     return v
 

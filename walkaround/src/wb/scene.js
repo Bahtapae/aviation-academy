@@ -72,7 +72,7 @@ export function createScene({ onPick, onReady, onError, bounds, antialias = true
     // the seats go full aft before anything rides on them (the manifest: seat_pilot = seat_copilot = 1)
     for (const [k, v] of Object.entries(man.rig_for_seated_people)) if (k !== 'why') { np.P[k] = np.T[k] = v; }
     np.wake(); np.step(0.0001, 0); craft.updateMatrixWorld(true);
-    const L = gltf.scene; L.traverse((o) => { if (o.name) nodes[o.name] = o; });
+    const L = gltf.scene; L.traverse((o) => { if (o.name) nodes[o.name] = o; for (const m of o.isMesh ? [].concat(o.material) : []) if (m.name === 'Livery_Magenta') m.color.set('#ff5a14'); }); // the pinstripe: the site's orange, as in plane2.js
     // everything starts as a child of C172S in the frame it was exported in; then anchors move to their parents
     C.add(L); L.updateMatrixWorld(true);
     for (const a of man.anchors) {

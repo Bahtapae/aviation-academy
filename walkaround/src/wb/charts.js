@@ -148,8 +148,9 @@ export function loadingGraphSVG({ trace = null, hideRead = false, emph = null } 
   for (const [id, name, maxW] of lines) {
     const st = STATIONS.find((s) => s.id === id), wEnd = Math.min(maxW, (M * 1000) / st.arm), xe = X((wEnd * st.arm) / 1000), ye = Y(wEnd);
     g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${n1(xe)}" y2="${n1(ye)}" class="sline s-${id}${emph === id ? ' emph' : ''}"/>`;
-    const lx = Math.min(xe + 4, x1 - 4), anchor = xe + 4 > x1 - 60 ? 'end' : 'start';
-    g += `<text x="${n1(anchor === 'end' ? xe - 4 : lx)}" y="${n1(ye - 5)}" class="slab s-${id}" text-anchor="${anchor}">${esc(name)}</text>`;
+    // the two seat lines both end at the top edge: the front seats' long name is set to the left, clear of "Rear passengers"
+    const anchor = id === 'front' || xe + 4 > x1 - 60 ? 'end' : 'start', lx = id === 'front' ? xe + 30 : anchor === 'end' ? xe - 4 : Math.min(xe + 4, x1 - 4);
+    g += `<text x="${n1(lx)}" y="${n1(ye + (id === 'b2' ? 5 : -5))}" class="slab s-${id}" text-anchor="${anchor}">${esc(name)}</text>`;
   }
   if (trace) {
     const st = STATIONS.find((s) => s.id === trace.st), m = (trace.w * st.arm) / 1000, x = X(m), y = Y(trace.w);
@@ -256,7 +257,7 @@ export function climbSVG({ planes = [], ridge = null, nmMax = 6, ftMax = 3000, h
   let g = '';
   for (let nm = 0; nm <= nmMax; nm += 1) g += `<line x1="${X(nm)}" y1="${y0}" x2="${X(nm)}" y2="${y1}" class="grid maj"/><text x="${X(nm)}" y="${y1 + 15}" class="tick" text-anchor="middle">${nm}</text>`;
   for (let ft = 0; ft <= ftMax; ft += 500) g += `<line x1="${x0}" y1="${Y(ft)}" x2="${x1}" y2="${Y(ft)}" class="grid${ft % 1000 === 0 ? ' maj' : ''}"/>${ft % 1000 === 0 ? `<text x="${x0 - 5}" y="${Y(ft) + 4}" class="tick" text-anchor="end">${fmt(ft)}</text>` : ''}`;
-  if (ridge) g += `<path d="M${X(ridge.nm - 0.6)} ${y1} L${X(ridge.nm)} ${Y(ridge.ft)} L${X(ridge.nm + 0.5)} ${y1} Z" class="ridge"/><text x="${X(ridge.nm)}" y="${Y(ridge.ft) - 5}" class="tick" text-anchor="middle">Ridge ${fmt(ridge.ft)} ft</text>`;
+  if (ridge) g += `<path d="M${X(ridge.nm - 0.6)} ${y1} L${X(ridge.nm)} ${Y(ridge.ft)} L${X(ridge.nm + 0.5)} ${y1} Z" class="ridge"/><text x="${X(ridge.nm)}" y="${y1 - 19}" class="tick" text-anchor="middle">Ridge</text><text x="${X(ridge.nm)}" y="${y1 - 7}" class="tick" text-anchor="middle">${fmt(ridge.ft)} ft</text>`; // inside it: above it the climb lines would cross the words
   for (const p of planes) {
     const grad = (p.fpm * 60) / p.gs, nmTop = Math.min(nmMax, ftMax / grad), ftTop = nmTop * grad;
     g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${n1(X(nmTop))}" y2="${n1(Y(ftTop))}" class="cpath ${p.cls || ''}"/>`;
@@ -281,7 +282,7 @@ export function daChartSVG({ trace = null, hideRead = false } = {}) {
     const lt = t1 - 1, ld = daExact(p, lt); if (ld <= d1 && p % 2000 === 0) g += `<text x="${X(lt) - 2}" y="${Y(ld) - 3}" class="palab" text-anchor="end">${fmt(p)}</text>`;
   }
   const std = []; for (let p = 0; p <= 12000; p += 500) std.push(`${n1(X(isaTemp(p)))},${n1(Y(daExact(p, isaTemp(p))))}`);
-  g += `<polyline points="${std.join(' ')}" class="stdline"/><text x="${X(isaTemp(9000)) - 4}" y="${Y(9000)}" class="palab std" text-anchor="end">Standard temperature</text>`;
+  g += `<polyline points="${std.join(' ')}" class="stdline"/><text x="${X(isaTemp(12000)) + 6}" y="${Y(12000) + 3}" class="palab std">Standard temperature</text>`;
   if (trace) {
     const d = daExact(trace.pa, trace.oat), x = X(trace.oat), y = Y(d);
     g += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y}" class="trace"/><circle cx="${x}" cy="${y}" r="4.5" class="tdot"/>`;

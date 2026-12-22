@@ -35,7 +35,7 @@ Covers Section 5 lessons 7 (Climb and cruise) and 8 (The departure decision).
 
 ## VERIFY
 
-- Climb at 4,000 ft and 20 °C: 555 ft/min at 73 kt. 63 kt over the ground gives 529 ft/NM; 83 kt gives 401 ft/NM. Study uses the indicated climb speed as the true airspeed, so the real gradient is a little lower.
+- Climb at 4,000 ft and 20 °C: 555 ft/min at 73 kt. 63 kt over the ground gives 529 ft/NM; 83 kt gives 401 ft/NM. Study uses the indicated climb speed as the true airspeed, so the real gradient is a little lower (PHAK 8-9: true airspeed rises with altitude); video 3 says so.
 - Climb from 2,000 to 6,000 ft: 7 minutes, 1.4 gallons, 9 NM.
 - Cruise at 6,000 ft and 2,500 RPM: 114 KTAS, 9.0 GPH. 120 NM at 100 kt: 1.2 hours, 10.8 gallons.
 - The decision: 4,600 ft pressure altitude, 30 °C, 2,859 ft; 4,289 ft with the margin; 3,668 ft with the margin at 10 °C; 3,800 ft of runway (made up).

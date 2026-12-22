@@ -98,16 +98,16 @@ def v3():
     c = v.cue
     a1 = v.line('a1', 'Start with the ridge. At 4,000 feet and 20 degrees, the table says 555 feet per minute.', 'wb-tables', 'phak-11-23')
     a2 = v.line('a2', 'We climb at 73 knots, into a 10-knot headwind, so we cross the ground at 63. Take the climb rate, times 60, divided by groundspeed. That is 529 feet for every mile.', 'wb-tables', 'phak-11-7')
-    a3 = v.line('a3', 'The ridge is 3 miles away, so we are at 1,586 feet when we get there. It is 1,400 feet high. We clear it, but not by much. With a 10-knot tailwind instead, the gradient would be only 401, and we would not.', 'wb-tables')
+    a3 = v.line('a3', 'The ridge is 3 miles away, so we are at 1,586 feet when we get there. It is 1,400 feet high. We clear it, but not by much. In thin air your true speed is higher than the airspeed indicator shows, so the real climb is a little shallower. With a 10-knot tailwind instead, the gradient would be only 401, and we would not.', 'wb-tables', 'phak-8-9')
     v.shot('TEACH', 'Rate to gradient', 'Study\'s climb table with the cell read out, then the climb picture with the ridge; the arithmetic beside it',
            'wbf', wb(scene=below_card('fixed'), push=push(1, 1.04, 25, 70), cards=[
                card('table', [70, 80, 940], [0.3, c('a3', 'The ridge is', -0.2)], fs=34, tab='climb', cols=[1, 2, 3], rows=[1, 2, 3, 4], show=show((c('a1', '4,000 feet', -0.9), 'p2'), (c('a1', '20 degrees,', -0.7), 't2'), (c('a1', '555 feet', -1.4), 'c2.2')), hi=[{'t': [c('a1', '4,000 feet', -0.9), '@end'], 'k': 'p2'}, {'t': [c('a1', '20 degrees,', -0.7), '@end'], 'k': 't2'}], hit=[{'t': [c('a1', '555 feet', -1.4), '@end'], 'k': 'c2.2'}]),
                card('paths', [70, 80, 940], c('a3', 'The ridge is', -0.1), xMax=4.4, yMax=2150, ridge={**RIDGE_PIC, 'num': {'t': c('a3', '1,400 feet', -1.1), 's': '1,400 ft'}}, along={'t': c('a3', '3 miles', -0.3), 'x': 3, 's': '3 miles'}, lines=[
                    {'t': [c('a3', 'The ridge is', 0.2), c('a3', '1,586 feet', 0.8)], 'k': 555 * 60 / 63, 'x': 3.75, 'name': 'Into the wind', 'nx': 1.5, 'num': {'t': c('a3', '1,586 feet', -1.3), 'x': 3, 's': '1,586 ft'}},
                    {'t': [c('a3', 'With a 10-knot', 0), c('a3', 'and we would not.', 0)], 'k': 555 * 60 / 83, 'x': 2.89, 'tone': 'b', 'name': 'With the wind', 'nx': 1.6, 'below': True, 'hit': c('a3', 'and we would not.', 0.1)}]),
-               card('calc', [1080, 130, 770], c('a2', 'We climb at', -0.2), fs=48, title='Gradient', sm=[4], lines=[
+               card('calc', [1080, 130, 770], c('a2', 'We climb at', -0.2), fs=48, title='Gradient', sm=[4, 5], lines=[
                    [[c('a2', '73 knots,', -0.9), '73'], [c('a2', '10-knot', -0.4), '− 10 ='], [c('a2', 'at 63.', -0.5), '63 kt', 'hot']], [[c('a2', 'Take the climb', 0), '555'], [c('a2', 'times 60,', -0.6), '× 60'], [c('a2', 'divided by', -0.3), '÷ 63']], [[c('a2', '529 feet', -1.1), '='], [c('a2', '529 feet', -1.0), '529 ft per mile', 'res']], [[c('a3', '3 miles', -0.3), '× 3 ='], [c('a3', '1,586 feet', -1.4), '1,586 ft', 'res']],
-                   [[c('a3', 'when we get there.', 0), '529 is rounded']]])]),
+                   [[c('a3', 'when we get there.', 0), '529 is rounded']], [[c('a3', 'the real climb', -0.2), 'Real climb: a little shallower']]])]),
            [a1, a2, a3])
 
     b1 = v.line('b1', 'Next, the time, fuel and distance to climb. Every row counts from sea level. So for a climb from 2,000 to 6,000 feet, read both rows and subtract.', 'phak-11-23', 'wb-tables')
@@ -119,7 +119,7 @@ def v3():
            [b1, b2])
 
     c1 = v.line('c1', 'Then the cruise. At 6,000 feet and 2,500 {RPM|R P M}, the table gives 114 knots, and 9 gallons an hour. A 14-knot headwind leaves 100 knots over the ground.', 'wb-tables', 'phak-11-23')
-    c2 = v.line('c2', 'So a 120-mile leg takes 1.2 hours, and burns 10.8 gallons. Then add the climb, and your reserve. If the wind turns out stronger than you planned, work it again. The time and the fuel both grow.', 'wb-tables', 'cfr-91-151')
+    c2 = v.line('c2', 'So a 120-mile leg takes 1.2 hours, and burns 10.8 gallons. Then add the climb, and your reserve. If the wind is stronger than you planned, work it again.', 'wb-tables', 'cfr-91-151')
     v.shot('TEACH', 'Fuel for a leg', 'Study\'s cruise table with the row read out; the leg worked beside it',
            'wbf', wb(scene=below_card('fixed'), push=push(1, 1.04, 25, 70), cards=[card('table', [70, 90, 900], 0.3, fs=34, tab='cruise', cols=[0, 1, 3, 4], rows=[9, 10, 11, 12, 13], show=show((c('c1', '6,000 feet', -0.9), 'p9', 'p10', 'p11', 'p12', 'p13'), (c('c1', '2,500', -1.0), 'c11.1'), (c('c1', '114 knots,', -1.0), 'c11.3'), (c('c1', '9 gallons', -0.4), 'c11.4')), hi=[{'t': [c('c1', '2,500', -1.0), '@end'], 'k': 'p11'}]),
                                          card('calc', [1030, 150, 820], c('c1', 'A 14-knot', -0.2), fs=52, title='The leg', lines=[

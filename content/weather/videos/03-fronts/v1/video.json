@@ -3,309 +3,243 @@
  "module": 3,
  "n": 1,
  "type": "Why it matters",
- "title": "Rising air makes the weather",
+ "title": "Where storms come from",
  "music": 0,
- "poster": 70.0,
- "verify": [],
+ "poster": 14.6,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "SCENE",
-   "chapter": "Why it matters",
-   "about": "3D side view: a towering cumulus grows into a mature thunderstorm with an anvil",
-   "demo": "wx",
+   "chapter": "Same sky, five hours",
+   "about": "3D from the side: a small cloud over the fields grows and grows until it is a full thunderstorm with a flat top; the sky turns gray",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "storms",
-     0
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@a1>A clear morning can turn into towering cloud by the afternoon. To see it coming-0.3",
-      "ctl": "st",
-      "v": 1.5
+      "t": [
+       "@a2>That is a thunderstorm.+0.04",
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet.+0.04"
+      ],
+      "to": "dull"
      }
     ],
-    "cam": [
+    "storm": {
+     "x": 1.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       0.06
+      ],
+      [
+       "@a1>{10|ten} in the morning. Blue sky, a couple of small clouds. A beautiful day to fly.+0.04",
+       0.16
+      ],
+      [
+       "@a2",
+       1.45
+      ],
+      [
+       "@end",
+       1.95
+      ]
+     ],
+     "sh": true
+    },
+    "clouds": [
      {
-      "t": 0,
-      "zoom": 1.1,
-      "fy": 0.3
+      "id": "cu3",
+      "x": -6.5,
+      "y": 1.3,
+      "z": -3,
+      "w": 3.2
      },
      {
-      "t": "@end",
-      "zoom": 1.15,
-      "fy": 0.27
+      "id": "cu2",
+      "x": 9,
+      "y": 1.3,
+      "z": -4,
+      "w": 3.6
+     }
+    ],
+    "rain": [
+     {
+      "x": 0.6,
+      "w": 3.2,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": "@a2",
+      "k": 0.95,
+      "slant": 0.1
+     }
+    ],
+    "bolts": [
+     {
+      "t": "@a2>That is a thunderstorm.+0.34",
+      "from": [
+       1.2,
+       1.4,
+       0.9
+      ],
+      "to": [
+       2.0,
+       0,
+       0.9
+      ],
+      "seed": 4
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a1>{10|ten} in the morning. Blue sky, a couple of small clouds. A beautiful day to fly.+0.04"
+      ],
+      "text": "10 AM",
+      "xy": [
+       250,
+       150
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>{10|ten} in the morning. Blue sky, a couple of small clouds. A beautiful day to fly. Now watch the same sky until+0.04",
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet.+0.04"
+      ],
+      "text": "3 PM",
+      "xy": [
+       250,
+       150
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2",
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet.+0.04"
+      ],
+      "text": "Thunderstorm",
+      "p": [
+       2.7,
+       6.0,
+       0
+      ],
+      "dx": 360,
+      "dy": -40,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet. And it starts with something simple:+0.04",
+       "@end"
+      ],
+      "text": "It starts with rising air",
+      "xy": [
+       430,
+       150
+      ],
+      "kind": "big hot"
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        0.2,
+        0.2,
+        0.9
+       ],
+       [
+        0.36000000000000004,
+        2.5,
+        0.9
+       ],
+       [
+        0.6,
+        6.4,
+        0.9
+       ]
+      ],
+      "n": 8,
+      "sp": 4.2,
+      "w": 12,
+      "len": 1.5,
+      "wob": 0.16,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@a2>That is a thunderstorm. It is the most dangerous weather a small airplane can meet.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        1.8,
+        0.2,
+        0.9
+       ],
+       [
+        1.6400000000000001,
+        2.5,
+        0.9
+       ],
+       [
+        1.4,
+        6.4,
+        0.9
+       ]
+      ],
+      "n": 8,
+      "sp": 4.2,
+      "w": 12,
+      "len": 1.5,
+      "wob": 0.16,
+      "color": "warm"
      }
     ]
    },
    "lines": [
     {
      "id": "a1",
-     "text": "A clear morning can turn into towering cloud by the afternoon. To see it coming, you need one idea: rising air cools.",
+     "text": "{10|ten} in the morning. Blue sky, a couple of small clouds. A beautiful day to fly. Now watch the same sky until {3|three} in the afternoon.",
      "cite": [
-      "awh-12-2"
+      "awh-22-2"
      ]
     },
     {
      "id": "a2",
-     "text": "Let it rise far enough, and it cools to its dewpoint, and cloud forms.",
-     "cite": [
-      "awh-12-3"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "A parcel rises",
-   "about": "3D side view and the balloon sounding: the parcel climbs, reaches its dewpoint at the cloud base and builds a cumulus",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     0
-    ],
-    "acts": [
-     {
-      "t": "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises-0.2",
-      "slide": "h",
-      "to": 2000,
-      "dur": 7.5
-     },
-     {
-      "t": "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet the two meet, and cloud begins-0.2",
-      "slide": "h",
-      "to": 6000,
-      "dur": 4.5
-     }
-    ],
-    "num": [
-     [
-      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees-0.6",
-      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises",
-      "20"
-     ],
-     [
-      "@a3>Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet-0.9",
-      "@end",
-      "2,000"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.45,
-      "fy": -0.08
-     },
-     {
-      "t": "@end",
-      "zoom": 0.5,
-      "fy": -0.07
-     }
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "a3",
-     "text": "Follow one bubble of air, a parcel, up from the ground. It starts at 20 degrees Celsius, with a dewpoint of 15. As it rises, it cools about 3 degrees every 1,000 feet, and its dewpoint only about half a degree. At 2,000 feet the two meet, and cloud begins: the cloud base.",
-     "cite": [
-      "awh-12-2",
-      "awh-12-3"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Stable or unstable",
-   "about": "3D side view: the same lift on an unstable day, then on a stable day with an inversion",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     1
-    ],
-    "acts": [
-     {
-      "t": "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
-      "ctl": "air",
-      "v": "s"
-     }
-    ],
-    "chip": [
-     [
-      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own-0.4",
-      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
-      "Unstable: it keeps rising"
-     ],
-     [
-      "@a4>What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder-0.3",
-      "@end",
-      "Stable: it sinks back"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.7,
-      "fy": -0.05
-     },
-     {
-      "t": "@end",
-      "zoom": 0.7,
-      "fy": -0.05
-     }
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "a4",
-     "text": "What happens above the base depends on the air around it. If the parcel stays warmer than its surroundings, it keeps rising on its own. That is unstable air, and the cloud builds upward. If the parcel turns colder, it sinks back. That is stable air, and the cloud spreads out in a flat layer.",
-     "cite": [
-      "awh-13-2",
-      "awh-13-1"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "A front lifts the air",
-   "about": "3D side view of a cold front and the surface map; the front moves through the field",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "acts": [
-     {
-      "t": "@a5>Something has to do the lifting, and a front is one way. Here a cold front-0.3",
-      "slide": "t",
-      "to": 240,
-      "dur": 11.0
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S5.m1753#type"
-     ],
-     [
-      0,
-      "S5.s1928#type"
-     ],
-     [
-      0,
-      "S5.m2153#type"
-     ],
-     [
-      0,
-      "S5.m1753#station"
-     ],
-     [
-      0,
-      "S5.s1928#station"
-     ],
-     [
-      0,
-      "S5.m2153#station"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
-     },
-     {
-      "t": "@end",
-      "zoom": 0.8,
-      "fy": 0.45
-     }
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "a5",
-     "text": "Something has to do the lifting, and a front is one way. Here a cold front pushes in under warm air and throws it up steeply: a narrow band of showers, sometimes thunderstorms, then a wind shift, and cooler, drier air.",
-     "cite": [
-      "awh-11-6"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The thunderstorm",
-   "about": "3D side view of a mature thunderstorm: updraft, downdraft with the rain, the gust front and the anvil",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "storms",
-     0
-    ],
-    "dock": false,
-    "acts": [
-     {
-      "t": 0.2,
-      "ctl": "st",
-      "v": 1.5
-     }
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.92,
-      "fy": 0.0
-     },
-     {
-      "t": "@end",
-      "zoom": 1.12,
-      "fy": 0.28
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "a6",
-     "text": "Give moist, unstable air a strong lift, and you get the most dangerous cloud of all. A thunderstorm always brings lightning, and usually strong gusts and heavy rain, sometimes hail. The handbook says to treat any of it as hazardous.",
+     "text": "That is a thunderstorm. It is the most dangerous weather a small airplane can meet. And it starts with something simple: air going up.",
      "cite": [
       "awh-22-1",
       "awh-22-2"
@@ -316,108 +250,1738 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "On the test",
-   "about": "Board: the ACS weather knowledge elements this module covers",
-   "demo": "board",
+   "chapter": "Rising air makes cloud",
+   "about": "3D from the side: a see-through bubble of air climbs from the field, turns white at a line, and a heap of cloud grows above it",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
-    "title": "What the test expects you to know",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
-     {
-      "t": "@a7>That is why the private pilot test asks you to know stability-0.2",
-      "head": "Stability",
-      "body": "Why some air rises on its own"
-     },
-     {
-      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts-0.3",
-      "head": "Air masses and fronts",
-      "body": "What a front brings, and when"
-     },
-     {
-      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts, clouds-0.2",
-      "head": "Clouds",
-      "body": "Layers or towers"
-     },
-     {
-      "t": "@a7>That is why the private pilot test asks you to know stability, air masses and fronts, clouds, thunderstorms and microbursts-0.4",
-      "head": "Thunderstorms and microbursts",
-      "body": "What to avoid, and by how far",
-      "tone": "amber"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "a7",
-     "text": "That is why the private pilot test asks you to know stability, air masses and fronts, clouds, thunderstorms and microbursts.",
-     "cite": [
-      "acs-wx"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "This module",
-   "about": "3D side view of a warm front: layered cloud lowering ahead of it as it moves in",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     5
-    ],
-    "dock": false,
-    "acts": [
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": 0.3,
-      "slide": "t",
-      "to": 720,
-      "dur": 14.0
-     }
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.85,
-      "fy": 0.5
+      "id": "cu4",
+      "x": 1.0,
+      "y": 2.4,
+      "z": 0.2,
+      "w": 1.2,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Air that goes up gets colder. When it gets cold enough,+0.04",
+         "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04"
+        ],
+        "o": 1,
+        "w": 4.0
+       },
+       {
+        "t": [
+         "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04",
+         "@end"
+        ],
+        "w": 5.6
+       }
+      ]
      },
      {
-      "t": "@end",
-      "zoom": 1.0,
-      "fy": 0.5
+      "id": "cu2",
+      "x": -5,
+      "y": 2.4,
+      "z": -2,
+      "w": 3
+     }
+    ],
+    "marks": [
+     {
+      "type": "bubble",
+      "t": [
+       0.2,
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.44"
+      ],
+      "p": [
+       1,
+       0.5,
+       1
+      ],
+      "r": 54,
+      "to": [
+       {
+        "t": [
+         "@b1>Air that+0.04",
+         "@b1>Air that goes up gets colder. When it gets cold enough,+0.04"
+        ],
+        "p": [
+         1,
+         2.35,
+         1
+        ],
+        "r": 66
+       },
+       {
+        "t": [
+         "@b1>Air that goes up gets colder. When it gets cold enough,+0.04",
+         "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04"
+        ],
+        "p": [
+         1,
+         3.0,
+         1
+        ],
+        "r": 80,
+        "k": 1
+       }
+      ]
+     },
+     {
+      "type": "level",
+      "t": [
+       "@b1>Air that goes up gets colder.+0.04",
+       "@end"
+      ],
+      "y": 2.4,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Air that goes up+0.04",
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04"
+      ],
+      "text": "Colder as it climbs",
+      "p": [
+       1,
+       1.5,
+       1
+      ],
+      "dx": 300,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it+0.04",
+       "@end"
+      ],
+      "text": "Cloud starts here",
+      "p": [
+       -3.4,
+       2.4,
+       0.3
+      ],
+      "dy": 52,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud. So when you see cloud building upward,+0.04",
+       "@end"
+      ],
+      "text": "Rising air",
+      "p": [
+       1.0,
+       4.9,
+       0.2
+      ],
+      "dy": -40,
+      "line": false,
+      "kind": "big hot"
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0.2,
+        0.9
+       ],
+       [
+        0.4,
+        1.4,
+        0.9
+       ],
+       [
+        1,
+        4.2,
+        0.9
+       ]
+      ],
+      "n": 6,
+      "sp": 2.2,
+      "w": 9,
+      "len": 1.0,
+      "wob": 0.1,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@b1>Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        2,
+        0.2,
+        0.9
+       ],
+       [
+        1.6,
+        1.4,
+        0.9
+       ],
+       [
+        1,
+        4.2,
+        0.9
+       ]
+      ],
+      "n": 6,
+      "sp": 2.2,
+      "w": 9,
+      "len": 1.0,
+      "wob": 0.1,
+      "color": "warm"
      }
     ]
    },
    "lines": [
     {
-     "id": "a8",
-     "text": "In this module: the key terms, how a parcel makes cloud, a cold front and a warm front in the reports, a thunderstorm from the seat and on radar, and the mistakes to avoid.",
-     "cite": []
+     "id": "b1",
+     "text": "Air that goes up gets colder. When it gets cold enough, the water in it comes out as cloud. So when you see cloud building upward, you are looking at rising air.",
+     "cite": [
+      "awh-12-2",
+      "awh-12-3"
+     ]
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The sun",
+   "about": "3D from the side: sunlit fields; bubbles of warm air lift off the ground one after another and small clouds form over them",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "noon",
+    "clouds": [
+     {
+      "id": "cu3",
+      "x": -4.2,
+      "y": 3.4,
+      "z": 0,
+      "w": 2.0,
+      "o": 0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can. It warms the ground,+0.04",
+         "@end"
+        ],
+        "o": 1,
+        "w": 3.6
+       }
+      ]
+     },
+     {
+      "id": "cu2",
+      "x": 1.0,
+      "y": 3.4,
+      "z": -0.6,
+      "w": 2.0,
+      "o": 0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can. It warms the ground,+0.04",
+         "@end"
+        ],
+        "o": 1,
+        "w": 3.4
+       }
+      ]
+     },
+     {
+      "id": "cu4",
+      "x": 5.0,
+      "y": 3.4,
+      "z": -0.4,
+      "w": 2.0,
+      "o": 0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can. It warms the ground,+0.04",
+         "@end"
+        ],
+        "o": 1,
+        "w": 3.0
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "bubble",
+      "t": [
+       "@c0>What pushes air up? The sun can.+0.04",
+       "@end"
+      ],
+      "p": [
+       -4.2,
+       0.3,
+       1
+      ],
+      "r": 44,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can.+0.34",
+         "@c0>What pushes air up? The sun can.+4.24"
+        ],
+        "p": [
+         -4.2,
+         3.5,
+         1
+        ],
+        "r": 60,
+        "k": 1
+       }
+      ]
+     },
+     {
+      "type": "bubble",
+      "t": [
+       "@c0>What pushes air up? The sun can.+0.74",
+       "@end"
+      ],
+      "p": [
+       1.0,
+       0.3,
+       1
+      ],
+      "r": 44,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can.+1.04",
+         "@c0>What pushes air up? The sun can.+4.94"
+        ],
+        "p": [
+         1.0,
+         3.5,
+         1
+        ],
+        "r": 60,
+        "k": 1
+       }
+      ]
+     },
+     {
+      "type": "bubble",
+      "t": [
+       "@c0>What pushes air up? The sun can.+1.34",
+       "@end"
+      ],
+      "p": [
+       5.0,
+       0.3,
+       1
+      ],
+      "r": 44,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can.+1.64",
+         "@c0>What pushes air up? The sun can.+5.54"
+        ],
+        "p": [
+         5.0,
+         3.5,
+         1
+        ],
+        "r": 60,
+        "k": 1
+       }
+      ]
+     },
+     {
+      "type": "bubble",
+      "t": [
+       "@c0>What pushes air up? The sun can.+1.94",
+       "@end"
+      ],
+      "p": [
+       -1.8,
+       0.3,
+       1
+      ],
+      "r": 44,
+      "to": [
+       {
+        "t": [
+         "@c0>What pushes air up? The sun can.+2.24",
+         "@c0>What pushes air up? The sun can.+6.14"
+        ],
+        "p": [
+         -1.8,
+         3.5,
+         1
+        ],
+        "r": 60,
+        "k": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c0>What pushes air up?+0.04",
+       "@end"
+      ],
+      "text": "The sun",
+      "xy": [
+       300,
+       150
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c0",
+     "text": "What pushes air up? The sun can. It warms the ground, and the ground warms the air.",
+     "cite": [
+      "awh-12-7",
+      "awh-13-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A hill",
+   "about": "3D slice of a ridge: wind from the left is forced up the slope and a cloud sits on the top",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      -1.5,
+      3.2,
+      20
+     ],
+     "at": [
+      -1.5,
+      2.6,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": -0.4,
+      "y": 2.85,
+      "z": 1.7,
+      "w": 7.0,
+      "o": 0,
+      "sy": 0.8,
+      "flip": false,
+      "shade": 0.1,
+      "to": [
+       {
+        "t": [
+         "@c1",
+         "@c1>A hill can, when wind blows+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     },
+     {
+      "id": "cu6",
+      "x": -0.6,
+      "y": 3.5,
+      "z": -3.5,
+      "w": 6.0,
+      "o": 0,
+      "sy": 0.8,
+      "flip": true,
+      "shade": 0.1,
+      "to": [
+       {
+        "t": [
+         "@c1",
+         "@c1>A hill can, when wind blows+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "path": [
+       [
+        -10.5,
+        0.7,
+        2.0
+       ],
+       [
+        -6,
+        0.9,
+        2.0
+       ],
+       [
+        -3.2,
+        1.8,
+        2.0
+       ],
+       [
+        -0.8,
+        3.0,
+        2.0
+       ],
+       [
+        2.4,
+        3.7,
+        2.0
+       ]
+      ],
+      "n": 9,
+      "sp": 3.4,
+      "w": 11,
+      "len": 1.6,
+      "wob": 0.22
+     },
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "path": [
+       [
+        -10.5,
+        0.7,
+        1.2
+       ],
+       [
+        -6,
+        0.9,
+        1.2
+       ],
+       [
+        -3.2,
+        1.8,
+        1.2
+       ],
+       [
+        -0.8,
+        3.0,
+        1.2
+       ],
+       [
+        2.4,
+        3.7,
+        1.2
+       ]
+      ],
+      "n": 9,
+      "sp": 3.4,
+      "w": 11,
+      "len": 1.6,
+      "wob": 0.22
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "A hill",
+      "xy": [
+       300,
+       150
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A hill can, when wind blows against it.",
+     "cite": [
+      "awh-12-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A front",
+   "about": "3D from the side: a see-through blue wedge of cold air slides in from the left and throws towering cloud up in front of it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      4.4,
+      19
+     ],
+     "at": [
+      0,
+      2.65,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "mass": [
+     {
+      "pts": [
+       [
+        -5.2,
+        0
+       ],
+       [
+        -5.3,
+        0.45
+       ],
+       [
+        -5.65,
+        1.1
+       ],
+       [
+        -6.35,
+        1.9
+       ],
+       [
+        -7.6,
+        2.65
+       ],
+       [
+        -9.600000000000001,
+        3.25
+       ],
+       [
+        -13.2,
+        3.6
+       ],
+       [
+        -35.2,
+        3.8
+       ],
+       [
+        -35.2,
+        0
+       ]
+      ],
+      "top": 8,
+      "z": [
+       2.3,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.42,
+      "t": -2,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "dx": 3.6
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cell/027",
+      "x": -4.45,
+      "y": 1.35,
+      "z": 0.3,
+      "w": 8.6,
+      "flip": false,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "x": -0.85
+       }
+      ],
+      "shade": 0.3
+     },
+     {
+      "id": "cu6",
+      "x": -2.7,
+      "y": 1.4,
+      "z": -1.2,
+      "w": 4.4,
+      "flip": true,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "x": 0.9
+       }
+      ],
+      "shade": 0.25
+     },
+     {
+      "id": "cell/022",
+      "x": -5.8,
+      "y": 1.7,
+      "z": -3.2,
+      "w": 7.74,
+      "flip": true,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "x": -2.2
+       }
+      ],
+      "shade": 0.3
+     },
+     {
+      "id": "cu4",
+      "x": -7.800000000000001,
+      "y": 3.0,
+      "z": -2.2,
+      "w": 3.8,
+      "flip": false,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "x": -4.2
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": -4.5,
+      "w": 2.7,
+      "y0": 0,
+      "y1": 1.75,
+      "z": 1.0,
+      "t": 0,
+      "k": 0.9,
+      "slant": 0.16,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "x": -0.9
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "front",
+      "t": 0,
+      "kind": "cold",
+      "path": [
+       [
+        -5.22,
+        0.03,
+        2.25
+       ],
+       [
+        -5.1000000000000005,
+        0.03,
+        -1.4
+       ],
+       [
+        -5.3,
+        0.03,
+        -5.5
+       ]
+      ],
+      "n": 5,
+      "size": 0.42,
+      "to": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "dx": 3.6
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        5.5,
+        0.5,
+        1.6
+       ],
+       [
+        2.2,
+        0.6,
+        1.6
+       ],
+       [
+        0.4,
+        1.4,
+        1.6
+       ],
+       [
+        0.2,
+        3.4,
+        1.6
+       ],
+       [
+        0.6,
+        5.0,
+        1.6
+       ]
+      ],
+      "n": 9,
+      "sp": 2.8,
+      "w": 11,
+      "len": 1.4,
+      "wob": 0.2,
+      "color": "warm"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c2>And a front can,+0.04",
+       "@end"
+      ],
+      "text": "Cold air",
+      "p": [
+       -5.2,
+       1.2,
+       2.3
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c2>And a front can, where cold air pushes in+0.04",
+       "@end"
+      ],
+      "text": "Warm air",
+      "p": [
+       4.6,
+       1.5,
+       1.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "And a front can, where cold air pushes in under warm air like a snowplow.",
+     "cite": [
+      "awh-12-7",
+      "awh-11-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What a storm carries",
+   "about": "3D from the side: a full thunderstorm; lightning, a gust front, a rain shaft, then air rushing up and down inside it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "storm": {
+     "x": 0.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       1.75
+      ],
+      [
+       "@end",
+       2.0
+      ]
+     ],
+     "sh": true
+    },
+    "rain": [
+     {
+      "x": -0.7,
+      "w": 3.4,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": 0,
+      "k": 1,
+      "slant": 0.1
+     }
+    ],
+    "bolts": [
+     {
+      "t": "@d1>Look at what one storm carries.+0.14",
+      "from": [
+       1.2,
+       1.4,
+       0.9
+      ],
+      "to": [
+       2.2,
+       0,
+       0.9
+      ],
+      "seed": 4
+     },
+     {
+      "t": "@d1>Look at what one storm carries. Lightning,+0.14",
+      "from": [
+       0.2,
+       1.4,
+       0.9
+      ],
+      "to": [
+       -0.4,
+       0,
+       0.9
+      ],
+      "seed": 9
+     },
+     {
+      "t": "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside, the air can rise much faster than a small airplane can climb, and right beside it, air is falling.+0.24",
+      "from": [
+       1.0,
+       1.4,
+       0.9
+      ],
+      "to": [
+       1.5,
+       0,
+       0.9
+      ],
+      "seed": 14
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Look at what one storm carries.+0.04",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "text": "Lightning",
+      "p": [
+       1.6,
+       0.7,
+       0.9
+      ],
+      "dx": 330,
+      "dy": -150
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually+0.04",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "text": "Strong gusts",
+      "p": [
+       -3.6,
+       0.25,
+       0.9
+      ],
+      "dx": -190,
+      "dy": -150
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and+0.04",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "text": "Heavy rain",
+      "p": [
+       -1.6,
+       1.0,
+       0.9
+      ],
+      "dx": -330,
+      "dy": -210
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes+0.04",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "text": "Sometimes hail",
+      "p": [
+       0.8,
+       2.4,
+       0.9
+      ],
+      "dx": 420,
+      "dy": -130
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside,+0.04",
+       "@end"
+      ],
+      "text": "Up",
+      "p": [
+       1.1,
+       6.2,
+       0.9
+      ],
+      "dx": 290,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside, the air can rise much faster than a small airplane can climb, and right beside it,+0.04",
+       "@end"
+      ],
+      "text": "Down",
+      "p": [
+       -1.1,
+       4.0,
+       0.9
+      ],
+      "dx": -330,
+      "dy": 0,
+      "kind": "big"
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually-0.56",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "path": [
+       [
+        -0.9199999999999999,
+        1.2,
+        1.3
+       ],
+       [
+        -0.96,
+        0.66,
+        1.3
+       ],
+       [
+        -1.1199999999999999,
+        0.55,
+        1.3
+       ],
+       [
+        -2.0,
+        0.2,
+        1.3
+       ],
+       [
+        -6.7,
+        0.24,
+        1.3
+       ]
+      ],
+      "n": 9,
+      "sp": 3.4,
+      "w": 10,
+      "len": 1.3,
+      "wob": 0.13,
+      "color": "#1D6FD0"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually-0.56",
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail.+0.04"
+      ],
+      "path": [
+       [
+        -0.48,
+        1.2,
+        1.3
+       ],
+       [
+        -0.43999999999999995,
+        0.66,
+        1.3
+       ],
+       [
+        -0.27999999999999997,
+        0.55,
+        1.3
+       ],
+       [
+        0.6000000000000001,
+        0.2,
+        1.3
+       ],
+       [
+        5.3,
+        0.24,
+        1.3
+       ]
+      ],
+      "n": 9,
+      "sp": 3.4,
+      "w": 10,
+      "len": 1.3,
+      "wob": 0.13,
+      "color": "#1D6FD0"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        1.35,
+        0.3,
+        0.9
+       ],
+       [
+        0.95,
+        2.5,
+        0.9
+       ],
+       [
+        0.65,
+        6.6,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 5.0,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        1.9500000000000002,
+        0.3,
+        0.9
+       ],
+       [
+        1.5499999999999998,
+        2.5,
+        0.9
+       ],
+       [
+        1.25,
+        6.6,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 5.0,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside, the air can rise much faster than a small airplane can climb, and right beside it,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -0.7,
+        5.4,
+        0.9
+       ],
+       [
+        -0.8,
+        2.5,
+        0.9
+       ],
+       [
+        -0.9000000000000001,
+        0.3,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 5.0,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "#1D6FD0"
+     },
+     {
+      "t": [
+       "@d1>Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside, the air can rise much faster than a small airplane can climb, and right beside it,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -1.3,
+        5.4,
+        0.9
+       ],
+       [
+        -1.4,
+        2.5,
+        0.9
+       ],
+       [
+        -1.5,
+        0.3,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 5.0,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "#1D6FD0"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Look at what one storm carries. Lightning, always. Usually strong gusts and heavy rain. Sometimes hail. Inside, the air can rise much faster than a small airplane can climb, and right beside it, air is falling. It is usually too tall to fly over, and too dangerous to fly under. So you stay far away from it, and you turn around early.",
+     "cite": [
+      "awh-22-1",
+      "awh-22-2",
+      "awh-22-3",
+      "awh-22-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You can see it coming",
+   "about": "3D from the airport: a storm stands in the distance; the wind sock in front swings from one side to the other",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      2.4,
+      1.0,
+      9.5
+     ],
+     "at": [
+      -2.2,
+      3.3,
+      -10
+     ],
+     "fov": 34
+    },
+    "mood": "day",
+    "haze": 0.008,
+    "storm": {
+     "x": -8.4,
+     "y": 1.7,
+     "z": -24,
+     "w": 17,
+     "u": [
+      [
+       0,
+       0.9
+      ],
+      [
+       "@end",
+       1.7
+      ]
+     ]
+    },
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": 5,
+      "y": 3.0,
+      "z": -20,
+      "w": 7
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       1.3,
+       0,
+       1.8
+      ],
+      "k": 0.95,
+      "from": 190,
+      "kt": 14,
+      "to": [
+       {
+        "t": [
+         "@e1>Here is the good news. You can see it coming. The clouds show you the rising air. The reports show you the front:-0.16",
+         "@e1>Here is the good news. You can see it coming. The clouds show you the rising air. The reports show you the front:+1.44"
+        ],
+        "from": 290,
+        "kt": 26
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Here is the good news. You can see it coming.+0.04",
+       "@e1>Here is the good news. You can see it coming. The clouds show you the rising air.+0.04"
+      ],
+      "text": "Rising air",
+      "p": [
+       -5.8,
+       6.5,
+       -24
+      ],
+      "dx": 330,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>Here is the good news. You can see it coming. The clouds show you the rising air.+0.04",
+       "@end"
+      ],
+      "text": "The wind swings",
+      "p": [
+       1.3,
+       1.15,
+       1.8
+      ],
+      "dx": 170,
+      "dy": -190,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Here is the good news. You can see it coming. The clouds show you the rising air. The reports show you the front: the wind swings round.",
+     "cite": [
+      "awh-11-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Radar",
+   "about": "The training area from above with one storm on radar",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -3.4,
+      88
+     ],
+     "wash": 0.1,
+     "radar": [
+      {
+       "t": 0.2,
+       "cells": [
+        [
+         -15,
+         36,
+         5.2,
+         55
+        ],
+        [
+         -11,
+         37.5,
+         3.4,
+         44
+        ],
+        [
+         -19,
+         34,
+         3.2,
+         33
+        ],
+        [
+         -15,
+         36,
+         9,
+         24
+        ]
+       ]
+      }
+     ],
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@e2>And radar shows you+0.04",
+       "@end"
+      ],
+      "p": [
+       -15,
+       36
+      ],
+      "r": 170
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2>And radar shows you+0.04",
+       "@end"
+      ],
+      "text": "Rain",
+      "p": [
+       -15,
+       36
+      ],
+      "dx": 330,
+      "dy": 0,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "And radar shows you where the rain is.",
+     "cite": [
+      "awh-15-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "In this module",
+   "about": "A board of the four videos that follow",
+   "demo": "wboard",
+   "cfg": {
+    "title": "In this module",
+    "items": [
+     {
+      "t": "@f1>In this module:+0.04",
+      "head": "The key words",
+      "big": "1"
+     },
+     {
+      "t": "@f1>In this module: the key words,+0.04",
+      "head": "How rising air builds a storm",
+      "big": "2"
+     },
+     {
+      "t": "@f1>In this module: the key words, how rising air builds a storm,+0.04",
+      "head": "Two fronts and a storm",
+      "big": "3"
+     },
+     {
+      "t": "@f1>In this module: the key words, how rising air builds a storm, two fronts and a storm in real reports, and+0.04",
+      "head": "The mistakes",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "In this module: the key words, how rising air builds a storm, two fronts and a storm in real reports, and the mistakes.",
+     "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

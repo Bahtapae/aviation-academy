@@ -49,7 +49,7 @@ def ice(cfg, marks=None, words=None, **kw): return {'ice': cfg, 'scaled': False,
 
 
 def v1():
-    v = WX(F + '/v1', 'wx-4-v1', 4, 1, 'Why it matters', 'The weather in between', music=0, poster=26.0); S, E = v.S, v.E
+    v = WX(F + '/v1', 'wx-4-v1', 4, 1, 'Why it matters', 'The weather in between', music=0, poster=27); S, E = v.S, v.E
     a1 = v.line('a1', 'The airport report looks great. 10 miles, and a few high clouds. And it is true, at the airport. But your flight does not stay at the airport. Three things can change on the way.', 'awh-18-12')
     v.sh('SCENE', 'Good at the airport', '3D: the airport in the sun with its report; then the camera slides away to a ridge standing beside it, its top in cloud',
          scene(land={**RIDGE, 'airport': {'x': 7.6, 'z0': 1.6, 'z1': -1.8}}, cam={'pos': [7.8, 1.5, 11], 'at': [7.8, .75, 0], 'fov': 27}, cams=[{'t': [S('a1', 'But your flight', -.4), S('a1', 'does not', 1.0)], 'pos': [2.0, 3.4, 20], 'at': [2.0, 2.4, 0]}], mood='day', socks=[sock((8.9, 0, 2.0), .5, frm=260, kt=13)], planes=[plane((0, (7.62, .075, 1.2), {'yaw': 90}), (400, (7.62, .075, 1.2), {'yaw': 90}), k=1.15, prop=False)],

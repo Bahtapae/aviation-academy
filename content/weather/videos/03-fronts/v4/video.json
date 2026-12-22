@@ -3,228 +3,830 @@
  "module": 3,
  "n": 4,
  "type": "Watch it done",
- "title": "A front and a storm in the reports",
+ "title": "Two fronts and a storm",
  "music": 3,
- "poster": 30.0,
- "verify": [],
+ "poster": 22.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Before the front",
-   "about": "3D side view of the cold front, the three reports and the surface map; the first report is read",
-   "demo": "wx",
+   "chapter": "A cold front passes",
+   "about": "3D from the side: a wedge of cold air with towering cloud and rain sweeps over the airport from left to right; the wind sock swings round; three reports below, one after another",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "reveal": [
-     [
-      0,
-      "S5.m1753#type"
-     ],
-     [
-      0,
-      "S5.s1928#type"
-     ],
-     [
-      0,
-      "S5.m2153#type"
-     ],
-     [
-      0,
-      "S5.m1753#station"
-     ],
-     [
-      0,
-      "S5.s1928#station"
-     ],
-     [
-      0,
-      "S5.m2153#station"
-     ],
-     [
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18-1.6",
-      "S5.m1753#wind"
-     ],
-     [
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles-0.6",
-      "S5.m1753#vis"
-     ],
-     [
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
-      "S5.m1753#td"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
      ]
-    ],
-    "num": [
-     [
-      "@e2>On the surface analysis the front is 32 miles west-0.6",
-      "@end",
-      "32"
-     ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0,
+      4.0,
+      20.5
+     ],
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": 0,
-      "zoom": 0.85,
-      "fy": 0.45
+      "t": [
+       "@a2-0.6",
+       "@a2>Then it hits.+0.04"
+      ],
+      "to": "grey"
      },
      {
-      "t": "@end",
-      "zoom": 0.8,
-      "fy": 0.45
+      "t": [
+       "@a3",
+       "@a3>About two and a half hours later:+1.04"
+      ],
+      "to": "day"
      }
     ],
-    "ring": [
-     [
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18-1.6",
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
-      "S5.m1753#wind"
-     ],
-     [
-      "@e1>Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13-1.4",
-      "@end",
-      "S5.m1753#td"
-     ]
+    "mass": [
+     {
+      "pts": [
+       [
+        -9.0,
+        0
+       ],
+       [
+        -9.1,
+        0.45
+       ],
+       [
+        -9.45,
+        1.1
+       ],
+       [
+        -10.15,
+        1.9
+       ],
+       [
+        -11.4,
+        2.65
+       ],
+       [
+        -13.4,
+        3.25
+       ],
+       [
+        -17.0,
+        3.6
+       ],
+       [
+        -39.0,
+        3.8
+       ],
+       [
+        -39.0,
+        0
+       ]
+      ],
+      "top": 8,
+      "z": [
+       2.3,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.42,
+      "t": -2,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "dx": 3.6
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "dx": 8.1
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "dx": 9.4
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "dx": 22.0
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "o": 0.4
+       }
+      ]
+     }
     ],
-    "dh": 230
+    "clouds": [
+     {
+      "id": "cell/027",
+      "x": -8.25,
+      "y": 1.35,
+      "z": 0.3,
+      "w": 8.6,
+      "flip": false,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "x": -4.65
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "x": -0.15
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "x": 1.15
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "x": 13.75
+       }
+      ],
+      "shade": 0.3
+     },
+     {
+      "id": "cu6",
+      "x": -6.5,
+      "y": 1.4,
+      "z": -1.2,
+      "w": 4.4,
+      "flip": true,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "x": -2.9
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "x": 1.6
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "x": 2.9
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "x": 15.5
+       }
+      ],
+      "shade": 0.25
+     },
+     {
+      "id": "cell/022",
+      "x": -9.6,
+      "y": 1.7,
+      "z": -3.2,
+      "w": 7.74,
+      "flip": true,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "x": -6.0
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "x": -1.5
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "x": -0.2
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "x": 12.4
+       }
+      ],
+      "shade": 0.3
+     },
+     {
+      "id": "cu4",
+      "x": -11.6,
+      "y": 3.0,
+      "z": -2.2,
+      "w": 3.8,
+      "flip": false,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "x": -8.0
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "x": -3.5
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "x": -2.2
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "x": 10.4
+       }
+      ]
+     },
+     {
+      "id": "cu2",
+      "x": 4.8,
+      "y": 5.0,
+      "z": -2,
+      "w": 3.4,
+      "t": [
+       0,
+       "@a2"
+      ]
+     },
+     {
+      "id": "cu5",
+      "x": -3.9,
+      "y": 5.6,
+      "z": -0.6,
+      "w": 1.7,
+      "sh": true,
+      "t": "@a3>About two and a half hours later: wind from {310|three one zero}, {10|ten} miles,-0.56"
+     },
+     {
+      "id": "cu3",
+      "x": 4.6,
+      "y": 5.6,
+      "z": -1.2,
+      "w": 2.1,
+      "sh": true,
+      "t": "@a3>About two and a half hours later: wind from {310|three one zero}, {10|ten} miles,-0.56"
+     }
+    ],
+    "rain": [
+     {
+      "x": -8.3,
+      "w": 2.7,
+      "y0": 0,
+      "y1": 1.75,
+      "z": 1.0,
+      "t": 0,
+      "k": 0.9,
+      "slant": 0.16,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "x": -4.7
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "x": -0.2
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "x": 1.1
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "x": 13.7
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "front",
+      "t": 0,
+      "kind": "cold",
+      "path": [
+       [
+        -9.02,
+        0.03,
+        2.25
+       ],
+       [
+        -8.9,
+        0.03,
+        -1.4
+       ],
+       [
+        -9.1,
+        0.03,
+        -5.5
+       ]
+      ],
+      "n": 5,
+      "size": 0.42,
+      "to": [
+       {
+        "t": [
+         0,
+         "@a2"
+        ],
+        "dx": 3.6
+       },
+       {
+        "t": [
+         "@a2",
+         "@a2>Then it hits.+0.04"
+        ],
+        "dx": 8.1
+       },
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2$"
+        ],
+        "dx": 9.4
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+1.04"
+        ],
+        "dx": 22.0
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.6,
+       0,
+       1.6
+      ],
+      "k": 0.9,
+      "from": 190,
+      "kt": 13,
+      "to": [
+       {
+        "t": [
+         "@a2>Then it hits.+0.04",
+         "@a2>Then it hits. The wind swings to {290|two nine zero},+0.04"
+        ],
+        "from": 290,
+        "kt": 34
+       },
+       {
+        "t": [
+         "@a3",
+         "@a3>About two and a half hours later:+0.54"
+        ],
+        "from": 310,
+        "kt": 14
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a2"
+      ],
+      "text": "Before",
+      "xy": [
+       180,
+       90
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2",
+       "@a3"
+      ],
+      "text": "The front hits",
+      "xy": [
+       250,
+       90
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a3",
+       "@end"
+      ],
+      "text": "After",
+      "xy": [
+       160,
+       90
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": [
+       "@a1>A cold front is coming.-0.16",
+       "@a2-0.1"
+      ],
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "291753Z"
+       ],
+       [
+        "wind",
+        "19012G18KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "SCT050"
+       ],
+       [
+        "sky2",
+        "BKN120"
+       ],
+       [
+        "temp",
+        "24/13"
+       ],
+       [
+        "alt",
+        "A2979"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@a1>A cold front is coming. First report:+0.04",
+        "k": [
+         "wind"
+        ]
+       },
+       {
+        "t": "@a1>A cold front is coming. First report: wind from+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "190"
+       },
+       {
+        "t": "@a1>A cold front is coming. First report: wind from {190|one nine zero} at+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "190 at 12"
+       },
+       {
+        "t": "@a1>A cold front is coming. First report: wind from {190|one nine zero} at {12|twelve}, gusting+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "190 at 12, gusting 18",
+        "body": "a south wind"
+       },
+       {
+        "t": "@a1>A cold front is coming. First report: wind from {190|one nine zero} at {12|twelve}, gusting {18|eighteen}.+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "10 miles"
+       },
+       {
+        "t": "@a1>A cold front is coming. First report: wind from {190|one nine zero} at {12|twelve}, gusting {18|eighteen}. {10|ten} miles.+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "24 degrees",
+        "body": "warm"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": [
+       "@a2+0.1",
+       "@a3-0.1"
+      ],
+      "box": [
+       30,
+       813,
+       1860
+      ],
+      "fs": 44,
+      "rep": [
+       [
+        "type",
+        "SPECI"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "291928Z"
+       ],
+       [
+        "wind",
+        "29022G35KT"
+       ],
+       [
+        "vis",
+        "2SM"
+       ],
+       [
+        "wx",
+        "+SHRA"
+       ],
+       [
+        "sky1",
+        "BKN025"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "15/12"
+       ],
+       [
+        "alt",
+        "A2986"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@a2>Then it hits.+0.04",
+        "k": [
+         "wind"
+        ]
+       },
+       {
+        "t": "@a2>Then it hits. The wind swings to+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "290"
+       },
+       {
+        "t": "@a2>Then it hits. The wind swings to {290|two nine zero}, gusting+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "290, gusting 35",
+        "body": "the wind swings"
+       },
+       {
+        "t": "@a2>Then it hits. The wind swings to {290|two nine zero}, gusting {35|thirty-five}.+0.04",
+        "k": [
+         "vis",
+         "wx"
+        ],
+        "head": "2 miles, heavy rain showers"
+       },
+       {
+        "t": "@a2>Then it hits. The wind swings to {290|two nine zero}, gusting {35|thirty-five}. {2|two} miles in heavy rain showers. And it is+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "15 degrees",
+        "body": "colder"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": "@a3+0.1",
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "292153Z"
+       ],
+       [
+        "wind",
+        "31014KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "FEW060"
+       ],
+       [
+        "temp",
+        "13/04"
+       ],
+       [
+        "alt",
+        "A2998"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@a3>About two and a half hours later:+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind"
+       },
+       {
+        "t": "@a3>About two and a half hours later: wind from+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind from 310"
+       },
+       {
+        "t": "@a3>About two and a half hours later: wind from {310|three one zero},+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "10 miles"
+       },
+       {
+        "t": "@a3>About two and a half hours later: wind from {310|three one zero}, {10|ten} miles,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "A few clouds"
+       },
+       {
+        "t": "@a3>About two and a half hours later: wind from {310|three one zero}, {10|ten} miles, a few clouds.+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "Cool and dry"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "e1",
-     "text": "Watch a cold front pass the field in three reports. The first, at 17 53 Zulu: wind from {190|one nine zero} at 12 knots, gusting 18. 10 miles. Temperature 24, dewpoint 13. Warm, moist air, ahead of the front.",
+     "id": "a1",
+     "text": "A cold front is coming. First report: wind from {190|one nine zero} at {12|twelve}, gusting {18|eighteen}. {10|ten} miles. {24|twenty-four} degrees. Warm, with a south wind.",
      "cite": [
       "awh-11-6"
      ]
     },
     {
-     "id": "e2",
-     "text": "On the surface analysis the front is 32 miles west, moving east at 22 knots: about an hour and a half away.",
-     "cite": []
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The front passes",
-   "about": "3D side view and map: the clock moves until the front is at the field; the special report is read",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "acts": [
-     {
-      "t": 0.3,
-      "slide": "t",
-      "to": 90,
-      "dur": 5.0
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S5.m1753#type"
-     ],
-     [
-      0,
-      "S5.s1928#type"
-     ],
-     [
-      0,
-      "S5.m2153#type"
-     ],
-     [
-      0,
-      "S5.m1753#station"
-     ],
-     [
-      0,
-      "S5.s1928#station"
-     ],
-     [
-      0,
-      "S5.m2153#station"
-     ],
-     [
-      0,
-      "S5.m1753#wind"
-     ],
-     [
-      0,
-      "S5.m1753#vis"
-     ],
-     [
-      0,
-      "S5.m1753#td"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35-1.6",
-      "S5.s1928#wind"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles-0.5",
-      "S5.s1928#vis"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers-0.6",
-      "S5.s1928#wx0"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet-0.9",
-      "S5.s1928#sky0"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15-0.5",
-      "S5.s1928#td"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR-0.3",
-      "S5.s1928#rmk"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.8,
-      "fy": 0.45
-     },
-     {
-      "t": "@end",
-      "zoom": 0.75,
-      "fy": 0.45
-     }
-    ],
-    "ring": [
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35-1.6",
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles-0.5",
-      "S5.s1928#wind"
-     ],
-     [
-      "@e3>At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR-0.3",
-      "@end",
-      "S5.s1928#rmk"
-     ]
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "e3",
-     "text": "At 19 28, a special report. Wind from {290|two nine zero} at 22, gusting 35. 2 miles in heavy rain showers. Broken at 2,500 feet. The temperature has dropped to 15. And in the remarks, PRESRR: pressure rising rapidly. The front is going through.",
+     "id": "a2",
+     "text": "Then it hits. The wind swings to {290|two nine zero}, gusting {35|thirty-five}. {2|two} miles in heavy rain showers. And it is down to {15|fifteen} degrees.",
      "cite": [
-      "awh-11-6",
-      "awh-24-24"
+      "awh-11-6"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "About two and a half hours later: wind from {310|three one zero}, {10|ten} miles, a few clouds. Cool and dry. Fast in, fast out.",
+     "cite": [
+      "awh-11-6"
      ]
     }
    ],
@@ -232,134 +834,589 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Behind the front",
-   "about": "3D side view and map: the front has passed east of the field; the last report is read",
-   "demo": "wx",
+   "chapter": "A warm front arrives",
+   "about": "3D from the side: the camera starts far back with a broken layer high above the airport, then moves in as the layer comes down in two steps and rain begins; three reports below",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ],
+     "x": [
+      -30,
+      30
+     ],
+     "trees": 900
+    },
+    "cam": {
+     "pos": [
+      0,
+      7.2,
+      52
+     ],
+     "at": [
+      0,
+      6.6,
+      0
+     ],
+     "fov": 27
+    },
+    "cams": [
      {
-      "t": 0.3,
-      "slide": "t",
-      "to": 240,
-      "dur": 6.0
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S5.m1753#type"
-     ],
-     [
-      0,
-      "S5.s1928#type"
-     ],
-     [
-      0,
-      "S5.m2153#type"
-     ],
-     [
-      0,
-      "S5.m1753#station"
-     ],
-     [
-      0,
-      "S5.s1928#station"
-     ],
-     [
-      0,
-      "S5.m2153#station"
-     ],
-     [
-      0,
-      "S5.m1753#wind"
-     ],
-     [
-      0,
-      "S5.m1753#vis"
-     ],
-     [
-      0,
-      "S5.m1753#td"
-     ],
-     [
-      0,
-      "S5.s1928#wind"
-     ],
-     [
-      0,
-      "S5.s1928#vis"
-     ],
-     [
-      0,
-      "S5.s1928#wx0"
-     ],
-     [
-      0,
-      "S5.s1928#sky0"
-     ],
-     [
-      0,
-      "S5.s1928#td"
-     ],
-     [
-      0,
-      "S5.s1928#rmk"
-     ],
-     [
-      "@e4>At 21 53: wind from {310|three one zero} at 14-0.4",
-      "S5.m2153#wind"
-     ],
-     [
-      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles-0.6",
-      "S5.m2153#vis"
-     ],
-     [
-      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet-1.0",
-      "S5.m2153#sky0"
-     ],
-     [
-      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4-0.4",
-      "S5.m2153#td"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.75,
-      "fy": 0.45
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.34"
+      ],
+      "pos": [
+       0,
+       1.7,
+       18
+      ],
+      "at": [
+       0,
+       1.3,
+       0
+      ]
      },
      {
-      "t": "@end",
-      "zoom": 0.85,
-      "fy": 0.45
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+      ],
+      "pos": [
+       0,
+       0.85,
+       13
+      ],
+      "at": [
+       0,
+       0.45,
+       0
+      ]
      }
     ],
-    "ring": [
-     [
-      "@e4>At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4-0.4",
-      "@end",
-      "S5.m2153#td"
-     ]
+    "mood": "day",
+    "moods": [
+     {
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.34"
+      ],
+      "to": "dull"
+     }
     ],
-    "dh": 230
+    "hazes": [
+     {
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+      ],
+      "to": 0.11
+     }
+    ],
+    "haze": 0.01,
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -7,
+      "y": 15,
+      "w": 17,
+      "z": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.34"
+        ],
+        "y": 3.5,
+        "w": 12,
+        "x": -4
+       },
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+        ],
+        "y": 0.9,
+        "w": 12
+       }
+      ]
+     },
+     {
+      "id": "deck3",
+      "x": 10,
+      "y": 15,
+      "w": 12,
+      "z": -0.4,
+      "to": [
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.34"
+        ],
+        "y": 3.5,
+        "w": 9,
+        "x": 5.4
+       },
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+        ],
+        "y": 0.9,
+        "w": 9
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 3.5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+        ],
+        "y": 0.9,
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 3.5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "front": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+        ],
+        "y": 0.9,
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 16,
+      "y0": 0,
+      "y1": 3.5,
+      "z": 0.8,
+      "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet,-0.36",
+      "k": 0.35,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16",
+         "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.34"
+        ],
+        "y1": 0.95
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up,+0.04",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16"
+      ],
+      "a": [
+       -9.4,
+       0,
+       1
+      ],
+      "b": [
+       -9.4,
+       14.9,
+       1
+      ]
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.04",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16"
+      ],
+      "a": [
+       -4.2,
+       0,
+       1
+      ],
+      "b": [
+       -4.2,
+       3.45,
+       1
+      ]
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.04",
+       "@end"
+      ],
+      "a": [
+       -3.2,
+       0.02,
+       1.2
+      ],
+      "b": [
+       -3.2,
+       0.88,
+       1.2
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up,+0.04",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.16"
+      ],
+      "text": "Broken",
+      "p": [
+       -9.4,
+       8,
+       1
+      ],
+      "num": "15,000 ft",
+      "dx": 220,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.04",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.16"
+      ],
+      "text": "Broken",
+      "p": [
+       -4.2,
+       1.9,
+       1
+      ],
+      "num": "3,500 ft",
+      "dx": 210,
+      "dy": 0,
+      "line": false,
+      "nt": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.04"
+     },
+     {
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.04",
+       "@end"
+      ],
+      "text": "Overcast",
+      "p": [
+       -3.2,
+       0.5,
+       1.2
+      ],
+      "num": "900 ft",
+      "dx": 210,
+      "dy": 0,
+      "line": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": [
+       0.2,
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.-0.06"
+      ],
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "251753Z"
+       ],
+       [
+        "wind",
+        "13008KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "BKN150"
+       ],
+       [
+        "sky2",
+        "OVC220"
+       ],
+       [
+        "temp",
+        "07/M01"
+       ],
+       [
+        "alt",
+        "A3008"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@b1>A warm front is slow. First,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 15,000 feet"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": [
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry.+0.14",
+       "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.-0.06"
+      ],
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "252353Z"
+       ],
+       [
+        "wind",
+        "12010KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN035"
+       ],
+       [
+        "sky2",
+        "OVC060"
+       ],
+       [
+        "temp",
+        "06/03"
+       ],
+       [
+        "alt",
+        "A2996"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 3,500 feet"
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet,+0.04",
+        "k": [
+         "wx"
+        ],
+        "head": "Light rain"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain.+0.14",
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "260553Z"
+       ],
+       [
+        "auto",
+        "AUTO"
+       ],
+       [
+        "wind",
+        "11009KT"
+       ],
+       [
+        "vis",
+        "2SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "wx2",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC009"
+       ],
+       [
+        "temp",
+        "06/05"
+       ],
+       [
+        "alt",
+        "A2987"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours:+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast"
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast at 900 feet"
+       },
+       {
+        "t": "@b1>A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at {900|nine hundred} feet,+0.04",
+        "k": [
+         "vis",
+         "wx",
+         "wx2"
+        ],
+        "head": "2 miles, in rain and mist"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "e4",
-     "text": "At 21 53: wind from {310|three one zero} at 14. 10 miles, a few clouds at 6,000 feet, temperature 13 and dewpoint 4. Cooler, drier and clearing, with a north-west wind, just as expected behind a cold front.",
+     "id": "b1",
+     "text": "A warm front is slow. First, broken cloud high up, at {15,000|fifteen thousand} feet, and dry. Six hours later, {3,500|three thousand five hundred} feet, with light rain. Six more hours: overcast at {900|nine hundred} feet, {2|two} miles in rain and mist. No storm. Just a lid that kept coming down.",
      "cite": [
-      "awh-11-6"
+      "awh-11-5"
      ]
     }
    ],
@@ -367,7 +1424,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
@@ -375,52 +1432,270 @@
   {
    "kind": "TEACH",
    "chapter": "A storm in the report",
-   "about": "3D from the seat and from the side: the mature storm; the CB layer and the remarks",
-   "demo": "wx",
+   "about": "3D from the airport: a big thunderstorm stands in the distance to the left; the report below with its remarks lit up",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "storms",
-     1
-    ],
-    "reveal": [
-     [
-      0,
-      "S7.m2153#type"
-     ],
-     [
-      0,
-      "S7.m2153#station"
-     ],
-     [
-      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet-1.2",
-      "S7.m2153#sky0"
-     ],
-     [
-      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.6",
-      "S7.m2153#rmk"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
      ]
-    ],
-    "ring": [
-     [
-      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet-1.2",
-      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.5",
-      "S7.m2153#sky0"
+    },
+    "cam": {
+     "pos": [
+      2.4,
+      1.3,
+      9.5
      ],
-     [
-      "@e5>A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning-0.6",
-      "@end",
-      "S7.m2153#rmk"
+     "at": [
+      -2.2,
+      2.7,
+      -10
+     ],
+     "fov": 36
+    },
+    "mood": "day",
+    "haze": 0.008,
+    "storm": {
+     "x": -8.6,
+     "y": 1.7,
+     "z": -24,
+     "w": 18,
+     "u": [
+      [
+       0,
+       1.7
+      ],
+      [
+       "@end",
+       1.95
+      ]
      ]
+    },
+    "rain": [
+     {
+      "x": -10.6,
+      "w": 4.6,
+      "y0": 0,
+      "y1": 2.1,
+      "z": -23.6,
+      "t": 0,
+      "k": 0.8,
+      "slant": 0.1
+     }
+    ],
+    "bolts": [
+     {
+      "t": "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where:+0.34",
+      "from": [
+       -8.0,
+       2.4,
+       -23
+      ],
+      "to": [
+       -6.6,
+       0.4,
+       -23
+      ],
+      "seed": 4
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.9,
+       0,
+       1.6
+      ],
+      "k": 0.5,
+      "from": 150,
+      "kt": 10
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet.+0.04",
+       "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where: distant lightning northwest, C B northwest, moving east.+0.04"
+      ],
+      "text": "Cumulonimbus",
+      "p": [
+       -7.8,
+       7.4,
+       -24
+      ],
+      "dx": 430,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where: distant lightning northwest, C B northwest, moving east.+0.04",
+       "@end"
+      ],
+      "text": "VCTS: storm nearby",
+      "xy": [
+       1440,
+       330
+      ],
+      "num": "5 to 10 miles",
+      "nt": "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where: distant lightning northwest, C B northwest, moving east. If you ever see V C T S, a thunderstorm is+0.04",
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       870,
+       1860
+      ],
+      "fs": 34,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "242153Z"
+       ],
+       [
+        "wind",
+        "15010KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "SCT050CB"
+       ],
+       [
+        "temp",
+        "30/14"
+       ],
+       [
+        "alt",
+        "A2994"
+       ],
+       [
+        "rmk",
+        "RMK AO2"
+       ],
+       [
+        "rmk2",
+        "LTG DSNT NW CB NW MOV E"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@c1>Now a storm. The report says+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered CB"
+       },
+       {
+        "t": "@c1>Now a storm. The report says scattered cumulonimbus at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered CB at 5,000 feet"
+       },
+       {
+        "t": "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud.+0.04",
+        "k": [
+         "rmk",
+         "rmk2"
+        ],
+        "head": "Remarks: where the storm is"
+       },
+       {
+        "t": "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where:+0.04",
+        "k": [
+         "rmk2"
+        ],
+        "head": "Lightning far off to the northwest"
+       },
+       {
+        "t": "@c1>Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where: distant lightning northwest,+0.04",
+        "k": [
+         "rmk2"
+        ],
+        "head": "CB northwest, moving east"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "e5",
-     "text": "A different afternoon. You are south-east of a mature storm. The report: scattered cumulonimbus at 5,000 feet, distant lightning to the north-west, and the storm north-west of the field, moving east.",
+     "id": "c1",
+     "text": "Now a storm. The report says scattered cumulonimbus at {5,000|five thousand} feet. C B means a thunderstorm cloud. The remarks tell you where: distant lightning northwest, C B northwest, moving east. If you ever see V C T S, a thunderstorm is {5|five} to {10|ten} miles from the airport.",
      "cite": [
       "awh-24-17",
-      "awh-24-19",
-      "awh-24-23"
+      "awh-24-23",
+      "awh-3-14"
      ]
     }
    ],
@@ -428,67 +1703,194 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "The storm on radar",
-   "about": "3D from the seat and side with the radar mosaic and its timeline",
-   "demo": "wx",
+   "chapter": "The same storm on radar",
+   "about": "The training area from above: the radar picture of the storm north-west of the airport; its ghost slides east as the voice adds up the time",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "storms",
-     2
-    ],
-    "acts": [
+    "map": {
+     "view": [
+      -62,
+      -3.4,
+      88
+     ],
+     "wash": 0.12,
+     "radar": [
+      {
+       "t": 0.2,
+       "cells": [
+        [
+         -15,
+         36,
+         5.2,
+         55
+        ],
+        [
+         -11,
+         37.5,
+         3.4,
+         44
+        ],
+        [
+         -19,
+         34,
+         3.2,
+         33
+        ],
+        [
+         -15,
+         36,
+         9,
+         24
+        ]
+       ]
+      }
+     ],
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
      {
-      "t": "@e6>Now the radar. Radar shows precipitation-0.3",
-      "tap": "map#radar"
+      "type": "ring",
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots,+0.04",
+       "@end"
+      ],
+      "p": [
+       -15,
+       36
+      ],
+      "r": 140,
+      "ry": 140,
+      "color": "hot",
+      "to": [
+       {
+        "t": [
+         "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots,+0.04",
+         "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already+0.34"
+        ],
+        "p": [
+         -9.4,
+         36
+        ]
+       },
+       {
+        "t": [
+         "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too.+0.04",
+         "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too. So it may be+0.34"
+        ],
+        "p": [
+         -0.2,
+         36
+        ]
+       }
+      ]
      },
      {
-      "t": "@e7>And the weather it shows-0.3",
-      "tab": 1
+      "type": "arrow",
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too.+0.04",
+       "@end"
+      ],
+      "a": [
+       -15,
+       21.5,
+       0
+      ],
+      "b": [
+       -0.2,
+       21.5,
+       0
+      ],
+      "w": 13
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S7.m2153#type"
-     ],
-     [
-      0,
-      "S7.m2153#station"
-     ]
-    ],
-    "num": [
-     [
-      "@e6>Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots-0.3",
-      "@end",
-      "2140"
-     ],
-     [
-      "@e6>Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots-0.3",
-      "@end",
-      "2152"
-     ]
+    "words": [
+     {
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past.+0.04",
+       "@end"
+      ],
+      "text": "Picture made",
+      "xy": [
+       330,
+       330
+      ],
+      "num": "2140Z",
+      "nt": "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says+0.04",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}.+0.04",
+       "@end"
+      ],
+      "text": "Time now",
+      "xy": [
+       330,
+       450
+      ],
+      "num": "2152Z",
+      "nt": "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at+0.04",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already+0.04",
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too.+0.04"
+      ],
+      "text": "Already here",
+      "p": [
+       -9.4,
+       36
+      ],
+      "num": "3 miles east",
+      "dx": 360,
+      "dy": 0,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@d1>Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too. So it may be+0.04",
+       "@end"
+      ],
+      "text": "Maybe here",
+      "p": [
+       -0.2,
+       36
+      ],
+      "num": "8 miles east",
+      "dx": 60,
+      "dy": 200,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 150,
+      "dy": -60
+     }
     ]
    },
    "lines": [
     {
-     "id": "e6",
-     "text": "Now the radar. Radar shows precipitation, not cloud. This picture was stamped at 21 40 Zulu, and you are reading it at 21 52, so it is already 12 minutes old. The storm is moving from {270|two seven zero} at 15 knots.",
+     "id": "d1",
+     "text": "Here is that storm on radar. Radar shows rain, not cloud: green is light, red is heavy. And it shows the past. The stamp says {21|twenty-one} {40|forty}. You are looking at {21|twenty-one} {52|fifty-two}. At {15|fifteen} knots, the storm is already {3|three} miles further east. The rain can be {20|twenty} minutes older than the stamp, too. So it may be {8|eight} miles from where it is drawn.",
      "cite": [
       "awh-15-1",
-      "awh-3-2"
-     ]
-    },
-    {
-     "id": "e7",
-     "text": "And the weather it shows may be 15 to 20 minutes older than that stamp. So the heavy core may now be up to 8 miles east of where it is drawn.",
-     "cite": [
       "awh-22-21"
      ]
     }
@@ -497,15 +1899,16 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

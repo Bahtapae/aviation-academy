@@ -99,7 +99,7 @@ def v1():
 
 
 def v2():
-    v = WX(F + '/v2', 'wx-3-v2', 3, 2, 'Key terms', 'Fronts, storms and rising air', music=1, poster=50.0); S, E = v.S, v.E
+    v = WX(F + '/v2', 'wx-3-v2', 3, 2, 'Key terms', 'Fronts, storms and rising air', music=1, poster=62); S, E = v.S, v.E
     a1 = v.line('a1', 'A parcel is a bubble of air that we follow as it goes up. It cools, and at some height it turns to cloud. That height is the cloud base. If it keeps going by itself, the air is unstable, and cloud heaps up into towers. If it sinks back down, the air is stable, and cloud lies in flat layers.', 'awh-13-2', 'awh-13-1')
     v.sh('TEACH', 'Unstable and stable', '3D from the side in two halves: on the left a bubble of air keeps climbing and a tower of cloud grows; on the right the bubble sinks back and the cloud stays a flat sheet',
          scene(land=BARE, cam={'pos': [0, 2.6, 19], 'at': [0, 3.05, 0], 'fov': 27}, mood='day', storm={'x': -3.4, 'y': 2.0, 'z': 0, 'w': 9.5, 'u': [[0, 0], [S('a1', 'the air is unstable', -.4), .03], [S('a1', 'If it sinks'), .98], ['@end', 1.05]], 'o': 0, 'to': [{'t': [S('a1', 'the air is unstable', -.6), S('a1', 'the air is unstable', .2)], 'o': 1}], 'sh': True},
@@ -134,7 +134,7 @@ def v2():
 
 
 def v3():
-    v = WX(F + '/v3', 'wx-3-v3', 3, 3, 'How it works', 'From warm air to a storm', music=2, poster=88.0); S, E = v.S, v.E
+    v = WX(F + '/v3', 'wx-3-v3', 3, 3, 'How it works', 'From warm air to a storm', music=2, poster=104); S, E = v.S, v.E
     a1 = v.line('a1', 'Follow one parcel. It leaves the ground at 20 degrees, with a dewpoint of 15. Every 1,000 feet it climbs, it cools about 3 degrees. The dewpoint drops only half a degree. So the gap closes, about 2 and a half degrees every 1,000 feet. At 2,000 feet it is gone. That is the cloud base.', 'awh-12-2', 'awh-12-3')
     U = [S('a1', 'Every 1,000'), S('a1', 'At 2,000')]
     v.sh('TEACH', 'One parcel', '3D from the side: a bubble of air climbs beside a height scale while two thermometers close on each other; at 2,000 feet they meet and cloud forms',
@@ -170,7 +170,7 @@ def v3():
 
 
 def v4():
-    v = WX(F + '/v4', 'wx-3-v4', 3, 4, 'Watch it done', 'Two fronts and a storm', music=3, poster=24.0); S, E = v.S, v.E
+    v = WX(F + '/v4', 'wx-3-v4', 3, 4, 'Watch it done', 'Two fronts and a storm', music=3, poster=22); S, E = v.S, v.E
     a1 = v.line('a1', 'A cold front is coming. First report: wind from {190|one nine zero} at 12, gusting 18. 10 miles. 24 degrees. Warm, with a south wind.', 'awh-11-6')
     a2 = v.line('a2', 'Then it hits. The wind swings to {290|two nine zero}, gusting 35. 2 miles in heavy rain showers. And it is down to 15 degrees.', 'awh-11-6')
     a3 = v.line('a3', 'About two and a half hours later: wind from {310|three one zero}, 10 miles, a few clouds. Cool and dry. Fast in, fast out.', 'awh-11-6')
@@ -211,7 +211,7 @@ PARKED = [plane((0, (.02, .075, 1.1), {'yaw': 90}), (400, (.02, .075, 1.1), {'ya
 
 
 def v5():
-    v = WX(F + '/v5', 'wx-3-v5', 3, 5, 'Mistakes and recap', 'Too close, too soon', music=4, poster=30.0); S, E = v.S, v.E
+    v = WX(F + '/v5', 'wx-3-v5', 3, 5, 'Mistakes and recap', 'Too close, too soon', music=4, poster=40.5); S, E = v.S, v.E
     m, c, r, k = coldfront(-6.9, [(0, '@end', -5.2)])
     a1 = v.line('a1', 'Mistake one: treating a front like a train. It is 32 miles away, moving at 22 knots. That is about an hour and a half. But fronts speed up, slow down, and send gusts ahead. Use the time as a guess, and check newer reports.', 'awh-11-6', 'awh-3-2')
     v.sh('TEACH', 'Mistake 1', '3D from the side: the cold front stands to the left of the airport with an arrow to the runway; gusts run ahead of it',

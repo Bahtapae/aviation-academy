@@ -3,66 +3,217 @@
  "module": 3,
  "n": 3,
  "type": "How it works",
- "title": "From rising air to a storm",
+ "title": "From warm air to a storm",
  "music": 2,
- "poster": 60.0,
- "verify": [],
+ "poster": 104.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Work out the base",
-   "about": "3D side view and sounding: the parcel climbs and stops at the cloud base",
-   "demo": "wx",
+   "chapter": "One parcel",
+   "about": "3D from the side: a bubble of air climbs beside a height scale while two thermometers close on each other; at 2,000 feet they meet and cloud forms",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "fronts",
-     0
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises-0.2",
-      "slide": "h",
-      "to": 2000,
-      "dur": 12.0
+      "id": "cu4",
+      "x": 0.4,
+      "y": 2.0,
+      "z": 0.2,
+      "w": 1.2,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet. At {2,000|two thousand} feet-0.26",
+         "@end"
+        ],
+        "o": 1,
+        "w": 4.4
+       }
+      ]
      }
     ],
-    "num": [
-     [
-      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees-0.6",
-      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises",
-      "20"
-     ],
-     [
-      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet-0.9",
-      "@end",
-      "2,000"
-     ]
-    ],
-    "chip": [
-     [
-      "@d1>Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about-0.3",
-      "@end",
-      "Spread ÷ 2.5 = base in thousands of feet"
-     ]
-    ],
-    "cam": [
+    "marks": [
      {
-      "t": 0,
-      "zoom": 0.45,
-      "fy": -0.08
+      "type": "ruler",
+      "t": 0.2,
+      "x": -3.1,
+      "y0": 0,
+      "y1": 4,
+      "z": 1
      },
      {
-      "t": "@end",
-      "zoom": 0.5,
-      "fy": -0.07
+      "type": "bubble",
+      "t": 0.3,
+      "p": [
+       0.4,
+       0.35,
+       1.2
+      ],
+      "r": 54,
+      "to": [
+       {
+        "t": [
+         "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}.+0.04",
+         "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04"
+        ],
+        "p": [
+         0.4,
+         1.95,
+         1.2
+        ],
+        "r": 66
+       },
+       {
+        "t": [
+         "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04",
+         "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet. At {2,000|two thousand} feet it is gone.+0.04"
+        ],
+        "p": [
+         0.4,
+         2.35,
+         1.2
+        ],
+        "k": 1,
+        "r": 74
+       }
+      ]
+     },
+     {
+      "type": "level",
+      "t": [
+       "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet. At {2,000|two thousand} feet+0.04",
+       "@end"
+      ],
+      "y": 2.0,
+      "x0": -3.1,
+      "x1": 4.0,
+      "z": 0.2
      }
     ],
-    "dh": 300
+    "words": [
+     {
+      "t": [
+       "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs,+0.04",
+       "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04"
+      ],
+      "text": "Cools",
+      "p": [
+       -3.1,
+       1,
+       1
+      ],
+      "num": "3° each 1,000 ft",
+      "nt": "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about+0.04",
+      "dx": -210,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04",
+       "@end"
+      ],
+      "text": "Cloud base",
+      "p": [
+       -3.1,
+       2,
+       1
+      ],
+      "num": "2,000 ft",
+      "dx": -210,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "thermo",
+      "t": "@a1>Follow one parcel.-0.16",
+      "box": [
+       1290,
+       150,
+       520
+      ],
+      "fs": 34,
+      "range": [
+       5,
+       25
+      ],
+      "h": 460,
+      "temp": [
+       [
+        "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}.+0.04",
+        20
+       ],
+       [
+        "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04",
+        14
+       ]
+      ],
+      "dew": [
+       [
+        "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}.+0.04",
+        15
+       ],
+       [
+        "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet.+0.04",
+        14
+       ]
+      ],
+      "nt": "@a1>Follow one parcel. It leaves the ground at+0.04",
+      "nd": "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of+0.04",
+      "nout": "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet+0.04",
+      "gap": "@a1>Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree.+0.04"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "d1",
-     "text": "Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet above the ground.",
+     "id": "a1",
+     "text": "Follow one parcel. It leaves the ground at {20|twenty} degrees, with a dewpoint of {15|fifteen}. Every {1,000|one thousand} feet it climbs, it cools about {3|three} degrees. The dewpoint drops only half a degree. So the gap closes, about {2|two} and a half degrees every {1,000|one thousand} feet. At {2,000|two thousand} feet it is gone. That is the cloud base.",
      "cite": [
       "awh-12-2",
       "awh-12-3"
@@ -73,136 +224,977 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Above the ground",
-   "about": "3D side view: the cumulus above its base on a day of rising air",
-   "demo": "wx",
+   "chapter": "Guess the cloud base",
+   "about": "3D from the side, wider: heaps of cloud with flat bases high over the field, an arrow measuring up to them; the sum on a card",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "fronts",
-     2
-    ],
-    "dock": false,
-    "cam": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.0,
+      24
+     ],
+     "at": [
+      0,
+      3.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": 0,
-      "zoom": 0.6,
-      "fy": -0.06
+      "id": "cu4",
+      "x": -5.8,
+      "y": 6,
+      "z": -0.6,
+      "w": 5.2,
+      "sh": true
      },
      {
-      "t": "@end",
-      "zoom": 0.55,
-      "fy": -0.06
+      "id": "cu1",
+      "x": 6.8,
+      "y": 6,
+      "z": -0.8,
+      "w": 5.0,
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": 0.8,
+      "y": 6,
+      "z": -3,
+      "w": 4.4,
+      "sh": true
+     }
+    ],
+    "planes": [
+     {
+      "k": 3.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9,
+         4.5,
+         1.2
+        ]
+       },
+       {
+        "t": 16,
+        "p": [
+         2,
+         4.7,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of {15|fifteen} degrees gives {6|six}.+0.04",
+       "@end"
+      ],
+      "a": [
+       -5.6,
+       0,
+       1
+      ],
+      "b": [
+       -5.6,
+       5.95,
+       1
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of {15|fifteen} degrees gives {6|six}.+0.04",
+       "@end"
+      ],
+      "text": "Above the ground",
+      "p": [
+       -5.6,
+       1.4,
+       1
+      ],
+      "num": "6,000 ft",
+      "nt": "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of {15|fifteen} degrees gives {6|six}. The base is about+0.04",
+      "dx": 270,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       960,
+       560,
+       860
+      ],
+      "t": "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front.-0.16",
+      "fs": 60,
+      "lines": [
+       [
+        [
+         "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front.+0.04",
+         "Spread"
+        ],
+        [
+         "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread,+0.04",
+         "÷ 2.5"
+        ]
+       ],
+       [
+        [
+         "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of+0.04",
+         "15"
+        ],
+        [
+         "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of+0.54",
+         "÷ 2.5"
+        ],
+        [
+         "@a2>So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of {15|fifteen} degrees+0.04",
+         "= 6",
+         "res"
+        ]
+       ]
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "d2",
-     "text": "It is an estimate of height above the ground, not above sea level. And it works for cloud made by air rising from the surface, like the cumulus on a warm afternoon.",
+     "id": "a2",
+     "text": "So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by {2|two} and a half. A spread of {15|fifteen} degrees gives {6|six}. The base is about {6,000|six thousand} feet above the ground.",
      "cite": [
+      "awh-12-2",
       "awh-12-3"
      ]
     }
    ],
    "sfx": [
     {
-     "name": "wind",
+     "name": "cruise",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -21,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Three stages",
-   "about": "3D side view of one cell through its three stages",
-   "demo": "wx",
+   "chapter": "Tower or layer",
+   "about": "3D from the side in two halves: left, a warm bubble keeps climbing inside a growing tower; right, a cold bubble sinks back under a flat layer",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "storms",
-     0
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      2.6,
+      19
+     ],
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "storm": {
+     "x": -3.4,
+     "y": 2.0,
+     "z": 0,
+     "w": 9.5,
+     "u": [
+      [
+       0,
+       0.1
+      ],
+      [
+       "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air,+0.04",
+       0.14
+      ],
+      [
+       "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower.+0.04",
+       1.0
+      ],
+      [
+       "@end",
+       1.08
+      ]
+     ],
+     "sh": true
+    },
+    "clouds": [
      {
-      "t": 0.2,
-      "ctl": "st",
-      "v": 0.5
-     },
-     {
-      "t": "@d5>Then the mature stage-0.3",
-      "ctl": "st",
-      "v": 1.5
-     },
-     {
-      "t": "@d6>Last, the dissipating stage-0.3",
-      "ctl": "st",
-      "v": 2.5
+      "id": "deck1",
+      "x": 4.5,
+      "y": 2.0,
+      "z": 0,
+      "w": 8.2,
+      "soft": 0.12,
+      "o": 0.8
      }
     ],
-    "chip": [
-     [
-      "@d4>Then a cell lives about 30 minutes, in three stages. First, towering cumulus-0.3",
-      "@d5>Then the mature stage-0.3",
-      "Towering cumulus"
-     ],
-     [
-      "@d5>Then the mature stage-0.3",
-      "@d6>Last-0.3",
-      "Mature"
-     ],
-     [
-      "@d6>Last, the dissipating stage-0.3",
-      "@end",
-      "Dissipating"
-     ]
-    ],
-    "cam": [
+    "marks": [
      {
+      "type": "html",
       "t": 0,
-      "zoom": 1.05,
-      "fy": 0.3
+      "svg": "<line x1=\"960\" x2=\"960\" y1=\"0\" y2=\"1080\" stroke=\"#fff\" stroke-width=\"12\"/>"
      },
      {
-      "t": "@end",
-      "zoom": 1.12,
-      "fy": 0.28
+      "type": "bubble",
+      "t": [
+       "@b1>What happens above the base depends on the air around the parcel.+0.04",
+       "@end"
+      ],
+      "p": [
+       -4.1,
+       2.1,
+       1
+      ],
+      "r": 54,
+      "to": [
+       {
+        "t": [
+         "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air,+0.04",
+         "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower.+0.04"
+        ],
+        "p": [
+         -4.1,
+         5.2,
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "type": "bubble",
+      "t": [
+       "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower.-0.26",
+       "@end"
+      ],
+      "p": [
+       4.3,
+       2.1,
+       1
+      ],
+      "r": 54,
+      "to": [
+       {
+        "t": [
+         "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If it is colder,+0.04",
+         "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If it is colder, it sinks back, and the cloud+0.04"
+        ],
+        "p": [
+         4.3,
+         0.8,
+         1
+        ]
+       }
+      ],
+      "color": "#2F7FE0"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>What happens above the base depends on the air around the parcel. If the parcel is+0.04",
+       "@end"
+      ],
+      "text": "Warmer: keeps rising",
+      "xy": [
+       480,
+       960
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b1>What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If+0.04",
+       "@end"
+      ],
+      "text": "Colder: sinks back",
+      "xy": [
+       1440,
+       960
+      ],
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "d3",
-     "text": "A thunderstorm needs three things: enough water vapor, unstable air, and something to lift it, like a front, rising ground or a sea breeze.",
+     "id": "b1",
+     "text": "What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If it is colder, it sinks back, and the cloud stays flat. An inversion, warm air on top, does exactly that.",
+     "cite": [
+      "awh-13-2",
+      "awh-13-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three ingredients",
+   "about": "3D from the side: a small cloud grows while three words appear",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "storm": {
+     "x": 0.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       0.1
+      ],
+      [
+       "@end",
+       0.42
+      ]
+     ],
+     "sh": true
+    },
+    "flow": [
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things. Moisture, unstable air,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -0.8,
+        0.2,
+        0.9
+       ],
+       [
+        -0.48,
+        1.6,
+        0.9
+       ],
+       [
+        -0.24,
+        3.4,
+        0.9
+       ]
+      ],
+      "n": 6,
+      "sp": 3.6,
+      "w": 12,
+      "len": 1.3,
+      "wob": 0.14,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things. Moisture, unstable air,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        0.8,
+        0.2,
+        0.9
+       ],
+       [
+        0.48,
+        1.6,
+        0.9
+       ],
+       [
+        0.24,
+        3.4,
+        0.9
+       ]
+      ],
+      "n": 6,
+      "sp": 3.6,
+      "w": 12,
+      "len": 1.3,
+      "wob": 0.14,
+      "color": "warm"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things.+0.04",
+       "@c1>A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill.+0.04"
+      ],
+      "text": "Moisture",
+      "xy": [
+       420,
+       330
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things. Moisture,+0.04",
+       "@c1>A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill.+0.04"
+      ],
+      "text": "Unstable air",
+      "xy": [
+       420,
+       450
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things. Moisture, unstable air,+0.04",
+       "@c1>A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill.+0.04"
+      ],
+      "text": "A push up",
+      "xy": [
+       420,
+       570
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill. One storm cell lives about+0.04",
+       "@end"
+      ],
+      "text": "One cell",
+      "xy": [
+       1450,
+       330
+      ],
+      "num": "30 minutes",
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill. One storm cell lives about {30|thirty} minutes, in three stages.",
      "cite": [
       "awh-22-2"
      ]
-    },
+    }
+   ],
+   "sfx": [
     {
-     "id": "d4",
-     "text": "Then a cell lives about 30 minutes, in three stages. First, towering cumulus: all updraft, which can rise faster than 3,000 feet a minute.",
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stage 1: towering cumulus",
+   "about": "3D from the side: a tower of cloud shoots up, with warm air streaming upward through it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "storm": {
+     "x": 0.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       0.42
+      ],
+      [
+       "@end",
+       1.0
+      ]
+     ],
+     "sh": true
+    },
+    "flow": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "path": [
+       [
+        -0.7,
+        0.2,
+        0.9
+       ],
+       [
+        -0.48999999999999994,
+        2.5,
+        0.9
+       ],
+       [
+        -0.27999999999999997,
+        5.8,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 4.6,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.16,
+      "color": "warm"
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "path": [
+       [
+        0.7,
+        0.2,
+        0.9
+       ],
+       [
+        0.48999999999999994,
+        2.5,
+        0.9
+       ],
+       [
+        0.27999999999999997,
+        5.8,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 4.6,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.16,
+      "color": "warm"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>First,+0.04",
+       "@end"
+      ],
+      "text": "1  Towering cumulus",
+      "xy": [
+       420,
+       150
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>First, towering cumulus.+0.04",
+       "@end"
+      ],
+      "text": "Only up",
+      "p": [
+       0.6,
+       3.4,
+       0.9
+      ],
+      "dx": 360,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@d1>First, towering cumulus. All the air is going up, sometimes faster than+0.04",
+       "@end"
+      ],
+      "text": "Over",
+      "xy": [
+       1440,
+       760
+      ],
+      "num": "3,000 ft a minute"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "First, towering cumulus. All the air is going up, sometimes faster than {3,000|three thousand} feet a minute.",
      "cite": [
       "awh-22-2"
      ]
-    },
+    }
+   ],
+   "sfx": [
     {
-     "id": "d5",
-     "text": "Then the mature stage, which begins when rain reaches the ground. The falling rain drags a downdraft down beside the updraft, and its cold air spreads out along the ground as a gust front. The hazards peak toward the end of this stage.",
-     "cite": [
-      "awh-22-3"
-     ]
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stage 2: mature",
+   "about": "3D from the side: the storm has its flat top; rain falls under it; warm air streams up on one side and cold air falls on the other and runs out along the ground",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
     },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
+     {
+      "t": [
+       0.2,
+       2.4
+      ],
+      "to": "dull"
+     }
+    ],
+    "storm": {
+     "x": 0.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       1.15
+      ],
+      [
+       "@end",
+       1.95
+      ]
+     ],
+     "sh": true
+    },
+    "rain": [
+     {
+      "x": -0.9,
+      "w": 3.0,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": "@d2>Then the mature stage.-0.56",
+      "k": 1,
+      "slant": 0.1
+     }
+    ],
+    "bolts": [
+     {
+      "t": "@d2>Then the mature stage. Rain reaches the ground, and drags cold air down with it. Up and down, side by side.+0.24",
+      "from": [
+       1.2,
+       1.4,
+       0.9
+      ],
+      "to": [
+       2.0,
+       0,
+       0.9
+      ],
+      "seed": 4
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "path": [
+       [
+        1.25,
+        0.2,
+        0.9
+       ],
+       [
+        0.95,
+        2.5,
+        0.9
+       ],
+       [
+        0.65,
+        6.6,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 4.8,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "warm"
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "path": [
+       [
+        1.85,
+        0.2,
+        0.9
+       ],
+       [
+        1.5499999999999998,
+        2.5,
+        0.9
+       ],
+       [
+        1.25,
+        6.6,
+        0.9
+       ]
+      ],
+      "n": 9,
+      "sp": 4.8,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.15,
+      "color": "warm"
+     },
+     {
+      "t": [
+       "@d2>Then the mature stage. Rain reaches the ground,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -0.8,
+        5.0,
+        0.9
+       ],
+       [
+        -0.9000000000000001,
+        2.4,
+        0.9
+       ],
+       [
+        -1.1,
+        0.4,
+        0.9
+       ],
+       [
+        -2.8,
+        0.22,
+        0.9
+       ],
+       [
+        -7,
+        0.24,
+        0.9
+       ]
+      ],
+      "n": 11,
+      "sp": 4.6,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.14,
+      "color": "#1D6FD0"
+     },
+     {
+      "t": [
+       "@d2>Then the mature stage. Rain reaches the ground,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -1.4,
+        5.0,
+        0.9
+       ],
+       [
+        -1.5,
+        2.4,
+        0.9
+       ],
+       [
+        -1.7000000000000002,
+        0.4,
+        0.9
+       ],
+       [
+        -3.4,
+        0.22,
+        0.9
+       ],
+       [
+        -7,
+        0.24,
+        0.9
+       ]
+      ],
+      "n": 11,
+      "sp": 4.6,
+      "w": 13,
+      "len": 1.8,
+      "wob": 0.14,
+      "color": "#1D6FD0"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2>Then+0.04",
+       "@end"
+      ],
+      "text": "2  Mature",
+      "xy": [
+       300,
+       150
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d2>Then the mature stage. Rain reaches the ground, and drags cold air down with it.+0.04",
+       "@end"
+      ],
+      "text": "Up",
+      "p": [
+       1.2,
+       4.6,
+       0.9
+      ],
+      "dx": 330,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@d2>Then the mature stage. Rain reaches the ground, and drags cold air down with it. Up and-0.16",
+       "@end"
+      ],
+      "text": "Down",
+      "p": [
+       -1.2,
+       3.4,
+       0.9
+      ],
+      "dx": -350,
+      "dy": 0,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
     {
-     "id": "d6",
-     "text": "Last, the dissipating stage. The downdraft takes over, the rain tapers off, and the cloud fades from below, leaving the anvil.",
+     "id": "d2",
+     "text": "Then the mature stage. Rain reaches the ground, and drags cold air down with it. Up and down, side by side. The danger is greatest late in this stage.",
      "cite": [
       "awh-22-3"
      ]
@@ -212,75 +1204,180 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Fronts do the lifting",
-   "about": "3D side views: cumulonimbus on the cold front, then the warm front's layers",
-   "demo": "wx",
+   "chapter": "Stage 3: dissipating",
+   "about": "3D from the side: the rain thins, the tower fades from below, and the flat top is left behind",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "moods": [
      {
-      "t": 0.3,
-      "slide": "t",
-      "to": 90,
-      "dur": 6.0
-     },
-     {
-      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently-0.4",
-      "study": [
-       "fronts",
-       5
-      ]
-     },
-     {
-      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently+0.2",
-      "slide": "t",
-      "to": 480,
-      "dur": 6.0
+      "t": [
+       "@d3>Last, it dies out. The air is mostly sinking,+0.04",
+       "@end"
+      ],
+      "to": "day"
      }
     ],
-    "cam": [
+    "storm": {
+     "x": 0.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       1.98
+      ],
+      [
+       "@d3>Last, it dies out. The air is mostly sinking,+0.04",
+       2.25
+      ],
+      [
+       "@end",
+       2.62
+      ]
+     ],
+     "sh": true
+    },
+    "rain": [
      {
-      "t": 0,
-      "zoom": 0.75,
-      "fx": 0.55,
-      "fy": 0.5
+      "x": -0.6,
+      "w": 3.0,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": [
+       0,
+       "@d3>Last, it dies out. The air is mostly sinking, the rain ends,+0.04"
+      ],
+      "k": 0.7,
+      "slant": 0.1,
+      "fade": 0.1
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       0.2,
+       "@d3>Last, it dies out. The air is mostly sinking, the rain ends,+0.04"
+      ],
+      "path": [
+       [
+        -1.0,
+        5.0,
+        0.9
+       ],
+       [
+        -1.0,
+        2.4,
+        0.9
+       ],
+       [
+        -1.2,
+        0.3,
+        0.9
+       ]
+      ],
+      "n": 8,
+      "sp": 3.4,
+      "w": 12,
+      "len": 1.5,
+      "wob": 0.14,
+      "color": "#1D6FD0"
      },
      {
-      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front-0.5",
-      "zoom": 0.8,
-      "fx": 0.55,
-      "fy": 0.5
+      "t": [
+       0.2,
+       "@d3>Last, it dies out. The air is mostly sinking, the rain ends,+0.04"
+      ],
+      "path": [
+       [
+        0.4,
+        5.0,
+        0.9
+       ],
+       [
+        0.4,
+        2.4,
+        0.9
+       ],
+       [
+        0.48,
+        0.3,
+        0.9
+       ]
+      ],
+      "n": 8,
+      "sp": 3.4,
+      "w": 12,
+      "len": 1.5,
+      "wob": 0.14,
+      "color": "#1D6FD0"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d3>Last,+0.04",
+       "@end"
+      ],
+      "text": "3  Dying out",
+      "xy": [
+       320,
+       150
+      ],
+      "kind": "big"
      },
      {
-      "t": "@d7>Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front-0.3",
-      "zoom": 0.9,
-      "fy": 0.5
-     },
-     {
-      "t": "@end",
-      "zoom": 0.95,
-      "fy": 0.5
+      "t": [
+       "@d3>Last, it dies out. The air is mostly sinking, the rain ends, and+0.04",
+       "@end"
+      ],
+      "text": "Anvil",
+      "p": [
+       3.0,
+       8.2,
+       0
+      ],
+      "dx": 320,
+      "dy": 70,
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "d7",
-     "text": "Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently, so stable air spreads into wide layers of cloud and steady rain.",
+     "id": "d3",
+     "text": "Last, it dies out. The air is mostly sinking, the rain ends, and only the anvil is left.",
      "cite": [
-      "awh-11-6",
-      "awh-11-5"
+      "awh-22-3"
      ]
     }
    ],
@@ -288,15 +1385,16 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

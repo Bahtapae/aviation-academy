@@ -1,69 +1,94 @@
-# wx-3-v3: From rising air to a storm
+# wx-3-v3: From warm air to a storm
 
 **Pending CFI review.** This script has not been checked by a certificated flight instructor yet.
 
 - ID: wx-3-v3
 - Module 3, video 3 of 5: How it works
-- Title: From rising air to a storm
+- Title: From warm air to a storm
 - Target length: 2:00
-- Made: 1:59.180 (119.18 s), 272 words of narration as spoken (268 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -2.0 dBTP
+- Made: 2:00.067 (120.067 s), 252 words of narration as spoken (247 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
+
+## VERIFY
+
+- VERIFY: Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B.
 
 ## Narration
 
 Each line with its sources. Words in captions match the voice word for word.
 
-- Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet above the ground.  
+- Follow one parcel. It leaves the ground at 20 degrees, with a dewpoint of 15. Every 1,000 feet it climbs, it cools about 3 degrees. The dewpoint drops only half a degree. So the gap closes, about 2 and a half degrees every 1,000 feet. At 2,000 feet it is gone. That is the cloud base.  
   _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 12.2, Vertical Motion Effects on an Unsaturated Air Parcel (about 3°C per 1,000 ft; dewpoint about 0.5°C per 1,000 ft), p. 12-2; Aviation Weather Handbook, FAA-H-8083-28B (2026), 12.3, Vertical Motion Effects on a Saturated Air Parcel (lifted condensation level: spread zero, cloud forms), p. 12-3_
-- It is an estimate of height above the ground, not above sea level. And it works for cloud made by air rising from the surface, like the cumulus on a warm afternoon.  
-  _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 12.3, Vertical Motion Effects on a Saturated Air Parcel (lifted condensation level: spread zero, cloud forms), p. 12-3_
-- A thunderstorm needs three things: enough water vapor, unstable air, and something to lift it, like a front, rising ground or a sea breeze.  
+- So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by 2 and a half. A spread of 15 degrees gives 6. The base is about 6,000 feet above the ground.  
+  _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 12.2, Vertical Motion Effects on an Unsaturated Air Parcel (about 3°C per 1,000 ft; dewpoint about 0.5°C per 1,000 ft), p. 12-2; Aviation Weather Handbook, FAA-H-8083-28B (2026), 12.3, Vertical Motion Effects on a Saturated Air Parcel (lifted condensation level: spread zero, cloud forms), p. 12-3_
+- What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If it is colder, it sinks back, and the cloud stays flat. An inversion, warm air on top, does exactly that.  
+  _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 13.2 and 13.3.1, Using a Parcel to Evaluate Stability; Absolute Stability (inversions), p. 13-2; Aviation Weather Handbook, FAA-H-8083-28B (2026), 13.1, Introduction (convective versus stratiform cloud and precipitation), p. 13-1_
+- A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill. One storm cell lives about 30 minutes, in three stages.  
   _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 22.2 and 22.3, Necessary Ingredients; Cell Life Cycle (water vapor, unstable air, lift; towering cumulus stage, about 30 minutes), p. 22-2_
-- Then a cell lives about 30 minutes, in three stages. First, towering cumulus: all updraft, which can rise faster than 3,000 feet a minute.  
+- First, towering cumulus. All the air is going up, sometimes faster than 3,000 feet a minute.  
   _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 22.2 and 22.3, Necessary Ingredients; Cell Life Cycle (water vapor, unstable air, lift; towering cumulus stage, about 30 minutes), p. 22-2_
-- Then the mature stage, which begins when rain reaches the ground. The falling rain drags a downdraft down beside the updraft, and its cold air spreads out along the ground as a gust front. The hazards peak toward the end of this stage.  
+- Then the mature stage. Rain reaches the ground, and drags cold air down with it. Up and down, side by side. The danger is greatest late in this stage.  
   _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 22.3, Thunderstorm Cell Life Cycle (mature stage, downdraft, gust front, anvil; dissipating stage), p. 22-3_
-- Last, the dissipating stage. The downdraft takes over, the rain tapers off, and the cloud fades from below, leaving the anvil.  
+- Last, it dies out. The air is mostly sinking, the rain ends, and only the anvil is left.  
   _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 22.3, Thunderstorm Cell Life Cycle (mature stage, downdraft, gust front, anvil; dissipating stage), p. 22-3_
-- Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently, so stable air spreads into wide layers of cloud and steady rain.  
-  _Source: Aviation Weather Handbook, FAA-H-8083-28B (2026), 11.3.2, Cold Front (steep slope, narrow band of showers and thunderstorms, temperature and dewpoint drop, pressure rises, west-northwest wind after), p. 11-6; Aviation Weather Handbook, FAA-H-8083-28B (2026), 11.3 and 11.3.1, Fronts; Warm Front (slow, gentle slope, widespread layered cloud and poor visibility ahead of it), p. 11-5_
 
 ## Shot list
 
-3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording.
+The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it.
 
 | # | Kind | Starts | Length | Shows | Narration |
 |---|---|---|---|---|---|
-| 1 | TEACH | 0.00 s | 30.06 s | 3D side view and sounding: the parcel climbs and stops at the cloud base | "Start with the cloud base. A parcel leaves the ground at 20 degrees, with a dewpoint of 15: a spread of 5. As it rises, the air cools about 3 degrees per 1,000 feet and the dewpoint about half a degree, so the gap closes by about two and a half degrees per 1,000 feet. 5 divided by two and a half is 2. The cloud base is about 2,000 feet above the ground." |
-| 2 | TEACH | 29.56 s | 14.22 s | 3D side view: the cumulus above its base on a day of rising air | "It is an estimate of height above the ground, not above sea level. And it works for cloud made by air rising from the surface, like the cumulus on a warm afternoon." |
-| 3 | TEACH | 43.28 s | 52.83 s | 3D side view of one cell through its three stages | "A thunderstorm needs three things: enough water vapor, unstable air, and something to lift it, like a front, rising ground or a sea breeze." "Then a cell lives about 30 minutes, in three stages. First, towering cumulus: all updraft, which can rise faster than 3,000 feet a minute." "Then the mature stage, which begins when rain reaches the ground. The falling rain drags a downdraft down beside the updraft, and its cold air spreads out along the ground as a gust front. The hazards peak toward the end of this stage." "Last, the dissipating stage. The downdraft takes over, the rain tapers off, and the cloud fades from below, leaving the anvil." |
-| 4 | TEACH | 95.61 s | 21.82 s | 3D side views: cumulonimbus on the cold front, then the warm front's layers | "Fronts are one of the lifts. A cold front's steep slope throws warm air up hard, so if that air is unstable, storms line up along the front or just ahead of it. A warm front lifts gently, so stable air spreads into wide layers of cloud and steady rain." |
-| 5 | END | 116.93 s | 2.25 s | The Aviationary end card | (none) |
+| 1 | TEACH | 0.00 s | 26.78 s | 3D from the side: a bubble of air climbs beside a height scale while two thermometers close on each other; at 2,000 feet they meet and cloud forms | "Follow one parcel. It leaves the ground at 20 degrees, with a dewpoint of 15. Every 1,000 feet it climbs, it cools about 3 degrees. The dewpoint drops only half a degree. So the gap closes, about 2 and a half degrees every 1,000 feet. At 2,000 feet it is gone. That is the cloud base." |
+| 2 | TEACH | 26.28 s | 20.38 s | 3D from the side, wider: heaps of cloud with flat bases high over the field, an arrow measuring up to them; the sum on a card | "So here is a trick for a day with heaped clouds. It does not work for the flat cloud of a front. Take the spread, and divide by 2 and a half. A spread of 15 degrees gives 6. The base is about 6,000 feet above the ground." |
+| 3 | TEACH | 46.16 s | 22.98 s | 3D from the side in two halves: left, a warm bubble keeps climbing inside a growing tower; right, a cold bubble sinks back under a flat layer | "What happens above the base depends on the air around the parcel. If the parcel is warmer than that air, it keeps rising. The cloud builds a tower. If it is colder, it sinks back, and the cloud stays flat. An inversion, warm air on top, does exactly that." |
+| 4 | TEACH | 68.64 s | 16.64 s | 3D from the side: a small cloud grows while three words appear | "A thunderstorm needs three things. Moisture, unstable air, and a push to get it started, like a front or a hill. One storm cell lives about 30 minutes, in three stages." |
+| 5 | TEACH | 84.78 s | 9.88 s | 3D from the side: a tower of cloud shoots up, with warm air streaming upward through it | "First, towering cumulus. All the air is going up, sometimes faster than 3,000 feet a minute." |
+| 6 | TEACH | 94.17 s | 14.92 s | 3D from the side: the storm has its flat top; rain falls under it; warm air streams up on one side and cold air falls on the other and runs out along the ground | "Then the mature stage. Rain reaches the ground, and drags cold air down with it. Up and down, side by side. The danger is greatest late in this stage." |
+| 7 | TEACH | 108.59 s | 9.72 s | 3D from the side: the rain thins, the tower fades from below, and the flat top is left behind | "Last, it dies out. The air is mostly sinking, the rain ends, and only the anvil is left." |
+| 8 | END | 117.81 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
 Each shot's settings as recorded (times in seconds into the shot). Open planning/demo/?demo=<demo> to see a demo live.
 
-### Shot 1: TEACH, demo `wx`
+### Shot 1: TEACH, demo `wxf`
 
 ```json
-{"study": ["fronts", 0], "acts": [{"t": 10.44, "slide": "h", "to": 2000, "dur": 12.0}], "num": [[5.02, 10.64, "20"], [27.46, 30.06, "2,000"]], "chip": [[27.16, 30.06, "Spread ÷ 2.5 = base in thousands of feet"]], "cam": [{"t": 0, "zoom": 0.45, "fy": -0.08}, {"t": 30.06, "zoom": 0.5, "fy": -0.07}], "dh": 300, "duration": 30.41}
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": [{"id": "tower", "at": [-1.35, -5.3], "k": 1.15}, {"id": "silo", "at": [-2.6, -9.5], "k": 1.2}]}, "cam": {"pos": [0, 1.8, 17], "at": [0, 2.75, 0], "fov": 27}, "mood": "day", "clouds": [{"id": "cu4", "x": 0.4, "y": 2.0, "z": 0.2, "w": 1.2, "o": 0, "to": [{"t": [22.889, 26.781], "o": 1, "w": 4.4}]}], "marks": [{"type": "ruler", "t": 0.2, "x": -3.1, "y0": 0, "y1": 4, "z": 1}, {"type": "bubble", "t": 0.3, "p": [0.4, 0.35, 1.2], "r": 54, "to": [{"t": [7.409, 21.669], "p": [0.4, 1.95, 1.2], "r": 66}, {"t": [21.669, 24.169], "p": [0.4, 2.35, 1.2], "k": 1, "r": 74}]}, {"type": "level", "t": [23.189, 26.781], "y": 2.0, "x0": -3.1, "x1": 4.0, "z": 0.2}], "words": [{"t": [10.169, 21.669], "text": "Cools", "p": [-3.1, 1, 1], "num": "3° each 1,000 ft", "nt": 11.449, "dx": -210, "dy": 0, "line": false}, {"t": [21.669, 26.781], "text": "Cloud base", "p": [-3.1, 2, 1], "num": "2,000 ft", "dx": -210, "dy": 0, "line": false, "kind": "hot"}], "cards": [{"type": "thermo", "t": 2.689, "box": [1290, 150, 520], "fs": 34, "range": [5, 25], "h": 460, "temp": [[7.409, 20], [21.669, 14]], "dew": [[7.409, 15], [21.669, 14]], "nt": 4.369, "nd": 6.709, "nout": 9.449, "gap": 16.089}], "duration": 27.131}
 ```
 
-### Shot 2: TEACH, demo `wx`
+### Shot 2: TEACH, demo `wxf`
 
 ```json
-{"study": ["fronts", 2], "dock": false, "cam": [{"t": 0, "zoom": 0.6, "fy": -0.06}, {"t": 14.22, "zoom": 0.55, "fy": -0.06}], "duration": 14.57}
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": [{"id": "tower", "at": [-1.35, -5.3], "k": 1.15}, {"id": "silo", "at": [-2.6, -9.5], "k": 1.2}]}, "cam": {"pos": [0, 3.0, 24], "at": [0, 3.75, 0], "fov": 27}, "mood": "day", "clouds": [{"id": "cu4", "x": -5.8, "y": 6, "z": -0.6, "w": 5.2, "sh": true}, {"id": "cu1", "x": 6.8, "y": 6, "z": -0.8, "w": 5.0, "sh": true}, {"id": "cu2", "x": 0.8, "y": 6, "z": -3, "w": 4.4, "sh": true}], "planes": [{"k": 3.0, "keys": [{"t": 0, "p": [-9, 4.5, 1.2]}, {"t": 16, "p": [2, 4.7, 1.2]}]}], "marks": [{"type": "dim", "t": [15.009, 20.381], "a": [-5.6, 0, 1], "b": [-5.6, 5.95, 1]}], "words": [{"t": [15.009, 20.381], "text": "Above the ground", "p": [-5.6, 1.4, 1], "num": "6,000 ft", "nt": 16.549, "dx": 270, "dy": 0, "line": false, "kind": "hot"}], "cards": [{"type": "calc", "box": [960, 560, 860], "t": 7.929, "fs": 60, "lines": [[[8.129, "Spread"], [9.289, "÷ 2.5"]], [[12.929, "15"], [13.429, "÷ 2.5"], [14.009, "= 6", "res"]]]}], "duration": 20.731}
 ```
 
-### Shot 3: TEACH, demo `wx`
+### Shot 3: TEACH, demo `wxf`
 
 ```json
-{"study": ["storms", 0], "dock": false, "acts": [{"t": 0.2, "ctl": "st", "v": 0.5}, {"t": 25.3, "ctl": "st", "v": 1.5}, {"t": 44.15, "ctl": "st", "v": 2.5}], "chip": [[17.89, 25.3, "Towering cumulus"], [25.3, 42.81, "Mature"], [44.15, 52.83, "Dissipating"]], "cam": [{"t": 0, "zoom": 1.05, "fy": 0.3}, {"t": 52.83, "zoom": 1.12, "fy": 0.28}], "duration": 53.18}
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": []}, "cam": {"pos": [0, 2.6, 19], "at": [0, 3.05, 0], "fov": 27}, "mood": "day", "storm": {"x": -3.4, "y": 2.0, "z": 0, "w": 9.5, "u": [[0, 0.1], [8.589, 0.14], [12.449, 1.0], [22.981, 1.08]], "sh": true}, "clouds": [{"id": "deck1", "x": 4.5, "y": 2.0, "z": 0, "w": 8.2, "soft": 0.12, "o": 0.8}], "marks": [{"type": "html", "t": 0, "svg": "<line x1=\"960\" x2=\"960\" y1=\"0\" y2=\"1080\" stroke=\"#fff\" stroke-width=\"12\"/>"}, {"type": "bubble", "t": [5.729, 22.981], "p": [-4.1, 2.1, 1], "r": 54, "to": [{"t": [8.589, 12.449], "p": [-4.1, 5.2, 1]}]}, {"type": "bubble", "t": [12.149, 22.981], "p": [4.3, 2.1, 1], "r": 54, "to": [{"t": [13.989, 16.109], "p": [4.3, 0.8, 1]}], "color": "#2F7FE0"}], "words": [{"t": [7.249, 22.981], "text": "Warmer: keeps rising", "xy": [480, 960], "kind": "big hot"}, {"t": [13.209, 22.981], "text": "Colder: sinks back", "xy": [1440, 960], "kind": "big"}], "duration": 23.331}
 ```
 
-### Shot 4: TEACH, demo `wx`
+### Shot 4: TEACH, demo `wxf`
 
 ```json
-{"study": ["fronts", 3], "dock": false, "acts": [{"t": 0.3, "slide": "t", "to": 90, "dur": 6.0}, {"t": 15.22, "study": ["fronts", 5]}, {"t": 15.82, "slide": "t", "to": 480, "dur": 6.0}], "cam": [{"t": 0, "zoom": 0.75, "fx": 0.55, "fy": 0.5}, {"t": 14.04, "zoom": 0.8, "fx": 0.55, "fy": 0.5}, {"t": 14.24, "zoom": 0.9, "fy": 0.5}, {"t": 21.82, "zoom": 0.95, "fy": 0.5}], "duration": 22.17}
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": []}, "cam": {"pos": [0, 3.4, 26], "at": [0, 4.35, 0], "fov": 27}, "mood": "day", "storm": {"x": 0.938, "y": 1.25, "z": 0, "w": 12.5, "u": [[0, 0.1], [16.641, 0.42]], "sh": true}, "flow": [{"t": [6.029, 16.641], "path": [[-0.8, 0.2, 0.9], [-0.48, 1.6, 0.9], [-0.24, 3.4, 0.9]], "n": 6, "sp": 3.6, "w": 12, "len": 1.3, "wob": 0.14, "color": "warm"}, {"t": [6.029, 16.641], "path": [[0.8, 0.2, 0.9], [0.48, 1.6, 0.9], [0.24, 3.4, 0.9]], "n": 6, "sp": 3.6, "w": 12, "len": 1.3, "wob": 0.14, "color": "warm"}], "words": [{"t": [3.629, 10.169], "text": "Moisture", "xy": [420, 330], "kind": "big"}, {"t": [4.729, 10.169], "text": "Unstable air", "xy": [420, 450], "kind": "big"}, {"t": [6.029, 10.169], "text": "A push up", "xy": [420, 570], "kind": "big"}, {"t": [13.129, 16.641], "text": "One cell", "xy": [1450, 330], "num": "30 minutes", "kind": "big"}], "duration": 16.991}
+```
+
+### Shot 5: TEACH, demo `wxf`
+
+```json
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": []}, "cam": {"pos": [0, 3.4, 26], "at": [0, 4.35, 0], "fov": 27}, "mood": "day", "storm": {"x": 0.938, "y": 1.25, "z": 0, "w": 12.5, "u": [[0, 0.42], [9.881, 1.0]], "sh": true}, "flow": [{"t": [0.2, 9.881], "path": [[-0.7, 0.2, 0.9], [-0.48999999999999994, 2.5, 0.9], [-0.27999999999999997, 5.8, 0.9]], "n": 9, "sp": 4.6, "w": 13, "len": 1.8, "wob": 0.16, "color": "warm"}, {"t": [0.2, 9.881], "path": [[0.7, 0.2, 0.9], [0.48999999999999994, 2.5, 0.9], [0.27999999999999997, 5.8, 0.9]], "n": 9, "sp": 4.6, "w": 13, "len": 1.8, "wob": 0.16, "color": "warm"}], "words": [{"t": [2.129, 9.881], "text": "1  Towering cumulus", "xy": [420, 150], "kind": "big"}, {"t": [3.289, 9.881], "text": "Only up", "p": [0.6, 3.4, 0.9], "dx": 360, "dy": 0, "kind": "big hot"}, {"t": [6.469, 9.881], "text": "Over", "xy": [1440, 760], "num": "3,000 ft a minute"}], "duration": 10.231}
+```
+
+### Shot 6: TEACH, demo `wxf`
+
+```json
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": []}, "cam": {"pos": [0, 3.4, 26], "at": [0, 4.35, 0], "fov": 27}, "mood": "day", "moods": [{"t": [0.2, 2.4], "to": "dull"}], "storm": {"x": 0.938, "y": 1.25, "z": 0, "w": 12.5, "u": [[0, 1.15], [14.921, 1.95]], "sh": true}, "rain": [{"x": -0.9, "w": 3.0, "y0": 0, "y1": 1.5, "z": 0.6, "t": 2.329, "k": 1, "slant": 0.1}], "bolts": [{"t": 10.249, "from": [1.2, 1.4, 0.9], "to": [2.0, 0, 0.9], "seed": 4}], "flow": [{"t": [0.2, 14.921], "path": [[1.25, 0.2, 0.9], [0.95, 2.5, 0.9], [0.65, 6.6, 0.9]], "n": 9, "sp": 4.8, "w": 13, "len": 1.8, "wob": 0.15, "color": "warm"}, {"t": [0.2, 14.921], "path": [[1.85, 0.2, 0.9], [1.5499999999999998, 2.5, 0.9], [1.25, 6.6, 0.9]], "n": 9, "sp": 4.8, "w": 13, "len": 1.8, "wob": 0.15, "color": "warm"}, {"t": [4.769, 14.921], "path": [[-0.8, 5.0, 0.9], [-0.9000000000000001, 2.4, 0.9], [-1.1, 0.4, 0.9], [-2.8, 0.22, 0.9], [-7, 0.24, 0.9]], "n": 11, "sp": 4.6, "w": 13, "len": 1.8, "wob": 0.14, "color": "#1D6FD0"}, {"t": [4.769, 14.921], "path": [[-1.4, 5.0, 0.9], [-1.5, 2.4, 0.9], [-1.7000000000000002, 0.4, 0.9], [-3.4, 0.22, 0.9], [-7, 0.24, 0.9]], "n": 11, "sp": 4.6, "w": 13, "len": 1.8, "wob": 0.14, "color": "#1D6FD0"}], "words": [{"t": [2.029, 14.921], "text": "2  Mature", "xy": [300, 150], "kind": "big"}, {"t": [7.349, 14.921], "text": "Up", "p": [1.2, 4.6, 0.9], "dx": 330, "dy": 0, "kind": "big hot"}, {"t": [7.869, 14.921], "text": "Down", "p": [-1.2, 3.4, 0.9], "dx": -350, "dy": 0, "kind": "big"}], "duration": 15.271}
+```
+
+### Shot 7: TEACH, demo `wxf`
+
+```json
+{"land": {"kind": "field", "airport": true, "seed": 5, "hill": false, "landmarks": []}, "cam": {"pos": [0, 3.4, 26], "at": [0, 4.35, 0], "fov": 27}, "mood": "dull", "moods": [{"t": [4.989, 9.721], "to": "day"}], "storm": {"x": 0.938, "y": 1.25, "z": 0, "w": 12.5, "u": [[0, 1.98], [4.989, 2.25], [9.721, 2.62]], "sh": true}, "rain": [{"x": -0.6, "w": 3.0, "y0": 0, "y1": 1.5, "z": 0.6, "t": [0, 6.069], "k": 0.7, "slant": 0.1, "fade": 0.1}], "flow": [{"t": [0.2, 6.069], "path": [[-1.0, 5.0, 0.9], [-1.0, 2.4, 0.9], [-1.2, 0.3, 0.9]], "n": 8, "sp": 3.4, "w": 12, "len": 1.5, "wob": 0.14, "color": "#1D6FD0"}, {"t": [0.2, 6.069], "path": [[0.4, 5.0, 0.9], [0.4, 2.4, 0.9], [0.48, 0.3, 0.9]], "n": 8, "sp": 3.4, "w": 12, "len": 1.5, "wob": 0.14, "color": "#1D6FD0"}], "words": [{"t": [2.149, 9.721], "text": "3  Dying out", "xy": [320, 150], "kind": "big"}, {"t": [6.469, 9.721], "text": "Anvil", "p": [3.0, 8.2, 0], "dx": 320, "dy": 70, "kind": "big"}], "duration": 10.071}
 ```
 

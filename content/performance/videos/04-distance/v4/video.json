@@ -1,0 +1,657 @@
+{
+ "id": "wb-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Between the rows, on grass, and into the wind",
+ "music": 3,
+ "poster": 62.0,
+ "verify": [
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM.",
+  "The 50% margin is this course's own rule. The FAA and the handbook do not set one: ask your instructor what to use."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Halfway, twice",
+   "about": "Study's takeoff table above the parked airplane, with the four total distances lit as they are read; the halfway steps are written beside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       90,
+       1000
+      ],
+      "t": 0.3,
+      "fs": 31,
+      "tab": "to2550",
+      "cols": [
+       2,
+       3
+      ],
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "show": [
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet,-0.1",
+        "k": [
+         "p2"
+        ]
+       },
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five}-1.0",
+        "k": [
+         "c2.2.1"
+        ]
+       },
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety}-1.0",
+        "k": [
+         "c2.3.1"
+        ]
+       },
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet,-0.1",
+        "k": [
+         "p3"
+        ]
+       },
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty}-1.0",
+        "k": [
+         "c3.2.1"
+        ]
+       },
+       {
+        "t": "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty} to {2,420|two thousand four hundred twenty}-1.0",
+        "k": [
+         "c3.3.1"
+        ]
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet,-0.1",
+         "@end"
+        ],
+        "k": "p2"
+       },
+       {
+        "t": [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet,-0.1",
+         "@end"
+        ],
+        "k": "p3"
+       }
+      ],
+      "hit": [
+       {
+        "t": [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five}-1.0",
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet,"
+        ],
+        "k": [
+         "c2.2.1",
+         "c2.3.1"
+        ]
+       },
+       {
+        "t": [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty}-1.0",
+         "@end"
+        ],
+        "k": [
+         "c3.2.1",
+         "c3.3.1"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1120,
+       130,
+       730
+      ],
+      "t": 0.3,
+      "fs": 48,
+      "title": "Today",
+      "lines": [
+       [
+        [
+         "@a1>Three real questions. One: a pressure altitude of {2,500|two thousand five hundred} feet,-1.2",
+         "2,500 ft,"
+        ],
+        [
+         "@a1>Three real questions. One: a pressure altitude of {2,500|two thousand five hundred} feet, at {25|twenty-five} degrees.-0.8",
+         "25 °C"
+        ]
+       ],
+       [
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet,",
+         "At 2,000 ft:",
+         "mut"
+        ],
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}.-1.1",
+         "2,113",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet,",
+         "At 3,000 ft:",
+         "mut"
+        ],
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty} to {2,420|two thousand four hundred twenty} is {2,330|two thousand three hundred thirty}.-1.1",
+         "2,330",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty} to {2,420|two thousand four hundred twenty} is {2,330|two thousand three hundred thirty}. Halfway between those",
+         "Halfway:",
+         "mut"
+        ],
+        [
+         "@a2>So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty} to {2,420|two thousand four hundred twenty} is {2,330|two thousand three hundred thirty}. Halfway between those two is {2,221|two thousand two hundred twenty-one} feet.-1.4",
+         "2,221 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Three real questions. One: a pressure altitude of {2,500|two thousand five hundred} feet, at {25|twenty-five} degrees. The table has no such row, and no such column.",
+     "cite": [
+      "phak-11-20",
+      "wb-tables"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "So go halfway, twice. At {2,000|two thousand} feet, halfway from {2,035|two thousand thirty-five} to {2,190|two thousand one hundred ninety} is about {2,113|two thousand one hundred thirteen}. At {3,000|three thousand} feet, halfway from {2,240|two thousand two hundred forty} to {2,420|two thousand four hundred twenty} is {2,330|two thousand three hundred thirty}. Halfway between those two is {2,221|two thousand two hundred twenty-one} feet.",
+     "cite": [
+      "phak-11-20",
+      "wb-tables"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Grass, with a margin",
+   "about": "3D: the airplane at the start of a grass strip; below, the takeoff to scale, then the margin past the end",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 300,
+      "z": 62,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        321,
+        2.4,
+        72
+       ],
+       "at": [
+        282.7,
+        -5.9,
+        63.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "trees": {
+     "x": -80,
+     "z": 62,
+     "n": 30,
+     "w": 150
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 2800,
+      "margin": true,
+      "P": {
+       "elev": 2000,
+       "altim": 29.92,
+       "oat": 10,
+       "kind": "takeoff",
+       "grass": true,
+       "rwy": 2800,
+       "margin": 0.5
+      },
+      "runs": [
+       {
+        "t": [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds-0.1",
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet. So the total is {2,057|two thousand fifty-seven} feet.-0.9"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet. So the total is {2,057|two thousand fifty-seven} feet.-0.7",
+        "k": [
+         "tot"
+        ]
+       },
+       {
+        "t": "@b2>The strip is {2,800|two thousand eight hundred} feet-1.2",
+        "k": [
+         "end"
+        ]
+       },
+       {
+        "t": "@b2>The strip is {2,800|two thousand eight hundred} feet long, with trees at the end. {2,057|two thousand fifty-seven} fits. But with our",
+        "k": [
+         "mar"
+        ]
+       },
+       {
+        "t": "@b2>The strip is {2,800|two thousand eight hundred} feet long, with trees at the end. {2,057|two thousand fifty-seven} fits. But with our {50|fifty} percent margin, we need {3,085|three thousand eighty-five} feet.-1.3",
+        "k": [
+         "marn"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       70,
+       60,
+       800
+      ],
+      "t": "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says-0.2",
+      "fs": 44,
+      "lines": [
+       [
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says",
+         "Table:",
+         "mut"
+        ],
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten}-0.9",
+         "1,110"
+        ],
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}.-1.2",
+         "and 1,890 ft"
+        ]
+       ],
+       [
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds",
+         "Grass:",
+         "mut"
+        ],
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet.-1.0",
+         "+167 ft",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet. So the total",
+         "Total:",
+         "mut"
+        ],
+        [
+         "@b1>Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet. So the total is {2,057|two thousand fifty-seven} feet.-1.2",
+         "2,057 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Two: a grass strip, {2,000|two thousand} feet and {10|ten} degrees. The table says {1,110|one thousand one hundred ten} and {1,890|one thousand eight hundred ninety}. Grass adds {15|fifteen} percent of {1,110|one thousand one hundred ten}, which is {167|one hundred sixty-seven} feet. So the total is {2,057|two thousand fifty-seven} feet.",
+     "cite": [
+      "wb-tables",
+      "phak-11-21"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The strip is {2,800|two thousand eight hundred} feet long, with trees at the end. {2,057|two thousand fifty-seven} fits. But with our {50|fifty} percent margin, we need {3,085|three thousand eighty-five} feet. That does not fit. So the answer is no.",
+     "cite": [
+      "wb-margin",
+      "acs-if"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A landing",
+   "about": "3D over the threshold; below, the landing to scale, with the headwind and then on grass",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": -1420,
+      "z": 0,
+      "h": 16,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "att": [
+      {
+       "t": 0,
+       "pitch": -2
+      },
+      {
+       "t": 1,
+       "pitch": -2
+      }
+     ],
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -1441,
+        17.0,
+        -10
+       ],
+       "at": [
+        -1402.7,
+        8.7,
+        -1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "h": 400,
+      "rwy": 2300,
+      "P": {
+       "elev": 4000,
+       "altim": 29.92,
+       "oat": 20,
+       "kind": "landing"
+      },
+      "runs": [
+       {
+        "t": [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have-0.2",
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot headwind. That is two steps of {9|nine} knots, so {20|twenty} percent less: {1,196|one thousand one hundred ninety-six} feet.-1.0"
+        ],
+        "P": {
+         "wind": 18
+        },
+        "out": "@c2>With no wind,+0.3"
+       },
+       {
+        "t": [
+         "@c2>With no wind,+0.3",
+         "@c2>With no wind, on dry grass, add {45|forty-five} percent of the {675|six hundred seventy-five}-foot ground roll instead. That is {304|three hundred four} feet more: {1,799|one thousand seven hundred ninety-nine}.-1.2"
+        ],
+        "P": {
+         "grass": true
+        }
+       }
+      ],
+      "show": [
+       {
+        "t": "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot headwind. That is two steps of {9|nine} knots, so {20|twenty} percent less: {1,196|one thousand one hundred ninety-six} feet.-1.0",
+        "k": [
+         "tot"
+        ]
+       },
+       {
+        "t": "@c2>With no wind, on dry grass, add {45|forty-five} percent of the {675|six hundred seventy-five}-foot ground roll instead. That is {304|three hundred four} feet more: {1,799|one thousand seven hundred ninety-nine}.-1.2",
+        "k": [
+         "tot1"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       70,
+       60,
+       840
+      ],
+      "t": "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is-0.2",
+      "fs": 40,
+      "lines": [
+       [
+        [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is",
+         "Table:",
+         "mut"
+        ],
+        [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet.-1.2",
+         "1,495 ft"
+        ]
+       ],
+       [
+        [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot-0.1",
+         "Wind:",
+         "mut"
+        ],
+        [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot headwind. That is two steps of {9|nine} knots, so {20|twenty} percent less:-0.5",
+         "−20%",
+         "hot"
+        ],
+        [
+         "@c1>Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot headwind. That is two steps of {9|nine} knots, so {20|twenty} percent less: {1,196|one thousand one hundred ninety-six} feet.-1.2",
+         "= 1,196 ft",
+         "res"
+        ]
+       ],
+       [
+        [
+         "@c2>With no wind,",
+         "No wind, grass:",
+         "mut"
+        ],
+        [
+         "@c2>With no wind, on dry grass, add {45|forty-five} percent of the {675|six hundred seventy-five}-foot ground roll instead. That is {304|three hundred four} feet-1.0",
+         "+304 ft",
+         "hot"
+        ],
+        [
+         "@c2>With no wind, on dry grass, add {45|forty-five} percent of the {675|six hundred seventy-five}-foot ground roll instead. That is {304|three hundred four} feet more: {1,799|one thousand seven hundred ninety-nine}.-1.2",
+         "= 1,799 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Three: a landing, {4,000|four thousand} feet and {20|twenty} degrees. The total is {1,495|one thousand four hundred ninety-five} feet. We have an {18|eighteen}-knot headwind. That is two steps of {9|nine} knots, so {20|twenty} percent less: {1,196|one thousand one hundred ninety-six} feet.",
+     "cite": [
+      "wb-tables",
+      "phak-11-21"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "With no wind, on dry grass, add {45|forty-five} percent of the {675|six hundred seventy-five}-foot ground roll instead. That is {304|three hundred four} feet more: {1,799|one thousand seven hundred ninety-nine}.",
+     "cite": [
+      "wb-tables"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

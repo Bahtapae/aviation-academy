@@ -1,0 +1,562 @@
+{
+ "id": "wb-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Ground roll, total distance, margin",
+ "music": 1,
+ "poster": 14.0,
+ "verify": [
+  "The 50% margin is this course's own rule. The FAA and the handbook do not set one: ask your instructor what to use."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Takeoff: two distances",
+   "about": "3D: the airplane at the start of the runway; below, a takeoff drawn to scale, the ground roll and then the total marked",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 300,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        321,
+        2.4,
+        10
+       ],
+       "at": [
+        282.7,
+        -5.9,
+        1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "trees": {
+     "x": -80,
+     "z": 0,
+     "n": 30,
+     "w": 150
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 2600,
+      "P": {
+       "elev": 3000,
+       "altim": 29.92,
+       "oat": 20,
+       "kind": "takeoff"
+      },
+      "runs": [
+       {
+        "t": [
+         "@b1>Ground roll is the part on the wheels. On takeoff, it starts when-0.1",
+         "@b2>Total distance is longer. It starts at the same place, but it ends when the airplane is {50|fifty} feet high.-0.2"
+        ]
+       }
+      ],
+      "show": []
+     },
+     {
+      "type": "terms",
+      "box": [
+       70,
+       60,
+       880
+      ],
+      "t": "@b1>Ground roll-0.1",
+      "fs": 42,
+      "solo": true,
+      "items": [
+       {
+        "t": "@b1>Ground roll",
+        "head": "Ground roll",
+        "body": "The part on the wheels"
+       },
+       {
+        "t": "@b2>Total distance-0.1",
+        "head": "Total distance",
+        "body": "From the start until it is",
+        "num": "50 feet high",
+        "tn": "@b2>Total distance is longer. It starts at the same place, but it ends when the airplane is {50|fifty} feet high.-0.8"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The tables use a few words in a very exact way. Learn them once, and every table gets easier.",
+     "cite": [
+      "phak-11-19"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "Ground roll is the part on the wheels. On takeoff, it starts when you release the brakes, and ends when the wheels leave the runway.",
+     "cite": [
+      "phak-11-21",
+      "phak-11-20"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Total distance is longer. It starts at the same place, but it ends when the airplane is {50|fifty} feet high. The table calls it total feet to clear a {50|fifty}-foot obstacle. If there is anything to get over, this is the number you need.",
+     "cite": [
+      "phak-11-21",
+      "phak-11-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Landing: from 50 feet to a stop",
+   "about": "3D on short final; below, a landing drawn to scale: down from 50 feet, touchdown, stop",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": -1420,
+      "z": 0,
+      "h": 16,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "att": [
+      {
+       "t": 0,
+       "pitch": -2
+      },
+      {
+       "t": 1,
+       "pitch": -2
+      }
+     ],
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -1441,
+        17.0,
+        -10
+       ],
+       "at": [
+        -1402.7,
+        8.7,
+        -1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 2600,
+      "P": {
+       "elev": 4000,
+       "altim": 29.92,
+       "oat": 20,
+       "kind": "landing"
+      },
+      "runs": [
+       {
+        "t": [
+         "@b3>Landing works the other way around. The total starts",
+         "@b3>Landing works the other way around. The total starts {50|fifty} feet above the start of the runway, and ends when the airplane stops.+0.2"
+        ]
+       }
+      ],
+      "show": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "Landing works the other way around. The total starts {50|fifty} feet above the start of the runway, and ends when the airplane stops. The ground roll is only the part after touchdown. In this table, more than half of the total is in the air.",
+     "cite": [
+      "phak-11-26",
+      "wb-tables"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind, and technique",
+   "about": "3D: the airplane rolls and lifts off; headwind, tailwind and short field technique are defined",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 420,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 14,
+      "acc": 1.05,
+      "rot": {
+       "t": [
+        13.4,
+        15.4
+       ],
+       "deg": 7
+      },
+      "lift": {
+       "t": 15,
+       "rate": 0.8,
+       "pow": 1.4
+      }
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        9.4,
+        2.2,
+        5.4
+       ],
+       "at": [
+        -2.4,
+        1.2,
+        1.3
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        10.2,
+        1.6,
+        3.6
+       ],
+       "at": [
+        -2.4,
+        1.3,
+        0.9
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       80,
+       90,
+       700
+      ],
+      "t": "@c1>A headwind-0.1",
+      "fs": 38,
+      "items": [
+       {
+        "t": "@c1>A headwind",
+        "head": "Headwind",
+        "body": "On your nose: shorter"
+       },
+       {
+        "t": "@c1>A headwind blows toward your nose, and shortens both distances. A tailwind",
+        "head": "Tailwind",
+        "body": "From behind: longer"
+       },
+       {
+        "t": "@c2>A short field",
+        "head": "Short field takeoff",
+        "body": "Some flaps, full power, then brakes off"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A headwind blows toward your nose, and shortens both distances. A tailwind blows from behind, and makes them longer. Only the part of the wind along the runway counts. Slope matters too: uphill makes the takeoff longer, and downhill makes the landing longer.",
+     "cite": [
+      "phak-11-14",
+      "phak-11-16",
+      "phak-11-12"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "A short field takeoff is a technique: some flaps, and full power before you release the brakes. The table's numbers are only for that technique.",
+     "cite": [
+      "phak-11-20",
+      "wb-tables"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Between the lines, and a margin",
+   "about": "Study's takeoff table with two rows and the gap between them lit; then the two terms",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       90,
+       960
+      ],
+      "t": 0.3,
+      "fs": 28,
+      "tab": "to2550",
+      "cols": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "show": [],
+      "hi": [
+       {
+        "t": [
+         "@d1>To interpolate is to find a number between two printed ones. If you are halfway between two-0.2",
+         "@d2>And a safety"
+        ],
+        "k": [
+         "p2",
+         "p3"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1090,
+       150,
+       760
+      ],
+      "t": "@d1>To interpolate-0.1",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@d1>To interpolate",
+        "head": "Interpolate",
+        "body": "Find a number between two printed ones"
+       },
+       {
+        "t": "@d2>And a safety",
+        "head": "Safety margin",
+        "body": "Extra runway, added by you",
+        "num": "+50% in this course",
+        "tn": "@d2>And a safety margin is runway you add on purpose. The table adds none for you. This course adds {50|fifty} percent.-0.6"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "To interpolate is to find a number between two printed ones. If you are halfway between two rows, your answer is halfway between their numbers.",
+     "cite": [
+      "phak-11-20"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "And a safety margin is runway you add on purpose. The table adds none for you. This course adds {50|fifty} percent. Ask your instructor what to use.",
+     "cite": [
+      "phak-11-19",
+      "wb-margin"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

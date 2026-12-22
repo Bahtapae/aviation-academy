@@ -1,0 +1,500 @@
+{
+ "id": "wb-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five slips that give you the wrong CG",
+ "music": 1,
+ "poster": 9.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Gallons as pounds",
+   "about": "3D: the fuel tanks glow; the wrong number is crossed out and the right one written",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "zones": [
+      {
+       "t": "@b1>Mistake one: writing gallons-0.2",
+       "st": "fuel"
+      }
+     ],
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        6.6,
+        3.7,
+        -7.2
+       ],
+       "at": [
+        1.0,
+        1.75,
+        -3.4
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 40,
+     "y": 40
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       60,
+       690,
+       760
+      ],
+      "t": "@b1>Mistake one:-0.1",
+      "fs": 42,
+      "title": "The fuel row",
+      "items": [
+       {
+        "t": "@b1>Mistake one: writing gallons in the pounds column. {40|forty} gallons-0.6",
+        "name": "40 lb",
+        "vt": "@b1>Mistake one: writing gallons in the pounds column. {40|forty} gallons is not {40|forty} pounds.-0.5",
+        "ok": false
+       },
+       {
+        "t": "@b1>Mistake one: writing gallons in the pounds column. {40|forty} gallons is not {40|forty} pounds. Times {6|six}, it is {240|two hundred forty}.-0.4",
+        "name": "40 gal × 6 = 240 lb",
+        "vt": "@b1>Mistake one: writing gallons in the pounds column. {40|forty} gallons is not {40|forty} pounds. Times {6|six}, it is {240|two hundred forty}.",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The math is easy, and so are the mistakes. These five give you a wrong CG that still looks right.",
+     "cite": []
+    },
+    {
+     "id": "b1",
+     "text": "Mistake one: writing gallons in the pounds column. {40|forty} gallons is not {40|forty} pounds. Times {6|six}, it is {240|two hundred forty}. That one slip hides {200|two hundred} pounds, so the airplane looks much lighter than it is.",
+     "cite": [
+      "phak-10-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Averaging arms",
+   "about": "The worksheet with its arm column lit and crossed out, then the totals lit",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "ws",
+      "box": [
+       70,
+       180,
+       1060
+      ],
+      "t": 0.3,
+      "fs": 28,
+      "load": "s2",
+      "show": [],
+      "hi": [
+       {
+        "t": [
+         "@b2>Mistake two: averaging the arms.-0.6",
+         "@b2>Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is-0.1"
+        ],
+        "k": [
+         "empty.a",
+         "front.a",
+         "rear.a",
+         "b1.a",
+         "b2.a",
+         "fuel.a"
+        ]
+       },
+       {
+        "t": [
+         "@b2>Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is always total moment-0.4",
+         "@end"
+        ],
+        "k": [
+         "takeoff",
+         "cg"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1180,
+       330,
+       670
+      ],
+      "t": "@b2>Mistake two: averaging-0.3",
+      "fs": 36,
+      "items": [
+       {
+        "t": "@b2>Mistake two: averaging-0.2",
+        "name": "Average of the arms",
+        "vt": "@b2>Mistake two: averaging the arms. Never",
+        "ok": false
+       },
+       {
+        "t": "@b2>Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is-0.1",
+        "name": "Total moment ÷ total weight",
+        "vt": "@b2>Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is always total moment divided by total weight.-0.6",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is always total moment divided by total weight.",
+     "cite": [
+      "phak-10-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Someone else's numbers",
+   "about": "3D: the course airplane on the ramp with the others parked behind it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        9.5,
+        2.4,
+        3.0
+       ],
+       "at": [
+        -1.0,
+        0.8,
+        -4.0
+       ],
+       "fov": 38
+      },
+      {
+       "t": "@end",
+       "pos": [
+        10.2,
+        2.7,
+        0.6
+       ],
+       "at": [
+        -1.0,
+        0.8,
+        -4.4
+       ],
+       "fov": 37
+      }
+     ]
+    },
+    "train": false,
+    "words": [
+     {
+      "t": [
+       "@b3>Mistake three: borrowing another airplane's empty weight. The handbook's sample is only an example. Equipment gets added, and repairs change the weight. So two airplanes of the same model can have different records. Use the record-0.2",
+       "@end"
+      ],
+      "text": "Use its own record",
+      "at": {
+       "st": 30,
+       "y": 1.2,
+       "x": 0.6
+      },
+      "dx": -60,
+      "dy": -330,
+      "kind": "ok big"
+     }
+    ],
+    "say": [
+     {
+      "t": [
+       "@b3>Mistake three: borrowing-0.2",
+       "@b3>Mistake three: borrowing another airplane's empty weight. The handbook's sample is only an example. Equipment gets added, and repairs change the weight. So two airplanes of the same model can have different records. Use the record-0.4"
+      ],
+      "text": "Same model.\nDifferent record.",
+      "box": [
+       90,
+       84
+      ],
+      "fs": 104
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "Mistake three: borrowing another airplane's empty weight. The handbook's sample is only an example. Equipment gets added, and repairs change the weight. So two airplanes of the same model can have different records. Use the record of the one you fly.",
+     "cite": [
+      "phak-10-6",
+      "phak-10-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Minus signs and guesses",
+   "about": "3D cabin: the taxi fuel row with its two minus signs; then the people in their seats",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       880,
+       210,
+       960
+      ],
+      "t": "@b4>Mistake four: forgetting a minus sign. Taxi fuel-0.3",
+      "fs": 52,
+      "title": "Taxi fuel",
+      "lines": [
+       [
+        [
+         "@b4>Mistake four: forgetting a minus sign. Taxi fuel comes off the weight,-0.6",
+         "Weight:",
+         "mut"
+        ],
+        [
+         "@b4>Mistake four: forgetting a minus sign. Taxi fuel comes off the weight,-0.2",
+         "minus",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b4>Mistake four: forgetting a minus sign. Taxi fuel comes off the weight, and its moment-0.4",
+         "Moment:",
+         "mut"
+        ],
+        [
+         "@b4>Mistake four: forgetting a minus sign. Taxi fuel comes off the weight, and its moment comes off too.-0.5",
+         "minus",
+         "hot"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       880,
+       640,
+       960
+      ],
+      "t": "@b5>Mistake five:-0.1",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@b5>Mistake five: guessing-0.3",
+        "name": "A guess",
+        "vt": "@b5>Mistake five: guessing what people weigh.-0.3",
+        "ok": false
+       },
+       {
+        "t": "@b5>Mistake five: guessing what people weigh. Lists of standard weights exist, but they are not for you if the actual weights are available. So ask,-0.2",
+        "name": "The real weight",
+        "vt": "@b5>Mistake five: guessing what people weigh. Lists of standard weights exist, but they are not for you if the actual weights are available. So ask, and weigh the bags.-0.4",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "Mistake four: forgetting a minus sign. Taxi fuel comes off the weight, and its moment comes off too. And anything ahead of the datum has a minus moment.",
+     "cite": [
+      "phak-10-10",
+      "wb-sheet"
+     ]
+    },
+    {
+     "id": "b5",
+     "text": "Mistake five: guessing what people weigh. Lists of standard weights exist, but they are not for you if the actual weights are available. So ask, and weigh the bags.",
+     "cite": [
+      "phak-10-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module in five lines, then on to Study",
+   "demo": "wboard",
+   "cfg": {
+    "title": "The whole module",
+    "items": [
+     {
+      "t": "@c1>So here is the whole module. The datum-0.2",
+      "head": "Datum",
+      "body": "Where every arm starts: station zero"
+     },
+     {
+      "t": "@c1>So here is the whole module. The datum is station {0|zero}. An arm-0.2",
+      "head": "Arm",
+      "body": "Distance from the datum"
+     },
+     {
+      "t": "@c1>So here is the whole module. The datum is station {0|zero}. An arm is a distance from it. Weight times arm-0.2",
+      "head": "Moment",
+      "body": "Weight times arm"
+     },
+     {
+      "t": "@c1>So here is the whole module. The datum is station {0|zero}. An arm is a distance from it. Weight times arm is moment, and fuel goes in as pounds. Add the weights,-0.2",
+      "head": "Totals",
+      "body": "Add the weights, add the moments"
+     },
+     {
+      "t": "@c1>So here is the whole module. The datum is station {0|zero}. An arm is a distance from it. Weight times arm is moment, and fuel goes in as pounds. Add the weights, add the moments, divide,-0.4",
+      "head": "CG",
+      "body": "Total moment divided by total weight"
+     },
+     {
+      "t": "@c2>Now click Study.-0.2",
+      "head": "Next: Study",
+      "body": "Skill: Datum, arm and moment",
+      "big": "▶"
+     }
+    ],
+    "cols": 3,
+    "flat": "sec"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So here is the whole module. The datum is station {0|zero}. An arm is a distance from it. Weight times arm is moment, and fuel goes in as pounds. Add the weights, add the moments, divide, and you have the CG.",
+     "cite": [
+      "phak-10-5",
+      "phak-10-7"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Now click Study. The first step shows the datum and the ruler you just saw, and then the worksheet is yours. If a word slips away, come back to the key terms video.",
+     "cite": [
+      "acs-if"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

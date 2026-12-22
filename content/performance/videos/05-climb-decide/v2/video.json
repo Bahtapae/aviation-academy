@@ -1,0 +1,465 @@
+{
+ "id": "wb-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Rate, gradient, range, endurance",
+ "music": 2,
+ "poster": 20.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Per minute, per mile",
+   "about": "3D from behind, climbing toward a ridge; the two terms",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "place": {
+      "x": -1500,
+      "z": 0,
+      "h": 120,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 38,
+      "climb": 3
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -2.0,
+        3.4,
+        -20
+       ],
+       "at": [
+        6.6,
+        0.6,
+        4
+       ],
+       "fov": 42
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -1.0,
+        2.8,
+        -17.5
+       ],
+       "at": [
+        6.6,
+        0.6,
+        4
+       ],
+       "fov": 42
+      }
+     ]
+    },
+    "train": false,
+    "ridge": {
+     "x": -7200,
+     "z": 0,
+     "h": 427,
+     "l": 14000,
+     "d": 1500
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       70,
+       60,
+       860
+      ],
+      "t": 0.3,
+      "fs": 42,
+      "items": [
+       {
+        "t": "@b1>Rate of climb",
+        "head": "Rate of climb",
+        "body": "Height gained each minute"
+       },
+       {
+        "t": "@b2>Climb gradient",
+        "head": "Climb gradient",
+        "body": "Height gained each mile over the ground"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Rate of climb is the height you gain each minute. The table gives it in feet per minute. It answers one question: how soon will I be high enough?",
+     "cite": [
+      "phak-11-7",
+      "phak-11-23"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Climb gradient is the height you gain for each mile over the ground, in feet per nautical mile. The gradient is what gets you over a ridge. The faster you cross the ground, the smaller it is. And more weight or more altitude makes both of them smaller.",
+     "cite": [
+      "phak-11-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Best angle, best rate",
+   "about": "Two airplanes climb from the same spot for the same time: V X steeper, over the trees; V Y farther and higher (drawn for the idea, not to scale)",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "paths",
+      "box": [
+       70,
+       190,
+       1120
+      ],
+      "t": 0.3,
+      "fs": 32,
+      "xMax": 10,
+      "yMax": 5.2,
+      "note": "Not to scale",
+      "trees": {
+       "x": 4.1,
+       "h": 1.45
+      },
+      "level": "@b3>Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate of climb. It gains the most height in the shortest time.-0.3",
+      "lines": [
+       {
+        "t": [
+         "@b3>Two speeds go with them. {VX|V X} is the best angle-0.3",
+         "@b3>Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for+1.2"
+        ],
+        "k": 0.66,
+        "x": 5.0,
+        "name": "VX",
+        "nx": 2.4
+       },
+       {
+        "t": [
+         "@b3>Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate-0.3",
+         "@b3>Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate of climb. It gains the most height in the shortest time.-0.5"
+        ],
+        "k": 0.47,
+        "x": 8.6,
+        "tone": "b",
+        "name": "VY",
+        "nx": 6.4
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1230,
+       230,
+       620
+      ],
+      "t": "@b3>Two speeds",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@b3>Two speeds go with them. {VX|V X} is the best angle-0.7",
+        "head": "VX: best angle",
+        "body": "Most height in the shortest distance. For obstacles."
+       },
+       {
+        "t": "@b3>Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate-0.7",
+        "head": "VY: best rate",
+        "body": "Most height in the shortest time."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate of climb. It gains the most height in the shortest time.",
+     "cite": [
+      "phak-11-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Reading the cruise table",
+   "about": "Study's cruise table: the airspeed and fuel flow columns light as they are explained; the terms beside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       90,
+       960
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "tab": "cruise",
+      "cols": [
+       0,
+       1,
+       3,
+       4
+      ],
+      "rows": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "show": []
+     },
+     {
+      "type": "terms",
+      "box": [
+       1090,
+       170,
+       760
+      ],
+      "t": "@c1>True airspeed-0.1",
+      "fs": 40,
+      "items": [
+       {
+        "t": "@c1>True airspeed",
+        "head": "True airspeed (KTAS)",
+        "body": "Speed through the air"
+       },
+       {
+        "t": "@c1>True airspeed is how fast you really move through the air. The cruise table lists it as {KTAS|K-tass}, knots true airspeed. Add or subtract the wind, and you have groundspeed,-0.2",
+        "head": "Groundspeed",
+        "body": "Speed over the ground: true airspeed and the wind"
+       },
+       {
+        "t": "@c2>Fuel flow",
+        "head": "Fuel flow (GPH)",
+        "body": "Gallons burned each hour"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "True airspeed is how fast you really move through the air. The cruise table lists it as {KTAS|K-tass}, knots true airspeed. Add or subtract the wind, and you have groundspeed, how fast you move over the ground.",
+     "cite": [
+      "phak-11-23",
+      "phak-11-9"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Fuel flow is how many gallons the engine burns each hour. The table lists it as {GPH|G P H}. Multiply it by your time, and you know the fuel for the leg.",
+     "cite": [
+      "phak-11-9",
+      "phak-11-23"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Range and endurance",
+   "about": "3D in cruise: range and endurance defined; the headwind changes one and not the other",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "carryon",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 50
+     },
+     "place": {
+      "x": 900,
+      "z": -500,
+      "h": 420,
+      "hdg": 1.2
+     },
+     "fly": {
+      "v": 55
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.8,
+        2.6,
+        0.4
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.0
+       ],
+       "fov": 47
+      },
+      {
+       "t": "@end",
+       "pos": [
+        8.3,
+        2.2,
+        -0.4
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1020,
+       100,
+       820
+      ],
+      "t": "@d1>Now two words that sound alike. Range is-0.1",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@d1>Now two words that sound alike. Range is",
+        "head": "Range: how far",
+        "body": "A headwind cuts it"
+       },
+       {
+        "t": "@d1>Now two words that sound alike. Range is how far you can fly. Endurance is",
+        "head": "Endurance: how long",
+        "body": "The wind does not change it"
+       },
+       {
+        "t": "@d2>And reserve",
+        "head": "Reserve fuel",
+        "body": "Fuel you plan not to use"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now two words that sound alike. Range is how far you can fly. Endurance is how long you can fly. A headwind cuts your range, because each hour covers fewer miles. It does not change your endurance, because the engine burns the same fuel each hour.",
+     "cite": [
+      "phak-11-9"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "And reserve fuel is fuel you plan not to use. It is there for the day the plan is wrong. The rules ask for {30|thirty} minutes by day, and {45|forty-five} at night.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

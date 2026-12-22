@@ -1,0 +1,618 @@
+{
+ "id": "wb-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A whole worksheet, one row at a time",
+ "music": 3,
+ "poster": 60.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Row by row",
+   "about": "3D: people, the backpack and the fuel appear in the airplane; the worksheet beside it fills in one cell at a time as each number is read",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 0,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ],
+     "fades": [
+      {
+       "who": "pilot",
+       "t": [
+        "@a1>Let's fill in a worksheet. The pilot weighs-0.2",
+        "@a1>Let's fill in a worksheet. The pilot weighs+0.6"
+       ],
+       "to": 1
+      },
+      {
+       "who": "front",
+       "t": [
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger-0.6",
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger+0.2"
+       ],
+       "to": 1
+      },
+      {
+       "who": "rearL",
+       "t": [
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty}, and a friend-0.1",
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty}, and a friend+0.7"
+       ],
+       "to": 1
+      }
+     ],
+     "moves": [
+      {
+       "bag": "backpack",
+       "to": "b1",
+       "t": [
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty}, and a friend in the back {150|one hundred fifty}. There is-0.1",
+        "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty}, and a friend in the back {150|one hundred fifty}. There is a {40|forty}-pound backpack+0.3"
+       ]
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds,-0.9",
+       "@b1>First row:-0.2"
+      ],
+      "text": "Pilot",
+      "at": {
+       "x": 0.35,
+       "y": 1.5,
+       "st": 40
+      },
+      "num": "180 lb",
+      "dx": -270,
+      "dy": -250,
+      "kind": "front sm"
+     },
+     {
+      "t": [
+       "@a1>Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty},-0.9",
+       "@b1>First row:-0.2"
+      ],
+      "text": "Front",
+      "at": {
+       "x": -0.35,
+       "y": 1.55,
+       "st": 40
+      },
+      "num": "140 lb",
+      "dx": 60,
+      "dy": -330,
+      "kind": "front sm"
+     }
+    ],
+    "cards": [
+     {
+      "type": "ws",
+      "box": [
+       800,
+       100,
+       1060
+      ],
+      "t": "@b1>First row:-0.3",
+      "fs": 28,
+      "title": "Loading worksheet",
+      "load": "s2",
+      "cols": [
+       "w",
+       "a",
+       "i"
+      ],
+      "show": [
+       {
+        "t": "@b1>First row: the airplane itself. Its record says {1,705|one thousand seven hundred five} pounds-1.2",
+        "k": [
+         "empty.w"
+        ]
+       },
+       {
+        "t": "@b1>First row: the airplane itself. Its record says {1,705|one thousand seven hundred five} pounds at {40|forty} inches,-0.7",
+        "k": [
+         "empty.a"
+        ]
+       },
+       {
+        "t": "@b1>First row: the airplane itself. Its record says {1,705|one thousand seven hundred five} pounds at {40|forty} inches, so the index is {68.20|sixty-eight point two zero}.-1.2",
+        "k": [
+         "empty.i"
+        ]
+       },
+       {
+        "t": "@b2>Front seats: {180|one hundred eighty} plus {140|one hundred forty} is {320|three hundred twenty} pounds.-1.0",
+        "k": [
+         "front.w"
+        ]
+       },
+       {
+        "t": "@b2>Front seats: {180|one hundred eighty} plus {140|one hundred forty}-0.9",
+        "k": [
+         "front.n"
+        ]
+       },
+       {
+        "t": "@b2>Front seats: {180|one hundred eighty} plus {140|one hundred forty} is {320|three hundred twenty} pounds. Times {37|thirty-seven} inches-0.8",
+        "k": [
+         "front.a"
+        ]
+       },
+       {
+        "t": "@b2>Front seats: {180|one hundred eighty} plus {140|one hundred forty} is {320|three hundred twenty} pounds. Times {37|thirty-seven} inches, the index is {11.84|eleven point eight four}.-1.2",
+        "k": [
+         "front.i"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty}-0.6",
+        "k": [
+         "rear.w"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three},-0.7",
+        "k": [
+         "rear.a"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}.-1.1",
+        "k": [
+         "rear.i"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty}-0.5",
+        "k": [
+         "b1.w"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five},-0.7",
+        "k": [
+         "b1.a"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five}, {3.80|three point eight zero}.-0.9",
+        "k": [
+         "b1.i"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five}, {3.80|three point eight zero}. Fuel: {240|two hundred forty}-0.9",
+        "k": [
+         "fuel.w"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five}, {3.80|three point eight zero}. Fuel: {240|two hundred forty} times {48|forty-eight},-0.7",
+        "k": [
+         "fuel.a"
+        ]
+       },
+       {
+        "t": "@b3>Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five}, {3.80|three point eight zero}. Fuel: {240|two hundred forty} times {48|forty-eight}, {11.52|eleven point five two}.-1.1",
+        "k": [
+         "fuel.i"
+        ]
+       },
+       {
+        "t": "@c1>Add them up. The ramp weight is {2,455|two thousand four hundred fifty-five} pounds,-1.5",
+        "k": [
+         "ramp.w"
+        ]
+       },
+       {
+        "t": "@c1>Add them up. The ramp weight is {2,455|two thousand four hundred fifty-five} pounds, with an index of {106.31|one hundred six point three one}.-1.3",
+        "k": [
+         "ramp.i"
+        ]
+       },
+       {
+        "t": "@c2>Taxi fuel takes away {8|eight} pounds-0.6",
+        "k": [
+         "taxi.w"
+        ]
+       },
+       {
+        "t": "@c2>Taxi fuel takes away {8|eight} pounds, and {0.38|zero point three eight}-0.9",
+        "k": [
+         "taxi.i"
+        ]
+       },
+       {
+        "t": "@c2>Taxi fuel takes away {8|eight} pounds, and {0.38|zero point three eight} of index. The takeoff weight is {2,447|two thousand four hundred forty-seven} pounds,-1.5",
+        "k": [
+         "takeoff.w"
+        ]
+       },
+       {
+        "t": "@c2>Taxi fuel takes away {8|eight} pounds, and {0.38|zero point three eight} of index. The takeoff weight is {2,447|two thousand four hundred forty-seven} pounds, index {105.93|one hundred five point nine three}.-1.3",
+        "k": [
+         "takeoff.i"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let's fill in a worksheet. The pilot weighs {180|one hundred eighty} pounds, the front passenger {140|one hundred forty}, and a friend in the back {150|one hundred fifty}. There is a {40|forty}-pound backpack, and {40|forty} gallons of fuel.",
+     "cite": [
+      "wb-sheet"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "First row: the airplane itself. Its record says {1,705|one thousand seven hundred five} pounds at {40|forty} inches, so the index is {68.20|sixty-eight point two zero}.",
+     "cite": [
+      "wb-sheet",
+      "phak-10-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Front seats: {180|one hundred eighty} plus {140|one hundred forty} is {320|three hundred twenty} pounds. Times {37|thirty-seven} inches, the index is {11.84|eleven point eight four}.",
+     "cite": [
+      "phak-10-7",
+      "wb-sheet"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Rear seats: {150|one hundred fifty} times {73|seventy-three}, index {10.95|ten point nine five}. Backpack: {40|forty} times {95|ninety-five}, {3.80|three point eight zero}. Fuel: {240|two hundred forty} times {48|forty-eight}, {11.52|eleven point five two}.",
+     "cite": [
+      "phak-10-2",
+      "tcds",
+      "wb-sheet"
+     ]
+    },
+    {
+     "id": "c1",
+     "text": "Add them up. The ramp weight is {2,455|two thousand four hundred fifty-five} pounds, with an index of {106.31|one hundred six point three one}.",
+     "cite": [
+      "phak-10-7"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Taxi fuel takes away {8|eight} pounds, and {0.38|zero point three eight} of index. The takeoff weight is {2,447|two thousand four hundred forty-seven} pounds, index {105.93|one hundred five point nine three}.",
+     "cite": [
+      "phak-10-5",
+      "wb-sheet"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One division",
+   "about": "3D side view: the CG symbol lands at its station while the division is written out",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.42,
+        -3.55
+       ],
+       "at": [
+        0,
+        0.72,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "datum": [
+      {
+       "t": 0,
+       "on": true
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.03,
+     "x": 40,
+     "y": 45
+    },
+    "cg": [
+     {
+      "t": [
+       "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}. The CG is {43.29|forty-three point two nine} inches-1.2",
+       "@end"
+      ],
+      "st": 43.29,
+      "y": 1.1,
+      "x": 0.35,
+      "r": 40
+     }
+    ],
+    "arms": [
+     {
+      "t": [
+       "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}. The CG is {43.29|forty-three point two nine} inches-0.8",
+       "@end"
+      ],
+      "st": 43.29,
+      "y": 2.0,
+      "x": 0.35,
+      "text": "CG",
+      "num": "43.29 in"
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       250,
+       815,
+       1420
+      ],
+      "t": 0.4,
+      "fs": 60,
+      "lines": [
+       [
+        [
+         "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}.-2.6",
+         "105,926"
+        ],
+        [
+         "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight-0.2",
+         "÷",
+         "mut"
+        ],
+        [
+         "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}.-1.5",
+         "2,447"
+        ],
+        [
+         "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}. The CG is-0.2",
+         "="
+        ],
+        [
+         "@d1>Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}. The CG is {43.29|forty-three point two nine} inches-1.2",
+         "43.29 in",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Last step: divide. The takeoff moment is {105,926|one hundred five thousand nine hundred twenty-six}. The weight is {2,447|two thousand four hundred forty-seven}. The CG is {43.29|forty-three point two nine} inches behind the datum.",
+     "cite": [
+      "phak-10-7",
+      "wb-sheet"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A sense check",
+   "about": "Board: a quick sanity check of the answer",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Does it make sense?",
+    "items": [
+     {
+      "t": "@e1>Most of the weight is the airplane itself,-0.6",
+      "head": "The airplane pulls to the front",
+      "body": "It is most of the weight.",
+      "num": "40 in",
+      "tn": "@e1>Most of the weight is the airplane itself, at {40|forty} inches.-0.7"
+     },
+     {
+      "t": "@e1>Most of the weight is the airplane itself, at {40|forty} inches. The back seat,-0.1",
+      "head": "The loads behind pull it back",
+      "body": "Only a little: they weigh much less"
+     },
+     {
+      "t": "@e1>Most of the weight is the airplane itself, at {40|forty} inches. The back seat, the bag and the fuel pull the CG back a little. So the low forties-0.4",
+      "head": "Low forties: right",
+      "body": "Between the empty airplane and the back seat",
+      "tone": "ok",
+      "big": "✓"
+     },
+     {
+      "t": "@e1>Most of the weight is the airplane itself, at {40|forty} inches. The back seat, the bag and the fuel pull the CG back a little. So the low forties is right. If you get-0.2",
+      "head": "A lost decimal point",
+      "body": "Divide again",
+      "num": "4.3 in",
+      "tn": "@e1>Most of the weight is the airplane itself, at {40|forty} inches. The back seat, the bag and the fuel pull the CG back a little. So the low forties is right. If you get {4.3|four point three},-0.8",
+      "tone": "no",
+      "big": "✕"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Most of the weight is the airplane itself, at {40|forty} inches. The back seat, the bag and the fuel pull the CG back a little. So the low forties is right. If you get {4.3|four point three}, you lost a decimal point.",
+     "cite": [
+      "wbh-2-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next",
+   "about": "3D: the loaded airplane on the ramp",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.6,
+        1.6,
+        2.6
+       ],
+       "at": [
+        0,
+        1.1,
+        -3.2
+       ],
+       "fov": 38
+      },
+      {
+       "t": "@end",
+       "pos": [
+        8.2,
+        1.7,
+        1.2
+       ],
+       "at": [
+        0,
+        1.1,
+        -3.4
+       ],
+       "fov": 38
+      }
+     ]
+    },
+    "train": false,
+    "say": [
+     {
+      "t": [
+       "@f1>But is",
+       "@end"
+      ],
+      "text": "Is it allowed?",
+      "box": [
+       90,
+       90
+      ],
+      "fs": 118
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "But is it allowed? That is the next module.",
+     "cite": [
+      "tcds"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

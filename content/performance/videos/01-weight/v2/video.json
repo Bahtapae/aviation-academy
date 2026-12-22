@@ -1,0 +1,776 @@
+{
+ "id": "wb-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Datum, arm, moment: the words on the worksheet",
+ "music": 1,
+ "poster": 30.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Words on a worksheet",
+   "about": "3D: the airplane on the ramp beside the blank worksheet",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "ws",
+      "box": [
+       800,
+       130,
+       1060
+      ],
+      "t": 0.4,
+      "fs": 28,
+      "title": "The worksheet",
+      "load": "core",
+      "show": [],
+      "hi": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The worksheet is full of words that sound hard. Each one is a simple idea you can point to on the airplane.",
+     "cite": [
+      "phak-10-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Datum, station, arm",
+   "about": "3D side view, cabin cut open: the datum plane at the firewall, a ruler under the airplane, and the arm of each load",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.7,
+        -3.55
+       ],
+       "at": [
+        0,
+        1.0,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "datum": [
+      {
+       "t": "@b1>Start with the datum.-0.3",
+       "on": true
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.02,
+     "x": 40,
+     "y": 60
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       70,
+       40,
+       1180
+      ],
+      "t": 0.4,
+      "fs": 35,
+      "solo": true,
+      "items": [
+       {
+        "t": "@b1>Start with the datum.-0.4",
+        "head": "Datum",
+        "body": "The imaginary vertical plane every distance is measured from"
+       },
+       {
+        "t": "@b2>A station-0.2",
+        "head": "Station",
+        "body": "A distance from the datum, in inches"
+       },
+       {
+        "t": "@b3>An arm-0.2",
+        "head": "Arm",
+        "body": "The distance from the datum to the center of one load"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Start with the datum. It is an imaginary vertical plane that every distance is measured from. On the {172S|one seventy-two S}, it is at the lower front face-0.6",
+       "@b2>A station+0.2"
+      ],
+      "text": "Lower front face of the firewall",
+      "at": {
+       "st": 0,
+       "y": 0.62,
+       "x": 0.35
+      },
+      "dx": -20,
+      "dy": 300,
+      "kind": "hot"
+     }
+    ],
+    "ruler": {
+     "t": [
+      "@b2>A station",
+      "@end"
+     ],
+     "from": -22,
+     "to": 146,
+     "y": -0.45,
+     "x": 0.35,
+     "marks": [
+      {
+       "t": "@b2>A station is a distance from the datum, in inches. The datum itself is station {0|zero}.-0.7",
+       "st": 0,
+       "kind": "hot",
+       "name": "Datum",
+       "num": "0",
+       "dy": 74
+      },
+      {
+       "t": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot-0.2",
+       "st": 37,
+       "kind": "front",
+       "name": "Pilot",
+       "num": "37",
+       "nt": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches,-0.9",
+       "dy": 74,
+       "top": 1.25
+      },
+      {
+       "t": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats-0.4",
+       "st": 73,
+       "kind": "rear",
+       "name": "Rear",
+       "num": "73",
+       "nt": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three},-0.5",
+       "dy": 74,
+       "top": 1.25
+      },
+      {
+       "t": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three}, Baggage Area {1|one}-0.5",
+       "st": 95,
+       "kind": "b1",
+       "name": "Area 1",
+       "num": "95",
+       "nt": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three}, Baggage Area {1|one} at {95|ninety-five},-0.4",
+       "dy": 74,
+       "top": 0.75
+      },
+      {
+       "t": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three}, Baggage Area {1|one} at {95|ninety-five}, and Area {2|two}-0.3",
+       "st": 123,
+       "kind": "b2",
+       "name": "Area 2",
+       "num": "123",
+       "nt": "@b3>An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three}, Baggage Area {1|one} at {95|ninety-five}, and Area {2|two} at {123|one hundred twenty-three}.-0.9",
+       "dy": 74,
+       "top": 0.85
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Start with the datum. It is an imaginary vertical plane that every distance is measured from. On the {172S|one seventy-two S}, it is at the lower front face of the firewall.",
+     "cite": [
+      "phak-10-5",
+      "tcds"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "A station is a distance from the datum, in inches. The datum itself is station {0|zero}.",
+     "cite": [
+      "phak-10-5"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "An arm is that distance for one load, measured to its center. Here, the pilot is at about {37|thirty-seven} inches, the rear seats at {73|seventy-three}, Baggage Area {1|one} at {95|ninety-five}, and Area {2|two} at {123|one hundred twenty-three}.",
+     "cite": [
+      "phak-10-4",
+      "wb-sheet",
+      "tcds"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Moment",
+   "about": "3D side view: the arm grows from the datum to the pilot, a weight arrow drops, and the product is written out",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.42,
+        -3.55
+       ],
+       "at": [
+        0,
+        0.72,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "datum": [
+      {
+       "t": 0,
+       "on": true
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.03,
+     "x": 35,
+     "y": 45
+    },
+    "arms": [
+     {
+      "t": [
+       "@c1>Multiply a load's weight by its arm,-0.5",
+       "@end"
+      ],
+      "st": 37,
+      "y": 2.0,
+      "x": 0.35,
+      "text": "Arm"
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@c1>Multiply a load's weight-0.5",
+       "@end"
+      ],
+      "at": {
+       "st": 37,
+       "y": 0.95,
+       "x": 0.35
+      },
+      "dir": "down",
+      "len": 190,
+      "kind": "front",
+      "text": "Weight",
+      "dx": 150,
+      "dy": -70,
+      "grow": [
+       {
+        "t": [
+         "@c1>Multiply a load's weight by its arm, and you get its moment. That is the turning effect of the load about the datum. More weight,-0.3",
+         "@c1>Multiply a load's weight by its arm, and you get its moment. That is the turning effect of the load about the datum. More weight,+0.5"
+        ],
+        "len": 270
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       330,
+       775,
+       1260
+      ],
+      "t": "@c1>Multiply",
+      "fs": 58,
+      "lines": [
+       [
+        [
+         "@c1>Multiply a load's weight-0.4",
+         "Weight"
+        ],
+        [
+         "@c1>Multiply a load's weight by its arm,-0.6",
+         "×",
+         "mut"
+        ],
+        [
+         "@c1>Multiply a load's weight by its arm,-0.5",
+         "arm"
+        ],
+        [
+         "@c1>Multiply a load's weight by its arm, and you get its moment.-0.6",
+         "=",
+         "mut"
+        ],
+        [
+         "@c1>Multiply a load's weight by its arm, and you get its moment.-0.5",
+         "moment",
+         "res"
+        ]
+       ],
+       [
+        [
+         "@c2>Moments are measured in pound-inches,-0.6",
+         "Pound-inches (lb-in).",
+         "mut"
+        ],
+        [
+         "@c2>Moments are measured in pound-inches, and they get large. So the worksheet also divides them by {1,000|one thousand}.-0.9",
+         "Divided by 1,000:"
+        ],
+        [
+         "@c2>Moments are measured in pound-inches, and they get large. So the worksheet also divides them by {1,000|one thousand}. That is the moment index.-0.6",
+         "moment index",
+         "hot"
+        ]
+       ]
+      ],
+      "sm": [
+       1
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Multiply a load's weight by its arm, and you get its moment. That is the turning effect of the load about the datum. More weight, or a longer arm, makes a bigger moment.",
+     "cite": [
+      "phak-10-6",
+      "phak-10-5"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Moments are measured in pound-inches, and they get large. So the worksheet also divides them by {1,000|one thousand}. That is the moment index.",
+     "cite": [
+      "phak-10-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three weights",
+   "about": "3D: the empty airplane; then the people, the bags and the fuel appear in it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 0,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ],
+     "fades": [
+      {
+       "who": "pilot",
+       "t": [
+        "@d2>Ramp weight",
+        "@d2>Ramp weight+0.6"
+       ],
+       "to": 1
+      },
+      {
+       "who": "front",
+       "t": [
+        "@d2>Ramp weight+0.4",
+        "@d2>Ramp weight+1.0"
+       ],
+       "to": 1
+      },
+      {
+       "who": "rearL",
+       "t": [
+        "@d2>Ramp weight+0.8",
+        "@d2>Ramp weight+1.4"
+       ],
+       "to": 1
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       860,
+       190,
+       960
+      ],
+      "t": 0.3,
+      "fs": 36,
+      "items": [
+       {
+        "t": "@d1>Basic empty weight-0.6",
+        "head": "Basic empty weight",
+        "body": "The airplane itself: equipment, full oil and unusable fuel. From its own records."
+       },
+       {
+        "t": "@d2>Ramp weight-0.3",
+        "head": "Ramp weight",
+        "body": "Everything on board before engine start"
+       },
+       {
+        "t": "@d2>Ramp weight is everything on board before engine start. Take away the fuel for start, taxi and the runup, and you have takeoff weight.-0.7",
+        "head": "Takeoff weight",
+        "body": "Ramp weight minus the fuel for start, taxi and runup"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Basic empty weight is the airplane before you load it, with its installed equipment, full oil, and the fuel that cannot be used. It comes from the airplane's own records.",
+     "cite": [
+      "phak-10-4",
+      "phak-10-5",
+      "phak-10-6"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Ramp weight is everything on board before engine start. Take away the fuel for start, taxi and the runup, and you have takeoff weight.",
+     "cite": [
+      "phak-10-5",
+      "wb-sheet"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Center of gravity",
+   "about": "3D side view: the CG symbol appears; its arm is drawn from the datum; the division is written out",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.42,
+        -3.55
+       ],
+       "at": [
+        0,
+        0.72,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "datum": [
+      {
+       "t": 0,
+       "on": true
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.03,
+     "x": 40,
+     "y": 45
+    },
+    "cg": [
+     {
+      "t": [
+       "@e1>And the CG-0.4",
+       "@end"
+      ],
+      "st": 47.0,
+      "y": 1.1,
+      "x": 0.35,
+      "r": 40
+     }
+    ],
+    "arms": [
+     {
+      "t": [
+       "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total moment divided by the total weight, and it comes out in inches-0.6",
+       "@end"
+      ],
+      "st": 47.0,
+      "y": 2.0,
+      "x": 0.35,
+      "text": "CG, in inches"
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       250,
+       820,
+       1420
+      ],
+      "t": "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total-0.3",
+      "fs": 62,
+      "lines": [
+       [
+        [
+         "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total-0.1",
+         "CG ="
+        ],
+        [
+         "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total moment-0.6",
+         "total moment"
+        ],
+        [
+         "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total moment divided by-0.4",
+         "÷",
+         "mut"
+        ],
+        [
+         "@e1>And the CG is the point where the whole loaded airplane would balance. It is the total moment divided by the total weight,-0.6",
+         "total weight"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And the CG is the point where the whole loaded airplane would balance. It is the total moment divided by the total weight, and it comes out in inches from the datum.",
+     "cite": [
+      "phak-10-4",
+      "phak-10-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Keep these",
+   "about": "Board: the four words to keep",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Think of it this way",
+    "items": [
+     {
+      "t": "@f1>When Study says arm,-0.4",
+      "head": "Arm",
+      "body": "Distance from the datum"
+     },
+     {
+      "t": "@f1>When Study says arm, think distance. When it says moment,-0.5",
+      "head": "Moment",
+      "body": "Weight times distance"
+     },
+     {
+      "t": "@f1>When Study says arm, think distance. When it says moment, think weight times distance. Everything else-0.2",
+      "head": "Totals",
+      "body": "Add the weights. Add the moments."
+     }
+    ],
+    "cols": 3,
+    "flat": "sec"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "When Study says arm, think distance. When it says moment, think weight times distance. Everything else on the worksheet is adding.",
+     "cite": [
+      "phak-10-7"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

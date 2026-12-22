@@ -13,8 +13,9 @@ import { board } from './board.js';
 import { plane3d } from './plane3d.js';
 import { seesaw } from './seesaw.js';
 import { envelope } from './envelope.js';
+import { wbf, wboard, wend } from './wbf.js';
 
-const DEMOS = Object.fromEntries([cgTail, endCard, rampLoad, liftoff, tour, board, plane3d, seesaw, envelope].map((d) => [d.id, d]));
+const DEMOS = Object.fromEntries([cgTail, endCard, rampLoad, liftoff, tour, board, plane3d, seesaw, envelope, wbf, wboard, wend].map((d) => [d.id, d]));
 const get = (p) => fetch('../data/' + p, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
 
 async function start() {

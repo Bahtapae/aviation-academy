@@ -1,0 +1,459 @@
+{
+ "id": "wb-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Is this runway long enough?",
+ "music": 0,
+ "poster": 20.0,
+ "verify": [
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Twice every flight",
+   "about": "3D: the airplane rolls and lifts off, seen from beside the runway",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 420,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 14,
+      "acc": 1.05,
+      "rot": {
+       "t": [
+        11.4,
+        13.4
+       ],
+       "deg": 7
+      },
+      "lift": {
+       "t": 13,
+       "rate": 0.8,
+       "pow": 1.4
+      }
+     },
+     "prop": 2300,
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -7.5,
+        1.9,
+        6.6
+       ],
+       "at": [
+        -0.6,
+        1.5,
+        -1.6
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -6.2,
+        1.5,
+        8.4
+       ],
+       "at": [
+        -0.4,
+        1.6,
+        -1.8
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "train": false,
+    "say": [
+     {
+      "t": [
+       "@a1>Every flight asks the same question twice. Is this runway-0.1",
+       "@a2>It is worth"
+      ],
+      "text": "Long enough?",
+      "box": [
+       90,
+       84
+      ],
+      "fs": 118
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every flight asks the same question twice. Is this runway long enough to leave? And is the next one long enough to stop?",
+     "cite": [
+      "acs-if"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "It is worth getting right. Most accidents caused by pilots happen during takeoff and landing, and landing has the most of all.",
+     "cite": [
+      "phak-11-12",
+      "phak-11-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two numbers",
+   "about": "3D: the airplane at the start of a runway with trees at the end; below, the takeoff drawn to scale with its two distances",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 300,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        321,
+        2.4,
+        10
+       ],
+       "at": [
+        282.7,
+        -5.9,
+        1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "trees": {
+     "x": -80,
+     "z": 0,
+     "n": 30,
+     "w": 150
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 2600,
+      "P": {
+       "elev": 3000,
+       "altim": 29.92,
+       "oat": 20,
+       "kind": "takeoff"
+      },
+      "runs": [
+       {
+        "t": [
+         "@b1>The handbook answers in feet, and it gives you two numbers. At {3,000|three thousand} feet-0.2",
+         "@b1>The handbook answers in feet, and it gives you two numbers. At {3,000|three thousand} feet and {20|twenty} degrees, the ground roll is {1,310|one thousand three hundred ten} feet. The total, until the airplane is {50|fifty} feet high, is {2,240|two thousand two hundred forty} feet.-0.4"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": "@b1>The handbook answers in feet, and it gives you two numbers. At {3,000|three thousand} feet and {20|twenty} degrees, the ground roll is {1,310|one thousand three hundred ten} feet.-1.2",
+        "k": [
+         "gr"
+        ]
+       },
+       {
+        "t": "@b1>The handbook answers in feet, and it gives you two numbers. At {3,000|three thousand} feet and {20|twenty} degrees, the ground roll is {1,310|one thousand three hundred ten} feet. The total, until the airplane is {50|fifty} feet high, is {2,240|two thousand two hundred forty} feet.-1.3",
+        "k": [
+         "tot"
+        ]
+       },
+       {
+        "t": "@b2>Now say the runway is {2,600|two thousand six hundred} feet-1.2",
+        "k": [
+         "end"
+        ]
+       },
+       {
+        "t": "@b2>Now say the runway is {2,600|two thousand six hundred} feet long, with trees at the end. The first number looks easy. But the second one is what gets you over the trees, and it leaves only {360|three hundred sixty} feet.-1.0",
+        "k": [
+         "left"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The handbook answers in feet, and it gives you two numbers. At {3,000|three thousand} feet and {20|twenty} degrees, the ground roll is {1,310|one thousand three hundred ten} feet. The total, until the airplane is {50|fifty} feet high, is {2,240|two thousand two hundred forty} feet.",
+     "cite": [
+      "wb-tables",
+      "phak-11-20",
+      "phak-11-21"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Now say the runway is {2,600|two thousand six hundred} feet long, with trees at the end. The first number looks easy. But the second one is what gets you over the trees, and it leaves only {360|three hundred sixty} feet.",
+     "cite": [
+      "wb-tables",
+      "phak-11-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What stretches it",
+   "about": "Two bars: the takeoff distance grows with weight, and with a tailwind",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       180,
+       210,
+       1560
+      ],
+      "t": 0.3,
+      "fs": 66,
+      "items": [
+       {
+        "t": "@c1>And those numbers move. {10|ten} percent more-0.2",
+        "head": "10% more weight",
+        "num": "at least 21% more distance",
+        "tn": "@c1>And those numbers move. {10|ten} percent more weight means at least {21|twenty-one} percent more-0.6"
+       },
+       {
+        "t": "@c1>And those numbers move. {10|ten} percent more weight means at least {21|twenty-one} percent more takeoff distance. A tailwind-0.1",
+        "head": "Tailwind, 10% of takeoff speed",
+        "num": "about 21% more distance",
+        "tn": "@c1>And those numbers move. {10|ten} percent more weight means at least {21|twenty-one} percent more takeoff distance. A tailwind of only {10|ten} percent of your takeoff speed adds about {21|twenty-one}-0.2"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And those numbers move. {10|ten} percent more weight means at least {21|twenty-one} percent more takeoff distance. A tailwind of only {10|ten} percent of your takeoff speed adds about {21|twenty-one} percent too. Hot air and high airports stretch it further, as you saw in the last module.",
+     "cite": [
+      "phak-11-14",
+      "phak-11-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you will do",
+   "about": "3D: the airplane parked; the steps of the module are listed",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1000,
+       170,
+       820
+      ],
+      "t": "@d1>And the tables come from test flights, in a new airplane,-0.4",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@d1>And the tables come from test flights, in a new airplane,-0.3",
+        "name": "Leave extra room",
+        "body": "The tables come from a new airplane",
+        "vt": "@d1>And the tables come from test flights, in a new airplane, in good working order, flown with average skill. Your airplane may not be new. If anything is worse than that, the real distance is longer. So you leave",
+        "ok": true
+       },
+       {
+        "t": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables,-0.2",
+        "name": "Read the table",
+        "vt": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables,+0.3",
+        "ok": true
+       },
+       {
+        "t": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them-0.2",
+        "name": "Correct it for wind and grass",
+        "vt": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them+0.4",
+        "ok": true
+       },
+       {
+        "t": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them for wind and for grass, add a margin,-0.2",
+        "name": "Add a margin",
+        "vt": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them for wind and for grass, add a margin,+0.3",
+        "ok": true
+       },
+       {
+        "t": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them for wind and for grass, add a margin, and then decide-0.1",
+        "name": "Compare with the runway",
+        "vt": "@e1>The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them for wind and for grass, add a margin, and then decide+0.5",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the tables come from test flights, in a new airplane, in good working order, flown with average skill. Your airplane may not be new. If anything is worse than that, the real distance is longer. So you leave extra room.",
+     "cite": [
+      "phak-11-19"
+     ]
+    },
+    {
+     "id": "e1",
+     "text": "The regulations ask for this too: before a flight, know the runway lengths, and your takeoff and landing distances. In this module you will read the tables, correct them for wind and for grass, add a margin, and then decide if the runway works.",
+     "cite": [
+      "cfr-91-103",
+      "acs-if",
+      "phak-11-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

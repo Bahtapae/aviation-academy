@@ -1,0 +1,540 @@
+{
+ "id": "wb-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five last mistakes, and all of Section 5",
+ "music": 1,
+ "poster": 5.0,
+ "verify": [
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Per minute is not per mile",
+   "about": "3D from behind, climbing toward the ridge; the wrong and the right measure",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "place": {
+      "x": -1500,
+      "z": 0,
+      "h": 120,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 38,
+      "climb": 3
+     },
+     "prop": 2300,
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -2.0,
+        3.4,
+        -20
+       ],
+       "at": [
+        6.6,
+        0.6,
+        4
+       ],
+       "fov": 42
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -1.0,
+        2.8,
+        -17.5
+       ],
+       "at": [
+        6.6,
+        0.6,
+        4
+       ],
+       "fov": 42
+      }
+     ]
+    },
+    "train": false,
+    "ridge": {
+     "x": -7200,
+     "z": 0,
+     "h": 427,
+     "l": 14000,
+     "d": 1500
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       70,
+       60,
+       860
+      ],
+      "t": 0.3,
+      "fs": 44,
+      "items": [
+       {
+        "t": "@b1>Mistake one: judging a ridge by feet per minute.-0.2",
+        "name": "Feet per minute",
+        "vt": "@b1>Mistake one: judging a ridge by feet per minute.+0.3",
+        "ok": false
+       },
+       {
+        "t": "@b1>Mistake one: judging a ridge by feet per minute. Use feet per-0.1",
+        "name": "Feet per mile over the ground",
+        "vt": "@b1>Mistake one: judging a ridge by feet per minute. Use feet per+0.5",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake one: judging a ridge by feet per minute. Use feet per mile, and remember that a tailwind makes the climb shallower over the ground. The rate can look fine, and the ridge can still win.",
+     "cite": [
+      "phak-11-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Rows and edges",
+   "about": "Study's takeoff table with its last column lit and nothing beyond it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       80,
+       1040
+      ],
+      "t": [
+       "@b2$+0.1",
+       null
+      ],
+      "fs": 29,
+      "tab": "to2550",
+      "cols": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "rows": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "show": [
+       {
+        "t": "@b3>Mistake three: going past the edge of a table. It is {45|forty-five} degrees, and the last column is {40|forty}.-0.3",
+        "k": [
+         "t4"
+        ]
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@b3>Mistake three: going past the edge of a table. It is {45|forty-five} degrees, and the last column-0.1",
+         "@end"
+        ],
+        "k": "t4"
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "box": [
+       70,
+       80,
+       1040
+      ],
+      "t": [
+       0.3,
+       "@b2$+0.1"
+      ],
+      "fs": 32,
+      "tab": "tfd",
+      "cols": [
+       0,
+       3,
+       4,
+       5
+      ],
+      "rows": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "show": [],
+      "hi": [
+       {
+        "t": [
+         "@b2>Mistake two: reading one row of the climb table. The rows count from sea level, so subtract-0.1",
+         "@end"
+        ],
+        "k": [
+         "p2",
+         "p6"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1170,
+       150,
+       680
+      ],
+      "t": "@b2>Mistake two: reading one row-0.2",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@b2>Mistake two: reading one row-0.1",
+        "name": "One row",
+        "vt": "@b2>Mistake two: reading one row of the climb table. The rows count",
+        "ok": false
+       },
+       {
+        "t": "@b2>Mistake two: reading one row of the climb table. The rows count from sea level, so subtract-0.1",
+        "name": "The row you climb to, minus the row you start from",
+        "vt": "@b2>Mistake two: reading one row of the climb table. The rows count from sea level, so subtract+0.5",
+        "ok": true
+       },
+       {
+        "t": "@b3>Mistake three: going past the edge of a table. It is {45|forty-five}-0.1",
+        "name": "Past the last column",
+        "vt": "@b3>Mistake three: going past the edge of a table. It is {45|forty-five} degrees, and the last column is {40|forty}. Do not stretch",
+        "ok": false,
+        "val": "45 °C",
+        "valt": "@b3>Mistake three: going past the edge of a table. It is {45|forty-five} degrees,-0.8"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Mistake two: reading one row of the climb table. The rows count from sea level, so subtract the row for the height you start from. Forget it, and the time, the fuel and the distance are all wrong.",
+     "cite": [
+      "phak-11-23",
+      "wb-tables"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Mistake three: going past the edge of a table. It is {45|forty-five} degrees, and the last column is {40|forty}. Do not stretch the numbers, because the table has no data out there. Wait for cooler air.",
+     "cite": [
+      "wb-tables",
+      "phak-11-19"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Missing, and changed",
+   "about": "3D: the airplane parked beside Study's conditions card, with the temperature missing; then the checks again",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "cond",
+      "box": [
+       980,
+       150,
+       860
+      ],
+      "t": [
+       0.3,
+       "@b5>Mistake five: changing one-0.3"
+      ],
+      "fs": 46,
+      "P": {
+       "elev": 4500,
+       "altim": 29.82,
+       "oat": 30,
+       "kind": "takeoff",
+       "rwy": 3800,
+       "obstacle": true,
+       "margin": 0.5,
+       "known": {
+        "oat": false,
+        "altim": true,
+        "wind": true
+       }
+      },
+      "load": "fixed",
+      "items": [
+       "oat",
+       "da"
+      ],
+      "show": [
+       {
+        "t": "@b4>Mistake four: guessing a missing number. If the report",
+        "k": [
+         "oat"
+        ]
+       },
+       {
+        "t": "@b4>Mistake four: guessing a missing number. If the report has no temperature, you have no",
+        "k": [
+         "da"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       980,
+       150,
+       860
+      ],
+      "t": "@b5>Mistake five: changing one-0.2",
+      "fs": 50,
+      "title": "After any change",
+      "items": [
+       {
+        "t": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight,-0.2",
+        "name": "Weight",
+        "vt": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight,+0.2",
+        "ok": true
+       },
+       {
+        "t": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight, the CG-0.2",
+        "name": "CG",
+        "vt": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight, the CG+0.3",
+        "ok": true
+       },
+       {
+        "t": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight, the CG and the runway-0.1",
+        "name": "Runway",
+        "vt": "@b5>Mistake five: changing one thing, and not checking the rest. After any change, look at the weight, the CG and the runway+0.4",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "Mistake four: guessing a missing number. If the report has no temperature, you have no takeoff distance yet. Go and get it. A guess that looks normal can hide hundreds of feet of runway.",
+     "cite": [
+      "cfr-91-103",
+      "phak-11-16",
+      "wb-tables"
+     ]
+    },
+    {
+     "id": "b5",
+     "text": "Mistake five: changing one thing, and not checking the rest. After any change, look at the weight, the CG and the runway again. Moving a bag fixed our CG. It did nothing for the hot runway.",
+     "cite": [
+      "acs-if",
+      "phak-10-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All of Section 5",
+   "about": "Board: the five steps of the section, then on to Study",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Go, or no go?",
+    "items": [
+     {
+      "t": "@c1>And that is Section {5|five}. Weigh it,-0.2",
+      "head": "Weigh and balance"
+     },
+     {
+      "t": "@c1>And that is Section {5|five}. Weigh it, and balance it. Find out-0.2",
+      "head": "The air",
+      "body": "Pressure altitude and temperature"
+     },
+     {
+      "t": "@c1>And that is Section {5|five}. Weigh it, and balance it. Find out how high the air feels. Read the distance,-0.2",
+      "head": "The runway",
+      "body": "Distance, corrections, margin"
+     },
+     {
+      "t": "@c1>And that is Section {5|five}. Weigh it, and balance it. Find out how high the air feels. Read the distance, correct it, and add your margin. Check the climb,-0.2",
+      "head": "Climb and fuel"
+     },
+     {
+      "t": "@c1>And that is Section {5|five}. Weigh it, and balance it. Find out how high the air feels. Read the distance, correct it, and add your margin. Check the climb, and the fuel. Then decide:-0.2",
+      "head": "Decide"
+     },
+     {
+      "t": "@c2>Now open Study.-0.2",
+      "head": "Next: Study",
+      "body": "Climb and cruise, then The departure decision",
+      "big": "▶"
+     }
+    ],
+    "cols": 2,
+    "flat": "sec"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And that is Section {5|five}. Weigh it, and balance it. Find out how high the air feels. Read the distance, correct it, and add your margin. Check the climb, and the fuel. Then decide: go, or no go.",
+     "cite": [
+      "acs-if",
+      "cfr-91-103"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Now open Study. Do Climb and cruise, and then The departure decision. When those feel easy, take the test. On your checkride, you do the same with the charts for the airplane you fly.",
+     "cite": [
+      "acs-if"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

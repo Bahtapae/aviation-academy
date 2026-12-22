@@ -1,0 +1,593 @@
+{
+ "id": "wb-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "Pass every check, and the weight shift rule",
+ "music": 3,
+ "poster": 30.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Three loadings, three failures",
+   "about": "3D: the cabin changes from loading to loading while the envelope shows each point",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ],
+     "fades": [
+      {
+       "who": "front",
+       "t": [
+        "@b2>Loading two:-0.2",
+        "@b2>Loading two:+0.4"
+       ],
+       "to": 0
+      },
+      {
+       "who": "rearR",
+       "t": [
+        "@b2>Loading two:",
+        "@b2>Loading two:+0.6"
+       ],
+       "to": 1
+      },
+      {
+       "who": "front",
+       "t": [
+        "@b3>Loading three-0.2",
+        "@b3>Loading three+0.4"
+       ],
+       "from": 0,
+       "to": 1
+      },
+      {
+       "who": "rearR",
+       "t": [
+        "@b3>Loading three",
+        "@b3>Loading three+0.6"
+       ],
+       "to": 0
+      },
+      {
+       "who": "rearL",
+       "t": [
+        "@b3>Loading three",
+        "@b3>Loading three+0.6"
+       ],
+       "to": 0
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "env",
+      "box": [
+       1010,
+       100,
+       830
+      ],
+      "t": "@a1>Passing one check is not enough. A loading has to pass them all: the weight, the CG, and each baggage area. Here are three-0.2",
+      "fs": 30,
+      "show": [
+       {
+        "t": "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds. The maximum is {2,550|two thousand five hundred fifty},-1.4",
+        "k": [
+         "w1"
+        ]
+       },
+       {
+        "t": "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds, so the weight passes. But the CG is {47.6|forty-seven point six} inches, and the aft limit is {47.3|forty-seven point three}.-1.1",
+        "k": [
+         "aft"
+        ]
+       }
+      ],
+      "shade": [
+       {
+        "t": [
+         "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds. The maximum is {2,550|two thousand five hundred fifty}, so it is {35|thirty-five} pounds too heavy.-0.8",
+         "@b2>Loading two:"
+        ],
+        "k": "over"
+       },
+       {
+        "t": [
+         "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds, so the weight passes. But the CG is {47.6|forty-seven point six} inches, and the aft limit-0.2",
+         "@b3>Loading three"
+        ],
+        "k": "aft"
+       }
+      ],
+      "pts": [
+       {
+        "t": [
+         "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds.-1.4",
+         "@b2>Loading two:+0.1"
+        ],
+        "cg": 43.34,
+        "w": 2585,
+        "name": "Too heavy",
+        "dx": 16,
+        "dy": 34,
+        "nums": [
+         {
+          "t": "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds.-1.3",
+          "s": "2,585 lb"
+         }
+        ]
+       },
+       {
+        "t": [
+         "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds,-1.4",
+         "@b3>Loading three+0.1"
+        ],
+        "cg": 47.596,
+        "w": 2451,
+        "name": "Too far aft",
+        "dx": -16,
+        "dy": 6,
+        "nums": [
+         {
+          "t": "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds,-1.3",
+          "s": "2,451 lb"
+         },
+         {
+          "t": "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds, so the weight passes. But the CG is {47.6|forty-seven point six} inches,-1.2",
+          "s": "47.6 in"
+         }
+        ]
+       },
+       {
+        "t": [
+         "@b3>Loading three passes on weight",
+         null
+        ],
+        "cg": 43.33,
+        "w": 2347,
+        "name": "Inside",
+        "dx": 16,
+        "dy": 5
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       70,
+       60,
+       890
+      ],
+      "t": "@b1>Loading one:-0.2",
+      "fs": 34,
+      "items": [
+       {
+        "t": "@b1>Loading one:-0.1",
+        "name": "Weight",
+        "vt": "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds. The maximum is {2,550|two thousand five hundred fifty}, so it is {35|thirty-five}-0.1",
+        "ok": false,
+        "val": "35 lb over",
+        "valt": "@b1>Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds. The maximum is {2,550|two thousand five hundred fifty}, so it is {35|thirty-five} pounds-0.7"
+       },
+       {
+        "t": "@b2>Loading two:-0.1",
+        "name": "Balance",
+        "vt": "@b2>Loading two: {2,451|two thousand four hundred fifty-one} pounds, so the weight passes. But the CG is {47.6|forty-seven point six} inches, and the aft limit is {47.3|forty-seven point three}. It fails.-0.2",
+        "ok": false
+       },
+       {
+        "t": "@b3>Loading three-0.1",
+        "name": "Baggage area",
+        "vt": "@b3>Loading three passes on weight and on CG. But it has {70|seventy} pounds in Baggage Area {2|two}, and that area-0.1",
+        "ok": false,
+        "val": "70 lb where 50 is allowed",
+        "valt": "@b3>Loading three passes on weight and on CG. But it has {70|seventy} pounds in Baggage Area {2|two}, and that area holds {50|fifty}.-0.6"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Passing one check is not enough. A loading has to pass them all: the weight, the CG, and each baggage area. Here are three that each fail one.",
+     "cite": [
+      "cfr-91-9",
+      "wbh-1-2"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "Loading one: three people, a bag, and full tanks. The takeoff weight is {2,585|two thousand five hundred eighty-five} pounds. The maximum is {2,550|two thousand five hundred fifty}, so it is {35|thirty-five} pounds too heavy. Something has to come off, a bag or some fuel.",
+     "cite": [
+      "wb-sheet",
+      "tcds",
+      "phak-10-2"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Loading two: {2,451|two thousand four hundred fifty-one} pounds, so the weight passes. But the CG is {47.6|forty-seven point six} inches, and the aft limit is {47.3|forty-seven point three}. It fails.",
+     "cite": [
+      "wb-sheet",
+      "tcds"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Loading three passes on weight and on CG. But it has {70|seventy} pounds in Baggage Area {2|two}, and that area holds {50|fifty}. It fails too.",
+     "cite": [
+      "wb-sheet",
+      "tcds"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The shift rule",
+   "about": "3D side view: the duffel moves forward along the ruler; the rule is written out under it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.42,
+        -3.55
+       ],
+       "at": [
+        0,
+        0.72,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "moves": [
+      {
+       "bag": "duffel",
+       "to": "b1",
+       "t": [
+        "@c2>Move the load-0.1",
+        "@c2>Move the load forward, and the CG goes forward."
+       ]
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.03,
+     "x": 50,
+     "y": 45
+    },
+    "cg": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "st": 47.6,
+      "y": 1.1,
+      "x": 0.35,
+      "r": 38,
+      "to": [
+       {
+        "t": [
+         "@c2>Move the load forward, and the CG-0.3",
+         "@c2>Move the load forward, and the CG goes forward.+0.4"
+        ],
+        "st": 45.0
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       180,
+       800,
+       1560
+      ],
+      "t": "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG-0.2",
+      "fs": 50,
+      "lines": [
+       [
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG",
+         "CG change ="
+        ],
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved,-0.5",
+         "weight moved",
+         "hot"
+        ],
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved, times-0.2",
+         "×",
+         "mut"
+        ],
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved, times the distance it moved,-0.7",
+         "distance",
+         "hot"
+        ],
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved, times the distance it moved, divided by-0.4",
+         "÷",
+         "mut"
+        ],
+        [
+         "@c1>Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved, times the distance it moved, divided by the total weight.-0.6",
+         "total weight",
+         "hot"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the shift rule. When you move a load, the total weight does not change. So the CG moves by the weight moved, times the distance it moved, divided by the total weight.",
+     "cite": [
+      "phak-10-10"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Move the load forward, and the CG goes forward. A heavier load, or a longer move, shifts it more. A small bag moved a short way hardly shifts it at all.",
+     "cite": [
+      "phak-10-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Burning fuel",
+   "about": "3D in cruise beside the envelope: the point slides down and slightly forward as fuel burns",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "carryon",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 50
+     },
+     "place": {
+      "x": 900,
+      "z": -500,
+      "h": 260,
+      "hdg": 1.2
+     },
+     "fly": {
+      "v": 58
+     },
+     "prop": 2100,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.8,
+        2.6,
+        0.4
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.0
+       ],
+       "fov": 47
+      },
+      {
+       "t": "@end",
+       "pos": [
+        8.3,
+        2.2,
+        -0.4
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "cards": [
+     {
+      "type": "env",
+      "box": [
+       1010,
+       100,
+       830
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "show": [],
+      "pts": [
+       {
+        "t": 0.5,
+        "cg": 41.703,
+        "w": 2387,
+        "name": "Takeoff",
+        "dx": 16,
+        "dy": -2,
+        "keep": true,
+        "trail": true,
+        "path": [
+         {
+          "t": [
+           "@d1>Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five}-0.2",
+           "@d1>Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five} gallons moves it {0.4|zero point four} inches forward."
+          ],
+          "cg": 41.272,
+          "w": 2234
+         }
+        ]
+       },
+       {
+        "t": "@d2>Little is not zero, so check the landing-0.2",
+        "cg": 41.272,
+        "w": 2234,
+        "name": "Landing",
+        "dx": 16,
+        "dy": 8
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1010,
+       880,
+       830
+      ],
+      "t": "@d1>Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five}-0.2",
+      "fs": 40,
+      "lines": [
+       [
+        [
+         "@d1>Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five} gallons-1.0",
+         "25.5 gal burned:"
+        ],
+        [
+         "@d1>Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five} gallons moves it {0.4|zero point four} inches-0.9",
+         "0.4 in forward",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Fuel moves the CG too, as it burns. In the {172S|one seventy-two S}, the tanks are close to the CG, so it moves only a little. On Study's trip, burning {25.5|twenty-five point five} gallons moves it {0.4|zero point four} inches forward.",
+     "cite": [
+      "phak-10-3",
+      "tcds",
+      "wb-sheet"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Little is not zero, so check the landing as well as the takeoff. A loading can start inside the limits, and end outside.",
+     "cite": [
+      "acs-if"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

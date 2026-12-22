@@ -1,0 +1,645 @@
+{
+ "id": "wb-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Nose heavy, tail heavy: why the CG has limits",
+ "music": 1,
+ "poster": 9.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The balance in the air",
+   "about": "3D in flight from the side: lift, weight and the tail's down force as arrows; the CG symbol slides forward, then back, and the tail force follows (arrow lengths not to scale)",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "carryon",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 50
+     },
+     "place": {
+      "x": 900,
+      "z": -500,
+      "h": 260,
+      "hdg": 1.2
+     },
+     "prop": 2100,
+     "scale": 0.6,
+     "att": [
+      {
+       "t": 0,
+       "pitch": 1
+      },
+      {
+       "t": "@b1>Move the CG forward, and the tail has to push down harder. To the wing, that is like carrying extra weight. The stalling speed goes up. On takeoff, the nose may be hard to raise, and on landing there may not",
+       "pitch": 1
+      },
+      {
+       "t": "@b1$",
+       "pitch": -4
+      },
+      {
+       "t": "@b2>Move the CG back,",
+       "pitch": 1
+      },
+      {
+       "t": "@b2>Move the CG back, and the airplane is less stable.+0.2",
+       "pitch": 7
+      },
+      {
+       "t": "@b2>Move the CG back, and the airplane is less stable. The controls get very light,",
+       "pitch": 0
+      },
+      {
+       "t": "@b2>Move the CG back, and the airplane is less stable. The controls get very light, so it is easy to overstress the airplane. If it stalls, there may not be enough elevator to get the nose back down.-0.4",
+       "pitch": 11
+      },
+      {
+       "t": "@end",
+       "pitch": 12
+      }
+     ],
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.5,
+        -4.2
+       ],
+       "at": [
+        0,
+        1.0,
+        -4.2
+       ],
+       "fov": 17
+      }
+     ]
+    },
+    "train": false,
+    "cg": [
+     {
+      "t": [
+       "@a1>An airplane in the air balances like a scale. The wing's lift sits a little behind the center of gravity,-0.8",
+       "@end"
+      ],
+      "st": 43,
+      "y": 1.15,
+      "r": 40,
+      "to": [
+       {
+        "t": [
+         "@b1>Move the CG+0.2",
+         "@b1>Move the CG forward,+0.6"
+        ],
+        "st": 31
+       },
+       {
+        "t": [
+         "@b2>Move the CG",
+         "@b2>Move the CG back,+0.6"
+        ],
+        "st": 55
+       }
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@a1>An airplane in the air balances like a scale. The wing's lift-0.2",
+       "@end"
+      ],
+      "at": {
+       "st": 57,
+       "y": 2.15
+      },
+      "dir": "up",
+      "len": 240,
+      "kind": "blue",
+      "w": 22,
+      "text": "Lift"
+     },
+     {
+      "t": [
+       "@a1>An airplane in the air balances like a scale. The wing's lift sits a little behind the center of gravity, so the nose-0.2",
+       "@end"
+      ],
+      "at": {
+       "st": 43,
+       "y": 0.4
+      },
+      "dir": "down",
+      "len": 235,
+      "kind": "ink",
+      "w": 22,
+      "text": "Weight",
+      "grow": [
+       {
+        "t": [
+         "@b1>Move the CG+0.2",
+         "@b1>Move the CG forward,+0.6"
+        ],
+        "st": 31
+       },
+       {
+        "t": [
+         "@b2>Move the CG",
+         "@b2>Move the CG back,+0.6"
+        ],
+        "st": 55
+       }
+      ]
+     },
+     {
+      "t": [
+       "@a1>An airplane in the air balances like a scale. The wing's lift sits a little behind the center of gravity, so the nose wants to drop. The tail pushes-0.2",
+       "@end"
+      ],
+      "at": {
+       "st": 224,
+       "y": 0.95
+      },
+      "dir": "down",
+      "len": 120,
+      "kind": "hot",
+      "w": 17,
+      "text": "Tail pushes down",
+      "dx": -60,
+      "grow": [
+       {
+        "t": [
+         "@b1>Move the CG forward, and the tail has to-0.2",
+         "@b1>Move the CG forward, and the tail has to push down harder.+0.3"
+        ],
+        "len": 230
+       },
+       {
+        "t": [
+         "@b2>Move the CG+0.3",
+         "@b2>Move the CG back, and the airplane is less stable."
+        ],
+        "len": 62
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Move the CG forward, and the tail has to push down harder. To the wing, that is like carrying extra weight. The stalling speed-0.2",
+       "@b2>Move the CG-0.1"
+      ],
+      "text": "Forward: stalls sooner, hard to flare",
+      "xy": [
+       960,
+       1000
+      ],
+      "dx": 0,
+      "dy": 0,
+      "kind": "no big"
+     },
+     {
+      "t": [
+       "@b2>Move the CG back, and the airplane is less stable.-0.5",
+       "@end"
+      ],
+      "text": "Aft: less stable, hard to recover from a stall",
+      "xy": [
+       960,
+       1000
+      ],
+      "dx": 0,
+      "dy": 0,
+      "kind": "no big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "An airplane in the air balances like a scale. The wing's lift sits a little behind the center of gravity, so the nose wants to drop. The tail pushes down to hold it level.",
+     "cite": [
+      "wbh-1-4",
+      "phak-10-6"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "Move the CG forward, and the tail has to push down harder. To the wing, that is like carrying extra weight. The stalling speed goes up. On takeoff, the nose may be hard to raise, and on landing there may not be enough elevator to flare.",
+     "cite": [
+      "wbh-1-4",
+      "phak-10-3"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Move the CG back, and the airplane is less stable. The controls get very light, so it is easy to overstress the airplane. If it stalls, there may not be enough elevator to get the nose back down. And a spin may be impossible to stop.",
+     "cite": [
+      "wbh-1-4",
+      "phak-10-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two limits",
+   "about": "3D side view on the ramp: the allowed CG range lights green on the ruler with the CG symbol inside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "carryon",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 50
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.7,
+        -3.55
+       ],
+       "at": [
+        0,
+        1.0,
+        -3.55
+       ],
+       "fov": 13.5
+      }
+     ],
+     "datum": [
+      {
+       "t": 0,
+       "on": true
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 38,
+     "y": 60
+    },
+    "ruler": {
+     "t": [
+      0.2,
+      "@end"
+     ],
+     "from": -22,
+     "to": 146,
+     "y": -0.45,
+     "x": 0.35,
+     "band": {
+      "t": [
+       "@c1>So the manufacturer sets a forward limit-0.2",
+       "@end"
+      ],
+      "from": 39.4,
+      "to": 47.3
+     },
+     "marks": [
+      {
+       "t": "@c1>So the manufacturer sets a forward limit-0.2",
+       "st": 39.4,
+       "name": "Forward limit",
+       "dy": 78,
+       "dx": -150
+      },
+      {
+       "t": "@c1>So the manufacturer sets a forward limit and an aft limit.-0.6",
+       "st": 47.3,
+       "name": "Aft limit",
+       "dy": 78,
+       "dx": 120
+      }
+     ]
+    },
+    "cg": [
+     {
+      "t": [
+       "@c1>So the manufacturer sets a forward limit and an aft limit. Keep the CG-0.1",
+       "@end"
+      ],
+      "st": 41.7,
+      "y": 1.05,
+      "x": 0.35,
+      "r": 34
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So the manufacturer sets a forward limit and an aft limit. Keep the CG between them, and the airplane stays stable and controllable. If it is outside, something has to move before you fly.",
+     "cite": [
+      "phak-10-3",
+      "wbh-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The trap",
+   "about": "3D: the loaded cabin beside the CG envelope; the point lands outside the aft limit",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "env",
+      "box": [
+       960,
+       110,
+       880
+      ],
+      "t": 0.4,
+      "fs": 30,
+      "show": [
+       {
+        "t": "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum of {2,550|two thousand five hundred fifty}.-1.4",
+        "k": [
+         "w1"
+        ]
+       }
+      ],
+      "shade": [
+       {
+        "t": [
+         "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum of {2,550|two thousand five hundred fifty}. The weight is fine. The CG is still-0.2",
+         "@end"
+        ],
+        "k": "aft",
+        "text": "Tail|heavy"
+       }
+      ],
+      "lim": [
+       {
+        "t": [
+         "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum-0.1",
+         "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum of {2,550|two thousand five hundred fifty}. The weight is fine."
+        ],
+        "k": "top"
+       },
+       {
+        "t": [
+         "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum of {2,550|two thousand five hundred fifty}. The weight is fine. The CG is still",
+         "@end"
+        ],
+        "k": "aft"
+       }
+      ],
+      "pts": [
+       {
+        "t": [
+         "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds,-1.4",
+         null
+        ],
+        "cg": 47.596,
+        "w": 2451,
+        "name": "This loading",
+        "dx": -16,
+        "dy": 4,
+        "nums": [
+         {
+          "t": "@d1>Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds,-1.3",
+          "s": "2,451 lb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Here is the trap. In Study, three people, two bags and some fuel make a takeoff weight of {2,451|two thousand four hundred fifty-one} pounds, under the maximum of {2,550|two thousand five hundred fifty}. The weight is fine. The CG is still behind the aft limit.",
+     "cite": [
+      "wb-sheet",
+      "tcds",
+      "wbh-1-2"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "And you may not notice on the ramp. The first sign of bad loading usually comes during takeoff.",
+     "cite": [
+      "phak-10-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "What you will learn",
+   "about": "3D: the duffel is carried from the back of the baggage area to the front",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "rig": {
+      "baggage_door": 1
+     },
+     "cutaway": true,
+     "moves": [
+      {
+       "bag": "duffel",
+       "to": "b1",
+       "t": [
+        "@e1>The fix is often simple. Move a bag,-0.3",
+        "@e1>The fix is often simple. Move a bag, or a passenger.+0.3"
+       ]
+      }
+     ],
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        5.6,
+        2.0,
+        -7.6
+       ],
+       "at": [
+        0.2,
+        0.9,
+        -4.4
+       ],
+       "fov": 40
+      },
+      {
+       "t": "@end",
+       "pos": [
+        5.0,
+        1.8,
+        -7.0
+       ],
+       "at": [
+        0.2,
+        0.9,
+        -4.3
+       ],
+       "fov": 38
+      }
+     ]
+    },
+    "train": false,
+    "say": [
+     {
+      "t": [
+       "@e1>The fix is often simple. Move a bag,-0.2",
+       "@end"
+      ],
+      "text": "Move it. Don't leave it.",
+      "box": [
+       90,
+       84
+      ],
+      "fs": 104
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The fix is often simple. Move a bag, or a passenger. In this module you will read the limits graph, make every check, and fix this loading without leaving anything behind.",
+     "cite": [
+      "phak-10-10",
+      "phak-10-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

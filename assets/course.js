@@ -444,6 +444,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="wb-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${PERFORMANCE_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="wb-videos" aria-labelledby="wbv-h">
+        <div class="bv-hd"><h2 id="wbv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, with the same worksheet, tables and graphs you use in Study. Watch a module, then work its skills. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="wb-src-h">
         <h2 id="wb-src-h">Where the facts come from</h2>
         <ul>
@@ -456,6 +460,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('performance')}
     </div>`;
+    if (window.AAPerformanceVideos) window.AAPerformanceVideos.mount($main.querySelector('#wb-videos'));
   }
   // previous and next section, always in today's order
   function sectionNav(id) {

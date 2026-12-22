@@ -1,0 +1,513 @@
+{
+ "id": "wb-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "Same runway, thinner air",
+ "music": 2,
+ "poster": 15.0,
+ "verify": [
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Morning and afternoon",
+   "about": "3D: the airplane at the start of a runway with trees at the far end; below, the two takeoffs drawn to scale, one after the other",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 300,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        321,
+        2.4,
+        10
+       ],
+       "at": [
+        282.7,
+        -5.9,
+        1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "trees": {
+     "x": -80,
+     "z": 0,
+     "n": 30,
+     "w": 150
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       560,
+       1800
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "trees": true,
+      "treesAt": 2700,
+      "P": {
+       "elev": 3000,
+       "altim": 29.92,
+       "oat": 10,
+       "kind": "takeoff"
+      },
+      "runs": [
+       {
+        "t": [
+         "@a1>This runway is {3,000|three thousand} feet above sea level. On a cool morning, at {10|ten} degrees Celsius, the handbook table-0.6",
+         "@a1>This runway is {3,000|three thousand} feet above sea level. On a cool morning, at {10|ten} degrees Celsius, the handbook table says this airplane needs {2,080|two thousand eighty} feet-1.2"
+        ],
+        "P": {
+         "oat": 10
+        },
+        "faint": "@a2>That afternoon,"
+       },
+       {
+        "t": [
+         "@a2>That afternoon, it is {35|thirty-five} degrees. Same runway,-0.2",
+         "@a2>That afternoon, it is {35|thirty-five} degrees. Same runway, same airplane, same weight. Now it needs {2,513|two thousand five hundred thirteen} feet.-1.2"
+        ],
+        "P": {
+         "oat": 35
+        }
+       }
+      ],
+      "show": [
+       {
+        "t": "@a1>This runway is {3,000|three thousand} feet above sea level. On a cool morning, at {10|ten} degrees Celsius, the handbook table says this airplane needs {2,080|two thousand eighty} feet-0.9",
+        "k": [
+         "tot"
+        ]
+       },
+       {
+        "t": "@a2>That afternoon, it is {35|thirty-five} degrees. Same runway, same airplane, same weight. Now it needs {2,513|two thousand five hundred thirteen} feet.-0.9",
+        "k": [
+         "tot1"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>This runway is {3,000|three thousand} feet above sea level. On a cool-0.1",
+       "@a2>That afternoon,-0.1"
+      ],
+      "text": "Morning",
+      "xy": [
+       300,
+       130
+      ],
+      "dx": 0,
+      "dy": 0,
+      "num": "10 °C",
+      "nt": "@a1>This runway is {3,000|three thousand} feet above sea level. On a cool morning, at {10|ten}-0.3",
+      "kind": "big blue"
+     },
+     {
+      "t": [
+       "@a2>That afternoon,",
+       "@end"
+      ],
+      "text": "Afternoon",
+      "xy": [
+       320,
+       130
+      ],
+      "dx": 0,
+      "dy": 0,
+      "num": "35 °C",
+      "nt": "@a2>That afternoon, it is {35|thirty-five} degrees.-0.8",
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This runway is {3,000|three thousand} feet above sea level. On a cool morning, at {10|ten} degrees Celsius, the handbook table says this airplane needs {2,080|two thousand eighty} feet to get off the ground and over the trees.",
+     "cite": [
+      "wb-tables",
+      "phak-11-21"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "That afternoon, it is {35|thirty-five} degrees. Same runway, same airplane, same weight. Now it needs {2,513|two thousand five hundred thirteen} feet. That is more than {400|four hundred} feet longer.",
+     "cite": [
+      "wb-tables",
+      "phak-11-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Same box, less air",
+   "about": "Two boxes of air particles: the cool one crowded, the hot one with fewer",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "air",
+      "box": [
+       300,
+       190,
+       1320
+      ],
+      "t": 0.2,
+      "fs": 48,
+      "bw": 620,
+      "bh": 520,
+      "gap": 60,
+      "boxes": [
+       {
+        "label": "Cool morning",
+        "n": 64,
+        "hot": 0
+       },
+       {
+        "label": "Hot afternoon",
+        "n": 42,
+        "hot": 1,
+        "t": "@b1>You cannot see the difference. The runway did not get shorter, and the airport did not get higher. The air got-0.1"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You cannot see the difference. The runway did not get shorter, and the airport did not get higher. The air got thinner. Warm air spreads out, so there is less of it for the airplane to work with.",
+     "cite": [
+      "phak-11-5",
+      "phak-11-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Less power, thrust and lift",
+   "about": "3D takeoff roll seen from ahead of the wing: the engine, the propeller and the wing are named as each loses performance",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 420,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 14,
+      "acc": 1.3,
+      "rot": {
+       "t": [
+        "@b3>You also use up more runway, because the airplane has to be moving faster before it can lift off,-1.5",
+        "@b3>You also use up more runway, because the airplane has to be moving faster before it can lift off,"
+       ],
+       "deg": 7
+      },
+      "lift": {
+       "t": "@b3>You also use up more runway, because the airplane has to be moving faster before it can lift off,-0.4",
+       "rate": 0.9,
+       "pow": 1.4
+      }
+     },
+     "prop": 2300,
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -7.5,
+        1.9,
+        6.6
+       ],
+       "at": [
+        -0.6,
+        1.2,
+        -1.6
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -6.6,
+        1.5,
+        8.2
+       ],
+       "at": [
+        -0.4,
+        1.3,
+        -1.8
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "train": false,
+    "words": [
+     {
+      "t": [
+       "@b2>Thin air costs you three times. The engine-0.1",
+       "@b3>You also"
+      ],
+      "text": "Engine: less power",
+      "at": {
+       "st": -25,
+       "y": 1.25
+      },
+      "dx": -60,
+      "dy": -330,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b2>Thin air costs you three times. The engine takes in less air, so it makes less power. The propeller-0.1",
+       "@b3>You also"
+      ],
+      "text": "Propeller: less thrust",
+      "at": {
+       "st": -54,
+       "y": 1.33
+      },
+      "dx": 330,
+      "dy": -260,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b2>Thin air costs you three times. The engine takes in less air, so it makes less power. The propeller makes less thrust. And the wings-0.1",
+       "@b3>You also"
+      ],
+      "text": "Wings: less lift",
+      "at": {
+       "x": -2.8,
+       "st": 36,
+       "y": 2.12
+      },
+      "dx": -60,
+      "dy": -220,
+      "kind": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Thin air costs you three times. The engine takes in less air, so it makes less power. The propeller makes less thrust. And the wings make less lift. All three happen at once.",
+     "cite": [
+      "phak-11-2"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "You also use up more runway, because the airplane has to be moving faster before it can lift off, even though the airspeed indicator shows the same number.",
+     "cite": [
+      "phak-11-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -19,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What the table asks for",
+   "about": "3D: the airplane parked with the ridge behind it; the two values the table wants are listed",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1000,
+       180,
+       820
+      ],
+      "t": "@d1>A high airport-0.1",
+      "fs": 44,
+      "solo": false,
+      "items": [
+       {
+        "t": "@d1>A high airport+0.1",
+        "head": "High airport: thinner air"
+       },
+       {
+        "t": "@d1>A high airport does the same thing, because the air is thinner up there. Hot and high-0.2",
+        "head": "Hot and high: thinner still"
+       },
+       {
+        "t": "@e1>So the {172S|one seventy-two S} takeoff table does not ask for the airport's elevation. It asks for the-0.1",
+        "head": "The table asks for",
+        "body": "Pressure altitude and temperature"
+       },
+       {
+        "t": "@e1>So the {172S|one seventy-two S} takeoff table does not ask for the airport's elevation. It asks for the pressure altitude, and the temperature. In this module you will learn to find both, and to read how high-0.5",
+        "head": "Density altitude",
+        "body": "How high the airplane feels"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A high airport does the same thing, because the air is thinner up there. Hot and high together can turn an easy takeoff into one that does not fit. That is why the FAA tells you to work out the distance every time, however long the runway is.",
+     "cite": [
+      "phak-11-4",
+      "phak-11-5",
+      "phak-11-16"
+     ]
+    },
+    {
+     "id": "e1",
+     "text": "So the {172S|one seventy-two S} takeoff table does not ask for the airport's elevation. It asks for the pressure altitude, and the temperature. In this module you will learn to find both, and to read how high the airplane feels.",
+     "cite": [
+      "phak-11-16",
+      "wb-tables"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

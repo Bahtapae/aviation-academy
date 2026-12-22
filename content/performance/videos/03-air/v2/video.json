@@ -1,0 +1,475 @@
+{
+ "id": "wb-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Pressure altitude and density altitude",
+ "music": 3,
+ "poster": 70.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The standard atmosphere",
+   "about": "3D in flight, climbing; the standard day is written out beside it: sea level, then the change per 1,000 feet",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "carryon",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 50
+     },
+     "place": {
+      "x": 900,
+      "z": -500,
+      "h": 230,
+      "hdg": 1.2
+     },
+     "fly": {
+      "v": 38,
+      "climb": 3
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.8,
+        0.7,
+        0.4
+       ],
+       "at": [
+        -0.6,
+        1.0,
+        -5.0
+       ],
+       "fov": 47
+      },
+      {
+       "t": "@end",
+       "pos": [
+        8.3,
+        0.9,
+        -0.4
+       ],
+       "at": [
+        -0.6,
+        1.0,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1010,
+       90,
+       820
+      ],
+      "t": "@b1>The standard-0.2",
+      "fs": 36,
+      "items": [
+       {
+        "t": "@b1>The standard-0.1",
+        "head": "Standard atmosphere",
+        "body": "An agreed, average day"
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1010,
+       330,
+       820
+      ],
+      "t": "@b1>The standard atmosphere is an agreed, average day. At sea level-0.2",
+      "fs": 52,
+      "title": "Sea level",
+      "lines": [
+       [
+        [
+         "@b1>The standard atmosphere is an agreed, average day. At sea level it is {15|fifteen} degrees-0.7",
+         "15 °C",
+         "res"
+        ]
+       ],
+       [
+        [
+         "@b1>The standard atmosphere is an agreed, average day. At sea level it is {15|fifteen} degrees Celsius, and the pressure is {29.92|twenty-nine point nine two} inches-1.4",
+         "29.92 inHg",
+         "res"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1010,
+       712,
+       820
+      ],
+      "t": "@b2>As you climb,-0.1",
+      "fs": 52,
+      "title": "Each thousand feet up",
+      "lines": [
+       [
+        [
+         "@b2>As you climb, it gets about {2|two} degrees-0.6",
+         "− 2 °C",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b2>As you climb, it gets about {2|two} degrees colder every {1,000|one thousand} feet, and the pressure drops by about {1|one} inch.-0.6",
+         "− 1 inHg",
+         "hot"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every performance number is compared with one thing: a standard day. So start there.",
+     "cite": [
+      "phak-11-2"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "The standard atmosphere is an agreed, average day. At sea level it is {15|fifteen} degrees Celsius, and the pressure is {29.92|twenty-nine point nine two} inches of mercury.",
+     "cite": [
+      "phak-11-2"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "As you climb, it gets about {2|two} degrees colder every {1,000|one thousand} feet, and the pressure drops by about {1|one} inch. Real days are almost never exactly standard. That is why the numbers need correcting.",
+     "cite": [
+      "phak-11-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two altitudes",
+   "about": "A field on a hillside to scale: its elevation, then the pressure altitude, then the density altitude with a second airplane up there; the terms beside it",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       90,
+       170,
+       740
+      ],
+      "t": 0.3,
+      "fs": 42,
+      "solo": true,
+      "items": [
+       {
+        "t": "@c1>The altimeter-0.1",
+        "head": "Altimeter setting",
+        "body": "Today's pressure, from the weather report"
+       },
+       {
+        "t": "@c2>Pressure altitude-0.1",
+        "head": "Pressure altitude",
+        "body": "Your height on the standard scale. Set this in the altimeter and read it:",
+        "num": "29.92",
+        "tn": "@c2>Pressure altitude is your height on the standard scale. Set {29.92|twenty-nine point nine two}-1.3"
+       },
+       {
+        "t": "@d1>Density altitude-0.1",
+        "head": "Density altitude",
+        "body": "Pressure altitude corrected for temperature: how high the airplane feels"
+       }
+      ]
+     },
+     {
+      "type": "alt",
+      "box": [
+       880,
+       110,
+       960
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "field": 3200,
+      "max": 9000,
+      "h": 900,
+      "marks": [
+       {
+        "t": "@c1>The altimeter",
+        "ft": 3200,
+        "name": "Field elevation",
+        "dy": 40,
+        "tone": "ink"
+       },
+       {
+        "t": "@c2>Pressure altitude",
+        "ft": 3900,
+        "name": "Pressure altitude",
+        "dy": -24,
+        "tone": "blue"
+       },
+       {
+        "t": "@d1>Density altitude is pressure altitude, corrected for temperature. It tells you how high the airplane-0.4",
+        "ft": 6900,
+        "name": "Density altitude",
+        "tone": "hot",
+        "ghost": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The altimeter setting is today's pressure. You get it from the weather report, and you set it in the altimeter. Above {29.92|twenty-nine point nine two}, the pressure is higher than standard. Below it, the pressure is lower.",
+     "cite": [
+      "phak-11-3"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Pressure altitude is your height on the standard scale. Set {29.92|twenty-nine point nine two} in the altimeter, and it reads the pressure altitude.",
+     "cite": [
+      "phak-11-3"
+     ]
+    },
+    {
+     "id": "d1",
+     "text": "Density altitude is pressure altitude, corrected for temperature. It tells you how high the airplane feels. Wherever it is parked, it performs as if it were at that altitude. On a hot day, that can be thousands of feet higher.",
+     "cite": [
+      "phak-11-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "High is bad",
+   "about": "Two boxes of air particles: thin and thick",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "air",
+      "box": [
+       300,
+       190,
+       1320
+      ],
+      "t": 0.2,
+      "fs": 48,
+      "bw": 620,
+      "bh": 520,
+      "gap": 60,
+      "boxes": [
+       {
+        "label": "High density altitude: less performance",
+        "n": 34,
+        "hot": 1
+       },
+       {
+        "label": "Low density altitude: more performance",
+        "n": 70,
+        "hot": 0,
+        "t": "@d2>High density altitude means thin air, and less performance. Low density-0.1"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "High density altitude means thin air, and less performance. Low density altitude means thick air, and more performance.",
+     "cite": [
+      "phak-11-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three more words",
+   "about": "3D beside the runway at takeoff: temperature, humidity and performance defined",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 420,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 16,
+      "acc": 1.0,
+      "rot": {
+       "t": [
+        14,
+        16
+       ],
+       "deg": 7
+      },
+      "lift": {
+       "t": 15.6,
+       "rate": 0.8,
+       "pow": 1.4
+      }
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        9.4,
+        2.2,
+        5.4
+       ],
+       "at": [
+        -2.4,
+        1.2,
+        1.3
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        10.2,
+        1.6,
+        3.6
+       ],
+       "at": [
+        -2.4,
+        1.3,
+        0.9
+       ],
+       "fov": 43
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       80,
+       90,
+       700
+      ],
+      "t": "@e1>Outside air-0.1",
+      "fs": 36,
+      "items": [
+       {
+        "t": "@e1>Outside air",
+        "head": "Outside air temperature (OAT)",
+        "body": "What the tables use, in °C"
+       },
+       {
+        "t": "@e1>Outside air temperature is the temperature the tables use, in degrees Celsius. And humidity",
+        "head": "Humidity",
+        "body": "Water vapor: thinner air, not on any chart"
+       },
+       {
+        "t": "@e2>Performance is-0.1",
+        "head": "Performance",
+        "body": "What the airplane can do"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Outside air temperature is the temperature the tables use, in degrees Celsius. And humidity is the water vapor in the air. It also makes the air thinner, but no chart includes it.",
+     "cite": [
+      "phak-11-5",
+      "phak-11-16"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Performance is what the airplane can do: how much runway it needs, how well it climbs, how far it goes. The handbook has a table for each.",
+     "cite": [
+      "phak-11-5",
+      "phak-11-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

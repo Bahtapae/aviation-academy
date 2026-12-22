@@ -1,0 +1,686 @@
+{
+ "id": "wb-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Go or no go: one whole departure",
+ "music": 0,
+ "poster": 6.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly.",
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM.",
+  "The 50% margin is this course's own rule. The FAA and the handbook do not set one: ask your instructor what to use."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Load and check",
+   "about": "3D: the duffel is carried forward while the point crosses back into the envelope",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ],
+     "moves": [
+      {
+       "bag": "duffel",
+       "to": "b1",
+       "t": [
+        "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel-0.1",
+        "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead.+0.2"
+       ]
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "cond",
+      "box": [
+       960,
+       110,
+       880
+      ],
+      "t": [
+       0.4,
+       "@b1>First, the-0.1"
+      ],
+      "fs": 46,
+      "P": {
+       "elev": 4500,
+       "altim": 29.82,
+       "oat": 30,
+       "kind": "takeoff",
+       "rwy": 3800,
+       "obstacle": true,
+       "margin": 0.5
+      },
+      "load": "core",
+      "items": [
+       "elev",
+       "oat",
+       "rwy",
+       "obst"
+      ],
+      "show": [
+       {
+        "t": "@a1>Three friends want to go camping. The field is at {4,500|four thousand five hundred} feet.-1.2",
+        "k": [
+         "elev"
+        ]
+       },
+       {
+        "t": "@a1>Three friends want to go camping. The field is at {4,500|four thousand five hundred} feet. It is {30|thirty} degrees.-0.8",
+        "k": [
+         "oat"
+        ]
+       },
+       {
+        "t": "@a1>Three friends want to go camping. The field is at {4,500|four thousand five hundred} feet. It is {30|thirty} degrees. The runway is {3,800|three thousand eight hundred} feet-1.2",
+        "k": [
+         "rwy"
+        ]
+       },
+       {
+        "t": "@a1>Three friends want to go camping. The field is at {4,500|four thousand five hundred} feet. It is {30|thirty} degrees. The runway is {3,800|three thousand eight hundred} feet long, with trees-0.1",
+        "k": [
+         "obst"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "env",
+      "box": [
+       960,
+       110,
+       880
+      ],
+      "t": "@b1>First, the",
+      "fs": 30,
+      "show": [
+       {
+        "t": "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds, is fine. But the CG is {47.60|forty-seven point six zero}, behind the limit of {47.3|forty-seven point three}.-1.0",
+        "k": [
+         "aft"
+        ]
+       }
+      ],
+      "lim": [
+       {
+        "t": [
+         "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds, is fine. But the CG is {47.60|forty-seven point six zero}, behind the limit-0.1",
+         "@b2>Would less"
+        ],
+        "k": "aft"
+       }
+      ],
+      "shade": [
+       {
+        "t": [
+         "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds, is fine. But the CG is {47.60|forty-seven point six zero}, behind the limit-0.1",
+         "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead. Now the CG"
+        ],
+        "k": "aft"
+       }
+      ],
+      "pts": [
+       {
+        "t": "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds,-1.4",
+        "cg": 47.596,
+        "w": 2451,
+        "name": "Takeoff",
+        "dx": -28,
+        "dy": 4,
+        "trail": true,
+        "path": [
+         {
+          "t": [
+           "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel",
+           "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead.+0.4"
+          ],
+          "cg": 47.025
+         }
+        ],
+        "nums": [
+         {
+          "t": "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds,-1.3",
+          "s": "2,451 lb"
+         },
+         {
+          "t": "@b1>First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds, is fine. But the CG is {47.60|forty-seven point six zero},-1.2",
+          "out": "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel+0.2",
+          "s": "47.60 in"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       960,
+       880,
+       880
+      ],
+      "t": "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead. Now the CG-0.1",
+      "fs": 44,
+      "lines": [
+       [
+        [
+         "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead. Now the CG",
+         "After the move:",
+         "mut"
+        ],
+        [
+         "@b2>Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead. Now the CG is {47.02|forty-seven point zero two},-1.1",
+         "47.02 in",
+         "ok"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Three friends want to go camping. The field is at {4,500|four thousand five hundred} feet. It is {30|thirty} degrees. The runway is {3,800|three thousand eight hundred} feet long, with trees at the end. Do we go?",
+     "cite": [
+      "acs-if",
+      "cfr-91-103"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "First, the loading. The weight, {2,451|two thousand four hundred fifty-one} pounds, is fine. But the CG is {47.60|forty-seven point six zero}, behind the limit of {47.3|forty-seven point three}.",
+     "cite": [
+      "wb-sheet",
+      "tcds"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Would less fuel fix it? No. The fuel sits almost exactly at the CG, so removing it changes nothing, and you may need it. Move the duffel forward instead. Now the CG is {47.02|forty-seven point zero two}, and every check passes.",
+     "cite": [
+      "phak-10-3",
+      "phak-10-10",
+      "wb-sheet",
+      "cfr-91-151"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Air and table",
+   "about": "Study's takeoff table: the 30 degree column and the two rows around 4,600 feet; the steps beside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       90,
+       980
+      ],
+      "t": 0.3,
+      "fs": 32,
+      "tab": "to2550",
+      "cols": [
+       2,
+       3
+      ],
+      "rows": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "show": [
+       {
+        "t": "@c2>Then the table, at {30|thirty} degrees.-0.7",
+        "k": [
+         "t3"
+        ]
+       },
+       {
+        "t": "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet-0.9",
+        "k": [
+         "p4"
+        ]
+       },
+       {
+        "t": "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}.-1.4",
+        "k": [
+         "c4.3.1"
+        ]
+       },
+       {
+        "t": "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand}-0.2",
+        "k": [
+         "p5"
+        ]
+       },
+       {
+        "t": "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}.-1.4",
+        "k": [
+         "c5.3.1"
+        ]
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet-0.9",
+         "@end"
+        ],
+        "k": "p4"
+       },
+       {
+        "t": [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand}-0.2",
+         "@end"
+        ],
+        "k": "p5"
+       }
+      ],
+      "hit": [
+       {
+        "t": [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}.-1.4",
+         "@end"
+        ],
+        "k": "c4.3.1"
+       },
+       {
+        "t": [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}.-1.4",
+         "@end"
+        ],
+        "k": "c5.3.1"
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1110,
+       150,
+       740
+      ],
+      "t": "@c1>Next, the air. The altimeter-0.1",
+      "fs": 46,
+      "title": "Pressure altitude",
+      "lines": [
+       [
+        [
+         "@c1>Next, the air. The altimeter setting is {29.82|twenty-nine point eight two}.-1.2",
+         "29.82"
+        ],
+        [
+         "@c1>Next, the air. The altimeter setting is {29.82|twenty-nine point eight two}. That is {0.10|zero point one zero} low,-0.8",
+         "0.10 low",
+         "mut"
+        ]
+       ],
+       [
+        [
+         "@c1>Next, the air. The altimeter setting is {29.82|twenty-nine point eight two}. That is {0.10|zero point one zero} low, so add {100|one hundred}-0.3",
+         "+100 ft ="
+        ],
+        [
+         "@c1>Next, the air. The altimeter setting is {29.82|twenty-nine point eight two}. That is {0.10|zero point one zero} low, so add {100|one hundred} feet. The pressure altitude is {4,600|four thousand six hundred} feet.-1.2",
+         "4,600 ft",
+         "res"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1110,
+       550,
+       740
+      ],
+      "t": "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}. We are {60|sixty} percent-0.6",
+      "fs": 46,
+      "title": "Total distance",
+      "lines": [
+       [
+        [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}. We are {60|sixty} percent-0.5",
+         "60% of the way",
+         "mut"
+        ]
+       ],
+       [
+        [
+         "@c2>Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}. We are {60|sixty} percent of the way up, so {2,859|two thousand eight hundred fifty-nine} feet.-1.5",
+         "2,859 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Next, the air. The altimeter setting is {29.82|twenty-nine point eight two}. That is {0.10|zero point one zero} low, so add {100|one hundred} feet. The pressure altitude is {4,600|four thousand six hundred} feet.",
+     "cite": [
+      "phak-11-3"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Then the table, at {30|thirty} degrees. At {4,000|four thousand} feet it says {2,685|two thousand six hundred eighty-five}. At {5,000|five thousand} it says {2,975|two thousand nine hundred seventy-five}. We are {60|sixty} percent of the way up, so {2,859|two thousand eight hundred fifty-nine} feet.",
+     "cite": [
+      "wb-tables",
+      "phak-11-20"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Against the runway",
+   "about": "3D at the start of the runway; below, the afternoon and then the morning takeoff to scale with the margin",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 300,
+      "z": 0,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        321,
+        2.4,
+        10
+       ],
+       "at": [
+        282.7,
+        -5.9,
+        1.9
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "trees": {
+     "x": -80,
+     "z": 0,
+     "n": 30,
+     "w": 150
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 30
+    },
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       572,
+       1800
+      ],
+      "t": 0.2,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 3800,
+      "margin": true,
+      "P": {
+       "elev": 4500,
+       "altim": 29.82,
+       "oat": 30,
+       "kind": "takeoff",
+       "rwy": 3800,
+       "obstacle": true,
+       "margin": 0.5
+      },
+      "load": "fixed",
+      "runs": [
+       {
+        "t": [
+         0.2,
+         1.6
+        ],
+        "out": "@d2>What can we change? The temperature. At {10|ten}"
+       },
+       {
+        "t": [
+         "@d2>What can we change? The temperature. At {10|ten}",
+         "@d2>What can we change? The temperature. At {10|ten} degrees, early in the+0.6"
+        ],
+        "P": {
+         "oat": 10
+        }
+       }
+      ],
+      "show": [
+       {
+        "t": "@d1>With our+0.1",
+        "k": [
+         "mar"
+        ]
+       },
+       {
+        "t": "@d1>With our {50|fifty} percent margin, we need {4,289|four thousand two hundred eighty-nine} feet.-1.5",
+        "k": [
+         "marn"
+        ]
+       },
+       {
+        "t": "@d1>With our {50|fifty} percent margin, we need {4,289|four thousand two hundred eighty-nine} feet. The runway is {3,800|three thousand eight hundred}.-1.1",
+        "k": [
+         "end"
+        ]
+       },
+       {
+        "t": "@d2>What can we change? The temperature. At {10|ten} degrees, early in the morning, we need {3,668|three thousand six hundred sixty-eight}-0.1",
+        "k": [
+         "mar1"
+        ]
+       },
+       {
+        "t": "@d2>What can we change? The temperature. At {10|ten} degrees, early in the morning, we need {3,668|three thousand six hundred sixty-eight} feet,-1.5",
+        "k": [
+         "marn1"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>With our {50|fifty} percent margin, we need {4,289|four thousand two hundred eighty-nine} feet. The runway is {3,800|three thousand eight hundred}. So this afternoon,-0.1",
+       "@d2>What can we change? The temperature. At {10|ten}-0.1"
+      ],
+      "text": "Afternoon: no go",
+      "xy": [
+       330,
+       130
+      ],
+      "dx": 0,
+      "dy": 0,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@d2>What can we change? The temperature. At {10|ten} degrees, early in the morning, we need {3,668|three thousand six hundred sixty-eight} feet, margin included. That fits.-0.1",
+       "@end"
+      ],
+      "text": "Morning: go",
+      "xy": [
+       300,
+       130
+      ],
+      "dx": 0,
+      "dy": 0,
+      "kind": "big ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "With our {50|fifty} percent margin, we need {4,289|four thousand two hundred eighty-nine} feet. The runway is {3,800|three thousand eight hundred}. So this afternoon, it is no go.",
+     "cite": [
+      "wb-margin",
+      "acs-if"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "What can we change? The temperature. At {10|ten} degrees, early in the morning, we need {3,668|three thousand six hundred sixty-eight} feet, margin included. That fits. So plan for the morning, and check it all again before you start.",
+     "cite": [
+      "wb-tables",
+      "wb-margin",
+      "acs-if"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

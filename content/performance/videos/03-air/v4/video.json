@@ -1,0 +1,595 @@
+{
+ "id": "wb-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A hot afternoon at 5,000 feet",
+ "music": 1,
+ "poster": 80.0,
+ "verify": [
+  "The 120 ft per °C check is a common rule of thumb, not from the PHAK. Study uses it only as a check on the chart."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Today",
+   "about": "3D: the airplane on the ramp beside Study's conditions card, filled in as each value is read",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "cond",
+      "box": [
+       980,
+       200,
+       860
+      ],
+      "t": 0.3,
+      "fs": 44,
+      "P": {
+       "elev": 5000,
+       "altim": 30.12,
+       "oat": 30,
+       "kind": "takeoff"
+      },
+      "load": "fixed",
+      "items": [
+       "elev",
+       "altim",
+       "oat",
+       "pa",
+       "isa",
+       "da"
+      ],
+      "show": [
+       {
+        "t": "@a1>It is a summer afternoon. The field elevation is {5,000|five thousand} feet.-1.1",
+        "k": [
+         "elev"
+        ]
+       },
+       {
+        "t": "@a1>It is a summer afternoon. The field elevation is {5,000|five thousand} feet. The altimeter setting is {30.12|thirty point one two},-1.3",
+        "k": [
+         "altim"
+        ]
+       },
+       {
+        "t": "@a1>It is a summer afternoon. The field elevation is {5,000|five thousand} feet. The altimeter setting is {30.12|thirty point one two}, and it is {30|thirty} degrees-0.6",
+        "k": [
+         "oat"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is a summer afternoon. The field elevation is {5,000|five thousand} feet. The altimeter setting is {30.12|thirty point one two}, and it is {30|thirty} degrees Celsius. How high does this airplane feel?",
+     "cite": [
+      "phak-11-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pressure, then temperature",
+   "about": "The arithmetic written out line by line beside the field drawn to scale",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       80,
+       110,
+       880
+      ],
+      "t": 0.3,
+      "fs": 50,
+      "title": "Pressure altitude",
+      "lines": [
+       [
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two}-1.1",
+         "29.92"
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two}-0.9",
+         "− 30.12"
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}.-1.1",
+         "="
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}.-1.0",
+         "−0.20",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand},-0.6",
+         "× 1,000"
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet.-0.9",
+         "="
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet.-0.8",
+         "−200 ft",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand}-0.5",
+         "5,000"
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is-0.7",
+         "− 200"
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is {4,800|four thousand eight hundred} feet.-1.2",
+         "="
+        ],
+        [
+         "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is {4,800|four thousand eight hundred} feet.-1.1",
+         "4,800 ft",
+         "res"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       80,
+       590,
+       880
+      ],
+      "t": "@c1>Next, the standard-0.1",
+      "fs": 50,
+      "title": "Temperature",
+      "lines": [
+       [
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen},-0.5",
+         "15"
+        ],
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times-0.7",
+         "− 2 ×"
+        ],
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight},-0.7",
+         "4.8"
+        ],
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight}, is {5.4|five point four} degrees.-1.2",
+         "="
+        ],
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight}, is {5.4|five point four} degrees.-1.1",
+         "5.4 °C",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight}, is {5.4|five point four} degrees. It is {30|thirty}-0.4",
+         "30 − 5.4 ="
+        ],
+        [
+         "@c1>Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight}, is {5.4|five point four} degrees. It is {30|thirty} today. That is {24.6|twenty-four point six} degrees-1.1",
+         "24.6 °C warm",
+         "res"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "alt",
+      "box": [
+       1010,
+       110,
+       830
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "field": 5000,
+      "max": 9000,
+      "h": 960,
+      "marks": [
+       {
+        "t": 0.4,
+        "ft": 5000,
+        "name": "Field elevation",
+        "num": "5,000 ft",
+        "nt": "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand}-0.5",
+        "dy": -70,
+        "tone": "ink"
+       },
+       {
+        "t": "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand}",
+        "ft": 5000,
+        "name": "Pressure altitude",
+        "num": "4,800 ft",
+        "nt": "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is {4,800|four thousand eight hundred} feet.-1.1",
+        "dy": 60,
+        "tone": "blue",
+        "to": [
+         {
+          "t": [
+           "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is-0.3",
+           "@b1>First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is {4,800|four thousand eight hundred} feet."
+          ],
+          "ft": 4800
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First, pressure altitude. {29.92|twenty-nine point nine two} minus {30.12|thirty point one two} is minus {0.20|zero point two zero}. Times {1,000|one thousand}, that is minus {200|two hundred} feet. So {5,000|five thousand} minus {200|two hundred} is {4,800|four thousand eight hundred} feet.",
+     "cite": [
+      "phak-11-3"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Does that make sense? The setting is above {29.92|twenty-nine point nine two}, so the pressure is high, and the pressure altitude is a little lower than the field. Yes.",
+     "cite": [
+      "phak-11-3"
+     ]
+    },
+    {
+     "id": "c1",
+     "text": "Next, the standard temperature up here. {15|fifteen}, minus {2|two} times {4.8|four point eight}, is {5.4|five point four} degrees. It is {30|thirty} today. That is {24.6|twenty-four point six} degrees warmer than standard.",
+     "cite": [
+      "phak-11-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The chart",
+   "about": "Study's density altitude chart traced, and the second airplane rising to the density altitude",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "fig",
+      "box": [
+       70,
+       90,
+       960
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "states": [
+       {
+        "t": -1,
+        "name": "da",
+        "args": {}
+       },
+       {
+        "t": "@d1>Now the chart. Start at {30|thirty} degrees. Go up to-0.1",
+        "name": "da",
+        "args": {
+         "trace": {
+          "pa": 4800,
+          "oat": 30
+         },
+         "hideRead": true
+        }
+       },
+       {
+        "t": "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across.-0.1",
+        "name": "da",
+        "args": {
+         "trace": {
+          "pa": 4800,
+          "oat": 30
+         }
+        }
+       }
+      ],
+      "show": [
+       {
+        "t": "@d1>Now the chart. Start at {30|thirty} degrees.-0.6",
+        "m": "30",
+        "exact": true
+       }
+      ]
+     },
+     {
+      "type": "alt",
+      "box": [
+       1090,
+       90,
+       760
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "field": 5000,
+      "max": 9000,
+      "h": 900,
+      "marks": [
+       {
+        "t": 0.4,
+        "ft": 4800,
+        "name": "Pressure altitude",
+        "num": "4,800 ft",
+        "nt": "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet.-1.1",
+        "dy": 60,
+        "tone": "blue"
+       },
+       {
+        "t": "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across. The density altitude-0.1",
+        "ft": 5000,
+        "name": "Density altitude",
+        "num": "about 7,560 ft",
+        "nt": "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across. The density altitude is about {7,560|seven thousand five hundred sixty} feet.-1.5",
+        "tone": "hot",
+        "ghost": true,
+        "to": [
+         {
+          "t": [
+           "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across. The density altitude",
+           "@d1>Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across. The density altitude is about {7,560|seven thousand five hundred sixty} feet.-0.6"
+          ],
+          "ft": 7560
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1090,
+       850,
+       760
+      ],
+      "t": "@d2>Here is a quick check. Add {120|one hundred twenty}-0.6",
+      "fs": 40,
+      "lines": [
+       [
+        [
+         "@d2>Here is a quick check. Add {120|one hundred twenty}-0.5",
+         "+120 ft per °C:"
+        ],
+        [
+         "@d2>Here is a quick check. Add {120|one hundred twenty} feet for each degree above standard. That gives about {7,750|seven thousand seven hundred fifty}.-1.3",
+         "about 7,750",
+         "ok"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the chart. Start at {30|thirty} degrees. Go up to {4,800|four thousand eight hundred} feet. Go across. The density altitude is about {7,560|seven thousand five hundred sixty} feet. The airplane is parked at {5,000|five thousand} feet, and it will perform as if it were up there.",
+     "cite": [
+      "phak-11-20",
+      "phak-11-4"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Here is a quick check. Add {120|one hundred twenty} feet for each degree above standard. That gives about {7,750|seven thousand seven hundred fifty}. It is close, so the chart was read correctly.",
+     "cite": []
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One more",
+   "about": "3D: a different field; Study's conditions card and the answer",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 1,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "cond",
+      "box": [
+       980,
+       220,
+       860
+      ],
+      "t": 0.3,
+      "fs": 48,
+      "P": {
+       "elev": 6200,
+       "altim": 29.72,
+       "oat": 20,
+       "kind": "takeoff"
+      },
+      "load": "s2",
+      "items": [
+       "elev",
+       "altim",
+       "pa"
+      ],
+      "show": [
+       {
+        "t": "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet,-1.2",
+        "k": [
+         "elev"
+        ]
+       },
+       {
+        "t": "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}.-1.3",
+        "k": [
+         "altim"
+        ]
+       },
+       {
+        "t": "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}. That is {0.20|zero point two zero} below standard, so add {200|two hundred} feet. The pressure altitude is {6,400|six thousand four hundred} feet.-1.2",
+        "k": [
+         "pa"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       980,
+       726,
+       860
+      ],
+      "t": "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}. That is {0.20|zero point two zero}-0.3",
+      "fs": 50,
+      "lines": [
+       [
+        [
+         "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}. That is {0.20|zero point two zero}-0.1",
+         "0.20 low:"
+        ],
+        [
+         "@e1>One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}. That is {0.20|zero point two zero} below standard, so add {200|two hundred}-0.3",
+         "+200 ft",
+         "hot"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One more, faster. The field is at {6,200|six thousand two hundred} feet, and the setting is {29.72|twenty-nine point seven two}. That is {0.20|zero point two zero} below standard, so add {200|two hundred} feet. The pressure altitude is {6,400|six thousand four hundred} feet.",
+     "cite": [
+      "phak-11-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

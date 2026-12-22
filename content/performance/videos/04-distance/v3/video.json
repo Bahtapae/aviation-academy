@@ -1,0 +1,555 @@
+{
+ "id": "wb-4-v3",
+ "module": 4,
+ "n": 3,
+ "type": "How it works",
+ "title": "Reading the table, then correcting it",
+ "music": 2,
+ "poster": 36.0,
+ "verify": [
+  "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM.",
+  "The 50% margin is this course's own rule. The FAA and the handbook do not set one: ask your instructor what to use."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Table, row, column",
+   "about": "Study's takeoff table above the parked airplane: the weight in its title, then the row, the column and the two numbers where they meet; the three weights beside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        10.4,
+        2.4,
+        0.6
+       ],
+       "at": [
+        -1.2,
+        2.9,
+        -5.6
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.04,
+     "x": 25,
+     "y": 70
+    },
+    "cards": [
+     {
+      "type": "table",
+      "box": [
+       70,
+       70,
+       1060
+      ],
+      "t": 0.3,
+      "fs": 29,
+      "tab": "to2550",
+      "cols": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "rows": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "show": [
+       {
+        "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one}, so we use {2,550|two thousand five hundred fifty}.-0.1",
+        "k": [
+         "cap"
+        ]
+       },
+       {
+        "t": "@b1>Step two: find the row. That is your pressure altitude, {3,000|three thousand} feet.-1.0",
+        "k": [
+         "p3"
+        ]
+       },
+       {
+        "t": "@b1>Step two: find the row. That is your pressure altitude, {3,000|three thousand} feet. Step three: find the column. That is the temperature, {20|twenty} degrees.-0.7",
+        "k": [
+         "t2"
+        ]
+       },
+       {
+        "t": "@b2>Where they meet, you get both numbers. The ground roll is {1,310|one thousand three hundred ten} feet,-1.2",
+        "k": [
+         "c3.2.0"
+        ]
+       },
+       {
+        "t": "@b2>Where they meet, you get both numbers. The ground roll is {1,310|one thousand three hundred ten} feet, and the total is {2,240|two thousand two hundred forty}.-1.2",
+        "k": [
+         "c3.2.1"
+        ]
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@b1>Step two: find the row. That is your pressure altitude, {3,000|three thousand} feet.-1.0",
+         "@end"
+        ],
+        "k": "p3"
+       },
+       {
+        "t": [
+         "@b1>Step two: find the row. That is your pressure altitude, {3,000|three thousand} feet. Step three: find the column. That is the temperature, {20|twenty} degrees.-0.7",
+         "@end"
+        ],
+        "k": "t2"
+       }
+      ],
+      "hit": [
+       {
+        "t": [
+         "@b2>Where they meet,",
+         "@end"
+        ],
+        "k": [
+         "c3.2.0",
+         "c3.2.1"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1180,
+       130,
+       670
+      ],
+      "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has-0.2",
+      "fs": 44,
+      "items": [
+       {
+        "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty},-1.3",
+        "name": "2,550 lb",
+        "body": "At or above our weight",
+        "vt": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one}, so we use {2,550|two thousand five hundred fifty}.",
+        "ok": true
+       },
+       {
+        "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred}-0.9",
+        "name": "2,400 lb",
+        "body": "Lighter than we are",
+        "vt": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one}, so we use {2,550|two thousand five hundred fifty}.+0.3",
+        "ok": false
+       },
+       {
+        "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds.-1.1",
+        "name": "2,200 lb",
+        "body": "Lighter than we are",
+        "vt": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one}, so we use {2,550|two thousand five hundred fifty}.+0.5",
+        "ok": false
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1180,
+       640,
+       670
+      ],
+      "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one},-0.5",
+      "fs": 40,
+      "items": [
+       {
+        "t": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one},-0.4",
+        "head": "Our takeoff weight",
+        "num": "2,451 lb",
+        "tn": "@a1>Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one},-1.4"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Step one: pick the table. The {172S|one seventy-two S} has takeoff tables for {2,550|two thousand five hundred fifty}, {2,400|two thousand four hundred} and {2,200|two thousand two hundred} pounds. Use the one at or above your weight. We weigh {2,451|two thousand four hundred fifty-one}, so we use {2,550|two thousand five hundred fifty}.",
+     "cite": [
+      "wb-tables",
+      "phak-11-20"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "Step two: find the row. That is your pressure altitude, {3,000|three thousand} feet. Step three: find the column. That is the temperature, {20|twenty} degrees. Between two rows, interpolate, or simply use the worse row.",
+     "cite": [
+      "phak-11-20",
+      "phak-11-16"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Where they meet, you get both numbers. The ground roll is {1,310|one thousand three hundred ten} feet, and the total is {2,240|two thousand two hundred forty}. If there are trees, a fence or a hill at the end, use the total.",
+     "cite": [
+      "wb-tables",
+      "phak-11-21"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Correct for wind",
+   "about": "3D: the parked airplane; the two wind rules beside it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1000,
+       210,
+       820
+      ],
+      "t": "@c1>Step four: the wind. Each {9|nine} knots-0.2",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@c1>Step four: the wind. Each {9|nine} knots-0.1",
+        "head": "Headwind",
+        "num": "−10% for each 9 kt",
+        "tn": "@c1>Step four: the wind. Each {9|nine} knots of headwind takes away {10|ten} percent.-0.7"
+       },
+       {
+        "t": "@c1>Step four: the wind. Each {9|nine} knots of headwind takes away {10|ten} percent. Each {2|two} knots-0.1",
+        "head": "Tailwind",
+        "num": "+10% for each 2 kt",
+        "tn": "@c1>Step four: the wind. Each {9|nine} knots of headwind takes away {10|ten} percent. Each {2|two} knots of tailwind adds {10|ten}-0.2"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step four: the wind. Each {9|nine} knots of headwind takes away {10|ten} percent. Each {2|two} knots of tailwind adds {10|ten} percent. Look at that again. A small tailwind costs as much as a strong headwind saves.",
+     "cite": [
+      "phak-11-21",
+      "phak-11-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Correct for grass",
+   "about": "3D: a takeoff from a grass strip; the two grass rules",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 900,
+      "z": 170,
+      "h": 1.45,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 12,
+      "acc": 0.9,
+      "rot": {
+       "t": [
+        15.4,
+        17.4
+       ],
+       "deg": 7
+      },
+      "lift": {
+       "t": 17,
+       "rate": 0.8,
+       "pow": 1.4
+      }
+     },
+     "prop": 2300,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        9.4,
+        2.2,
+        5.4
+       ],
+       "at": [
+        -2.4,
+        1.2,
+        1.3
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        10.2,
+        1.6,
+        3.6
+       ],
+       "at": [
+        -2.4,
+        1.3,
+        0.9
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       80,
+       90,
+       760
+      ],
+      "t": "@c2>Step five: the surface. The table is for a paved, level, dry runway. On dry grass,-0.2",
+      "fs": 44,
+      "items": [
+       {
+        "t": "@c2>Step five: the surface. The table is for a paved, level, dry runway. On dry grass, a takeoff needs-0.2",
+        "head": "Takeoff on dry grass",
+        "num": "+15% of the ground roll",
+        "tn": "@c2>Step five: the surface. The table is for a paved, level, dry runway. On dry grass, a takeoff needs {15|fifteen} percent-0.6"
+       },
+       {
+        "t": "@c2>Step five: the surface. The table is for a paved, level, dry runway. On dry grass, a takeoff needs {15|fifteen} percent of the ground roll added, to both numbers. A landing needs-0.1",
+        "head": "Landing on dry grass",
+        "num": "+45% of the ground roll",
+        "tn": "@c2>Step five: the surface. The table is for a paved, level, dry runway. On dry grass, a takeoff needs {15|fifteen} percent of the ground roll added, to both numbers. A landing needs {45|forty-five} percent.-0.8"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Step five: the surface. The table is for a paved, level, dry runway. On dry grass, a takeoff needs {15|fifteen} percent of the ground roll added, to both numbers. A landing needs {45|forty-five} percent. Wet grass and soft ground are not in these notes. Expect them to be worse.",
+     "cite": [
+      "phak-11-21",
+      "phak-11-20",
+      "wb-tables",
+      "phak-11-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Compare with the runway",
+   "about": "A takeoff drawn to scale: the distance fits, the margin runs past the end of the runway",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "run",
+      "box": [
+       60,
+       120,
+       1800
+      ],
+      "t": 0.2,
+      "fs": 30,
+      "trees": true,
+      "h": 400,
+      "rwy": 2800,
+      "margin": true,
+      "P": {
+       "elev": 2000,
+       "altim": 29.92,
+       "oat": 10,
+       "kind": "takeoff",
+       "grass": true,
+       "rwy": 2800,
+       "margin": 0.5
+      },
+      "runs": [
+       {
+        "t": [
+         0.1,
+         "@d1>Step six: add your margin,-0.3"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": "@d1>Step six: add your margin,",
+        "k": [
+         "mar"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       260,
+       650,
+       1400
+      ],
+      "t": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait-0.3",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait-0.1",
+        "name": "Wait for cooler air",
+        "vt": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait+0.4",
+        "ok": true
+       },
+       {
+        "t": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less,-0.1",
+        "name": "Carry less",
+        "vt": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less,+0.4",
+        "ok": true
+       },
+       {
+        "t": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less, or pick another-0.1",
+        "name": "Pick another runway",
+        "vt": "@d1>Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less, or pick another+0.4",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less, or pick another runway. Waiting is better than a runway that ends too soon.",
+     "cite": [
+      "acs-if",
+      "wb-margin",
+      "phak-11-16"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

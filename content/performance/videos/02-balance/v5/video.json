@@ -1,0 +1,474 @@
+{
+ "id": "wb-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Five ways to miss a bad loading",
+ "music": 1,
+ "poster": 8.0,
+ "verify": [
+  "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Only the weight",
+   "about": "3D: the loaded airplane; the weight check is green, the balance check red",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b2"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        7.5,
+        2.6,
+        -0.2
+       ],
+       "at": [
+        -0.6,
+        0.9,
+        -5.3
+       ],
+       "fov": 46
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 25,
+     "y": 55
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       980,
+       260,
+       840
+      ],
+      "t": 0.4,
+      "fs": 46,
+      "items": [
+       {
+        "t": "@b1>Mistake one: under the maximum,-0.3",
+        "name": "Weight",
+        "vt": "@b1>Mistake one: under the maximum,+0.1",
+        "ok": true
+       },
+       {
+        "t": "@b1>Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG-0.3",
+        "name": "CG",
+        "vt": "@b1>Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG+0.2",
+        "ok": false
+       },
+       {
+        "t": "@b1>Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG and every baggage-0.3",
+        "name": "Each baggage area",
+        "vt": "@b1>Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG and every baggage area.",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG and every baggage area. An airplane can be light, and still be unsafe to fly.",
+     "cite": [
+      "wbh-1-2",
+      "phak-10-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Space is not strength",
+   "about": "3D side view, tail section: the aft baggage area glows with room to spare and its limit",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 1,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [
+       {
+        "id": "backpack",
+        "at": "b1"
+       },
+       {
+        "id": "duffel",
+        "at": "b2"
+       }
+      ],
+      "fuelGal": 40
+     },
+     "cutaway": true,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        24,
+        1.65,
+        -4.45
+       ],
+       "at": [
+        0,
+        0.95,
+        -4.45
+       ],
+       "fov": 8.2
+      }
+     ],
+     "zones": [
+      {
+       "t": "@b2>Mistake two: filling a baggage-0.2",
+       "st": "b2"
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 60,
+     "y": 50
+    },
+    "words": [
+     {
+      "t": [
+       "@b2>Mistake two: filling a baggage area because there is space. The limit is pounds, not room. The aft area-0.2",
+       "@end"
+      ],
+      "text": "Aft baggage area",
+      "at": {
+       "st": 123,
+       "y": 1.0,
+       "x": 0.3
+      },
+      "num": "50 lb",
+      "nt": "@b2>Mistake two: filling a baggage area because there is space. The limit is pounds, not room. The aft area of this airplane holds only {50|fifty} pounds.-0.7",
+      "dx": -150,
+      "dy": -330,
+      "kind": "b2 big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Mistake two: filling a baggage area because there is space. The limit is pounds, not room. The aft area of this airplane holds only {50|fifty} pounds. And the two areas share one limit of {120|one hundred twenty}, so a full front area leaves nothing for the back.",
+     "cite": [
+      "tcds"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The sloping limit",
+   "about": "The envelope: the forward limit read low down, then at the real weight",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "env",
+      "box": [
+       110,
+       100,
+       900
+      ],
+      "t": 0.2,
+      "fs": 30,
+      "show": [
+       {
+        "t": "@b3>Mistake three: reading the forward limit at the wrong weight. It is {35|thirty-five} inches-0.9",
+        "k": [
+         "fwd0"
+        ]
+       }
+      ],
+      "lim": [
+       {
+        "t": [
+         0.4,
+         "@end"
+        ],
+        "k": "fwd"
+       }
+      ],
+      "pts": [
+       {
+        "t": "@b3>Mistake three: reading the forward limit at the wrong weight. It is {35|thirty-five} inches only when the airplane is light. At {2,447|two thousand four hundred forty-seven} pounds,-1.4",
+        "cg": 39.97,
+        "w": 2447,
+        "name": "Forward limit here",
+        "dx": 16,
+        "dy": 24,
+        "nums": [
+         {
+          "t": "@b3>Mistake three: reading the forward limit at the wrong weight. It is {35|thirty-five} inches only when the airplane is light. At {2,447|two thousand four hundred forty-seven} pounds, it is already close to {40|forty}.-0.6",
+          "s": "about 40 in"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1090,
+       330,
+       740
+      ],
+      "t": "@b3>Mistake three:+0.2",
+      "fs": 36,
+      "items": [
+       {
+        "t": "@b3>Mistake three: reading the forward-0.2",
+        "head": "Use your weight",
+        "body": "Go across at your takeoff weight, then read the limit"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b3",
+     "text": "Mistake three: reading the forward limit at the wrong weight. It is {35|thirty-five} inches only when the airplane is light. At {2,447|two thousand four hundred forty-seven} pounds, it is already close to {40|forty}. Go across at your own weight, and read the limit there.",
+     "cite": [
+      "tcds",
+      "wb-sheet"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "After the move, after the flight",
+   "about": "3D in the descent: the last two mistakes listed",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "place": {
+      "x": 900,
+      "z": -500,
+      "h": 260,
+      "hdg": 1.2
+     },
+     "fly": {
+      "v": 45,
+      "climb": -2.5
+     },
+     "prop": 1900,
+     "scale": 0.6,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        9.4,
+        2.9,
+        5.4
+       ],
+       "at": [
+        -2.4,
+        1.0,
+        1.3
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        10.2,
+        2.4,
+        3.6
+       ],
+       "at": [
+        -2.4,
+        1.0,
+        0.9
+       ],
+       "fov": 43
+      }
+     ]
+    },
+    "train": false,
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       80,
+       80,
+       900
+      ],
+      "t": 0.3,
+      "fs": 36,
+      "items": [
+       {
+        "t": "@b4>Mistake four: changing the total-0.2",
+        "head": "A shift never changes the weight",
+        "body": "Only the arm of what you moved"
+       },
+       {
+        "t": "@b5>Mistake five: checking the takeoff and forgetting the landing.-0.8",
+        "head": "Check takeoff and landing",
+        "body": "Fuel burn moves the CG"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b4",
+     "text": "Mistake four: changing the total weight after a shift. The bag is still on board. Only its arm changed. If your total changed, look for an arithmetic mistake.",
+     "cite": [
+      "phak-10-10"
+     ]
+    },
+    {
+     "id": "b5",
+     "text": "Mistake five: checking the takeoff and forgetting the landing. The fuel you burn moves the CG, so check both ends of the flight. In this airplane it moves only a little. In another, it may move a lot.",
+     "cite": [
+      "acs-if",
+      "phak-10-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Recap",
+   "about": "Board: the module in four steps, then on to Study",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Before every flight",
+    "items": [
+     {
+      "t": "@c1>So: find the takeoff-0.2",
+      "head": "Find the weight and the CG"
+     },
+     {
+      "t": "@c1>So: find the takeoff weight and CG. Put the point-0.2",
+      "head": "Plot the point",
+      "body": "Inside the envelope, or not"
+     },
+     {
+      "t": "@c1>So: find the takeoff weight and CG. Put the point on the envelope. Check each-0.2",
+      "head": "Check each baggage area"
+     },
+     {
+      "t": "@c1>So: find the takeoff weight and CG. Put the point on the envelope. Check each baggage area. If it fails,-0.2",
+      "head": "If it fails, move weight",
+      "body": "Then check everything again"
+     },
+     {
+      "t": "@c2>Now open Study.-0.2",
+      "head": "Next: Study",
+      "body": "Skills: The loading worksheet, and Moving weight",
+      "big": "▶"
+     }
+    ],
+    "cols": 2,
+    "flat": "sec"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So: find the takeoff weight and CG. Put the point on the envelope. Check each baggage area. If it fails, move weight before you leave weight behind, and check everything again.",
+     "cite": [
+      "phak-10-10",
+      "phak-10-7"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Now open Study. Finish the worksheet, plot the point yourself, and then move the duffel. The checkride asks for the same thing: find a loading that is out of limits, and fix it.",
+     "cite": [
+      "acs-if"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

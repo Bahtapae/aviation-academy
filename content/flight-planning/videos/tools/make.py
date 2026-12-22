@@ -108,7 +108,27 @@ def last_event(raw, cfg):
             if isinstance(r.get('t'), str) and r['t'].startswith('@end'): continue
             d = max([c.get('move', 0) or 0] + [max(a.get('typing', 0) or 0, a.get('dur', 0) or 0) for a in c.get('do', []) if isinstance(a, dict)])
             ends.append(c['t'] + d)
+    ends += [t - CARD_EASE for t in card_times(raw, cfg)]
     return max(ends) if ends else None
+
+CARD_EASE = 0.7   # a number that lights up on a Section 5 card needs less time on screen than a new board item
+def card_times(raw, cfg):
+    """Start times of everything that appears on Section 5's cards (they have a "type") and labels ("words"); others: none"""
+    out = []
+    def walk(r, c):
+        if isinstance(r, dict) and isinstance(c, dict):
+            for k in ('t', 'vt', 'valt', 'nt'):
+                a, b = r.get(k), c.get(k)
+                if isinstance(a, list) and a and isinstance(b, list): a, b = a[0], b[0]
+                if isinstance(b, (int, float)) and not (isinstance(a, str) and a.startswith('@end')): out.append(b)
+            for k in r:
+                if isinstance(r[k], (dict, list)) and k in c: walk(r[k], c[k])
+        elif isinstance(r, list) and isinstance(c, list):
+            if len(r) > 1 and isinstance(r[1], str) and isinstance(c[0], (int, float)) and not str(r[0]).startswith('@end'): out.append(c[0])
+            for a, b in zip(r, c): walk(a, b)
+    if isinstance(raw, dict) and any(isinstance(x, dict) and x.get('type') for x in raw.get('cards', []) or []):
+        for k in ('cards', 'words'): walk(raw.get(k, []), cfg.get(k, []))
+    return out
 
 def fit(V, lines):
     # stretch or shrink the pauses (before, between and after the lines) so the video lands inside 1:55-2:05
@@ -144,10 +164,13 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             # Section 6's own page, the same way (weather/?rec=1)
             'wx': ['../../../../weather/index.html'],
             # Section 4's own page (systems/?rec=1)
-            'sys': ['../../../../systems/index.html']}
+            'sys': ['../../../../systems/index.html'],
+            # Section 5's shots in the site's clear-day look: their styles live in wbf.css.js, not in the demo page
+            'wbf': ['wbf.js', 'wbcards.js', 'wbf.css.js', 'plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../wb/data.js', '../../wb/lessons.js', '../../wb/charts.js', '../../plane2.js', '../../aero/world.js'],
+            'wboard': ['wbf.js', 'wbf.css.js', 'anim.js'], 'wend': ['wbf.js', 'wbf.css.js']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
-    files = ([] if demo in ('aero', 'wx', 'sys') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
     return hashlib.sha1(b''.join(open(f, 'rb').read() for f in files)).hexdigest()[:10]
 
 # ------------------------------------------------------------------ captions
@@ -233,11 +256,12 @@ def main():
         # 3D drawn at 3/4 of 1080p (software rendering: about 1 s a frame), shown full size; words on top stay sharp
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
-        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys')))
+        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys', 'wbf')))
     # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
     ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
-    endf = os.path.join(BUILD, '_end', f'endcard-{demo_build_hash("endcard")}' + (f'-{H(ecfg)}' if ecfg else '') + '.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)
-    jobs.append(('endcard', ecfg, endf, False))
+    end = V.get('enddemo', 'endcard')   # 'wend': the same card in the site's clear-day colors
+    endf = os.path.join(BUILD, '_end', f'{end}-{demo_build_hash(end)}' + (f'-{H(ecfg)}' if ecfg else '') + '.mp4'); os.makedirs(os.path.dirname(endf), exist_ok=True)
+    jobs.append((end, ecfg, endf, False))
     try: urllib.request.urlopen(BASE + 'planning/demo/', timeout=5)
     except Exception: raise SystemExit(f'no static server at {BASE}: run python3 -m http.server 8765 --bind 127.0.0.1 in the repo root')
     # the slow 3D shots first, so they overlap the rest

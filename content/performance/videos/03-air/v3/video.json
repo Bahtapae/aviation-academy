@@ -1,0 +1,499 @@
+{
+ "id": "wb-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "What thins the air, and how to measure it",
+ "music": 0,
+ "poster": 6.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Three ways to thin the air",
+   "about": "One box of air particles: they thin out for lower pressure, then heat, then moisture",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "air",
+      "box": [
+       110,
+       170,
+       800
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "bw": 800,
+      "bh": 640,
+      "boxes": [
+       {
+        "label": "",
+        "n": 80,
+        "hot": 0,
+        "to": [
+         {
+          "t": [
+           "@a2>One: lower pressure. With less pressure on it, the air spreads out.-0.6",
+           "@a2>One: lower pressure. With less pressure on it, the air spreads out.+1.2"
+          ],
+          "n": 56,
+          "hot": 0
+         },
+         {
+          "t": [
+           "@a3>Two: heat.+0.1",
+           "@a3$+0.6"
+          ],
+          "n": 40,
+          "hot": 1
+         },
+         {
+          "t": [
+           "@a4>Three: moisture. Water vapor-0.1",
+           "@a4$"
+          ],
+          "n": 34,
+          "hot": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1010,
+       210,
+       800
+      ],
+      "t": "@a2>One: lower-0.2",
+      "fs": 48,
+      "items": [
+       {
+        "t": "@a2>One: lower-0.1",
+        "head": "Lower pressure",
+        "body": "Higher up, or low-pressure weather"
+       },
+       {
+        "t": "@a3>Two: heat.-0.1",
+        "head": "Heat",
+        "body": "Warm air expands"
+       },
+       {
+        "t": "@a4>Three: moisture.-0.1",
+        "head": "Moisture",
+        "body": "Water vapor is lighter than air"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Take one box of air. Three things can leave less air inside it.",
+     "cite": [
+      "phak-11-4"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "One: lower pressure. With less pressure on it, the air spreads out. That happens when you go up, and also when the weather brings low pressure.",
+     "cite": [
+      "phak-11-4",
+      "phak-11-5"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "Two: heat. Warm air expands, so on a hot afternoon the same box holds less.",
+     "cite": [
+      "phak-11-5"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "Three: moisture. Water vapor is lighter than air, so humid air is less dense than dry air. And warm air can hold more water, so hot and humid is the worst mix.",
+     "cite": [
+      "phak-11-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step one: pressure",
+   "about": "The field to scale: the pressure altitude line moves above it, then below it; the rule is written out",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       80,
+       150,
+       800
+      ],
+      "t": "@b1>You measure it in two steps. Step one-0.1",
+      "fs": 46,
+      "title": "Pressure altitude",
+      "lines": [
+       [
+        [
+         "@b1>You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two},-0.9",
+         "(29.92",
+         "hot"
+        ],
+        [
+         "@b1>You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two}, subtract today's-0.2",
+         "− setting)",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two}, subtract today's altimeter setting, and multiply-0.2",
+         "× 1,000",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two}, subtract today's altimeter setting, and multiply by {1,000|one thousand}. Then add-0.1",
+         "+ field elevation",
+         "hot"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       80,
+       600,
+       800
+      ],
+      "t": "@b2>If today's-0.2",
+      "fs": 40,
+      "items": [
+       {
+        "t": "@b2>If today's-0.1",
+        "name": "Low pressure: higher than the field",
+        "vt": "@b2>If today's pressure is low, the pressure altitude is higher than-0.2",
+        "ok": true
+       },
+       {
+        "t": "@b2>If today's pressure is low, the pressure altitude is higher than the field. If it is high,-0.1",
+        "name": "High pressure: lower than the field",
+        "vt": "@b2>If today's pressure is low, the pressure altitude is higher than the field. If it is high, the pressure altitude is lower.-0.3",
+        "ok": true
+       }
+      ]
+     },
+     {
+      "type": "alt",
+      "box": [
+       940,
+       110,
+       900
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "field": 4000,
+      "max": 9000,
+      "h": 900,
+      "marks": [
+       {
+        "t": 0.4,
+        "ft": 4000,
+        "name": "Field elevation",
+        "dy": 46,
+        "tone": "ink"
+       },
+       {
+        "t": "@b1>You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two}, subtract today's altimeter setting, and multiply by {1,000|one thousand}. Then add",
+        "ft": 4000,
+        "name": "Pressure altitude",
+        "dy": -40,
+        "tone": "blue",
+        "to": [
+         {
+          "t": [
+           "@b2>If today's pressure is low, the pressure altitude-0.2",
+           "@b2>If today's pressure is low, the pressure altitude+1.0"
+          ],
+          "ft": 5000
+         },
+         {
+          "t": [
+           "@b2>If today's pressure is low, the pressure altitude is higher than the field. If it is high,",
+           "@b2>If today's pressure is low, the pressure altitude is higher than the field. If it is high, the pressure altitude is lower."
+          ],
+          "ft": 3000,
+          "dy": 34
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You measure it in two steps. Step one is pressure altitude. Take {29.92|twenty-nine point nine two}, subtract today's altimeter setting, and multiply by {1,000|one thousand}. Then add the field elevation. It works because {1|one} inch of pressure is worth about {1,000|one thousand} feet.",
+     "cite": [
+      "phak-11-3",
+      "phak-11-2"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "If today's pressure is low, the pressure altitude is higher than the field. If it is high, the pressure altitude is lower.",
+     "cite": [
+      "phak-11-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step two: temperature",
+   "about": "Study's density altitude chart: up from the temperature to the pressure altitude line, then across",
+   "demo": "wbf",
+   "cfg": {
+    "flat": "white",
+    "cards": [
+     {
+      "type": "fig",
+      "box": [
+       900,
+       90,
+       940
+      ],
+      "t": 0.3,
+      "fs": 30,
+      "states": [
+       {
+        "t": -1,
+        "name": "da",
+        "args": {}
+       },
+       {
+        "t": "@c2>The density altitude chart does the work. Start at today's temperature, go up to-0.1",
+        "name": "da",
+        "args": {
+         "trace": {
+          "pa": 4800,
+          "oat": 30
+         },
+         "hideRead": true
+        }
+       },
+       {
+        "t": "@c2>The density altitude chart does the work. Start at today's temperature, go up to the line for your pressure altitude, then go straight-0.1",
+        "name": "da",
+        "args": {
+         "trace": {
+          "pa": 4800,
+          "oat": 30
+         }
+        }
+       }
+      ],
+      "show": []
+     },
+     {
+      "type": "calc",
+      "box": [
+       80,
+       150,
+       760
+      ],
+      "t": "@c1>Step two is temperature. First find-0.2",
+      "fs": 46,
+      "title": "Standard temperature",
+      "lines": [
+       [
+        [
+         "@c1>Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees,-0.8",
+         "15 °C",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@c1>Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees, minus {2|two}-0.3",
+         "− 2 °C",
+         "hot"
+        ],
+        [
+         "@c1>Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees, minus {2|two} for every {1,000|one thousand}-0.2",
+         "each 1,000 ft",
+         "mut"
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       80,
+       520,
+       760
+      ],
+      "t": "@c1>Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees, minus {2|two} for every {1,000|one thousand} feet. If today is-0.2",
+      "fs": 40,
+      "solo": true,
+      "items": [
+       {
+        "t": "@c1>Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees, minus {2|two} for every {1,000|one thousand} feet. If today is-0.1",
+        "head": "Warmer than standard",
+        "body": "Density altitude is higher than pressure altitude"
+       },
+       {
+        "t": "@c2>The density altitude chart does the work. Start at today's-0.1",
+        "head": "Reading the chart",
+        "body": "Up from the temperature, to your pressure altitude line, then across"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step two is temperature. First find the standard temperature at that altitude: {15|fifteen} degrees, minus {2|two} for every {1,000|one thousand} feet. If today is warmer than that, the density altitude is higher than the pressure altitude. If it is colder, it is lower.",
+     "cite": [
+      "phak-11-2",
+      "phak-11-4"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "The density altitude chart does the work. Start at today's temperature, go up to the line for your pressure altitude, then go straight across and read it. Take your time. A small error at the start can be a large one at the end.",
+     "cite": [
+      "phak-11-20",
+      "phak-11-4",
+      "phak-11-19"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Humidity",
+   "about": "3D: the airplane climbing away from the runway",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 150,
+      "z": 0,
+      "h": 14,
+      "hdg": 3.14159
+     },
+     "fly": {
+      "v": 34,
+      "climb": 2.4
+     },
+     "att": [
+      {
+       "t": 0,
+       "pitch": 6
+      },
+      {
+       "t": "@end",
+       "pitch": 7
+      }
+     ],
+     "prop": 2300,
+     "scale": 0.75,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        20,
+        3,
+        34
+       ],
+       "at": "plane",
+       "fov": 30
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -60,
+        3.5,
+        40
+       ],
+       "at": "plane",
+       "fov": 14
+      }
+     ]
+    },
+    "train": false,
+    "say": [
+     {
+      "t": [
+       "@d1>And humidity? There is no rule or chart for it. On a humid day, expect a little-0.2",
+       "@end"
+      ],
+      "text": "Humid? Leave extra room.",
+      "box": [
+       90,
+       84
+      ],
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And humidity? There is no rule or chart for it. On a humid day, expect a little less than the numbers say, and leave yourself room.",
+     "cite": [
+      "phak-11-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model with Section 5's people, bags and fuel (no AI footage). The worksheet, envelope, tables, conditions and graphs are Section 5's own, drawn from the same numbers Study uses (walkaround/src/wb/data.js). Every number stays hidden until the voice says it; a gray bar marks a table or worksheet cell that has not been read out. The 50-ft trees, the ridge and the seesaw are drawn for the video. The course airplane is fictional."
+}

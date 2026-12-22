@@ -38,7 +38,7 @@ const jpeg = args.includes('--jpeg');
     for (const t of stills.split(',').map(Number).sort((x, y) => x - y)) { await p.evaluate((t) => window.__demo.seek(t), t); await p.screenshot({ path: `${dir}/${id}-${t.toFixed(2)}.png` }); }
   } else {
     const out = args[1], n = Math.round(dur * fps);
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', jpeg ? 'mjpeg' : 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', jpeg ? 'mjpeg' : 'png', '-i', '-', '-c:v', 'libx264', '-preset', id === 'wxf' ? 'veryfast' : 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let f = 0; f < n; f++) {
       await p.evaluate((t) => window.__demo.seek(t), f / fps);
       const png = await p.screenshot(jpeg ? { type: 'jpeg', quality: 95 } : { type: 'png' });

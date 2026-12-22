@@ -18,7 +18,7 @@ Times in cfg and sfx can be cues, written in the script's own words, so a number
   said "The datum is", "@end" the shot's end; each can take "+0.4" or "-0.2".
 Cite keys come from ../refs.json. Intermediate files (voice, shots, mix) go to $FP_BUILD (default ~/vid/build).
 """
-import argparse, concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, shutil, urllib.request
+import argparse, concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, shutil, urllib.request
 import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.dirname(HERE); REPO = os.path.abspath(os.path.join(VID, '..', '..', '..'))
@@ -37,21 +37,26 @@ H = lambda *a: hashlib.sha1(json.dumps(a, sort_keys=True).encode()).hexdigest()[
 # ------------------------------------------------------------------ voice (cached by the spoken text)
 _kokoro = None
 def voice(text, marks, cache):
-    global _kokoro
     terms = json.load(open(os.path.join(VID, 'pronounce.json'), encoding='utf-8'))['terms']
     say = narrate.spoken(text, terms); key = H(say, sorted(marks), 'af_heart', 0.8)
     wav, meta = os.path.join(cache, key + '.wav'), os.path.join(cache, key + '.json')
     if os.path.exists(meta) and os.path.exists(wav): return wav, json.load(open(meta))
-    if _kokoro is None:
-        from kokoro_onnx import Kokoro
-        m = os.environ.get('KOKORO_DIR', os.path.join(HERE, 'models'))
-        _kokoro = Kokoro(os.path.join(m, 'kokoro-v1.0.onnx'), os.path.join(m, 'voices-v1.0.bin'))
-    a, sr = _kokoro.create(say, voice='af_heart', speed=0.8, lang='en-us'); a = narrate.trim(a, sr)
-    sf.write(wav, a, sr, subtype='FLOAT')
+    def create(t):
+        global _kokoro
+        if _kokoro is None:
+            from kokoro_onnx import Kokoro
+            m = os.environ.get('KOKORO_DIR', os.path.join(HERE, 'models'))
+            _kokoro = Kokoro(os.path.join(m, 'kokoro-v1.0.onnx'), os.path.join(m, 'voices-v1.0.bin'))
+        a, sr = _kokoro.create(t, voice='af_heart', speed=0.8, lang='en-us'); return narrate.trim(a, sr), sr
+    # the line itself and each cue's words are kept apart, so moving one cue does not voice the whole line again
+    one = os.path.join(cache, 'l-' + H(say, 'af_heart', 0.8) + '.wav')
+    if not os.path.exists(one): a, sr = create(say); sf.write(one, a, sr, subtype='FLOAT')
+    a, sr = sf.read(one); shutil.copyfile(one, wav)
     rec = {'caption': narrate.shown(text), 'spoken': say, 'sec': round(len(a) / sr, 3), 'marks': {}}
     for pre in marks:
-        b, _ = _kokoro.create(narrate.spoken(pre, terms), voice='af_heart', speed=0.8, lang='en-us')
-        rec['marks'][pre] = round(len(narrate.trim(b, sr)) / sr - 0.04, 3)
+        t = narrate.spoken(pre, terms); f = os.path.join(cache, 'c-' + H(t, 'af_heart', 0.8) + '.json')
+        if not os.path.exists(f): b, _ = create(t); json.dump(round(len(b) / sr - 0.04, 3), open(f, 'w'))
+        rec['marks'][pre] = json.load(open(f))
     json.dump(rec, open(meta, 'w')); return wav, rec
 
 # ------------------------------------------------------------------ cues
@@ -146,6 +151,11 @@ def fit(V, lines):
 def record(job):
     demo, cfg, out, jpeg = job
     if os.path.exists(out): return out, 'cached'
+    # ADOPT=1: a shot already recorded with exactly the same settings is used again, although the demo's code has changed since
+    if os.environ.get('ADOPT'):
+        want = json.dumps(cfg)
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(out), os.path.basename(out)[:4] + '*.mp4.cfg.json'))):
+            if os.path.exists(f[:-9]) and open(f).read() == want: shutil.copy2(f[:-9], out); shutil.copy2(f, out + '.cfg.json'); return out, 'adopted'
     tmpcfg = out + '.cfg.json'; json.dump(cfg, open(tmpcfg, 'w'))
     env = dict(os.environ, CHROME=CHROME)
     r = subprocess.run(['node', os.path.join(HERE, 'record-demo.cjs'), demo, out + '.tmp.mp4', '--cfg', tmpcfg, '--base', BASE] + (['--jpeg'] if jpeg else []),
@@ -167,10 +177,14 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             'sys': ['../../../../systems/index.html'],
             # Section 5's shots in the site's clear-day look: their styles live in wbf.css.js, not in the demo page
             'wbf': ['wbf.js', 'wbcards.js', 'wbf.css.js', 'plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../wb/data.js', '../../wb/lessons.js', '../../wb/charts.js', '../../plane2.js', '../../aero/world.js'],
-            'wboard': ['wbf.js', 'wbf.css.js', 'anim.js'], 'wend': ['wbf.js', 'wbf.css.js']}
+            'wboard': ['wbf.js', 'wbf.css.js', 'anim.js'], 'wend': ['wbf.js', 'wbf.css.js'],
+            # Section 6's shots, second version: land, clouds (content/weather/videos/art), airplane, report cards
+            'wxf': ['wxf.js', 'wxland.js', 'wx2d.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../plane2.js', '../../home/stage.js']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
-    files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend', 'wxf') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    art = os.path.join(REPO, 'content', 'weather', 'videos', 'art')
+    if demo == 'wxf': files += sorted(os.path.join(d, f) for d, _, fs in os.walk(art) for f in fs)   # its pictures of clouds, ridge and map
     return hashlib.sha1(b''.join(open(f, 'rb').read() for f in files)).hexdigest()[:10]
 
 # ------------------------------------------------------------------ captions
@@ -195,7 +209,7 @@ def wrap2(s, w=42):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--plan', action='store_true')
-    ap.add_argument('--jobs', type=int, default=3); ap.add_argument("--crf", type=int, default=None); ap.add_argument('--stills')  # --crf default: video.json "crf", else 27
+    ap.add_argument('--jobs', type=int, default=3); ap.add_argument("--crf", type=int, default=None); ap.add_argument('--stills'); ap.add_argument('--cfgs')  # --crf default: video.json "crf", else 27
     A = ap.parse_args(); D = os.path.abspath(A.dir)
     V = json.load(open(os.path.join(D, 'video.json'), encoding='utf-8'))
     refs = json.load(open(os.path.join(VID, 'refs.json'), encoding='utf-8'))
@@ -237,6 +251,9 @@ def main():
     ok_len = 115 <= total <= 125
     if not 260 <= said <= 290: print(f'WARNING {V["id"]}: {said} spoken words, outside the brief\'s 260-290 (the length rule 1:55-2:05 wins)')
     for s in V['shots']: resolve(s.get('cfg', {}), s, lines); resolve(s.get('sfx', []), s, lines)   # every cue must name a real line start
+    if A.cfgs:   # every shot's settings with the cues turned into seconds, for a quick look at all of them in one browser
+        json.dump([{'n': i + 1, 'demo': s['demo'], 'len': s['len'], 'lines': [[L['id'], round(L['start'], 2), round(L['start'] + L['sec'], 2)] for L in s.get('lines', [])],
+                    'cfg': {**resolve(s.get('cfg', {}), s, lines), 'duration': round(s['len'] + 0.35, 3)}} for i, s in enumerate(V['shots'])], open(A.cfgs, 'w'))
     if A.stills:
         sd = os.path.join(B, 'stills'); os.makedirs(sd, exist_ok=True)
         for spec in A.stills.split(';'):
@@ -247,7 +264,7 @@ def main():
             out = os.path.join(sd, f's{int(n):02d}'); os.makedirs(out, exist_ok=True)
             subprocess.run(['node', os.path.join(HERE, 'record-demo.cjs'), s['demo'], '--stills', ts, out, '--cfg', cf_, '--base', BASE, '--jpeg'], check=True)
             print('stills', out, sorted(os.listdir(out)))
-    if A.plan or A.stills: return
+    if A.plan or A.stills or A.cfgs: return
     if not ok_len: raise SystemExit(f'{V["id"]}: length {total} s is outside 1:55-2:05; fix the script')
     # 3. shots
     jobs = []
@@ -256,7 +273,7 @@ def main():
         # 3D drawn at 3/4 of 1080p (software rendering: about 1 s a frame), shown full size; words on top stay sharp
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
-        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys', 'wbf')))
+        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys', 'wbf', 'wxf')))
     # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
     ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
     end = V.get('enddemo', 'endcard')   # 'wend': the same card in the site's clear-day colors

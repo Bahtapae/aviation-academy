@@ -3,64 +3,295 @@
  "module": 1,
  "n": 3,
  "type": "How it works",
- "title": "One report, group by group",
+ "title": "Read a METAR in order",
  "music": 2,
- "poster": 40.0,
- "verify": [],
+ "poster": 39.5,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Type, station, time",
-   "about": "3D from the seat with the desk: the first three groups appear as they are read",
-   "demo": "wx",
+   "chapter": "Name and time",
+   "about": "3D from the side: the airport under low cloud with the report below it; the station and time groups light up",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     1
-    ],
-    "reveal": [
-     [
-      "@d2>First the type-0.2",
-      "S1.m1753#type"
-     ],
-     [
-      "@d2>First the type, METAR, and the station-0.2",
-      "S1.m1753#station"
-     ],
-     [
-      "@d2>First the type, METAR, and the station, KXYZ. Then the day and time-0.2",
-      "S1.m1753#time"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": 0,
-      "yaw": 3
-     },
-     {
-      "t": "@end",
-      "yaw": 0
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "ring": [
-     [
-      "@d2>First the type, METAR, and the station, KXYZ. Then the day and time-0.2",
-      "@end",
-      "S1.m1753#time"
-     ]
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 70
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A METAR always comes in the same order. Learn the order once, and you can read any airport in the country. First, the name: METAR, for+0.04",
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       1.35,
+       0.75,
+       -1.8
+      ],
+      "dx": 170,
+      "dy": -130,
+      "kind": "big mono"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       808,
+       1860
+      ],
+      "fs": 45,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1>A METAR always comes in the same order. Learn the order once, and you can read any airport in the country. First, the name:+0.04",
+        "k": [
+         "type"
+        ],
+        "head": "METAR"
+       },
+       {
+        "t": "@a1>A METAR always comes in the same order. Learn the order once, and you can read any airport in the country. First, the name: METAR, for+0.04",
+        "k": [
+         "stn"
+        ],
+        "head": "The airport"
+       },
+       {
+        "t": "@a2",
+        "k": [
+         "time"
+        ],
+        "head": "Day and time"
+       },
+       {
+        "t": "@a2>Then the time. The first two numbers are the day of the month: the+0.04",
+        "k": [
+         "time"
+        ],
+        "head": "The 8th"
+       },
+       {
+        "t": "@a2>Then the time. The first two numbers are the day of the month: the 8th. The rest is the clock:+0.04",
+        "k": [
+         "time"
+        ],
+        "head": "The 8th, at 17:53 Zulu"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "d1",
-     "text": "A METAR always runs in the same order, so you can read any report the same way. Here is the one from Aviationary Field.",
+     "id": "a1",
+     "text": "A METAR always comes in the same order. Learn the order once, and you can read any airport in the country. First, the name: METAR, for KXYZ. The K means it is in the United States.",
      "cite": [
-      "awh-24-7"
+      "awh-24-7",
+      "awh-24-9"
      ]
     },
     {
-     "id": "d2",
-     "text": "First the type, METAR, and the station, KXYZ. Then the day and time: the 8th, at 17 53 Zulu. Zulu time is the same everywhere, so convert it: here, that is 10 53 in the morning, local time.",
+     "id": "a2",
+     "text": "Then the time. The first two numbers are the day of the month: the 8th. The rest is the clock: {17|seventeen} {53|fifty-three} Zulu.",
      "cite": [
       "awh-24-9"
      ]
@@ -70,67 +301,395 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
    "chapter": "Wind",
-   "about": "3D from the seat: the wind group is selected and the wind sock is labelled",
-   "demo": "wx",
+   "about": "3D close to the wind sock: the wind streams past it from the north-west; the wind group is lit",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     1
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      -0.5,
+      0.95,
+      5.6
+     ],
+     "at": [
+      0.1,
+      0.72,
+      0
+     ],
+     "fov": 30
+    },
+    "mood": "dull",
+    "haze": 0.03,
+    "ceil": [
      {
-      "t": "@d3>Next, the wind-0.2",
-      "tap": "S1.m1753#wind"
+      "y": 2.8,
+      "z": [
+       60,
+       -120
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      0,
-      "S1.m1753#time"
-     ],
-     [
-      "@d3>Next, the wind-0.2",
-      "S1.m1753#wind"
-     ]
+    "rain": [
+     {
+      "x": 0,
+      "w": 14,
+      "y0": 0,
+      "y1": 2.8,
+      "z": 0.6,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
     ],
-    "num": [
-     [
-      "@d3>Next, the wind: from {320|three two zero} degrees true, at 12 knots, gusting 20. Find the wind sock-0.4",
-      "@end",
-      "wind sock"
-     ]
+    "socks": [
+     {
+      "p": [
+       -0.62,
+       0,
+       2.2
+      ],
+      "k": 0.95,
+      "from": 320,
+      "kt": 13
+     }
     ],
-    "cam": [
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "flow": [
      {
       "t": 0,
-      "yaw": 0
+      "path": [
+       [
+        -7.5,
+        0.85,
+        0.0
+       ],
+       [
+        -3,
+        0.85,
+        0.8
+       ],
+       [
+        2,
+        0.85,
+        2.2
+       ],
+       [
+        7.5,
+        0.85,
+        3.4
+       ]
+      ],
+      "n": 7,
+      "sp": 3.2,
+      "w": 8,
+      "len": 1.6,
+      "wob": 0.14,
+      "color": "#FFFFFF"
      },
      {
-      "t": "@end",
-      "yaw": -8
+      "t": 0,
+      "path": [
+       [
+        -7.5,
+        1.2,
+        -1.4
+       ],
+       [
+        -3,
+        1.2,
+        -0.5999999999999999
+       ],
+       [
+        2,
+        1.2,
+        0.8000000000000003
+       ],
+       [
+        7.5,
+        1.2,
+        2.0
+       ]
+      ],
+      "n": 7,
+      "sp": 3.2,
+      "w": 8,
+      "len": 1.6,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        -7.5,
+        0.5,
+        -0.8
+       ],
+       [
+        -3,
+        0.5,
+        0.0
+       ],
+       [
+        2,
+        0.5,
+        1.4
+       ],
+       [
+        7.5,
+        0.5,
+        2.5999999999999996
+       ]
+      ],
+      "n": 7,
+      "sp": 3.2,
+      "w": 8,
+      "len": 1.6,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        -7.5,
+        0.85,
+        -2.2
+       ],
+       [
+        -3,
+        0.85,
+        -1.4
+       ],
+       [
+        2,
+        0.85,
+        0.0
+       ],
+       [
+        7.5,
+        0.85,
+        1.1999999999999997
+       ]
+      ],
+      "n": 7,
+      "sp": 3.2,
+      "w": 8,
+      "len": 1.6,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Next, the wind. Three numbers for the direction it comes from:+0.04",
+       "@end"
+      ],
+      "text": "From",
+      "xy": [
+       1500,
+       170
+      ],
+      "num": "320°",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed:+0.04",
+       "@end"
+      ],
+      "text": "Speed",
+      "xy": [
+       1500,
+       285
+      ],
+      "num": "12 knots",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed: {12|twelve} knots. Then G,+0.04",
+       "@end"
+      ],
+      "text": "Gusts",
+      "xy": [
+       1500,
+       400
+      ],
+      "num": "20 knots",
+      "nt": "@b1>Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed: {12|twelve} knots. Then G, for gusts:+0.04",
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": -1,
+      "box": [
+       30,
+       808,
+       1860
+      ],
+      "fs": 45,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time"
+        ]
+       },
+       {
+        "t": "@b1>Next,+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind"
+       },
+       {
+        "t": "@b1>Next, the wind. Three numbers for the direction it comes from:+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind from 320°"
+       },
+       {
+        "t": "@b1>Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed:+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind from 320° at 12 knots"
+       },
+       {
+        "t": "@b1>Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed: {12|twelve} knots. Then G, for gusts:+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Wind from 320° at 12 knots, gusting 20"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "d3",
-     "text": "Next, the wind: from {320|three two zero} degrees true, at 12 knots, gusting 20. Find the wind sock beside the runway.",
+     "id": "b1",
+     "text": "Next, the wind. Three numbers for the direction it comes from: {320|three hundred twenty}. Then the speed: {12|twelve} knots. Then G, for gusts: {20|twenty}.",
      "cite": [
       "awh-24-10"
      ]
@@ -140,7 +699,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
@@ -148,71 +707,263 @@
   {
    "kind": "TEACH",
    "chapter": "Visibility and weather",
-   "about": "3D from the seat: the visibility and weather groups are selected; the turbines at 5 miles are labelled",
-   "demo": "wx",
+   "about": "3D from the runway: landmarks fading at 5 miles in light rain; the rain grows heavier and lighter as the signs are named",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     1
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      0.62,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.04,
+    "ceil": [
      {
-      "t": "@d4>Then the visibility-0.2",
-      "tap": "S1.m1753#vis"
-     },
-     {
-      "t": "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
-      "tap": "S1.m1753#wx0"
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      0,
-      "S1.m1753#time"
-     ],
-     [
-      0,
-      "S1.m1753#wind"
-     ],
-     [
-      "@d4>Then the visibility-0.2",
-      "S1.m1753#vis"
-     ],
-     [
-      "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
-      "S1.m1753#wx0"
-     ]
-    ],
-    "num": [
-     [
-      "@d4>Then the visibility+0.2",
-      "@d4>Then the visibility, 5 statute miles, and the weather-0.2",
-      "Wind turbines"
-     ]
-    ],
-    "cam": [
+    "rain": [
      {
+      "x": 0,
+      "w": 8,
+      "y0": 0,
+      "y1": 2.6,
+      "z": 0.3,
       "t": 0,
-      "yaw": -3
+      "k": 0.45,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light.+0.04",
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means+0.34"
+        ],
+        "k": 1.6
+       },
+       {
+        "t": [
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy.+0.04",
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means+0.34"
+        ],
+        "k": 0.9
+       },
+       {
+        "t": [
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means moderate.+0.04",
+         "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means moderate. Two more to know:+0.34"
+        ],
+        "k": 0.4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Then visibility:+0.04",
+       "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating:+0.04"
+      ],
+      "text": "The farthest you can see",
+      "p": [
+       -4.3,
+       2.3,
+       -26.4
+      ],
+      "num": "5 miles",
+      "dx": 90,
+      "dy": -150
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": -1,
+      "box": [
+       30,
+       808,
+       1860
+      ],
+      "fs": 45,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time",
+         "wind"
+        ]
+       },
+       {
+        "t": "@c1>Then+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "Visibility"
+       },
+       {
+        "t": "@c1>Then visibility:+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "5 statute miles"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then+0.04",
+        "k": [
+         "wx"
+        ],
+        "head": "Weather"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating:+0.04",
+        "k": [
+         "wx"
+        ],
+        "head": "RA: rain"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain.+0.04",
+        "k": [
+         "wx"
+        ],
+        "head": "-RA: light rain"
+       }
+      ]
      },
      {
-      "t": "@end",
-      "yaw": 3
+      "type": "bigs",
+      "box": [
+       1330,
+       130,
+       510
+      ],
+      "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain.+0.04",
+      "fs": 40,
+      "items": [
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain.+0.04",
+        "a": "-RA",
+        "b": "light",
+        "tone": "mono"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light.+0.04",
+        "a": "+RA",
+        "b": "heavy",
+        "tone": "mono"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy.+0.04",
+        "a": "RA",
+        "b": "moderate",
+        "tone": "mono"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means moderate. Two more to know:+0.04",
+        "a": "BR",
+        "b": "mist",
+        "tone": "mono"
+       },
+       {
+        "t": "@c1>Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means moderate. Two more to know: B R is mist, and+0.04",
+        "a": "FG",
+        "b": "fog",
+        "tone": "mono"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "d4",
-     "text": "Then the visibility, 5 statute miles, and the weather: light rain. A minus sign means light, a plus sign heavy, and no sign moderate. Mist is written BR, and fog FG.",
+     "id": "c1",
+     "text": "Then visibility: {5|five} statute miles. Then what is falling or floating: R A is rain. A minus sign means light. A plus means heavy. No sign means moderate. Two more to know: B R is mist, and F G is fog.",
      "cite": [
       "awh-24-11",
       "awh-24-12"
@@ -223,82 +974,352 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Sky condition",
-   "about": "3D: the pilot's view and the side view; each cloud group lights its layer, and the ceiling ruler appears",
-   "demo": "wx",
+   "chapter": "Sky",
+   "about": "3D from the side with a height ruler: the broken layer at 3,000 feet is marked as the ceiling, then the overcast at 5,000",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     1
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
-      "tap": "S1.m1753#sky0"
-     },
-     {
-      "t": "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it-0.2",
-      "tap": "S1.m1753#sky1"
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      0,
-      "S1.m1753#time"
-     ],
-     [
-      0,
-      "S1.m1753#wind"
-     ],
-     [
-      0,
-      "S1.m1753#vis"
-     ],
-     [
-      0,
-      "S1.m1753#wx0"
-     ],
-     [
-      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
-      "S1.m1753#sky0"
-     ],
-     [
-      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it-0.2",
-      "S1.m1753#sky1"
-     ]
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
     ],
-    "num": [
-     [
-      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet-0.3",
-      "@end",
-      "3,000"
-     ],
-     [
-      "@d5>Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it, overcast at 5,000-0.6",
-      "@end",
-      "5,000"
-     ]
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "marks": [
+     {
+      "type": "ruler",
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say+0.04",
+       "@end"
+      ],
+      "x": -5.7,
+      "y0": 0,
+      "y1": 5,
+      "z": 0.8
+     },
+     {
+      "type": "level",
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros:+0.04",
+       "@end"
+      ],
+      "y": 3,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     },
+     {
+      "type": "level",
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}. Broken counts as a ceiling. Above it,+0.04",
+       "@end"
+      ],
+      "y": 5,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.8,
+      "color": "ink"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros:+0.04",
+       "@end"
+      ],
+      "text": "Broken",
+      "p": [
+       -5.7,
+       3,
+       0.8
+      ],
+      "num": "3,000 ft",
+      "dx": 250,
+      "dy": -62
+     },
+     {
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "p": [
+       3.6,
+       3,
+       0.2
+      ],
+      "dy": 66,
+      "line": false,
+      "kind": "hot big"
+     },
+     {
+      "t": [
+       "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}. Broken counts as a ceiling. Above it,+0.04",
+       "@end"
+      ],
+      "text": "Overcast",
+      "p": [
+       -5.7,
+       5,
+       0.8
+      ],
+      "num": "5,000 ft",
+      "dx": 270,
+      "dy": 64
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": -1,
+      "box": [
+       30,
+       808,
+       1860
+      ],
+      "fs": 45,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time",
+         "wind",
+         "vis",
+         "wx"
+        ]
+       },
+       {
+        "t": "@d1>Now+0.04",
+        "k": [
+         "sky1",
+         "sky2"
+        ],
+        "head": "Sky",
+        "body": "lowest layer first"
+       },
+       {
+        "t": "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros:+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 3,000 feet"
+       },
+       {
+        "t": "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 3,000 feet",
+        "body": "this is the ceiling"
+       },
+       {
+        "t": "@d1>Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}. Broken counts as a ceiling. Above it,+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Overcast at 5,000 feet"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "d5",
-     "text": "Then the sky, from the lowest layer up. Broken at 3,000 feet: more than half the sky is covered, so this layer is the ceiling. Above it, overcast at 5,000. The side view shows both layers to scale, measured from the ground.",
+     "id": "d1",
+     "text": "Now the sky, from the lowest layer up. Three letters say how much. Three numbers say how high, in hundreds of feet above the airport. So add two zeros: broken at {3,000|three thousand}. Broken counts as a ceiling. Above it, overcast at {5,000|five thousand}.",
      "cite": [
       "awh-24-15",
       "awh-24-16"
@@ -309,118 +1330,360 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Temperature, altimeter, remarks",
-   "about": "3D from the seat; the last groups of the report appear and are picked in turn",
-   "demo": "wx",
+   "chapter": "The last three",
+   "about": "3D behind three cards: two thermometers at 9 and 6 degrees, and the altimeter setting in big figures",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     1
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@d6>Then temperature and dewpoint-0.2",
-      "tap": "S1.m1753#td"
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      0,
-      "S1.m1753#time"
-     ],
-     [
-      0,
-      "S1.m1753#wind"
-     ],
-     [
-      0,
-      "S1.m1753#vis"
-     ],
-     [
-      0,
-      "S1.m1753#wx0"
-     ],
-     [
-      0,
-      "S1.m1753#sky0"
-     ],
-     [
-      0,
-      "S1.m1753#sky1"
-     ],
-     [
-      "@d6>Then temperature and dewpoint-0.2",
-      "S1.m1753#td"
-     ],
-     [
-      "@d7>The altimeter setting-0.2",
-      "S1.m1753#alt"
-     ],
-     [
-      "@d8>Last, the remarks-0.2",
-      "S1.m1753#rmk"
-     ]
-    ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": 1,
-      "pitch": 3
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
      },
      {
-      "t": "@end",
-      "yaw": -2,
-      "pitch": 5
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
      }
     ],
-    "ring": [
-     [
-      "@d7>The altimeter setting-0.2",
-      "@d8>Last-0.3",
-      "S1.m1753#alt"
-     ],
-     [
-      "@d8>Last, the remarks-0.2",
-      "@end",
-      "S1.m1753#rmk"
-     ]
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "dim": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "k": 0.45
+     }
+    ],
+    "cards": [
+     {
+      "type": "thermo",
+      "t": [
+       "@e1>Then+0.04",
+       "@end"
+      ],
+      "box": [
+       330,
+       90,
+       500
+      ],
+      "fs": 34,
+      "range": [
+       -6,
+       22
+      ],
+      "h": 400,
+      "temp": [
+       [
+        0,
+        9
+       ]
+      ],
+      "dew": [
+       [
+        0,
+        6
+       ]
+      ],
+      "nt": "@e1>Then temperature and dewpoint, in Celsius:+0.04",
+      "nd": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and+0.04"
+     },
+     {
+      "type": "bigs",
+      "box": [
+       980,
+       120,
+       620
+      ],
+      "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}.+0.04",
+      "fs": 50,
+      "items": [
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}.+0.04",
+        "a": "M04",
+        "b": "4 below zero",
+        "tone": "mono"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then+0.04",
+        "a": "Altimeter",
+        "b": null
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then the altimeter setting:+0.04",
+        "a": "29.85",
+        "b": "set this",
+        "tone": "hot"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": -1,
+      "box": [
+       30,
+       836,
+       1860
+      ],
+      "fs": 40,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ],
+       [
+        "rmk",
+        "RMK AO2"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "time",
+         "wind",
+         "vis",
+         "wx",
+         "sky1",
+         "sky2"
+        ]
+       },
+       {
+        "t": "@e1>Then+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "Temperature and dewpoint"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius:+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "9 and 6 degrees Celsius"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then+0.04",
+        "k": [
+         "alt"
+        ],
+        "head": "Altimeter setting"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then the altimeter setting:+0.04",
+        "k": [
+         "alt"
+        ],
+        "head": "Altimeter 29.85"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then the altimeter setting: {29.85|twenty-nine point eight five}. You set that in your altimeter. Last,+0.04",
+        "k": [
+         "rmk"
+        ],
+        "head": "Remarks"
+       },
+       {
+        "t": "@e1>Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then the altimeter setting: {29.85|twenty-nine point eight five}. You set that in your altimeter. Last, the remarks.+0.04",
+        "k": [
+         "rmk"
+        ],
+        "head": "Remarks",
+        "body": "an automatic station that knows rain from snow"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "d6",
-     "text": "Then temperature and dewpoint, in degrees Celsius: 9 and 6. A minus temperature would start with an M.",
+     "id": "e1",
+     "text": "Then temperature and dewpoint, in Celsius: {9|nine} and {6|six}. Below zero, they put an M in front. Then the altimeter setting: {29.85|twenty-nine point eight five}. You set that in your altimeter. Last, the remarks. A O {2|two} means an automatic station that can tell rain from snow.",
      "cite": [
-      "awh-24-18"
-     ]
-    },
-    {
-     "id": "d7",
-     "text": "The altimeter setting comes next, with an A and no decimal point: 29 85, which is 29.85 inches of mercury.",
-     "cite": [
-      "awh-24-18"
-     ]
-    },
-    {
-     "id": "d8",
-     "text": "Last, the remarks, after RMK. AO2 means an automated station that can tell rain from snow.",
-     "cite": [
-      "awh-24-18"
+      "awh-24-18",
+      "awh-24-19"
      ]
     }
    ],
@@ -428,69 +1691,81 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
-   "kind": "TEACH",
+   "kind": "LIST",
    "chapter": "The order",
-   "about": "Board: the groups of a METAR in order",
-   "demo": "board",
+   "about": "A board: the nine pieces in order",
+   "demo": "wboard",
    "cfg": {
-    "kicker": "How it works",
-    "title": "A METAR, in order",
-    "layout": "grid",
-    "cols": 4,
+    "title": "Always in this order",
     "items": [
      {
-      "t": "@d9>Station-0.2",
-      "head": "Station and time",
-      "body": "KXYZ, day and time in Zulu"
+      "t": "@f1>So, in order.+0.04",
+      "head": "Airport",
+      "big": "1",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind-0.2",
+      "t": "@f1>So, in order. Airport,+0.04",
+      "head": "Time",
+      "big": "2",
+      "tone": ""
+     },
+     {
+      "t": "@f1>So, in order. Airport, time,+0.04",
       "head": "Wind",
-      "body": "From, in degrees true; knots; gusts"
+      "big": "3",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility-0.2",
+      "t": "@f1>So, in order. Airport, time, wind,+0.04",
       "head": "Visibility",
-      "body": "Statute miles"
+      "big": "4",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility, weather-0.2",
+      "t": "@f1>So, in order. Airport, time, wind, visibility,+0.04",
       "head": "Weather",
-      "body": "Light, moderate or heavy; rain, mist, fog..."
+      "big": "5",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility, weather, sky-0.2",
+      "t": "@f1>So, in order. Airport, time, wind, visibility, weather,+0.04",
       "head": "Sky",
-      "body": "Lowest layer first, feet above the ground"
+      "big": "6",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint-0.3",
-      "head": "Temperature / dewpoint",
-      "body": "Degrees Celsius; M is minus"
+      "t": "@f1>So, in order. Airport, time, wind, visibility, weather, sky,+0.04",
+      "head": "Temperature",
+      "big": "7",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter-0.2",
+      "t": "@f1>So, in order. Airport, time, wind, visibility, weather, sky, temperature,+0.04",
       "head": "Altimeter",
-      "body": "A, then inches of mercury"
+      "big": "8",
+      "tone": ""
      },
      {
-      "t": "@d9>Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks-0.2",
+      "t": "@f1>So, in order. Airport, time, wind, visibility, weather, sky, temperature, altimeter,+0.04",
       "head": "Remarks",
-      "body": "After RMK"
+      "big": "9",
+      "tone": ""
      }
     ],
-    "train": "Simulated weather, for training only"
+    "cols": 3,
+    "flat": "sky"
    },
    "lines": [
     {
-     "id": "d9",
-     "text": "Station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks. Always in that order. When a group has nothing to report, it is simply left out.",
+     "id": "f1",
+     "text": "So, in order. Airport, time, wind, visibility, weather, sky, temperature, altimeter, remarks. If something is missing, there was nothing to report.",
      "cite": [
       "awh-24-7"
      ]
@@ -499,8 +1774,9 @@
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

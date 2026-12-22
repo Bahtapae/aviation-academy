@@ -3,79 +3,247 @@
  "module": 1,
  "n": 5,
  "type": "Mistakes and recap",
- "title": "Six ways to misread a METAR",
+ "title": "Five ways to misread a METAR",
  "music": 4,
- "poster": 30.0,
- "verify": [],
+ "poster": 24.5,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Above the airport",
-   "about": "3D: the side view of the field with its elevation label and the ceiling ruler from the ground",
-   "demo": "wx",
+   "chapter": "Mistake 1",
+   "about": "3D slice of the land down to sea level: the field at 1,450 feet, the cloud 3,000 feet above it, and the two heights added up",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "side"
+    "land": {
+     "kind": "flat",
+     "base": 1.45,
+     "floor": 0,
+     "cutDepth": 1.6,
+     "airport": true,
+     "seed": 5,
+     "shadowAt": [
+      0,
+      1.4,
+      -4
      ],
-     "from": "S1.m1753",
-     "mk": [
-      [
-       "layers",
-       {
-        "ceil": 0
-       }
-      ],
-      "ground"
-     ]
+     "landmarks": []
     },
-    "reports": [
-     "S1.m1753"
-    ],
-    "reveal": [
-     [
+    "cam": {
+     "pos": [
       0,
-      "S1.m1753#type"
+      2.9,
+      17
      ],
-     [
+     "at": [
       0,
-      "S1.m1753#station"
+      2.55,
+      0
      ],
-     [
-      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000-0.3",
-      "S1.m1753#sky0"
-     ]
-    ],
-    "num": [
-     [
-      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high-0.4",
-      "@end",
-      "1,450"
-     ],
-     [
-      "@f1>Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000-0.3",
-      "@end",
-      "3,000"
-     ]
-    ],
-    "cam": [
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": 0,
-      "zoom": 1.0
+      "id": "deck2",
+      "x": -2.7,
+      "y": 4.45,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
      },
      {
-      "t": "@end",
-      "zoom": 0.94,
-      "fx": 0.25,
-      "fy": 0.2
+      "id": "deck3",
+      "x": 4.9,
+      "y": 4.45,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.8,
+         2.7,
+         1.2
+        ]
+       },
+       {
+        "t": 16,
+        "p": [
+         5,
+         3.4,
+         1.2
+        ],
+        "pitch": 3
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@a1>Mistake one: reading cloud heights as+0.04",
+       "@end"
+      ],
+      "y": 0,
+      "x0": -6.6,
+      "x1": 6.6,
+      "z": 2.41,
+      "color": "blue"
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits+0.04",
+       "@end"
+      ],
+      "a": [
+       -4.79,
+       0,
+       2.45
+      ],
+      "b": [
+       -4.79,
+       1.45,
+       2.45
+      ],
+      "color": "blue"
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is+0.04",
+       "@end"
+      ],
+      "a": [
+       -5.2,
+       1.45,
+       1.2
+      ],
+      "b": [
+       -5.2,
+       4.45,
+       1.2
+      ]
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is {3,000|three thousand} above the ground, so+0.04",
+       "@end"
+      ],
+      "a": [
+       4.51,
+       0,
+       2.45
+      ],
+      "b": [
+       4.9,
+       4.45,
+       1.2
+      ],
+      "color": "ink"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 1",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake one: reading cloud heights as+0.04",
+       "@end"
+      ],
+      "text": "Sea level",
+      "p": [
+       0,
+       0,
+       2.41
+      ],
+      "dy": -34,
+      "line": false,
+      "kind": "sm"
+     },
+     {
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits+0.04",
+       "@end"
+      ],
+      "text": "Airport",
+      "p": [
+       -4.79,
+       0.75,
+       2.45
+      ],
+      "num": "1,450 ft",
+      "dx": 170,
+      "dy": 0,
+      "line": false,
+      "nt": "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits+0.04"
+     },
+     {
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is+0.04",
+       "@end"
+      ],
+      "text": "Above ground",
+      "p": [
+       -5.2,
+       3,
+       1.2
+      ],
+      "num": "3,000 ft",
+      "dx": 220,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is {3,000|three thousand} above the ground, so+0.04",
+       "@end"
+      ],
+      "text": "Altimeter",
+      "p": [
+       4.9,
+       2.6,
+       1.8
+      ],
+      "num": "4,450 ft",
+      "nt": "@a1>Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is {3,000|three thousand} above the ground, so your altimeter will read about+0.04",
+      "dx": -215,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
      }
     ]
    },
    "lines": [
     {
-     "id": "f1",
-     "text": "Mistake one: reading cloud heights as heights above sea level. They are above the airport. At a field 1,450 feet high, broken at 3,000 is about 4,450 above sea level.",
+     "id": "a1",
+     "text": "Mistake one: reading cloud heights as sea level heights. A METAR gives the height above the airport. This airport sits {1,450|one thousand four hundred fifty} feet above the sea. Cloud reported at {3,000|three thousand} is {3,000|three thousand} above the ground, so your altimeter will read about {4,450|four thousand four hundred fifty} when you reach it.",
      "cite": [
       "awh-24-15"
      ]
@@ -83,68 +251,346 @@
    ],
    "sfx": [
     {
-     "name": "wind",
+     "name": "cruise",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -21,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Not every layer",
-   "about": "3D: a low scattered layer under a higher broken one; the broken one is the ceiling",
-   "demo": "wx",
+   "chapter": "Mistake 2",
+   "about": "3D from the side: scattered cloud at 1,000 feet crossed out, the ceiling line on the broken layer at 1,800",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     0
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
-      "tap": "S2.m1753#sky0"
-     },
-     {
-      "t": "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
-      "tap": "S2.m1753#sky1"
+      "y": 3.5,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S2.m1753#type"
-     ],
-     [
-      0,
-      "S2.m1753#station"
-     ],
-     [
-      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
-      "S2.m1753#sky0"
-     ],
-     [
-      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
-      "S2.m1753#sky1"
-     ]
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 3.5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 1.8,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 1.8,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 1.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "sy": 0.8
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 1.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "sy": 0.8
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 1.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "sy": 0.8
+     }
     ],
-    "num": [
-     [
-      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet-0.3",
-      "@end",
-      "1,200"
-     ],
-     [
-      "@f2>Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500-0.3",
-      "@end",
-      "2,500"
-     ]
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling.+0.04",
+       "@end"
+      ],
+      "y": 1.8,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     },
+     {
+      "type": "badge",
+      "t": [
+       "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand}+0.04",
+       "@end"
+      ],
+      "p": [
+       0.4,
+       1.3,
+       0.2
+      ],
+      "ok": false,
+      "r": 36
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 2",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here,+0.04",
+       "@end"
+      ],
+      "text": "Scattered",
+      "p": [
+       -4.4,
+       1.0,
+       0.1
+      ],
+      "num": "1,000 ft",
+      "dx": 0,
+      "dy": 62,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "p": [
+       3.2,
+       1.8,
+       0.2
+      ],
+      "num": "1,800 ft",
+      "dx": 0,
+      "dy": -72,
+      "line": false,
+      "kind": "hot",
+      "nt": "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling. Broken at+0.04"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       842,
+       1860
+      ],
+      "fs": 39,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081853Z"
+       ],
+       [
+        "wind",
+        "33014G22KT"
+       ],
+       [
+        "vis",
+        "4SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "wx2",
+        "BR"
+       ],
+       [
+        "sky1",
+        "SCT010"
+       ],
+       [
+        "sky2",
+        "BKN018"
+       ],
+       [
+        "sky3",
+        "OVC035"
+       ],
+       [
+        "temp",
+        "08/06"
+       ],
+       [
+        "alt",
+        "A2988"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "wx",
+         "wx2"
+        ]
+       },
+       {
+        "t": "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered at 1,000 feet",
+        "body": "not a ceiling",
+        "tone": "no"
+       },
+       {
+        "t": "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling.+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Broken",
+        "tone": "ok"
+       },
+       {
+        "t": "@b1>Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling. Broken at+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Broken at 1,800 feet",
+        "body": "this is the ceiling",
+        "tone": "ok"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "f2",
-     "text": "Mistake two: calling a few or scattered layer the ceiling. Here, scattered at 1,200 feet is not the ceiling. Broken at 2,500 is, because only broken or overcast counts.",
+     "id": "b1",
+     "text": "Mistake two: calling scattered cloud the ceiling. Only broken or overcast counts, because it covers more than half the sky. Here, scattered at {1,000|one thousand} is not the ceiling. Broken at {1,800|one thousand eight hundred} is.",
      "cite": [
       "awh-24-16"
      ]
@@ -154,68 +600,302 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Half the horizon",
-   "about": "3D from the seat with the landmark labels: what can be seen in one direction is not the whole story",
-   "demo": "wx",
+   "chapter": "Mistake 3",
+   "about": "3D from the side: the cloud drops while a clock line runs from 17:53 to 18:26 Zulu",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S1.m1753",
-     "mk": [
-      "landmarks"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
      ]
     },
-    "reports": [
-     "S1.m1753"
-    ],
-    "reveal": [
-     [
+    "cam": {
+     "pos": [
       0,
-      "S1.m1753#type"
+      1.8,
+      17
      ],
-     [
+     "at": [
       0,
-      "S1.m1753#station"
+      2.75,
+      0
      ],
-     [
-      "@f2b>And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles-0.3",
-      "S1.m1753#vis"
-     ]
-    ],
-    "cam": [
+     "fov": 27
+    },
+    "mood": "dull",
+    "moods": [
      {
-      "t": 0,
-      "yaw": -14
-     },
-     {
-      "t": "@end",
-      "yaw": 14
+      "t": [
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+      ],
+      "to": "grey"
      }
     ],
-    "ring": [
-     [
-      "@f2b>And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles-0.2",
-      "@end",
-      "S1.m1753#vis"
-     ]
+    "ceil": [
+     {
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+        ],
+        "y": 3
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+        ],
+        "y": 3
+       }
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+        ],
+        "y": 1.2
+       }
+      ]
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+        ],
+        "y": 1.2
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.8,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning,+0.04",
+         "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes."
+        ],
+        "y1": 1.4
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "ruler",
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "x": -5.7,
+      "y0": 0,
+      "y1": 4,
+      "z": 0.8
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell+0.04",
+       "@end"
+      ],
+      "a": [
+       3.9,
+       3,
+       1
+      ],
+      "b": [
+       3.9,
+       1.2,
+       1
+      ],
+      "color": "no",
+      "one": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 3",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell+0.04",
+       "@end"
+      ],
+      "text": "Down",
+      "p": [
+       3.9,
+       2.1,
+       1
+      ],
+      "num": "1,800 ft",
+      "dx": 190,
+      "dy": 0,
+      "line": false,
+      "kind": "no"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in+0.04",
+       "@end"
+      ],
+      "text": "In",
+      "p": [
+       3.9,
+       2.1,
+       1
+      ],
+      "num": "33 minutes",
+      "dx": 180,
+      "dy": 90,
+      "line": false
+     },
+     {
+      "t": [
+       "@c1>Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes.+0.04",
+       "@end"
+      ],
+      "text": "Read the time first",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot"
+     }
     ]
    },
    "lines": [
     {
-     "id": "f2b",
-     "text": "And a related trap: treating the visibility as the same all around. It only has to hold through at least half the horizon. Elsewhere, it can be less than the 5 miles reported.",
+     "id": "c1",
+     "text": "Mistake three: forgetting how old the report is. Even the newest one can be an hour old. This morning, the ceiling fell {1,800|one thousand eight hundred} feet in {33|thirty-three} minutes. Read the time first, every time.",
      "cite": [
-      "awh-24-11"
+      "awh-24-9"
      ]
     }
    ],
@@ -223,180 +903,499 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Three more",
-   "about": "Board: magnetic wind, the report's age, and CLR",
-   "demo": "board",
+   "chapter": "Mistake 4",
+   "about": "3D from above the runway with two north arrows, true and magnetic, a few degrees apart",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Mistakes",
-    "title": "Three more",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      9.4,
+      5.6
+     ],
+     "at": [
+      0.1,
+      0,
+      -0.95
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "socks": [
      {
-      "t": "@f3>Mistake three-0.3",
-      "head": "Wind is true",
-      "body": "A METAR gives it from true north",
-      "tone": "no"
-     },
-     {
-      "t": "@f4>Mistake four-0.3",
-      "head": "Check the time",
-      "body": "Zulu time: the report shows the past",
-      "tone": "no"
-     },
-     {
-      "t": "@f5>And mistake five-0.3",
-      "head": "CLR",
-      "body": "No cloud detected",
-      "num": "at or below 12,000 ft",
-      "tn": "@f5>And mistake five: taking clear at an automated station to mean a clear sky. CLR means no cloud was detected at or below 12,000 feet-0.9",
-      "tone": "no"
+      "p": [
+       -1.2,
+       0,
+       0.6
+      ],
+      "k": 1.25,
+      "from": 320,
+      "kt": 14
      }
     ],
-    "train": "Simulated weather, for training only"
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 45,
+     "y": 40
+    },
+    "marks": [
+     {
+      "type": "arrow",
+      "t": [
+       "@d1>Mistake four: mixing up the two norths. A METAR gives the wind from+0.04",
+       "@end"
+      ],
+      "xy": true,
+      "a": [
+       470,
+       860
+      ],
+      "b": [
+       470,
+       290
+      ],
+      "color": "ink",
+      "w": 15
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@d1>Mistake four: mixing up the two norths. A METAR gives the wind from true north. The radio at the airport gives it from+0.04",
+       "@end"
+      ],
+      "xy": true,
+      "a": [
+       470,
+       860
+      ],
+      "b": [
+       570,
+       300
+      ],
+      "color": "hot",
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 4",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@d1>Mistake four: mixing up the two norths. A METAR gives the wind from+0.04",
+       "@end"
+      ],
+      "text": "True north: METAR",
+      "xy": [
+       268,
+       235
+      ]
+     },
+     {
+      "t": [
+       "@d1>Mistake four: mixing up the two norths. A METAR gives the wind from true north. The radio at the airport gives it from+0.04",
+       "@end"
+      ],
+      "text": "Magnetic north: radio",
+      "xy": [
+       702,
+       235
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@d1>Mistake four: mixing up the two norths. A METAR gives the wind from true north. The radio at the airport gives it from magnetic north,+0.04",
+       "@end"
+      ],
+      "text": "Runway numbers: magnetic",
+      "p": [
+       0.1,
+       0,
+       1.0
+      ],
+      "dx": 400,
+      "dy": -60
+     }
+    ]
    },
    "lines": [
     {
-     "id": "f3",
-     "text": "Mistake three: reading the wind as magnetic. In a METAR it is from true north. The radio broadcasts give it from magnetic north.",
+     "id": "d1",
+     "text": "Mistake four: mixing up the two norths. A METAR gives the wind from true north. The radio at the airport gives it from magnetic north, like the runway numbers.",
      "cite": [
-      "awh-24-10",
       "awh-3-15"
      ]
-    },
-    {
-     "id": "f4",
-     "text": "Mistake four: forgetting how old the report is. The weather may have changed since. At Aviationary Field this morning, the ceiling fell 1,800 feet in half an hour.",
-     "cite": [
-      "awh-24-9"
-     ]
-    },
-    {
-     "id": "f5",
-     "text": "And mistake five: taking clear at an automated station to mean a clear sky. CLR means no cloud was detected at or below 12,000 feet.",
-     "cite": [
-      "awh-24-16"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Recap",
-   "about": "Board: the module recap",
-   "demo": "board",
-   "cfg": {
-    "kicker": "Recap",
-    "title": "The airport report",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
-     {
-      "t": "@f6>To recap. A METAR is the hourly report-0.3",
-      "head": "METAR and SPECI",
-      "body": "Hourly, and special between"
-     },
-     {
-      "t": "@f6>To recap. A METAR is the hourly report and a SPECI the special one between. Read it in order-0.3",
-      "head": "Always in order",
-      "body": "Station, time, wind, visibility, weather, sky, temp/dew, altimeter, remarks"
-     },
-     {
-      "t": "@f7>Wind is from true north-0.3",
-      "head": "Wind",
-      "body": "From true north"
-     },
-     {
-      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground-0.3",
-      "head": "Heights",
-      "body": "Above the ground"
-     },
-     {
-      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling-0.3",
-      "head": "Ceiling",
-      "body": "Lowest broken or overcast",
-      "tone": "amber"
-     },
-     {
-      "t": "@f7>Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling is the lowest broken or overcast layer. And check the time first-0.3",
-      "head": "Time first",
-      "body": "Every report is the past",
-      "tone": "amber"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "f6",
-     "text": "To recap. A METAR is the hourly report and a SPECI the special one between. Read it in order: station, time, wind, visibility, weather, sky, temperature and dewpoint, altimeter, remarks.",
-     "cite": [
-      "awh-24-5",
-      "awh-24-6",
-      "awh-24-7"
-     ]
-    },
-    {
-     "id": "f7",
-     "text": "Wind is from true north, and a gust is 10 knots or more between peaks and lulls. Heights are above the ground. The ceiling is the lowest broken or overcast layer. And check the time first.",
-     "cite": [
-      "awh-24-10",
-      "awh-24-15",
-      "awh-24-16",
-      "awh-24-9"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "Next",
-   "about": "3D from the air: the field and the low ground in the early light",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "ceiling",
-     5
-    ],
-    "dock": false,
-    "cam": [
-     {
-      "t": 0,
-      "dolly": 0
-     },
-     {
-      "t": "@end",
-      "dolly": 260
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "f8",
-     "text": "Next, in module two: ceiling, visibility and fog.",
-     "cite": []
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 5",
+   "about": "3D from the side, a taller view: the sensor looks up to 12,000 feet and finds nothing; a high layer sits above its reach",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "vs": 0.36,
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "ci1",
+      "x": -1.8,
+      "y": 13.2,
+      "z": -2,
+      "w": 9,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet.+0.04",
+         "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet.+0.94"
+        ],
+        "o": 1
+       }
+      ]
+     },
+     {
+      "id": "ci2",
+      "x": 4.4,
+      "y": 13.6,
+      "z": -3,
+      "w": 9,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet.+0.04",
+         "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet.+0.94"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "marks": [
+     {
+      "type": "area",
+      "t": [
+       "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station,+0.04",
+       "@end"
+      ],
+      "pts": [
+       [
+        0.9,
+        0,
+        0
+       ],
+       [
+        -1.3,
+        12,
+        0
+       ],
+       [
+        3.1,
+        12,
+        0
+       ]
+      ],
+      "color": "blue",
+      "o": 0.18,
+      "line": false
+     },
+     {
+      "type": "level",
+      "t": [
+       "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below+0.04",
+       "@end"
+      ],
+      "y": 12,
+      "x0": -6,
+      "x1": 6.4,
+      "z": 0,
+      "color": "blue"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 5",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@e1>Mistake five: thinking+0.04",
+       "@end"
+      ],
+      "text": "CLR",
+      "xy": [
+       960,
+       720
+      ],
+      "kind": "big mono"
+     },
+     {
+      "t": [
+       "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below+0.04",
+       "@end"
+      ],
+      "text": "Sensor looks up to",
+      "p": [
+       -6,
+       12,
+       0
+      ],
+      "num": "12,000 ft",
+      "dx": 290,
+      "dy": 56,
+      "line": false
+     },
+     {
+      "t": [
+       "@e1>Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet.+0.04",
+       "@end"
+      ],
+      "text": "Cloud it cannot see",
+      "p": [
+       3.4,
+       14.4,
+       -2
+      ],
+      "dx": 60,
+      "dy": -20,
+      "line": false,
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake five: thinking C L R means a clear sky. At an automatic station, it means no cloud was found at or below {12,000|twelve thousand} feet. There can still be a whole layer of cloud above that.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Recap",
+   "about": "A board of the five things to keep",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Keep these five",
+    "items": [
+     {
+      "t": "@f1>To recap.+0.04",
+      "head": "Time first",
+      "big": "1"
+     },
+     {
+      "t": "@f1>To recap. Read the time first.+0.04",
+      "head": "Then read in order",
+      "big": "2"
+     },
+     {
+      "t": "@f1>To recap. Read the time first. Read the rest in order.+0.04",
+      "head": "Heights are above the airport",
+      "big": "3"
+     },
+     {
+      "t": "@f1>To recap. Read the time first. Read the rest in order. Heights are above the airport.+0.04",
+      "head": "Ceiling: lowest broken or overcast",
+      "big": "4"
+     },
+     {
+      "t": "@f1>To recap. Read the time first. Read the rest in order. Heights are above the airport. The ceiling is the lowest broken or overcast layer.+0.04",
+      "head": "Wind is from true north",
+      "big": "5"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "To recap. Read the time first. Read the rest in order. Heights are above the airport. The ceiling is the lowest broken or overcast layer. And METAR wind is from true north.",
+     "cite": [
+      "awh-24-16"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "Next: ceiling, visibility and fog.",
+     "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

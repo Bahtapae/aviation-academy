@@ -3,506 +3,1639 @@
  "module": 1,
  "n": 4,
  "type": "Watch it done",
- "title": "Why the station sent a special",
+ "title": "The weather changes. Read the new report",
  "music": 3,
- "poster": 40.0,
- "verify": [],
+ "poster": 44.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "The question",
-   "about": "3D: the pilot's view and the side view under the lower cloud; the two reports on the desk",
-   "demo": "wx",
+   "chapter": "A new report",
+   "about": "3D from the side: the hourly weather, then the SPECI slides in below",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "metar",
-     2
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@e1>Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI-0.3",
-      "S1.s1826#type"
-     ],
-     [
-      "@e1>Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI-0.3",
-      "S1.s1826#station"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": 0,
-      "yaw": -2
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
      },
      {
-      "t": "@end",
-      "yaw": 2
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and+0.04",
+       "@end"
+      ],
+      "y": 3,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and+0.04",
+       "@end"
+      ],
+      "text": "Broken",
+      "p": [
+       -5.7,
+       3,
+       0.2
+      ],
+      "num": "3,000 ft",
+      "nt": "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at+0.04",
+      "dx": 250,
+      "dy": -70
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": [
+       0.1,
+       "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at {3,000|three thousand} feet.+0.04"
+      ],
+      "box": [
+       30,
+       808,
+       1860
+      ],
+      "fs": 45,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081753Z"
+       ],
+       [
+        "wind",
+        "32012G20KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "-RA"
+       ],
+       [
+        "sky1",
+        "BKN030"
+       ],
+       [
+        "sky2",
+        "OVC050"
+       ],
+       [
+        "temp",
+        "09/06"
+       ],
+       [
+        "alt",
+        "A2985"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1>It is still the same rainy Sunday. The+0.04",
+        "k": [
+         "type"
+        ],
+        "head": "METAR",
+        "body": "the hourly report"
+       },
+       {
+        "t": "@a1>It is still the same rainy Sunday. The hourly report said+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "5 miles"
+       },
+       {
+        "t": "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 3,000 feet"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at {3,000|three thousand} feet.+0.24",
+      "box": [
+       30,
+       819,
+       1860
+      ],
+      "fs": 43,
+      "rep": [
+       [
+        "type",
+        "SPECI"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081826Z"
+       ],
+       [
+        "wind",
+        "33015G25KT"
+       ],
+       [
+        "vis",
+        "3SM"
+       ],
+       [
+        "wx",
+        "RA"
+       ],
+       [
+        "wx2",
+        "BR"
+       ],
+       [
+        "sky1",
+        "BKN012"
+       ],
+       [
+        "sky2",
+        "OVC030"
+       ],
+       [
+        "temp",
+        "08/07"
+       ],
+       [
+        "alt",
+        "A2987"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1>It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at {3,000|three thousand} feet. Now a new line comes in, and it does not start with METAR. It starts with+0.04",
+        "k": [
+         "type"
+        ],
+        "head": "SPECI",
+        "body": "a special report"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is still the same rainy Sunday. The hourly report said {5|five} miles, and broken cloud at {3,000|three thousand} feet. Now a new line comes in, and it does not start with METAR. It starts with SPECI. Something changed, enough that the station did not wait for the next hour.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Read it in order",
+   "about": "3D from the side: as the new report is read, the wind picks up, the air thickens and the cloud sinks to 1,200 feet",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "moods": [
+     {
+      "t": [
+       "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}.+0.04",
+       "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04"
+      ],
+      "to": "grey"
+     }
+    ],
+    "ceil": [
+     {
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.54"
+        ],
+        "y": 3
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.54"
+        ],
+        "y": 3
+       }
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.54"
+        ],
+        "y": 1.2
+       }
+      ]
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.54"
+        ],
+        "y": 1.2
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles,+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04"
+        ],
+        "k": 1.1
+       },
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.54"
+        ],
+        "y1": 1.4
+       }
+      ]
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14,
+      "to": [
+       {
+        "t": [
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer.+0.04",
+         "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger:+0.04"
+        ],
+        "kt": 20
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky:+0.04",
+       "@end"
+      ],
+      "y": 1.2,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky:+0.04",
+       "@end"
+      ],
+      "text": "New ceiling",
+      "p": [
+       -5.7,
+       1.2,
+       0.2
+      ],
+      "num": "1,200 ft",
+      "nt": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.04",
+      "dx": 280,
+      "dy": -74,
+      "kind": ""
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": -1,
+      "box": [
+       30,
+       819,
+       1860
+      ],
+      "fs": 43,
+      "rep": [
+       [
+        "type",
+        "SPECI"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "081826Z"
+       ],
+       [
+        "wind",
+        "33015G25KT"
+       ],
+       [
+        "vis",
+        "3SM"
+       ],
+       [
+        "wx",
+        "RA"
+       ],
+       [
+        "wx2",
+        "BR"
+       ],
+       [
+        "sky1",
+        "BKN012"
+       ],
+       [
+        "sky2",
+        "OVC030"
+       ],
+       [
+        "temp",
+        "08/07"
+       ],
+       [
+        "alt",
+        "A2987"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@b1>Read it in order. The time is+0.04",
+        "k": [
+         "time"
+        ],
+        "head": "18:26 Zulu",
+        "body": "newer than the hourly report"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger:+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "330"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "330 at 15"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "330 at 15, gusting 25"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility,+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "3 miles"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles,+0.04",
+        "k": [
+         "wx",
+         "wx2"
+        ],
+        "head": "Rain and mist"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky:+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 1,200 feet"
+       },
+       {
+        "t": "@b1>Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at {1,200|one thousand two hundred},+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Overcast at 3,000 feet"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Read it in order. The time is {18|eighteen} {26|twenty-six}, so it is newer. The wind is a little stronger: {330|three hundred thirty} at {15|fifteen}, gusting {25|twenty-five}. Visibility, {3|three} miles, in rain and mist. And the sky: broken at {1,200|one thousand two hundred}, overcast at {3,000|three thousand}.",
+     "cite": [
+      "awh-24-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What set it off",
+   "about": "3D from the side with a ruler: two trigger lines at 3,000 and 1,500 feet; the cloud falls through both and the lost room is measured",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "grey",
+    "ceil": [
+     {
+      "y": 4.6,
+      "z": [
+       0.6,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another.+0.04",
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through+0.44"
+        ],
+        "y": 3
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 4.6,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another.+0.04",
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through+0.44"
+        ],
+        "y": 3
+       }
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3.35,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another.+0.04",
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through+0.44"
+        ],
+        "y": 1.2
+       }
+      ]
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3.35,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another.+0.04",
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through+0.44"
+        ],
+        "y": 1.2
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.2,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.8,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another.+0.04",
+         "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through+0.44"
+        ],
+        "y1": 1.4
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 20
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "ruler",
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "x": -5.7,
+      "y0": 0,
+      "y1": 4,
+      "z": 0.8
+     },
+     {
+      "type": "level",
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights.+0.04",
+       "@end"
+      ],
+      "y": 3,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.8,
+      "color": "no"
+     },
+     {
+      "type": "level",
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one.+0.04",
+       "@end"
+      ],
+      "y": 1.5,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.8,
+      "color": "no"
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through both. In half an hour,+0.04",
+       "@end"
+      ],
+      "a": [
+       5.6,
+       1.2,
+       0.9
+      ],
+      "b": [
+       5.6,
+       3.0,
+       0.9
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights.+0.04",
+       "@end"
+      ],
+      "text": "Trigger",
+      "p": [
+       -5.7,
+       3,
+       0.8
+      ],
+      "num": "3,000 ft",
+      "dx": 230,
+      "dy": -60
+     },
+     {
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one.+0.04",
+       "@end"
+      ],
+      "text": "Trigger",
+      "p": [
+       -5.7,
+       1.5,
+       0.8
+      ],
+      "num": "1,500 ft",
+      "dx": 230,
+      "dy": -60
+     },
+     {
+      "t": [
+       "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through both. In half an hour,+0.04",
+       "@end"
+      ],
+      "text": "Lost",
+      "p": [
+       5.6,
+       2.1,
+       0.9
+      ],
+      "num": "1,800 ft",
+      "nt": "@c1>So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through both. In half an hour, you lost+0.04",
+      "dx": -190,
+      "dy": 0,
+      "line": false,
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So what set it off? A special is sent when the ceiling drops through certain heights. {3,000|three thousand} feet is one. {1,500|one thousand five hundred} is another. This cloud fell through both. In half an hour, you lost {1,800|one thousand eight hundred} feet of room.",
+     "cite": [
+      "awh-24-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why it matters",
+   "about": "3D: Departure Hill beyond the field; as the cloud comes down to 1,200 feet its top disappears",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      2.6,
+      0.75,
+      -3
+     ],
+     "at": [
+      5.4,
+      1.15,
+      -21
+     ],
+     "fov": 24
+    },
+    "mood": "dull",
+    "haze": 0.022,
+    "ceil": [
+     {
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ],
+      "front": true,
+      "to": [
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred},+0.24"
+        ],
+        "y": 1.2
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 6.4,
+      "y": 2.9,
+      "z": -18.2,
+      "w": 12,
+      "sy": 1.5,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.94"
+        ],
+        "o": 0.95
+       },
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred},+0.24"
+        ],
+        "y": 1.0
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 3.4,
+      "y": 2.9,
+      "z": -18.6,
+      "w": 13,
+      "sy": 1.4,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.94"
+        ],
+        "o": 0.9
+       },
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred},+0.24"
+        ],
+        "y": 1.1
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 8.6,
+      "y": 2.9,
+      "z": -17.8,
+      "w": 10,
+      "sy": 1.3,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.94"
+        ],
+        "o": 0.8
+       },
+       {
+        "t": [
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04",
+         "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred},+0.24"
+        ],
+        "y": 1.08
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Does it matter? Look at the hill beside the airport.+0.04",
+       "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it.+0.04"
+      ],
+      "text": "Hilltop",
+      "p": [
+       6.2,
+       1.4,
+       -21
+      ],
+      "num": "1,440 ft",
+      "nt": "@d1>Does it matter? Look at the hill beside the airport. Its top is+0.04",
+      "dx": -330,
+      "dy": -130
+     },
+     {
+      "t": [
+       "@d1>Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred},+0.04",
+       "@end"
+      ],
+      "text": "The top is in the cloud",
+      "p": [
+       6.2,
+       1.36,
+       -18
+      ],
+      "dx": -420,
+      "dy": -150,
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Does it matter? Look at the hill beside the airport. Its top is {1,440|one thousand four hundred forty} feet above the runway. With cloud at {3,000|three thousand}, you could see it. With cloud at {1,200|one thousand two hundred}, the top is inside the cloud.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind and runway",
+   "about": "3D from above: the Cessna lines up on runway 36 with the wind arriving from ahead and left; the two parts of the wind are drawn",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      9.8,
+      5.9
+     ],
+     "at": [
+      0.1,
+      0,
+      -0.55
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "socks": [
+     {
+      "p": [
+       -1.6,
+       0,
+       -0.5
+      ],
+      "k": 1.25,
+      "from": 330,
+      "kt": 20
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         0.1,
+         1.05
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 99,
+        "p": [
+         0,
+         0.1,
+         1.05
+        ],
+        "yaw": 90
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -3.4,
+        0.4,
+        -4.8
+       ],
+       [
+        -1.4,
+        0.4,
+        -1.6
+       ],
+       [
+        0.4,
+        0.4,
+        1.4
+       ],
+       [
+        1.8,
+        0.4,
+        3.6
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2
+     },
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -1.0,
+        0.4,
+        -5.0
+       ],
+       [
+        1.0,
+        0.4,
+        -1.8
+       ],
+       [
+        2.8,
+        0.4,
+        1.2
+       ],
+       [
+        4.2,
+        0.4,
+        3.4
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2
+     },
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -5.6,
+        0.4,
+        -4.5
+       ],
+       [
+        -3.6,
+        0.4,
+        -1.3
+       ],
+       [
+        -1.8000000000000003,
+        0.4,
+        1.7
+       ],
+       [
+        -0.40000000000000013,
+        0.4,
+        3.9
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2
+     },
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        1.0000000000000004,
+        0.4,
+        -5.0
+       ],
+       [
+        3.0000000000000004,
+        0.4,
+        -1.8
+       ],
+       [
+        4.800000000000001,
+        0.4,
+        1.2
+       ],
+       [
+        6.2,
+        0.4,
+        3.4
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2
+     }
+    ],
+    "marks": [
+     {
+      "type": "arrow",
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north. The wind is from {330|three hundred thirty}:+0.04",
+       "@end"
+      ],
+      "a": [
+       0,
+       0.1,
+       -2.1
+      ],
+      "b": [
+       0,
+       0.1,
+       -0.1
+      ],
+      "color": "blue",
+      "w": 15
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north. The wind is from {330|three hundred thirty}: ahead of you, and+0.04",
+       "@end"
+      ],
+      "a": [
+       -2.0,
+       0.1,
+       0.9
+      ],
+      "b": [
+       -0.62,
+       0.1,
+       0.9
+      ],
+      "color": "hot",
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now the runway. You are using+0.04",
+       "@e2"
+      ],
+      "text": "Runway 36",
+      "p": [
+       0.1,
+       0,
+       1.7
+      ],
+      "dx": 330,
+      "dy": 20,
+      "num": "north",
+      "nt": "@e1>Now the runway. You are using runway {36|thirty-six},+0.04"
+     },
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north. The wind is from {330|three hundred thirty}:+0.04",
+       "@end"
+      ],
+      "text": "Headwind",
+      "p": [
+       0,
+       0.1,
+       -1.1
+      ],
+      "dx": 170,
+      "dy": -60,
+      "line": false
+     },
+     {
+      "t": [
+       "@e1>Now the runway. You are using runway {36|thirty-six}, pointing north. The wind is from {330|three hundred thirty}: ahead of you, and from the left. So plan for a+0.04",
+       "@end"
+      ],
+      "text": "Crosswind",
+      "p": [
+       -2.0,
+       0.1,
+       0.9
+      ],
+      "dx": -130,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "bigs",
+      "box": [
+       1170,
+       600,
+       700
+      ],
+      "t": "@e2>One detail.+0.04",
+      "fs": 42,
+      "items": [
+       {
+        "t": "@e2>One detail.+0.04",
+        "a": "Runway",
+        "b": "magnetic"
+       },
+       {
+        "t": "@e2>One detail. Runway numbers are magnetic.+0.04",
+        "a": "METAR wind",
+        "b": "true"
+       },
+       {
+        "t": "@e2>One detail. Runway numbers are magnetic. This wind is true.+0.04",
+        "a": "Radio wind",
+        "b": "magnetic",
+        "tone": "ok"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
      "id": "e1",
-     "text": "Same airport, same morning. Thirty-three minutes after the hourly report, Aviationary Field sends a SPECI. Something changed enough to matter. Which group was it?",
+     "text": "Now the runway. You are using runway {36|thirty-six}, pointing north. The wind is from {330|three hundred thirty}: ahead of you, and from the left. So plan for a crosswind from the left, stronger in the gusts.",
      "cite": [
-      "awh-24-6"
+      "awh-24-10"
      ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The criteria",
-   "about": "Board: some of the SPECI criteria from the Handbook's Table 24-2",
-   "demo": "board",
-   "cfg": {
-    "kicker": "Aviation Weather Handbook, Table 24-2",
-    "title": "When a special report is needed (part of the list)",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
-     {
-      "t": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility-0.3",
-      "head": "Visibility",
-      "body": "Drops below",
-      "num": "3, 2 or 1 mile (and lower values)",
-      "tn": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles-0.3"
-     },
-     {
-      "t": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling-0.3",
-      "head": "Ceiling",
-      "body": "Passes through",
-      "num": "3,000, 1,500, 1,000 or 500 ft",
-      "tn": "@e2>The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling, when it passes 3,000-0.4",
-      "tone": "amber"
-     },
-     {
-      "t": "@e2>The rules are in a table+0.5",
-      "head": "Also",
-      "body": "Wind shifts, thunderstorms, some precipitation, and more"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
+    },
     {
      "id": "e2",
-     "text": "The rules are in a table in the FAA's Aviation Weather Handbook. For visibility, a special is needed when it drops below 3 miles, 2 miles or 1 mile. For the ceiling, when it passes 3,000, 1,500, 1,000 or 500 feet.",
-     "cite": [
-      "awh-24-6"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Not the visibility",
-   "about": "3D: the visibility group of the SPECI is picked and marked wrong",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "metar",
-     2
-    ],
-    "acts": [
-     {
-      "t": "@e3>Visibility fell-0.2",
-      "pick": "S1.s1826#vis"
-     },
-     {
-      "t": "@e3>Visibility fell from 5 miles to 3. But 3 is not below 3-0.3",
-      "submit": true
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@e3>Visibility fell-0.2",
-      "S1.m1753#vis"
-     ],
-     [
-      0,
-      "S1.s1826#type"
-     ],
-     [
-      0,
-      "S1.s1826#station"
-     ],
-     [
-      "@e3>Visibility fell from 5 miles to 3-0.2",
-      "S1.s1826#vis"
-     ]
-    ],
-    "ring": [
-     [
-      "@e3>Visibility fell-0.2",
-      "@end",
-      "S1.s1826#vis"
-     ]
-    ]
-   },
-   "lines": [
-    {
-     "id": "e3",
-     "text": "Visibility fell from 5 miles to 3. But 3 is not below 3, so that alone is not the reason.",
-     "cite": [
-      "awh-24-6"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The ceiling",
-   "about": "3D: the cloud group of the SPECI is picked; the side view shows the ceiling now at 1,200 feet",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "metar",
-     2
-    ],
-    "acts": [
-     {
-      "t": "@e4>Now the sky. The broken layer came down-0.3",
-      "pick": "S1.s1826#sky0"
-     },
-     {
-      "t": "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200. That is a new, lower ceiling-0.4",
-      "submit": true
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@e4>Now the sky. The broken layer came down from 3,000 feet-0.3",
-      "S1.m1753#sky0"
-     ],
-     [
-      0,
-      "S1.s1826#type"
-     ],
-     [
-      0,
-      "S1.s1826#station"
-     ],
-     [
-      "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200-0.3",
-      "S1.s1826#sky0"
-     ]
-    ],
-    "num": [
-     [
-      "@e4>Now the sky. The broken layer came down from 3,000 feet to 1,200-0.3",
-      "@end",
-      "1,200"
-     ]
-    ],
-    "ring": [
-     [
-      "@e4>Now the sky. The broken layer came down-0.2",
-      "@end",
-      "S1.s1826#sky0"
-     ]
-    ]
-   },
-   "lines": [
-    {
-     "id": "e4",
-     "text": "Now the sky. The broken layer came down from 3,000 feet to 1,200. That is a new, lower ceiling, and on the way down it passed both 3,000 and 1,500 feet. Either one requires a special report.",
-     "cite": [
-      "awh-24-6",
-      "awh-24-16"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The trend",
-   "about": "3D: the pilot's view and the side view under the lower ceiling; the next report arrives under the first",
-   "demo": "wx",
-   "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat",
-      "side"
-     ],
-     "from": "S1.m1853",
-     "mk": [
-      [
-       "layers",
-       {
-        "ceil": 1
-       }
-      ],
-      "ground"
-     ]
-    },
-    "reports": [
-     "S1.m1753",
-     "S1.m1853"
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet-0.3",
-      "S1.m1753#sky0"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
-      "S1.m1853#sky1"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles-0.3",
-      "S1.m1753#vis"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4-0.2",
-      "S1.m1853#vis"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist-0.4",
-      "S1.m1853#wx0"
-     ],
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist-0.4",
-      "S1.m1853#wx1"
-     ],
-     [
-      "@e5>Twenty-seven minutes later, the next hourly report-0.3",
-      "S1.m1853#type"
-     ],
-     [
-      "@e5>Twenty-seven minutes later, the next hourly report-0.3",
-      "S1.m1853#station"
-     ]
-    ],
-    "num": [
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
-      "@end",
-      "1,800"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": 2
-     },
-     {
-      "t": "@end",
-      "yaw": -2
-     }
-    ],
-    "ring": [
-     [
-      "@e5b>In about an hour, the ceiling has gone from 3,000 feet to 1,800-0.3",
-      "@end",
-      "S1.m1853#sky1"
-     ]
-    ]
-   },
-   "lines": [
-    {
-     "id": "e5",
-     "text": "Twenty-seven minutes later, the next hourly report comes in.",
-     "cite": [
-      "awh-24-5"
-     ]
-    },
-    {
-     "id": "e5b",
-     "text": "In about an hour, the ceiling has gone from 3,000 feet to 1,800, and the visibility from 5 miles to 4, in rain and mist.",
-     "cite": [
-      "awh-24-16"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The next report",
-   "about": "3D from the seat on runway 36: the new report and its wind group; the wind sock label",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "metar",
-     3
-    ],
-    "acts": [
-     {
-      "t": "@e6>Wind is given as the direction it comes from. An airplane pointing north-0.3",
-      "fx": {
-       "mk": [
-        "wind"
-       ]
-      }
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1853#type"
-     ],
-     [
-      0,
-      "S1.m1853#station"
-     ],
-     [
-      "@e5w>Runway 36 is in use, and the wind is from-0.3",
-      "S1.m1853#wind"
-     ]
-    ],
-    "num": [
-     [
-      "@e6>Wind is given as the direction it comes from. An airplane pointing north-0.3",
-      "@end",
-      "wind sock"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": 0
-     },
-     {
-      "t": "@end",
-      "yaw": -9
-     }
-    ],
-    "ring": [
-     [
-      "@e5w>Runway 36 is in use, and the wind is from-0.2",
-      "@end",
-      "S1.m1853#wind"
-     ]
-    ]
-   },
-   "lines": [
-    {
-     "id": "e5w",
-     "text": "Runway 36 is in use, and the wind is from {330|three three zero} degrees at 14 knots, gusting 22.",
-     "cite": [
-      "awh-24-10"
-     ]
-    },
-    {
-     "id": "e6",
-     "text": "Wind is given as the direction it comes from. An airplane pointing north has this wind ahead of it and from the left, so expect a crosswind from the left, stronger in the gusts.",
-     "cite": [
-      "awh-24-10"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "True and magnetic",
-   "about": "Board: where the wind is given from true north and where from magnetic north",
-   "demo": "board",
-   "cfg": {
-    "kicker": "Aviation Weather Handbook, Table 3-5",
-    "title": "Which north?",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
-     {
-      "t": "@e7>The runway number is magnetic and this wind is true-0.3",
-      "head": "Written reports",
-      "body": "METAR, SPECI, TAF: from true north"
-     },
-     {
-      "t": "@e7>The runway number is magnetic and this wind is true, so check the tower's broadcast too: on the radio-0.3",
-      "head": "Radio broadcasts",
-      "body": "ATIS, ASOS and AWOS by voice: from magnetic north",
-      "tone": "amber"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "e7",
-     "text": "The runway number is magnetic and this wind is true, so check the tower's broadcast too: on the radio, wind is given from magnetic north.",
+     "text": "One detail. Runway numbers are magnetic. This wind is true. The wind you hear on the radio at the airport is magnetic, so use that one to land.",
      "cite": [
       "awh-3-15"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

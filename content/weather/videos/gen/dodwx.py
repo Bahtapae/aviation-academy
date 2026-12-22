@@ -68,13 +68,13 @@ def check(mod, vn):
     for f in ('poster.jpg', 'transcript.txt'):
         if not os.path.exists(os.path.join(d, f)):
             bad.append('missing ' + f)
-    # every shot is the site's own 3D (the Section 6 page, weather/?rec=1) or a board; no AI footage
+    # every shot is the site's own 3D (the weather film kit, demo 'wxf') or a board; no AI footage
     kinds = {(s['kind'], s['demo']) for s in J['shots']}
-    if any(dm not in ('wx', 'board') for k, dm in kinds) or any(k == 'SCENE' and dm != 'wx' for k, dm in kinds):
+    if any(dm not in ('wxf', 'wboard') for k, dm in kinds) or any(k == 'SCENE' and dm != 'wxf' for k, dm in kinds):
         bad.append(f'shot not our own 3D or a board: {kinds}')
     if M.get('cfi') != 'pending':
         bad.append('meta.json cfi is not pending')
-    n3d = sum(1 for s in J['shots'] if s['demo'] == 'wx')
+    n3d = sum(1 for s in J['shots'] if s['demo'] == 'wxf')
     print(f"{vid}  {dur:7.3f} s  {i:6.1f} LUFS  TP {tp:5.1f}  3D {n3d}/{len(J['shots'])}  no-cite lines {nocite or '-'}  {'OK' if not bad else 'FAIL ' + '; '.join(bad)}")
     if bad:
         fails.append(vid)

@@ -3,133 +3,554 @@
  "module": 1,
  "n": 2,
  "type": "Key terms",
- "title": "The words inside a METAR",
+ "title": "The words inside a weather report",
  "music": 1,
- "poster": 60.0,
- "verify": [],
+ "poster": 64.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Report and time",
-   "about": "Board: METAR, SPECI, Zulu time, AUTO",
-   "demo": "board",
+   "chapter": "Zulu time",
+   "about": "3D: the airport in the morning; above it one clock line shows Zulu time on top and local time below",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Key terms",
-    "title": "The report itself",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.4,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@b1>A METAR-0.3",
-      "head": "METAR",
-      "body": "The routine hourly report"
-     },
-     {
-      "t": "@b1>A METAR is the routine weather report, made near the top of every hour. A SPECI-0.3",
-      "head": "SPECI",
-      "body": "A special report between the hourly ones"
-     },
-     {
-      "t": "@b2>Times are in Zulu-0.3",
-      "head": "Zulu (UTC)",
-      "body": "Coordinated Universal Time: the time group ends in Z"
-     },
-     {
-      "t": "@b3>AUTO-0.3",
-      "head": "AUTO",
-      "body": "Fully automated: no person checked it",
-      "tone": "amber"
+      "y": 5,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "train": "Simulated weather, for training only"
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 15,
+      "y0": 0,
+      "y1": 3.0,
+      "z": 0.8,
+      "t": 0,
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "dim": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "k": 0.25
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": "@a1>Weather reports use one clock for the whole world.+0.04",
+      "box": [
+       90,
+       170,
+       1740
+      ],
+      "title": "Zulu time",
+      "fs": 46,
+      "from": 12,
+      "to": 24,
+      "step": 3,
+      "off": -7,
+      "local": "@a1>Weather reports use one clock for the whole world. It is called Zulu time, and it ends with a Z. When it is {17|seventeen} {53|fifty-three} Zulu here,+0.04",
+      "bars": [],
+      "cur": [
+       {
+        "t": "@a1>Weather reports use one clock for the whole world. It is called Zulu time, and it ends with a Z. When it is+0.04",
+        "h": 17.883
+       }
+      ],
+      "lab": "17:53 Zulu",
+      "rows": 1,
+      "rh": 60
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Weather reports use one clock for the whole world. It is called Zulu time, and it ends with a Z. When it is {17|seventeen} {53|fifty-three} Zulu here, your watch says+0.04",
+       "@end"
+      ],
+      "text": "Your watch",
+      "xy": [
+       872,
+       640
+      ],
+      "num": "10:53 AM",
+      "kind": "big"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "b1",
-     "text": "A METAR is the routine weather report, made near the top of every hour. A SPECI is a special report between them, when the weather changes enough to matter.",
-     "cite": [
-      "awh-24-5",
-      "awh-24-6"
-     ]
-    },
-    {
-     "id": "b2",
-     "text": "Times are in Zulu, Coordinated Universal Time, and the time group ends with a Z.",
+     "id": "a1",
+     "text": "Weather reports use one clock for the whole world. It is called Zulu time, and it ends with a Z. When it is {17|seventeen} {53|fifty-three} Zulu here, your watch says {10|ten} {53|fifty-three} in the morning.",
      "cite": [
       "awh-24-9"
      ]
-    },
+    }
+   ],
+   "sfx": [
     {
-     "id": "b3",
-     "text": "AUTO means the report was fully automated, with no person checking it.",
-     "cite": [
-      "awh-24-9"
-     ]
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
    "chapter": "Wind and gusts",
-   "about": "3D from the seat: the wind sock swings in the gusts; the wind group is picked on the desk",
-   "demo": "wx",
+   "about": "3D from above the runway: north at the top, the wind streaming in from the north-west across the runway and the wind sock",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S1.m1753",
-     "mk": [
-      "wind"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
      ]
     },
-    "reports": [
-     "S1.m1753"
-    ],
-    "reveal": [
-     [
+    "cam": {
+     "pos": [
       0,
-      "S1.m1753#type"
+      9.4,
+      5.6
      ],
-     [
+     "at": [
+      0.1,
       0,
-      "S1.m1753#station"
+      -0.95
      ],
-     [
-      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.3",
-      "S1.m1753#wind"
-     ]
-    ],
-    "num": [
-     [
-      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.3",
-      "@end",
-      "wind sock"
-     ]
-    ],
-    "cam": [
+     "fov": 27
+    },
+    "mood": "dull",
+    "socks": [
      {
-      "t": 0,
-      "yaw": -6
-     },
-     {
-      "t": "@end",
-      "yaw": -10
+      "p": [
+       -1.2,
+       0,
+       0.6
+      ],
+      "k": 1.25,
+      "from": 320,
+      "kt": 12,
+      "to": [
+       {
+        "t": [
+         "@b2",
+         "@b2+0.8"
+        ],
+        "kt": 21
+       },
+       {
+        "t": [
+         "@b2>A gust means the speed is jumping:+0.04",
+         "@b2>A gust means the speed is jumping:+0.84"
+        ],
+        "kt": 11
+       },
+       {
+        "t": [
+         "@b2>A gust means the speed is jumping: at least {10|ten} knots+0.04",
+         "@b2>A gust means the speed is jumping: at least {10|ten} knots+0.84"
+        ],
+        "kt": 21
+       }
+      ]
      }
     ],
-    "ring": [
-     [
-      "@b4>Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from-0.2",
-      "@end",
-      "S1.m1753#wind"
-     ]
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@b1>The wind is named for+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -4.4,
+        0.4,
+        -4.6
+       ],
+       [
+        -1.6,
+        0.4,
+        -2.2
+       ],
+       [
+        1.6,
+        0.4,
+        0.6
+       ],
+       [
+        4.6,
+        0.4,
+        3.2
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@b1>The wind is named for+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -2.2,
+        0.4,
+        -5.0
+       ],
+       [
+        0.6000000000000001,
+        0.4,
+        -2.6
+       ],
+       [
+        3.8000000000000003,
+        0.4,
+        0.19999999999999996
+       ],
+       [
+        6.8,
+        0.4,
+        2.8000000000000003
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@b1>The wind is named for+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -6.6000000000000005,
+        0.4,
+        -4.1
+       ],
+       [
+        -3.8000000000000003,
+        0.4,
+        -1.7000000000000002
+       ],
+       [
+        -0.6000000000000001,
+        0.4,
+        1.1
+       ],
+       [
+        2.3999999999999995,
+        0.4,
+        3.7
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 8,
+      "len": 1.5,
+      "wob": 0.2,
+      "color": "#FFFFFF"
+     }
+    ],
+    "marks": [
+     {
+      "type": "arrow",
+      "t": [
+       "@b1>The wind is named for where it comes from. The direction is measured from+0.04",
+       "@end"
+      ],
+      "xy": true,
+      "a": [
+       250,
+       960
+      ],
+      "b": [
+       250,
+       720
+      ],
+      "color": "ink",
+      "w": 17
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@b1>The wind is named for where it comes from. The direction is measured from true north, and the speed is in knots. This wind comes from+0.04",
+       "@end"
+      ],
+      "a": [
+       -3.3,
+       0.1,
+       -3.6
+      ],
+      "b": [
+       -1.55,
+       0.1,
+       -2.05
+      ],
+      "color": "hot",
+      "w": 17
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The wind is named for where it comes from. The direction is measured from+0.04",
+       "@end"
+      ],
+      "text": "True north",
+      "xy": [
+       250,
+       665
+      ]
+     },
+     {
+      "t": [
+       "@b1>The wind is named for where it comes from. The direction is measured from true north, and the speed is in knots. This wind comes from+0.04",
+       "@end"
+      ],
+      "text": "Wind from",
+      "p": [
+       -3.3,
+       0.1,
+       -3.6
+      ],
+      "num": "320°",
+      "dx": 10,
+      "dy": -64,
+      "line": false
+     },
+     {
+      "t": [
+       "@b2>A gust means the speed is jumping: at least {10|ten} knots between the peaks and the lulls. Here it is+0.04",
+       "@end"
+      ],
+      "text": "Speed",
+      "xy": [
+       1450,
+       250
+      ],
+      "num": "12 knots",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b2>A gust means the speed is jumping: at least {10|ten} knots between the peaks and the lulls. Here it is {12|twelve} knots, with+0.04",
+       "@end"
+      ],
+      "text": "Gusts",
+      "xy": [
+       1450,
+       360
+      ],
+      "num": "20 knots",
+      "nt": "@b2>A gust means the speed is jumping: at least {10|ten} knots between the peaks and the lulls. Here it is {12|twelve} knots, with gusts to+0.04",
+      "kind": "big"
+     }
     ]
    },
    "lines": [
     {
-     "id": "b4",
-     "text": "Wind is reported from the direction it blows from, measured from true north, in knots. A gust means the speed varies by 10 knots or more between peaks and lulls. Here: from {320|three two zero} at 12, gusting 20.",
+     "id": "b1",
+     "text": "The wind is named for where it comes from. The direction is measured from true north, and the speed is in knots. This wind comes from {320|three hundred twenty} degrees, the north-west.",
+     "cite": [
+      "awh-24-10"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "A gust means the speed is jumping: at least {10|ten} knots between the peaks and the lulls. Here it is {12|twelve} knots, with gusts to {20|twenty}.",
      "cite": [
       "awh-24-10"
      ]
@@ -139,7 +560,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
+     "gain_db": -16,
      "duck_db": -5
     }
    ]
@@ -147,74 +568,142 @@
   {
    "kind": "TEACH",
    "chapter": "Visibility",
-   "about": "3D from the seat with the landmark labels: the turbines at 5 miles still seen, the stacks at 7 miles gone",
-   "demo": "wx",
+   "about": "3D from the end of the runway, looking at landmarks 1, 2, 5 and 7 miles away; the air thickens until the farthest one is gone",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S1.m1753",
-     "mk": [
-      "landmarks"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
      ]
     },
-    "reports": [
-     "S1.m1753"
-    ],
-    "reveal": [
-     [
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
       0,
-      "S1.m1753#type"
+      1.02,
+      -10
      ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      0,
-      "S1.m1753#wind"
-     ],
-     [
-      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.3",
-      "S1.m1753#vis"
-     ]
-    ],
-    "num": [
-     [
-      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.3",
-      "@end",
-      "Wind turbines"
-     ],
-     [
-      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles, the wind turbines 5 miles away are in sight. The power plant stacks-0.3",
-      "@end",
-      "Power plant"
-     ]
-    ],
-    "cam": [
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.008,
+    "hazes": [
      {
-      "t": 0,
-      "yaw": -4
-     },
-     {
-      "t": "@end",
-      "yaw": 6
+      "t": [
+       "@c1>Visibility is how far you can see, in statute miles.+0.04",
+       "@c2>At {5|five} miles, you can still make out the wind turbines, {5|five} miles away.+0.84"
+      ],
+      "to": 0.08
      }
     ],
-    "ring": [
-     [
-      "@b5>Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles-0.2",
-      "@end",
-      "S1.m1753#vis"
-     ]
+    "ceil": [
+     {
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c2>At {5|five} miles, you can still make out+0.04",
+       "@end"
+      ],
+      "text": "Wind turbines",
+      "p": [
+       -4.3,
+       2.3,
+       -26.4
+      ],
+      "num": "5 miles",
+      "nt": "@c2>At {5|five} miles, you can still make out the wind turbines,+0.04",
+      "dx": -90,
+      "dy": -150
+     },
+     {
+      "t": [
+       0.8,
+       "@c2>At {5|five} miles, you can still make out the wind turbines, {5|five} miles away.+0.04"
+      ],
+      "text": "Power plant",
+      "p": [
+       1.4,
+       1.9,
+       -37
+      ],
+      "dx": 60,
+      "dy": -140
+     },
+     {
+      "t": [
+       "@c2>At {5|five} miles, you can still make out the wind turbines, {5|five} miles away.+0.04",
+       "@end"
+      ],
+      "text": "Power plant: gone",
+      "p": [
+       1.4,
+       1.9,
+       -37
+      ],
+      "num": "7 miles",
+      "nt": "@c2>At {5|five} miles, you can still make out the wind turbines, {5|five} miles away. The power plant,+0.04",
+      "dx": 170,
+      "dy": -140,
+      "kind": "no"
+     }
     ]
    },
    "lines": [
     {
-     "id": "b5",
-     "text": "Visibility is in statute miles. At a staffed station it is the prevailing visibility: the greatest distance you can see throughout at least half of the horizon. With 5 miles, the wind turbines 5 miles away are in sight. The power plant stacks, 7 miles out, are lost in the rain.",
+     "id": "c1",
+     "text": "Visibility is how far you can see, in statute miles. At a staffed station they report the prevailing visibility: the farthest you can see around at least half the horizon.",
+     "cite": [
+      "awh-24-11"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "At {5|five} miles, you can still make out the wind turbines, {5|five} miles away. The power plant, {7|seven} miles away, is gone.",
      "cite": [
       "awh-24-11"
      ]
@@ -224,80 +713,108 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Sky cover and ceiling",
-   "about": "Board: few, scattered, broken and overcast in eighths; the ceiling rule",
-   "demo": "board",
+   "chapter": "How much of the sky",
+   "about": "The sky as a disc cut in eight slices, filling with cloud: few, scattered, broken, overcast, with the code for each",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Key terms",
-    "title": "Sky cover, in eighths of the sky",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "flat": "sky",
+    "train": false,
+    "cards": [
      {
-      "t": "@b6>Sky cover is counted in eighths of the sky. Few is-0.3",
-      "head": "FEW",
-      "body": "Few",
-      "num": "up to 2/8",
-      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths-0.6"
+      "type": "sky8",
+      "t": 0.2,
+      "box": [
+       110,
+       120,
+       840
+      ],
+      "fs": 40,
+      "steps": [
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky.+0.04",
+        "n": 2
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths.+0.04",
+        "n": 4
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}.+0.04",
+        "n": 7
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}.+0.04",
+        "n": 8
+       }
+      ]
      },
      {
-      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered-0.3",
-      "head": "SCT",
-      "body": "Scattered",
-      "num": "3/8 to 4/8",
-      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four-0.4"
-     },
-     {
-      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken-0.3",
-      "head": "BKN",
-      "body": "Broken",
-      "num": "5/8 to 7/8",
-      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven-0.4",
-      "tone": "amber"
-     },
-     {
-      "t": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast-0.3",
-      "head": "OVC",
-      "body": "Overcast",
-      "num": "8/8",
-      "tn": "@b6>Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast, all eight-0.4",
-      "tone": "amber"
-     },
-     {
-      "t": "@b7>The ceiling-0.3",
-      "head": "Ceiling",
-      "body": "The lowest broken or overcast layer",
-      "tone": "no"
-     },
-     {
-      "t": "@b7>The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog-0.3",
-      "head": "VV",
-      "body": "Vertical visibility into a hidden sky: also a ceiling",
-      "tone": "no"
+      "type": "bigs",
+      "box": [
+       1000,
+       200,
+       830
+      ],
+      "t": 0.2,
+      "fs": 52,
+      "title": "Eighths of the sky covered",
+      "items": [
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky.+0.04",
+        "a": "Few",
+        "b": "1 to 2",
+        "tb": "@d1>Cloud is counted in eighths of the sky. Few:+0.04",
+        "on": [
+         "@d1>Cloud is counted in eighths of the sky.+0.04",
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths.+0.04"
+        ]
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths.+0.04",
+        "a": "Scattered",
+        "b": "3 to 4",
+        "tb": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered:+0.04",
+        "on": [
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths.+0.04",
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}.+0.04"
+        ]
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}.+0.04",
+        "a": "Broken",
+        "b": "5 to 7",
+        "tb": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken:+0.04",
+        "on": [
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}.+0.04",
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}.+0.04"
+        ]
+       },
+       {
+        "t": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}.+0.04",
+        "a": "Overcast",
+        "b": "all 8",
+        "tb": "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}. Overcast:+0.04",
+        "on": [
+         "@d1>Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}.+0.04",
+         null
+        ]
+       }
+      ]
      }
-    ],
-    "train": "Simulated weather, for training only"
+    ]
    },
    "lines": [
     {
-     "id": "b6",
-     "text": "Sky cover is counted in eighths of the sky. Few is up to two eighths. Scattered, three to four. Broken, five to seven. And overcast, all eight.",
+     "id": "d1",
+     "text": "Cloud is counted in eighths of the sky. Few: {1|one} or {2|two} eighths. Scattered: {3|three} or {4|four}. Broken: {5|five} to {7|seven}. Overcast: all {8|eight}. Those last two cover more than half of the sky.",
      "cite": [
-      "awh-24-16"
-     ]
-    },
-    {
-     "id": "b7",
-     "text": "The ceiling is the lowest layer reported broken or overcast. Few and scattered layers are never a ceiling. And when fog hides the whole sky, the report gives a vertical visibility, VV, and that is the ceiling.",
-     "cite": [
-      "awh-24-15",
       "awh-24-16"
      ]
     }
@@ -305,135 +822,389 @@
   },
   {
    "kind": "TEACH",
-   "chapter": "Heights above the ground",
-   "about": "3D: the side view; the broken layer and its height appear with the ruler from the ground",
-   "demo": "wx",
+   "chapter": "The ceiling",
+   "about": "3D from the side: scattered cloud low down and a broken layer above it; the ceiling line is drawn on the broken layer, not on the scattered one",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat",
-      "side"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
      ],
-     "from": "S1.m1753",
-     "mk": [
-      [
-       "layers",
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 1.9,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 1.9,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 1.9,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true
+     },
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3.4,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3.4,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.2,
+      "keys": [
        {
-        "ceil": 0
+        "t": 0,
+        "p": [
+         -6.6,
+         0.95,
+         1
+        ]
+       },
+       {
+        "t": 6,
+        "p": [
+         -3.2,
+         1.2,
+         1
+        ],
+        "pitch": 7
+       },
+       {
+        "t": 10,
+        "p": [
+         -1.5,
+         2.5,
+         1
+        ],
+        "pitch": 9
+       },
+       {
+        "t": 16,
+        "p": [
+         3.4,
+         2.75,
+         1
+        ]
        }
       ],
-      "ground"
-     ]
-    },
-    "reports": [
-     "S1.m1753"
+      "curve": true
+     }
     ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.4",
-      "S1.m1753#sky0"
-     ]
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@e1>The most important word is ceiling:+0.04",
+       "@end"
+      ],
+      "y": 3.4,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     },
+     {
+      "type": "badge",
+      "t": [
+       "@e1>The most important word is ceiling: the lowest layer that is broken or overcast. A few clouds, or scattered clouds, are+0.04",
+       "@end"
+      ],
+      "p": [
+       -4.4,
+       2.3,
+       0.3
+      ],
+      "ok": false,
+      "r": 34
+     },
+     {
+      "type": "badge",
+      "t": [
+       "@e1>The most important word is ceiling: the lowest layer that is broken or overcast. A few clouds, or scattered clouds, are+0.04",
+       "@end"
+      ],
+      "p": [
+       0.4,
+       2.3,
+       0.4
+      ],
+      "ok": false,
+      "r": 34
+     }
     ],
-    "num": [
-     [
-      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.4",
-      "@end",
-      "BKN030"
-     ]
-    ],
-    "ring": [
-     [
-      "@b8>Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero}-0.3",
-      "@end",
-      "S1.m1753#sky0"
-     ]
+    "words": [
+     {
+      "t": [
+       "@e1>The most important word is ceiling:+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "p": [
+       4.7,
+       3.4,
+       0.2
+      ],
+      "dx": 0,
+      "dy": 80,
+      "line": false,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>The most important word is ceiling: the lowest layer that is+0.04",
+       "@end"
+      ],
+      "text": "Broken",
+      "p": [
+       -3.4,
+       4.35,
+       0
+      ],
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@e1>The most important word is ceiling: the lowest layer that is broken or overcast. A few clouds, or+0.04",
+       "@end"
+      ],
+      "text": "Scattered",
+      "p": [
+       -4.4,
+       1.7,
+       0
+      ],
+      "dy": 0,
+      "line": false
+     }
     ]
    },
    "lines": [
     {
-     "id": "b8",
-     "text": "Cloud heights are in hundreds of feet above the ground at the station. So {BKN030|B K N zero three zero} is broken at 3,000 feet above the field.",
+     "id": "e1",
+     "text": "The most important word is ceiling: the lowest layer that is broken or overcast. A few clouds, or scattered clouds, are never a ceiling. You can go around them.",
      "cite": [
-      "awh-24-15",
       "awh-24-16"
      ]
     }
    ],
    "sfx": [
     {
-     "name": "wind",
+     "name": "cruise",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -21,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Dewpoint",
-   "about": "3D from the seat in the rain; the temperature and dewpoint group is picked",
-   "demo": "wx",
+   "chapter": "Dewpoint and spread",
+   "about": "3D: evening air over the field cools until fog appears; two thermometers beside it close together",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S1.m1753",
-     "mk": []
-    },
-    "reports": [
-     "S1.m1753"
-    ],
-    "reveal": [
-     [
-      0,
-      "S1.m1753#type"
-     ],
-     [
-      0,
-      "S1.m1753#station"
-     ],
-     [
-      "@b9>The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9-0.4",
-      "S1.m1753#td"
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      1.9,
+      1.5,
+      15
+     ],
+     "at": [
+      2.6,
+      1.6,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dusk",
+    "moods": [
      {
-      "t": 0,
-      "yaw": 3,
-      "pitch": 4
-     },
-     {
-      "t": "@end",
-      "yaw": -1,
-      "pitch": 6
+      "t": [
+       "@f1>Last, two temperatures. The air temperature, and the dewpoint:+0.04",
+       "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air. No spread, and you get+0.04"
+      ],
+      "to": "dawn"
      }
     ],
-    "ring": [
-     [
-      "@b9>The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9-0.2",
-      "@end",
-      "S1.m1753#td"
-     ]
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread.+0.04",
+         "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air. No spread, and you get+0.64"
+        ],
+        "o": 0.95
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "thermo",
+      "t": "@f1>Last, two temperatures.+0.04",
+      "box": [
+       1290,
+       150,
+       520
+      ],
+      "fs": 34,
+      "range": [
+       -2,
+       22
+      ],
+      "h": 460,
+      "temp": [
+       [
+        "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread.+0.04",
+        17
+       ],
+       [
+        "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air. No spread, and you get+0.04",
+        8
+       ]
+      ],
+      "dew": [
+       [
+        0,
+        8
+       ]
+      ],
+      "gap": "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water.+0.04"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water.+0.04",
+       "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air.+0.04"
+      ],
+      "text": "Spread",
+      "xy": [
+       1550,
+       620
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@f1>Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air. No spread, and you get+0.04",
+       "@end"
+      ],
+      "text": "Fog",
+      "p": [
+       -1.5,
+       0.5,
+       1.6
+      ],
+      "dx": -120,
+      "dy": -190,
+      "kind": "big"
+     }
     ]
    },
    "lines": [
     {
-     "id": "b9",
-     "text": "The dewpoint is the temperature the air must cool to before it is saturated. The gap between them is the spread. Here, temperature 9 and dewpoint 6: a spread of only 3 degrees, so the air is moist.",
+     "id": "f1",
+     "text": "Last, two temperatures. The air temperature, and the dewpoint: how cool the air must get before it is full of water. The gap between them is the spread. Small spread, moist air. No spread, and you get fog or cloud.",
      "cite": [
-      "awh-24-18"
+      "awh-24-18",
+      "awh-18-2"
      ]
     }
    ],
@@ -441,15 +1212,16 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -27,
+     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

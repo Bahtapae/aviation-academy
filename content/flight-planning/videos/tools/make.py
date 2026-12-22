@@ -36,9 +36,11 @@ H = lambda *a: hashlib.sha1(json.dumps(a, sort_keys=True).encode()).hexdigest()[
 
 # ------------------------------------------------------------------ voice (cached by the spoken text)
 _kokoro = None
-def voice(text, marks, cache):
+def voice(text, marks, cache, name='af_heart', speed=0.8, radio=None):
+    """One line. name and speed: another speaker than the narrator; radio: 'atc', 'air', 'me' or 'rec', heard over the radio
+    (sfxlib.radio), with its loudness twenty times a second ('env') for the picture"""
     terms = json.load(open(os.path.join(VID, 'pronounce.json'), encoding='utf-8'))['terms']
-    say = narrate.spoken(text, terms); key = H(say, sorted(marks), 'af_heart', 0.8)
+    say = narrate.spoken(text, terms); key = H(say, sorted(marks), name, speed, *([radio, sfxlib.RADIO] if radio else []))
     wav, meta = os.path.join(cache, key + '.wav'), os.path.join(cache, key + '.json')
     if os.path.exists(meta) and os.path.exists(wav): return wav, json.load(open(meta))
     def create(t):
@@ -47,20 +49,23 @@ def voice(text, marks, cache):
             from kokoro_onnx import Kokoro
             m = os.environ.get('KOKORO_DIR', os.path.join(HERE, 'models'))
             _kokoro = Kokoro(os.path.join(m, 'kokoro-v1.0.onnx'), os.path.join(m, 'voices-v1.0.bin'))
-        a, sr = _kokoro.create(t, voice='af_heart', speed=0.8, lang='en-us'); return narrate.trim(a, sr), sr
+        a, sr = _kokoro.create(t, voice=name, speed=speed, lang='en-us'); return narrate.trim(a, sr), sr
     # the line itself and each cue's words are kept apart, so moving one cue does not voice the whole line again
-    one = os.path.join(cache, 'l-' + H(say, 'af_heart', 0.8) + '.wav')
+    one = os.path.join(cache, 'l-' + H(say, name, speed) + '.wav')
     if not os.path.exists(one): a, sr = create(say); sf.write(one, a, sr, subtype='FLOAT')
-    a, sr = sf.read(one); shutil.copyfile(one, wav)
-    rec = {'caption': narrate.shown(text), 'spoken': say, 'sec': round(len(a) / sr, 3), 'marks': {}}
+    a, sr = sf.read(one); lead = 0
+    if radio: a, lead, env = sfxlib.radio(a, sr, radio); sf.write(wav, a, sr, subtype='FLOAT')
+    else: shutil.copyfile(one, wav)
+    rec = {'caption': narrate.shown(text), 'spoken': say, 'sec': round(len(a) / sr, 3), 'marks': {}, **({'env': env, 'lead': lead} if radio else {})}
     for pre in marks:
-        t = narrate.spoken(pre, terms); f = os.path.join(cache, 'c-' + H(t, 'af_heart', 0.8) + '.json')
+        t = narrate.spoken(pre, terms); f = os.path.join(cache, 'c-' + H(t, name, speed) + '.json')
         if not os.path.exists(f): b, _ = create(t); json.dump(round(len(b) / sr - 0.04, 3), open(f, 'w'))
-        rec['marks'][pre] = json.load(open(f))
+        rec['marks'][pre] = round(json.load(open(f)) + lead, 3)
     json.dump(rec, open(meta, 'w')); return wav, rec
 
 # ------------------------------------------------------------------ cues
 def cues_in(x, out):
+    if isinstance(x, str) and x.startswith('@env:'): return
     if isinstance(x, str) and x.startswith('@'):
         m = CUE.match(x)
         if not m: raise SystemExit('bad cue ' + x)
@@ -69,6 +74,7 @@ def cues_in(x, out):
     elif isinstance(x, list): [cues_in(v, out) for v in x]
 
 def resolve(x, sh, lines):
+    if isinstance(x, str) and x.startswith('@env:'): return lines[x[5:]]['env']   # a radio line's loudness, for the moving bars
     if isinstance(x, str) and x.startswith('@'):
         m = CUE.match(x); off = float(m['off'] or 0)
         if m['id'] == 'end': return round(sh['len'] + off, 3)
@@ -94,6 +100,7 @@ def layout(V, lines, k=1.0):
         for j, L in enumerate(s.get('lines', [])):
             L['start'] = round(t, 3); t += L['sec']
             if j < len(s['lines']) - 1: t += L.get('gap', 0.45) * k
+            t += L.get('wait', 0)   # time to answer out loud: never stretched or squeezed
         t += s.get('post', 0.6) * k
         ln = round(max(t, s.get('min', 0)), 3); s['len'] = ln; s['at'] = round(t0, 3)
         for L in s.get('lines', []): L['abs'] = round(t0 + L['start'], 3)
@@ -179,10 +186,12 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             'wbf': ['wbf.js', 'wbcards.js', 'wbf.css.js', 'plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../wb/data.js', '../../wb/lessons.js', '../../wb/charts.js', '../../plane2.js', '../../aero/world.js'],
             'wboard': ['wbf.js', 'wbf.css.js', 'anim.js'], 'wend': ['wbf.js', 'wbf.css.js'],
             # Section 6's shots, second version: land, clouds (content/weather/videos/art), airplane, report cards
-            'wxf': ['wxf.js', 'wxland.js', 'wx2d.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../plane2.js', '../../home/stage.js']}
+            'wxf': ['wxf.js', 'wxland.js', 'wx2d.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../plane2.js', '../../home/stage.js'],
+            # Section 7's radio shots: its own airports, tower and Cessnas, the radio, the frequencies, who is talking
+            'rxf': ['rxf.js', 'rxworld.js', 'rxcards.js', 'rxart.js', 'rxf.css.js', 'rxenv.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../ap/scene.js', '../../ap/land.js', '../../ap/diagram.js', '../../ap/airports.json', '../../plane2.js', '../../home/stage.js']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
-    files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend', 'wxf') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
+    files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend', 'wxf', 'rxf') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]
     art = os.path.join(REPO, 'content', 'weather', 'videos', 'art')
     if demo == 'wxf': files += sorted(os.path.join(d, f) for d, _, fs in os.walk(art) for f in fs)   # its pictures of clouds, ridge and map
     return hashlib.sha1(b''.join(open(f, 'rb').read() for f in files)).hexdigest()[:10]
@@ -224,8 +233,8 @@ def main():
         for L in s.get('lines', []):
             for c in L.get('cite', []):
                 if c not in refs: raise SystemExit(f'{L["id"]}: unknown cite {c}')
-            wav, rec = voice(L['text'], need.get(L['id'], set()), cache)
-            L.update(sec=rec['sec'], marks=rec['marks'], wav=wav, caption=rec['caption']); lines[L['id']] = L
+            wav, rec = voice(L['text'], need.get(L['id'], set()), cache, *([L['voice'], L.get('speed', 0.88), L.get('radio')] if L.get('voice') else []))
+            L.update(sec=rec['sec'], marks=rec['marks'], wav=wav, caption=(L['who'] + ': ' if L.get('who') else '') + rec['caption'], env=rec.get('env')); lines[L['id']] = L
     words = sum(len(L['caption'].split()) for L in lines.values())
     # the words the voice says (numbers spelled out): what the brief's 260-290 at about 140 a minute counts
     said = sum(len(re.findall(r"[A-Za-z0-9']+", narrate.MARK.sub(lambda m: m.group(2), L['text']))) for L in lines.values())
@@ -273,7 +282,7 @@ def main():
         # 3D drawn at 3/4 of 1080p (software rendering: about 1 s a frame), shown full size; words on top stay sharp
         if s['demo'] == 'plane3d': cfg.setdefault('scale', 0.75)
         s['file'] = os.path.join(B, f's{i + 1:02d}-{H(s["demo"], cfg, demo_build_hash(s["demo"]))}.mp4')
-        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys', 'wbf', 'wxf')))
+        jobs.append((s['demo'], cfg, s['file'], s['demo'] in ('plane3d', 'ramp-load', 'liftoff', 'aero', 'wx', 'sys', 'wbf', 'wxf', 'rxf')))
     # the end card's subtitle: the module's own course (Plan a Complete Flight unless the video names another)
     ecfg = {'sub': V['endcard']} if V.get('endcard') else {}
     end = V.get('enddemo', 'endcard')   # 'wend': the same card in the site's clear-day colors
@@ -293,7 +302,7 @@ def main():
             'music': {'file': os.path.join(au, 'music.wav'), 'at': 0, 'gain_db': V.get('music_db', 2), 'duck_db': -7}, 'sfx': []}
     for i, s in enumerate(V['shots']):
         for j, e in enumerate(resolve(s.get('sfx', []), s, lines)):
-            at = s['at'] + float(e.get('at', 0)); dur = float(e.get('len', s['len'] - float(e.get('at', 0)) + XF))
+            at = s['at'] + float(e.get('at', 0)); dur = float(e['to']) - float(e.get('at', 0)) if 'to' in e else float(e.get('len', s['len'] - float(e.get('at', 0)) + XF))
             f = os.path.join(au, f's{i + 1}-{j}-{e["name"]}.wav')
             if e['name'] == 'wind': x = sfxlib.wind(dur, seed=7 + i)
             elif e['name'] in ('cruise', 'cabin'): x = sfxlib.cruise(dur, inside=e['name'] == 'cabin', seed=11 + i)
@@ -301,6 +310,8 @@ def main():
             elif e['name'] == 'taxi': x = sfxlib.taxi(dur, seed=13 + i)
             elif e['name'] == 'buzz': x = sfxlib.buzz(seed=5 + j)
             elif e['name'] == 'rewind': x = sfxlib.rewind()
+            elif e['name'] in ('blocked', 'hiss'): x = getattr(sfxlib, e['name'])(dur)
+            elif e['name'] == 'beep': x = sfxlib.beep()
             elif e['name'] == 'engine': x = sf.read(os.path.join(VID, 'sample', 'audio', 'engine.flac'))[0]
             else: raise SystemExit('unknown sfx ' + e['name'])
             sf.write(f, x, 48000, subtype='FLOAT')

@@ -15,8 +15,9 @@ import { seesaw } from './seesaw.js';
 import { envelope } from './envelope.js';
 import { wbf, wboard, wend } from './wbf.js';
 import { wxf } from './wxf.js';
+import { rxf } from './rxf.js';
 
-const DEMOS = Object.fromEntries([cgTail, endCard, rampLoad, liftoff, tour, board, plane3d, seesaw, envelope, wbf, wboard, wend, wxf].map((d) => [d.id, d]));
+const DEMOS = Object.fromEntries([cgTail, endCard, rampLoad, liftoff, tour, board, plane3d, seesaw, envelope, wbf, wboard, wend, wxf, rxf].map((d) => [d.id, d]));
 const get = (p) => fetch('../data/' + p, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
 
 async function start() {
@@ -29,7 +30,7 @@ async function start() {
   await demo.setup(stage, { scenario, aircraft, get }, cfg);
   demo.seek(0);
   document.documentElement.classList.toggle('rec', rec);
-  window.__demo = { id, duration: demo.duration, seek: (t) => demo.seek(t), info: () => ({ firstOut: demo.firstOut ?? null, states: demo.states ?? null, ...(demo.info ? demo.info() : {}) }) };
+  window.__demo = { id, duration: demo.duration, seek: (t) => demo.seek(t), sig: demo.sig ? () => demo.sig() : null, info: () => ({ firstOut: demo.firstOut ?? null, states: demo.states ?? null, ...(demo.info ? demo.info() : {}) }) };
   if (rec) { window.__demoReady = true; return; }
   // live: fit the stage to the window and loop
   const fit = () => { const s = Math.min(innerWidth / 1920, (innerHeight - 56) / 1080); stage.style.transform = `scale(${s})`; stage.parentElement.style.height = 1080 * s + 'px'; stage.parentElement.style.width = 1920 * s + 'px'; };

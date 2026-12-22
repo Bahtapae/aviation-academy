@@ -1,0 +1,933 @@
+{
+ "id": "ap-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "Key idea",
+ "title": "One person talks at a time",
+ "music": 1,
+ "poster": 41.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Push to talk",
+   "about": "The control wheel with its red button: pressed, it says talk and waves go out; let go, it says listen and waves come in",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -203,
+      315,
+      0,
+      90
+     ],
+     "yaw": 2,
+     "pitch": -14,
+     "hfov": 78
+    },
+    "planes": {
+     "oth": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -150,
+         420,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 18,
+        "p": [
+         -150,
+         260,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "dim": [
+     {
+      "t": 0,
+      "k": 0.28
+     }
+    ],
+    "cards": [
+     {
+      "type": "ptt",
+      "box": [
+       150,
+       170,
+       1000
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "press": [
+       [
+        "@a2>There is a button on the control wheel.+0.04",
+        "@a2>There is a button on the control wheel. Hold it down to talk.+0.04"
+       ],
+       [
+        "@y0-0.15",
+        "@y0$"
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>On a phone, two people can talk at once. An airplane radio is different.+0.04",
+       "@a2"
+      ],
+      "text": "Talk",
+      "xy": [
+       1430,
+       300
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>On a phone, two people can talk at once. An airplane radio is different. You talk,+0.04",
+       "@a2"
+      ],
+      "text": "or listen",
+      "xy": [
+       1430,
+       440
+      ],
+      "kind": "big blue"
+     },
+     {
+      "t": [
+       "@a1>On a phone, two people can talk at once. An airplane radio is different. You talk, or you listen.+0.04",
+       "@a2"
+      ],
+      "text": "Never both",
+      "xy": [
+       1430,
+       580
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2>There is a button on the control wheel.+0.04",
+       "@a2>There is a button on the control wheel. Hold it down to talk.+0.04"
+      ],
+      "text": "Hold: talk",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a2>There is a button on the control wheel. Hold it down to talk.+0.04",
+       "@y0"
+      ],
+      "text": "Let go: listen",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big blue"
+     },
+     {
+      "t": [
+       "@y0",
+       "@a3"
+      ],
+      "text": "You are sending",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a3",
+       "@end"
+      ],
+      "text": "Listening",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big blue"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y0",
+      "who": "you",
+      "t0": "@y0+0.08",
+      "t1": "@y0$-0.15",
+      "env": "@env:y0",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y0>Aviationary Ground,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "On a phone, two people can talk at once. An airplane radio is different. You talk, or you listen. Never both.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "There is a button on the control wheel. Hold it down to talk. Let it go to listen.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "y0",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a3",
+     "text": "Now let go, and wait for the answer.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two at once: blocked",
+   "about": "Two rows of sound, one for each pilot; where they overlap, everything turns red and both calls are lost",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "turns",
+      "box": [
+       110,
+       260,
+       1700
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "w": 1700,
+      "lh": 280,
+      "l0": 380,
+      "rows": [
+       {
+        "who": "you"
+       },
+       {
+        "who": "oth"
+       }
+      ],
+      "from": "@y1-1.0",
+      "to": "@o1$+0.4",
+      "bad": [
+       [
+        "@o1",
+        "@o1$"
+       ]
+      ],
+      "badText": "Blocked"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@b2"
+      ],
+      "text": "Two pilots press together",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "Both calls are lost",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, ready to taxi."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "o1",
+      "who": "oth",
+      "t0": "@o1+0.08",
+      "t1": "@o1$-0.15",
+      "env": "@env:o1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now watch what happens when two pilots press at the same moment.",
+     "cite": [],
+     "gap": 0.5
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, ready to taxi.",
+     "cite": [],
+     "gap": 0,
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You",
+     "wait": -4.9
+    },
+    {
+     "id": "o1",
+     "text": "Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island.",
+     "cite": [],
+     "voice": "am_puck",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Cessna 127AV"
+    },
+    {
+     "id": "b2",
+     "text": "Nobody understood either one. Pilots call that blocked. Now both have to say it again.",
+     "cite": [
+      "pcg",
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "blocked",
+     "at": "@o1",
+     "to": "@o1$",
+     "gain_db": -13,
+     "duck_db": 0
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Listen first",
+   "about": "3D: the ramp; the controller asks another pilot a question, there is a gap, the pilot answers; only then a green light for you",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -118,
+      262,
+      34
+     ],
+     "t": [
+      -215,
+      400,
+      2
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -172,
+         440,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@g1-0.2",
+       "@g1$"
+      ],
+      "text": "A question",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "color": "green"
+     },
+     {
+      "t": [
+       "@g1$+0.15",
+       "@o2-0.1"
+      ],
+      "text": "Wait...",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "color": "no"
+     },
+     {
+      "t": [
+       "@o2",
+       "@o2$"
+      ],
+      "text": "The answer",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "color": "teal"
+     },
+     {
+      "t": [
+       "@c2",
+       "@end"
+      ],
+      "text": "Your turn",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "marks": [
+     {
+      "type": "badge",
+      "t": [
+       "@c2>Now it is quiet. Now it is+0.04",
+       "@end"
+      ],
+      "p": "you",
+      "dy": -110,
+      "ok": true
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Two Seven Alpha Victor, say your position."
+       }
+      ],
+      "strip": false,
+      "hear": [
+       "you",
+       "oth"
+      ],
+      "reach": 1500
+     },
+     {
+      "id": "o2",
+      "who": "oth",
+      "t0": "@o2+0.08",
+      "t1": "@o2$-0.15",
+      "env": "@env:o2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "At the fuel island, Cessna One Two Seven Alpha Victor."
+       }
+      ],
+      "strip": false,
+      "hear": [
+       "you",
+       "twr"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So listen before you press. And if you hear a question, wait for the answer too.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Two Seven Alpha Victor, say your position.",
+     "cite": [],
+     "gap": 1.3,
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "o2",
+     "text": "At the fuel island, Cessna One Two Seven Alpha Victor.",
+     "cite": [],
+     "voice": "am_puck",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Cessna 127AV"
+    },
+    {
+     "id": "c2",
+     "text": "Now it is quiet. Now it is your turn.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Press, breathe, speak",
+   "about": "3D: your Cessna on the ramp, with the calls as bubbles beside it: the first try is missing its first word; the second is complete",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       840,
+       170,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 50,
+      "h": 640
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>When you press,+0.04",
+       "@y2"
+      ],
+      "text": "Press, wait a moment, then speak",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y2",
+       "@d2"
+      ],
+      "text": "Too soon: the first word is gone",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d2>Which ground? Whose call?+0.04",
+       "@end"
+      ],
+      "text": "Press, breathe, speak",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "...Ground, Cessna One Seven Two Alpha Victor, ready to taxi."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, ready to taxi.",
+        "t": "@y3>Aviationary Ground,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "When you press, wait a moment before you speak. Speak too soon, and the first word is cut off.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "y2",
+     "text": "...Ground, Cessna One Seven Two Alpha Victor, ready to taxi.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Which ground? Whose call? Press, take a small breath, then speak.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "y3",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, ready to taxi.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A stuck button",
+   "about": "3D: your airplane on the ramp sends out red rings without stopping; the tower and the other airplane cannot use the frequency",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      291,
+      5.6
+     ],
+     "t": [
+      -236,
+      352,
+      6.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -172,
+         368,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "badge",
+      "t": [
+       "@e1>One more danger: the button can stick down. Then your radio sends all the time, and+0.04",
+       "@end"
+      ],
+      "p": "twr",
+      "dy": -60,
+      "ok": false,
+      "r": 44
+     },
+     {
+      "type": "badge",
+      "t": [
+       "@e1>One more danger: the button can stick down. Then your radio sends all the time, and+0.04",
+       "@end"
+      ],
+      "p": "oth",
+      "dy": -90,
+      "ok": false,
+      "r": 44
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>One more danger: the button can stick down. Then your radio sends all the time, and nobody else can talk.+0.04",
+       "@e1>One more danger: the button can stick down. Then your radio sends all the time, and nobody else can talk. It is called a stuck mike.+0.04"
+      ],
+      "text": "Stuck mike",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>One more danger: the button can stick down. Then your radio sends all the time, and nobody else can talk. It is called a stuck mike.+0.04",
+       "@end"
+      ],
+      "text": "Strangely quiet? Check your button",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "stuck",
+      "who": "you",
+      "t0": "@e1>One more danger: the button can stick down.+0.04",
+      "t1": "@end",
+      "parts": [],
+      "strip": false,
+      "color": "#C62A1F"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One more danger: the button can stick down. Then your radio sends all the time, and nobody else can talk. It is called a stuck mike. If the radio goes strangely quiet, check your button.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Every time",
+   "about": "A board of the five steps of a call",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Every call, every time",
+    "items": [
+     {
+      "t": "@f1>So, every time:+0.04",
+      "head": "Listen",
+      "big": "1"
+     },
+     {
+      "t": "@f1>So, every time: listen.+0.04",
+      "head": "Press",
+      "big": "2"
+     },
+     {
+      "t": "@f1>So, every time: listen. Press.+0.04",
+      "head": "Breathe",
+      "big": "3"
+     },
+     {
+      "t": "@f1>So, every time: listen. Press. Breathe.+0.04",
+      "head": "Speak",
+      "big": "4"
+     },
+     {
+      "t": "@f1>So, every time: listen. Press. Breathe. Speak.+0.04",
+      "head": "Let go",
+      "big": "5"
+     }
+    ],
+    "cols": 5,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So, every time: listen. Press. Breathe. Speak. Let go.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

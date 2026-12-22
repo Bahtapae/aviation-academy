@@ -773,6 +773,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="ap-status">${best != null ? `Your best Test: ${best} of 50. ` : ''}${d ? `You have done ${d} of ${AIRPORTS_PARTS} Study parts. ` : ''}${flown ? 'You have flown the flight to Cedar Flats. ' : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="ap-videos" aria-labelledby="apv-h">
+        <div class="bv-hd"><h2 id="apv-h">Videos: the radio, from zero</h2><span class="small bv-count">50 short videos, about 2 minutes each</span><span class="small">Ten parts of five, in order. Start with the first one if you have never heard an airplane radio. Same airports, voices and calls as Study. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="ap-src-h">
         <h2 id="ap-src-h">Where the facts come from</h2>
         <ul>
@@ -784,6 +788,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('airports')}
     </div>`;
+    if (window.AAAirportsVideos) window.AAAirportsVideos.mount($main.querySelector('#ap-videos'));
   }
   // ---------- SECTION 8: Airspace and the rules of the air, a 3D airspace beside a sectional-style chart (airspace/) ----------
   function airspaceProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-airspace-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }

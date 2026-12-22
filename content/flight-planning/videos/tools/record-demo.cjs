@@ -38,10 +38,12 @@ const jpeg = args.includes('--jpeg');
     for (const t of stills.split(',').map(Number).sort((x, y) => x - y)) { await p.evaluate((t) => window.__demo.seek(t), t); await p.screenshot({ path: `${dir}/${id}-${t.toFixed(2)}.png` }); }
   } else {
     const out = args[1], n = Math.round(dur * fps);
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', jpeg ? 'mjpeg' : 'png', '-i', '-', '-c:v', 'libx264', '-preset', id === 'wxf' ? 'veryfast' : 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', jpeg ? 'mjpeg' : 'png', '-i', '-', '-c:v', 'libx264', '-preset', id === 'wxf' || id === 'rxf' ? 'veryfast' : 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    let last = null, png = null;   // a demo that says when nothing changed (sig) has that frame used again
     for (let f = 0; f < n; f++) {
-      await p.evaluate((t) => window.__demo.seek(t), f / fps);
-      const png = await p.screenshot(jpeg ? { type: 'jpeg', quality: 95 } : { type: 'png' });
+      const sig = await p.evaluate((t) => { window.__demo.seek(t); if (!window.__demo.sig) return null; const s = window.__demo.sig(); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) | 0; return h + ':' + s.length; }, f / fps);
+      if (sig === null || sig !== last || !png) png = await p.screenshot(jpeg ? { type: 'jpeg', quality: 95 } : { type: 'png' });
+      last = sig;
       if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
     }
     ff.stdin.end(); await new Promise((r) => ff.on('close', r));

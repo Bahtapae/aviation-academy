@@ -1,0 +1,841 @@
+{
+ "id": "ap-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "The radio, knob by knob",
+ "music": 3,
+ "poster": 55.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Radio panels differ from airplane to airplane. The panel in this video is a drawing of a common layout: learn the real one with your instructor and the airplane's manual."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "In the cockpit",
+   "about": "3D from the seat: the view moves from the runway ahead down to the radios in the panel",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -120,
+      700,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "pitch": -5,
+     "hfov": 74
+    },
+    "planes": {},
+    "cams": [
+     {
+      "t0": 1.4,
+      "t1": 4.4,
+      "yaw": 27,
+      "pitch": -27,
+      "hfov": 34
+     }
+    ],
+    "radioAt": [
+     {
+      "t": 0,
+      "com1": {
+       "act": "",
+       "sby": ""
+      },
+      "com2": {
+       "act": "",
+       "sby": ""
+      }
+     }
+    ],
+    "ss": 1,
+    "cabin": 4.5,
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@a1>Here are the radios,+1.24",
+       "@end"
+      ],
+      "p": {
+       "xy": [
+        960,
+        640
+       ]
+      },
+      "r": 330,
+      "ry": 430
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Here are the radios, in the middle of the Cessna's panel. Yours may look different, but almost all of them work the same way.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Active and standby",
+   "about": "One radio, drawn large: the active and standby windows, the tuning knob turning, the swap button pressed and the numbers trading places",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       90,
+       220,
+       1740
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "121.70",
+        "sby": ""
+       },
+       "com2": {
+        "act": "",
+        "sby": ""
+       },
+       "mic": 1,
+       "rx": [
+        1
+       ]
+      },
+      "keys": [
+       {
+        "t": "@b1>Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now.+0.04",
+        "set": {
+         "com1": {
+          "act": "121.70"
+         }
+        }
+       },
+       {
+        "t": "@c1>You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three",
+        "set": {
+         "com1": {
+          "sby": "118.30"
+         }
+        },
+        "press": "tune1"
+       },
+       {
+        "t": "@c2>Then press+0.04",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Look at one radio. It shows two numbers.+0.04",
+         "@b1>Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now. This is Ground.+0.04"
+        ],
+        "k": "act1"
+       },
+       {
+        "t": [
+         "@b1>Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now. This is Ground.+0.04",
+         "@c1"
+        ],
+        "k": "sby1"
+       },
+       {
+        "t": [
+         "@c1>You are on Ground, and you want Tower.+0.04",
+         "@c1>You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three.+0.04"
+        ],
+        "k": "tune1"
+       },
+       {
+        "t": [
+         "@c1>You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three.+0.04",
+         "@c2"
+        ],
+        "k": "act1"
+       },
+       {
+        "t": [
+         "@c2>Then press+0.04",
+         "@c2>Then press swap.+0.04"
+        ],
+        "k": "flip1"
+       },
+       {
+        "t": [
+         "@c2>Then press swap. The two numbers trade places.+0.04",
+         "@c2>Then press swap. The two numbers trade places. Now you are on Tower.+0.04"
+        ],
+        "k": "act1"
+       },
+       {
+        "t": [
+         "@c2>Then press swap. The two numbers trade places. Now you are on Tower.+0.04",
+         "@p1"
+        ],
+        "k": "sby1"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look at one radio. It shows two numbers.+0.04",
+       "@b1>Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now. This is Ground.+0.04"
+      ],
+      "text": "Active: in use now",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now. This is Ground.+0.04",
+       "@c1"
+      ],
+      "text": "Standby: waiting",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>You are on Ground, and you want Tower.+0.04",
+       "@c1>You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three.+0.04"
+      ],
+      "text": "Dial it into standby",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three.+0.04",
+       "@c2"
+      ],
+      "text": "Still on Ground",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c2>Then press+0.04",
+       "@c2>Then press swap. The two numbers trade places.+0.04"
+      ],
+      "text": "Swap",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c2>Then press swap. The two numbers trade places.+0.04",
+       "@c2>Then press swap. The two numbers trade places. Now you are on Tower.+0.04"
+      ],
+      "text": "You are on Tower",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c2>Then press swap. The two numbers trade places. Now you are on Tower.+0.04",
+       "@p1"
+      ],
+      "text": "Ground waits",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "color": "green"
+     },
+     {
+      "t": [
+       "@p1",
+       "@end"
+      ],
+      "text": "You hear Tower",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "color": "blue"
+     }
+    ],
+    "talk": [
+     {
+      "id": "p1",
+      "who": "twr",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Skylane Niner Three Kilo Echo, runway one eight, cleared to land."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at one radio. It shows two numbers. The big one is active: that is the frequency you are using now. This is Ground. The other one is standby. It waits, and does nothing yet.",
+     "cite": [
+      "acs-iii-a"
+     ]
+    },
+    {
+     "id": "c1",
+     "text": "You are on Ground, and you want Tower. Turn this knob until standby shows one one eight point three. You are still on Ground.",
+     "cite": [
+      "acs-iii-a"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Then press swap. The two numbers trade places. Now you are on Tower. Ground waits in standby, in case you need it again.",
+     "cite": [
+      "acs-iii-a"
+     ]
+    },
+    {
+     "id": "p1",
+     "text": "Skylane Niner Three Kilo Echo, runway one eight, cleared to land.",
+     "cite": [],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "click",
+     "at": "@c2>Then press+0.04",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two radios",
+   "about": "Both radios and the audio panel under them: the microphone buttons, then the listen buttons, then the mistake, marked in red",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       280,
+       60,
+       1360
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "st": {
+       "com1": {
+        "act": "121.70",
+        "sby": ""
+       },
+       "com2": {
+        "act": "118.30",
+        "sby": ""
+       },
+       "mic": 1,
+       "rx": [
+        1
+       ]
+      },
+      "keys": [
+       {
+        "t": "@d1>Most trainers have two radios. The buttons marked microphone choose which one you talk on. The listen buttons choose which ones you hear.+0.04",
+        "set": {
+         "rx": [
+          1,
+          2
+         ]
+        }
+       }
+      ],
+      "tx": [
+       [
+        "@d2>Here is the classic mistake: Tower is in the second radio, but the microphone is on the first.+0.04",
+        "@end"
+       ]
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>Most trainers have+0.04",
+         "@d1>Most trainers have two radios.+0.04"
+        ],
+        "k": "com1"
+       },
+       {
+        "t": [
+         "@d1>Most trainers have+0.04",
+         "@d1>Most trainers have two radios.+0.04"
+        ],
+        "k": "com2"
+       },
+       {
+        "t": [
+         "@d1>Most trainers have two radios.+0.04",
+         "@d1>Most trainers have two radios. The buttons marked microphone choose which one you talk on.+0.04"
+        ],
+        "k": "mic"
+       },
+       {
+        "t": [
+         "@d1>Most trainers have two radios. The buttons marked microphone choose which one you talk on.+0.04",
+         "@d2"
+        ],
+        "k": "rx"
+       },
+       {
+        "t": [
+         "@d2>Here is the classic mistake:+0.04",
+         "@end"
+        ],
+        "k": "act2"
+       },
+       {
+        "t": [
+         "@d2>Here is the classic mistake: Tower is in the second radio,+0.04",
+         "@end"
+        ],
+        "k": "mic1"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Most trainers have two radios.+0.04",
+       "@d1>Most trainers have two radios. The buttons marked microphone choose which one you talk on.+0.04"
+      ],
+      "text": "MIC: which radio you talk on",
+      "xy": [
+       960,
+       980
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Most trainers have two radios. The buttons marked microphone choose which one you talk on.+0.04",
+       "@d2"
+      ],
+      "text": "LISTEN: which ones you hear",
+      "xy": [
+       960,
+       980
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d2>Here is the classic mistake: Tower is in the second radio, but the microphone is on the first.+0.04",
+       "@end"
+      ],
+      "text": "Wrong radio, wrong people",
+      "xy": [
+       960,
+       980
+      ],
+      "kind": "big",
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Most trainers have two radios. The buttons marked microphone choose which one you talk on. The listen buttons choose which ones you hear. You can hear both at once.",
+     "cite": []
+    },
+    {
+     "id": "d2",
+     "text": "Here is the classic mistake: Tower is in the second radio, but the microphone is on the first. You are talking to the wrong people.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "One radio on the Tower frequency and a ring that runs down while you think; then the answer: standby, swap, and the recording is heard",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       230,
+       150,
+       1460
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "118.30",
+        "sby": ""
+       }
+      },
+      "keys": [
+       {
+        "t": "@e2>Dial it into+0.04",
+        "set": {
+         "com1": {
+          "sby": "125.65"
+         }
+        },
+        "press": "tune1"
+       },
+       {
+        "t": "@e2>Dial it into standby. Then+0.04",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e2",
+         "@e2>Dial it into standby.+0.04"
+        ],
+        "k": "tune1"
+       },
+       {
+        "t": [
+         "@e2>Dial it into standby. Then+0.04",
+         "@r1"
+        ],
+        "k": "flip1"
+       },
+       {
+        "t": [
+         "@r1",
+         "@end"
+        ],
+        "k": "act1"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       480,
+       640,
+       960
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2",
+      "text": "What do you do?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r1",
+       "@end"
+      ],
+      "text": "The weather recording",
+      "xy": [
+       960,
+       760
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "r1",
+      "who": "atis",
+      "t0": "@r1+0.08",
+      "t1": "@r1$-0.15",
+      "env": "@env:r1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Field information Kilo. One six five three Zulu."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You are on Tower. You want the airport's weather recording, on one two five point six five. What do you do?",
+     "cite": [],
+     "wait": 4.2
+    },
+    {
+     "id": "e2",
+     "text": "Dial it into standby. Then swap.",
+     "cite": [
+      "acs-iii-a"
+     ]
+    },
+    {
+     "id": "r1",
+     "text": "Aviationary Field information Kilo. One six five three Zulu.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.92,
+     "radio": "rec",
+     "who": "ATIS"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "click",
+     "at": "@e2>Dial it into standby. Then+0.04",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Volume, and the short version",
+   "about": "One radio, drawn large: the volume knob turns up; then active, standby and swap light up one more time",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       90,
+       220,
+       1740
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "118.30",
+        "sby": "121.70"
+       },
+       "vol1": 0.25
+      },
+      "keys": [
+       {
+        "t": "@f1>Last, the volume.+0.04",
+        "set": {
+         "vol1": 0.55
+        }
+       },
+       {
+        "t": "@f1>Last, the volume. Turn it up+0.04",
+        "set": {
+         "vol1": 0.8
+        }
+       },
+       {
+        "t": "@f2>So: active is where you are. Standby is where you go next.+0.54",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f1>Last, the+0.04",
+         "@f2"
+        ],
+        "k": "vol1"
+       },
+       {
+        "t": [
+         "@f2>So:+0.04",
+         "@f2>So: active is where you are.+0.04"
+        ],
+        "k": "act1"
+       },
+       {
+        "t": [
+         "@f2>So: active is where you are.+0.04",
+         "@f2>So: active is where you are. Standby is where you go next.+0.04"
+        ],
+        "k": "sby1"
+       },
+       {
+        "t": [
+         "@f2>So: active is where you are. Standby is where you go next.+0.04",
+         "@end"
+        ],
+        "k": "flip1"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Last, the+0.04",
+       "@f2"
+      ],
+      "text": "Volume up, before you need it",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f2>So:+0.04",
+       "@f2>So: active is where you are.+0.04"
+      ],
+      "text": "Active: where you are",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f2>So: active is where you are.+0.04",
+       "@f2>So: active is where you are. Standby is where you go next.+0.04"
+      ],
+      "text": "Standby: where you go next",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f2>So: active is where you are. Standby is where you go next.+0.04",
+       "@end"
+      ],
+      "text": "Swap: takes you there",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Last, the volume. Turn it up until voices are clear, before you need them.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "So: active is where you are. Standby is where you go next. Swap takes you there.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "click",
+     "at": "@f2>So: active is where you are. Standby is where you go next.+0.54",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -1,0 +1,868 @@
+{
+ "id": "ap-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "How it works",
+ "title": "Frequencies: who hears you",
+ "music": 2,
+ "poster": 33.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The number on the radio",
+   "about": "3D from the seat: the radios in the panel, close up, with their orange numbers; the first radio is circled",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -203,
+      315,
+      0,
+      90
+     ],
+     "yaw": 27,
+     "pitch": -29,
+     "hfov": 30
+    },
+    "planes": {},
+    "radioAt": [
+     {
+      "t": 0,
+      "com1": {
+       "act": "121.70",
+       "sby": ""
+      },
+      "com2": {
+       "act": "",
+       "sby": ""
+      }
+     }
+    ],
+    "cabin": 4.5,
+    "words": [
+     {
+      "t": [
+       "@z1>These are the radios in the Cessna. Each one is set to a number. The number is called a+0.04",
+       "@end"
+      ],
+      "text": "Frequency",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big"
+     }
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@z1>These are the radios in the Cessna. Each one is+0.04",
+       "@end"
+      ],
+      "p": {
+       "xy": [
+        930,
+        600
+       ]
+      },
+      "r": 310,
+      "ry": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "z1",
+     "text": "These are the radios in the Cessna. Each one is set to a number. The number is called a frequency. Think of it as a channel. Change the number, and you change the channel.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Same number, same conversation",
+   "about": "Two bands, one for each frequency, with everyone on them as name tags; a call fills only its own band. You move from the Ground band to the Tower band and hear different people",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "lanes",
+      "box": [
+       80,
+       150,
+       1760
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "w": 1760,
+      "h": 700,
+      "lanes": [
+       {
+        "name": "Ground",
+        "tone": "green",
+        "freq": "121.7",
+        "ft": 99
+       },
+       {
+        "name": "Tower",
+        "tone": "blue",
+        "freq": "118.3",
+        "ft": 99
+       }
+      ],
+      "tok": [
+       {
+        "id": "gnd",
+        "lane": 0,
+        "x": 0.06,
+        "name": "Controller"
+       },
+       {
+        "id": "you",
+        "lane": 0,
+        "x": 0.44
+       },
+       {
+        "id": "oth",
+        "lane": 0,
+        "x": 0.84
+       },
+       {
+        "id": "twr",
+        "lane": 1,
+        "x": 0.06,
+        "name": "Controller"
+       },
+       {
+        "id": "p2",
+        "lane": 1,
+        "x": 0.84,
+        "name": "Skylane 93KE"
+       }
+      ],
+      "lh": 318,
+      "moves": [
+       {
+        "t": "@b1>You heard that. The people on Tower heard nothing. Now,+0.04",
+        "id": "you",
+        "lane": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@o1"
+      ],
+      "text": "Same number: everyone hears everyone",
+      "xy": [
+       960,
+       950
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>You heard that.+0.04",
+       "@b1>You heard that. The people on Tower heard nothing.+0.04"
+      ],
+      "text": "Tower heard nothing",
+      "xy": [
+       960,
+       950
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "New number, new conversation",
+      "xy": [
+       960,
+       950
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "o1",
+      "who": "oth",
+      "t0": "@o1+0.08",
+      "t1": "@o1$-0.15",
+      "env": "@env:o1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island, ready to taxi."
+       }
+      ],
+      "lane": 0,
+      "strip": false
+     },
+     {
+      "id": "p1",
+      "who": "p2",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Skylane Niner Three Kilo Echo, left downwind, runway one eight."
+       }
+      ],
+      "name": "Skylane 93KE",
+      "lane": 1,
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Everyone on the same number hears everyone else. Here are two: one for Ground, and one for Tower. You are on Ground right now. So is this pilot.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "o1",
+     "text": "Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island, ready to taxi.",
+     "cite": [],
+     "voice": "am_puck",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Cessna 127AV"
+    },
+    {
+     "id": "b1",
+     "text": "You heard that. The people on Tower heard nothing. Now, change your number to Tower.",
+     "cite": []
+    },
+    {
+     "id": "p1",
+     "text": "Aviationary Tower, Skylane Niner Three Kilo Echo, left downwind, runway one eight.",
+     "cite": [],
+     "voice": "am_eric",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Skylane 93KE"
+    },
+    {
+     "id": "b2",
+     "text": "New number, new conversation. And you no longer hear Ground, even though they are still talking.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why there are two",
+   "about": "3D: the airport from above; the ramp and taxiways light up green for Ground, then the runways and the air around light up blue for Tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -800,
+      -330,
+      430
+     ],
+     "t": [
+      -60,
+      640,
+      0
+     ],
+     "hfov": 54
+    },
+    "planes": {
+     "you": {
+      "k": 5.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         330,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 18,
+        "p": [
+         -120,
+         560,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "p2": {
+      "k": 5.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         330,
+         120,
+         150
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 18,
+        "p": [
+         330,
+         900,
+         150
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -150,
+        380,
+        0
+       ],
+       [
+        -120,
+        380,
+        0
+       ],
+       [
+        -120,
+        1540,
+        0
+       ]
+      ],
+      "straight": true,
+      "color": "green",
+      "w": 14,
+      "dur": 1.2
+     },
+     {
+      "type": "path",
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -120,
+        380,
+        0
+       ],
+       [
+        -120,
+        0,
+        0
+       ]
+      ],
+      "straight": true,
+      "color": "green",
+      "w": 14,
+      "dur": 0.8
+     },
+     {
+      "type": "path",
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So Ground takes the airplanes that are taxiing.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1524,
+        0
+       ]
+      ],
+      "straight": true,
+      "color": "blue",
+      "w": 20,
+      "dur": 0.8
+     },
+     {
+      "type": "path",
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So Ground takes the airplanes that are taxiing.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -560,
+        1000,
+        0
+       ],
+       [
+        400,
+        1000,
+        0
+       ]
+      ],
+      "straight": true,
+      "color": "blue",
+      "w": 18,
+      "dur": 0.8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So+0.04",
+       "@end"
+      ],
+      "text": "Ground",
+      "p": [
+       -250,
+       300,
+       0
+      ],
+      "dy": -130,
+      "color": "green",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Why split them up? Because only one person can talk at a time. So Ground takes the airplanes that are taxiing.+0.04",
+       "@end"
+      ],
+      "text": "Tower",
+      "p": "p2",
+      "dy": -110,
+      "color": "blue",
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Why split them up? Because only one person can talk at a time. So Ground takes the airplanes that are taxiing. Tower takes the runways, and the airplanes flying nearby.",
+     "cite": [
+      "aim-4-3-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How to say the number",
+   "about": "The Ground and Tower frequencies in big digits, each one lighting up as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "words": [
+     {
+      "t": [
+       "@d1>You say a frequency+0.04",
+       "@end"
+      ],
+      "text": "One digit at a time",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       100,
+       330,
+       1720
+      ],
+      "t": 0.2,
+      "fs": 140,
+      "sets": [
+       {
+        "t": "@d1>You say a frequency one digit at a time, with the word point.+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "One",
+          "t": "@d2"
+         },
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@d2>One"
+         },
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@d2>One two"
+         },
+         {
+          "d": ".",
+          "w": "point",
+          "t": "@d2>One two one",
+          "sep": true
+         },
+         {
+          "d": "7",
+          "w": "seven",
+          "t": "@d2>One two one point"
+         }
+        ],
+        "label": "Ground"
+       },
+       {
+        "t": "@d3",
+        "items": [
+         {
+          "d": "1",
+          "w": "One",
+          "t": "@d4"
+         },
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@d4>One"
+         },
+         {
+          "d": "8",
+          "w": "eight",
+          "t": "@d4>One one"
+         },
+         {
+          "d": ".",
+          "w": "point",
+          "t": "@d4>One one eight",
+          "sep": true
+         },
+         {
+          "d": "3",
+          "w": "three",
+          "t": "@d4>One one eight point"
+         }
+        ],
+        "label": "Tower"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "d2",
+      "who": "gnd",
+      "t0": "@d2+0.08",
+      "t1": "@d2$-0.15",
+      "env": "@env:d2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "One two one point seven."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "d4",
+      "who": "twr",
+      "t0": "@d4+0.08",
+      "t1": "@d4$-0.15",
+      "env": "@env:d4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "One one eight point three."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You say a frequency one digit at a time, with the word point. This is Ground.",
+     "cite": [
+      "aim-4-2-8"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "d2",
+     "text": "One two one point seven.",
+     "cite": [
+      "aim-4-2-8"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "d3",
+     "text": "And this is Tower.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "d4",
+     "text": "One one eight point three.",
+     "cite": [
+      "aim-4-2-8"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A straight line",
+   "about": "A drawing from the side: the tower's antenna, a hill, and your airplane behind it. Down low the radio line hits the hill; as you climb, it clears",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sight",
+      "t": -1,
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "fs": 40,
+      "h": 990,
+      "full": true,
+      "still": true,
+      "lift": 150,
+      "alt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@e2",
+        1,
+        2.4
+       ]
+      ],
+      "on": [
+       "@e1>These radio waves+0.04",
+       "@end"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>These radio waves travel in a straight line.+0.04",
+       "@e2"
+      ],
+      "text": "Blocked",
+      "xy": [
+       700,
+       140
+      ],
+      "kind": "big",
+      "color": "no"
+     },
+     {
+      "t": [
+       "@e2>Climb, and the line is clear.+0.04",
+       "@end"
+      ],
+      "text": "Higher reaches farther",
+      "xy": [
+       700,
+       140
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "These radio waves travel in a straight line. A hill can block them. So can the curve of the earth. Down low and far away, you may hear nobody.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Climb, and the line is clear. The higher you are, the farther away you can talk and hear.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You hear nobody?",
+   "about": "3D: your Cessna on the ramp; three checks appear beside it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       980,
+       330,
+       840
+      ],
+      "t": "@f1>So if you call and hear nobody, ask:+0.04",
+      "fs": 56,
+      "items": [
+       {
+        "t": "@f1>So if you call and hear nobody, ask:+0.04",
+        "head": "Right number?"
+       },
+       {
+        "t": "@f1>So if you call and hear nobody, ask: is the number right?+0.04",
+        "head": "Volume up?"
+       },
+       {
+        "t": "@f1>So if you call and hear nobody, ask: is the number right? Is the volume up?+0.04",
+        "head": "Too low, too far?"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "q",
+      "who": "you",
+      "t0": "@f1>So+0.04",
+      "t1": "@f1>So if you call and hear nobody,+0.04",
+      "parts": [],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So if you call and hear nobody, ask: is the number right? Is the volume up? Am I too low, or too far away?",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

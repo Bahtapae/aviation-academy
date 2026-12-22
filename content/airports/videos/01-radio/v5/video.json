@@ -1,0 +1,730 @@
+{
+ "id": "ap-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Habits and mistakes",
+ "title": "How to sound clear",
+ "music": 4,
+ "poster": 105.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "\"Loud and clear\" is common wording. It is not in the FAA Pilot/Controller Glossary, which has the question \"How do you hear me?\"."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Listen, then think",
+   "about": "3D from the seat on the ramp; a kneeboard note with the call written on it appears before you talk",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -203,
+      315,
+      0,
+      90
+     ],
+     "yaw": 0,
+     "pitch": -5,
+     "hfov": 74
+    },
+    "planes": {
+     "oth": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -150,
+         420,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 22,
+        "p": [
+         -150,
+         260,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>One:+0.04",
+       "@b2"
+      ],
+      "text": "1  Listen first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b2>Two:+0.04",
+       "@end"
+      ],
+      "text": "2  Think first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "sheet",
+      "box": [
+       430,
+       260,
+       1060
+      ],
+      "t": "@b2>Two: think before you press.+0.04",
+      "fs": 56,
+      "title": "Written down",
+      "rows": [
+       {
+        "s": "Aviationary Ground"
+       },
+       {
+        "s": "Cessna 172AV"
+       },
+       {
+        "s": "main ramp"
+       },
+       {
+        "s": "ready to taxi"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You know how the radio works. Now, five habits from the FAA's manual that make you easy to understand.",
+     "cite": []
+    },
+    {
+     "id": "b1",
+     "text": "One: listen first. Someone else may be talking, or may be about to answer.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Two: think before you press. Know the whole sentence. If it is long, write it down first, and read it out.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The microphone",
+   "about": "The same call twice, with its sound drawn as bars: small and lost in noise with the microphone too far away, tall and clean with it close",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "turns",
+      "box": [
+       110,
+       270,
+       1700
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "w": 1700,
+      "lh": 280,
+      "l0": 340,
+      "rows": [
+       {
+        "who": "you",
+        "name": "Too far",
+        "ids": [
+         "y1"
+        ]
+       },
+       {
+        "who": "you",
+        "name": "Close",
+        "ids": [
+         "y2"
+        ]
+       }
+      ],
+      "from": "@y1-1.0",
+      "to": "@y2$+0.6"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "3  Microphone close to your lips",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Three: keep the microphone very close to your lips. Too far away sounds like this.",
+     "cite": [
+      "aim-4-2-2"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor.",
+     "cite": [],
+     "gap": 0.4,
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "far",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "Close to your lips sounds like this.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A normal voice",
+   "about": "3D: your Cessna on the ramp calls twice, first much too fast, then at a normal speed; the tower hears the second one",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      291,
+      5.6
+     ],
+     "t": [
+      -236,
+      352,
+      6.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -176,
+         420,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 24,
+        "p": [
+         -176,
+         352,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1",
+       "@y3"
+      ],
+      "text": "4  A normal voice",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y3",
+       "@d2"
+      ],
+      "text": "Too fast",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "color": "no"
+     },
+     {
+      "t": [
+       "@y4",
+       "@end"
+      ],
+      "text": "Normal",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi."
+       }
+      ]
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi."
+       }
+      ],
+      "hear": [
+       "twr"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Four: use a normal voice, the way you talk to a friend. New pilots often rush, like this.",
+     "cite": [
+      "aim-4-2-2"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y3",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi.",
+     "cite": [],
+     "gap": 0.5,
+     "voice": "af_bella",
+     "speed": 1.55,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Nobody can write that down. Now, the same words at a normal speed.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.88,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Then wait",
+   "about": "3D: inside the controller's view from the tower; the controller is busy with another airplane, then turns to you",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -338,
+      452,
+      30
+     ],
+     "t": [
+      -190,
+      300,
+      1
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -172,
+         205,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 15,
+        "p": [
+         -172,
+         290,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Five: after you call,+0.04",
+       "@end"
+      ],
+      "text": "5  Wait a few seconds",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>Five: after you call, wait a few seconds.+0.04",
+       "@end"
+      ],
+      "text": "The controller may be busy",
+      "p": "oth",
+      "dy": -110
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Five: after you call, wait a few seconds. The controller may be writing, or talking on another frequency. Calling again right away only blocks the answer. So give them time, and listen.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Asking if it works",
+   "about": "3D: your Cessna on the ramp with the conversation as bubbles beside it: you ask how they hear you, and Ground answers",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       840,
+       150,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 50,
+      "h": 740
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@y5"
+      ],
+      "text": "Is my radio working?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, how do you hear me?"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, loud and clear."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Not sure that your radio works? Then ask the controller how well they hear you.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y5",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, how do you hear me?",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, loud and clear.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Five habits",
+   "about": "A board of the five habits",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Five habits",
+    "items": [
+     {
+      "t": "@h1",
+      "head": "Listen",
+      "big": "1"
+     },
+     {
+      "t": "@h1>Listen.+0.04",
+      "head": "Think",
+      "big": "2"
+     },
+     {
+      "t": "@h1>Listen. Think.+0.04",
+      "head": "Microphone close",
+      "big": "3"
+     },
+     {
+      "t": "@h1>Listen. Think. Microphone close.+0.04",
+      "head": "Normal voice",
+      "big": "4"
+     },
+     {
+      "t": "@h1>Listen. Think. Microphone close. Normal voice.+0.04",
+      "head": "Wait",
+      "big": "5"
+     }
+    ],
+    "cols": 3,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Listen. Think. Microphone close. Normal voice. Then wait. Next: the language pilots speak, starting with the alphabet.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

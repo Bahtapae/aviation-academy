@@ -1,0 +1,786 @@
+{
+ "id": "ap-1-v1",
+ "module": 1,
+ "n": 1,
+ "type": "Start here",
+ "title": "What the radio is for",
+ "music": 0,
+ "poster": 21.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Your first call",
+   "about": "3D: your Cessna on the ramp with its engine running, another airplane behind it, the tower in the distance. You call; rings go out from the airplane and reach the tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      291,
+      5.6
+     ],
+     "t": [
+      -236,
+      352,
+      6.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -146,
+         366,
+         0
+        ],
+        "hdg": 262
+       },
+       {
+        "t": 15,
+        "p": [
+         -262,
+         350,
+         0
+        ],
+        "hdg": 262
+       }
+      ]
+     },
+     "p2": {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         640,
+         74
+        ],
+        "hdg": 262
+       },
+       {
+        "t": 30,
+        "p": [
+         -900,
+         540,
+         82
+        ],
+        "hdg": 262
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>You are in a Cessna.+0.04",
+       "@a1>You are in a Cessna. The engine is running, and you want to go to the runway.+0.04"
+      ],
+      "text": "You",
+      "p": "you",
+      "dy": -150,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>You are in a Cessna. The engine is running, and you want to go to the runway.+0.04",
+       "@y1"
+      ],
+      "text": "Where is this one going?",
+      "p": "oth",
+      "dy": -120,
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Aviationary Ground,"
+       },
+       {
+        "k": "pos",
+        "s": "at the main ramp,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "ready to taxi.",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp,"
+       }
+      ],
+      "hear": [
+       "twr"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are in a Cessna. The engine is running, and you want to go to the runway. But other airplanes are moving here too, and nobody knows what you are about to do. So you press a button, and you talk.",
+     "cite": []
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "That is a radio call. It sounds like a code. Soon, you will know every word of it.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The person on the other end",
+   "about": "3D: from the controller's windows, looking down at the ramp; the controller answers and the words light up",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -338,
+      452,
+      30
+     ],
+     "t": [
+      -190,
+      300,
+      1
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         255,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Who is listening? Here,+0.04",
+       "@g1"
+      ],
+      "text": "You",
+      "p": "you",
+      "dy": -120
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "cs",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "fr",
+        "s": "Aviationary Ground,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "rwy",
+        "s": "runway one eight,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "via",
+        "s": "taxi via Alpha,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight,"
+       },
+       {
+        "k": "hold",
+        "s": "hold short of runway two seven.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hear": [
+       "you"
+      ],
+      "reach": 1500,
+      "hl": [
+       "cs:hl",
+       "rwy:hb",
+       "via:hb",
+       "hold:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Who is listening? Here, it is a controller, up in the tower. Their job is to keep the airplanes moving safely, and in order.",
+     "cite": [
+      "aim-4-1-2"
+     ]
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "b2",
+     "text": "The controller says your airplane's name, where to go, and where to stop.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You hear everyone",
+   "about": "3D: the ramp from above; another airplane at the fuel pumps calls, and both you and the tower hear it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -70,
+      205,
+      62
+     ],
+     "t": [
+      -232,
+      420,
+      0
+     ],
+     "hfov": 55
+    },
+    "planes": {
+     "you": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -172,
+         500,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@o1"
+      ],
+      "text": "You",
+      "p": "you",
+      "dy": -120
+     },
+     {
+      "t": [
+       "@c2",
+       "@end"
+      ],
+      "text": "You heard it",
+      "p": "oth",
+      "dy": -130,
+      "kind": "big"
+     }
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@c2>You did not see that airplane.+0.04",
+       "@end"
+      ],
+      "p": "oth",
+      "r": 88
+     }
+    ],
+    "talk": [
+     {
+      "id": "o1",
+      "who": "oth",
+      "t0": "@o1+0.08",
+      "t1": "@o1$-0.15",
+      "env": "@env:o1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Two Seven Alpha Victor,",
+        "t": "@o1>Aviationary Ground,"
+       },
+       {
+        "k": "pos",
+        "s": "at the fuel island,",
+        "t": "@o1>Aviationary Ground, Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "ready to taxi.",
+        "t": "@o1>Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island,"
+       }
+      ],
+      "hear": [
+       "you",
+       "twr"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The other pilots hear you too. And you hear them.",
+     "cite": []
+    },
+    {
+     "id": "o1",
+     "text": "Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island, ready to taxi.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "am_puck",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Cessna 127AV"
+    },
+    {
+     "id": "c2",
+     "text": "You did not see that airplane. You heard it. Listen for a minute, and you know where everyone is.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No tower? Pilots tell each other",
+   "about": "3D: Cedar Flats, a small airport with no tower; a pilot flying beside the runway says where they are, and you hear it on the ramp",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -420,
+      -560,
+      210
+     ],
+     "t": [
+      120,
+      80,
+      70
+     ],
+     "hfov": 54
+    },
+    "planes": {
+     "you": {
+      "k": 4.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         -78,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     },
+     "p2": {
+      "k": 7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         470,
+         60,
+         215
+        ],
+        "hdg": 330
+       },
+       {
+        "t": 16,
+        "p": [
+         270,
+         407,
+         215
+        ],
+        "hdg": 330
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "talk": [
+     {
+      "id": "p1",
+      "who": "p2",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Cedar Flats traffic,"
+       },
+       {
+        "k": "you",
+        "s": "Skylane Niner Three Kilo Echo,",
+        "t": "@p1>Cedar Flats traffic,"
+       },
+       {
+        "k": "pos",
+        "s": "left downwind, runway one five,",
+        "t": "@p1>Cedar Flats traffic, Skylane Niner Three Kilo Echo,"
+       },
+       {
+        "k": "n",
+        "s": "Cedar Flats.",
+        "t": "@p1>Cedar Flats traffic, Skylane Niner Three Kilo Echo, left downwind, runway one five,"
+       }
+      ],
+      "name": "Skylane 93KE",
+      "hear": [
+       "you"
+      ],
+      "at": "p2"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Many airports have no tower. There, pilots just tell each other where they are.",
+     "cite": [
+      "aim-4-1-9"
+     ]
+    },
+    {
+     "id": "p1",
+     "text": "Cedar Flats traffic, Skylane Niner Three Kilo Echo, left downwind, runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "am_eric",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Skylane 93KE"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What matters most",
+   "about": "3D: your Cessna in flight over farmland; two cards: understanding comes first on the radio, and flying comes before talking",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       150,
+       90,
+       1620
+      ],
+      "t": "@e1>The FAA says the most important thing on the radio is+0.04",
+      "fs": 50,
+      "items": [
+       {
+        "t": "@e1>The FAA says the most important thing on the radio is+0.04",
+        "head": "Understand each other",
+        "body": "You know what they want. They know what you want.",
+        "num": "",
+        "bt": "@e1>The FAA says the most important thing on the radio is understanding.+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And always,+0.04",
+       "@end"
+      ],
+      "text": "1  Fly",
+      "xy": [
+       430,
+       940
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@f1>And always, fly the airplane first.+0.04",
+       "@end"
+      ],
+      "text": "2  Know where you are",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f1>And always, fly the airplane first. Then know where you are.+0.04",
+       "@end"
+      ],
+      "text": "3  Talk",
+      "xy": [
+       1490,
+       940
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The FAA says the most important thing on the radio is understanding. You know what they want. They know what you want. If plain words work better, use plain words.",
+     "cite": [
+      "aim-4-2-1"
+     ]
+    },
+    {
+     "id": "f1",
+     "text": "And always, fly the airplane first. Then know where you are. Then talk.",
+     "cite": [
+      "fly-first"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What is coming",
+   "about": "A board of what the next videos teach, in order",
+   "demo": "wboard",
+   "cfg": {
+    "title": "In this section",
+    "items": [
+     {
+      "t": "@g>We will go in order:+0.04",
+      "head": "The radio",
+      "big": "1"
+     },
+     {
+      "t": "@g>We will go in order: the radio,+0.04",
+      "head": "The language",
+      "big": "2"
+     },
+     {
+      "t": "@g>We will go in order: the radio, the language,+0.04",
+      "head": "Building a call",
+      "big": "3"
+     },
+     {
+      "t": "@g>We will go in order: the radio, the language, building a call, and+0.04",
+      "head": "Who you talk to",
+      "big": "4"
+     },
+     {
+      "t": "@g>We will go in order: the radio, the language, building a call, and who you talk to. Then+0.04",
+      "head": "Taxi and fly",
+      "big": "5"
+     },
+     {
+      "t": "@g>We will go in order: the radio, the language, building a call, and who you talk to. Then taxiing, flying, and what to do+0.04",
+      "head": "When something goes wrong",
+      "big": "6"
+     }
+    ],
+    "cols": 3,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "g",
+     "text": "We will go in order: the radio, the language, building a call, and who you talk to. Then taxiing, flying, and what to do when something goes wrong.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -186,7 +186,57 @@
    "about": "A field on a hillside to scale: its elevation, then the pressure altitude, then the density altitude with a second airplane up there; the terms beside it",
    "demo": "wbf",
    "cfg": {
-    "flat": "white",
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
     "cards": [
      {
       "type": "terms",
@@ -286,7 +336,57 @@
    "about": "Two boxes of air particles: thin and thick",
    "demo": "wbf",
    "cfg": {
-    "flat": "white",
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
     "cards": [
      {
       "type": "air",

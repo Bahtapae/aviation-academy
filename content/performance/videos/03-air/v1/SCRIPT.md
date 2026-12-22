@@ -56,7 +56,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 2: TEACH, demo `wbf`
 
 ```json
-{"flat": "white", "cards": [{"type": "air", "box": [300, 190, 1320], "t": 0.2, "fs": 48, "bw": 620, "bh": 520, "gap": 60, "boxes": [{"label": "Cool morning", "n": 64, "hot": 0}, {"label": "Hot afternoon", "n": 42, "hot": 1, "t": 8.82}]}], "duration": 16.35}
+{"scene": {"load": {"seats": {"pilot": 1, "front": 0, "rearL": 1, "rearR": 1}, "bags": [{"id": "duffel", "at": "b1"}, {"id": "backpack", "at": "b1"}], "fuelGal": 24}, "world": true, "place": {"x": 9000, "z": 9000, "h": 300, "hdg": 0.0}, "scale": 1, "cam": [{"t": 0, "pos": [900, 260, 1400], "at": [0, 500.0, 400], "fov": 52}]}, "push": {"from": 1, "to": 1.05, "x": 50, "y": 80}, "cards": [{"type": "air", "box": [300, 190, 1320], "t": 0.2, "fs": 48, "bw": 620, "bh": 520, "gap": 60, "boxes": [{"label": "Cool morning", "n": 64, "hot": 0}, {"label": "Hot afternoon", "n": 42, "hot": 1, "t": 8.82}]}], "duration": 16.35}
 ```
 
 ### Shot 3: TEACH, demo `wbf`

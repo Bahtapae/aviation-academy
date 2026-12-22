@@ -26,7 +26,7 @@ def v1():
 
     b1 = v.line('b1', 'You cannot see the difference. The runway did not get shorter, and the airport did not get higher. The air got thinner. Warm air spreads out, so there is less of it for the airplane to work with.', 'phak-11-5', 'phak-11-4')
     v.shot('TEACH', 'Same box, less air', 'Two boxes of air particles: the cool one crowded, the hot one with fewer',
-           'wbf', wb(flat='white', cards=[card('air', [300, 190, 1320], 0.2, fs=48, bw=620, bh=520, gap=60, boxes=[{'label': 'Cool morning', 'n': 64, 'hot': 0}, {'label': 'Hot afternoon', 'n': 42, 'hot': 1, 't': c('b1', 'The air got', -0.1)}])]),
+           'wbf', wb(**open_sky(), cards=[card('air', [300, 190, 1320], 0.2, fs=48, bw=620, bh=520, gap=60, boxes=[{'label': 'Cool morning', 'n': 64, 'hot': 0}, {'label': 'Hot afternoon', 'n': 42, 'hot': 1, 't': c('b1', 'The air got', -0.1)}])]),
            [b1])
 
     b2 = v.line('b2', 'Thin air costs you three times. The engine takes in less air, so it makes less power. The propeller makes less thrust. And the wings make less lift. All three happen at once.', 'phak-11-2')
@@ -65,14 +65,14 @@ def v2():
     c2 = v.line('c2', 'Pressure altitude is your height on the standard scale. Set 29.92 in the altimeter, and it reads the pressure altitude.', 'phak-11-3')
     d1 = v.line('d1', 'Density altitude is pressure altitude, corrected for temperature. It tells you how high the airplane feels. Wherever it is parked, it performs as if it were at that altitude. On a hot day, that can be thousands of feet higher.', 'phak-11-4')
     v.shot('TEACH', 'Two altitudes', 'A field on a hillside to scale: its elevation, then the pressure altitude, then the density altitude with a second airplane up there; the terms beside it',
-           'wbf', wb(flat='white',
+           'wbf', wb(**open_sky(),
                      cards=[card('terms', [90, 170, 740], 0.3, fs=42, solo=True, items=[item(c('c1', 'The altimeter', -0.1), 'Altimeter setting', 'Today\'s pressure, from the weather report'), item(c('c2', 'Pressure altitude', -0.1), 'Pressure altitude', 'Your height on the standard scale. Set this in the altimeter and read it:', num='29.92', tn=c('c2', '29.92', -1.3)), item(c('d1', 'Density altitude', -0.1), 'Density altitude', 'Pressure altitude corrected for temperature: how high the airplane feels')]),
                             card('alt', [880, 110, 960], 0.3, fs=30, field=3200, max=9000, h=900, marks=[{'t': c('c1', 'The altimeter', 0), 'ft': 3200, 'name': 'Field elevation', 'dy': 40, 'tone': 'ink'}, {'t': c('c2', 'Pressure altitude', 0), 'ft': 3900, 'name': 'Pressure altitude', 'dy': -24, 'tone': 'blue'}, {'t': c('d1', 'how high the airplane', -0.4), 'ft': 6900, 'name': 'Density altitude', 'tone': 'hot', 'ghost': True}])]),
            [c1, c2, d1])
 
     d2 = v.line('d2', 'High density altitude means thin air, and less performance. Low density altitude means thick air, and more performance.', 'phak-11-4')
     v.shot('TEACH', 'High is bad', 'Two boxes of air particles: thin and thick',
-           'wbf', wb(flat='white', cards=[card('air', [300, 190, 1320], 0.2, fs=48, bw=620, bh=520, gap=60, boxes=[{'label': 'High density altitude: less performance', 'n': 34, 'hot': 1}, {'label': 'Low density altitude: more performance', 'n': 70, 'hot': 0, 't': c('d2', 'Low density', -0.1)}])]),
+           'wbf', wb(**open_sky(), cards=[card('air', [300, 190, 1320], 0.2, fs=48, bw=620, bh=520, gap=60, boxes=[{'label': 'High density altitude: less performance', 'n': 34, 'hot': 1}, {'label': 'Low density altitude: more performance', 'n': 70, 'hot': 0, 't': c('d2', 'Low density', -0.1)}])]),
            [d2])
 
     e1 = v.line('e1', 'Outside air temperature is the temperature the tables use, in degrees Celsius. And humidity is the water vapor in the air. It also makes the air thinner, but no chart includes it.', 'phak-11-5', 'phak-11-16')
@@ -86,14 +86,14 @@ def v2():
 
 # ---------------------------------------------------------------- v3 How it works
 def v3():
-    v = WBVideo(F + '/v3', 'wb-3-v3', 3, 3, 'How it works', 'What thins the air, and how to measure it', music=0, poster=6.0)
+    v = WBVideo(F + '/v3', 'wb-3-v3', 3, 3, 'How it works', 'What thins the air, and how to measure it', music=0, poster=36.0)
     c = v.cue
     a1 = v.line('a1', 'Take one box of air. Three things can leave less air inside it.', 'phak-11-4')
     a2 = v.line('a2', 'One: lower pressure. With less pressure on it, the air spreads out. That happens when you go up, and also when the weather brings low pressure.', 'phak-11-4', 'phak-11-5')
     a3 = v.line('a3', 'Two: heat. Warm air expands, so on a hot afternoon the same box holds less.', 'phak-11-5')
     a4 = v.line('a4', 'Three: moisture. Water vapor is lighter than air, so humid air is less dense than dry air. And warm air can hold more water, so hot and humid is the worst mix.', 'phak-11-5')
     v.shot('TEACH', 'Three ways to thin the air', 'One box of air particles: they thin out for lower pressure, then heat, then moisture',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('air', [110, 170, 800], 0.2, fs=44, bw=800, bh=640, boxes=[{'label': '', 'n': 80, 'hot': 0, 'to': [{'t': [c('a2', 'the air spreads out.', -0.6), c('a2', 'the air spreads out.', 1.2)], 'n': 56, 'hot': 0}, {'t': [c('a3', 'Two: heat.', 0.1), c('a3', '$', 0.6)], 'n': 40, 'hot': 1}, {'t': [c('a4', 'Water vapor', -0.1), c('a4', '$', 0)], 'n': 34, 'hot': 1}]}]),
                card('terms', [1010, 210, 800], c('a2', 'One: lower', -0.2), fs=48, items=[item(c('a2', 'One: lower', -0.1), 'Lower pressure', 'Higher up, or low-pressure weather'), item(c('a3', 'Two: heat.', -0.1), 'Heat', 'Warm air expands'), item(c('a4', 'Three: moisture.', -0.1), 'Moisture', 'Water vapor is lighter than air')])]),
            [a1, a2, a3, a4])
@@ -101,7 +101,7 @@ def v3():
     b1 = v.line('b1', 'You measure it in two steps. Step one is pressure altitude. Take 29.92, subtract today\'s altimeter setting, and multiply by 1,000. Then add the field elevation. It works because 1 inch of pressure is worth about 1,000 feet.', 'phak-11-3', 'phak-11-2')
     b2 = v.line('b2', 'If today\'s pressure is low, the pressure altitude is higher than the field. If it is high, the pressure altitude is lower.', 'phak-11-3')
     v.shot('TEACH', 'Step one: pressure', 'The field to scale: the pressure altitude line moves above it, then below it; the rule is written out',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('calc', [80, 150, 800], c('b1', 'Step one', -0.1), fs=46, title='Pressure altitude', lines=[[[c('b1', 'Take 29.92,', -0.9), '(29.92', 'hot'], [c('b1', "subtract today's", -0.2), '− setting)', 'hot']], [[c('b1', 'and multiply', -0.2), '× 1,000', 'hot']], [[c('b1', 'Then add', -0.1), '+ field elevation', 'hot']]]),
                card('checks', [80, 600, 800], c('b2', "If today's", -0.2), fs=40, items=[{'t': c('b2', "If today's", -0.1), 'name': 'Low pressure: higher than the field', 'vt': c('b2', 'higher than', -0.2), 'ok': True}, {'t': c('b2', 'If it is high,', -0.1), 'name': 'High pressure: lower than the field', 'vt': c('b2', 'is lower.', -0.3), 'ok': True}]),
                card('alt', [940, 110, 900], 0.3, fs=30, field=4000, max=9000, h=900, marks=[{'t': 0.4, 'ft': 4000, 'name': 'Field elevation', 'dy': 46, 'tone': 'ink'}, {'t': c('b1', 'Then add', 0), 'ft': 4000, 'name': 'Pressure altitude', 'dy': -40, 'tone': 'blue', 'to': [{'t': [c('b2', 'the pressure altitude', -0.2), c('b2', 'the pressure altitude', 1.0)], 'ft': 5000}, {'t': [c('b2', 'If it is high,', 0), c('b2', 'is lower.', 0)], 'ft': 3000, 'dy': 34}]}])]),
@@ -110,7 +110,7 @@ def v3():
     c1 = v.line('c1', 'Step two is temperature. First find the standard temperature at that altitude: 15 degrees, minus 2 for every 1,000 feet. If today is warmer than that, the density altitude is higher than the pressure altitude. If it is colder, it is lower.', 'phak-11-2', 'phak-11-4')
     c2 = v.line('c2', 'The density altitude chart does the work. Start at today\'s temperature, go up to the line for your pressure altitude, then go straight across and read it. Take your time. A small error at the start can be a large one at the end.', 'phak-11-20', 'phak-11-4', 'phak-11-19')
     v.shot('TEACH', 'Step two: temperature', 'Study\'s density altitude chart: up from the temperature to the pressure altitude line, then across',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('fig', [900, 90, 940], 0.3, fs=30, states=[{'t': -1, 'name': 'da', 'args': {}}, {'t': c('c2', 'go up to', -0.1), 'name': 'da', 'args': {'trace': {'pa': 4800, 'oat': 30}, 'hideRead': True}}, {'t': c('c2', 'then go straight', -0.1), 'name': 'da', 'args': {'trace': {'pa': 4800, 'oat': 30}}}], show=[]),
                card('calc', [80, 150, 760], c('c1', 'First find', -0.2), fs=46, title='Standard temperature', lines=[[[c('c1', '15 degrees,', -0.8), '15 °C', 'hot']], [[c('c1', 'minus 2', -0.3), '− 2 °C', 'hot'], [c('c1', 'every 1,000', -0.2), 'each 1,000 ft', 'mut']]]),
                card('terms', [80, 520, 760], c('c1', 'If today is', -0.2), fs=40, solo=True, items=[item(c('c1', 'If today is', -0.1), 'Warmer than standard', 'Density altitude is higher than pressure altitude'), item(c('c2', "Start at today's", -0.1), 'Reading the chart', 'Up from the temperature, to your pressure altitude line, then across')])]),
@@ -138,7 +138,7 @@ def v4():
     b2 = v.line('b2', 'Does that make sense? The setting is above 29.92, so the pressure is high, and the pressure altitude is a little lower than the field. Yes.', 'phak-11-3')
     c1 = v.line('c1', 'Next, the standard temperature up here. 15, minus 2 times 4.8, is 5.4 degrees. It is 30 today. That is 24.6 degrees warmer than standard.', 'phak-11-2')
     v.shot('TEACH', 'Pressure, then temperature', 'The arithmetic written out line by line beside the field drawn to scale',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('calc', [80, 110, 880], 0.3, fs=50, title='Pressure altitude', lines=[
                    [[c('b1', '29.92', -1.1), '29.92'], [c('b1', 'minus 30.12', -0.9), '− 30.12'], [c('b1', 'minus 0.20.', -1.1), '='], [c('b1', 'minus 0.20.', -1.0), '−0.20', 'hot']], [[c('b1', 'Times 1,000,', -0.6), '× 1,000'], [c('b1', 'minus 200 feet.', -0.9), '='], [c('b1', 'minus 200 feet.', -0.8), '−200 ft', 'hot']],
                    [[c('b1', 'So 5,000', -0.5), '5,000'], [c('b1', 'minus 200 is', -0.7), '− 200'], [c('b1', '4,800 feet.', -1.2), '='], [c('b1', '4,800 feet.', -1.1), '4,800 ft', 'res']]]),
@@ -150,7 +150,7 @@ def v4():
     d1 = v.line('d1', 'Now the chart. Start at 30 degrees. Go up to 4,800 feet. Go across. The density altitude is about 7,560 feet. The airplane is parked at 5,000 feet, and it will perform as if it were up there.', 'phak-11-20', 'phak-11-4')
     d2 = v.line('d2', 'Here is a quick check. Add 120 feet for each degree above standard. That gives about 7,750. It is close, so the chart was read correctly.')
     v.shot('TEACH', 'The chart', 'Study\'s density altitude chart traced, and the second airplane rising to the density altitude',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('fig', [70, 90, 960], 0.3, fs=30, states=[{'t': -1, 'name': 'da', 'args': {}}, {'t': c('d1', 'Go up to', -0.1), 'name': 'da', 'args': {'trace': {'pa': 4800, 'oat': 30}, 'hideRead': True}}, {'t': c('d1', 'Go across.', -0.1), 'name': 'da', 'args': {'trace': {'pa': 4800, 'oat': 30}}}], show=[{'t': c('d1', '30 degrees.', -0.6), 'm': '30', 'exact': True}]),
                card('alt', [1090, 90, 760], 0.3, fs=30, field=5000, max=9000, h=900, marks=[{'t': 0.4, 'ft': 4800, 'name': 'Pressure altitude', 'num': '4,800 ft', 'nt': c('d1', '4,800 feet.', -1.1), 'dy': 60, 'tone': 'blue'}, {'t': c('d1', 'The density altitude', -0.1), 'ft': 5000, 'name': 'Density altitude', 'num': 'about 7,560 ft', 'nt': c('d1', '7,560 feet.', -1.5), 'tone': 'hot', 'ghost': True, 'to': [{'t': [c('d1', 'The density altitude', 0), c('d1', '7,560 feet.', -0.6)], 'ft': 7560}]}]),
                card('calc', [1090, 850, 760], c('d2', 'Add 120', -0.6), fs=40, lines=[[[c('d2', 'Add 120', -0.5), '+120 ft per °C:'], [c('d2', '7,750.', -1.3), 'about 7,750', 'ok']]])]),
@@ -171,7 +171,7 @@ def v5():
     c = v.cue
     b1 = v.line('b1', 'Mistake one: getting the direction backwards. High pressure, lower pressure altitude. Low pressure, higher pressure altitude. If the setting is 30.42, the pressure altitude is 500 feet below the field, not 500 feet above it.', 'phak-11-3')
     v.shot('TEACH', 'Backwards', 'The field to scale: high pressure moves the pressure altitude line below it, low pressure above it',
-           'wbf', wb(flat='white', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('calc', [80, 640, 800], c('b1', '30.42,', -1.3), fs=52, title='Example', lines=[[[c('b1', '30.42,', -1.2), '30.42 inHg:'], [c('b1', '500 feet below', -0.6), '500 ft below', 'res']]]),
                card('checks', [80, 200, 800], 0.3, fs=48, items=[{'t': c('b1', 'High pressure,', -0.1), 'name': 'High pressure', 'body': 'Pressure altitude is lower', 'vt': c('b1', 'lower pressure altitude.', -0.1), 'ok': True}, {'t': c('b1', 'Low pressure,', -0.1), 'name': 'Low pressure', 'body': 'Pressure altitude is higher', 'vt': c('b1', 'higher pressure altitude.', -0.1), 'ok': True}]),
                card('alt', [940, 100, 900], 0.3, fs=30, field=4000, max=9000, h=900, marks=[{'t': 0.4, 'ft': 4000, 'name': 'Field elevation', 'dy': 6, 'tone': 'ink'}, {'t': c('b1', 'High pressure,', 0), 'ft': 4000, 'name': 'High pressure', 'dy': 40, 'tone': 'blue', 'to': [{'t': [c('b1', 'High pressure,', 0.2), c('b1', 'lower pressure altitude.', 0.4)], 'ft': 2700}]}, {'t': c('b1', 'Low pressure,', 0), 'ft': 4000, 'name': 'Low pressure', 'dy': -20, 'tone': 'hot', 'to': [{'t': [c('b1', 'Low pressure,', 0.2), c('b1', 'higher pressure altitude.', 0.4)], 'ft': 5300}]}])]),

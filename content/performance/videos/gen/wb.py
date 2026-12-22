@@ -110,6 +110,11 @@ def below_card(load, **kw):
     return {'load': L3[load] if isinstance(load, str) else load, 'cutaway': True, 'scale': 1, 'cam': cam((0, (10.4, 2.4, 0.6), (-1.2, 2.9, -5.6), 46)), **kw}
 
 
+def open_sky(up=0.24):
+    """no airplane: the sky over the fields, a calm picture behind cards that fill the frame (used where the lesson is the air)"""
+    return dict(scene={'load': L3['fixed'], 'world': True, 'place': {'x': 9000, 'z': 9000, 'h': 300, 'hdg': 0.0}, 'scale': 1, 'cam': cam((0, (900, 260, 1400), (0, 260 + 1000 * up, 400), 52))}, push=push(1, 1.05, 50, 80))
+
+
 def above_card(x, z=0, h=0, d=1):
     """behind the airplane's left side, looking down the runway, with everything above the card in the lower half (d=-1: the airplane points the other way, heading 0)"""
     return cam((0, (x + d * 21, h + 2.4, z + d * 10), (x - d * 17.3, h - 5.9, z + d * 1.9), 40))

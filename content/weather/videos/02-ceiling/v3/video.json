@@ -5,60 +5,293 @@
  "type": "How it works",
  "title": "Which one limits you?",
  "music": 2,
- "poster": 30.0,
- "verify": [],
+ "poster": 74.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Move the ceiling",
-   "about": "3D: the pilot's view and the side view of the hill; the overcast slides down from 3,000 to 900 feet",
-   "demo": "wx",
+   "chapter": "Move the cloud",
+   "about": "3D from the runway: only the ceiling moves; a colored tag shows the flight category changing while all landmarks stay in sight",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     2
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 0.95
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 1.5
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 1.6
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      1.02,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.006,
+    "ceil": [
      {
-      "t": "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down-0.2",
-      "slide": "c",
-      "to": 900,
-      "dur": 7.0
+      "y": 3.5,
+      "z": [
+       60,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.+0.54"
+        ],
+        "y": 2
+       },
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.+0.74"
+        ],
+        "y": 0.9
+       }
+      ]
      }
     ],
-    "chip": [
-     [
-      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet-0.2",
-      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000-0.2",
-      "Marginal VFR"
-     ],
-     [
-      "@j2>Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000-0.2",
-      "@end",
-      "IFR: the ceiling"
-     ]
-    ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": 1
+      "id": "fog1",
+      "x": 6.4,
+      "y": 3.4,
+      "z": -18.2,
+      "w": 12,
+      "sy": 1.5,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.+0.54"
+        ],
+        "y": 1.9,
+        "o": 0
+       },
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.+0.74"
+        ],
+        "y": 0.8,
+        "o": 0.95
+       }
+      ]
      },
      {
-      "t": "@end",
-      "yaw": -2
+      "id": "fog2",
+      "x": 3.4,
+      "y": 3.45,
+      "z": -18.6,
+      "w": 13,
+      "sy": 1.4,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.+0.54"
+        ],
+        "y": 1.95,
+        "o": 0
+       },
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.+0.74"
+        ],
+        "y": 0.85,
+        "o": 0.9
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 8.6,
+      "y": 3.43,
+      "z": -17.8,
+      "w": 10,
+      "sy": 1.3,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.+0.54"
+        ],
+        "y": 1.93,
+        "o": 0
+       },
+       {
+        "t": [
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.-0.76",
+         "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.+0.74"
+        ],
+        "y": 0.8300000000000001,
+        "o": 0.8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Here is an experiment. The visibility stays at+0.04",
+       "@end"
+      ],
+      "text": "Visibility",
+      "xy": [
+       330,
+       160
+      ],
+      "num": "10 miles"
+     },
+     {
+      "t": [
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves.+0.04",
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.-0.46"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       330,
+       240
+      ],
+      "num": "3,500 ft",
+      "nt": "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At+0.04"
+     },
+     {
+      "t": [
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR.+0.04",
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.-0.46"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       330,
+       240
+      ],
+      "num": "2,000 ft"
+     },
+     {
+      "t": [
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       330,
+       240
+      ],
+      "num": "below 1,000 ft",
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR. Below {1,000|one thousand}, it is IFR. Every landmark is still in sight,+0.04",
+       "@end"
+      ],
+      "text": "The hill is in the cloud",
+      "p": [
+       5.6,
+       1.12,
+       -19
+      ],
+      "dx": -560,
+      "dy": -70,
+      "kind": "no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cat",
+      "t": "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet,+0.04",
+      "box": [
+       1320,
+       110,
+       540
+      ],
+      "fs": 46,
+      "label": "Flight category",
+      "steps": [
+       {
+        "t": "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet,+0.04",
+        "k": "vfr"
+       },
+       {
+        "t": "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand},+0.04",
+        "k": "mvfr"
+       },
+       {
+        "t": "@a1>Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR. Below {1,000|one thousand},+0.04",
+        "k": "ifr"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "j1",
-     "text": "A low ceiling and a low visibility are two different limits. To see the difference, keep one fixed and move the other.",
-     "cite": []
-    },
-    {
-     "id": "j2",
-     "text": "Start with 10 miles of visibility under an overcast at 3,000 feet. Bring the ceiling down. At 1,000 feet the field is marginal VFR, and below 1,000 it is IFR. Every landmark is still in sight, but the top of Departure Hill is in the cloud. Notice that the visibility never changed. Only the ceiling did.",
+     "id": "a1",
+     "text": "Here is an experiment. The visibility stays at {10|ten} miles. Only the cloud moves. At {3,500|three thousand five hundred} feet, this airport is VFR. At {2,000|two thousand}, marginal VFR. Below {1,000|one thousand}, it is IFR. Every landmark is still in sight, but look at the hill. Its top is {1,440|one thousand four hundred forty} feet above the airport, and now it is inside the cloud.",
      "cite": [
       "awh-3-28"
      ]
@@ -68,7 +301,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
@@ -76,44 +309,160 @@
   {
    "kind": "TEACH",
    "chapter": "Move the visibility",
-   "about": "3D: the same views; the visibility falls step by step and the farthest landmarks fade first",
-   "demo": "wx",
+   "about": "3D from the runway: the cloud stays high while the landmarks fade; the tag goes from green to blue to red",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     3
-    ],
-    "dock": false,
-    "acts": [
-     {
-      "t": "@j3>Now put the cloud back at 3,000 feet and lower the visibility-0.2",
-      "slide": "v",
-      "to": 4,
-      "dur": 6.0
-     }
-    ],
-    "chip": [
-     [
-      "@j3>Now put the cloud back at 3,000 feet and lower the visibility. The ceiling never moves. But below 3 miles-0.2",
-      "@end",
-      "IFR: the visibility"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      1.02,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.006,
+    "hazes": [
      {
-      "t": 0,
-      "yaw": -6
+      "t": [
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops.-0.96",
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops.+0.54"
+      ],
+      "to": 0.08
      },
      {
-      "t": "@end",
-      "yaw": 6
+      "t": [
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR.-0.86",
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR.+0.54"
+      ],
+      "to": 0.21
+     }
+    ],
+    "ceil": [
+     {
+      "y": 3.5,
+      "z": [
+       60,
+       -120
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now swap. The cloud goes back up and+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       330,
+       240
+      ],
+      "num": "3,500 ft",
+      "nt": "@b1>Now swap. The cloud goes back up and+0.04"
+     },
+     {
+      "t": [
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops.+0.04",
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR.-0.36"
+      ],
+      "text": "Visibility",
+      "xy": [
+       330,
+       160
+      ],
+      "num": "5 miles"
+     },
+     {
+      "t": [
+       "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR.+0.04",
+       "@end"
+      ],
+      "text": "Visibility",
+      "xy": [
+       330,
+       160
+      ],
+      "num": "2 miles",
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cat",
+      "t": "@b1>Now swap. The cloud goes back up+0.04",
+      "box": [
+       1320,
+       110,
+       540
+      ],
+      "fs": 46,
+      "label": "Flight category",
+      "steps": [
+       {
+        "t": "@b1>Now swap. The cloud goes back up+0.04",
+        "k": "vfr"
+       },
+       {
+        "t": "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles,+0.04",
+        "k": "mvfr"
+       },
+       {
+        "t": "@b1>Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR. {2|two} miles, and+0.04",
+        "k": "ifr"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "j3",
-     "text": "Now put the cloud back at 3,000 feet and lower the visibility. The ceiling never moves. But below 3 miles the field is IFR anyway, and the far landmarks are gone.",
+     "id": "b1",
+     "text": "Now swap. The cloud goes back up and stays there. This time the visibility drops. {5|five} miles, marginal VFR. {2|two} miles, and it is IFR again. The cloud never moved. You could climb, but you could not see where you are going. Same red color, different problem.",
      "cite": [
       "awh-3-28"
      ]
@@ -123,75 +472,348 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Check both",
-   "about": "3D from the seat in mist: the ceiling group, then the visibility group, which is picked as the reason",
-   "demo": "wx",
+   "chapter": "Read a real one",
+   "about": "3D from the side: a high broken layer over a hazy field; the report below; two tags, then the worse one wins",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     4
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "haze": 0.02,
+    "hazes": [
      {
-      "t": "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles-0.3",
-      "pick": "S2.x3#vis"
-     },
-     {
-      "t": "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR-0.3",
-      "submit": true
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR.+0.04",
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is+0.44"
+      ],
+      "to": 0.1
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S2.x3#type"
-     ],
-     [
-      0,
-      "S2.x3#station"
-     ],
-     [
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet-0.6",
-      "S2.x3#sky0"
-     ],
-     [
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles-0.3",
-      "S2.x3#vis"
-     ],
-     [
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist-0.3",
-      "S2.x3#wx0"
-     ]
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 4.5,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 4.5,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
     ],
-    "chip": [
-     [
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR-0.2",
-      "@end",
-      "IFR: the visibility"
-     ]
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 150,
+      "kt": 5
+     }
     ],
-    "ring": [
-     [
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet-0.4",
-      "@j4>So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility-0.3",
-      "S2.x3#sky0"
-     ]
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says+0.04",
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR.+0.04"
+      ],
+      "y": 4.5,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "p": [
+       -4.4,
+       4.5,
+       0.2
+      ],
+      "num": "4,500 ft",
+      "dx": 0,
+      "dy": 80,
+      "line": false,
+      "nt": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at+0.04"
+     },
+     {
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is+0.04",
+       "@end"
+      ],
+      "text": "Visibility",
+      "p": [
+       -4.4,
+       3.0,
+       0.2
+      ],
+      "num": "2 miles",
+      "dx": 0,
+      "dy": 60,
+      "line": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "cat",
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself,+0.04",
+       "@end"
+      ],
+      "box": [
+       560,
+       170,
+       330
+      ],
+      "fs": 38,
+      "label": "Ceiling says",
+      "steps": [
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself,+0.04",
+        "k": "vfr"
+       }
+      ]
+     },
+     {
+      "type": "cat",
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist.+0.04",
+       "@end"
+      ],
+      "box": [
+       560,
+       385,
+       330
+      ],
+      "fs": 38,
+      "label": "Visibility says",
+      "steps": [
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist.+0.04",
+        "k": "ifr"
+       }
+      ]
+     },
+     {
+      "type": "cat",
+      "t": [
+       "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist. That is IFR. So+0.04",
+       "@end"
+      ],
+      "box": [
+       1180,
+       255,
+       590
+      ],
+      "fs": 50,
+      "label": "The worse one wins",
+      "steps": [
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist. That is IFR. So+0.04",
+        "k": "ifr",
+        "why": "visibility"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "142253Z"
+       ],
+       [
+        "wind",
+        "15005KT"
+       ],
+       [
+        "vis",
+        "2SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "BKN045"
+       ],
+       [
+        "temp",
+        "10/09"
+       ],
+       [
+        "alt",
+        "A2997"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 4,500 feet"
+       },
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is+0.04",
+        "k": [
+         "vis",
+         "wx"
+        ],
+        "head": "2 miles, in mist"
+       },
+       {
+        "t": "@c1>So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist. That is IFR. So this airport is IFR,+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "The visibility is the limit",
+        "tone": "no"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "j4",
-     "text": "So with a real report, check both, and the worse one decides. This one has broken cloud at 4,500 feet, which alone would be VFR. But the visibility is 2 miles in mist. That makes it IFR, because of the visibility. A high ceiling does not help much if you can only see 2 miles.",
+     "id": "c1",
+     "text": "So with a real report, find both numbers, then take the worse one. Try it. This one says broken at {4,500|four thousand five hundred} feet. By itself, that is VFR. But the visibility is {2|two} miles in mist. That is IFR. So this airport is IFR, because of the visibility.",
      "cite": [
       "awh-3-28",
-      "awh-24-16"
+      "awh-24-7"
      ]
     }
    ],
@@ -199,80 +821,273 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "The worse one wins",
-   "about": "3D from the seat under an overcast at 400 feet; the cloud group is picked as the reason",
-   "demo": "wx",
+   "chapter": "And another",
+   "about": "3D from the side: a gray layer lies just above the field and the hill is gone; the report below; the worse tag wins",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     7
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.0,
+      14
+     ],
+     "at": [
+      0,
+      1.02,
+      0
+     ],
+     "fov": 24
+    },
+    "mood": "dull",
+    "haze": 0.07,
+    "ceil": [
      {
-      "t": "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet-0.3",
-      "pick": "S4.s1631#sky0"
-     },
-     {
-      "t": "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet is low IFR, and the worse one wins-0.3",
-      "submit": true
+      "y": 0.4,
+      "z": [
+       0.6,
+       -120
+      ],
+      "front": true
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S4.s1631#type"
-     ],
-     [
-      0,
-      "S4.s1631#station"
-     ],
-     [
-      "@j5>Another day, a special report: overcast at 400 feet-0.6",
-      "S4.s1631#sky0"
-     ],
-     [
-      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist-0.6",
-      "S4.s1631#vis"
-     ],
-     [
-      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist-0.3",
-      "S4.s1631#wx0"
-     ]
-    ],
-    "chip": [
-     [
-      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone-0.2",
-      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling-0.2",
-      "Visibility: IFR"
-     ],
-     [
-      "@j5>Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling-0.2",
-      "@end",
-      "Ceiling: low IFR"
-     ]
-    ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": 2
+      "id": "deck1",
+      "x": 0,
+      "y": 0.4,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.3,
+      "from": 80,
+      "kt": 9
+     }
+    ],
+    "cards": [
+     {
+      "type": "cat",
+      "t": [
+       "@d1>Another day. {2|two} miles again, so+0.44",
+       "@end"
+      ],
+      "box": [
+       150,
+       90,
+       330
+      ],
+      "fs": 38,
+      "label": "Visibility says",
+      "steps": [
+       {
+        "t": "@d1>Another day. {2|two} miles again, so+0.44",
+        "k": "ifr"
+       }
+      ]
      },
      {
-      "t": "@end",
-      "yaw": -2
+      "type": "cat",
+      "t": [
+       "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and+0.04",
+       "@end"
+      ],
+      "box": [
+       560,
+       90,
+       330
+      ],
+      "fs": 38,
+      "label": "Ceiling says",
+      "steps": [
+       {
+        "t": "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and below {500|five hundred}+0.04",
+        "k": "lifr"
+       }
+      ]
+     },
+     {
+      "type": "cat",
+      "t": [
+       "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and below {500|five hundred} is low IFR. This time the ceiling is worse.+0.04",
+       "@end"
+      ],
+      "box": [
+       1190,
+       80,
+       590
+      ],
+      "fs": 50,
+      "label": "The worse one wins",
+      "steps": [
+       {
+        "t": "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and below {500|five hundred} is low IFR. This time the ceiling is worse.+0.04",
+        "k": "lifr",
+        "why": "ceiling"
+       }
+      ]
+     },
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "SPECI"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "021631Z"
+       ],
+       [
+        "wind",
+        "08010KT"
+       ],
+       [
+        "vis",
+        "2SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC004"
+       ],
+       [
+        "temp",
+        "09/08"
+       ],
+       [
+        "alt",
+        "A3010"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@d1>Another day.+0.04",
+        "k": [
+         "vis",
+         "wx"
+        ],
+        "head": "2 miles, in mist"
+       },
+       {
+        "t": "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast"
+       },
+       {
+        "t": "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast at 400 feet"
+       },
+       {
+        "t": "@d1>Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and below {500|five hundred} is low IFR.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "The ceiling is the limit",
+        "tone": "no"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "j5",
-     "text": "Another day, a special report: overcast at 400 feet, and 2 miles in mist. The visibility alone is IFR. But a ceiling below 500 feet is low IFR, and the worse one wins: low IFR, because of the ceiling.",
+     "id": "d1",
+     "text": "Another day. {2|two} miles again, so the visibility says IFR. But the sky is overcast at {400|four hundred} feet, and below {500|five hundred} is low IFR. This time the ceiling is worse. Low IFR, because of the ceiling.",
      "cite": [
       "awh-3-28"
      ]
@@ -282,55 +1097,188 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Two limits",
-   "about": "Board: what a low ceiling takes, and what a low visibility takes",
-   "demo": "board",
+   "chapter": "Two different problems",
+   "about": "3D from the side, two halves of one flight: first a low lid pressing the Cessna toward the hill, then a high lid with thick air hiding what is ahead",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "How it works",
-    "title": "Two different limits",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      0.8,
+      12
+     ],
+     "at": [
+      1.2,
+      0.98,
+      0
+     ],
+     "fov": 25
+    },
+    "mood": "dull",
+    "haze": 0.02,
+    "hazes": [
      {
-      "t": "@j6>Low ceiling-0.2",
-      "head": "Low ceiling",
-      "body": "Takes away height: you are pushed toward the ground and the hills",
-      "tone": "amber"
-     },
-     {
-      "t": "@j6>Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility-0.2",
-      "head": "Low visibility",
-      "body": "Takes away distance, at every height",
-      "tone": "amber"
-     },
-     {
-      "t": "@j6>Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility: you can climb, but there is little to see. When both are low, you have both problems at once. Know which one you have-0.3",
-      "head": "The category",
-      "body": "Set by the worse of the two",
-      "tone": "no"
+      "t": [
+       "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.+0.04",
+       "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers. With low visibility+0.04"
+      ],
+      "to": 0.16
      }
     ],
-    "train": "Simulated weather, for training only"
+    "ceil": [
+     {
+      "y": 0.85,
+      "z": [
+       0.6,
+       -120
+      ],
+      "front": true,
+      "to": [
+       {
+        "t": [
+         "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.-0.26",
+         "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers. With low visibility+0.04"
+        ],
+        "y": 2.6
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 0.85,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.-0.26",
+         "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers. With low visibility+0.04"
+        ],
+        "y": 2.6
+       }
+      ]
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.4,
+         0.45,
+         1.4
+        ]
+       },
+       {
+        "t": "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.+0.04",
+        "p": [
+         -0.6,
+         0.45,
+         1.4
+        ]
+       },
+       {
+        "t": "@end",
+        "p": [
+         1.7,
+         0.95,
+         1.4
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Why does it matter which one?+0.04",
+       "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.+0.04"
+      ],
+      "text": "Low ceiling: pushed down",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers.+0.04",
+       "@end"
+      ],
+      "text": "Low visibility: seen too late",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "j6",
-     "text": "Low ceiling: you can see far, but you are pushed down toward the ground and anything that sticks up. Low visibility: you can climb, but there is little to see. When both are low, you have both problems at once. Know which one you have.",
-     "cite": []
+     "id": "e1",
+     "text": "Why does it matter which one? With a low ceiling you can see far, but you are pushed down toward hills and towers. With low visibility there may be room above you, but hills and towers show up late. Know which problem you have before you go.",
+     "cite": [
+      "awh-18-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

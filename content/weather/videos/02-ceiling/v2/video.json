@@ -5,64 +5,465 @@
  "type": "Key terms",
  "title": "Ceiling, visibility, mist and fog",
  "music": 1,
- "poster": 40.0,
- "verify": [],
+ "poster": 15.5,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
    "chapter": "Ceiling",
-   "about": "3D: the pilot's view and the side view; each cloud group puts its layer in the sky, and the ceiling ruler marks the broken one",
-   "demo": "wx",
+   "about": "3D from the side: scattered puffs low, a broken layer above; the ceiling line is drawn on the broken layer; the report below",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     0
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      17
+     ],
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
-      "tap": "S2.m1753#sky0"
+      "id": "deck2",
+      "x": -2.7,
+      "y": 2.5,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
      },
      {
-      "t": "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
-      "tap": "S2.m1753#sky1"
+      "id": "deck3",
+      "x": 4.9,
+      "y": 2.5,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 1.2,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "sy": 0.85
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 1.2,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "sy": 0.85
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 1.2,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "sy": 0.85
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S2.m1753#type"
-     ],
-     [
-      0,
-      "S2.m1753#station"
-     ],
-     [
-      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
-      "S2.m1753#sky0"
-     ],
-     [
-      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
-      "S2.m1753#sky1"
-     ]
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 160,
+      "kt": 6
+     }
     ],
-    "num": [
-     [
-      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered-0.2",
-      "@end",
-      "1,200"
-     ],
-     [
-      "@h1>The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500-0.3",
-      "@end",
-      "2,500"
-     ]
+    "planes": [
+     {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.6,
+         1.9,
+         1.2
+        ]
+       },
+       {
+        "t": 16,
+        "p": [
+         4.6,
+         2.05,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at {2,500|two thousand five hundred}.+0.04",
+       "@end"
+      ],
+      "y": 2.5,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is+0.04",
+       "@end"
+      ],
+      "text": "Scattered",
+      "p": [
+       -4.4,
+       1.2,
+       0
+      ],
+      "num": "1,200 ft",
+      "nt": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at+0.04",
+      "dy": 48,
+      "line": false
+     },
+     {
+      "t": [
+       "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and+0.04",
+       "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at {2,500|two thousand five hundred}.+0.04"
+      ],
+      "text": "Broken",
+      "p": [
+       4.4,
+       2.5,
+       0.2
+      ],
+      "num": "2,500 ft",
+      "nt": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at+0.04",
+      "dy": -120,
+      "line": false
+     },
+     {
+      "t": [
+       "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at {2,500|two thousand five hundred}.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "p": [
+       4.4,
+       2.5,
+       0.2
+      ],
+      "num": "2,500 ft",
+      "dy": -120,
+      "line": false,
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "141753Z"
+       ],
+       [
+        "wind",
+        "16006KT"
+       ],
+       [
+        "vis",
+        "8SM"
+       ],
+       [
+        "sky1",
+        "SCT012"
+       ],
+       [
+        "sky2",
+        "BKN025"
+       ],
+       [
+        "temp",
+        "12/09"
+       ],
+       [
+        "alt",
+        "A3002"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered"
+       },
+       {
+        "t": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered at 1,200 feet",
+        "body": "not a ceiling"
+       },
+       {
+        "t": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Broken at 2,500 feet"
+       },
+       {
+        "t": "@a1>Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at {2,500|two thousand five hundred}.+0.04",
+        "k": [
+         "sky2"
+        ],
+        "head": "Broken at 2,500 feet",
+        "body": "this is the ceiling",
+        "tone": "ok"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "h1",
-     "text": "The ceiling is the lowest layer reported broken or overcast, or a vertical visibility into a sky hidden by fog. Here, cloud is scattered at 1,200 feet and broken at 2,500. The ceiling is 2,500, even though there is cloud lower down.",
+     "id": "a1",
+     "text": "Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at {1,200|one thousand two hundred} feet, and broken at {2,500|two thousand five hundred}. So the ceiling is {2,500|two thousand five hundred} feet, even with cloud below it.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Vertical visibility",
+   "about": "3D: the valley airport full of fog, with an arrow going straight up from the runway and stopping inside the fog",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      0.95,
+      11
+     ],
+     "at": [
+      0,
+      0.62,
+      0
+     ],
+     "fov": 22
+    },
+    "mood": "fog",
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       -1.9,
+       -3.4,
+       -5.5
+      ],
+      "o": 0.9,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 0,
+      "y": 0.1,
+      "z": 0.2,
+      "w": 14,
+      "sy": 1.1,
+      "o": 0.55
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.1,
+       0,
+       1.2
+      ],
+      "k": 0.42,
+      "from": 320,
+      "kt": 0
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@a2>In thick fog there is no layer to see. So the report says how far you can see+0.04",
+       "@end"
+      ],
+      "a": [
+       0.75,
+       0.04,
+       1.2
+      ],
+      "b": [
+       0.75,
+       0.72,
+       1.2
+      ],
+      "color": "hot",
+      "one": true,
+      "w": 16
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>In thick fog there is no layer to see. So the report says how far you can see straight up. That is+0.04",
+       "@end"
+      ],
+      "text": "Vertical visibility: VV",
+      "p": [
+       0.75,
+       0.8,
+       1.2
+      ],
+      "dx": 0,
+      "dy": -90,
+      "line": false,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "In thick fog there is no layer to see. So the report says how far you can see straight up. That is vertical visibility, V V, and it counts as a ceiling too.",
      "cite": [
       "awh-24-16"
      ]
@@ -72,7 +473,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
@@ -80,65 +481,178 @@
   {
    "kind": "TEACH",
    "chapter": "Visibility",
-   "about": "3D from the seat with the landmark labels: what is in sight at 8 miles",
-   "demo": "wx",
+   "about": "3D from the runway: the far power plant is still in sight; the report below with the visibility lit",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S2.m1753",
-     "mk": [
-      "landmarks"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
      ]
     },
-    "reports": [
-     "S2.m1753"
-    ],
-    "reveal": [
-     [
-      0,
-      "S2.m1753#type"
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
      ],
-     [
+     "at": [
       0,
-      "S2.m1753#station"
+      0.66,
+      -10
      ],
-     [
-      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles-0.4",
-      "S2.m1753#vis"
-     ]
-    ],
-    "num": [
-     [
-      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles. The power plant stacks-0.3",
-      "@end",
-      "Power plant"
-     ]
-    ],
-    "cam": [
+     "fov": 26
+    },
+    "mood": "day",
+    "haze": 0.018,
+    "clouds": [
      {
-      "t": 0,
-      "yaw": -10
+      "id": "cu2",
+      "x": -7,
+      "y": 5.2,
+      "z": -30,
+      "w": 7
      },
      {
-      "t": "@end",
-      "yaw": 10
+      "id": "cu4",
+      "x": 6,
+      "y": 5.6,
+      "z": -34,
+      "w": 9
      }
     ],
-    "ring": [
-     [
-      "@h2>Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles-0.3",
-      "@end",
-      "S2.m1753#vis"
-     ]
+    "words": [
+     {
+      "t": [
+       "@a3>Visibility is how far you can see and recognize things along the ground, in statute miles. In this report it is {8|eight} miles.+0.04",
+       "@end"
+      ],
+      "text": "Power plant",
+      "p": [
+       1.4,
+       2.6,
+       -37
+      ],
+      "num": "7 miles away",
+      "nt": "@a3>Visibility is how far you can see and recognize things along the ground, in statute miles. In this report it is {8|eight} miles. So the power plant,+0.04",
+      "dx": 210,
+      "dy": -120
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "141753Z"
+       ],
+       [
+        "wind",
+        "16006KT"
+       ],
+       [
+        "vis",
+        "8SM"
+       ],
+       [
+        "sky1",
+        "SCT012"
+       ],
+       [
+        "sky2",
+        "BKN025"
+       ],
+       [
+        "temp",
+        "12/09"
+       ],
+       [
+        "alt",
+        "A3002"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "sky1",
+         "sky2"
+        ]
+       },
+       {
+        "t": "@a3",
+        "k": [
+         "vis"
+        ],
+        "head": "Visibility",
+        "body": "statute miles"
+       },
+       {
+        "t": "@a3>Visibility is how far you can see and recognize things along the ground, in statute miles. In this report it is+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "8 statute miles"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "h2",
-     "text": "Visibility is how far you can see and identify things along the ground, in statute miles. It is reported as the prevailing visibility: what holds through at least half of the horizon. Here it is 8 miles. The power plant stacks, 7 miles away, are in sight.",
+     "id": "a3",
+     "text": "Visibility is how far you can see and recognize things along the ground, in statute miles. In this report it is {8|eight} miles. So the power plant, {7|seven} miles away, is still in sight.",
      "cite": [
       "awh-24-11"
      ]
@@ -148,7 +662,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
@@ -156,113 +670,386 @@
   {
    "kind": "TEACH",
    "chapter": "Flight categories",
-   "about": "Board: VFR, MVFR, IFR and LIFR with their ceilings and visibilities",
-   "demo": "board",
+   "about": "3D from the side: the cloud layer steps down as each category is named, beside a table in the four colors",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Aviation Weather Handbook, flight categories",
-    "title": "Four colors on the weather map",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      2.9,
+      1.3,
+      15
+     ],
+     "at": [
+      2.9,
+      1.75,
+      0
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@h3>Websites color reports by flight category. VFR is-0.2",
-      "head": "VFR",
-      "body": "Ceiling above 3,000 ft and visibility above 5 miles",
-      "tone": "ok"
-     },
-     {
-      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR-0.2",
-      "head": "MVFR",
-      "body": "Ceiling 1,000 to 3,000 ft, or 3 to 5 miles"
-     },
-     {
-      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is-0.2",
-      "head": "IFR",
-      "body": "Ceiling 500 to below 1,000 ft, or 1 to below 3 miles",
-      "tone": "no"
-     },
-     {
-      "t": "@h3>Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is 500 to below 1,000 feet, or 1 to below 3 miles. And low IFR-0.2",
-      "head": "LIFR",
-      "body": "Ceiling below 500 ft, or below 1 mile",
-      "tone": "no"
-     },
-     {
-      "t": "@h4>The worse of the two sets the category. And the categories are for awareness-0.3",
-      "head": "For awareness only",
-      "body": "Not the basic VFR weather minimums of 14 CFR 91.155",
-      "tone": "amber"
+      "y": 3.5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue:+0.44"
+        ],
+        "y": 2.0
+       },
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red:+0.44"
+        ],
+        "y": 0.75
+       },
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple:+0.44"
+        ],
+        "y": 0.4
+       }
+      ],
+      "front": true
      }
     ],
-    "train": "Simulated weather, for training only"
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 3.5,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue:+0.44"
+        ],
+        "y": 2.0
+       },
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red:+0.44"
+        ],
+        "y": 0.75
+       },
+       {
+        "t": [
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles.+0.04",
+         "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple:+0.44"
+        ],
+        "y": 0.4
+       }
+      ]
+     }
+    ],
+    "hazes": [
+     {
+      "t": [
+       "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles.+0.04",
+       "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple:+0.04"
+      ],
+      "to": 0.05
+     }
+    ],
+    "haze": 0.02,
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "cats",
+      "t": "@b1>Weather websites color each airport by its flight category.-0.26",
+      "box": [
+       810,
+       130,
+       1080
+      ],
+      "fs": 35.5,
+      "show": [
+       {
+        "t": "@b1>Weather websites color each airport by its flight category.+0.04",
+        "k": "vfr"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling+0.04",
+        "k": "vfr.c"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility+0.04",
+        "k": "vfr.v"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles.+0.04",
+        "k": "mvfr"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue:+0.04",
+        "k": "mvfr.c"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or+0.04",
+        "k": "mvfr.v"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles.+0.04",
+        "k": "ifr"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red:+0.04",
+        "k": "ifr.c"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or+0.04",
+        "k": "ifr.v"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles.+0.04",
+        "k": "lifr"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple:+0.04",
+        "k": "lifr.c"
+       },
+       {
+        "t": "@b1>Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple: below {500|five hundred} feet, or+0.04",
+        "k": "lifr.v"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2",
+       "@b2>The worse of the two picks the color.+0.04"
+      ],
+      "text": "The worse one decides",
+      "xy": [
+       1345,
+       880
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b2>The worse of the two picks the color. And the colors are only there to warn you.+0.04",
+       "@end"
+      ],
+      "text": "A warning, not the legal limit",
+      "xy": [
+       1345,
+       880
+      ],
+      "kind": "big"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "h3",
-     "text": "Websites color reports by flight category. VFR is a ceiling above 3,000 feet and a visibility above 5 miles. Marginal VFR is a ceiling of 1,000 to 3,000 feet, or 3 to 5 miles. IFR is 500 to below 1,000 feet, or 1 to below 3 miles. And low IFR is a ceiling below 500 feet, or under 1 mile.",
+     "id": "b1",
+     "text": "Weather websites color each airport by its flight category. VFR, green: ceiling above {3,000|three thousand} feet, and visibility above {5|five} miles. Marginal VFR, blue: {1,000|one thousand} to {3,000|three thousand} feet, or {3|three} to {5|five} miles. IFR, red: below {1,000|one thousand} feet, or below {3|three} miles. Low IFR, purple: below {500|five hundred} feet, or below {1|one} mile.",
      "cite": [
       "awh-3-28"
      ]
     },
     {
-     "id": "h4",
-     "text": "The worse of the two sets the category. And the categories are for awareness only. They are not the legal VFR minimums.",
+     "id": "b2",
+     "text": "The worse of the two picks the color. And the colors are only there to warn you. They are not the legal limits.",
      "cite": [
       "awh-3-28"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
    "chapter": "Mist and fog",
-   "about": "3D from the seat in mist: the visibility group and the mist group of a later report",
-   "demo": "wx",
+   "about": "3D from the runway: first a gray veil with the near farm still in sight, then fog in which even the control tower fades",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     4
-    ],
-    "reveal": [
-     [
-      0,
-      "S2.x3#type"
-     ],
-     [
-      0,
-      "S2.x3#station"
-     ],
-     [
-      "@h5>Mist, written BR-0.2",
-      "S2.x3#wx0"
-     ],
-     [
-      "@h5>Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles-0.6",
-      "S2.x3#vis"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      1.02,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "moods": [
      {
-      "t": 0,
-      "yaw": 3
-     },
-     {
-      "t": "@end",
-      "yaw": -3
+      "t": [
+       "@c1>Mist, B R, is a thin gray veil.+0.04",
+       "@c1>Mist, B R, is a thin gray veil. Fog, F G,+0.54"
+      ],
+      "to": "fog"
      }
     ],
-    "ring": [
-     [
-      "@h5>Mist, written BR-0.2",
-      "@h5>Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles. Fog, written FG-0.3",
-      "S2.x3#wx0"
-     ]
+    "haze": 0.03,
+    "hazes": [
+     {
+      "t": [
+       0.2,
+       "@c1>Mist, B R,+0.04"
+      ],
+      "to": 0.1
+     },
+     {
+      "t": [
+       "@c1>Mist, B R, is a thin gray veil.+0.04",
+       "@c1>Mist, B R, is a thin gray veil. Fog, F G,+0.64"
+      ],
+      "to": 0.55
+     }
+    ],
+    "ceil": [
+     {
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>Mist, B R, is a thin gray veil.+0.04",
+         "@c1>Mist, B R, is a thin gray veil. Fog, F G,+0.44"
+        ],
+        "o": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Mist, B R, is a thin gray veil.+0.04"
+      ],
+      "text": "BR: mist",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Mist, B R, is a thin gray veil.+0.04",
+       "@end"
+      ],
+      "text": "FG: fog",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big",
+      "num": "less than 5/8 mile",
+      "nt": "@c1>Mist, B R, is a thin gray veil. Fog, F G, is thicker: you cannot even see+0.04"
+     }
     ]
    },
    "lines": [
     {
-     "id": "h5",
-     "text": "Mist, written BR, is a thin gray veil of tiny droplets that keeps the visibility below 7 miles. Fog, written FG, brings it below five-eighths of a mile, and its base is on the ground.",
+     "id": "c1",
+     "text": "Mist, B R, is a thin gray veil. Fog, F G, is thicker: you cannot even see five eighths of a mile. And its base is on the ground.",
      "cite": [
       "awh-18-9",
       "awh-18-2"
@@ -273,7 +1060,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
@@ -281,60 +1068,141 @@
   {
    "kind": "TEACH",
    "chapter": "The spread",
-   "about": "3D: dawn at the field in thick fog; the temperature and dewpoint are the same",
-   "demo": "wx",
+   "about": "3D: the valley at dusk; two thermometers move together, and as the gap closes the fog appears",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S3.m1153",
-     "mk": []
-    },
-    "reports": [
-     "S3.m1153"
-    ],
-    "reveal": [
-     [
-      0,
-      "S3.m1153#type"
-     ],
-     [
-      0,
-      "S3.m1153#station"
-     ],
-     [
-      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated. Here at dawn: temperature 6-0.5",
-      "S3.m1153#td"
-     ],
-     [
-      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated. Here at dawn: temperature 6, dewpoint 6, and fog-0.3",
-      "S3.m1153#wx0"
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      1.9,
+      1.5,
+      15
+     ],
+     "at": [
+      2.6,
+      1.6,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dusk",
+    "moods": [
      {
-      "t": 0,
-      "yaw": -4
-     },
-     {
-      "t": "@end",
-      "yaw": 4
+      "t": [
+       "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius.-0.96",
+       "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius. When the gap closes,+0.44"
+      ],
+      "to": "dawn"
      }
     ],
-    "ring": [
-     [
-      "@h6>The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated. Here at dawn: temperature 6-0.5",
-      "@end",
-      "S3.m1153#td"
-     ]
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius.+0.04",
+         "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius. When the gap closes,+0.84"
+        ],
+        "o": 0.9
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "thermo",
+      "t": "@d1>And watch the spread:+0.04",
+      "box": [
+       1290,
+       150,
+       520
+      ],
+      "fs": 34,
+      "range": [
+       -2,
+       22
+      ],
+      "h": 460,
+      "temp": [
+       [
+        "@d1>And watch the spread: the gap between temperature and dewpoint.+0.04",
+        16
+       ],
+       [
+        "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than+0.04",
+        11
+       ],
+       [
+        "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius.+0.04",
+        11
+       ],
+       [
+        "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius. When the gap closes,+0.04",
+        8
+       ]
+      ],
+      "dew": [
+       [
+        0,
+        8
+       ]
+      ],
+      "gap": "@d1>And watch the spread:+0.04"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than+0.04",
+       "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius. When the gap closes,+0.04"
+      ],
+      "text": "Spread",
+      "xy": [
+       1550,
+       110
+      ],
+      "num": "2 °C or less",
+      "nt": "@d1>And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than+0.04",
+      "kind": ""
+     }
     ]
    },
    "lines": [
     {
-     "id": "h6",
-     "text": "The spread is the gap between temperature and dewpoint. Fog seldom forms when it is more than 2 degrees Celsius. When it closes to nothing, the air is saturated. Here at dawn: temperature 6, dewpoint 6, and fog.",
+     "id": "d1",
+     "text": "And watch the spread: the gap between temperature and dewpoint. Fog seldom forms when the gap is more than {2|two} degrees Celsius. When the gap closes, look for fog.",
      "cite": [
       "awh-18-2"
      ]
@@ -344,15 +1212,16 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

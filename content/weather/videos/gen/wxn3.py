@@ -55,7 +55,7 @@ def burst(t, x=0, top=2.9, w=1.0, color='#1D6FD0', reach=5.2, z=(1.3, .2)):
 
 
 def v1():
-    v = WX(F + '/v1', 'wx-3-v1', 3, 1, 'Why it matters', 'Where storms come from', music=0, poster=12.0); S, E = v.S, v.E
+    v = WX(F + '/v1', 'wx-3-v1', 3, 1, 'Why it matters', 'Where storms come from', music=0, poster=14.6); S, E = v.S, v.E
     a1 = v.line('a1', "10 in the morning. Blue sky, a couple of small clouds. A beautiful day to fly. Now watch the same sky until 3 in the afternoon.", 'awh-22-2')
     a2 = v.line('a2', 'That is a thunderstorm. It is the most dangerous weather a small airplane can meet. And it starts with something simple: air going up.', 'awh-22-1', 'awh-22-2')
     v.sh('SCENE', 'Same sky, five hours', '3D from the side: a small cloud over the fields grows and grows until it is a full thunderstorm with a flat top; the sky turns gray',

@@ -5,44 +5,510 @@
  "type": "Why it matters",
  "title": "How high, and how far",
  "music": 0,
- "poster": 24.0,
- "verify": [],
+ "poster": 9.5,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "SCENE",
-   "chapter": "Why it matters",
-   "about": "3D from the air: gray morning light over the field and the low ground",
-   "demo": "wx",
+   "chapter": "Two limits",
+   "about": "3D from the side: the Cessna flies under a flat gray layer; one arrow measures up to the cloud, another measures out to the far landmarks",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     5
-    ],
-    "dock": false,
-    "cam": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": 0,
-      "yaw": -6,
-      "dolly": 0
+      "y": 3,
+      "z": [
+       0.6,
+       -120
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 3,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 6
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.4,
+         1.3,
+         1.2
+        ]
+       },
+       {
+        "t": 18,
+        "p": [
+         1.2,
+         1.55,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@a1>Two things decide whether you can fly by looking outside.+0.04",
+       "@end"
+      ],
+      "a": [
+       3.9,
+       0,
+       1.0
+      ],
+      "b": [
+       3.9,
+       3,
+       1.0
+      ]
      },
      {
-      "t": "@end",
-      "yaw": 4,
-      "dolly": 320
+      "type": "dim",
+      "t": [
+       "@a1>Two things decide whether you can fly by looking outside. How high the cloud is.+0.04",
+       "@end"
+      ],
+      "a": [
+       -5.6,
+       0.12,
+       1.6
+      ],
+      "b": [
+       5.0,
+       0.12,
+       1.6
+      ],
+      "color": "blue"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Two things decide whether you can fly by looking outside.+0.04",
+       "@end"
+      ],
+      "text": "How high?",
+      "p": [
+       3.9,
+       2.2,
+       1.0
+      ],
+      "dx": 190,
+      "dy": 0,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Two things decide whether you can fly by looking outside. How high the cloud is.+0.04",
+       "@end"
+      ],
+      "text": "How far?",
+      "p": [
+       -1.0,
+       0.12,
+       1.6
+      ],
+      "dy": -70,
+      "line": false,
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "g1",
-     "text": "Two things decide whether you can fly by looking outside: how high the cloud is, and how far you can see. Every METAR gives you both.",
+     "id": "a1",
+     "text": "Two things decide whether you can fly by looking outside. How high the cloud is. And how far you can see. They are not the same thing, and either one can stop you.",
      "cite": [
-      "awh-24-7"
+      "awh-24-16",
+      "awh-24-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A low ceiling",
+   "about": "3D from the runway: far landmarks all in sight; the gray layer comes down step by step until the hilltop disappears in it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 0.95
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 1.5
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 1.6
+      }
      ]
     },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      1.02,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.006,
+    "ceil": [
+     {
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant.+0.04",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.54"
+        ],
+        "y": 2
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.54"
+        ],
+        "y": 1
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.54"
+        ],
+        "y": 0.8
+       }
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 6.4,
+      "y": 2.9,
+      "z": -18.2,
+      "w": 12,
+      "sy": 1.5,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant.+0.04",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.54"
+        ],
+        "y": 1.9,
+        "o": 0
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.54"
+        ],
+        "y": 0.9,
+        "o": 0.95
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.54"
+        ],
+        "y": 0.7000000000000001,
+        "o": 0.95
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 3.4,
+      "y": 2.95,
+      "z": -18.6,
+      "w": 13,
+      "sy": 1.4,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant.+0.04",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.54"
+        ],
+        "y": 1.95,
+        "o": 0
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.54"
+        ],
+        "y": 0.95,
+        "o": 0.9
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.54"
+        ],
+        "y": 0.75,
+        "o": 0.9
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 8.6,
+      "y": 2.93,
+      "z": -17.8,
+      "w": 10,
+      "sy": 1.3,
+      "o": 0,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant.+0.04",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.54"
+        ],
+        "y": 1.93,
+        "o": 0
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.54"
+        ],
+        "y": 0.9299999999999999,
+        "o": 0.8
+       },
+       {
+        "t": [
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.94",
+         "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.54"
+        ],
+        "y": 0.73,
+        "o": 0.8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Watch the first one. Today you can see for {10|ten} miles,+0.04",
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}. {800|eight hundred}. You can still see just as far.+0.04"
+      ],
+      "text": "Power plant",
+      "p": [
+       1.4,
+       1.1,
+       -37
+      ],
+      "num": "10 miles of visibility",
+      "nt": "@b1>Watch the first one. Today you can see for {10|ten} miles,+0.04",
+      "dx": -60,
+      "dy": -170
+     },
+     {
+      "t": [
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down.+0.04",
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.04"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1560,
+       200
+      ],
+      "num": "2,000 ft",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet.+0.04",
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.04"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1560,
+       200
+      ],
+      "num": "1,000 ft",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1560,
+       200
+      ],
+      "num": "800 ft",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}. {800|eight hundred}. You can still see just as far.+0.04",
+       "@end"
+      ],
+      "text": "Hilltop: in the cloud",
+      "p": [
+       6.3,
+       1.2,
+       -19
+      ],
+      "dx": -300,
+      "dy": -190,
+      "kind": "no"
+     }
+    ]
+   },
+   "lines": [
     {
-     "id": "g2",
-     "text": "Stratus is the cloud most often behind a low ceiling. Over land it tends to be lowest at night and in the early morning, and to lift or burn off by late morning or early afternoon.",
+     "id": "b1",
+     "text": "Watch the first one. Today you can see for {10|ten} miles, all the way out to the power plant. Now the cloud comes down. {2,000|two thousand} feet. {1,000|one thousand}. {800|eight hundred}. You can still see just as far. But the top of the hill is gone.",
      "cite": [
       "awh-18-12"
      ]
@@ -52,60 +518,208 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "A low ceiling",
-   "about": "3D: the pilot's view and the side view of Departure Hill; the overcast comes down until the hilltop is in cloud",
-   "demo": "wx",
+   "chapter": "Squeezed",
+   "about": "3D from the side: a cloud layer lies low over the fields with the hill sticking up into it; the Cessna is caught in the thin gap below",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     2
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      0.62,
+      11
+     ],
+     "at": [
+      0,
+      0.86,
+      0
+     ],
+     "fov": 24
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@g3>Watch what a lower ceiling takes away. The visibility stays at 10 miles. But bring the overcast down-0.2",
-      "slide": "c",
-      "to": 1200,
-      "dur": 5.0
+      "y": 0.8,
+      "z": [
+       0.6,
+       -120
+      ],
+      "front": true
      }
     ],
-    "num": [
-     [
-      "@g3>Watch what a lower ceiling takes away. The visibility stays at 10 miles. But bring the overcast down, and the hill beside the departure path, 1,440 feet above the field-1.2",
-      "@end",
-      "1,440"
-     ]
-    ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": 2
+      "id": "deck1",
+      "x": 0,
+      "y": 0.8,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
      },
      {
-      "t": "@end",
-      "yaw": -3
+      "id": "fog1",
+      "x": 6.4,
+      "y": 0.7000000000000001,
+      "z": -18.2,
+      "w": 12,
+      "sy": 1.5,
+      "o": 0.95,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": []
+     },
+     {
+      "id": "fog2",
+      "x": 3.4,
+      "y": 0.75,
+      "z": -18.6,
+      "w": 13,
+      "sy": 1.4,
+      "o": 0.9,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": []
+     },
+     {
+      "id": "fog2",
+      "x": 8.6,
+      "y": 0.73,
+      "z": -17.8,
+      "w": 10,
+      "sy": 1.3,
+      "o": 0.8,
+      "tint": [
+       0.86,
+       0.9,
+       0.94
+      ],
+      "to": []
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.2,
+         0.42,
+         1.3
+        ]
+       },
+       {
+        "t": 18,
+        "p": [
+         1.1,
+         0.42,
+         1.3
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@b2>You are squeezed+0.04",
+       "@end"
+      ],
+      "a": [
+       2.0,
+       0.02,
+       1.3
+      ],
+      "b": [
+       2.0,
+       0.78,
+       1.3
+      ],
+      "color": "no"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>You are squeezed between the cloud and the ground. A low ceiling+0.04",
+       "@b2>You are squeezed between the cloud and the ground. A low ceiling takes away your height.+0.04"
+      ],
+      "text": "Low ceiling: no height",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b2>You are squeezed between the cloud and the ground. A low ceiling takes away your height. The usual cause is+0.04",
+       "@end"
+      ],
+      "text": "Stratus: a flat gray layer",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "g3",
-     "text": "Watch what a lower ceiling takes away. The visibility stays at 10 miles. But bring the overcast down, and the hill beside the departure path, 1,440 feet above the field, disappears into the cloud. You can still see for miles, but the room between the cloud and the ground is gone.",
-     "cite": []
+     "id": "b2",
+     "text": "You are squeezed between the cloud and the ground. A low ceiling takes away your height. The usual cause is stratus, a flat gray layer. Over land it is lowest at night and early in the morning, and it often lifts by late morning.",
+     "cite": [
+      "awh-18-12"
+     ]
     }
    ],
    "sfx": [
     {
-     "name": "wind",
+     "name": "cruise",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -21,
      "duck_db": -6
     }
    ]
@@ -113,37 +727,159 @@
   {
    "kind": "TEACH",
    "chapter": "Low visibility",
-   "about": "3D: the same view; the visibility drops and the landmark labels drop out from the farthest in",
-   "demo": "wx",
+   "about": "3D from the runway: the cloud stays high while the air thickens and the landmarks disappear, farthest first",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     3
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
+      0,
+      1.02,
+      -10
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.006,
+    "hazes": [
      {
-      "t": "@g4>Now lower the visibility instead. The cloud never moves-0.3",
-      "slide": "v",
-      "to": 5,
-      "dur": 6.0
-     }
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": -8
+      "t": [
+       "@c1>Now the other one. The cloud stays high.+0.04",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick.+0.64"
+      ],
+      "to": 0.085
      },
      {
-      "t": "@end",
-      "yaw": 8
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first.-0.26",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind+0.54"
+      ],
+      "to": 0.16
+     },
+     {
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines.-0.26",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then+0.74"
+      ],
+      "to": 0.42
+     }
+    ],
+    "ceil": [
+     {
+      "y": 3,
+      "z": [
+       60,
+       -120
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick.+0.04",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines.+0.04"
+      ],
+      "text": "Power plant",
+      "p": [
+       1.4,
+       1.9,
+       -37
+      ],
+      "dx": 130,
+      "dy": -150,
+      "kind": "no"
+     },
+     {
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind-0.36",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then the farm.+0.04"
+      ],
+      "text": "Wind turbines",
+      "p": [
+       -4.3,
+       2.3,
+       -26.4
+      ],
+      "dx": -40,
+      "dy": -160,
+      "kind": "no"
+     },
+     {
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then+0.04",
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then the farm.+0.04"
+      ],
+      "text": "Farm",
+      "p": [
+       -2.75,
+       0.4,
+       -10.6
+      ],
+      "dx": -90,
+      "dy": 150,
+      "kind": "no"
+     },
+     {
+      "t": [
+       "@c1>Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then the farm. Low visibility+0.04",
+       "@end"
+      ],
+      "text": "Low visibility: no distance",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big hot"
      }
     ]
    },
    "lines": [
     {
-     "id": "g4",
-     "text": "Now lower the visibility instead. The cloud never moves, but the landmarks fade out one at a time, from the farthest in. That is what the report measures: how far you can see and identify things, in statute miles.",
+     "id": "c1",
+     "text": "Now the other one. The cloud stays high. But the air turns thick. The power plant goes first. Then the wind turbines. Then the farm. Low visibility takes away your distance.",
      "cite": [
       "awh-24-11"
      ]
@@ -153,7 +889,7 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
@@ -161,79 +897,313 @@
   {
    "kind": "TEACH",
    "chapter": "The rule",
-   "about": "Board: 14 CFR 91.155(c) and (d) near an airport with a surface area",
-   "demo": "board",
+   "about": "3D from the side: the cloud just at the limit line, 1,000 feet up, with the airport below; the visibility limit is drawn along the ground",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "14 CFR 91.155, inside a surface area",
-    "title": "Two limits, both in the rule",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      0.95,
+      11.5
+     ],
+     "at": [
+      0,
+      0.98,
+      0
+     ],
+     "fov": 24
+    },
+    "mood": "dull",
+    "ceil": [
      {
-      "t": "@g5>Near an airport with controlled airspace down to the surface, the federal rule on basic VFR weather minimums sets both limits. No VFR flight beneath a ceiling-0.3",
-      "head": "Ceiling",
-      "body": "No VFR beneath a ceiling of less than",
-      "num": "1,000 ft",
-      "tn": "@g5>Near an airport with controlled airspace down to the surface, the federal rule on basic VFR weather minimums sets both limits. No VFR flight beneath a ceiling of less than 1,000 feet-1.0",
-      "tone": "amber"
-     },
-     {
-      "t": "@g5>Near an airport with controlled airspace down to the surface, the federal rule on basic VFR weather minimums sets both limits. No VFR flight beneath a ceiling of less than 1,000 feet, and no takeoff or landing-0.3",
-      "head": "Ground visibility",
-      "body": "No VFR takeoff or landing unless it is at least",
-      "num": "3 statute miles",
-      "tn": "@g5>Near an airport with controlled airspace down to the surface, the federal rule on basic VFR weather minimums sets both limits. No VFR flight beneath a ceiling of less than 1,000 feet, and no takeoff or landing under VFR unless the ground visibility is at least 3 statute miles-1.0",
-      "tone": "amber"
+      "y": 1.55,
+      "z": [
+       0.6,
+       -120
+      ]
      }
     ],
-    "train": "Simulated weather, for training only"
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 1.55,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.75,
+       0,
+       1.4
+      ],
+      "k": 0.34,
+      "from": 320,
+      "kt": 14
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@d1>At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below+0.04",
+       "@end"
+      ],
+      "y": 1,
+      "x0": -4.1,
+      "x1": 4.1,
+      "z": 1
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@d1>At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below+0.04",
+       "@end"
+      ],
+      "a": [
+       -3.2,
+       0,
+       1
+      ],
+      "b": [
+       -3.2,
+       1,
+       1
+      ]
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@d1>At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below {1,000|one thousand} feet. And no VFR takeoff or landing unless the visibility at the airport is+0.04",
+       "@end"
+      ],
+      "a": [
+       -2.4,
+       0.1,
+       1.7
+      ],
+      "b": [
+       3.6,
+       0.1,
+       1.7
+      ],
+      "color": "blue"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below+0.04",
+       "@end"
+      ],
+      "text": "Ceiling at least",
+      "p": [
+       -3.2,
+       0.62,
+       1
+      ],
+      "num": "1,000 ft",
+      "dx": 250,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@d1>At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below {1,000|one thousand} feet. And no VFR takeoff or landing unless the visibility at the airport is+0.04",
+       "@end"
+      ],
+      "text": "Visibility at least",
+      "p": [
+       1.9,
+       0.1,
+       1.7
+      ],
+      "num": "3 miles",
+      "dy": -52,
+      "line": false
+     }
+    ]
    },
    "lines": [
     {
-     "id": "g5",
-     "text": "Near an airport with controlled airspace down to the surface, the federal rule on basic VFR weather minimums sets both limits. No VFR flight beneath a ceiling of less than 1,000 feet, and no takeoff or landing under VFR unless the ground visibility is at least 3 statute miles.",
+     "id": "d1",
+     "text": "At an airport with controlled airspace down to the ground, the rules set a limit on both. Without a special clearance, no VFR flight beneath a ceiling below {1,000|one thousand} feet. And no VFR takeoff or landing unless the visibility at the airport is at least {3|three} miles.",
      "cite": [
       "cfr-91-155"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "SCENE",
    "chapter": "Fog",
-   "about": "3D from the air: a fog bank rolls in off the lake toward the field",
-   "demo": "wx",
+   "about": "3D: night over a valley with the airport in clear air; by dawn the valley is full of fog and the airport is gone",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     6
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.6,
+      1.5,
+      15
+     ],
+     "at": [
+      0.6,
+      1.2,
+      0
+     ],
+     "fov": 26
+    },
+    "mood": "night",
+    "moods": [
      {
-      "t": "@g6>And fog takes both at once. It is a cloud whose base is on the ground. It forms when the air near the ground cools to its dewpoint, or when moist air drifts-0.6",
-      "ctl": "go"
+      "t": [
+       "@e1>And fog takes away both at once. Fog is a cloud that sits on the ground.-1.16",
+       "@e1>And fog takes away both at once. Fog is a cloud that sits on the ground. An airport can be clear at bedtime,+0.44"
+      ],
+      "to": "dawn"
      }
     ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "dolly": 0
-     },
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>And fog takes away both at once. Fog is a cloud that sits on the ground.-0.56",
+         "@e1>And fog takes away both at once. Fog is a cloud that sits on the ground. An airport can be clear at bedtime,+0.84"
+        ],
+        "o": 0.9
+       }
+      ]
+     }
+    ],
+    "push": {
+     "from": 1,
+     "to": 1.06,
+     "x": 45,
+     "y": 62
+    },
+    "words": [
      {
-      "t": "@end",
-      "dolly": 300
+      "t": [
+       "@e1>And fog takes away both at once. Fog is a cloud that sits on the ground. An airport can be clear at bedtime, and+0.04",
+       "@end"
+      ],
+      "text": "The airport is in there",
+      "p": [
+       0.0,
+       0.15,
+       1.0
+      ],
+      "dx": 260,
+      "dy": -250,
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "g6",
-     "text": "And fog takes both at once. It is a cloud whose base is on the ground. It forms when the air near the ground cools to its dewpoint, or when moist air drifts over colder ground or water.",
+     "id": "e1",
+     "text": "And fog takes away both at once. Fog is a cloud that sits on the ground. An airport can be clear at bedtime, and closed at dawn.",
      "cite": [
-      "awh-18-2",
-      "awh-18-3",
-      "awh-18-4"
+      "awh-18-2"
      ]
     }
    ],
@@ -241,53 +1211,56 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
-   "kind": "SCENE",
-   "chapter": "This module",
-   "about": "3D from the air: the field and Departure Hill under a high overcast",
-   "demo": "wx",
+   "kind": "LIST",
+   "chapter": "In this module",
+   "about": "A board of the four videos that follow",
+   "demo": "wboard",
    "cfg": {
-    "study": [
-     "ceiling",
-     2
-    ],
-    "dock": false,
-    "cam": [
+    "title": "In this module",
+    "items": [
      {
-      "t": 0,
-      "yaw": -5
+      "t": "@f1>In this module:+0.04",
+      "head": "The key words",
+      "big": "1"
      },
      {
-      "t": "@end",
-      "yaw": 5
+      "t": "@f1>In this module: the key words,+0.04",
+      "head": "Which limit do you have?",
+      "big": "2"
+     },
+     {
+      "t": "@f1>In this module: the key words, how to tell which limit you have,+0.04",
+      "head": "How fog forms",
+      "big": "3"
+     },
+     {
+      "t": "@f1>In this module: the key words, how to tell which limit you have, how fog forms, and+0.04",
+      "head": "The mistakes",
+      "big": "4"
      }
-    ]
+    ],
+    "cols": 2,
+    "flat": "sky"
    },
    "lines": [
     {
-     "id": "g7",
-     "text": "In this module: the key terms, how to find which limit you have, fog forming on a calm night and fog blowing in off a lake, and the mistakes to avoid.",
+     "id": "f1",
+     "text": "In this module: the key words, how to tell which limit you have, how fog forms, and the mistakes to avoid.",
      "cite": []
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

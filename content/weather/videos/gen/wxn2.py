@@ -28,7 +28,7 @@ def cat(t, steps, box=None, title='Flight category', fs=46): return {'type': 'ca
 
 
 def v1():
-    v = WX(F + '/v1', 'wx-2-v1', 2, 1, 'Why it matters', 'How high, and how far', music=0, poster=24.0); S, E = v.S, v.E
+    v = WX(F + '/v1', 'wx-2-v1', 2, 1, 'Why it matters', 'How high, and how far', music=0, poster=9.5); S, E = v.S, v.E
     a1 = v.line('a1', 'Two things decide whether you can fly by looking outside. How high the cloud is. And how far you can see. They are not the same thing, and either one can stop you.', 'awh-24-16', 'awh-24-11')
     c3, d3 = ovc(3)
     v.sh('SCENE', 'Two limits', '3D from the side: the Cessna flies under a flat gray layer; one arrow measures up to the cloud, another measures out to the far landmarks',
@@ -66,7 +66,7 @@ PARKED = [plane((0, (.02, .075, 1.1), {'yaw': 90}), (400, (.02, .075, 1.1), {'ya
 
 
 def v2():
-    v = WX(F + '/v2', 'wx-2-v2', 2, 2, 'Key terms', 'Ceiling, visibility, mist and fog', music=1, poster=12.0); S, E = v.S, v.E
+    v = WX(F + '/v2', 'wx-2-v2', 2, 2, 'Key terms', 'Ceiling, visibility, mist and fog', music=1, poster=15.5); S, E = v.S, v.E
     a1 = v.line('a1', 'Start with the ceiling: the lowest layer that is broken or overcast. Here, cloud is scattered at 1,200 feet, and broken at 2,500. So the ceiling is 2,500 feet, even with cloud below it.', 'awh-24-16')
     v.sh('TEACH', 'Ceiling', '3D from the side: scattered puffs low, a broken layer above; the ceiling line is drawn on the broken layer; the report below',
          scene(cam=REPORT, land=OPEN, mood='day', clouds=[*bkn(2.5), *sct(1.2, sy=.85)], socks=[sock(kt=6, frm=160)], planes=[plane((0, (-6.6, 1.9, 1.2)), (16, (4.6, 2.05, 1.2)), k=2.2)],
@@ -99,7 +99,7 @@ def v2():
 
 
 def v3():
-    v = WX(F + '/v3', 'wx-2-v3', 2, 3, 'How it works', 'Which one limits you?', music=2, poster=20.0); S, E = v.S, v.E
+    v = WX(F + '/v3', 'wx-2-v3', 2, 3, 'How it works', 'Which one limits you?', music=2, poster=74); S, E = v.S, v.E
     a1 = v.line('a1', 'Here is an experiment. The visibility stays at 10 miles. Only the cloud moves. At 3,500 feet, this airport is VFR. At 2,000, marginal VFR. Below 1,000, it is IFR. Every landmark is still in sight, but look at the hill. Its top is 1,440 feet above the airport, and now it is inside the cloud.', 'awh-3-28')
     q = [3.5, (S('a1', 'At 2,000', -.8), S('a1', 'At 2,000', .5), 2), (S('a1', 'Below 1,000', -.8), S('a1', 'Below 1,000', .7), .9)]
     v.sh('TEACH', 'Move the cloud', '3D from the runway: only the ceiling moves; a colored tag shows the flight category changing while all landmarks stay in sight',
@@ -130,7 +130,7 @@ def v3():
 
 
 def v4():
-    v = WX(F + '/v4', 'wx-2-v4', 2, 4, 'Watch it done', 'Two fogs, two causes', music=3, poster=40.0); S, E = v.S, v.E
+    v = WX(F + '/v4', 'wx-2-v4', 2, 4, 'Watch it done', 'Two fogs, two causes', music=3, poster=57); S, E = v.S, v.E
     a1 = v.line('a1', 'A September evening. The report says calm wind, 10 miles, clear sky. Temperature 12, dewpoint 10. A spread of only 2 degrees. It looks like a perfect evening. It is also a fog warning.', 'awh-18-3', 'awh-18-2')
     v.sh('TEACH', 'A perfect evening', '3D: the airport in its valley at dusk under a clear sky, the wind sock hanging; the evening report below lights up group by group',
          scene(land=VALLEY, cam=VREP, mood='dusk', socks=[sock((-1.4, 0, 1.6), .5, kt=0)], words=[word([S('a1', 'A spread of'), '@end'], 'Spread', xy=[1560, 180], num='2 °C', nt=S('a1', '2 degrees'), kind='big')],
@@ -160,7 +160,7 @@ def v4():
 
 
 def v5():
-    v = WX(F + '/v5', 'wx-2-v5', 2, 5, 'Mistakes and recap', 'Clear enough to go?', music=4, poster=32.0); S, E = v.S, v.E
+    v = WX(F + '/v5', 'wx-2-v5', 2, 5, 'Mistakes and recap', 'Clear enough to go?', music=4, poster=60); S, E = v.S, v.E
     a1 = v.line('a1', 'Mistake one: checking only the ceiling. Here the cloud is broken at 4,500 feet. Plenty of room to climb. But the visibility is only 2 miles, so you cannot see where you are going. That is IFR. Always check both, and use the worse one.', 'awh-3-28')
     v.sh('TEACH', 'Mistake 1', '3D from the runway: high cloud, but thick air has swallowed everything past the farm',
          scene(land={**FIELD, 'landmarks': EYE_LM}, cam=FAR, mood='dull', haze=.02, hazes=[{'t': [S('a1', 'But the visibility', -.4), S('a1', '2 miles', .5)], 'to': .22}], ceil=[{'y': 4.5, 'z': [60, -120]}],

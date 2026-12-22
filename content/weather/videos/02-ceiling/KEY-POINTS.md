@@ -1,6 +1,6 @@
 # Section 6 videos, module 2 key points: ceiling, visibility and fog
 
-**Pending CFI review.** Checked against the FAA sources below on Dec 16, 2026: Aviation Weather Handbook
+**Pending CFI review.** Checked against the FAA sources below on Dec 16 and again on Dec 22, 2026: Aviation Weather Handbook
 FAA-H-8083-28B (2026 revision) chapters 3, 18 and 24, and 14 CFR 91.155(c) and (d) (eCFR). No airplane-specific (POH)
 numbers are used in this module.
 
@@ -42,6 +42,7 @@ fictional Aviationary Field (KXYZ); it is not real weather.
 | wx-2-v4 | Watch it done | Two fogs, two causes |
 | wx-2-v5 | Mistakes and recap | Clear enough to go? |
 
-Every 3D picture is the real Section 6 page (weather/), recorded frame by frame in its recording mode
-(weather/?rec=1): the same airport, cloud deck, landmarks and fog a student sees, with the lesson panel hidden. A
-number appears on screen only while the voice says it.
+Second version, December 22, 2026 (the first showed the Section 6 page in its recording mode). Every picture is drawn frame
+by frame from 3D models made for these videos (walkaround/src/plan/demo/wxf.js): farmland cut open like a slice of cake, a
+Cessna 172S, and computed clouds. Cloud and mountain heights are drawn to scale; airplanes and buildings are drawn larger,
+and the frame says so. The reports are the ones Study uses. A number appears on screen only as the voice says it.

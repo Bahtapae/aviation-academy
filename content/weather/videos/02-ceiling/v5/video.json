@@ -5,77 +5,154 @@
  "type": "Mistakes and recap",
  "title": "Clear enough to go?",
  "music": 4,
- "poster": 72.0,
- "verify": [],
+ "poster": 60.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Check both",
-   "about": "3D from the seat in mist under a high broken layer: the visibility group, then the cloud group",
-   "demo": "wx",
+   "chapter": "Mistake 1",
+   "about": "3D from the runway: high cloud, but thick air has swallowed everything past the farm",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S2.x3",
-     "mk": [
-      "landmarks"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
      ]
     },
-    "reports": [
-     "S2.x3"
-    ],
-    "reveal": [
-     [
+    "cam": {
+     "pos": [
+      0.0,
+      0.42,
+      2.3
+     ],
+     "at": [
       0,
-      "S2.x3#type"
+      1.02,
+      -10
      ],
-     [
-      0,
-      "S2.x3#station"
-     ],
-     [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500-0.8",
-      "S2.x3#sky0"
-     ],
-     [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.4",
-      "S2.x3#vis"
-     ],
-     [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles in mist-0.3",
-      "S2.x3#wx0"
-     ]
-    ],
-    "cam": [
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.02,
+    "hazes": [
      {
-      "t": 0,
-      "yaw": -6
-     },
-     {
-      "t": "@end",
-      "yaw": 4
+      "t": [
+       "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb.-0.36",
+       "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb. But the visibility is only+0.54"
+      ],
+      "to": 0.22
      }
     ],
-    "ring": [
-     [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500-0.8",
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.5",
-      "S2.x3#sky0"
-     ],
-     [
-      "@m1>Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles-0.4",
-      "@end",
-      "S2.x3#vis"
-     ]
+    "ceil": [
+     {
+      "y": 4.5,
+      "z": [
+       60,
+       -120
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 1",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake one: checking only the ceiling. Here the cloud is+0.04",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       960,
+       170
+      ],
+      "num": "4,500 ft",
+      "kind": "big",
+      "nt": "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at+0.04"
+     },
+     {
+      "t": [
+       "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb. But the visibility is only+0.04",
+       "@end"
+      ],
+      "text": "Visibility",
+      "xy": [
+       960,
+       285
+      ],
+      "num": "2 miles",
+      "kind": "big no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cat",
+      "t": "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb. But the visibility is only {2|two} miles, so you cannot see where you are going.+0.04",
+      "box": [
+       1320,
+       110,
+       540
+      ],
+      "fs": 46,
+      "label": "Flight category",
+      "steps": [
+       {
+        "t": "@a1>Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb. But the visibility is only {2|two} miles, so you cannot see where you are going.+0.04",
+        "k": "ifr"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "m1",
-     "text": "Mistake one: checking only the ceiling, or only the visibility. Either one can make the field IFR. Here, broken at 4,500 feet is no problem. But 2 miles in mist makes the field IFR. Check both, and the worse one decides.",
+     "id": "a1",
+     "text": "Mistake one: checking only the ceiling. Here the cloud is broken at {4,500|four thousand five hundred} feet. Plenty of room to climb. But the visibility is only {2|two} miles, so you cannot see where you are going. That is IFR. Always check both, and use the worse one.",
      "cite": [
       "awh-3-28"
      ]
@@ -85,112 +162,360 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Two more",
-   "about": "Board: categories are not the rules; valley reports and the hills",
-   "demo": "board",
+   "chapter": "Mistake 2",
+   "about": "3D behind two cards: the four colors marked as a warning, the rule marked as the limit",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Mistakes",
-    "title": "Two more traps",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": "@m2>Mistake two-0.3",
-      "head": "Categories are not rules",
-      "body": "VFR, MVFR, IFR and LIFR are for awareness; the limits are in 14 CFR 91.155",
-      "tone": "no"
+      "id": "deck2",
+      "x": -2.7,
+      "y": 3.4,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
      },
      {
-      "t": "@m3>Mistake three-0.3",
-      "head": "The valley is not the ridge",
-      "body": "A VFR ceiling at a valley station can hide mountains in cloud",
-      "tone": "no"
+      "id": "deck3",
+      "x": 4.9,
+      "y": 3.4,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
      }
     ],
-    "train": "Simulated weather, for training only"
+    "planes": [
+     {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.6,
+         0.9,
+         1.2
+        ]
+       },
+       {
+        "t": 15,
+        "p": [
+         4.6,
+         1.1,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "dim": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "k": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 2",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: treating the colors as the rules. Green, blue, red and purple+0.04",
+       "@end"
+      ],
+      "text": "A warning",
+      "xy": [
+       545,
+       830
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: treating the colors as the rules. Green, blue, red and purple are only a warning.+0.04",
+       "@end"
+      ],
+      "text": "The legal limit",
+      "xy": [
+       1400,
+       690
+      ],
+      "kind": "big hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cats",
+      "t": "@b1>Mistake two: treating the colors as the rules.+0.04",
+      "box": [
+       330,
+       200,
+       430
+      ],
+      "fs": 46,
+      "names": true,
+      "show": [
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules.+0.04",
+        "k": "vfr"
+       },
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules.+0.04",
+        "k": "mvfr"
+       },
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules.+0.04",
+        "k": "ifr"
+       },
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules.+0.04",
+        "k": "lifr"
+       }
+      ]
+     },
+     {
+      "type": "bigs",
+      "box": [
+       1110,
+       270,
+       620
+      ],
+      "t": "@b1>Mistake two: treating the colors as the rules. Green, blue, red and purple are only a warning.+0.04",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules. Green, blue, red and purple are only a warning.+0.04",
+        "a": "The rule",
+        "b": null
+       },
+       {
+        "t": "@b1>Mistake two: treating the colors as the rules. Green, blue, red and purple are only a warning. The legal limits come from the rule on basic VFR weather minimums, fourteen C F R+0.04",
+        "a": "91.155",
+        "b": "14 CFR",
+        "tone": "hot"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "m2",
-     "text": "Mistake two: treating the flight categories as the rules. The Handbook says they are only for awareness. The legal limits are in the rule on basic VFR weather minimums.",
+     "id": "b1",
+     "text": "Mistake two: treating the colors as the rules. Green, blue, red and purple are only a warning. The legal limits come from the rule on basic VFR weather minimums, fourteen C F R {91.155|ninety-one point one five five}.",
      "cite": [
       "awh-3-28",
       "cfr-91-155"
      ]
-    },
+    }
+   ],
+   "sfx": [
     {
-     "id": "m3",
-     "text": "Mistake three: trusting a good report from the valley in the hills. A station in a valley can report a VFR ceiling while a hiker on the ridge stands in fog.",
-     "cite": [
-      "awh-18-12"
-     ]
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "The evening clue",
-   "about": "3D from the air; the evening report with its clear sky, calm wind and small spread",
-   "demo": "wx",
+   "chapter": "Mistake 3",
+   "about": "3D slice of a ridge beside a valley airport: the same cloud layer is high above the runway and touches the ridge",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     5
-    ],
-    "reveal": [
-     [
+    "land": {
+     "file": "ridge",
+     "base": 1.45,
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": 6.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
       0,
-      "S3.m0253#type"
+      5.4,
+      22
      ],
-     [
+     "at": [
       0,
-      "S3.m0253#station"
+      4.0,
+      0
      ],
-     [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky-0.2",
-      "S3.m0253#sky0"
-     ],
-     [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind-0.2",
-      "S3.m0253#wind"
-     ],
-     [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10-0.5",
-      "S3.m0253#td"
-     ]
-    ],
-    "cam": [
+     "fov": 27
+    },
+    "mood": "dull",
+    "clouds": [
      {
-      "t": 0,
-      "dolly": 100
+      "id": "deck1",
+      "x": 0,
+      "y": 4.6,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "sy": 1.6,
+      "tint": [
+       0.95,
+       0.97,
+       0.99
+      ]
      },
      {
-      "t": "@end",
-      "dolly": 300
+      "id": "fog1",
+      "x": -0.6,
+      "y": 4.42,
+      "z": 1.7,
+      "w": 9,
+      "sy": 1.3,
+      "o": 0.85
      }
     ],
-    "ring": [
-     [
-      "@m4>Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10-0.5",
-      "@end",
-      "S3.m0253#td"
-     ]
+    "ceil": [
+     {
+      "y": 4.6,
+      "z": [
+       0.6,
+       -120
+      ],
+      "front": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Mistake three: trusting a good report from the valley. The airport down here reports cloud+0.04",
+       "@end"
+      ],
+      "a": [
+       4.5,
+       1.5,
+       1.0
+      ],
+      "b": [
+       4.5,
+       4.6,
+       1.0
+      ],
+      "color": "ok"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 3",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: trusting a good report from the valley. The airport down here reports cloud+0.04",
+       "@end"
+      ],
+      "text": "Valley: plenty of room",
+      "p": [
+       6.7,
+       3.4,
+       1.0
+      ],
+      "dx": 0,
+      "dy": 0,
+      "line": false,
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: trusting a good report from the valley. The airport down here reports cloud well above the runway, and that is true. But the ridge is higher than the runway, and up there,+0.04",
+       "@end"
+      ],
+      "text": "Ridge: in the cloud",
+      "p": [
+       -0.6,
+       4.7,
+       1.6
+      ],
+      "dx": -330,
+      "dy": -150,
+      "kind": "no"
+     }
     ]
    },
    "lines": [
     {
-     "id": "m4",
-     "text": "Mistake four: missing the fog in an evening report. Clear sky, calm wind, and temperature 12 with dewpoint 10: a spread of only 2 degrees. Be ready for fog by morning.",
+     "id": "c1",
+     "text": "Mistake three: trusting a good report from the valley. The airport down here reports cloud well above the runway, and that is true. But the ridge is higher than the runway, and up there, the same cloud is on the ground.",
      "cite": [
-      "awh-18-2",
-      "awh-18-3"
+      "awh-18-12"
      ]
     }
    ],
@@ -198,49 +523,608 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
-   "kind": "SCENE",
-   "chapter": "Wind and fog",
-   "about": "3D from the seat and the side: a low overcast deck just above the field, the hill hidden",
-   "demo": "wx",
+   "kind": "TEACH",
+   "chapter": "Mistake 4",
+   "about": "3D: a clear, calm evening in the valley with its report; at the end it is dawn and the airport is in fog",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat",
-      "side"
-     ],
-     "from": "S4.s1631",
-     "mk": []
-    },
-    "dock": false,
-    "chip": [
-     [
-      "@m5>And mistake five: expecting more wind to clear advection fog. Above about 15 knots it is lifted into low stratus-1.0",
-      "@end",
-      "Stronger wind: low stratus, not a clear sky"
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
      ]
-    ],
-    "cam": [
+    },
+    "cam": {
+     "pos": [
+      0.4,
+      1.7,
+      15
+     ],
+     "at": [
+      0.4,
+      1.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dusk",
+    "moods": [
      {
-      "t": 0,
-      "yaw": -5
+      "t": [
+       "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But+0.04",
+       "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But if you plan to leave at sunrise,+0.04"
+      ],
+      "to": "dawn"
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 0
+     }
+    ],
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But+0.54",
+         "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But if you plan to leave at sunrise,+0.64"
+        ],
+        "o": 0.9
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 4",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
      },
      {
-      "t": "@end",
-      "yaw": 5
+      "t": [
+       "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But if you plan to leave at sunrise,+0.04",
+       "@end"
+      ],
+      "text": "Plan for fog",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "180253Z"
+       ],
+       [
+        "wind",
+        "00000KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "CLR"
+       ],
+       [
+        "temp",
+        "12/10"
+       ],
+       [
+        "alt",
+        "A3018"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@d1>Mistake four: missing the fog in an evening report.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Clear sky"
+       },
+       {
+        "t": "@d1>Mistake four: missing the fog in an evening report. Clear sky.+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Calm wind"
+       },
+       {
+        "t": "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind.+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "12",
+        "tone": "no"
+       },
+       {
+        "t": "@d1>Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "12, dewpoint 10",
+        "body": "a small spread",
+        "tone": "no"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "m5",
-     "text": "And mistake five: expecting more wind to clear advection fog. Above about 15 knots it is lifted into low stratus: a low ceiling, not a clear sky.",
+     "id": "d1",
+     "text": "Mistake four: missing the fog in an evening report. Clear sky. Calm wind. Temperature {12|twelve}, dewpoint {10|ten}. It feels like the best evening of the year. But if you plan to leave at sunrise, plan for fog.",
+     "cite": [
+      "awh-18-3",
+      "awh-18-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 5",
+   "about": "3D from the side: fog over the field; the wind rises, the fog gets deeper, then lifts into a low layer",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ],
+     "lakes": [
+      {
+       "x": 6.6,
+       "z": -3.0,
+       "rx": 3.0,
+       "rz": 5.6
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.5,
+      14
+     ],
+     "at": [
+      0,
+      1.35,
+      0
+     ],
+     "fov": 26
+    },
+    "mood": "dull",
+    "haze": 0.03,
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 1.8,
+      "y": -0.04,
+      "z": 2.0,
+      "w": 10.5,
+      "o": 0.92,
+      "sy": 0.8,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "sy": 1.5
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.64"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": -2.4,
+      "y": -0.04,
+      "z": 0.8,
+      "w": 10.5,
+      "o": 0.92,
+      "sy": 0.8,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "sy": 1.5
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.64"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 3.0,
+      "y": -0.04,
+      "z": -0.8,
+      "w": 10.5,
+      "o": 0.92,
+      "sy": 0.8,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "sy": 1.5
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.64"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": -1.6,
+      "y": -0.04,
+      "z": -2.8,
+      "w": 10.5,
+      "o": 0.92,
+      "sy": 0.8,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "sy": 1.5
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.64"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 2.0,
+      "y": -0.04,
+      "z": -5.4,
+      "w": 10.5,
+      "o": 0.92,
+      "sy": 0.8,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "sy": 1.5
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.64"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "st1",
+      "x": -3.4,
+      "y": 0.5,
+      "z": 0.5,
+      "w": 9,
+      "flip": false,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.54",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.74"
+        ],
+        "o": 1,
+        "y": 1.0
+       }
+      ]
+     },
+     {
+      "id": "st1",
+      "x": 4.2,
+      "y": 0.5,
+      "z": -0.6,
+      "w": 9,
+      "flip": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.54",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.74"
+        ],
+        "o": 1,
+        "y": 1.0
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.6,
+      "from": 80,
+      "kt": 6,
+      "to": [
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04"
+        ],
+        "kt": 15
+       },
+       {
+        "t": [
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04",
+         "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.04"
+        ],
+        "kt": 25
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        0.35,
+        1.4
+       ],
+       [
+        3,
+        0.35,
+        1.4
+       ],
+       [
+        -6,
+        0.35,
+        1.4
+       ]
+      ],
+      "n": 6,
+      "sp": 2.0,
+      "w": 9,
+      "len": 1.5,
+      "wob": 0.12
+     },
+     {
+      "t": [
+       "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        0.7,
+        0.2
+       ],
+       [
+        3,
+        0.7,
+        0.2
+       ],
+       [
+        -6,
+        0.7,
+        0.2
+       ]
+      ],
+      "n": 6,
+      "sp": 2.0,
+      "w": 9,
+      "len": 1.5,
+      "wob": 0.12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 5",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper+0.04",
+       "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots.+0.04"
+      ],
+      "text": "Up to",
+      "xy": [
+       960,
+       170
+      ],
+      "num": "15 knots: deeper",
+      "nt": "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about+0.04",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that,+0.04",
+       "@end"
+      ],
+      "text": "Then a low ceiling",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake five: waiting for the wind to blow fog away. Fog that came in on the wind gets deeper as the wind picks up, to about {15|fifteen} knots. Stronger than that, it lifts into low cloud. You still have a low ceiling.",
      "cite": [
       "awh-18-4"
      ]
@@ -250,111 +1134,65 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
+     "gain_db": -16,
+     "duck_db": -5
     }
    ]
   },
   {
-   "kind": "TEACH",
+   "kind": "LIST",
    "chapter": "Recap",
-   "about": "Board: the module recap",
-   "demo": "board",
+   "about": "A board of the four things to keep",
+   "demo": "wboard",
    "cfg": {
-    "kicker": "Recap",
-    "title": "Ceiling, visibility and fog",
-    "layout": "grid",
-    "cols": 3,
+    "title": "Keep these four",
     "items": [
      {
-      "t": "@m6>To recap. The ceiling is-0.3",
-      "head": "Ceiling",
-      "body": "Lowest broken or overcast, or vertical visibility"
+      "t": "@f1>To recap.+0.04",
+      "head": "Check ceiling and visibility",
+      "big": "1"
      },
      {
-      "t": "@m6>To recap. The ceiling is the lowest broken or overcast layer, or a vertical visibility. Visibility is in statute miles-0.3",
-      "head": "Visibility",
-      "body": "Statute miles, through half the horizon"
+      "t": "@f1>To recap. Check the ceiling and the visibility.+0.04",
+      "head": "The worse one decides",
+      "big": "2"
      },
      {
-      "t": "@m6>To recap. The ceiling is the lowest broken or overcast layer, or a vertical visibility. Visibility is in statute miles, over at least half the horizon. The worse of the two-0.3",
-      "head": "Category",
-      "body": "The worse of the two; awareness only",
-      "tone": "amber"
+      "t": "@f1>To recap. Check the ceiling and the visibility. The worse one decides.+0.04",
+      "head": "Colors warn; 91.155 is the rule",
+      "big": "3",
+      "tn": 0
      },
      {
-      "t": "@m7>Inside the controlled airspace-0.3",
-      "head": "The rule",
-      "body": "Surface area: ceiling and ground visibility",
-      "num": "1,000 ft and 3 miles",
-      "tn": "@m7>Inside the controlled airspace around an airport, down to the surface, VFR needs a 1,000-foot ceiling and 3 miles-1.0",
-      "tone": "amber"
-     },
-     {
-      "t": "@m7>Inside the controlled airspace around an airport, down to the surface, VFR needs a 1,000-foot ceiling and 3 miles. And watch the spread-0.3",
-      "head": "Fog clues",
-      "body": "Small spread, clear night, light wind",
-      "tone": "no"
+      "t": "@f1>To recap. Check the ceiling and the visibility. The worse one decides. The colors are a warning, not the rule.+0.04",
+      "head": "Clear, calm, small spread: fog",
+      "big": "4"
      }
     ],
-    "train": "Simulated weather, for training only"
+    "cols": 2,
+    "flat": "sky"
    },
    "lines": [
     {
-     "id": "m6",
-     "text": "To recap. The ceiling is the lowest broken or overcast layer, or a vertical visibility. Visibility is in statute miles, over at least half the horizon. The worse of the two sets the category, and the categories are not the rules.",
+     "id": "f1",
+     "text": "To recap. Check the ceiling and the visibility. The worse one decides. The colors are a warning, not the rule. And a clear, calm night with a small spread means fog.",
      "cite": [
-      "awh-24-16",
-      "awh-24-11",
-      "awh-3-28"
+      "awh-3-28",
+      "awh-18-3"
      ]
     },
     {
-     "id": "m7",
-     "text": "Inside the controlled airspace around an airport, down to the surface, VFR needs a 1,000-foot ceiling and 3 miles. And watch the spread: small spread, clear night, light wind, be ready for fog.",
-     "cite": [
-      "cfr-91-155",
-      "awh-18-3"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "Next",
-   "about": "3D: a cold front from the side, with a thunderstorm on its leading edge",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "fronts",
-     3
-    ],
-    "dock": false,
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 1.0
-     },
-     {
-      "t": "@end",
-      "zoom": 0.92,
-      "fx": 0.5,
-      "fy": 0.4
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "m8",
-     "text": "Next, in module three: clouds, fronts and thunderstorms.",
+     "id": "f2",
+     "text": "Next: clouds, fronts and storms.",
      "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

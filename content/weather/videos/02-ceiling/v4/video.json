@@ -5,180 +5,184 @@
  "type": "Watch it done",
  "title": "Two fogs, two causes",
  "music": 3,
- "poster": 80.0,
- "verify": [],
+ "poster": 57.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "A clear, calm evening",
-   "about": "3D from the air over the field; the evening report on the desk",
-   "demo": "wx",
+   "chapter": "A perfect evening",
+   "about": "3D: the airport in its valley at dusk under a clear sky, the wind sock hanging; the evening report below lights up group by group",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     5
-    ],
-    "reveal": [
-     [
-      0,
-      "S3.m0253#type"
-     ],
-     [
-      0,
-      "S3.m0253#station"
-     ],
-     [
-      "@k1>Evening at Aviationary Field. The report: calm wind-0.2",
-      "S3.m0253#wind"
-     ],
-     [
-      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles-0.3",
-      "S3.m0253#vis"
-     ],
-     [
-      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear-0.3",
-      "S3.m0253#sky0"
-     ],
-     [
-      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12-0.3",
-      "S3.m0253#td"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "dolly": 0
-     },
-     {
-      "t": "@end",
-      "dolly": 200
-     }
-    ],
-    "ring": [
-     [
-      "@k1>Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12 and dewpoint 10. A spread of only 2 degrees-0.3",
-      "@end",
-      "S3.m0253#td"
-     ]
-    ]
-   },
-   "lines": [
-    {
-     "id": "k1",
-     "text": "Evening at Aviationary Field. The report: calm wind, 10 miles, sky clear, temperature 12 and dewpoint 10. A spread of only 2 degrees.",
-     "cite": [
-      "awh-24-10",
-      "awh-24-18"
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
      ]
     },
-    {
-     "id": "k2",
-     "text": "The Handbook lists what favors radiation fog: moist air near the ground, clear skies, and light wind. Under a clear sky the ground loses heat all night, and chills the air lying on it.",
-     "cite": [
-      "awh-18-3"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The night passes",
-   "about": "3D from the air: the night is shown in dawn light; fog grows from the low ground and covers the field; the morning report arrives",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "ceiling",
-     5
-    ],
-    "acts": [
+    "cam": {
+     "pos": [
+      0.4,
+      1.7,
+      15
+     ],
+     "at": [
+      0.4,
+      1.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dusk",
+    "socks": [
      {
-      "t": "@k3>Let the night pass-0.2",
-      "ctl": "go"
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 0
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S3.m0253#type"
-     ],
-     [
-      0,
-      "S3.m1153#type"
-     ],
-     [
-      0,
-      "S3.m0253#station"
-     ],
-     [
-      0,
-      "S3.m1153#station"
-     ],
-     [
-      0,
-      "S3.m0253#wind"
-     ],
-     [
-      0,
-      "S3.m0253#vis"
-     ],
-     [
-      0,
-      "S3.m0253#sky0"
-     ],
-     [
-      0,
-      "S3.m0253#td"
-     ],
-     [
-      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind-0.3",
-      "S3.m1153#wind"
-     ],
-     [
-      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog-0.4",
-      "S3.m1153#vis"
-     ],
-     [
-      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog-0.2",
-      "S3.m1153#wx0"
-     ],
-     [
-      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet-0.9",
-      "S3.m1153#sky0"
-     ]
-    ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "dolly": 0
-     },
-     {
-      "t": "@end",
-      "dolly": 400
+      "t": [
+       "@a1>A September evening. The report says calm wind, {10|ten} miles, clear sky. Temperature {12|twelve}, dewpoint {10|ten}.+0.04",
+       "@end"
+      ],
+      "text": "Spread",
+      "xy": [
+       1560,
+       180
+      ],
+      "num": "2 °C",
+      "nt": "@a1>A September evening. The report says calm wind, {10|ten} miles, clear sky. Temperature {12|twelve}, dewpoint {10|ten}. A spread of only+0.04",
+      "kind": "big"
      }
     ],
-    "ring": [
-     [
-      "@k3>Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet-0.8",
-      "@end",
-      "S3.m1153#sky0"
-     ]
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "180253Z"
+       ],
+       [
+        "wind",
+        "00000KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "CLR"
+       ],
+       [
+        "temp",
+        "12/10"
+       ],
+       [
+        "alt",
+        "A3018"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@a1>A September evening. The report says+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "Calm wind"
+       },
+       {
+        "t": "@a1>A September evening. The report says calm wind,+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "10 miles"
+       },
+       {
+        "t": "@a1>A September evening. The report says calm wind, {10|ten} miles,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Clear sky"
+       },
+       {
+        "t": "@a1>A September evening. The report says calm wind, {10|ten} miles, clear sky.+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "12, dewpoint 10"
+       },
+       {
+        "t": "@a1>A September evening. The report says calm wind, {10|ten} miles, clear sky. Temperature {12|twelve}, dewpoint {10|ten}. A spread of only+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "12, dewpoint 10",
+        "body": "only 2 degrees apart"
+       },
+       {
+        "t": "@a1>A September evening. The report says calm wind, {10|ten} miles, clear sky. Temperature {12|twelve}, dewpoint {10|ten}. A spread of only {2|two} degrees. It looks like a perfect evening.+0.04",
+        "k": [
+         "wind",
+         "sky1",
+         "temp"
+        ],
+        "head": "Calm, clear, small spread",
+        "body": "a fog warning",
+        "tone": "no"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "k3",
-     "text": "Let the night pass. Fog forms in the low ground first and spreads. By dawn the air at the ground has cooled to its dewpoint: the report shows calm wind, a half mile in fog, and a vertical visibility of 300 feet.",
+     "id": "a1",
+     "text": "A September evening. The report says calm wind, {10|ten} miles, clear sky. Temperature {12|twelve}, dewpoint {10|ten}. A spread of only {2|two} degrees. It looks like a perfect evening. It is also a fog warning.",
      "cite": [
       "awh-18-3",
-      "awh-24-15"
+      "awh-18-2"
      ]
     }
    ],
@@ -186,45 +190,450 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
-   "kind": "SCENE",
-   "chapter": "Dawn",
-   "about": "3D from the seat at dawn in fog: the runway fades a short way ahead",
-   "demo": "wx",
+   "kind": "TEACH",
+   "chapter": "What happens at night",
+   "about": "3D: night over the valley; red arrows of heat leave the ground, cold air slides down the slopes, and fog begins in the bottom",
+   "demo": "wxf",
    "cfg": {
-    "scene": {
-     "place": "airport",
-     "views": [
-      "seat"
-     ],
-     "from": "S3.m1153",
-     "mk": []
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
+     ]
     },
-    "dock": false,
-    "cam": [
+    "cam": {
+     "pos": [
+      0.4,
+      1.7,
+      15
+     ],
+     "at": [
+      0.4,
+      1.5,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "night",
+    "socks": [
      {
-      "t": 0,
-      "yaw": -5,
-      "pitch": 1
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.5,
+      "from": 320,
+      "kt": 0
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        -4.4,
+        0.25,
+        1
+       ],
+       [
+        -4.4,
+        1.2,
+        1
+       ],
+       [
+        -4.4,
+        2.7,
+        1
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
      },
      {
-      "t": "@end",
-      "yaw": 5,
-      "pitch": 2
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        -2.4,
+        0.25,
+        0.4
+       ],
+       [
+        -2.4,
+        1.2,
+        0.4
+       ],
+       [
+        -2.4,
+        2.7,
+        0.4
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        -0.4,
+        0.25,
+        1
+       ],
+       [
+        -0.4,
+        1.2,
+        1
+       ],
+       [
+        -0.4,
+        2.7,
+        1
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        1.8,
+        0.25,
+        0.4
+       ],
+       [
+        1.8,
+        1.2,
+        0.4
+       ],
+       [
+        1.8,
+        2.7,
+        0.4
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        3.8,
+        0.25,
+        1
+       ],
+       [
+        3.8,
+        1.2,
+        1
+       ],
+       [
+        3.8,
+        2.7,
+        1
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it.+0.04"
+      ],
+      "path": [
+       [
+        5.4,
+        0.25,
+        0.4
+       ],
+       [
+        5.4,
+        1.2,
+        0.4
+       ],
+       [
+        5.4,
+        2.7,
+        0.4
+       ]
+      ],
+      "n": 4,
+      "sp": 2.4,
+      "w": 8,
+      "len": 0.6,
+      "wob": 0.08,
+      "color": "#FF7A4A"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -6.4,
+        1.0,
+        0.6
+       ],
+       [
+        -4.2,
+        0.52,
+        0.6
+       ],
+       [
+        -1.6,
+        0.16,
+        0.6
+       ]
+      ],
+      "n": 5,
+      "sp": 2.6,
+      "w": 9,
+      "len": 0.9,
+      "wob": 0.05,
+      "color": "#8CC7FF"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        6.8,
+        1.0,
+        0.6
+       ],
+       [
+        4.8,
+        0.5,
+        0.6
+       ],
+       [
+        2.4,
+        0.16,
+        0.6
+       ]
+      ],
+      "n": 5,
+      "sp": 2.6,
+      "w": 9,
+      "len": 0.9,
+      "wob": 0.05,
+      "color": "#8CC7FF"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -6.0,
+        1.1,
+        -1.5
+       ],
+       [
+        -3.6,
+        0.5,
+        -1.2
+       ],
+       [
+        -1.0,
+        0.16,
+        -0.8
+       ]
+      ],
+      "n": 5,
+      "sp": 2.6,
+      "w": 9,
+      "len": 0.9,
+      "wob": 0.05,
+      "color": "#8CC7FF"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        6.6,
+        1.1,
+        -1.5
+       ],
+       [
+        4.4,
+        0.5,
+        -1.2
+       ],
+       [
+        1.6,
+        0.16,
+        -0.8
+       ]
+      ],
+      "n": 5,
+      "sp": 2.6,
+      "w": 9,
+      "len": 0.9,
+      "wob": 0.05,
+      "color": "#8CC7FF"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places.+0.04",
+         "@end"
+        ],
+        "o": 0.62
+       }
+      ],
+      "sy": 0.7
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>With no cloud above, the ground+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night.+0.64"
+      ],
+      "text": "Heat escapes",
+      "xy": [
+       960,
+       210
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy,+0.04",
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places.+0.04"
+      ],
+      "text": "Cold air drains down",
+      "xy": [
+       960,
+       210
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places. When it cools down to its dewpoint, fog appears there first. That takes three things:+0.04",
+       "@end"
+      ],
+      "text": "Clear sky",
+      "xy": [
+       560,
+       210
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places. When it cools down to its dewpoint, fog appears there first. That takes three things: a clear sky,+0.04",
+       "@end"
+      ],
+      "text": "Light wind",
+      "xy": [
+       880,
+       210
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places. When it cools down to its dewpoint, fog appears there first. That takes three things: a clear sky, a light wind,+0.04",
+       "@end"
+      ],
+      "text": "Moist air",
+      "xy": [
+       1200,
+       210
+      ],
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "k4",
-     "text": "That is a ceiling too. Radiation fog usually burns off after sunrise, and generally before noon unless cloud moves in over it. So a field that was clear at bedtime can be closed at dawn.",
+     "id": "b1",
+     "text": "With no cloud above, the ground gives off its heat all night. The cold ground chills the air touching it. Cold air is heavy, so it drains into the low places. When it cools down to its dewpoint, fog appears there first. That takes three things: a clear sky, a light wind, and moist air near the ground.",
      "cite": [
-      "awh-24-16",
       "awh-18-3"
      ]
     }
@@ -233,97 +642,193 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Wind off the lake",
-   "about": "3D from the air: the fog bank moves west from the lake over the field; the special report arrives",
-   "demo": "wx",
+   "chapter": "Dawn: radiation fog",
+   "about": "3D: dawn; the valley and the airport are full of fog; the morning report below; at the end the fog thins as the sun climbs",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "ceiling",
-     6
-    ],
-    "acts": [
+    "land": {
+     "kind": "valley",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.4,
+      1.7,
+      15
+     ],
+     "at": [
+      0.4,
+      1.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dawn",
+    "clouds": [
      {
-      "t": "@k6>The bank rolls across-0.4",
-      "ctl": "go"
+      "id": "fog1",
+      "x": 0,
+      "y": -0.05,
+      "w": 14,
+      "rows": [
+       2.36,
+       1.6,
+       0.6,
+       -0.8,
+       -2.6,
+       -5
+      ],
+      "o": 0.92,
+      "tint": [
+       0.95,
+       0.98,
+       1.02
+      ],
+      "to": [
+       {
+        "t": [
+         "@c1>By dawn, the report has changed: half a mile in fog, vertical visibility {300|three hundred} feet, temperature {6|six}, dewpoint {6|six}. The airport that was wide open at bedtime is closed. This is radiation fog. It usually clears after sunrise, or later in the morning,+0.04",
+         "@end"
+        ],
+        "o": 0.3
+       }
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S4.m1553#type"
-     ],
-     [
-      0,
-      "S4.s1631#type"
-     ],
-     [
-      0,
-      "S4.m1553#station"
-     ],
-     [
-      0,
-      "S4.s1631#station"
-     ],
-     [
-      "@k5>A different day. Mid-morning, some cloud, and an east wind, from {080|zero eight zero} at 8 knots-0.6",
-      "S4.m1553#wind"
-     ],
-     [
-      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet-0.5",
-      "S4.s1631#sky0"
-     ],
-     [
-      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist-0.4",
-      "S4.s1631#vis"
-     ],
-     [
-      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist-0.2",
-      "S4.s1631#wx0"
-     ]
-    ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "dolly": 0
-     },
-     {
-      "t": "@end",
-      "dolly": 500
+      "t": [
+       "@c1>By dawn, the report has changed: half a mile in fog, vertical visibility {300|three hundred} feet, temperature {6|six}, dewpoint {6|six}. The airport that was wide open at bedtime is closed.+0.04",
+       "@end"
+      ],
+      "text": "Radiation fog",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot"
      }
     ],
-    "ring": [
-     [
-      "@k5>A different day. Mid-morning, some cloud, and an east wind, from {080|zero eight zero} at 8 knots-0.4",
-      "@k6>The bank-0.3",
-      "S4.m1553#wind"
-     ],
-     [
-      "@k6>The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet-0.4",
-      "@end",
-      "S4.s1631#sky0"
-     ]
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "181153Z"
+       ],
+       [
+        "auto",
+        "AUTO"
+       ],
+       [
+        "wind",
+        "00000KT"
+       ],
+       [
+        "vis",
+        "1/2SM"
+       ],
+       [
+        "wx",
+        "FG"
+       ],
+       [
+        "sky1",
+        "VV003"
+       ],
+       [
+        "temp",
+        "06/06"
+       ],
+       [
+        "alt",
+        "A3021"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@c1>By dawn, the report has changed:+0.04",
+        "k": [
+         "vis",
+         "wx"
+        ],
+        "head": "Half a mile, in fog"
+       },
+       {
+        "t": "@c1>By dawn, the report has changed: half a mile in fog,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Vertical visibility"
+       },
+       {
+        "t": "@c1>By dawn, the report has changed: half a mile in fog, vertical visibility+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Vertical visibility 300 feet",
+        "body": "this is the ceiling"
+       },
+       {
+        "t": "@c1>By dawn, the report has changed: half a mile in fog, vertical visibility {300|three hundred} feet,+0.04",
+        "k": [
+         "temp"
+        ],
+        "head": "6 and 6",
+        "body": "no gap left"
+       }
+      ]
+     }
     ]
    },
    "lines": [
     {
-     "id": "k5",
-     "text": "A different day. Mid-morning, some cloud, and an east wind, from {080|zero eight zero} at 8 knots, off the lake. No clear night is needed here. Advection fog forms when the wind carries moist air over a colder surface.",
+     "id": "c1",
+     "text": "By dawn, the report has changed: half a mile in fog, vertical visibility {300|three hundred} feet, temperature {6|six}, dewpoint {6|six}. The airport that was wide open at bedtime is closed. This is radiation fog. It usually clears after sunrise, or later in the morning, as the ground warms.",
      "cite": [
-      "awh-18-4"
-     ]
-    },
-    {
-     "id": "k6",
-     "text": "The bank rolls across the field. Thirty-six minutes later, a special: overcast at 400 feet, 2 miles in mist. From 10 miles to 2, in just over half an hour.",
-     "cite": [
-      "awh-24-6"
+      "awh-18-3",
+      "awh-24-16"
      ]
     }
    ],
@@ -331,55 +836,845 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Two fogs",
-   "about": "Board: radiation fog and advection fog side by side",
-   "demo": "board",
+   "chapter": "A wind off the lake",
+   "about": "3D from the side: a lake lies to the right of the airport; the wind blows from it and a fog bank rolls in over the runway",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Watch it done",
-    "title": "Two fogs, two causes",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ],
+     "lakes": [
+      {
+       "x": 6.6,
+       "z": -3.0,
+       "rx": 3.0,
+       "rz": 5.6
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      1.4,
+      1.5,
+      15
+     ],
+     "at": [
+      1.4,
+      1.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@k7>Radiation fog needs-0.3",
-      "head": "Radiation fog",
-      "body": "Clear night, light wind, small spread. Forms in low ground first; burns off after sunrise"
-     },
-     {
-      "t": "@k7>Radiation fog needs a clear, calm night. Advection fog can come-0.3",
-      "head": "Advection fog",
-      "body": "Wind carries moist air over a colder surface. Day or night, under cloud"
-     },
-     {
-      "t": "@k7>Radiation fog needs a clear, calm night. Advection fog can come in daylight, under cloud. A wind up to about 15 knots deepens it. A stronger one lifts it-0.3",
-      "head": "Stronger wind",
-      "body": "Lifts advection fog into low stratus",
-      "tone": "amber"
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air. As it slides across, it cools to its dewpoint,-0.96",
+       "@end"
+      ],
+      "to": "dull"
      }
     ],
-    "train": "Simulated weather, for training only"
+    "hazes": [
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air. As it slides across, it cools to its dewpoint,+1.64"
+      ],
+      "to": 0.035
+     }
+    ],
+    "haze": 0.012,
+    "clouds": [
+     {
+      "id": "cu5",
+      "x": -3.9,
+      "y": 2.0,
+      "z": -0.6,
+      "w": 1.7,
+      "sh": true
+     },
+     {
+      "id": "cu3",
+      "x": 4.6,
+      "y": 2.0,
+      "z": -1.2,
+      "w": 2.1,
+      "sh": true
+     },
+     {
+      "id": "fog1",
+      "x": 10.0,
+      "y": -0.04,
+      "z": 2.0,
+      "w": 9.5,
+      "o": 0,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.-0.36",
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+1.24"
+        ],
+        "o": 0.92
+       },
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+         "@end"
+        ],
+        "x": 1.8000000000000007
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 10.6,
+      "y": -0.04,
+      "z": 0.8,
+      "w": 9.5,
+      "o": 0,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.-0.36",
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+1.24"
+        ],
+        "o": 0.92
+       },
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+         "@end"
+        ],
+        "x": 2.4000000000000004
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 11.2,
+      "y": -0.04,
+      "z": -0.8,
+      "w": 9.5,
+      "o": 0,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.-0.36",
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+1.24"
+        ],
+        "o": 0.92
+       },
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+         "@end"
+        ],
+        "x": 3.0
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": 11.6,
+      "y": -0.04,
+      "z": -2.8,
+      "w": 9.5,
+      "o": 0,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.-0.36",
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+1.24"
+        ],
+        "o": 0.92
+       },
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+         "@end"
+        ],
+        "x": 3.4000000000000004
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 12.4,
+      "y": -0.04,
+      "z": -5.4,
+      "w": 9.5,
+      "o": 0,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.-0.36",
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+1.24"
+        ],
+        "o": 0.92
+       },
+       {
+        "t": [
+         "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04",
+         "@end"
+        ],
+        "x": 4.200000000000001
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.6,
+      "from": 80,
+      "kt": 9
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        0.7,
+        1.4
+       ],
+       [
+        4,
+        0.7,
+        1.4
+       ],
+       [
+        0,
+        0.7,
+        1.4
+       ],
+       [
+        -6,
+        0.7,
+        1.4
+       ]
+      ],
+      "n": 5,
+      "sp": 2.8,
+      "w": 8,
+      "len": 1.4,
+      "wob": 0.1
+     },
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        1.1,
+        0
+       ],
+       [
+        4,
+        1.1,
+        0
+       ],
+       [
+        0,
+        1.1,
+        0
+       ],
+       [
+        -6,
+        1.1,
+        0
+       ]
+      ],
+      "n": 5,
+      "sp": 2.8,
+      "w": 8,
+      "len": 1.4,
+      "wob": 0.1
+     },
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        1.5,
+        -1.4
+       ],
+       [
+        4,
+        1.5,
+        -1.4
+       ],
+       [
+        0,
+        1.5,
+        -1.4
+       ],
+       [
+        -6,
+        1.5,
+        -1.4
+       ]
+      ],
+      "n": 5,
+      "sp": 2.8,
+      "w": 8,
+      "len": 1.4,
+      "wob": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in+0.04",
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04"
+      ],
+      "text": "Lake",
+      "p": [
+       5.6,
+       0.02,
+       -1.2
+      ],
+      "dx": 60,
+      "dy": -150
+     },
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and+0.04",
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air.+0.04"
+      ],
+      "text": "East wind",
+      "p": [
+       1.2,
+       1.5,
+       0
+      ],
+      "dy": -90,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air. As it slides across, it cools to its dewpoint,+0.04",
+       "@end"
+      ],
+      "text": "Fog bank",
+      "p": [
+       2.8,
+       0.5,
+       1.6
+      ],
+      "dx": 130,
+      "dy": -200,
+      "kind": "big"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "k7",
-     "text": "Radiation fog needs a clear, calm night. Advection fog can come in daylight, under cloud. A wind up to about 15 knots deepens it. A stronger one lifts it into low stratus, rather than clearing it away.",
+     "id": "d1",
+     "text": "Now a different day. Mid-morning, {10|ten} miles of visibility, and an east wind blowing in from the lake. The air is moist, and the ground is colder than the air. As it slides across, it cools to its dewpoint, and a bank of fog rolls over the airport.",
      "cite": [
       "awh-18-4"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Advection fog",
+   "about": "3D from the side: the field under the fog bank with the new report; then the wind picks up and the fog lifts into a low flat layer",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ],
+     "lakes": [
+      {
+       "x": 6.6,
+       "z": -3.0,
+       "rx": 3.0,
+       "rz": 5.6
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.7,
+      15
+     ],
+     "at": [
+      0,
+      1.25,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "haze": 0.035,
+    "clouds": [
+     {
+      "id": "fog1",
+      "x": 1.8,
+      "y": -0.04,
+      "z": 2.0,
+      "w": 10.5,
+      "o": 0.92,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.34"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": -2.4,
+      "y": -0.04,
+      "z": 0.8,
+      "w": 10.5,
+      "o": 0.92,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.34"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 3.0,
+      "y": -0.04,
+      "z": -0.8,
+      "w": 10.5,
+      "o": 0.92,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.34"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog2",
+      "x": -1.6,
+      "y": -0.04,
+      "z": -2.8,
+      "w": 10.5,
+      "o": 0.92,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.34"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": 2.0,
+      "y": -0.04,
+      "z": -5.4,
+      "w": 10.5,
+      "o": 0.92,
+      "tint": [
+       0.94,
+       0.97,
+       1.0
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.34"
+        ],
+        "o": 0,
+        "y": 0.5
+       }
+      ]
+     },
+     {
+      "id": "st1",
+      "x": -3.4,
+      "y": 0.5,
+      "z": 0.5,
+      "w": 9,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.64",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.54"
+        ],
+        "o": 1,
+        "y": 0.95
+       }
+      ]
+     },
+     {
+      "id": "st1",
+      "x": 4.2,
+      "y": 0.5,
+      "z": -0.6,
+      "w": 9,
+      "flip": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.64",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.54"
+        ],
+        "o": 1,
+        "y": 0.95
+       }
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -1.4,
+       0,
+       1.6
+      ],
+      "k": 0.6,
+      "from": 80,
+      "kt": 10,
+      "to": [
+       {
+        "t": [
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+         "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than+0.04"
+        ],
+        "kt": 24
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        0.35,
+        1.4
+       ],
+       [
+        3,
+        0.35,
+        1.4
+       ],
+       [
+        -6,
+        0.35,
+        1.4
+       ]
+      ],
+      "n": 6,
+      "sp": 1.7,
+      "w": 9,
+      "len": 1.6,
+      "wob": 0.12
+     },
+     {
+      "t": [
+       "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        8.4,
+        0.7,
+        0.2
+       ],
+       [
+        3,
+        0.7,
+        0.2
+       ],
+       [
+        -6,
+        0.7,
+        0.2
+       ]
+      ],
+      "n": 6,
+      "sp": 1.7,
+      "w": 9,
+      "len": 1.6,
+      "wob": 0.12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet.+0.04",
+       "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind.+0.04"
+      ],
+      "text": "Advection fog",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear.+0.04",
+       "@end"
+      ],
+      "text": "Low cloud, not a clear sky",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "SPECI"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "021631Z"
+       ],
+       [
+        "wind",
+        "08010KT"
+       ],
+       [
+        "vis",
+        "2SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC004"
+       ],
+       [
+        "temp",
+        "09/08"
+       ],
+       [
+        "alt",
+        "A3010"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@e1>Less than {40|forty} minutes later:+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "2 miles"
+       },
+       {
+        "t": "@e1>Less than {40|forty} minutes later: {2|two} miles,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast"
+       },
+       {
+        "t": "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast at 400 feet"
+       },
+       {
+        "t": "@e1>Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky.+0.04",
+        "k": [
+         "wind"
+        ],
+        "head": "It needs wind"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Less than {40|forty} minutes later: {2|two} miles, overcast at {400|four hundred} feet. This is advection fog. It usually covers more ground, and lasts longer. It does not need night, or a clear sky. It needs wind. And if the wind gets much stronger than {15|fifteen} knots, it does not clear. It lifts into a low gray layer.",
+     "cite": [
+      "awh-18-4",
+      "awh-18-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

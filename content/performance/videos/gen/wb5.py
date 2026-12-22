@@ -36,7 +36,7 @@ def v1():
     b1 = v.line('b1', 'Climb into a 10-knot headwind, and you cross the ground slowly. You reach the ridge at 1,586 feet, and you clear it. Climb with a 10-knot tailwind, and you get there sooner, at only 1,204 feet. You do not.', 'wb-tables', 'phak-11-7')
     b2 = v.line('b2', 'It is the same airplane, with the same climb rate. Only the wind is different. So you cannot judge a ridge until you know your speed over the ground. In this module, you will turn feet per minute into feet per mile.', 'phak-11-7')
     v.shot('TEACH', 'Two climbs, one ridge', 'Study\'s climb picture: the ridge to scale, the climb into the wind above it, the climb with the wind into it',
-           'wbf', wb(flat='sky', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('paths', [70, 190, 1200], 0.3, xMax=4.4, yMax=2150, ridge=RIDGE_PIC, lines=[
                    {'t': [c('b1', 'Climb into', 0), c('b1', '1,586 feet,', 0.6)], 'k': 555 * 60 / 63, 'x': 3.75, 'name': 'Into the wind', 'nx': 1.5, 'num': {'t': c('b1', '1,586 feet,', -1.3), 'x': 3, 's': '1,586 ft'}},
                    {'t': [c('b1', 'Climb with a', 0), c('b1', '1,204 feet.', -1.2)], 'k': 555 * 60 / 83, 'x': 2.89, 'tone': 'b', 'name': 'With the wind', 'nx': 1.6, 'below': True, 'hit': c('b1', '1,204 feet.', -0.6), 'num': {'t': c('b1', '1,204 feet.', -1.3), 'x': 2.89, 's': '1,204 ft', 'an': 'start', 'dx': 130, 'dy': 14}}]),
@@ -69,7 +69,7 @@ def v2():
 
     b3 = v.line('b3', 'Two speeds go with them. {VX|V X} is the best angle of climb. It gains the most height in the shortest distance, so it is for obstacles. {VY|V Y} is the best rate of climb. It gains the most height in the shortest time.', 'phak-11-7')
     v.shot('TEACH', 'Best angle, best rate', 'Two airplanes climb from the same spot for the same time: V X steeper, over the trees; V Y farther and higher (drawn for the idea, not to scale)',
-           'wbf', wb(flat='sky', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('paths', [70, 190, 1120], 0.3, xMax=10, yMax=5.2, note='Not to scale', trees={'x': 4.1, 'h': 1.45}, level=c('b3', 'It gains the most height in the shortest time.', -0.3), lines=[
                    {'t': [c('b3', 'is the best angle', -0.3), c('b3', 'so it is for', 1.2)], 'k': 0.66, 'x': 5.0, 'name': 'VX', 'nx': 2.4},
                    {'t': [c('b3', 'is the best rate', -0.3), c('b3', 'It gains the most height in the shortest time.', -0.5)], 'k': 0.47, 'x': 8.6, 'tone': 'b', 'name': 'VY', 'nx': 6.4}]),
@@ -94,7 +94,7 @@ def v2():
 
 # ---------------------------------------------------------------- v3 How it works
 def v3():
-    v = WBVideo(F + '/v3', 'wb-5-v3', 5, 3, 'How it works', 'From the tables to the ridge and the fuel', music=3, poster=20.0, verify=[VERIFY_TAB, VERIFY_GS])
+    v = WBVideo(F + '/v3', 'wb-5-v3', 5, 3, 'How it works', 'From the tables to the ridge and the fuel', music=3, poster=41.0, verify=[VERIFY_TAB, VERIFY_GS])
     c = v.cue
     a1 = v.line('a1', 'Start with the ridge. At 4,000 feet and 20 degrees, the table says 555 feet per minute.', 'wb-tables', 'phak-11-23')
     a2 = v.line('a2', 'We climb at 73 knots, into a 10-knot headwind, so we cross the ground at 63. Take the climb rate, times 60, divided by groundspeed. That is 529 feet for every mile.', 'wb-tables', 'phak-11-7')
@@ -130,7 +130,7 @@ def v3():
 
 # ---------------------------------------------------------------- v4 Watch it done
 def v4():
-    v = WBVideo(F + '/v4', 'wb-5-v4', 5, 4, 'Watch it done', 'Go or no go: one whole departure', music=0, poster=6.0, verify=[VERIFY_POH, VERIFY_TAB, VERIFY_MARGIN])
+    v = WBVideo(F + '/v4', 'wb-5-v4', 5, 4, 'Watch it done', 'Go or no go: one whole departure', music=0, poster=97.0, verify=[VERIFY_POH, VERIFY_TAB, VERIFY_MARGIN])
     c = v.cue
     a1 = v.line('a1', 'Three friends want to go camping. The field is at 4,500 feet. It is 30 degrees. The runway is 3,800 feet long, with trees at the end. Do we go?', 'acs-if', 'cfr-91-103')
     b1 = v.line('b1', 'First, the loading. The weight, 2,451 pounds, is fine. But the CG is 47.60, behind the limit of 47.3.', 'wb-sheet', 'tcds')
@@ -165,7 +165,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WBVideo(F + '/v5', 'wb-5-v5', 5, 5, 'Mistakes and recap', 'Five last mistakes, and all of Section 5', music=1, poster=5.0, verify=[VERIFY_TAB])
+    v = WBVideo(F + '/v5', 'wb-5-v5', 5, 5, 'Mistakes and recap', 'Five last mistakes, and all of Section 5', music=1, poster=15.0, verify=[VERIFY_TAB])
     c = v.cue
     b1 = v.line('b1', 'Mistake one: judging a ridge by feet per minute. Use feet per mile, and remember that a tailwind makes the climb shallower over the ground. The rate can look fine, and the ridge can still win.', 'phak-11-7')
     v.shot('TEACH', 'Per minute is not per mile', '3D from behind, climbing toward the ridge; the wrong and the right measure',

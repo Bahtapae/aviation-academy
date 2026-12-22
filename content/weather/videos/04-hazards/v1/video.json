@@ -3,150 +3,713 @@
  "module": 4,
  "n": 1,
  "type": "Why it matters",
- "title": "The weather between the airports",
+ "title": "The weather in between",
  "music": 0,
- "poster": 8.0,
- "verify": [],
+ "poster": 27.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "SCENE",
-   "chapter": "Why it matters",
-   "about": "3D from the seat and from the side: the ridge west of the field, its tops in a cap cloud",
-   "demo": "wx",
+   "chapter": "Good at the airport",
+   "about": "3D: the airport in the sun with its report; then the camera slides away to a ridge standing beside it, its top in cloud",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     1
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      7.8,
+      1.5,
+      11
+     ],
+     "at": [
+      7.8,
+      0.75,
+      0
+     ],
+     "fov": 27
+    },
+    "cams": [
      {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
-       ]
-      }
+      "t": [
+       "@a1>The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport.-0.36",
+       "@a1>The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport. But your flight+1.04"
+      ],
+      "pos": [
+       2.0,
+       3.4,
+       20
+      ],
+      "at": [
+       2.0,
+       2.4,
+       0
+      ]
      }
     ],
-    "cam": [
+    "mood": "day",
+    "socks": [
      {
-      "t": 0,
-      "yaw": -4
+      "p": [
+       8.9,
+       0,
+       2.0
+      ],
+      "k": 0.5,
+      "from": 260,
+      "kt": 13
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         7.62,
+         0.075,
+         1.2
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         7.62,
+         0.075,
+         1.2
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": -0.2,
+      "y": 3.0,
+      "z": 0.9,
+      "w": 7.0,
+      "sy": 0.8,
+      "shade": 0.15
      },
      {
-      "t": "@end",
-      "yaw": 4
+      "id": "cu6",
+      "x": -0.8,
+      "y": 3.4,
+      "z": -3.4,
+      "w": 6.4,
+      "flip": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport.+0.84",
+       "@end"
+      ],
+      "text": "Your route",
+      "p": [
+       0.2,
+       1.2,
+       2.5
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big hot"
+     }
+    ],
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@a1>The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport.+0.64",
+       "@end"
+      ],
+      "path": [
+       [
+        7.4,
+        0.5,
+        1.6
+       ],
+       [
+        5,
+        2.6,
+        1.6
+       ],
+       [
+        2,
+        3.4,
+        1.6
+       ],
+       [
+        -3,
+        3.4,
+        1.6
+       ],
+       [
+        -7,
+        2.2,
+        1.6
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 2.0,
+      "w": 8
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": [
+       0.2,
+       "@a1>The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport.-0.26"
+      ],
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "221753Z"
+       ],
+       [
+        "wind",
+        "26012G19KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "FEW100"
+       ],
+       [
+        "temp",
+        "05/M08"
+       ],
+       [
+        "alt",
+        "A2992"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@a1>The airport report looks great.+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "10 miles"
+       },
+       {
+        "t": "@a1>The airport report looks great. {10|ten} miles, and+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "A few high clouds"
+       }
+      ]
      }
     ]
    },
    "lines": [
     {
-     "id": "g1",
-     "text": "An airport report tells you about the airport. Some of the weather that matters most to a small airplane is between the airports: over a ridge, inside a cloud, or in the air itself.",
-     "cite": []
+     "id": "a1",
+     "text": "The airport report looks great. {10|ten} miles, and a few high clouds. And it is true, at the airport. But your flight does not stay at the airport. Three things can change on the way.",
+     "cite": [
+      "awh-18-12"
+     ]
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Wind across a ridge",
-   "about": "3D from the seat and the side: the airflow appears over the ridge, with the lee-side downdraft and the rotor",
-   "demo": "wx",
+   "chapter": "The ridge",
+   "about": "3D slice of a ridge: wind from the left climbs one side, then pours down the other side and rolls over; the Cessna flying in from the right is pushed down and shaken",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     1
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      1.6,
+      4.4,
+      21
+     ],
+     "at": [
+      1.6,
+      3.2,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "flow": [
      {
-      "t": "@g3>With 20 knots or more-0.4",
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.0,
+        2.2
+       ],
+       [
+        -8,
+        1.2,
+        2.2
+       ],
+       [
+        -4.4,
+        2.2,
+        2.2
+       ],
+       [
+        -1.4,
+        3.7,
+        2.2
+       ],
+       [
+        0.4,
+        4.2,
+        2.2
+       ],
+       [
+        2.0,
+        3.3,
+        2.2
+       ],
+       [
+        3.6,
+        1.7,
+        2.2
+       ],
+       [
+        5.2,
+        1.6,
+        2.2
+       ],
+       [
+        7.0,
+        3.0,
+        2.2
+       ],
+       [
+        8.8,
+        3.3,
+        2.2
+       ],
+       [
+        10.6,
+        2.0,
+        2.2
+       ],
+       [
+        13,
+        1.8,
+        2.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
      },
      {
-      "t": "@g3>With 20 knots or more-0.4",
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.8,
+        1.6
+       ],
+       [
+        -8,
+        1.98,
+        1.6
+       ],
+       [
+        -4.4,
+        2.8800000000000003,
+        1.6
+       ],
+       [
+        -1.4,
+        4.23,
+        1.6
+       ],
+       [
+        0.4,
+        4.680000000000001,
+        1.6
+       ],
+       [
+        2.0,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        3.6,
+        2.43,
+        1.6
+       ],
+       [
+        5.2,
+        2.3400000000000003,
+        1.6
+       ],
+       [
+        7.0,
+        3.6,
+        1.6
+       ],
+       [
+        8.8,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        10.6,
+        2.7,
+        1.6
+       ],
+       [
+        13,
+        2.52,
+        1.6
        ]
-      }
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        2.8,
+        1.2
+       ],
+       [
+        -8,
+        2.96,
+        1.2
+       ],
+       [
+        -4.4,
+        3.7600000000000002,
+        1.2
+       ],
+       [
+        -1.4,
+        4.960000000000001,
+        1.2
+       ],
+       [
+        0.4,
+        5.36,
+        1.2
+       ],
+       [
+        2.0,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        3.6,
+        3.3600000000000003,
+        1.2
+       ],
+       [
+        5.2,
+        3.2800000000000002,
+        1.2
+       ],
+       [
+        7.0,
+        4.4,
+        1.2
+       ],
+       [
+        8.8,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        10.6,
+        3.6,
+        1.2
+       ],
+       [
+        13,
+        3.4400000000000004,
+        1.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.35,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        0.9115937956643407,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        0.9115937956643405,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        1.7884062043356594,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.3500000000000003,
+        2.3
+       ],
+       [
+        6.148007755419575,
+        0.9115937956643412,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        0.9115937956643408,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        1.788406204335659,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ]
+      ],
+      "n": 7,
+      "sp": 2.6,
+      "w": 9,
+      "len": 1.2,
+      "wob": 0.05,
+      "color": "#C62A1F"
      }
     ],
-    "chip": [
-     [
-      "@g2>Today the field reports 10 miles and a few clouds at 10,000 feet. But the wind at 6,000 feet is from the west at 32 knots-1.0",
-      "@g3>With 20 knots-0.4",
-      "Wind at 6,000 ft: from the west at 32 kt"
-     ]
+    "planes": [
+     {
+      "k": 3.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         11.4,
+         3.3,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side.+0.04",
+        "p": [
+         7.4,
+         3.0,
+         1.9
+        ],
+        "yaw": 180,
+        "pitch": 3
+       },
+       {
+        "t": "@end",
+        "p": [
+         4.3,
+         1.45,
+         1.9
+        ],
+        "yaw": 180,
+        "pitch": 9
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side. The air pours down the slope+0.04",
+         "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side. The air pours down the slope and tumbles,+0.04"
+        ],
+        "to": 0.8
+       }
+      ]
+     }
     ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "yaw": 2,
-      "zoom": 0.55,
-      "fy": -0.1
+      "t": [
+       "@b1>First, the ridge. Up there, the wind is+0.04",
+       "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side.+0.04"
+      ],
+      "text": "Wind",
+      "p": [
+       -4.6,
+       2.6,
+       1.6
+      ],
+      "num": "32 knots",
+      "dx": -20,
+      "dy": -150,
+      "line": false,
+      "kind": "big"
      },
      {
-      "t": "@g3>With 20 knots or more-0.5",
-      "yaw": 0.5,
-      "zoom": 0.55,
-      "fy": -0.1
+      "t": [
+       "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more,+0.04",
+       "@end"
+      ],
+      "text": "Rough air",
+      "p": [
+       4.4,
+       2.6,
+       1.6
+      ],
+      "dx": 60,
+      "dy": -330,
+      "kind": "big no"
      },
      {
-      "t": "@g3>With 20 knots or more at ridge level, the handbook says to expect moderate",
-      "yaw": -0.5,
-      "zoom": 1,
-      "fy": 0.5
-     },
-     {
-      "t": "@end",
-      "yaw": -2
+      "t": [
+       "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With+0.04",
+       "@b1>First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side.+0.04"
+      ],
+      "text": "Watch for",
+      "xy": [
+       960,
+       130
+      ],
+      "num": "20 knots or more"
      }
     ]
    },
    "lines": [
     {
-     "id": "g2",
-     "text": "Today the field reports 10 miles and a few clouds at 10,000 feet. But the wind at 6,000 feet is from the west at 32 knots, straight across the ridge.",
-     "cite": []
-    },
-    {
-     "id": "g3",
-     "text": "With 20 knots or more at ridge level, the handbook says to expect moderate or greater turbulence, strong updrafts and downdrafts, and rotors on the downwind side.",
+     "id": "b1",
+     "text": "First, the ridge. Up there, the wind is {32|thirty-two} knots, straight across it. With {20|twenty} or more, expect rough air on the far side. The air pours down the slope and tumbles, like water over a rock. It can push a small airplane down faster than it can climb.",
      "cite": [
       "awh-19-10",
-      "awh-16-10"
+      "awh-16-2"
      ]
     }
    ],
@@ -154,48 +717,226 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cloud on the ridge",
+   "about": "3D: a gray layer of cloud hides the top of the ridge while the airport beside it stays clear",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": 6.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      2.4,
+      2.5,
+      17
+     ],
+     "at": [
+      2.4,
+      2.25,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "over",
+    "ceil": [
+     {
+      "y": 2.3,
+      "z": [
+       2.2,
+       -120
+      ],
+      "front": true
+     }
+    ],
+    "clouds": [
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 2.3,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.712,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       7.9,
+       0,
+       2.0
+      ],
+      "k": 0.5,
+      "from": 260,
+      "kt": 13
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>Second, cloud on the ridge.+0.04",
+       "@end"
+      ],
+      "text": "Tops hidden",
+      "p": [
+       0.2,
+       3.0,
+       2.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@b2>Second, cloud on the ridge. The tops can be hidden while+0.04",
+       "@end"
+      ],
+      "text": "Airport clear",
+      "p": [
+       6.6,
+       1.3,
+       1.5
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "Second, cloud on the ridge. The tops can be hidden while the airport is still in the clear. The report from the airport will not mention it. It only sees its own sky.",
+     "cite": [
+      "awh-18-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Ice on the wing",
-   "about": "3D: the wing in cloud below freezing; rime builds along the leading edge",
-   "demo": "wx",
+   "chapter": "Ice",
+   "about": "A wing cut open, flying left through cloud: small blue drops hit the front edge and freeze into a rough white lump; the smooth air above the wing breaks up",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "icing",
-     1
-    ],
-    "dock": false,
-    "acts": [
+    "ice": {
+     "kind": "rime",
+     "grow": [
+      [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid.+0.04",
+       0
+      ],
+      [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect.+0.04",
+       0.55
+      ],
+      [
+       "@end",
+       1
+      ]
+     ],
+     "drops": [
+      "@c1>Third, ice. In a cloud below freezing,-0.36",
+      "@end"
+     ],
+     "air": [
+      "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect.-0.56",
+      "@end"
+     ],
+     "rough": 1,
+     "aoa": 5
+    },
+    "scaled": false,
+    "marks": [],
+    "words": [
      {
-      "t": "@g4>Inside a cloud below freezing, tiny droplets that are still liquid freeze the moment-0.4",
-      "slide": "m",
-      "to": 10,
-      "dur": 12.0
-     }
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": 4,
-      "pitch": -3
+      "t": [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are-0.16",
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect.+0.04"
+      ],
+      "text": "Liquid, below freezing",
+      "p": [
+       -2.45,
+       0.5
+      ],
+      "dx": 250,
+      "dy": -250,
+      "kind": "big"
      },
      {
-      "t": "@end",
-      "yaw": 8,
-      "pitch": -6
+      "t": [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid.+0.04",
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect.+0.04"
+      ],
+      "text": "Frozen on the front edge",
+      "p": [
+       -2.0,
+       -0.1
+      ],
+      "dx": 250,
+      "dy": 300,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect. Ice breaks up the smooth air:+0.04",
+       "@end"
+      ],
+      "text": "Less lift",
+      "xy": [
+       1330,
+       210
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@c1>Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect. Ice breaks up the smooth air: less lift,+0.04",
+       "@end"
+      ],
+      "text": "More drag",
+      "xy": [
+       1640,
+       210
+      ],
+      "kind": "big no"
      }
     ]
    },
    "lines": [
     {
-     "id": "g4",
-     "text": "Inside a cloud below freezing, tiny droplets that are still liquid freeze the moment they hit the airplane. Ice spoils the airflow: less lift, more drag. And the Cessna 172 is not approved to fly into known icing.",
+     "id": "c1",
+     "text": "Third, ice. In a cloud below freezing, tiny drops are still liquid. They freeze the moment they hit your wing, and the longer you stay, the more you collect. Ice breaks up the smooth air: less lift, more drag. And a Cessna {172|one hundred seventy-two} is not approved to fly into known icing.",
      "cite": [
+      "awh-20-1",
       "awh-20-2",
       "awh-20-6",
       "poh-ice"
@@ -213,207 +954,355 @@
   },
   {
    "kind": "TEACH",
-   "chapter": "A pilot report",
-   "about": "3D side view of the ridge, the pilot report and its place on the map",
-   "demo": "wx",
+   "chapter": "Pilot reports",
+   "about": "3D: another Cessna near the ridge top turns back from the cloud; four questions appear beside it",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "pirep",
-     0
-    ],
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      3.6,
+      3.3,
+      15
+     ],
+     "at": [
+      3.6,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": "@g5>And a pilot report is weather seen from the air: where it was met-0.3",
-      "tap": "S8.ua2#ov"
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S8.ua2#type"
-     ],
-     [
-      "@g5b>This one came from a Piper-0.3",
-      "S8.ua2#tp"
-     ],
-     [
-      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence-0.6",
-      "S8.ua2#tb"
-     ],
-     [
-      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
-      "S8.ua2#rm"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
+      "id": "cu4",
+      "x": 0.2,
+      "y": 2.75,
+      "z": 0.9,
+      "w": 7.4,
+      "sy": 0.8,
+      "shade": 0.15
      },
      {
-      "t": "@end",
-      "zoom": 0.85,
-      "fy": 0.45
+      "id": "cu6",
+      "x": -1.2,
+      "y": 3.2,
+      "z": -3.4,
+      "w": 7,
+      "flip": true
      }
     ],
-    "ring": [
-     [
-      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence-0.6",
-      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
-      "S8.ua2#tb"
-     ],
-     [
-      "@g5b>This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds-0.5",
-      "@end",
-      "S8.ua2#rm"
-     ]
+    "planes": [
+     {
+      "k": 3.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         6.6,
+         3.0,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@d1>So how do you find out? Ask the pilots who are up there.+0.04",
+        "p": [
+         4.2,
+         3.1,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@d1>So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met:+0.04",
+        "p": [
+         3.6,
+         3.15,
+         1.2
+        ],
+        "yaw": 90,
+        "roll": -20
+       },
+       {
+        "t": "@end",
+        "p": [
+         6.6,
+         2.6,
+         0.2
+        ],
+        "yaw": -5
+       }
+      ],
+      "curve": true
+     }
     ],
-    "dh": 230
+    "words": [
+     {
+      "t": [
+       "@d1>So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met:+0.04",
+       "@end"
+      ],
+      "text": "Where?",
+      "xy": [
+       1640,
+       120
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met: where,+0.04",
+       "@end"
+      ],
+      "text": "When?",
+      "xy": [
+       1640,
+       230
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met: where, when,+0.04",
+       "@end"
+      ],
+      "text": "How high?",
+      "xy": [
+       1640,
+       340
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met: where, when, how high,+0.04",
+       "@end"
+      ],
+      "text": "What airplane?",
+      "xy": [
+       1640,
+       450
+      ],
+      "kind": "big"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "g5",
-     "text": "And a pilot report is weather seen from the air: where it was met, when, how high, in what airplane, and what that pilot actually found.",
+     "id": "d1",
+     "text": "So how do you find out? Ask the pilots who are up there. A pilot report tells you what one pilot really met: where, when, how high, and in what airplane. And give one yourself, good or bad. It helps the next pilot.",
      "cite": [
-      "awh-24-26"
-     ]
-    },
-    {
-     "id": "g5b",
-     "text": "This one came from a Piper PA-28 near the ridge: light to moderate turbulence, and lenticular clouds east of the ridge, the mark of a mountain wave.",
-     "cite": [
-      "awh-24-28",
-      "awh-16-16"
+      "awh-24-26",
+      "awh-24-28"
      ]
     }
    ],
    "sfx": [
     {
-     "name": "wind",
+     "name": "cruise",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -21,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "On the test",
-   "about": "Board: the ACS weather elements this module covers",
-   "demo": "board",
+   "chapter": "Radar and satellite",
+   "about": "The training area from above: first the radar echo of a storm, then the cloud seen by satellite over the same land",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
-    "title": "What the test expects you to know",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
-     {
-      "t": "@g6>The private pilot test lists all of it: wind and mountain waves-0.3",
-      "head": "Mountain waves",
-      "body": "Wind across a ridge"
-     },
-     {
-      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence-0.2",
-      "head": "Turbulence",
-      "body": "Where it is worst, and why"
-     },
-     {
-      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level-0.3",
-      "head": "Icing and frost",
-      "body": "Supercooled water, rime and clear ice",
-      "tone": "amber"
-     },
-     {
-      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility-0.3",
-      "head": "Mountain obscuration",
-      "body": "Ridges hidden in cloud"
-     },
-     {
-      "t": "@g6>The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility, and pilot reports-0.3",
-      "head": "Pilot reports",
-      "body": "What someone actually met"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "g6",
-     "text": "The private pilot test lists all of it: wind and mountain waves, turbulence, icing and the freezing level, frost, obstructions to visibility, and pilot reports.",
-     "cite": [
-      "acs-wx"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "This module",
-   "about": "3D from the seat and from the side: the ridge and the wave clouds over it",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "mountain",
-     2
-    ],
-    "dock": false,
-    "acts": [
-     {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
+    "map": {
+     "view": [
+      -62,
+      -3.4,
+      88
+     ],
+     "wash": 0.12,
+     "radar": [
+      {
+       "t": [
+        0.4,
+        "@e1>And look at the pictures from above. Radar shows where the rain is.-0.06"
+       ],
+       "cells": [
         [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
+         -15,
+         36,
+         5.2,
+         55
+        ],
+        [
+         -11,
+         37.5,
+         3.4,
+         44
+        ],
+        [
+         -19,
+         34,
+         3.2,
+         33
+        ],
+        [
+         -15,
+         36,
+         9,
+         24
         ]
        ]
       }
-     }
-    ],
-    "cam": [
+     ],
+     "sat": [
+      {
+       "t": "@e1>And look at the pictures from above. Radar shows where the rain is.-0.26",
+       "kind": "vis",
+       "cells": [
+        [
+         -15,
+         36,
+         8,
+         1
+        ],
+        [
+         -4,
+         37,
+         14,
+         0.75
+        ],
+        [
+         -30,
+         20,
+         4,
+         0.5
+        ],
+        [
+         12,
+         18,
+         3,
+         0.45
+        ],
+        [
+         -36,
+         2,
+         5,
+         0.5
+        ]
+       ]
+      }
+     ],
+     "apts": []
+    },
+    "scaled": false,
+    "words": [
      {
-      "t": 0,
-      "yaw": 5,
-      "dolly": 0
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 130,
+      "dy": -50
      },
      {
-      "t": "@end",
-      "yaw": -3,
-      "dolly": 200
+      "t": [
+       "@e1>And look at the pictures from above.+0.04",
+       "@e1>And look at the pictures from above. Radar shows where the rain is.-0.16"
+      ],
+      "text": "Radar: rain",
+      "xy": [
+       330,
+       170
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>And look at the pictures from above. Radar shows where the rain is.+0.04",
+       "@end"
+      ],
+      "text": "Satellite: cloud",
+      "xy": [
+       380,
+       170
+      ],
+      "kind": "big hot"
      }
     ]
    },
    "lines": [
     {
-     "id": "g7",
-     "text": "In this module: the key terms, why the downwind side of a ridge is rough, how ice builds on a wing, how to read a pilot report and place it on your route, and the mistakes to avoid.",
-     "cite": []
+     "id": "e1",
+     "text": "And look at the pictures from above. Radar shows where the rain is. Satellite shows the cloud itself. You need both.",
+     "cite": [
+      "awh-15-1",
+      "awh-24-45"
+     ]
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "In this module",
+   "about": "A board of the four videos that follow",
+   "demo": "wboard",
+   "cfg": {
+    "title": "In this module",
+    "items": [
+     {
+      "t": "@f1>In this module:+0.04",
+      "head": "The key words",
+      "big": "1"
+     },
+     {
+      "t": "@f1>In this module: the key words,+0.04",
+      "head": "The ridge and the ice",
+      "big": "2"
+     },
+     {
+      "t": "@f1>In this module: the key words, how the ridge and the ice work,+0.04",
+      "head": "Reading a pilot report",
+      "big": "3"
+     },
+     {
+      "t": "@f1>In this module: the key words, how the ridge and the ice work, reading a pilot report, and+0.04",
+      "head": "The mistakes",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "In this module: the key words, how the ridge and the ice work, reading a pilot report, and the mistakes people make.",
+     "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

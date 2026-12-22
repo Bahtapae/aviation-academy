@@ -3,223 +3,137 @@
  "module": 4,
  "n": 4,
  "type": "Watch it done",
- "title": "Is the pass open? Is there ice?",
+ "title": "Is the pass open?",
  "music": 3,
- "poster": 40.0,
- "verify": [],
+ "poster": 77.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Convert to sea level",
-   "about": "The Cedar Flats report and the terrain figure along the route: the cloud base drawn against the ridge",
-   "demo": "wx",
+   "chapter": "Two good reports",
+   "about": "The training area from above: KXYZ on the right, the ridge in the middle, Cedar Flats on the left; the route is drawn; each airport gets a green 10 miles",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     2
-    ],
-    "views": [
-     "side"
-    ],
-    "acts": [
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.1,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
      {
-      "t": "@l2>But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them-0.3",
-      "tap": "S8.w1755#sky0"
+      "type": "path",
+      "t": [
+       "@a1>You want to fly west,-0.36",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        -26,
+        1.2
+       ],
+       [
+        -50,
+        0.6
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 2.4,
+      "w": 10
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S8.m1753#type"
-     ],
-     [
-      0,
-      "S8.w1755#type"
-     ],
-     [
-      0,
-      "S8.m1753#station"
-     ],
-     [
-      0,
-      "S8.w1755#station"
-     ],
-     [
-      "@l1>You plan to fly west from KXYZ through Ridge Pass to Cedar Flats, which reports 10 miles-0.6",
-      "S8.w1755#vis"
-     ],
-     [
-      "@l1>You plan to fly west from KXYZ through Ridge Pass to Cedar Flats, which reports 10 miles and broken cloud at 3,500 feet-1.0",
-      "S8.w1755#sky0"
-     ]
-    ],
-    "num": [
-     [
-      "@l2>But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet-1.0",
-      "@end",
-      "4,980"
-     ],
-     [
-      "@l2>But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet above sea level. The pass is 4,100-0.6",
-      "@end",
-      "4,100"
-     ],
-     [
-      "@l2>But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet above sea level. The pass is 4,100 and the tops reach 5,800-0.6",
-      "@end",
-      "5,800"
-     ]
-    ],
-    "ring": [
-     [
-      "@l1>You plan to fly west from KXYZ through Ridge Pass to Cedar Flats, which reports 10 miles and broken cloud at 3,500 feet-1.0",
-      "@l2>But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them-0.3",
-      "S8.w1755#sky0"
-     ]
-    ],
-    "dh": 330
-   },
-   "lines": [
-    {
-     "id": "l1",
-     "text": "You plan to fly west from KXYZ through Ridge Pass to Cedar Flats, which reports 10 miles and broken cloud at 3,500 feet.",
-     "cite": [
-      "awh-24-16"
-     ]
-    },
-    {
-     "id": "l2",
-     "text": "But that 3,500 is above Cedar Flats, which sits at 1,480 feet. Add them: the cloud base is near 4,980 feet above sea level. The pass is 4,100 and the tops reach 5,800. So the tops are probably in cloud.",
-     "cite": [
-      "awh-24-15"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The pilot report",
-   "about": "The pilot report placed on the terrain figure and the map, part by part",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "mountain",
-     2
-    ],
-    "views": [
-     "side"
-    ],
-    "acts": [
+    "words": [
      {
-      "t": "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high-0.3",
-      "tap": "S8.ua#fl"
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": -10,
+      "dy": -110,
+      "kind": "big"
      },
      {
-      "t": "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks-0.3",
-      "tap": "S8.ua#rm"
+      "t": [
+       "@a1>You want to fly west, through a pass-0.26",
+       "@end"
+      ],
+      "text": "Ridge Pass",
+      "p": [
+       -26,
+       1.2
+      ],
+      "dx": 0,
+      "dy": -190,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>You want to fly west, through a pass in the ridge. The airport on this side reports {10|ten} miles.+0.04",
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 30,
+      "dy": -110,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>You want to fly west, through a pass in the ridge. The airport on this side reports+0.04",
+       "@end"
+      ],
+      "text": "10 miles",
+      "p": [
+       0,
+       0
+      ],
+      "dx": -10,
+      "dy": 100,
+      "line": false,
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@a1>You want to fly west, through a pass in the ridge. The airport on this side reports {10|ten} miles. Cedar Flats, on the far side, reports+0.04",
+       "@end"
+      ],
+      "text": "10 miles",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 30,
+      "dy": 110,
+      "line": false,
+      "kind": "big ok"
      }
-    ],
-    "reveal": [
-     [
-      0,
-      "S8.m1753#type"
-     ],
-     [
-      0,
-      "S8.w1755#type"
-     ],
-     [
-      0,
-      "S8.m1753#station"
-     ],
-     [
-      0,
-      "S8.w1755#station"
-     ],
-     [
-      0,
-      "S8.w1755#vis"
-     ],
-     [
-      0,
-      "S8.w1755#sky0"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report-0.4",
-      "S8.ua#type"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ-0.6",
-      "S8.ua#ov"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu-0.6",
-      "S8.ua#tm"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level-1.4",
-      "S8.ua#fl"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172-0.5",
-      "S8.ua#tp"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence-0.6",
-      "S8.ua#tb"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks-0.3",
-      "S8.ua#rm"
-     ]
-    ],
-    "num": [
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level-1.4",
-      "@end",
-      "4,500"
-     ]
-    ],
-    "ring": [
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ-0.6",
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When-0.3",
-      "S8.ua#ov"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high-0.3",
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna-0.3",
-      "S8.ua#fl"
-     ],
-     [
-      "@l3>The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks-0.3",
-      "@l4>Both airport-0.3",
-      "S8.ua#rm"
-     ]
-    ],
-    "dh": 330
+    ]
    },
    "lines": [
     {
-     "id": "l3",
-     "text": "The only report from the ridge is a pilot report. Where: 13 miles on the {275|two seven five} degree bearing from XYZ. When: 17 35 Zulu. How high: {FL045|F L zero four five}, 4,500 feet above sea level. A Cessna 172, in moderate turbulence. And the remarks: ridge tops obscured, cloud base near the pass, turned back.",
+     "id": "a1",
+     "text": "You want to fly west, through a pass in the ridge. The airport on this side reports {10|ten} miles. Cedar Flats, on the far side, reports {10|ten} miles too. It looks fine. But look at its cloud.",
      "cite": [
-      "awh-24-27",
-      "awh-24-28"
-     ]
-    },
-    {
-     "id": "l4",
-     "text": "Both airport reports are VFR, and both are true, for their airports. Only the pilot report describes the pass.",
-     "cite": [
+      "awh-24-11",
       "awh-18-12"
      ]
     }
@@ -228,121 +142,1184 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Ice, observed",
-   "about": "The icing morning: the KXYZ report, the temperature profile and the pilot report, and the wing collecting rime",
-   "demo": "wx",
+   "chapter": "The same units",
+   "about": "3D slice of the ridge, cut down to sea level: a height line at the cloud base and one at the ridge tops; the cloud layer slides in and hides the tops",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "icing",
-     0
-    ],
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "base": 1.45,
+     "floor": 0,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      5.6,
+      23
+     ],
+     "at": [
+      1.2,
+      3.7,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@l5>Another day: ice. KXYZ reports overcast at 2,800 feet, temperature 1-0.3",
-      "tap": "S9.m1753#td"
-     },
-     {
-      "t": "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice-0.4",
-      "tap": "S9.ua#ic"
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}.+0.04",
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}. If the same cloud sits here,+0.04"
+      ],
+      "to": "dull"
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S9.m1753#type"
-     ],
-     [
-      0,
-      "S9.m1753#station"
-     ],
-     [
-      "@l5>Another day: ice. KXYZ reports overcast at 2,800 feet-1.0",
-      "S9.m1753#sky0"
-     ],
-     [
-      "@l5>Another day: ice. KXYZ reports overcast at 2,800 feet, temperature 1, dewpoint minus 2-0.5",
-      "S9.m1753#td"
-     ],
-     [
-      "@l6>A pilot report-0.3",
-      "S9.ua#type"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu-0.6",
-      "S9.ua#tm"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet-0.6",
-      "S9.ua#fl"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28-0.6",
-      "S9.ua#tp"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4-0.5",
-      "S9.ua#ta"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice-0.4",
-      "S9.ua#ic"
-     ],
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice. In cloud, bases 4,200, tops 6,800-0.6",
-      "S9.ua#rm"
-     ]
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 4.98,
+      "z": 0.9,
+      "w": 30,
+      "tile": 2,
+      "sy": 1.1,
+      "tint": [
+       0.95,
+       0.97,
+       0.99
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}.+0.04",
+         "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}. If the same cloud sits here,+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
     ],
-    "ring": [
-     [
-      "@l6>A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice-0.4",
-      "@end",
-      "S9.ua#ic"
-     ]
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}.+0.04",
+       "@end"
+      ],
+      "y": 4.98,
+      "x0": -9,
+      "x1": 10.4,
+      "z": 1.6
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}.+0.04",
+       "@end"
+      ],
+      "a": [
+       8.9,
+       0.02,
+       2.4
+      ],
+      "b": [
+       8.9,
+       4.95,
+       2.4
+      ],
+      "color": "hot"
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level.+0.04",
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}.+0.64"
+      ],
+      "a": [
+       -6.6,
+       0.02,
+       2.4
+      ],
+      "b": [
+       -6.6,
+       5.78,
+       2.4
+      ]
+     }
     ],
-    "dh": 330
+    "words": [
+     {
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}.+0.04",
+       "@end"
+      ],
+      "text": "Cloud base",
+      "p": [
+       8.9,
+       2.9,
+       2.4
+      ],
+      "num": "near 5,000 ft",
+      "nt": "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near+0.04",
+      "dx": -262,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level.+0.04",
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}.+0.64"
+      ],
+      "text": "Ridge tops",
+      "p": [
+       -6.6,
+       3.4,
+       2.4
+      ],
+      "num": "5,800 ft",
+      "nt": "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach+0.04",
+      "dx": 205,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}. If the same cloud sits here,+0.04",
+       "@end"
+      ],
+      "text": "Hidden?",
+      "p": [
+       0,
+       5.5,
+       2.4
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet+0.04",
+       "@end"
+      ],
+      "text": "Sea level",
+      "p": [
+       1.2,
+       0.02,
+       2.4
+      ],
+      "dy": 30,
+      "line": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": [
+       0.1,
+       "@b1>Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level.-0.06"
+      ],
+      "box": [
+       30,
+       30,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYW"
+       ],
+       [
+        "time",
+        "221755Z"
+       ],
+       [
+        "auto",
+        "AUTO"
+       ],
+       [
+        "wind",
+        "27010KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "BKN035"
+       ],
+       [
+        "temp",
+        "01/M03"
+       ],
+       [
+        "alt",
+        "A2989"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn",
+         "vis"
+        ]
+       },
+       {
+        "t": "@b1",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken"
+       },
+       {
+        "t": "@b1>Broken at+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken at 3,500 feet",
+        "body": "above Cedar Flats"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "l5",
-     "text": "Another day: ice. KXYZ reports overcast at 2,800 feet, temperature 1, dewpoint minus 2. So the cloud above the field is below freezing.",
+     "id": "b1",
+     "text": "Broken at {3,500|three thousand five hundred} feet, above that airport. The airport is at {1,480|one thousand four hundred eighty}. So the cloud base is near {5,000|five thousand} feet above sea level. The ridge tops reach {5,800|five thousand eight hundred}. If the same cloud sits here, the tops are inside it. But that report cannot see the ridge.",
      "cite": [
-      "awh-20-2"
+      "awh-24-15",
+      "awh-18-12"
      ]
-    },
-    {
-     "id": "l6",
-     "text": "A pilot report: 15 nautical miles south of the field, at 17 25 Zulu, 5,000 feet, a Piper PA-28. Outside air minus 4, light rime ice. In cloud, bases 4,200, tops 6,800.",
-     "cite": [
-      "awh-24-26",
-      "awh-24-28"
-     ]
-    },
-    {
-     "id": "l7",
-     "text": "That is ice actually met, in an airplane like yours, 35 minutes ago. A plan at 5,500 feet sits inside that same cloud.",
-     "cite": []
     }
    ],
    "sfx": [
     {
-     "name": "cruise",
+     "name": "wind",
      "at": 0,
-     "gain_db": -21,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where, when, how high",
+   "about": "The training area from above: a line runs out from KXYZ to the west and stops at the foot of the ridge; the pilot report below, a group at a time",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -46,
+      -19.5,
+      62
+     ],
+     "wash": 0.1,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "arrow",
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where:+0.04",
+       "@end"
+      ],
+      "a": [
+       0,
+       0,
+       0
+      ],
+      "b": [
+       -23.9845112,
+       2.0994272,
+       0
+      ],
+      "w": 13
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five}+0.04",
+       "@end"
+      ],
+      "p": [
+       -23.9845112,
+       2.0994272
+      ],
+      "r": 64,
+      "ry": 64,
+      "color": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 60,
+      "dy": -90,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where:+0.04",
+       "@end"
+      ],
+      "text": "Out here",
+      "p": [
+       -11.9922556,
+       1.0497136
+      ],
+      "num": "13 NM",
+      "dx": 20,
+      "dy": -90,
+      "line": false,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing.+0.04",
+       "@end"
+      ],
+      "text": "Foot of the ridge",
+      "p": [
+       -23.9845112,
+       2.0994272
+      ],
+      "dx": -60,
+      "dy": -150,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge.+0.04",
+       "@end"
+      ],
+      "text": "When",
+      "xy": [
+       1660,
+       130
+      ],
+      "num": "1735Z",
+      "nt": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when:+0.04",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: {17|seventeen} {35|thirty-five} Zulu.+0.04",
+       "@end"
+      ],
+      "text": "How high",
+      "xy": [
+       1630,
+       250
+      ],
+      "num": "4,500 ft",
+      "nt": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: {17|seventeen} {35|thirty-five} Zulu. F L is how high: zero four five means+0.04",
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "lines",
+      "t": "@c1>You need a pilot who was there.-0.26",
+      "box": [
+       30,
+       738,
+       1860
+      ],
+      "fs": 43,
+      "rows": [
+       [
+        [
+         "ua",
+         "UA"
+        ],
+        [
+         "ov",
+         "/OV XYZ275013"
+        ],
+        [
+         "tm",
+         "/TM 1735"
+        ],
+        [
+         "fl",
+         "/FL045"
+        ],
+        [
+         "tp",
+         "/TP C172"
+        ],
+        [
+         "tb",
+         "/TB MOD"
+        ]
+       ],
+       [
+        [
+         "rm",
+         "/RM RIDGE TOPS OBSCD CLOUD BASE NEAR PASS LEVEL TURNED BACK"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ua"
+        ]
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one.+0.04",
+        "k": [
+         "ov"
+        ],
+        "head": "OV: where"
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one. O V is where:+0.04",
+        "k": [
+         "ov"
+        ],
+        "head": "OV: where",
+        "body": "13 miles out"
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the+0.04",
+        "k": [
+         "ov"
+        ],
+        "head": "OV: where",
+        "body": "13 miles out, bearing 275"
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge.+0.04",
+        "k": [
+         "tm"
+        ],
+        "head": "TM: when",
+        "body": "1735 Zulu"
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: {17|seventeen} {35|thirty-five} Zulu.+0.04",
+        "k": [
+         "fl"
+        ],
+        "head": "FL: how high"
+       },
+       {
+        "t": "@c1>You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: {17|seventeen} {35|thirty-five} Zulu. F L is how high: zero four five means+0.04",
+        "k": [
+         "fl"
+        ],
+        "head": "FL: how high",
+        "body": "4,500 feet above sea level"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You need a pilot who was there. Here is one. O V is where: {13|thirteen} miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: {17|seventeen} {35|thirty-five} Zulu. F L is how high: zero four five means {4,500|four thousand five hundred} feet above sea level.",
+     "cite": [
+      "awh-24-26",
+      "awh-24-27",
+      "awh-24-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What the pilot found",
+   "about": "3D slice of the ridge with cloud down on its top: another Cessna comes in low from the right, bumps, and turns back; the last part of the report below",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "base": 1.45,
+     "floor": 0,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      2.6,
+      3.9,
+      19
+     ],
+     "at": [
+      2.6,
+      3.3,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "dull",
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 4.4,
+      "z": 0.9,
+      "w": 30,
+      "tile": 2,
+      "sy": 1.1,
+      "tint": [
+       0.95,
+       0.97,
+       0.99
+      ]
+     },
+     {
+      "id": "fog1",
+      "x": -0.2,
+      "y": 3.9,
+      "z": 2.6,
+      "w": 8,
+      "sy": 1.3,
+      "o": 0.7
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        2.45,
+        2.2
+       ],
+       [
+        -8,
+        2.65,
+        2.2
+       ],
+       [
+        -4.4,
+        3.6500000000000004,
+        2.2
+       ],
+       [
+        -1.4,
+        5.15,
+        2.2
+       ],
+       [
+        0.4,
+        5.65,
+        2.2
+       ],
+       [
+        2.0,
+        4.75,
+        2.2
+       ],
+       [
+        3.6,
+        3.15,
+        2.2
+       ],
+       [
+        5.2,
+        3.05,
+        2.2
+       ],
+       [
+        7.0,
+        4.45,
+        2.2
+       ],
+       [
+        8.8,
+        4.75,
+        2.2
+       ],
+       [
+        10.6,
+        3.45,
+        2.2
+       ],
+       [
+        13,
+        3.25,
+        2.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        3.1500000000000004,
+        1.6
+       ],
+       [
+        -8,
+        3.33,
+        1.6
+       ],
+       [
+        -4.4,
+        4.23,
+        1.6
+       ],
+       [
+        -1.4,
+        5.58,
+        1.6
+       ],
+       [
+        0.4,
+        6.03,
+        1.6
+       ],
+       [
+        2.0,
+        5.22,
+        1.6
+       ],
+       [
+        3.6,
+        3.7800000000000002,
+        1.6
+       ],
+       [
+        5.2,
+        3.6900000000000004,
+        1.6
+       ],
+       [
+        7.0,
+        4.95,
+        1.6
+       ],
+       [
+        8.8,
+        5.22,
+        1.6
+       ],
+       [
+        10.6,
+        4.05,
+        1.6
+       ],
+       [
+        13,
+        3.87,
+        1.6
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     }
+    ],
+    "planes": [
+     {
+      "k": 3.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         9.4,
+         4.3,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours.+0.04",
+        "p": [
+         6.6,
+         4.4,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence. And the remarks: ridge tops hidden,+0.04",
+        "p": [
+         4.4,
+         4.3,
+         1.7
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence. And the remarks: ridge tops hidden, cloud near the level of the pass,+0.44",
+        "p": [
+         3.7,
+         4.3,
+         0.8
+        ],
+        "yaw": 90,
+        "roll": -28
+       },
+       {
+        "t": "@end",
+        "p": [
+         8.0,
+         4.3,
+         0.2
+        ],
+        "yaw": 0
+       }
+      ],
+      "curve": true,
+      "shake": [
+       {
+        "t": [
+         "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours.+0.04",
+         "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence.+0.04"
+        ],
+        "to": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence. And the remarks:+0.04",
+       "@end"
+      ],
+      "text": "Tops hidden",
+      "p": [
+       -0.2,
+       5.2,
+       2.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence. And the remarks: ridge tops hidden, cloud near the level of the pass, turned back. One pilot told you more than two airports.+0.04",
+       "@end"
+      ],
+      "text": "Not today",
+      "xy": [
+       1640,
+       120
+      ],
+      "kind": "big no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "lines",
+      "t": 0.1,
+      "box": [
+       30,
+       738,
+       1860
+      ],
+      "fs": 43,
+      "rows": [
+       [
+        [
+         "ua",
+         "UA"
+        ],
+        [
+         "ov",
+         "/OV XYZ275013"
+        ],
+        [
+         "tm",
+         "/TM 1735"
+        ],
+        [
+         "fl",
+         "/FL045"
+        ],
+        [
+         "tp",
+         "/TP C172"
+        ],
+        [
+         "tb",
+         "/TB MOD"
+        ]
+       ],
+       [
+        [
+         "rm",
+         "/RM RIDGE TOPS OBSCD CLOUD BASE NEAR PASS LEVEL TURNED BACK"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ua",
+         "ov",
+         "tm",
+         "fl"
+        ]
+       },
+       {
+        "t": "@d1",
+        "k": [
+         "tp"
+        ],
+        "head": "TP: the airplane",
+        "body": "a Cessna"
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna+0.04",
+        "k": [
+         "tp"
+        ],
+        "head": "TP: the airplane",
+        "body": "a Cessna 172"
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours.+0.04",
+        "k": [
+         "tb"
+        ],
+        "head": "TB: moderate turbulence"
+       },
+       {
+        "t": "@d1>T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence.+0.04",
+        "k": [
+         "rm"
+        ],
+        "head": "Remarks",
+        "body": "tops hidden, turned back"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "T P is the airplane: a Cessna {172|one hundred seventy-two}, like yours. T B: moderate turbulence. And the remarks: ridge tops hidden, cloud near the level of the pass, turned back. One pilot told you more than two airports. So the pass is not for you today. Wait for the cloud to lift, or stay on this side.",
+     "cite": [
+      "awh-24-28",
+      "awh-19-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three pictures of one storm",
+   "about": "The training area from above, three times: the radar echo of a storm, then the visible satellite picture with much more cloud, then the infrared picture where the storm top is brightest",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -3.4,
+      88
+     ],
+     "wash": 0.1,
+     "radar": [
+      {
+       "t": [
+        0.3,
+        "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain.-0.06"
+       ],
+       "cells": [
+        [
+         -15,
+         36,
+         5.2,
+         55
+        ],
+        [
+         -11,
+         37.5,
+         3.4,
+         44
+        ],
+        [
+         -19,
+         34,
+         3.2,
+         33
+        ],
+        [
+         -15,
+         36,
+         9,
+         24
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      {
+       "t": [
+        "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain.-0.26",
+        "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight.+0.34"
+       ],
+       "kind": "vis",
+       "cells": [
+        [
+         -15,
+         36,
+         8,
+         1
+        ],
+        [
+         -4,
+         37,
+         14,
+         0.75
+        ],
+        [
+         -30,
+         20,
+         4,
+         0.5
+        ],
+        [
+         12,
+         18,
+         3,
+         0.45
+        ],
+        [
+         -36,
+         2,
+         5,
+         0.5
+        ]
+       ]
+      },
+      {
+       "t": "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight.-0.26",
+       "kind": "ir",
+       "cells": [
+        [
+         -15,
+         36,
+         8,
+         1
+        ],
+        [
+         -4,
+         37,
+         14,
+         0.9
+        ],
+        [
+         -30,
+         20,
+         4,
+         0.3
+        ],
+        [
+         12,
+         18,
+         3,
+         0.25
+        ],
+        [
+         -36,
+         2,
+         5,
+         0.3
+        ]
+       ]
+      }
+     ],
+     "apts": []
+    },
+    "scaled": false,
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 130,
+      "dy": -50
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time.-0.26",
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain.-0.06"
+      ],
+      "text": "Radar: rain only",
+      "xy": [
+       390,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain.+0.04",
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight.-0.06"
+      ],
+      "text": "Visible: all the cloud",
+      "xy": [
+       450,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud,+0.04",
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight.-0.06"
+      ],
+      "text": "Daylight only",
+      "xy": [
+       330,
+       250
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight.+0.04",
+       "@end"
+      ],
+      "text": "Infrared: temperature",
+      "xy": [
+       460,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight. Infrared shows temperature:+0.04",
+       "@end"
+      ],
+      "text": "Coldest = highest",
+      "p": [
+       -15,
+       36
+      ],
+      "dx": 560,
+      "dy": 60,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight. Infrared shows temperature: the coldest tops are the highest.+0.04",
+       "@end"
+      ],
+      "text": "Day and night",
+      "xy": [
+       340,
+       250
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "On another day, there is a storm. Three pictures, taken at the same time. Radar shows only rain. The visible satellite picture shows all the cloud, but only in daylight. Infrared shows temperature: the coldest tops are the highest. It works day and night.",
+     "cite": [
+      "awh-15-1",
+      "awh-24-45",
+      "awh-24-47"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

@@ -1,6 +1,6 @@
 # Section 6 videos, module 4 key points: mountains, icing and pilot reports
 
-**Pending CFI review.** Checked against the FAA sources below on Dec 16, 2026: Aviation Weather Handbook
+**Pending CFI review.** Checked against the FAA sources below on Dec 16 and again on Dec 22, 2026: Aviation Weather Handbook
 FAA-H-8083-28B (2026 revision) chapters 16, 18, 19, 20 and 24, and the Private Pilot ACS FAA-S-ACS-6C (Nov 2023), Area I,
 Task C. The one airplane-specific fact (the Cessna 172S is not approved for flight into known icing) is taken from the
 172S POH limitations as Section 6's icing lesson already cites it, and is marked VERIFY, because the POH was not re-opened
@@ -20,6 +20,10 @@ it is not real weather.
 | Mountain obscuration | Ridges hidden in cloud, rain or haze | A valley station can report VFR while the ridges are in cloud. AWH 18-12 |
 | Supercooled water | Liquid water below freezing | Mostly between 0 and -10 °C; freezes on striking the airframe. AWH 20-2 |
 | Rime and clear ice | Rough milky ice, and glossy ice | Rime from small droplets; clear from larger drops, the more hazardous. AWH 20-2 |
+| Frost | Ice crystals on a parked airplane | Forms on surfaces below freezing; as rough as coarse sandpaper it can cut lift by 30 percent. AWH 21-5, 20-7 |
+| Freezing level | The lowest height where the air is 0 °C | AWH Table 3-25, p. 3-35 |
+| Turbulence: light, moderate, severe | Bumps; stronger, still in control; control may be lost for a moment | The words pilots use in reports. AWH 19-1 |
+| Towering cumulus (TCU) | A cloud building toward a storm | Added by a person at manual stations. AWH 24-17 |
 | PIREP (UA, UUA) | Weather seen from the air | UA routine, UUA urgent (for example severe turbulence or severe icing); /OV is where the weather was met; altitudes MSL, distances NM, times UTC; /TP is required with icing or turbulence. AWH 24-26 to 24-28 |
 | Visible and infrared satellite | Cloud by daylight; temperature day and night | Visible images need daylight; infrared shows temperature, so high cold tops stand out. AWH 24-45, 24-47 |
 
@@ -40,13 +44,14 @@ it is not real weather.
 
 | ID | Type | Title |
 |---|---|---|
-| wx-4-v1 | Why it matters | The weather between the airports |
-| wx-4-v2 | Key terms | Waves, rotors, ice and pilot reports |
-| wx-4-v3 | How it works | Wind over a ridge, ice on a wing |
-| wx-4-v4 | Watch it done | Is the pass open? Is there ice? |
-| wx-4-v5 | Mistakes and recap | Five ways to misread the weather in between |
+| wx-4-v1 | Why it matters | The weather in between |
+| wx-4-v2 | Key terms | Lee side, rotor, rime and frost |
+| wx-4-v3 | How it works | Will there be ice? |
+| wx-4-v4 | Watch it done | Is the pass open? |
+| wx-4-v5 | Mistakes and recap | What the report does not say |
 
-Every 3D picture is the real Section 6 page (weather/), recorded frame by frame in its recording mode
-(weather/?rec=1): the same ridge, wave flow, wing and ice, reports and satellite views a student sees, with the lesson
-panel hidden. The wave and rotor drawings are illustrations of the shape, as the lesson says. A number appears on screen
-only while the voice says it.
+Second version, December 22, 2026 (the first showed the Section 6 page in its recording mode). Every picture is drawn frame
+by frame from 3D models made for these videos (walkaround/src/plan/demo/wxf.js): farmland cut open like a slice of cake, a
+Cessna 172S, and computed clouds. Cloud and mountain heights are drawn to scale; airplanes and buildings are drawn larger,
+and the frame says so. The reports are the ones Study uses. A number appears on screen only as the voice says it. The wave, the rotor and the wing section are illustrations of the
+shape, not measurements.

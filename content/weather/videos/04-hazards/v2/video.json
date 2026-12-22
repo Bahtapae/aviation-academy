@@ -3,123 +3,793 @@
  "module": 4,
  "n": 2,
  "type": "Key terms",
- "title": "Waves, rotors, ice and pilot reports",
+ "title": "Lee side, rotor, rime and frost",
  "music": 1,
- "poster": 40.0,
- "verify": [],
+ "poster": 33.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "Wave, lee side, rotor",
-   "about": "3D side view of the ridge: the airflow, the lee-side downdraft, the rotor and the lenticular clouds; then the clouds go and the wave stays (dry air)",
-   "demo": "wx",
+   "chapter": "Windward and lee",
+   "about": "3D slice of a ridge: wind from the left climbs the left side and pours down the right side; each side gets its name",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     1
-    ],
-    "views": [
-     "side"
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      1.6,
+      4.4,
+      21
+     ],
+     "at": [
+      1.6,
+      3.2,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "flow": [
      {
-      "t": 0.3,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0.3,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.0,
+        2.2
+       ],
+       [
+        -8,
+        1.2,
+        2.2
+       ],
+       [
+        -4.4,
+        2.2,
+        2.2
+       ],
+       [
+        -1.4,
+        3.7,
+        2.2
+       ],
+       [
+        0.4,
+        4.2,
+        2.2
+       ],
+       [
+        2.0,
+        3.3,
+        2.2
+       ],
+       [
+        3.6,
+        1.7,
+        2.2
+       ],
+       [
+        5.2,
+        1.6,
+        2.2
+       ],
+       [
+        7.0,
+        3.0,
+        2.2
+       ],
+       [
+        8.8,
+        3.3,
+        2.2
+       ],
+       [
+        10.6,
+        2.0,
+        2.2
+       ],
+       [
+        13,
+        1.8,
+        2.2
        ]
-      }
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
      },
      {
-      "t": "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
-      "p": {
-       "cap": 0,
-       "dry": true
-      }
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.8,
+        1.6
+       ],
+       [
+        -8,
+        1.98,
+        1.6
+       ],
+       [
+        -4.4,
+        2.8800000000000003,
+        1.6
+       ],
+       [
+        -1.4,
+        4.23,
+        1.6
+       ],
+       [
+        0.4,
+        4.680000000000001,
+        1.6
+       ],
+       [
+        2.0,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        3.6,
+        2.43,
+        1.6
+       ],
+       [
+        5.2,
+        2.3400000000000003,
+        1.6
+       ],
+       [
+        7.0,
+        3.6,
+        1.6
+       ],
+       [
+        8.8,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        10.6,
+        2.7,
+        1.6
+       ],
+       [
+        13,
+        2.52,
+        1.6
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        2.8,
+        1.2
+       ],
+       [
+        -8,
+        2.96,
+        1.2
+       ],
+       [
+        -4.4,
+        3.7600000000000002,
+        1.2
+       ],
+       [
+        -1.4,
+        4.960000000000001,
+        1.2
+       ],
+       [
+        0.4,
+        5.36,
+        1.2
+       ],
+       [
+        2.0,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        3.6,
+        3.3600000000000003,
+        1.2
+       ],
+       [
+        5.2,
+        3.2800000000000002,
+        1.2
+       ],
+       [
+        7.0,
+        4.4,
+        1.2
+       ],
+       [
+        8.8,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        10.6,
+        3.6,
+        1.2
+       ],
+       [
+        13,
+        3.4400000000000004,
+        1.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
      }
     ],
-    "chip": [
-     [
-      "@h2>The lee side-0.3",
-      "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form-0.4",
-      "Lee side: downwind"
-     ],
-     [
-      "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form-0.4",
-      "@h3>Lenticular-0.3",
-      "Rotor"
-     ],
-     [
-      "@h3>Lenticular clouds-0.3",
-      "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
-      "Lenticular clouds"
-     ],
-     [
-      "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.4",
-      "@end",
-      "Dry air: the same wave, no cloud"
-     ]
+    "words": [
+     {
+      "t": [
+       "@a1>When wind crosses a ridge, the side it hits is+0.04",
+       "@end"
+      ],
+      "text": "Windward side",
+      "p": [
+       -3.4,
+       0.7,
+       2.6
+      ],
+      "dx": -30,
+      "dy": 130,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>When wind crosses a ridge, the side it hits is the windward side. The air climbs there. The other side is+0.04",
+       "@end"
+      ],
+      "text": "Lee side",
+      "p": [
+       3.4,
+       0.7,
+       2.6
+      ],
+      "dx": 230,
+      "dy": 80,
+      "kind": "big hot"
+     }
     ],
-    "cam": [
+    "marks": [
      {
-      "t": 0,
-      "zoom": 0.75,
-      "fx": 0.56,
-      "fy": -0.2
+      "type": "arrow",
+      "t": [
+       "@a1>When wind crosses a ridge, the side it hits is the windward side.+0.04",
+       "@a1>When wind crosses a ridge, the side it hits is the windward side. The air climbs there.+0.04"
+      ],
+      "a": [
+       -3.6,
+       1.6,
+       2.4
+      ],
+      "b": [
+       -1.4,
+       3.4,
+       2.4
+      ],
+      "color": "ok",
+      "w": 15
      },
      {
-      "t": "@h2>The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor-0.5",
-      "zoom": 0.6,
-      "fx": 0.6,
-      "fy": -0.08
-     },
-     {
-      "t": "@h3>Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud-0.6",
-      "zoom": 0.6,
-      "fx": 0.6,
-      "fy": -0.08
-     },
-     {
-      "t": "@end",
-      "zoom": 0.75,
-      "fx": 0.56,
-      "fy": -0.2
+      "type": "arrow",
+      "t": [
+       "@a1>When wind crosses a ridge, the side it hits is the windward side. The air climbs there. The other side is the lee side. There,+0.04",
+       "@end"
+      ],
+      "a": [
+       1.7,
+       3.5,
+       2.4
+      ],
+      "b": [
+       3.7,
+       1.5,
+       2.4
+      ],
+      "color": "no",
+      "w": 15
      }
     ]
    },
    "lines": [
     {
-     "id": "h1",
-     "text": "A mountain wave forms when strong wind blows across a ridge in stable air. The air bounces up and down for miles downwind, like water flowing over a rock.",
+     "id": "a1",
+     "text": "When wind crosses a ridge, the side it hits is the windward side. The air climbs there. The other side is the lee side. There, the air pours down.",
      "cite": [
-      "awh-16-2"
+      "awh-16-2",
+      "awh-12-5"
      ]
-    },
+    }
+   ],
+   "sfx": [
     {
-     "id": "h2",
-     "text": "The lee side is the downwind side. Under the wave crests, near or below the height of the ridge, a rotor can form: rolling air with severe or even extreme turbulence.",
-     "cite": [
-      "awh-16-10"
-     ]
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wave and rotor",
+   "about": "3D slice of a ridge: the air makes a wave behind it; under the wave red arrows roll in a circle inside ragged cloud; a smooth lens cloud sits on the wave; then both clouds fade and the air goes on",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
     },
+    "cam": {
+     "pos": [
+      3.0,
+      4.0,
+      19
+     ],
+     "at": [
+      3.0,
+      3.3,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "flow": [
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.0,
+        2.2
+       ],
+       [
+        -8,
+        1.2,
+        2.2
+       ],
+       [
+        -4.4,
+        2.2,
+        2.2
+       ],
+       [
+        -1.4,
+        3.7,
+        2.2
+       ],
+       [
+        0.4,
+        4.2,
+        2.2
+       ],
+       [
+        2.0,
+        3.3,
+        2.2
+       ],
+       [
+        3.6,
+        1.7,
+        2.2
+       ],
+       [
+        5.2,
+        1.6,
+        2.2
+       ],
+       [
+        7.0,
+        3.0,
+        2.2
+       ],
+       [
+        8.8,
+        3.3,
+        2.2
+       ],
+       [
+        10.6,
+        2.0,
+        2.2
+       ],
+       [
+        13,
+        1.8,
+        2.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.8,
+        1.6
+       ],
+       [
+        -8,
+        1.98,
+        1.6
+       ],
+       [
+        -4.4,
+        2.8800000000000003,
+        1.6
+       ],
+       [
+        -1.4,
+        4.23,
+        1.6
+       ],
+       [
+        0.4,
+        4.680000000000001,
+        1.6
+       ],
+       [
+        2.0,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        3.6,
+        2.43,
+        1.6
+       ],
+       [
+        5.2,
+        2.3400000000000003,
+        1.6
+       ],
+       [
+        7.0,
+        3.6,
+        1.6
+       ],
+       [
+        8.8,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        10.6,
+        2.7,
+        1.6
+       ],
+       [
+        13,
+        2.52,
+        1.6
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        2.8,
+        1.2
+       ],
+       [
+        -8,
+        2.96,
+        1.2
+       ],
+       [
+        -4.4,
+        3.7600000000000002,
+        1.2
+       ],
+       [
+        -1.4,
+        4.960000000000001,
+        1.2
+       ],
+       [
+        0.4,
+        5.36,
+        1.2
+       ],
+       [
+        2.0,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        3.6,
+        3.3600000000000003,
+        1.2
+       ],
+       [
+        5.2,
+        3.2800000000000002,
+        1.2
+       ],
+       [
+        7.0,
+        4.4,
+        1.2
+       ],
+       [
+        8.8,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        10.6,
+        3.6,
+        1.2
+       ],
+       [
+        13,
+        3.4400000000000004,
+        1.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower,-0.26",
+       "@end"
+      ],
+      "path": [
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.35,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        0.9115937956643407,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        0.9115937956643405,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        1.7884062043356594,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.3500000000000003,
+        2.3
+       ],
+       [
+        6.148007755419575,
+        0.9115937956643412,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        0.9115937956643408,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        1.788406204335659,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ]
+      ],
+      "n": 7,
+      "sp": 2.6,
+      "w": 9,
+      "len": 1.2,
+      "wob": 0.05,
+      "color": "#C62A1F"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "lens",
+      "x": 7.9,
+      "y": 5.0,
+      "z": 0.6,
+      "w": 4.6,
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme.-0.16",
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens mark the wave.+1.24"
+      ],
+      "o": 1
+     },
+     {
+      "id": "rotor",
+      "x": 5.6,
+      "y": 0.9,
+      "z": 0.8,
+      "w": 3.0,
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower,-0.26",
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens mark the wave.+1.24"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles.+0.04",
+       "@end"
+      ],
+      "text": "Mountain wave",
+      "p": [
+       8.4,
+       3.4,
+       1.6
+      ],
+      "dx": -10,
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over.+0.04",
+       "@end"
+      ],
+      "text": "Rotor",
+      "p": [
+       5.6,
+       0.7,
+       2.3
+      ],
+      "dx": 250,
+      "dy": 110,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens-1.36",
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens mark the wave.+0.04"
+      ],
+      "text": "Lens cloud",
+      "p": [
+       6.8,
+       5.5,
+       0.6
+      ],
+      "dx": -330,
+      "dy": 20
+     },
+     {
+      "t": [
+       "@b1>Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens mark the wave. But in dry air, there may be+0.04",
+       "@end"
+      ],
+      "text": "Dry air: no warning",
+      "xy": [
+       430,
+       170
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
     {
-     "id": "h3",
-     "text": "Lenticular clouds are the smooth, lens-shaped clouds that mark a wave. But if the air is too dry, there may be no cloud at all to warn you.",
+     "id": "b1",
+     "text": "Behind the ridge, the air can bounce up and down for miles. That is a mountain wave. Under it, near the height of the ridge or lower, air can roll over and over. That is a rotor, and it can be severe or extreme. Smooth clouds shaped like a lens mark the wave. But in dry air, there may be no cloud at all to warn you.",
      "cite": [
+      "awh-16-2",
+      "awh-16-10",
       "awh-16-16"
      ]
     }
@@ -128,63 +798,104 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
+     "gain_db": -16,
+     "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
    "chapter": "Mountain obscuration",
-   "about": "3D from the seat: the ridge tops hidden in the cap cloud",
-   "demo": "wx",
+   "about": "3D: a gray cloud layer hides the upper part of the ridge while the airport beside it is in the clear below",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     2
-    ],
-    "views": [
-     "seat"
-    ],
-    "dock": false,
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": 7.0,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      2.6,
+      2.6,
+      18
+     ],
+     "at": [
+      2.6,
+      2.4,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "over",
+    "ceil": [
      {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
-       ]
-      }
+      "y": 2.2,
+      "z": [
+       2.2,
+       -120
+      ],
+      "front": true
      }
     ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": -3
+      "id": "ns1",
+      "x": 0,
+      "y": 2.2,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.742,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Mountain obscuration means cloud, rain or haze+0.04",
+       "@end"
+      ],
+      "text": "Ridge: hidden",
+      "p": [
+       0.3,
+       2.5,
+       2.6
+      ],
+      "dx": -330,
+      "dy": -60,
+      "kind": "big no"
      },
      {
-      "t": "@end",
-      "yaw": 3
+      "t": [
+       "@c1>Mountain obscuration means cloud, rain or haze is hiding the ridge.+0.04",
+       "@end"
+      ],
+      "text": "Valley: fine",
+      "p": [
+       7.0,
+       1.0,
+       1.5
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big ok"
      }
     ]
    },
    "lines": [
     {
-     "id": "h4",
-     "text": "Mountain obscuration means the ridges are hidden by cloud, rain or haze. A station in the valley can report VFR while a hiker up on the ridge is standing in fog.",
+     "id": "c1",
+     "text": "Mountain obscuration means cloud, rain or haze is hiding the ridge. The valley can still look fine.",
      "cite": [
       "awh-18-12"
      ]
@@ -194,47 +905,138 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Supercooled water",
-   "about": "3D: the wing in cloud; rime builds along the leading edge",
-   "demo": "wx",
+   "chapter": "Rime",
+   "about": "A wing cut open, flying left through cloud: small drops freeze on the front edge into rough, milky white ice",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "icing",
-     1
-    ],
-    "dock": false,
-    "acts": [
+    "ice": {
+     "kind": "rime",
+     "aoa": 4,
+     "grow": [
+      [
+       "@d1>Supercooled water is still liquid below freezing.+0.04",
+       0
+      ],
+      [
+       "@end",
+       0.95
+      ]
+     ],
+     "drops": [
+      0.2,
+      "@end"
+     ]
+    },
+    "scaled": false,
+    "marks": [],
+    "words": [
      {
-      "t": "@h5>Supercooled water is water that is still liquid below freezing. It freezes when it strikes-0.4",
-      "slide": "m",
-      "to": 10,
-      "dur": 14.0
-     }
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": 4,
-      "pitch": -3
+      "t": [
+       "@d1>Supercooled water is-0.26",
+       "@d1>Supercooled water is still liquid below freezing. When it hits the airplane, it freezes.-0.06"
+      ],
+      "text": "Supercooled water",
+      "p": [
+       -2.6,
+       0.5
+      ],
+      "dx": 250,
+      "dy": -250,
+      "kind": "big"
      },
      {
-      "t": "@end",
-      "yaw": 8,
-      "pitch": -6
+      "t": [
+       "@d1>Supercooled water is still liquid below freezing. When it hits the airplane, it freezes. Small drops freeze at once+0.04",
+       "@end"
+      ],
+      "text": "Rime: rough and milky",
+      "p": [
+       -2.1,
+       0.12
+      ],
+      "dx": 330,
+      "dy": -330,
+      "kind": "big hot"
      }
     ]
    },
    "lines": [
     {
-     "id": "h5",
-     "text": "Supercooled water is water that is still liquid below freezing. It freezes when it strikes the airframe. Rime is rough, milky ice from small droplets. Clear ice is glossy, from larger drops, and the more hazardous of the two.",
+     "id": "d1",
+     "text": "Supercooled water is still liquid below freezing. When it hits the airplane, it freezes. Small drops freeze at once into rime. It is rough and milky.",
+     "cite": [
+      "awh-20-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Clear ice",
+   "about": "The same wing: larger drops run back along the skin and freeze into a smooth, see-through layer with a horn at the front",
+   "demo": "wxf",
+   "cfg": {
+    "ice": {
+     "kind": "clear",
+     "aoa": 4,
+     "grow": [
+      [
+       0.4,
+       0
+      ],
+      [
+       "@d2>Big drops spread out before they freeze. That is clear ice.+0.04",
+       0.85
+      ],
+      [
+       "@end",
+       1
+      ]
+     ],
+     "drops": [
+      0,
+      "@end"
+     ],
+     "big": 1.9
+    },
+    "scaled": false,
+    "marks": [],
+    "words": [
+     {
+      "t": [
+       "@d2>Big drops spread out before they freeze.+0.04",
+       "@end"
+      ],
+      "text": "Clear ice: hard to see",
+      "p": [
+       -1.75,
+       0.3
+      ],
+      "dx": 330,
+      "dy": -300,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Big drops spread out before they freeze. That is clear ice. It is glossy, hard to see, and more dangerous.",
      "cite": [
       "awh-20-2"
      ]
@@ -252,169 +1054,410 @@
   {
    "kind": "TEACH",
    "chapter": "Frost",
-   "about": "Board: what a thin, rough layer does to the wing",
-   "demo": "board",
+   "about": "The wing on a clear night turning white with a thin layer of frost; then air over it breaks up",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Aviation Weather Handbook, icing hazards",
-    "title": "Rough as coarse sandpaper",
-    "layout": "grid",
-    "cols": 2,
+    "ice": {
+     "kind": "frost",
+     "aoa": 0,
+     "clear": true,
+     "grow": [
+      [
+       0.3,
+       0
+      ],
+      [
+       "@e1>Frost needs no cloud at all. It can cover a parked airplane overnight.+0.04",
+       1
+      ]
+     ],
+     "air": [
+      "@e1>Frost needs no cloud at all. It can cover a parked airplane overnight. A layer as rough as coarse sandpaper-0.56",
+      "@e1>Frost needs no cloud at all. It can cover a parked airplane overnight. A layer as rough as coarse sandpaper can cut the lift by {30|thirty} percent.+0.24"
+     ],
+     "rough": 0.8
+    },
+    "scaled": false,
+    "marks": [],
+    "words": [
+     {
+      "t": [
+       "@e1>Frost needs no cloud at all.+0.04",
+       "@end"
+      ],
+      "text": "Frost",
+      "p": [
+       -0.6,
+       0.32
+      ],
+      "dx": -260,
+      "dy": -260,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>Frost needs no cloud at all. It can cover a parked airplane overnight. A layer as rough as coarse sandpaper+0.04",
+       "@end"
+      ],
+      "text": "Lift lost",
+      "xy": [
+       1540,
+       200
+      ],
+      "num": "30 percent",
+      "nt": "@e1>Frost needs no cloud at all. It can cover a parked airplane overnight. A layer as rough as coarse sandpaper can cut the lift by+0.04",
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Frost needs no cloud at all. It can cover a parked airplane overnight. A layer as rough as coarse sandpaper can cut the lift by {30|thirty} percent. So take all of it off before you fly.",
+     "cite": [
+      "awh-20-7",
+      "awh-21-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Freezing level",
+   "about": "3D from the side: a height line at the freezing level with warmer air below it and a cloud standing above it, the part above the line tinted blue",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.8,
+      17
+     ],
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": 1.4,
+      "y": 3.1,
+      "z": 0.2,
+      "w": 6.4,
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": -5,
+      "y": 3.2,
+      "z": -2,
+      "w": 3
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@e2+0.3",
+       "@end"
+      ],
+      "y": 2.4,
+      "x0": -5.7,
+      "x1": 6.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2>The freezing level is the lowest height where the air is at+0.04",
+       "@end"
+      ],
+      "text": "Freezing level",
+      "p": [
+       -3.9,
+       2.4,
+       0.3
+      ],
+      "num": "0°C",
+      "dy": 54,
+      "line": false
+     },
+     {
+      "t": [
+       "@e2>The freezing level is the lowest height where the air is at {0|zero} degrees.+0.04",
+       "@end"
+      ],
+      "text": "Ice",
+      "p": [
+       1.4,
+       4.0,
+       0.4
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "The freezing level is the lowest height where the air is at {0|zero} degrees. In cloud above that line, expect ice.",
+     "cite": [
+      "awh-3-35",
+      "awh-20-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Light, moderate, severe",
+   "about": "The Cessna from the side in three steps: small bumps, bigger ones, then thrown about; a word for each",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.0,
+      9
+     ],
+     "at": [
+      0,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -5,
+      "y": 3.4,
+      "z": -9,
+      "w": 4
+     },
+     {
+      "id": "cu3",
+      "x": 6,
+      "y": 2.8,
+      "z": -11,
+      "w": 4
+     }
+    ],
+    "planes": [
+     {
+      "k": 4.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.0,
+         2.75,
+         0
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         1.2,
+         2.75,
+         0
+        ],
+        "yaw": 0
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         "@f0>Turbulence has steps.+0.04",
+         "@f0>Turbulence has steps.+0.64"
+        ],
+        "to": 0.35
+       },
+       {
+        "t": [
+         "@f0>Turbulence has steps. Light: small bumps.+0.04",
+         "@f0>Turbulence has steps. Light: small bumps.+0.54"
+        ],
+        "to": 1.1
+       },
+       {
+        "t": [
+         "@f0>Turbulence has steps. Light: small bumps. Moderate: stronger, but you stay in control.+0.04",
+         "@f0>Turbulence has steps. Light: small bumps. Moderate: stronger, but you stay in control.+0.44"
+        ],
+        "to": 2.6
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f0>Turbulence has steps.+0.04",
+       "@f0>Turbulence has steps. Light: small bumps.+0.04"
+      ],
+      "text": "Light",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@f0>Turbulence has steps. Light: small bumps.+0.04",
+       "@f0>Turbulence has steps. Light: small bumps. Moderate: stronger, but you stay in control.+0.04"
+      ],
+      "text": "Moderate",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@f0>Turbulence has steps. Light: small bumps. Moderate: stronger, but you stay in control.+0.04",
+       "@end"
+      ],
+      "text": "Severe",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f0",
+     "text": "Turbulence has steps. Light: small bumps. Moderate: stronger, but you stay in control. Severe: you may lose control for a moment.",
+     "cite": [
+      "awh-19-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "PIREP",
+   "about": "A board: UA is routine, UUA is urgent, with the three examples",
+   "demo": "wboard",
+   "cfg": {
+    "title": "PIREP: a pilot report",
     "items": [
      {
-      "t": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift-0.2",
-      "head": "Lift",
-      "body": "Reduced by",
-      "num": "30%",
-      "tn": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent-0.8",
-      "tone": "no"
+      "t": "@f1>And a pirep is a pilot report.+0.04",
+      "head": "UA: routine",
+      "big": "UA"
      },
      {
-      "t": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag-0.2",
-      "head": "Drag",
-      "body": "Increased by up to",
-      "num": "40%",
-      "tn": "@h6>Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag by up to 40 percent-0.8",
-      "tone": "no"
+      "t": "@f1>And a pirep is a pilot report. U A means routine.+0.04",
+      "head": "UUA: urgent",
+      "body": "severe turbulence, severe ice, hail",
+      "big": "UUA",
+      "tb": "@f1>And a pirep is a pilot report. U A means routine. U U A means urgent:+0.04"
      }
     ],
-    "train": "Simulated weather, for training only"
+    "cols": 2,
+    "flat": "sky"
    },
    "lines": [
     {
-     "id": "h6",
-     "text": "Frost counts too. Frost or ice on a wing, no rougher than coarse sandpaper, can cut lift by 30 percent and raise drag by up to 40 percent.",
+     "id": "f1",
+     "text": "And a pirep is a pilot report. U A means routine. U U A means urgent: severe turbulence, severe ice, hail.",
      "cite": [
-      "awh-20-7"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Pilot report",
-   "about": "3D side view of the ridge and a pilot report; its type, place and altitude are read",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "pirep",
-     0
-    ],
-    "acts": [
-     {
-      "t": "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.3",
-      "tap": "S8.ua2#ov"
-     }
-    ],
-    "reveal": [
-     [
-      "@h7>A pilot report is coded UA-0.3",
-      "S8.ua2#type"
-     ],
-     [
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.5",
-      "S8.ua2#ov"
-     ],
-     [
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
-      "S8.ua2#fl"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
-     },
-     {
-      "t": "@end",
-      "zoom": 0.85,
-      "fy": 0.45
-     }
-    ],
-    "ring": [
-     [
-      "@h7>A pilot report is coded UA-0.3",
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met-0.3",
-      "S8.ua2#type"
-     ],
-     [
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ-0.5",
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
-      "S8.ua2#ov"
-     ],
-     [
-      "@h7>A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet-0.8",
-      "@end",
-      "S8.ua2#fl"
-     ]
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "h7",
-     "text": "A pilot report is coded UA, or UUA when it is urgent, such as severe turbulence or severe icing. This one was met 8 nautical miles out on the {270|two seven zero} degree bearing from XYZ, at 5,500 feet. Pilot report altitudes are always above sea level.",
-     "cite": [
-      "awh-24-27",
       "awh-24-26",
-      "awh-24-28"
+      "awh-24-27"
      ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Satellite",
-   "about": "The thunderstorm afternoon from above: the visible satellite image, then the infrared",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "pirep",
-     2
-    ],
-    "acts": [
-     {
-      "t": "@h8>Last, satellite pictures. A visible image-0.3",
-      "tab": 1
-     },
-     {
-      "t": "@h8>Last, satellite pictures. A visible image shows cloud, but by daylight only. An infrared image-0.3",
-      "tab": 2
-     }
-    ],
-    "dh": 330
-   },
-   "lines": [
-    {
-     "id": "h8",
-     "text": "Last, satellite pictures. A visible image shows cloud, but by daylight only. An infrared image shows temperature, so high, cold cloud tops stand out, day or night.",
-     "cite": [
-      "awh-24-45",
-      "awh-24-47"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

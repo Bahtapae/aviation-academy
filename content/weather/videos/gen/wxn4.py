@@ -9,7 +9,7 @@ A2 = rep('METAR KXYW 221755Z AUTO 27010KT 10SM BKN035 01/M03 A2989 RMK AO2')
 I1 = rep('METAR KXYZ 141753Z 02006KT 9SM OVC028 01/M02 A3012 RMK AO2')
 T0 = rep('METAR KXYZ 242053Z 16008KT 10SM SCT055TCU 31/13 A2996 RMK AO2 TCU NW')
 P1 = rep('UA /OV XYZ275013/TM 1735/FL045/TP C172/TB MOD/RM RIDGE TOPS OBSCD CLOUD BASE NEAR PASS LEVEL TURNED BACK')
-P2 = rep('UA /OV XYZ180015/TM 1725/FL050/TP PA28/TA M04/IC LGT RIME/RM IN CLOUD BASES 042 TOPS 068')
+P2 = rep('UA /OV XYZ180015/TM 1725/FL050/TP PA28/TA M04/IC LGT RIME/RM IN CLOUD')
 P3 = rep('UA /OV XYZ360030/TM 1505/FL085/TP B737/TA M09/IC NEG/RM ON TOP')
 RADAR = [[-15, 36, 5.2, 55], [-11, 37.5, 3.4, 44], [-19, 34, 3.2, 33], [-15, 36, 9, 24]]
 SAT = {'vis': [[-15, 36, 8, 1], [-4, 37, 14, .75], [-30, 20, 4, .5], [12, 18, 3, .45], [-36, 2, 5, .5]], 'ir': [[-15, 36, 8, 1], [-4, 37, 14, .9], [-30, 20, 4, .3], [12, 18, 3, .25], [-36, 2, 5, .3]]}   # data.js S7
@@ -81,7 +81,7 @@ def v1():
 
 
 def v2():
-    v = WX(F + '/v2', 'wx-4-v2', 4, 2, 'Key terms', 'Lee side, rotor, rime and frost', music=1, poster=36.0); S, E = v.S, v.E
+    v = WX(F + '/v2', 'wx-4-v2', 4, 2, 'Key terms', 'Lee side, rotor, rime and frost', music=1, poster=33); S, E = v.S, v.E
     a1 = v.line('a1', 'When wind crosses a ridge, the side it hits is the windward side. The air climbs there. The other side is the lee side. There, the air pours down.', 'awh-16-2', 'awh-12-5')
     v.sh('TEACH', 'Windward and lee', '3D slice of a ridge: wind from the left climbs the left side and pours down the right side; each side gets its name',
          scene(land=RIDGE, cam=WIDE, mood='day', flow=wind([.4, '@end']), words=[word([S('a1', 'the windward'), '@end'], 'Windward side', (-3.4, .7, 2.6), dx=-30, dy=130, kind='big'), word([S('a1', 'the lee'), '@end'], 'Lee side', (3.4, .7, 2.6), dx=230, dy=80, kind='big hot')],
@@ -120,7 +120,7 @@ def v2():
 
 
 def v3():
-    v = WX(F + '/v3', 'wx-4-v3', 4, 3, 'How it works', 'Will there be ice?', music=2, poster=16.0); S, E = v.S, v.E
+    v = WX(F + '/v3', 'wx-4-v3', 4, 3, 'How it works', 'Will there be ice?', music=2, poster=85); S, E = v.S, v.E
     a1 = v.line('a1', 'A cloudy December morning. Your route goes over the ridge. Can you pick up ice today? Ask two things. Where is the cloud? And is it freezing in there?', 'awh-20-2', 'awh-20-3')
     FL = {'kind': 'field', 'airport': True, 'seed': 5, 'landmarks': lms()[:2], 'base': 1.45, 'floor': 0}
     CAM = {'pos': [0, 3.9, 21], 'at': [0, 3.7, 0], 'fov': 27}
@@ -131,7 +131,7 @@ def v3():
     v.sh('TEACH', 'Where is the cloud?', '3D from the side, cut down to sea level: one measure from sea level to the airport, a second from the airport to the cloud, and the two together',
          scene(land=FL, cam=CAM, mood='over', clouds=deck, marks=[mk('dim', [S('b1', '2,800'), '@end'], a=[-3.6, 1.45, 2.0], b=[-3.6, 4.2, 2.0]), mk('dim', [S('b1', '1,450'), '@end'], a=[-3.6, .02, 2.5], b=[-3.6, 1.42, 2.5]), mk('dim', [S('b1', 'The cloud starts'), '@end'], a=[3.4, .02, 2.5], b=[3.4, 4.2, 2.5], color='hot')],
                words=[word([S('b1', '2,800'), '@end'], 'Above the airport', (-3.6, 2.9, 2.0), num='2,800 ft', dx=-262, dy=0, line=False), word([S('b1', '1,450'), '@end'], 'The airport', (-3.6, .7, 2.5), num='1,450 ft', dx=-232, dy=0, line=False), word([S('b1', 'The cloud starts'), '@end'], 'Above sea level', (3.4, 2.4, 2.5), num='4,250 ft', nt=S('b1', '4,250'), dx=282, dy=0, line=False, kind='hot'), word([S('b1', 'above the airport'), '@end'], 'Sea level', (0, .02, 2.4), dy=30, line=False)],
-               cards=[strip(I1, [gsay(S('b1', 'overcast at'), 'sky1', 'Overcast at 2,800 feet', 'above the airport')], .1, S('b1', 'The airport itself', -.1), y=30, had=['type', 'stn', 'time'])]), [b1], sfx=QUIET)
+               cards=[strip(I1, [gsay(S('b1', 'overcast at'), 'sky1', 'Overcast at 2,800 feet', 'above the airport')], .1, S('b1', 'The airport itself', -.1), y=30, had=['type', 'stn'])]), [b1], sfx=QUIET)
     c1 = v.line('c1', 'Now the temperature. 1 degree at the airport, and colder as you climb. Freezing just above the ground. Minus 3 where the cloud starts. So all of this cloud is below freezing, and that is where ice forms.', 'awh-20-2', 'awh-20-3')
     TX = lambda d: round(5.6 + d * .62, 3); ZG = .5; at = lambda d, h: (TX(d), h, ZG)
     v.sh('TEACH', 'Is it freezing?', 'The same picture; a graph of temperature is drawn into its right side at the true heights: a red line starts at the airport, crosses the blue freezing line just above the ground and stays on its cold side all through the cloud',
@@ -169,7 +169,7 @@ HERE_P1 = [-13 * KM * .9962, 13 * KM * .0872]              # 13 NM from XYZ on t
 
 
 def v4():
-    v = WX(F + '/v4', 'wx-4-v4', 4, 4, 'Watch it done', 'Is the pass open?', music=3, poster=34.0); S, E = v.S, v.E
+    v = WX(F + '/v4', 'wx-4-v4', 4, 4, 'Watch it done', 'Is the pass open?', music=3, poster=77); S, E = v.S, v.E
     a1 = v.line('a1', 'You want to fly west, through a pass in the ridge. The airport on this side reports 10 miles. Cedar Flats, on the far side, reports 10 miles too. It looks fine. But look at its cloud.', 'awh-24-11', 'awh-18-12')
     v.sh('TEACH', 'Two good reports', 'The training area from above: KXYZ on the right, the ridge in the middle, Cedar Flats on the left; the route is drawn; each airport gets a green 10 miles',
          {'map': {'view': [-62, -19.5, 88], 'wash': .10, 'apts': []}, 'scaled': False, 'marks': [mk('path', [S('a1', 'through a pass', -.4), '@end'], path=[[0, 0], [-26, 1.2], [-50, .6]], color='hot', dash=True, dur=2.4, w=10)],
@@ -181,7 +181,7 @@ def v4():
          scene(land=RIDGE_FIELD, cam=MSL, mood='day', moods=[{'t': [S('b1', 'If the same'), S('b1', 'the tops are')], 'to': 'dull'}], clouds=[{**CR, 'o': 0, 'to': [{'t': [S('b1', 'If the same'), S('b1', 'the tops are')], 'o': 1}]}],
                marks=[mk('level', [S('b1', 'So the cloud'), '@end'], y=4.98, x0=-9, x1=10.4, z=1.6), mk('dim', [S('b1', 'So the cloud'), '@end'], a=[8.9, .02, 2.4], b=[8.9, 4.95, 2.4], color='hot'), mk('dim', [S('b1', 'The ridge tops'), S('b1', 'If the same', .6)], a=[-6.6, .02, 2.4], b=[-6.6, 5.78, 2.4])],
                words=[word([S('b1', 'So the cloud'), '@end'], 'Cloud base', (8.9, 2.9, 2.4), num='near 5,000 ft', nt=S('b1', '5,000'), dx=-262, dy=0, line=False, kind='hot'), word([S('b1', 'The ridge tops'), S('b1', 'If the same', .6)], 'Ridge tops', (-6.6, 3.4, 2.4), num='5,800 ft', nt=S('b1', '5,800'), dx=205, dy=0, line=False), word([S('b1', 'the tops are'), '@end'], 'Hidden?', (0, 5.5, 2.4), dy=0, line=False, kind='big no'), word([S('b1', 'above sea level'), '@end'], 'Sea level', (1.2, .02, 2.4), dy=30, line=False)],
-               cards=[strip(A2, [gsay(S('b1', 'Broken at'), 'sky1', 'Broken at 3,500 feet', 'above Cedar Flats')], .1, S('b1', 'The ridge tops', -.1), y=30, had=['type', 'stn', 'time', 'auto', 'wind', 'vis'])]), [b1], sfx=WIND)
+               cards=[strip(A2, [gsay(S('b1', 'Broken at'), 'sky1', 'Broken at 3,500 feet', 'above Cedar Flats')], .1, S('b1', 'The ridge tops', -.1), y=30, had=['type', 'stn', 'vis'])]), [b1], sfx=WIND)
     c1 = v.line('c1', 'You need a pilot who was there. Here is one. O V is where: 13 miles from X Y Z, on the {275|two seven five} bearing. The foot of the ridge. T M is when: 17 35 Zulu. F L is how high: zero four five means 4,500 feet above sea level.', 'awh-24-26', 'awh-24-27', 'awh-24-28')
     v.sh('TEACH', 'Where, when, how high', 'The training area from above: a line runs out from KXYZ to the west and stops at the foot of the ridge; the pilot report below, a group at a time',
          {'map': {'view': [-46, -19.5, 62], 'wash': .10, 'apts': []}, 'scaled': False, 'marks': [mk('arrow', [S('c1', '13 miles'), '@end'], a=[0, 0, 0], b=[*HERE_P1, 0], w=13), mk('ring', [S('c1', 'bearing'), '@end'], p=HERE_P1, r=64, ry=64, color='hot')],
@@ -201,7 +201,7 @@ def v4():
 
 
 def v5():
-    v = WX(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'What the report does not say', music=4, poster=8.0); S, E = v.S, v.E
+    v = WX(F + '/v5', 'wx-4-v5', 4, 5, 'Mistakes and recap', 'What the report does not say', music=4, poster=19); S, E = v.S, v.E
     a1 = v.line('a1', 'Mistake 1: a clear sky means smooth air. This sky is clear. But the wind is 32 knots across the ridge, and the air behind it is rolling. Dry air just makes no cloud to show you. So check the wind up at the ridge. 20 knots or more: expect rough air.', 'awh-16-16', 'awh-19-10')
     v.sh('TEACH', 'Clear is not smooth', '3D slice of a ridge under a clear blue sky: the air looks empty, then the wind and the rolling air behind the ridge are drawn in; the Cessna is thrown about',
          scene(land=RIDGE, cam=WIDE, mood='noon', flow=[*wind([S('a1', 'But the wind', -.2), '@end']), *rotor([S('a1', 'and the air behind'), '@end'])], planes=[plane((0, (11.6, 2.3, 1.9), {'yaw': 180}), (S('a1', 'and the air behind'), (7.6, 2.2, 1.9), {'yaw': 180}), ('@end', (5.2, 1.3, 1.9), {'yaw': 180, 'pitch': 6}), k=2.6, shake=[{'t': [S('a1', 'and the air behind', .5), '@end'], 'to': 1}])],
@@ -226,7 +226,7 @@ def v5():
     v.sh('TEACH', 'TCU: somebody saw it', '3D from the airport: a tall white cloud grows in the distance to the left; the report below with TCU lit up',
          scene(land={'kind': 'field', 'airport': True, 'seed': 5, 'hill': False, 'landmarks': lms()[:2]}, cam={'pos': [2.4, 1.3, 9.5], 'at': [-1.4, 2.5, -10], 'fov': 36}, mood='day', haze=.008, storm={'x': -7.0, 'y': 1.9, 'z': -24, 'w': 17, 'u': [[0, .45], ['@end', .95]]}, socks=[sock((-.9, 0, 1.6), .5, frm=160, kt=8)],
                words=[word([S('e1', 'is a towering'), '@end'], 'Towering cumulus', (-6.6, 6.0, -24), dx=470, dy=0, kind='big hot'), word([S('e1', 'A person'), '@end'], 'Seen by a person', xy=[1560, 190], kind='big')],
-               cards=[strip(T0, [gsay(S('e1', 'T C U'), ['sky1', 'rmk2'], 'TCU: towering cumulus')], .1, rmk=True, had=['type', 'stn', 'time'])]), [e1], sfx=WIND)
+               cards=[strip(T0, [gsay(S('e1', 'T C U'), ['sky1', 'rmk2'], 'TCU: towering cumulus')], .1, rmk=True, had=['type', 'stn'])]), [e1], sfx=WIND)
     f1 = v.line('f1', 'So: wind across a ridge means rough air behind it. Cloud below freezing means ice, and you get out of it. Place every pilot report: where, when, how high, what airplane. And an airport report only speaks for its airport.')
     v.sh('LIST', 'Recap', 'A board with the four points', board('Remember', [item(S('f1', 'wind across'), 'Wind across a ridge: rough air behind it', big='1'), item(S('f1', 'Cloud below'), 'Cloud below freezing: ice, get out', big='2'), item(S('f1', 'Place every'), 'Place every pilot report', 'where, when, how high, what airplane', big='3', tb=S('f1', 'where, when')), item(S('f1', 'And an airport'), 'An airport report speaks for its airport', big='4')], cols=2), [f1], demo='wboard')
     v.save()

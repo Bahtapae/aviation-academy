@@ -37,7 +37,7 @@ def route(t, pts, color='hot', dur=2.0, w=10, dash=True): return mk('path', t, p
 
 
 def v1():
-    v = WX(F + '/v1', 'wx-5-v1', 5, 1, 'Why it matters', 'What will it be like when you land?', music=0, poster=22.0); S, E = v.S, v.E
+    v = WX(F + '/v1', 'wx-5-v1', 5, 1, 'Why it matters', 'What will it be like when you land?', music=0, poster=20); S, E = v.S, v.E
     a1 = v.line('a1', 'Saturday, 8 in the morning. This is Cedar Flats, the airport you want to visit. 10 miles, and a few clouds. You plan to land here at 1:20 this afternoon. Good to go?', 'awh-24-11')
     a2 = v.line('a2', 'Now look at the forecast for 1:20. Rain. Low cloud. And the ridge next to it is hidden. The morning report was not wrong. It was about the morning.', 'awh-3-2', 'awh-27-6')
     T0, T1 = S('a2', None, .1), S('a2', 'Low cloud', .8)
@@ -58,7 +58,7 @@ def v1():
          {'map': {'view': VIEW, 'wash': .10, 'apts': []}, 'scaled': False, 'marks': [route([.3, '@end'], PASS), mk('ring', [S('c1', 'There means'), '@end'], p=[-26, 1.2], r=86, ry=86, color='hot'), mk('ring', [S('c1', 'the place you land'), '@end'], p=[-50, .6], r=86, ry=86, color='hot')],
           'words': [word([.2, '@end'], 'KXYZ', (0, 0), dx=0, dy=-120, kind='big'), word([S('c1', 'the ridge on'), '@end'], 'The ridge', (-26, 1.2), dx=0, dy=-220, kind='big hot'), word([S('c1', 'the place you land'), '@end'], 'Where you land', (-50, .6), dx=40, dy=-220, kind='big hot'), word([S('c1', 'your arrival'), '@end'], 'When you get there', (-50, .6), dx=60, dy=190, line=False, kind='big')]}, [c1], sfx=QUIET)
     d1 = v.line('d1', 'The rules ask for this too. Before a flight away from the airport, you must know the weather reports and the forecasts. On the test, you read them, and then you decide: go, or no go.', 'cfr-91-103', 'acs-wx')
-    v.sh('TEACH', 'It is the rule', '3D: the Cessna parked by the runway in the morning; two words appear, reports and forecasts, then the decision', scene(land=FIELD, cam={'pos': [-.55, .42, 2.32], 'at': [.35, .24, .4], 'fov': 34}, mood='day', clouds=few(5.0), planes=PARKED, socks=[sock((-.9, 0, 1.0), .5, frm=250, kt=8)],
+    v.sh('TEACH', 'It is the rule', '3D: the Cessna parked by the runway in the morning; two words appear, reports and forecasts, then the decision', scene(land=FIELD, cam={'pos': [-.55, .42, 2.32], 'at': [.35, .24, .4], 'fov': 34}, mood='day', clouds=few(5.0), planes=PARKED, socks=[sock((-.62, 0, -.75), .42, frm=250, kt=8)],
          words=[word([S('d1', 'the weather reports'), '@end'], 'Reports', xy=[1500, 230], kind='big'), word([S('d1', 'the forecasts'), '@end'], 'Forecasts', xy=[1500, 350], kind='big'), word([S('d1', 'go, or'), '@end'], 'Go, or no go?', xy=[1500, 520], kind='big hot')]), [d1], sfx=QUIET)
     e1 = v.line('e1', 'You get 4 tools. A TAF tells you about one airport, hour by hour. Winds aloft tells you the wind up at your height. AIRMETs and SIGMETs tell you where the danger is. And charts give you the big picture: fronts, cloud, and where storms may form.', 'awh-27-6', 'awh-27-4', 'awh-26-15', 'awh-25-8')
     v.sh('TEACH', 'Four tools', '3D slice of the ridge and an airport: a ring lights up around the airport, wind arrows at cruise height, a red zone over the ridge, and a small weather map',
@@ -71,7 +71,7 @@ def v1():
 
 
 def v2():
-    v = WX(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=8.0); S, E = v.S, v.E
+    v = WX(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=40); S, E = v.S, v.E
     a1 = v.line('a1', 'A TAF is a forecast for one airport, and 5 miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the 4th, at 17 30 Zulu. It runs from 18 Zulu on the 4th to 18 Zulu on the 5th.', 'awh-27-6', 'awh-27-8')
     v.sh('TEACH', 'TAF', '3D from above at an angle: a ring is drawn on the ground around the airport; the first line of the forecast below, a group at a time',
          scene(land=FIELD, cam={'pos': [0, 5.4, 15.5], 'at': [0, -.6, -1], 'fov': 30}, mood='day', clouds=[{'id': 'cu2', 'x': -6, 'y': 3.4, 'z': -7, 'w': 3, 'sh': True}, {'id': 'cu3', 'x': 6.4, 'y': 3.4, 'z': -8, 'w': 3, 'sh': True}], marks=[mk('path', [S('a1', 'and 5 miles', -.3), '@end'], path=[[-4.6, .05, -1.4], [-3.2, .05, 1.0], [0, .05, 2.0], [3.2, .05, 1.0], [4.6, .05, -1.4], [3.2, .05, -4.6], [0, .05, -6.2], [-3.2, .05, -4.6]], closed=True, color='hot', dur=1.4, w=11)],
@@ -95,9 +95,12 @@ def v2():
     v.sh('TEACH', 'AIRMET Tango', '3D: the Cessna thrown about in the air over the fields', scene(land=OPEN, cam={'pos': [0, 3.0, 9], 'at': [0, 3.0, 0], 'fov': 27}, mood='day', clouds=[{'id': 'cu2', 'x': -5, 'y': 3.4, 'z': -9, 'w': 4}], planes=[plane((0, (-1.2, 2.7, 0), {'yaw': 0}), ('@end', (1.2, 2.7, 0), {'yaw': 0}), k=4.2, shake=[{'t': [.2, .6], 'to': 1.6}])], flow=[flow([(-6, y, .8), (-2, y + .4, .8), (2, y - .4, .8), (6, y, .8)], t=[.1, '@end'], n=6, sp=3.4, w=10, len=1.2, wob=.25) for y in (2.1, 3.6)], words=[word([S('d2'), '@end'], 'Tango: rough air', xy=[960, 120], kind='big hot')]), [d2], sfx=GUSTY)
     d3 = v.line('d3', 'Zulu: there is ice, and how low it starts to freeze.', 'awh-26-16')
     v.sh('TEACH', 'AIRMET Zulu', 'A wing cut open in cloud, ice growing on its front edge', ice({'kind': 'rime', 'aoa': 4, 'grow': [[0, .1], ['@end', .9]], 'drops': [-1, '@end']}, words=[word([S('d3'), '@end'], 'Zulu: ice', xy=[960, 120], kind='big hot')]), [d3], sfx=CRUISE)
-    e1 = v.line('e1', 'A SIGMET is worse. It is for every airplane: severe turbulence, or severe ice. And a convective SIGMET means thunderstorms.', 'awh-26-5', 'awh-26-7')
-    v.sh('TEACH', 'SIGMET', '3D from the side: a full thunderstorm over the fields with lightning', scene(land=BARE, cam=STORM, mood='day', storm=cell([[0, 1.6], ['@end', 2.0]], x=1), rain=[{'x': .6, 'w': 3.2, 'y0': 0, 'y1': 1.5, 'z': .6, 't': 0, 'k': .95, 'slant': .1}], bolts=[{'t': S('e1', 'thunderstorms', -.2), 'from': [1.2, 1.4, .9], 'to': [2.0, 0, .9], 'seed': 4}],
-         words=[word([S('e1', 'A SIGMET'), S('e1', 'And a')], 'SIGMET: severe', xy=[370, 130], kind='big no'), word([S('e1', 'And a'), '@end'], 'Convective SIGMET: storms', xy=[480, 130], kind='big no')]), [e1], sfx=WIND)
+    e1 = v.line('e1', 'A SIGMET is worse. It is for every airplane: severe turbulence, or severe ice.', 'awh-26-5')
+    v.sh('TEACH', 'SIGMET', '3D from the side: the Cessna in clear air, thrown about hard', scene(land=OPEN, cam={'pos': [0, 3.0, 9], 'at': [0, 3.0, 0], 'fov': 27}, mood='day', clouds=[{'id': 'cu2', 'x': -5, 'y': 3.4, 'z': -9, 'w': 4}, {'id': 'cu3', 'x': 6, 'y': 2.8, 'z': -11, 'w': 4}], planes=[plane((0, (-1.0, 2.75, 0), {'yaw': 0}), ('@end', (1.2, 2.75, 0), {'yaw': 0}), k=4.2, shake=[{'t': [.2, S('e1', 'It is for')], 'to': 2.6}])],
+         words=[word([S('e1', 'A SIGMET'), '@end'], 'SIGMET: severe', xy=[960, 130], kind='big no'), word([S('e1', 'It is for'), '@end'], 'Every airplane', xy=[960, 245], kind='big')]), [e1], sfx=GUSTY)
+    e2 = v.line('e2', 'And a convective SIGMET means thunderstorms. They bring both.', 'awh-26-7')
+    v.sh('TEACH', 'Convective SIGMET', '3D from the side: a full thunderstorm over the fields with lightning', scene(land=BARE, cam=STORM, mood='day', storm=cell([[0, 1.6], ['@end', 2.0]], x=1), rain=[{'x': .6, 'w': 3.2, 'y0': 0, 'y1': 1.5, 'z': .6, 't': 0, 'k': .95, 'slant': .1}], bolts=[{'t': S('e2', 'thunderstorms', -.2), 'from': [1.2, 1.4, .9], 'to': [2.0, 0, .9], 'seed': 4}],
+         words=[word([S('e2', 'a convective'), '@end'], 'Convective SIGMET: storms', xy=[480, 130], kind='big no')]), [e2], sfx=WIND)
     f1 = v.line('f1', '3 maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later. The convective outlook: could storms form today?', 'awh-25-8', 'awh-28-2', 'awh-27-56')
     m2, m3 = S('f1', 'The G F A'), S('f1', 'The convective')
     v.sh('TEACH', 'Three maps', 'The training area from above, three times: a blue cold front; colored areas of low cloud; a green area where storms are possible',
@@ -107,7 +110,7 @@ def v2():
 
 
 def v3():
-    v = WX(F + '/v3', 'wx-5-v3', 5, 3, 'How it works', 'Find the piece you land in', music=2, poster=30.0); S, E = v.S, v.E
+    v = WX(F + '/v3', 'wx-5-v3', 5, 3, 'How it works', 'Find the piece you land in', music=2, poster=38); S, E = v.S, v.E
     a1 = v.line('a1', 'A TAF is a line of time, cut into pieces. You need one thing from it: which piece do I land in?', 'awh-27-15')
     a2 = v.line('a2', 'Say you land at 8:30 in the evening, on the 4th. First, make it Zulu. In summer here, add 6 hours. That is 02 30, and it is already the 5th.', 'awh-27-8')
     a3 = v.line('a3', 'Now slide along the line. The last F M before you land starts at 02 hundred on the 5th. So that is your weather: 4 miles in light rain, and broken cloud at 2,000 feet. Everything before it is gone. Then look for a TEMPO that covers your time too. Here, there is none.', 'awh-27-15', 'awh-27-14')
@@ -123,7 +126,7 @@ def v3():
     v.sh('TEACH', 'Winds aloft: three choices', '3D slice of the ridge down to sea level: the Cessna cruises west, wind blows at three heights, stronger higher up; first a time line of three blocks, then the table with one entry picked',
          scene(land=RIDGE_FIELD, cam={'pos': [1.2, 6.6, 24], 'at': [1.2, 3.2, 0], 'fov': 27}, mood='day', planes=[plane((0, (6.8, 6.0, 1.6), {'yaw': 180}), ('@end', (1.0, 6.0, 1.6), {'yaw': 180}), k=3.0)], flow=[flow([(-12, y, .8), (0, y + d, .8), (14, y, .8)], t=[.3, '@end'], n=n, sp=sp, w=10, len=1.0 + sp / 4, wob=.12) for y, d, n, sp in ((3.0, 1.6, 7, 1.7), (6.0, .3, 9, 3.6), (8.2, .1, 9, 4.6))],
                words=[word([S('b1', '6,000'), S('b2', None, .3)], 'You', (3.2, 6.0, 1.6), num='6,000 ft', dx=0, dy=-90, kind='hot')],
-               cards=[tl(.2, 12, 42, [bar(S('b1', 'They come'), 14, 21, 'Block 1'), bar(S('b1', 'They come', .3), 21, 30, 'Block 2', on=[S('b1', 'Pick the', .8), None]), bar(S('b1', 'They come', .6), 30, 42, 'Block 3')], out=sw, y=745, cur=[{'t': S('b1', 'Pick the'), 'h': 14.5}, {'t': S('b1', 'Pick the', 1.2), 'h': 26.5}], lab='Your time'),
+               cards=[tl(.2, 12, 42, [bar(S('b1', 'They come'), 14, 21, 'First block'), bar(S('b1', 'They come', .3), 21, 30, 'Second block', on=[S('b1', 'Pick the', .8), None]), bar(S('b1', 'They come', .6), 30, 42, 'Third block')], out=sw, y=745, cur=[{'t': S('b1', 'Pick the'), 'h': 14.5}, {'t': S('b1', 'Pick the', 1.2), 'h': 26.5}], lab='Your time'),
                       {'type': 'lines', 't': sw, 'box': [330, 640, 1260], 'fs': 46, 'rows': [[['ft', 'FEET'], ['h3', '3000'], ['h6', '6000'], ['h9', '9000']], [['xyz', 'XYZ'], ['a3', '2818'], ['a6', '2930+03'], ['a9', '2942-03']], [['xyw', 'XYW'], ['w3', '2916'], ['w6', '3035+02'], ['w9', '3045-04']]],
                        'say': [gsay(-1, ['ft', 'xyz', 'xyw', 'h3', 'h6', 'h9']), gsay(S('b1', 'Then the station'), 'xyw', 'Cedar Flats: XYW'), gsay(S('b1', 'Then the height'), 'h6', 'The height nearest yours'), gsay(S('b1', 'from 300'), 'w6', 'From 300° at 35 knots, +2°C'), gsay(S('b2', None), 'w3', 'No temperature', 'too close to the ground')]}]), [b1, b2], sfx=CRUISE)
     c1 = v.line('c1', 'Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to 14,000 feet. So you are in that one too. When: it is drawn as snapshots, up to 3 hours apart. Between two of them, assume it is still there.', 'awh-26-15', 'awh-26-16')

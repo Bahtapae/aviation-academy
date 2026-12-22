@@ -3,57 +3,484 @@
  "module": 4,
  "n": 5,
  "type": "Mistakes and recap",
- "title": "Five ways to misread the weather in between",
+ "title": "What the report does not say",
  "music": 4,
- "poster": 40.0,
- "verify": [],
+ "poster": 19.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "An airport is not a pass",
-   "about": "3D from the seat toward the ridge, with no weather drawn, and the terrain figure",
-   "demo": "wx",
+   "chapter": "Clear is not smooth",
+   "about": "3D slice of a ridge under a clear blue sky: the air looks empty, then the wind and the rolling air behind the ridge are drawn in; the Cessna is thrown about",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     4
-    ],
-    "reveal": [
-     [
-      0,
-      "S8.w1755#type"
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      1.6,
+      4.4,
+      21
      ],
-     [
-      0,
-      "S8.w1755#station"
-     ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: an airport report for a pass"
-     ]
-    ],
-    "cam": [
+     "at": [
+      1.6,
+      3.2,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "noon",
+    "flow": [
      {
-      "t": 0,
-      "yaw": -2
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear.-0.16",
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.0,
+        2.2
+       ],
+       [
+        -8,
+        1.2,
+        2.2
+       ],
+       [
+        -4.4,
+        2.2,
+        2.2
+       ],
+       [
+        -1.4,
+        3.7,
+        2.2
+       ],
+       [
+        0.4,
+        4.2,
+        2.2
+       ],
+       [
+        2.0,
+        3.3,
+        2.2
+       ],
+       [
+        3.6,
+        1.7,
+        2.2
+       ],
+       [
+        5.2,
+        1.6,
+        2.2
+       ],
+       [
+        7.0,
+        3.0,
+        2.2
+       ],
+       [
+        8.8,
+        3.3,
+        2.2
+       ],
+       [
+        10.6,
+        2.0,
+        2.2
+       ],
+       [
+        13,
+        1.8,
+        2.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
      },
      {
-      "t": "@end",
-      "yaw": 2
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear.-0.16",
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        1.8,
+        1.6
+       ],
+       [
+        -8,
+        1.98,
+        1.6
+       ],
+       [
+        -4.4,
+        2.8800000000000003,
+        1.6
+       ],
+       [
+        -1.4,
+        4.23,
+        1.6
+       ],
+       [
+        0.4,
+        4.680000000000001,
+        1.6
+       ],
+       [
+        2.0,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        3.6,
+        2.43,
+        1.6
+       ],
+       [
+        5.2,
+        2.3400000000000003,
+        1.6
+       ],
+       [
+        7.0,
+        3.6,
+        1.6
+       ],
+       [
+        8.8,
+        3.8699999999999997,
+        1.6
+       ],
+       [
+        10.6,
+        2.7,
+        1.6
+       ],
+       [
+        13,
+        2.52,
+        1.6
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear.-0.16",
+       "@end"
+      ],
+      "path": [
+       [
+        -13,
+        2.8,
+        1.2
+       ],
+       [
+        -8,
+        2.96,
+        1.2
+       ],
+       [
+        -4.4,
+        3.7600000000000002,
+        1.2
+       ],
+       [
+        -1.4,
+        4.960000000000001,
+        1.2
+       ],
+       [
+        0.4,
+        5.36,
+        1.2
+       ],
+       [
+        2.0,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        3.6,
+        3.3600000000000003,
+        1.2
+       ],
+       [
+        5.2,
+        3.2800000000000002,
+        1.2
+       ],
+       [
+        7.0,
+        4.4,
+        1.2
+       ],
+       [
+        8.8,
+        4.640000000000001,
+        1.2
+       ],
+       [
+        10.6,
+        3.6,
+        1.2
+       ],
+       [
+        13,
+        3.4400000000000004,
+        1.2
+       ]
+      ],
+      "n": 11,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.7,
+      "wob": 0.14,
+      "color": "#FFFFFF"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.35,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        0.9115937956643407,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        0.9115937956643405,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.0519922445804255,
+        1.7884062043356594,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ],
+       [
+        6.148007755419574,
+        1.7884062043356597,
+        2.3
+       ],
+       [
+        6.375,
+        1.3500000000000003,
+        2.3
+       ],
+       [
+        6.148007755419575,
+        0.9115937956643412,
+        2.3
+       ],
+       [
+        5.6,
+        0.7300000000000001,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        0.9115937956643408,
+        2.3
+       ],
+       [
+        4.824999999999999,
+        1.3499999999999999,
+        2.3
+       ],
+       [
+        5.051992244580425,
+        1.788406204335659,
+        2.3
+       ],
+       [
+        5.6,
+        1.9700000000000002,
+        2.3
+       ]
+      ],
+      "n": 7,
+      "sp": 2.6,
+      "w": 9,
+      "len": 1.2,
+      "wob": 0.05,
+      "color": "#C62A1F"
      }
     ],
-    "dh": 300
+    "planes": [
+     {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         11.6,
+         2.3,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge,+0.04",
+        "p": [
+         7.6,
+         2.2,
+         1.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         5.2,
+         1.3,
+         1.9
+        ],
+        "yaw": 180,
+        "pitch": 6
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge,+0.54",
+         "@end"
+        ],
+        "to": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 1",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air.+0.04",
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear.+0.04"
+      ],
+      "text": "Clear sky",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is+0.04",
+       "@end"
+      ],
+      "text": "Wind",
+      "p": [
+       -4.6,
+       2.6,
+       1.6
+      ],
+      "num": "32 knots",
+      "dx": -20,
+      "dy": -150,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge, and the air behind it is rolling. Dry air just makes no cloud to show you. So check the wind up at the ridge.+0.04",
+       "@end"
+      ],
+      "text": "Watch for",
+      "xy": [
+       960,
+       150
+      ],
+      "num": "20 knots or more",
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge, and the air behind it+0.04",
+       "@end"
+      ],
+      "text": "Rolling air",
+      "p": [
+       5.6,
+       0.8,
+       2.3
+      ],
+      "dx": 290,
+      "dy": 90,
+      "kind": "big no"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "n1",
-     "text": "Mistake one: judging a mountain pass by a nearby airport report. Its cloud heights are above that airport, and its sensor looks straight up. It cannot see the ridge.",
+     "id": "a1",
+     "text": "Mistake {1|one}: a clear sky means smooth air. This sky is clear. But the wind is {32|thirty-two} knots across the ridge, and the air behind it is rolling. Dry air just makes no cloud to show you. So check the wind up at the ridge. {20|twenty} knots or more: expect rough air.",
      "cite": [
-      "awh-24-15",
-      "awh-18-12"
+      "awh-16-16",
+      "awh-19-10"
      ]
     }
    ],
@@ -61,48 +488,294 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
+     "gain_db": -16,
+     "duck_db": -5
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Sea level, not ground",
-   "about": "3D from the seat in cloud and the temperature profile with the pilot report's altitude",
-   "demo": "wx",
+   "chapter": "No ice, but where?",
+   "about": "3D from the side: a thick layer of cloud; a small jet symbol marks the report high above it; the Cessna is inside the layer; the report below, a group at a time",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "pirep",
-     1
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ],
+     "base": 1.45,
+     "floor": 0
+    },
+    "cam": {
+     "pos": [
+      0,
+      5.0,
+      24
+     ],
+     "at": [
+      0,
+      4.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "over",
+    "clouds": [
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 4.25,
+      "z": 0.4,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.757,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
     ],
-    "reveal": [
-     [
-      "@n2>Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level",
-      "S9.ua#fl"
-     ]
+    "planes": [
+     {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.6,
+         5.5,
+         1.7
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -1.2,
+         5.5,
+         1.7
+        ],
+        "yaw": 0
+       }
+      ],
+      "t": [
+       "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet, on top of the cloud, and it was an airliner.-0.56",
+       "@end"
+      ]
+     }
     ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: /FL above the ground"
-     ]
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north.+0.04",
+       "@end"
+      ],
+      "p": [
+       4.6,
+       8.5,
+       1.0
+      ],
+      "r": 44,
+      "ry": 44,
+      "color": "hot"
+     }
     ],
-    "ring": [
-     [
-      "@n2>Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level",
-      "@end",
-      "S9.ua#fl"
-     ]
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 2",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was+0.04",
+       "@end"
+      ],
+      "text": "The report",
+      "p": [
+       4.6,
+       8.5,
+       1.0
+      ],
+      "num": "8,500 ft",
+      "dx": -20,
+      "dy": 125,
+      "kind": "big",
+      "nt": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at+0.04"
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet,+0.04",
+       "@end"
+      ],
+      "text": "On top: no cloud",
+      "p": [
+       4.6,
+       8.5,
+       1.0
+      ],
+      "dx": -260,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet, on top of the cloud, and it was an airliner. You will be at+0.04",
+       "@end"
+      ],
+      "text": "You",
+      "p": [
+       -2.0,
+       5.5,
+       1.7
+      ],
+      "num": "5,500 ft",
+      "dx": -260,
+      "dy": 10,
+      "kind": "big no",
+      "nt": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet, on top of the cloud, and it was an airliner. You will be at+0.04"
+     }
     ],
-    "dh": 300
+    "cards": [
+     {
+      "type": "lines",
+      "t": "@b1>Mistake {2|two}:-0.16",
+      "box": [
+       30,
+       738,
+       1860
+      ],
+      "fs": 43,
+      "rows": [
+       [
+        [
+         "ua",
+         "UA"
+        ],
+        [
+         "ov",
+         "/OV XYZ360030"
+        ],
+        [
+         "tm",
+         "/TM 1505"
+        ],
+        [
+         "fl",
+         "/FL085"
+        ],
+        [
+         "tp",
+         "/TP B737"
+        ],
+        [
+         "ta",
+         "/TA M09"
+        ],
+        [
+         "ic",
+         "/IC NEG"
+        ]
+       ],
+       [
+        [
+         "rm",
+         "/RM ON TOP"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ua"
+        ]
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot+0.04",
+        "k": [
+         "ic"
+        ],
+        "head": "No ice"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer.+0.04",
+        "k": [
+         "tm"
+        ],
+        "head": "Almost 3 hours old"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old.+0.04",
+        "k": [
+         "ov"
+        ],
+        "head": "30 miles north"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was+0.04",
+        "k": [
+         "fl"
+        ]
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at+0.04",
+        "k": [
+         "fl"
+        ],
+        "head": "8,500 feet"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet,+0.04",
+        "k": [
+         "rm"
+        ],
+        "head": "On top of the cloud"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet, on top of the cloud, and it was+0.04",
+        "k": [
+         "tp"
+        ],
+        "head": "An airliner"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "n2",
-     "text": "Mistake two: reading a pilot report's altitude as height above the ground. It is above sea level. {FL050|F L zero five zero} over ground at 1,450 feet is only about 3,550 feet up.",
+     "id": "b1",
+     "text": "Mistake {2|two}: a pilot said no ice, so there is none. Look closer. It is almost three hours old. It was {30|thirty} miles north. The airplane was at {8,500|eight thousand five hundred} feet, on top of the cloud, and it was an airliner. You will be at {5,500|five thousand five hundred}, inside the cloud.",
      "cite": [
+      "awh-24-26",
       "awh-24-28"
      ]
     }
@@ -118,71 +791,412 @@
   },
   {
    "kind": "TEACH",
-   "chapter": "Clear is not calm",
-   "about": "3D side view in dry air: no cloud at all, but the airflow and the rotor on the lee side of the ridge",
-   "demo": "wx",
+   "chapter": "From sea level or from the airport?",
+   "about": "3D from the side, cut down to sea level: one measure from sea level to an airplane, one from the ground to it, then one from the airport to a cloud",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "mountain",
-     1
-    ],
-    "views": [
-     "side"
-    ],
-    "dock": false,
-    "acts": [
-     {
-      "t": 0.3,
-      "p": {
-       "cap": 0,
-       "wave": true,
-       "dry": true
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
       }
+     ],
+     "base": 1.45,
+     "floor": 0
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      18
+     ],
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": 5.2,
+      "y": 4.3,
+      "z": 0,
+      "w": 4.2,
+      "sh": true
      },
      {
-      "t": 0.3,
-      "fx": {
-       "mk": [
+      "id": "cu2",
+      "x": 1.6,
+      "y": 4.4,
+      "z": -3,
+      "w": 3.4
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.6,
+         5.0,
+         1.2
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -2.4,
+         5.0,
+         1.2
+        ],
+        "yaw": 0
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights.+0.04",
+       "@end"
+      ],
+      "a": [
+       -4.6,
+       0.02,
+       2.45
+      ],
+      "b": [
+       -4.6,
+       4.95,
+       2.45
+      ],
+      "color": "hot"
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet,+0.04",
+       "@end"
+      ],
+      "a": [
+       -2.2,
+       1.47,
+       2.0
+      ],
+      "b": [
+       -2.2,
+       4.75,
+       2.0
+      ]
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet, but only {3,550|three thousand five hundred fifty} above this ground.+0.04",
+       "@end"
+      ],
+      "a": [
+       5.0,
+       1.47,
+       1.6
+      ],
+      "b": [
+       5.0,
+       4.3,
+       1.6
+      ],
+      "color": "ok"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 3",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights.+0.04",
+       "@end"
+      ],
+      "text": "From sea level",
+      "p": [
+       -4.6,
+       1.0,
+       2.45
+      ],
+      "num": "5,000 ft",
+      "nt": "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is+0.04",
+      "dx": 240,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet,+0.04",
+       "@end"
+      ],
+      "text": "Above the ground",
+      "p": [
+       -2.2,
+       3.1,
+       2.0
+      ],
+      "num": "3,550 ft",
+      "nt": "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet, but only+0.04",
+      "dx": 210,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet, but only {3,550|three thousand five hundred fifty} above this ground.+0.04",
+       "@end"
+      ],
+      "text": "From the airport",
+      "p": [
+       5.0,
+       2.7,
+       1.6
+      ],
+      "dx": -190,
+      "dy": 0,
+      "line": false,
+      "kind": "ok"
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: mixing up the heights. A pilot report+0.04",
+       "@end"
+      ],
+      "text": "Sea level",
+      "p": [
+       1.2,
+       0.02,
+       2.4
+      ],
+      "dy": 30,
+      "line": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake {3|three}: mixing up the heights. A pilot report counts from sea level. Zero five zero is {5,000|five thousand} feet, but only {3,550|three thousand five hundred fifty} above this ground. Cloud heights in an airport report count from the airport.",
+     "cite": [
+      "awh-24-15",
+      "awh-24-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Empty radar is not clear sky",
+   "about": "The training area from above: the radar shows nothing over the ridge; then the satellite picture shows a patch of cloud there",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -3.4,
+      88
+     ],
+     "wash": 0.1,
+     "radar": [
+      {
+       "t": [
+        0.2,
+        "@d1>Mistake {4|four}: nothing on the radar, so no cloud. Radar only shows rain.+0.24"
+       ],
+       "cells": [
         [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
+         -15,
+         36,
+         5.2,
+         55
+        ],
+        [
+         -11,
+         37.5,
+         3.4,
+         44
+        ],
+        [
+         -19,
+         34,
+         3.2,
+         33
+        ],
+        [
+         -15,
+         36,
+         9,
+         24
         ]
        ]
       }
+     ],
+     "sat": [
+      {
+       "t": "@d1>Mistake {4|four}: nothing on the radar, so no cloud. Radar only shows rain.-0.16",
+       "kind": "vis",
+       "cells": [
+        [
+         -15,
+         36,
+         8,
+         1
+        ],
+        [
+         -4,
+         37,
+         14,
+         0.75
+        ],
+        [
+         -30,
+         20,
+         4,
+         0.5
+        ],
+        [
+         12,
+         18,
+         3,
+         0.45
+        ],
+        [
+         -36,
+         2,
+         5,
+         0.5
+        ]
+       ]
+      }
+     ],
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@d1>Mistake {4|four}:+0.04",
+       "@end"
+      ],
+      "p": [
+       -30.2,
+       19.6
+      ],
+      "r": 160,
+      "ry": 160,
+      "color": "hot"
      }
     ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: clear sky, calm air"
-     ]
-    ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "zoom": 0.75,
-      "fx": 0.56,
-      "fy": -0.2
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 4",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
      },
      {
-      "t": "@end",
-      "zoom": 0.62,
-      "fx": 0.6,
-      "fy": -0.1
+      "t": [
+       "@d1>Mistake {4|four}:+0.04",
+       "@d1>Mistake {4|four}: nothing on the radar, so no cloud. Radar only shows rain.+0.04"
+      ],
+      "text": "Radar: nothing here",
+      "p": [
+       -30.2,
+       19.6
+      ],
+      "dy": 210,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Mistake {4|four}: nothing on the radar, so no cloud. Radar only shows rain. Look at the satellite,+0.04",
+       "@end"
+      ],
+      "text": "Cloud",
+      "p": [
+       -30.2,
+       19.6
+      ],
+      "dy": 210,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 130,
+      "dy": -50
      }
     ]
    },
    "lines": [
     {
-     "id": "n3",
-     "text": "Mistake three: taking a clear sky as calm air. With 20 knots or more across a ridge, expect turbulence downwind, cloud or no cloud.",
+     "id": "d1",
+     "text": "Mistake {4|four}: nothing on the radar, so no cloud. Radar only shows rain. Look at the satellite, and there it is: cloud, right at the ridge.",
      "cite": [
-      "awh-19-10",
-      "awh-16-16"
+      "awh-15-1",
+      "awh-24-45"
      ]
     }
    ],
@@ -190,132 +1204,192 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "No icing, but where?",
-   "about": "3D from the seat and the profile: the \"no icing\" report sits above the cloud layer",
-   "demo": "wx",
+   "chapter": "TCU: somebody saw it",
+   "about": "3D from the airport: a tall white cloud grows in the distance to the left; the report below with TCU lit up",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "icing",
-     3
-    ],
-    "reveal": [
-     [
-      0,
-      "S9.ua2#type"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      2.4,
+      1.3,
+      9.5
      ],
-     [
-      "@n4>Mistake four: reading \"no icing\"-0.3",
-      "S9.ua2#ic"
+     "at": [
+      -1.4,
+      2.5,
+      -10
      ],
-     [
-      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737-0.6",
-      "S9.ua2#tp"
-     ],
-     [
-      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud-0.5",
-      "S9.ua2#rm"
+     "fov": 36
+    },
+    "mood": "day",
+    "haze": 0.008,
+    "storm": {
+     "x": -7.0,
+     "y": 1.9,
+     "z": -24,
+     "w": 17,
+     "u": [
+      [
+       0,
+       0.45
+      ],
+      [
+       "@end",
+       0.95
+      ]
      ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: no icing, so no ice"
-     ]
-    ],
-    "ring": [
-     [
-      "@n4>Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud-0.5",
-      "@end",
-      "S9.ua2#rm"
-     ]
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "n4",
-     "text": "Mistake four: reading \"no icing\" as an all clear. This one came from a Boeing 737 on top of the cloud, three hours earlier. It says nothing about the inside of the cloud now.",
-     "cite": [
-      "awh-24-26"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "cruise",
-     "at": 0,
-     "gain_db": -21,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Whose turbulence?",
-   "about": "The pilot report from the ridge: its aircraft type and turbulence",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "pirep",
-     0
-    ],
-    "reveal": [
-     [
-      0,
-      "S8.ua2#type"
-     ],
-     [
-      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate-0.3",
-      "S8.ua2#tb"
-     ],
-     [
-      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28-0.6",
-      "S8.ua2#tp"
-     ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: someone else's \"light\""
-     ]
-    ],
-    "cam": [
+    },
+    "socks": [
      {
-      "t": 0,
-      "zoom": 0.9,
-      "fy": 0.45
-     },
-     {
-      "t": "@end",
-      "zoom": 0.85,
-      "fy": 0.45
+      "p": [
+       -0.9,
+       0,
+       1.6
+      ],
+      "k": 0.5,
+      "from": 160,
+      "kt": 8
      }
     ],
-    "ring": [
-     [
-      "@n5>Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28-0.6",
-      "@end",
-      "S8.ua2#tp"
-     ]
+    "words": [
+     {
+      "t": [
+       "@e1>And one clue to use. T C U in an airport report+0.04",
+       "@end"
+      ],
+      "text": "Towering cumulus",
+      "p": [
+       -6.6,
+       6.0,
+       -24
+      ],
+      "dx": 470,
+      "dy": 0,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>And one clue to use. T C U in an airport report is a towering cloud, growing toward a storm.+0.04",
+       "@end"
+      ],
+      "text": "Seen by a person",
+      "xy": [
+       1560,
+       190
+      ],
+      "kind": "big"
+     }
     ],
-    "dh": 230
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       825,
+       1860
+      ],
+      "fs": 42,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "242053Z"
+       ],
+       [
+        "wind",
+        "16008KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "SCT055TCU"
+       ],
+       [
+        "temp",
+        "31/13"
+       ],
+       [
+        "alt",
+        "A2996"
+       ],
+       [
+        "rmk",
+        "RMK AO2"
+       ],
+       [
+        "rmk2",
+        "TCU NW"
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "type",
+         "stn"
+        ]
+       },
+       {
+        "t": "@e1>And one clue to use.+0.04",
+        "k": [
+         "sky1",
+         "rmk2"
+        ],
+        "head": "TCU: towering cumulus"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "n5",
-     "text": "Mistake five: borrowing someone else's \"light\". The effect of turbulence depends on the size of the aircraft. This light to moderate came from a Piper PA-28, close to a Cessna in size, so always check what was flying.",
+     "id": "e1",
+     "text": "And one clue to use. T C U in an airport report is a towering cloud, growing toward a storm. A person saw it. The automatic sensor only reads the height of cloud right above it.",
      "cite": [
-      "awh-19-1",
-      "awh-24-28"
+      "awh-24-17",
+      "awh-22-2"
      ]
     }
    ],
@@ -323,101 +1397,58 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
-   "kind": "TEACH",
+   "kind": "LIST",
    "chapter": "Recap",
-   "about": "Board: the module in four lines",
-   "demo": "board",
+   "about": "A board with the four points",
+   "demo": "wboard",
    "cfg": {
-    "kicker": "Recap",
-    "title": "The weather between the airports",
-    "layout": "grid",
-    "cols": 2,
+    "title": "Remember",
     "items": [
      {
-      "t": "@n6>So: strong wind across a ridge-0.3",
-      "head": "Ridges",
-      "body": "Strong wind across: rough air downwind",
-      "tone": "amber"
+      "t": "@f1>So:+0.04",
+      "head": "Wind across a ridge: rough air behind it",
+      "big": "1"
      },
      {
-      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing-0.3",
-      "head": "Icing",
-      "body": "Cloud below freezing: stay out",
-      "tone": "no"
+      "t": "@f1>So: wind across a ridge means rough air behind it.+0.04",
+      "head": "Cloud below freezing: ice, get out",
+      "big": "2"
      },
      {
-      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height-0.3",
-      "head": "Heights",
-      "body": "Convert to sea level before you compare"
+      "t": "@f1>So: wind across a ridge means rough air behind it. Cloud below freezing means ice, and you get out of it.+0.04",
+      "head": "Place every pilot report",
+      "body": "where, when, how high, what airplane",
+      "big": "3",
+      "tb": "@f1>So: wind across a ridge means rough air behind it. Cloud below freezing means ice, and you get out of it. Place every pilot report:+0.04"
      },
      {
-      "t": "@n6>So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height to sea level before you compare. And a pilot report-0.3",
-      "head": "Pilot reports",
-      "body": "Place, time, height, aircraft"
+      "t": "@f1>So: wind across a ridge means rough air behind it. Cloud below freezing means ice, and you get out of it. Place every pilot report: where, when, how high, what airplane.+0.04",
+      "head": "An airport report speaks for its airport",
+      "big": "4"
      }
     ],
-    "train": "Simulated weather, for training only"
+    "cols": 2,
+    "flat": "sky"
    },
    "lines": [
     {
-     "id": "n6",
-     "text": "So: strong wind across a ridge means rough air downwind. Cloud below freezing means ice, so stay out. Convert every height to sea level before you compare. And a pilot report is only as useful as its place, time, height and aircraft.",
-     "cite": [
-      "awh-19-10",
-      "awh-20-7",
-      "awh-24-26"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "Next",
-   "about": "3D from the seat: the field under scattered cloud",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "taf",
-     0
-    ],
-    "dock": false,
-    "cam": [
-     {
-      "t": 0,
-      "yaw": -5
-     },
-     {
-      "t": "@end",
-      "yaw": 5
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "n7",
-     "text": "Next: the forecasts. TAFs, winds aloft, AIRMETs and SIGMETs, and putting a briefing together.",
+     "id": "f1",
+     "text": "So: wind across a ridge means rough air behind it. Cloud below freezing means ice, and you get out of it. Place every pilot report: where, when, how high, what airplane. And an airport report only speaks for its airport.",
      "cite": []
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

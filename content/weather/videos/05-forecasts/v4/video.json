@@ -3,310 +3,150 @@
  "module": 5,
  "n": 4,
  "type": "Watch it done",
- "title": "One briefing, two departure times",
+ "title": "Go at 1 PM?",
  "music": 3,
- "poster": 70.0,
- "verify": [],
+ "poster": 75.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
    "chapter": "The plan",
-   "about": "3D from the seat at KXYZ, with the route map and the terrain along it",
-   "demo": "wx",
+   "about": "The training area from above: the route is drawn from KXYZ through the pass to Cedar Flats; the pilot's own limits are written beside it",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "flight",
-     0
-    ],
-    "reveal": [
-     [
-      0,
-      "J.m1353#type"
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
      ],
-     [
-      0,
-      "J.m1353#station"
-     ]
-    ],
-    "num": [
-     [
-      "@s1>Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles-0.5",
-      "@end",
-      "27"
-     ]
-    ],
-    "chip": [
-     [
-      "@s1>Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles, about 20 minutes at 6,500 feet, leaving at 1 PM. Your personal minimums-0.3",
-      "@end",
-      "Minimums: 3,000 ft ceiling · 5 miles · 2,000 ft above the pass"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "yaw": -4
-     },
-     {
-      "t": "@end",
-      "yaw": 4
-     }
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "s1",
-     "text": "Saturday, 8:50 in the morning. You plan to fly through Ridge Pass to Cedar Flats: 27 miles, about 20 minutes at 6,500 feet, leaving at 1 PM. Your personal minimums: a 3,000 foot ceiling, 5 miles, and 2,000 feet above the pass.",
-     "cite": []
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The forecast for your landing",
-   "about": "The Cedar Flats forecast group for 1920Z and the terrain figure with the forecast cloud base",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "flight",
-     2
-    ],
-    "acts": [
-     {
-      "t": 0,
-      "scene": {
-       "place": "airport",
-       "views": [
-        "seat",
-        "side"
-       ],
-       "all": [
-        "seat",
-        "side"
-       ],
-       "fromTaf": [
-        "J.taf2",
-        1
-       ],
-       "mk": [
-        [
-         "layers",
-         {
-          "ceil": 0
-         }
-        ],
-        "ground"
-       ],
-       "illus": "Simulated view of that forecast, drawn at KXYZ for scale"
-      }
-     },
-     {
-      "t": "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast-0.3",
-      "pick": "J.taf2#g1"
-     },
-     {
-      "t": "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500. That is below-0.3",
-      "submit": true
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "J.taf2#type"
-     ],
-     [
-      0,
-      "J.taf2#station"
-     ],
-     [
-      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu-0.5",
-      "J.taf2#g1.fm"
-     ],
-     [
-      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers-0.5",
-      "J.taf2#g1.vis"
-     ],
-     [
-      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers-0.5",
-      "J.taf2#g1.wx0"
-     ],
-     [
-      "@s2>Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500-0.7",
-      "J.taf2#g1.sky0"
-     ]
-    ],
-    "num": [
-     [
-      "@s3>And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet-1.0",
-      "@end",
-      "3,980"
-     ],
-     [
-      "@s3>And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet above sea level: lower than the 4,100 foot pass-0.8",
-      "@end",
-      "4,100"
-     ]
-    ],
-    "dh": 330
-   },
-   "lines": [
-    {
-     "id": "s2",
-     "text": "Everything observed this morning says go. But you land at 19 20 Zulu, and the Cedar Flats forecast from 18 Zulu is 5 miles in rain showers, broken at 2,500. That is below your 3,000 foot minimum.",
-     "cite": [
-      "awh-27-15"
-     ]
+     "wash": 0.1,
+     "apts": []
     },
-    {
-     "id": "s3",
-     "text": "And it is worse than that. TAF cloud heights are above the airport. 2,500 above Cedar Flats is 3,980 feet above sea level: lower than the 4,100 foot pass.",
-     "cite": [
-      "awh-27-14"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Decide",
-   "about": "The briefing map at the flight time: Sierra across the pass, and the forecast that improves later",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "flight",
-     3
-    ],
-    "reveal": [
-     [
-      0,
-      "J.taf2#type"
-     ],
-     [
-      0,
-      "J.taf2#station"
-     ],
-     [
-      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th-0.6",
-      "J.taf2#g2.fm"
-     ],
-     [
-      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th, to more than 6 miles-0.6",
-      "J.taf2#g2.vis"
-     ],
-     [
-      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th, to more than 6 miles and scattered cloud at 5,000-0.8",
-      "J.taf2#g2.sky0"
-     ]
-    ],
-    "ring": [
-     [
-      "@s4>And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th-0.6",
-      "@end",
-      "J.taf2#g2"
-     ]
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "s4",
-     "text": "And G-AIRMET Sierra, mountains obscured, lies across the pass for the time you would be there. Two forecasts agree. So at 1 PM, you do not go. You wait: the Cedar Flats forecast improves from 00 Zulu on the 17th, to more than 6 miles and scattered cloud at 5,000.",
-     "cite": [
-      "awh-26-16",
-      "awh-27-15"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Same briefing, earlier departure",
-   "about": "3D from the seat with the timeline: the departure slides to 1500Z and the forecast groups in force change",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "flight",
-     6
-    ],
-    "acts": [
+    "scaled": false,
+    "marks": [
      {
-      "t": "@s5>Now keep the briefing exactly as it is, and slide the departure earlier-0.3",
-      "slide": "dep",
-      "to": 0,
-      "dur": 5.0
+      "type": "path",
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly-0.36",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -26,
+        1.2,
+        0
+       ],
+       [
+        -50,
+        0.6,
+        0
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 2.0,
+      "w": 10
      }
     ],
-    "reveal": [
-     [
-      0,
-      "J.taf#type"
-     ],
-     [
-      0,
-      "J.taf2#type"
-     ],
-     [
-      0,
-      "J.taf#station"
-     ],
-     [
-      0,
-      "J.taf2#station"
-     ]
-    ],
-    "chip": [
-     [
-      "@s5>Now keep the briefing exactly as it is, and slide the departure earlier. Leave at 15 Zulu-0.4",
-      "@end",
-      "Depart 1500Z: go"
-     ]
-    ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "yaw": -3
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 0,
+      "dy": -110,
+      "kind": "big"
      },
      {
-      "t": "@end",
-      "yaw": 3
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through+0.04",
+       "@end"
+      ],
+      "text": "Ridge Pass",
+      "p": [
+       -26,
+       1.2
+      ],
+      "dx": 0,
+      "dy": -190,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through Ridge Pass to+0.04",
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 30,
+      "dy": -110,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through Ridge Pass to Cedar Flats. It takes {20|twenty} minutes, and you want to leave at+0.04",
+       "@end"
+      ],
+      "text": "Leave",
+      "p": [
+       0,
+       0
+      ],
+      "num": "1 PM",
+      "dx": 0,
+      "dy": 110,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through Ridge Pass to Cedar Flats. It takes {20|twenty} minutes, and you want to leave at {1|one} PM. Your own limits: a ceiling of+0.04",
+       "@end"
+      ],
+      "text": "My lowest ceiling",
+      "xy": [
+       1480,
+       130
+      ],
+      "num": "3,000 ft",
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through Ridge Pass to Cedar Flats. It takes {20|twenty} minutes, and you want to leave at {1|one} PM. Your own limits: a ceiling of {3,000|three thousand} feet, and+0.04",
+       "@end"
+      ],
+      "text": "My lowest visibility",
+      "xy": [
+       1480,
+       250
+      ],
+      "num": "5 miles",
+      "kind": "big"
      }
-    ],
-    "dh": 300
+    ]
    },
    "lines": [
     {
-     "id": "s5",
-     "text": "Now keep the briefing exactly as it is, and slide the departure earlier. Leave at 15 Zulu, 9 in the morning, and the same products support going. A briefing answers a question about one flight time.",
-     "cite": []
-    },
-    {
-     "id": "s6",
-     "text": "Whatever you choose, get an update before you leave: an abbreviated briefing, giving the time of the first one.",
+     "id": "a1",
+     "text": "Saturday, {8|eight}:{50|fifty} in the morning. You want to fly through Ridge Pass to Cedar Flats. It takes {20|twenty} minutes, and you want to leave at {1|one} PM. Your own limits: a ceiling of {3,000|three thousand} feet, and {5|five} miles. You set those at home, before you looked at any weather.",
      "cite": [
       "awh-3-4"
      ]
@@ -316,15 +156,1170 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It looks great, now",
+   "about": "3D slice of the ridge on a clear morning, the Cessna passing over it; the pilot report below; then a time stamp over everything",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "base": 1.45,
+     "floor": 0,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      5.0,
+      21
+     ],
+     "at": [
+      1.2,
+      2.9,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -6,
+      "y": 6.9,
+      "z": -4,
+      "w": 3
+     }
+    ],
+    "planes": [
+     {
+      "k": 3.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         5.6,
+         6.2,
+         1.6
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.4,
+         6.2,
+         1.6
+        ],
+        "yaw": 180
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Right now, it looks great. Both airports say+0.04",
+       "@end"
+      ],
+      "text": "10 miles",
+      "p": [
+       7.6,
+       2.6,
+       1.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@b1>Right now, it looks great. Both airports say+0.04",
+       "@end"
+      ],
+      "text": "10 miles",
+      "p": [
+       -5.3,
+       2.6,
+       1.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@b1>Right now, it looks great. Both airports say {10|ten} miles. And a pilot says the pass is open. But look at the times. All of that was+0.04",
+       "@end"
+      ],
+      "text": "All from about 8 AM",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "lines",
+      "t": "@b1>Right now, it looks great. Both airports say {10|ten} miles.-0.16",
+      "box": [
+       30,
+       738,
+       1860
+      ],
+      "fs": 43,
+      "rows": [
+       [
+        [
+         "ua",
+         "UA"
+        ],
+        [
+         "ov",
+         "/OV XYZ270014"
+        ],
+        [
+         "tm",
+         "/TM 1420"
+        ],
+        [
+         "fl",
+         "/FL060"
+        ],
+        [
+         "tp",
+         "/TP C172"
+        ],
+        [
+         "sk",
+         "/SK SCT055"
+        ],
+        [
+         "tb",
+         "/TB LGT"
+        ]
+       ],
+       [
+        [
+         "rm",
+         "/RM PASS OPEN RIDGE TOPS CLEAR"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ua"
+        ]
+       },
+       {
+        "t": "@b1>Right now, it looks great. Both airports say {10|ten} miles. And a pilot says+0.04",
+        "k": [
+         "rm"
+        ],
+        "head": "Pass open, ridge tops clear"
+       },
+       {
+        "t": "@b1>Right now, it looks great. Both airports say {10|ten} miles. And a pilot says the pass is open. But+0.04",
+        "k": [
+         "tm"
+        ],
+        "head": "1420 Zulu",
+        "body": "hours before you leave"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Right now, it looks great. Both airports say {10|ten} miles. And a pilot says the pass is open. But look at the times. All of that was around {8|eight} this morning.",
+     "cite": [
+      "awh-3-2",
+      "awh-24-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One clock",
+   "about": "3D: Cedar Flats above a time line of its forecast; the cursor slides from the morning to the landing time and the sky turns gray, low and wet; the cloud base is measured against the pilot's limit",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 9,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.3,
+      24
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
+     {
+      "t": [
+       "@c1>So put it all on one clock.+0.04",
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+      ],
+      "to": "grey"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 2.5,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 2.5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 24,
+      "y0": 0,
+      "y1": 2.5,
+      "z": 0.8,
+      "t": "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles-0.26",
+      "k": 0.6,
+      "slant": 0.12
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -2.4,
+       0,
+       1.7
+      ],
+      "k": 0.9,
+      "from": 250,
+      "kt": 8,
+      "to": [
+       {
+        "t": [
+         "@c1>So put it all on one clock.+0.04",
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04"
+        ],
+        "from": 270,
+        "kt": 14
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at {2,500|two thousand five hundred} feet.+0.04",
+       "@end"
+      ],
+      "y": 3.0,
+      "x0": -6.4,
+      "x1": 7.4,
+      "z": 1.4
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at+0.04",
+       "@end"
+      ],
+      "a": [
+       -4.2,
+       0.02,
+       1.4
+      ],
+      "b": [
+       -4.2,
+       2.46,
+       1.4
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at+0.04",
+       "@end"
+      ],
+      "text": "Cloud",
+      "p": [
+       -4.2,
+       1.2,
+       1.4
+      ],
+      "num": "2,500 ft",
+      "dx": 190,
+      "dy": 0,
+      "line": false,
+      "nt": "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at+0.04"
+     },
+     {
+      "t": [
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at {2,500|two thousand five hundred} feet.+0.04",
+       "@end"
+      ],
+      "text": "Your limit",
+      "p": [
+       4.4,
+       3.0,
+       1.4
+      ],
+      "num": "3,000 ft",
+      "nt": "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at {2,500|two thousand five hundred} feet. Your limit was+0.04",
+      "dy": -52,
+      "line": false
+     },
+     {
+      "t": [
+       "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at {2,500|two thousand five hundred} feet. Your limit was {3,000|three thousand}.+0.04",
+       "@end"
+      ],
+      "text": "No",
+      "xy": [
+       1680,
+       120
+      ],
+      "kind": "big no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": 0.2,
+      "box": [
+       90,
+       700,
+       1740
+      ],
+      "from": 12,
+      "to": 30,
+      "step": 3,
+      "off": -6,
+      "rows": 1,
+      "rh": 84,
+      "bars": [
+       {
+        "t": "@c1>So put it all+0.04",
+        "a": 12,
+        "b": 18,
+        "text": "This morning",
+        "row": 0,
+        "tone": "good"
+       },
+       {
+        "t": "@c1>So put it all+0.34",
+        "a": 18,
+        "b": 24,
+        "text": "FM161800",
+        "row": 0,
+        "tt": "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04",
+        "tone": "bad",
+        "on": [
+         "@c1>So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu.+0.04",
+         null
+        ],
+        "dx": 140
+       },
+       {
+        "t": "@c1>So put it all+0.64",
+        "a": 24,
+        "b": 30,
+        "text": "FM",
+        "row": 0
+       }
+      ],
+      "cur": [
+       {
+        "t": "@c1>So put it all+0.04",
+        "h": 14
+       },
+       {
+        "t": "@c1>So put it all on one clock. You land at+0.54",
+        "h": 19.33,
+        "d": 1.8
+       }
+      ],
+      "lab": "You land",
+      "local": 0.3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So put it all on one clock. You land at {19|nineteen} {20|twenty} Zulu. The Cedar Flats forecast, from {18|eighteen} hundred, is the piece you land in: {5|five} miles in light rain showers, and broken cloud at {2,500|two thousand five hundred} feet. Your limit was {3,000|three thousand}. So that is a no.",
+     "cite": [
+      "awh-27-15",
+      "awh-27-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The pass is worse",
+   "about": "3D slice of the ridge down to sea level: a line at the forecast cloud base meets the pass; the layer slides in and closes it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "base": 1.45,
+     "floor": 0,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      5.6,
+      23
+     ],
+     "at": [
+      1.2,
+      3.7,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
+     {
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}.+0.04",
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}. So the cloud would be down in the pass.+0.04"
+      ],
+      "to": "over"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 3.98,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.866,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}.+0.04",
+         "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}. So the cloud would be down in the pass.+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is+0.04",
+       "@end"
+      ],
+      "a": [
+       -6.8,
+       0.02,
+       2.45
+      ],
+      "b": [
+       -6.8,
+       3.95,
+       2.45
+      ],
+      "color": "hot"
+     },
+     {
+      "type": "level",
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is+0.04",
+       "@end"
+      ],
+      "y": 3.98,
+      "x0": -8.6,
+      "x1": 10.4,
+      "z": 2.45
+     },
+     {
+      "type": "dim",
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level.+0.04",
+       "@end"
+      ],
+      "a": [
+       0.35,
+       0.02,
+       2.5
+      ],
+      "b": [
+       0.35,
+       4.08,
+       2.5
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is+0.04",
+       "@end"
+      ],
+      "text": "Cloud",
+      "p": [
+       -6.8,
+       2.2,
+       2.45
+      ],
+      "num": "about 4,000 ft",
+      "dx": 250,
+      "dy": 0,
+      "line": false,
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level.+0.04",
+       "@end"
+      ],
+      "text": "The pass",
+      "p": [
+       0.35,
+       2.4,
+       2.5
+      ],
+      "num": "4,100 ft",
+      "nt": "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at+0.04",
+      "dx": 200,
+      "dy": 0,
+      "line": false
+     },
+     {
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}. So the cloud would be+0.04",
+       "@end"
+      ],
+      "text": "Pass: closed",
+      "p": [
+       0.35,
+       5.2,
+       2.5
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@d1>And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}. So the cloud would be down in the pass. An AIRMET agrees:+0.04",
+       "@end"
+      ],
+      "text": "AIRMET Sierra agrees",
+      "xy": [
+       1500,
+       110
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the pass is worse. {2,500|two thousand five hundred} above Cedar Flats is about {4,000|four thousand} feet above sea level. The pass is at {4,100|four thousand one hundred}. So the cloud would be down in the pass. An AIRMET agrees: Sierra, mountains hidden, right when you get there.",
+     "cite": [
+      "awh-27-14",
+      "awh-26-16",
+      "awh-18-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two better answers",
+   "about": "3D: Cedar Flats in the rain above its time line; the cursor slides back to the morning and the sky clears; then it slides on to the evening and the sky clears again",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 9,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.3,
+      24
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "grey",
+    "moods": [
+     {
+      "t": [
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+      ],
+      "to": "day"
+     },
+     {
+      "t": [
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait+0.04"
+      ],
+      "to": "grey"
+     },
+     {
+      "t": [
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this+0.04",
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34"
+      ],
+      "to": "day"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+        ],
+        "o": 1
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait+0.04"
+        ],
+        "o": 0
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34"
+        ],
+        "o": 1
+       }
+      ]
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+        ],
+        "o": 1
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait+0.04"
+        ],
+        "o": 0
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34"
+        ],
+        "o": 1
+       }
+      ]
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+        ],
+        "o": 1
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait+0.04"
+        ],
+        "o": 0
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34"
+        ],
+        "o": 1
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 2.5,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+        ],
+        "o": 0
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait+0.04"
+        ],
+        "o": 1
+       },
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this+0.04",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34"
+        ],
+        "o": 0
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 2.5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "to": [
+       {
+        "t": [
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26",
+         "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64"
+        ],
+        "o": 0
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 24,
+      "y0": 0,
+      "y1": 2.5,
+      "z": 0.8,
+      "t": [
+       0,
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26"
+      ],
+      "k": 0.6,
+      "slant": 0.12
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -2.4,
+       0,
+       1.7
+      ],
+      "k": 0.9,
+      "from": 270,
+      "kt": 14
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.-0.26"
+      ],
+      "text": "1 PM: no",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers.+0.04",
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04"
+      ],
+      "text": "9 AM: yes",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain.+0.04",
+       "@end"
+      ],
+      "text": "This evening: yes",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big ok"
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": -1,
+      "box": [
+       90,
+       700,
+       1740
+      ],
+      "from": 12,
+      "to": 30,
+      "step": 3,
+      "off": -6,
+      "rows": 1,
+      "rh": 84,
+      "bars": [
+       {
+        "t": -1,
+        "a": 12,
+        "b": 18,
+        "text": "Good",
+        "row": 0,
+        "tone": "good"
+       },
+       {
+        "t": -1,
+        "a": 18,
+        "b": 24,
+        "text": "Rain, low cloud",
+        "row": 0,
+        "tone": "bad",
+        "dx": 140
+       },
+       {
+        "t": -1,
+        "a": 24,
+        "b": 30,
+        "text": "Better",
+        "row": 0,
+        "tone": "good",
+        "dx": 160
+       }
+      ],
+      "cur": [
+       {
+        "t": 0,
+        "h": 19.33
+       },
+       {
+        "t": "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine},+0.64",
+        "h": 15.33,
+        "d": 1.6
+       },
+       {
+        "t": "@e1>So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening,+0.34",
+        "h": 25.5,
+        "d": 2.6
+       }
+      ],
+      "lab": "You land",
+      "local": -1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So at {1|one} PM, you do not go. But the same forecast has two better answers. Leave at {9|nine}, and you land before the rain. Or wait until this evening, when it gets better again. The answer changed because the time changed.",
+     "cite": [
+      "awh-3-4",
+      "awh-27-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Get an update",
+   "about": "A board: where to get an update, and the three kinds of briefing",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Get an update first",
+    "items": [
+     {
+      "t": "@f1>Before you do go, get an update.+0.04",
+      "head": "Online, or by phone",
+      "body": "1-800-WX-BRIEF",
+      "tb": "@f1>Before you do go, get an update. Go online, or call+0.04"
+     },
+     {
+      "t": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief.+0.04",
+      "head": "Standard",
+      "body": "the full one",
+      "tb": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is+0.04"
+     },
+     {
+      "t": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is the full briefing.+0.04",
+      "head": "Abbreviated",
+      "body": "only what changed",
+      "tb": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is the full briefing. Abbreviated is+0.04"
+     },
+     {
+      "t": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is the full briefing. Abbreviated is only what changed.+0.04",
+      "head": "Outlook",
+      "body": "6 hours ahead or more",
+      "tb": "@f1>Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is the full briefing. Abbreviated is only what changed. Outlook is for+0.04"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Before you do go, get an update. Go online, or call {1|one} {800|eight hundred} W X brief. Standard is the full briefing. Abbreviated is only what changed. Outlook is for {6|six} hours ahead or more.",
+     "cite": [
+      "awh-3-3",
+      "awh-3-4"
+     ]
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

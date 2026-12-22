@@ -37,7 +37,7 @@ def route(t, pts, color='hot', dur=2.0, w=10, dash=True): return mk('path', t, p
 
 
 def v1():
-    v = WX(F + '/v1', 'wx-5-v1', 5, 1, 'Why it matters', 'What will it be like when you land?', music=0, poster=20); S, E = v.S, v.E
+    v = WX(F + '/v1', 'wx-5-v1', 5, 1, 'Why it matters', 'What will it be like when you land?', music=0, poster=25); S, E = v.S, v.E
     a1 = v.line('a1', 'Saturday, 8 in the morning. This is Cedar Flats, the airport you want to visit. 10 miles, and a few clouds. You plan to land here at 1:20 this afternoon. Good to go?', 'awh-24-11')
     a2 = v.line('a2', 'Now look at the forecast for 1:20. Rain. Low cloud. And the ridge next to it is hidden. The morning report was not wrong. It was about the morning.', 'awh-3-2', 'awh-27-6')
     T0, T1 = S('a2', None, .1), S('a2', 'Low cloud', .8)
@@ -71,7 +71,7 @@ def v1():
 
 
 def v2():
-    v = WX(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=40); S, E = v.S, v.E
+    v = WX(F + '/v2', 'wx-5-v2', 5, 2, 'Key terms', 'TAF, winds aloft, AIRMET and SIGMET', music=1, poster=99); S, E = v.S, v.E
     a1 = v.line('a1', 'A TAF is a forecast for one airport, and 5 miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the 4th, at 17 30 Zulu. It runs from 18 Zulu on the 4th to 18 Zulu on the 5th.', 'awh-27-6', 'awh-27-8')
     v.sh('TEACH', 'TAF', '3D from above at an angle: a ring is drawn on the ground around the airport; the first line of the forecast below, a group at a time',
          scene(land=FIELD, cam={'pos': [0, 5.4, 15.5], 'at': [0, -.6, -1], 'fov': 30}, mood='day', clouds=[{'id': 'cu2', 'x': -6, 'y': 3.4, 'z': -7, 'w': 3, 'sh': True}, {'id': 'cu3', 'x': 6.4, 'y': 3.4, 'z': -8, 'w': 3, 'sh': True}], marks=[mk('path', [S('a1', 'and 5 miles', -.3), '@end'], path=[[-4.6, .05, -1.4], [-3.2, .05, 1.0], [0, .05, 2.0], [3.2, .05, 1.0], [4.6, .05, -1.4], [3.2, .05, -4.6], [0, .05, -6.2], [-3.2, .05, -4.6]], closed=True, color='hot', dur=1.4, w=11)],
@@ -142,7 +142,7 @@ def v3():
 
 
 def v4():
-    v = WX(F + '/v4', 'wx-5-v4', 5, 4, 'Watch it done', 'Go at 1 PM?', music=3, poster=52.0); S, E = v.S, v.E
+    v = WX(F + '/v4', 'wx-5-v4', 5, 4, 'Watch it done', 'Go at 1 PM?', music=3, poster=75); S, E = v.S, v.E
     a1 = v.line('a1', 'Saturday, 8:50 in the morning. You want to fly through Ridge Pass to Cedar Flats. It takes 20 minutes, and you want to leave at 1 PM. Your own limits: a ceiling of 3,000 feet, and 5 miles. You set those at home, before you looked at any weather.', 'awh-3-4')
     v.sh('TEACH', 'The plan', 'The training area from above: the route is drawn from KXYZ through the pass to Cedar Flats; the pilot\'s own limits are written beside it',
          {'map': {'view': VIEW, 'wash': .10, 'apts': []}, 'scaled': False, 'marks': [route([S('a1', 'through Ridge', -.4), '@end'], PASS)],
@@ -182,7 +182,7 @@ def v4():
 
 
 def v5():
-    v = WX(F + '/v5', 'wx-5-v5', 5, 5, 'Mistakes and recap', 'Five ways to misread a forecast', music=4, poster=36.0); S, E = v.S, v.E
+    v = WX(F + '/v5', 'wx-5-v5', 5, 5, 'Mistakes and recap', 'Five ways to misread a forecast', music=4, poster=41); S, E = v.S, v.E
     a1 = v.line('a1', 'Mistake 1: forgetting that the date changes at midnight Zulu. You land at 6:15 in the evening, on the 4th. In Zulu, that is 00 15 on the 5th. But look for the piece that covers it. It started back on the 4th, at 23 hundred: 3 miles in rain and mist, overcast at 1,500.', 'awh-27-8', 'awh-27-15')
     q0 = S('a1', 'It started')
     v.sh('TEACH', 'The date changes at 00Z', '3D: an airport above a time line; a thick line marks midnight Zulu; the landing time falls just after it, inside a piece that began before it; the sky turns low and wet',

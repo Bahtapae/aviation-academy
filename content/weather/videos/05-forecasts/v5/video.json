@@ -5,464 +5,1118 @@
  "type": "Mistakes and recap",
  "title": "Five ways to misread a forecast",
  "music": 4,
- "poster": 24.0,
- "verify": [],
+ "poster": 41.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "The date changes",
-   "about": "The Cedar Flats forecast and its timeline across midnight UTC",
-   "demo": "wx",
+   "chapter": "The date changes at 00Z",
+   "about": "3D: an airport above a time line; a thick line marks midnight Zulu; the landing time falls just after it, inside a piece that began before it; the sky turns low and wet",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "taf",
-     5
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.3,
+      24
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": 0,
-      "scene": {
-       "place": "airport",
-       "views": [
-        "seat",
-        "side"
-       ],
-       "all": [
-        "seat",
-        "side"
-       ],
-       "fromTaf": [
-        "S11.taf2",
-        1
-       ],
-       "mk": [
-        [
-         "layers",
-         {
-          "ceil": 0
-         }
+      "t": [
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
+      ],
+      "to": "grey"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
         ],
-        "ground"
-       ],
-       "illus": "Simulated view of that forecast, drawn at KXYZ for scale"
-      }
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S11.taf2#type"
-     ],
-     [
-      0,
-      "S11.taf2#station"
-     ],
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu-0.4",
-      "S11.taf2#g1.fm"
-     ],
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles-0.4",
-      "S11.taf2#g1.vis"
-     ],
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain-0.3",
-      "S11.taf2#g1.wx0"
-     ],
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain and mist-0.3",
-      "S11.taf2#g1.wx1"
-     ],
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain and mist, and overcast at 1,500-0.4",
-      "S11.taf2#g1.sky0"
-     ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: the date at 0000Z"
-     ]
-    ],
-    "ring": [
-     [
-      "@t1>Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu-0.4",
-      "@end",
-      "S11.taf2#g1.fm"
-     ]
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "t1",
-     "text": "Mistake one: forgetting that the date changes at midnight Zulu. Landing at 6:15 PM Mountain Daylight Time on the 4th is 00 15 Zulu on the 5th. Find the group for that. Here, it is still the one from 23 Zulu on the 4th: 3 miles in light rain and mist, and overcast at 1,500.",
-     "cite": [
-      "awh-27-8"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "An analysis is the past",
-   "about": "3D side view of the cold front and the surface analysis",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "charts",
-     0
-    ],
-    "reveal": [
-     [
-      0,
-      "S5.m1753#type"
-     ],
-     [
-      0,
-      "S5.m1753#station"
-     ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: an analysis as a forecast"
-     ]
-    ],
-    "cam": [
-     {
-      "t": 0,
-      "zoom": 0.95,
-      "fy": 0.4
+        "o": 0
+       }
+      ]
      },
      {
-      "t": "@end",
-      "zoom": 0.9,
-      "fy": 0.4
-     }
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "t2",
-     "text": "Mistake two: reading a surface analysis as a forecast. It shows where the fronts and pressure systems were, from observations, at the time printed on it. A new one comes out only every 3 hours.",
-     "cite": [
-      "awh-25-1",
-      "awh-25-8"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "No SIGMET is not smooth air",
-   "about": "3D from the seat and side: the ridge in strong wind, with the turbulence advisory over the route",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "advisories",
-     1
-    ],
-    "acts": [
-     {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
+        ],
+        "o": 0
+       }
+      ]
      },
      {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
-       ]
-      }
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 1.5,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
+        ],
+        "o": 1
+       }
+      ]
      }
     ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: no SIGMET, so smooth"
-     ]
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "t3",
-     "text": "Mistake three: thinking no SIGMET means smooth air. Moderate turbulence and moderate icing are in the AIRMETs, and they matter most to small airplanes.",
-     "cite": [
-      "awh-26-5",
-      "awh-26-15"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Old news",
-   "about": "The briefing desk at 2000Z: the old pilot report, the newer report and the amended forecast",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "briefing",
-     5
-    ],
-    "acts": [
+    "ceil": [
      {
-      "t": 0,
-      "scene": {
-       "place": "airport",
-       "views": [
-        "seat"
-       ],
-       "from": "S14.m1853"
-      }
+      "y": 1.5,
+      "z": [
+       0.6,
+       -120
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04",
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04"
+        ],
+        "o": 1
+       }
+      ]
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S14.ua#type"
-     ],
-     [
-      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
-      "S14.ua#tm"
-     ],
-     [
-      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
-      "S14.ua#rm"
-     ],
-     [
-      0,
-      "S14.w1855#type"
-     ],
-     [
-      0,
-      "S14.tafA#type"
-     ],
-     [
-      0,
-      "S14.w1855#station"
-     ],
-     [
-      0,
-      "S14.tafA#station"
-     ]
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: an old observation"
-     ]
-    ],
-    "ring": [
-     [
-      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40-0.6",
-      "@t4>Mistake four: leaning on an old observation. Pass open at 16 40 was true at 16 40. By 20 Zulu-0.3",
-      "S14.ua#tm"
-     ]
-    ],
-    "dh": 330
-   },
-   "lines": [
-    {
-     "id": "t4",
-     "text": "Mistake four: leaning on an old observation. Pass open at 16 40 was true at 16 40. By 20 Zulu, a newer report and an amended forecast show the weather has moved in. And an amended TAF replaces the old one at once.",
-     "cite": [
-      "awh-3-2",
-      "awh-27-8"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The right block",
-   "about": "The three winds aloft blocks and the flight time on the timeline",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "taf",
-     4
-    ],
-    "acts": [
+    "rain": [
      {
-      "t": 0,
-      "scene": {
-       "place": "mtn",
-       "views": [
-        "seat"
-       ],
-       "p": {
-        "cap": 0,
-        "wave": false
+      "x": 0,
+      "w": 24,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.8,
+      "t": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04",
+      "k": 0.6,
+      "slant": 0.12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 1",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at+0.04",
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04"
+      ],
+      "text": "6:15 PM, the 4th",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is+0.04",
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th.+0.04"
+      ],
+      "text": "= 0015Z, the 5th",
+      "xy": [
+       1220,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it. It started back on the 4th, at {23|twenty-three} hundred:+0.04",
+       "@end"
+      ],
+      "text": "3 miles, rain and mist",
+      "xy": [
+       1440,
+       130
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it. It started back on the 4th, at {23|twenty-three} hundred: {3|three} miles in rain and mist,+0.04",
+       "@end"
+      ],
+      "text": "Overcast",
+      "p": [
+       -3.0,
+       0.75,
+       1.4
+      ],
+      "num": "1,500 ft",
+      "nt": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it. It started back on the 4th, at {23|twenty-three} hundred: {3|three} miles in rain and mist, overcast at+0.04",
+      "dx": 0,
+      "dy": 0,
+      "line": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": 0.2,
+      "box": [
+       90,
+       700,
+       1740
+      ],
+      "from": 18,
+      "to": 42,
+      "step": 3,
+      "off": -6,
+      "rows": 1,
+      "rh": 84,
+      "bars": [
+       {
+        "t": 0.4,
+        "a": 18,
+        "b": 23,
+        "text": "First piece",
+        "row": 0
        },
-       "illus": "Illustration: cruising west toward the ridge"
-      }
-     }
-    ],
-    "chip": [
-     [
-      0.3,
-      "@end",
-      "Mistake: the first block on the page"
-     ]
-    ],
-    "dh": 330
-   },
-   "lines": [
-    {
-     "id": "t5",
-     "text": "Mistake five: taking the first winds aloft block on the page. Use the one whose for-use period holds your flight time.",
-     "cite": [
-      "awh-27-4"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "cruise",
-     "at": 0,
-     "gain_db": -21,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Recap",
-   "about": "Board: the module in four lines",
-   "demo": "board",
-   "cfg": {
-    "kicker": "Recap",
-    "title": "Forecasts and the decision",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
-     {
-      "t": "@t6>So: read the time-0.3",
-      "head": "Time first",
-      "body": "When was it observed, issued, valid?"
-     },
-     {
-      "t": "@t6>So: read the time of every product before what it says. Find the forecast-0.3",
-      "head": "Your arrival",
-      "body": "The group in force when you get there"
-     },
-     {
-      "t": "@t6>So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory-0.3",
-      "head": "Advisories",
-      "body": "Route, altitude and time all inside?"
-     },
-     {
-      "t": "@t6>So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory over your route, altitude and time. Then decide-0.3",
-      "head": "Decide",
-      "body": "Against your own minimums, then update",
-      "tone": "amber"
-     }
-    ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "t6",
-     "text": "So: read the time of every product before what it says. Find the forecast for when you will actually be there. Lay each advisory over your route, altitude and time. Then decide against your own minimums, and update before you go.",
-     "cite": [
-      "awh-3-2",
-      "awh-27-15",
-      "awh-26-16",
-      "awh-3-4"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "Next",
-   "about": "3D from the seat: a clear day at the field",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "flight",
-     0
-    ],
-    "dock": false,
-    "cam": [
-     {
-      "t": 0,
-      "yaw": 6
-     },
-     {
-      "t": "@end",
-      "yaw": -6
+       {
+        "t": 0.7,
+        "a": 23,
+        "b": 29,
+        "text": "FM042300",
+        "row": 0,
+        "tt": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04",
+        "on": [
+         "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it.+0.04",
+         null
+        ],
+        "dx": 104
+       },
+       {
+        "t": 1.0,
+        "a": 29,
+        "b": 42,
+        "text": "FM",
+        "row": 0
+       }
+      ],
+      "cur": [
+       {
+        "t": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu.+0.04",
+        "h": 18.3
+       },
+       {
+        "t": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is+0.44",
+        "h": 24.25,
+        "d": 2.4
+       }
+      ],
+      "lab": "You land",
+      "local": "@a1>Mistake {1|one}: forgetting that the date changes at midnight Zulu.+0.04"
      }
     ]
    },
    "lines": [
     {
-     "id": "t7",
-     "text": "That completes Weather and Weather Reports. Next in the course: airports and radio communication.",
-     "cite": []
+     "id": "a1",
+     "text": "Mistake {1|one}: forgetting that the date changes at midnight Zulu. You land at {6|six}:{15|fifteen} in the evening, on the 4th. In Zulu, that is {00|zero} {15|fifteen} on the 5th. But look for the piece that covers it. It started back on the 4th, at {23|twenty-three} hundred: {3|three} miles in rain and mist, overcast at {1,500|one thousand five hundred}.",
+     "cite": [
+      "awh-27-8",
+      "awh-27-15"
+     ]
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Open, three hours ago",
+   "about": "3D slice of the ridge: bright and open with the time 1640Z; then the clock jumps to 2000Z, cloud drops onto the ridge and it rains; the new forecast below",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": -6.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      -2.4,
+      2.9,
+      19
+     ],
+     "at": [
+      -2.4,
+      1.9,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
+     {
+      "t": [
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.+0.04",
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in,+0.04"
+      ],
+      "to": "grey"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -7,
+      "y": 4.5,
+      "z": -4,
+      "w": 3.6,
+      "t": [
+       0,
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.+0.04"
+      ]
+     },
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 2.8,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.831,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.+0.04",
+         "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in,+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 2.8,
+      "z": [
+       2.2,
+       -120
+      ],
+      "front": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.+0.04",
+         "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in,+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": -2.4,
+      "w": 18,
+      "y0": 0,
+      "y1": 2.8,
+      "z": 1.6,
+      "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred.+0.04",
+      "k": 0.55,
+      "slant": 0.12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 2",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: trusting an old report. At+0.04",
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.+0.04"
+      ],
+      "text": "1640Z: pass open",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is+0.04",
+       "@end"
+      ],
+      "text": "2000Z",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "lines",
+      "t": [
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty},-0.56",
+       "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open.-0.06"
+      ],
+      "box": [
+       30,
+       738,
+       1860
+      ],
+      "fs": 43,
+      "rows": [
+       [
+        [
+         "ua",
+         "UA"
+        ],
+        [
+         "ov",
+         "/OV XYZ270014"
+        ],
+        [
+         "tm",
+         "/TM 1640"
+        ],
+        [
+         "fl",
+         "/FL060"
+        ],
+        [
+         "tp",
+         "/TP C172"
+        ],
+        [
+         "sk",
+         "/SK BKN055"
+        ],
+        [
+         "tb",
+         "/TB LGT"
+        ]
+       ],
+       [
+        [
+         "rm",
+         "/RM PASS OPEN"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ua"
+        ]
+       },
+       {
+        "t": "@b1>Mistake {2|two}: trusting an old report. At+0.04",
+        "k": [
+         "tm"
+        ],
+        "head": "1640 Zulu"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said+0.04",
+        "k": [
+         "rm"
+        ],
+        "head": "Pass open"
+       }
+      ]
+     },
+     {
+      "type": "lines",
+      "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in,-0.16",
+      "box": [
+       30,
+       800,
+       1860
+      ],
+      "fs": 44,
+      "rows": [
+       [
+        [
+         "0:TAF",
+         "TAF"
+        ],
+        [
+         "0:AMD",
+         "AMD"
+        ],
+        [
+         "0:KXYW",
+         "KXYW"
+        ],
+        [
+         "0:101905Z",
+         "101905Z"
+        ],
+        [
+         "0:1019/1118",
+         "1019/1118"
+        ],
+        [
+         "0:26012KT",
+         "26012KT"
+        ],
+        [
+         "0:6SM",
+         "6SM"
+        ],
+        [
+         "0:-RA",
+         "-RA"
+        ],
+        [
+         "0:BKN028",
+         "BKN028"
+        ],
+        [
+         "0:OVC045",
+         "OVC045"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in,+0.14",
+        "k": [
+         "0:-RA",
+         "0:BKN028"
+        ],
+        "head": "Rain, and broken"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in, and the cloud is down to+0.04",
+        "k": [
+         "0:-RA",
+         "0:BKN028"
+        ],
+        "head": "Rain, and broken at 2,800 feet"
+       },
+       {
+        "t": "@b1>Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in, and the cloud is down to {2,800|two thousand eight hundred} feet. And the new forecast says+0.04",
+        "k": [
+         "0:AMD"
+        ],
+        "head": "Amended",
+        "body": "it replaces the old one at once"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake {2|two}: trusting an old report. At {16|sixteen} {40|forty}, a pilot said the pass was open. Now it is {20|twenty} hundred. Rain has moved in, and the cloud is down to {2,800|two thousand eight hundred} feet. And the new forecast says A M D: amended. It replaced the old one at once.",
+     "cite": [
+      "awh-3-2",
+      "awh-27-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No SIGMET is not smooth",
+   "about": "3D: the Cessna flies level over the fields, then starts to jump about",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.0,
+      9
+     ],
+     "at": [
+      0,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -5,
+      "y": 3.4,
+      "z": -9,
+      "w": 4
+     },
+     {
+      "id": "cu3",
+      "x": 6,
+      "y": 2.8,
+      "z": -11,
+      "w": 4
+     }
+    ],
+    "planes": [
+     {
+      "k": 4.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.6,
+         2.7,
+         0
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         1.4,
+         2.7,
+         0
+        ],
+        "yaw": 0
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         "@c1>Mistake {3|three}: no SIGMET, so the air is smooth.-0.16",
+         "@c1>Mistake {3|three}: no SIGMET, so the air is smooth. No.+0.04"
+        ],
+        "to": 1.5
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 3",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: no SIGMET, so the air is smooth. No.+0.04",
+       "@end"
+      ],
+      "text": "SIGMET: severe",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: no SIGMET, so the air is smooth. No. SIGMETs are for severe weather.+0.04",
+       "@end"
+      ],
+      "text": "AIRMET: moderate",
+      "xy": [
+       1260,
+       130
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake {3|three}: no SIGMET, so the air is smooth. No. SIGMETs are for severe weather. Moderate turbulence is in the AIRMETs, and moderate is a lot in a small airplane.",
+     "cite": [
+      "awh-26-5",
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A chart of the past",
+   "about": "The training area from above: a blue cold front as printed; then a second, orange line further east where the front is now",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.22,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "front",
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "kind": "cold",
+      "path": [
+       [
+        -47,
+        -19,
+        0
+       ],
+       [
+        -42,
+        4,
+        0
+       ],
+       [
+        -45,
+        29,
+        0
+       ]
+      ],
+      "n": 5,
+      "size": 3.4
+     },
+     {
+      "type": "path",
+      "t": [
+       "@d1>Mistake {4|four}: using a surface chart as a forecast. It shows where the fronts were, at the time printed on it.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -29,
+        -19,
+        0
+       ],
+       [
+        -24,
+        4,
+        0
+       ],
+       [
+        -27,
+        29,
+        0
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 0.8,
+      "w": 13
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@d1>Mistake {4|four}: using a surface chart as a forecast. It shows where the fronts were, at the time printed on it.+0.04",
+       "@end"
+      ],
+      "a": [
+       -37,
+       16,
+       0
+      ],
+      "b": [
+       -28.6,
+       16,
+       0
+      ],
+      "w": 14
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 4",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 0,
+      "dy": -100,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Mistake {4|four}: using a surface chart as a forecast. It shows+0.04",
+       "@end"
+      ],
+      "text": "On the chart",
+      "p": [
+       -43,
+       -8
+      ],
+      "dx": -190,
+      "dy": 0,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Mistake {4|four}: using a surface chart as a forecast. It shows where the fronts were, at the time printed on it.+0.04",
+       "@end"
+      ],
+      "text": "Now",
+      "p": [
+       -25.5,
+       -8
+      ],
+      "dx": 130,
+      "dy": 0,
+      "line": false,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Mistake {4|four}: using a surface chart as a forecast. It shows where the fronts were, at the time printed on it. The front has moved since.",
+     "cite": [
+      "awh-25-8",
+      "awh-25-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Blue sky, storms later",
+   "about": "3D from the side: one small cloud in a blue sky grows into a thunderstorm",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "storm": {
+     "x": 1.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       0.05
+      ],
+      [
+       "@e1>Mistake {5|five}: a blue sky, so no storms today. Check the convective outlook in the morning.+0.04",
+       0.12
+      ],
+      [
+       "@end",
+       1.7
+      ]
+     ],
+     "sh": true
+    },
+    "clouds": [
+     {
+      "id": "cu3",
+      "x": -6.5,
+      "y": 1.3,
+      "z": -3,
+      "w": 3.2
+     }
+    ],
+    "rain": [
+     {
+      "x": 0.6,
+      "w": 3.2,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": "@e1>Mistake {5|five}: a blue sky, so no storms today. Check the convective outlook in the morning. T S T M over your area means storms+0.04",
+      "k": 0.9,
+      "slant": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@end"
+      ],
+      "text": "Mistake 5",
+      "xy": [
+       165,
+       62
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@e1>Mistake {5|five}: a blue sky, so no storms today. Check+0.04",
+       "@end"
+      ],
+      "text": "Outlook: TSTM",
+      "xy": [
+       1440,
+       150
+      ],
+      "num": "storms possible",
+      "nt": "@e1>Mistake {5|five}: a blue sky, so no storms today. Check the convective outlook in the morning. T S T M over your area means+0.04",
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake {5|five}: a blue sky, so no storms today. Check the convective outlook in the morning. T S T M over your area means storms are possible later. M R G L, S L G T, or higher means some could be severe.",
+     "cite": [
+      "awh-27-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Recap",
+   "about": "A board with the four points",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Remember",
+    "items": [
+     {
+      "t": "@f1>So:+0.04",
+      "head": "The time first, then the weather",
+      "big": "1"
+     },
+     {
+      "t": "@f1>So: read the time first, then the weather.+0.04",
+      "head": "The piece for when you get there",
+      "big": "2"
+     },
+     {
+      "t": "@f1>So: read the time first, then the weather. Find the piece for when you get there.+0.04",
+      "head": "AIRMETs over route, height, time",
+      "big": "3"
+     },
+     {
+      "t": "@f1>So: read the time first, then the weather. Find the piece for when you get there. Lay every AIRMET over your route, height and time.+0.04",
+      "head": "Your limits, an update, then decide",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So: read the time first, then the weather. Find the piece for when you get there. Lay every AIRMET over your route, height and time. Then hold it against your own limits, get an update, and decide.",
+     "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

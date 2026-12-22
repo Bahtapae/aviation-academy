@@ -5,60 +5,254 @@
  "type": "Key terms",
  "title": "TAF, winds aloft, AIRMET and SIGMET",
  "music": 1,
- "poster": 97.0,
- "verify": [],
+ "poster": 99.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
    "chapter": "TAF",
-   "about": "The KXYZ forecast with its timeline: the issue time and the valid period",
-   "demo": "wx",
+   "about": "3D from above at an angle: a ring is drawn on the ground around the airport; the first line of the forecast below, a group at a time",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "taf",
-     0
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      5.4,
+      15.5
+     ],
+     "at": [
+      0,
+      -0.6,
+      -1
+     ],
+     "fov": 30
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued-0.3",
-      "tap": "S11.taf#issued"
+      "id": "cu2",
+      "x": -6,
+      "y": 3.4,
+      "z": -7,
+      "w": 3,
+      "sh": true
      },
      {
-      "t": "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from-0.3",
-      "tap": "S11.taf#valid"
+      "id": "cu3",
+      "x": 6.4,
+      "y": 3.4,
+      "z": -8,
+      "w": 3,
+      "sh": true
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S11.taf#type"
-     ],
-     [
-      0,
-      "S11.taf#station"
-     ],
-     [
-      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu-0.6",
-      "S11.taf#issued"
-     ],
-     [
-      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th-0.6",
-      "S11.taf#valid"
-     ]
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@a1>A TAF is a forecast for one airport,-0.26",
+       "@end"
+      ],
+      "path": [
+       [
+        -4.6,
+        0.05,
+        -1.4
+       ],
+       [
+        -3.2,
+        0.05,
+        1.0
+       ],
+       [
+        0,
+        0.05,
+        2.0
+       ],
+       [
+        3.2,
+        0.05,
+        1.0
+       ],
+       [
+        4.6,
+        0.05,
+        -1.4
+       ],
+       [
+        3.2,
+        0.05,
+        -4.6
+       ],
+       [
+        0,
+        0.05,
+        -6.2
+       ],
+       [
+        -3.2,
+        0.05,
+        -4.6
+       ]
+      ],
+      "closed": true,
+      "color": "hot",
+      "dur": 1.4,
+      "w": 11
+     }
     ],
-    "num": [
-     [
-      "@q1>A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th-0.6",
-      "@end",
-      "0418"
-     ]
+    "words": [
+     {
+      "t": [
+       "@a1>A TAF is a forecast for one airport, and+0.04",
+       "@end"
+      ],
+      "text": "Forecast for this circle",
+      "p": [
+       0,
+       0.05,
+       -6.2
+      ],
+      "num": "5 miles",
+      "dy": -90,
+      "kind": "big hot"
+     }
     ],
-    "dh": 300
+    "cards": [
+     {
+      "type": "lines",
+      "t": 0.3,
+      "box": [
+       30,
+       800,
+       1860
+      ],
+      "fs": 46,
+      "rows": [
+       [
+        [
+         "0:TAF",
+         "TAF"
+        ],
+        [
+         "0:KXYZ",
+         "KXYZ"
+        ],
+        [
+         "0:041730Z",
+         "041730Z"
+        ],
+        [
+         "0:0418/0518",
+         "0418/0518"
+        ],
+        [
+         "0:20010KT",
+         "20010KT"
+        ],
+        [
+         "0:P6SM",
+         "P6SM"
+        ],
+        [
+         "0:SCT060",
+         "SCT060"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1",
+        "k": [
+         "0:TAF"
+        ],
+        "head": "A forecast"
+       },
+       {
+        "t": "@a1>A TAF is a forecast+0.04",
+        "k": [
+         "0:KXYZ"
+        ],
+        "head": "One airport"
+       },
+       {
+        "t": "@a1>A TAF is a forecast for one airport, and {5|five} miles around it. It uses the same codes as a METAR, so you can already read most of it.+0.04",
+        "k": [
+         "0:041730Z"
+        ],
+        "head": "Written on the"
+       },
+       {
+        "t": "@a1>A TAF is a forecast for one airport, and {5|five} miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the+0.04",
+        "k": [
+         "0:041730Z"
+        ],
+        "head": "Written on the 4th, 1730 Zulu"
+       },
+       {
+        "t": "@a1>A TAF is a forecast for one airport, and {5|five} miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the 4th, at {17|seventeen} {30|thirty} Zulu.+0.04",
+        "k": [
+         "0:0418/0518"
+        ],
+        "head": "Good"
+       },
+       {
+        "t": "@a1>A TAF is a forecast for one airport, and {5|five} miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the 4th, at {17|seventeen} {30|thirty} Zulu. It runs from+0.04",
+        "k": [
+         "0:0418/0518"
+        ],
+        "head": "Good from 18Z on the 4th",
+        "body": "to 18Z on the 5th"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "q1",
-     "text": "A TAF is a forecast for one airport: for the area within 5 statute miles of its runways. It uses the same codes as a METAR. This one was issued on the 4th at 17 30 Zulu, and is valid from 18 Zulu on the 4th to 18 Zulu on the 5th.",
+     "id": "a1",
+     "text": "A TAF is a forecast for one airport, and {5|five} miles around it. It uses the same codes as a METAR, so you can already read most of it. This one was written on the 4th, at {17|seventeen} {30|thirty} Zulu. It runs from {18|eighteen} Zulu on the 4th to {18|eighteen} Zulu on the 5th.",
      "cite": [
       "awh-27-6",
       "awh-27-8"
@@ -69,101 +263,604 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "FM, TEMPO, PROB30",
-   "about": "Board: the three change groups of a TAF",
-   "demo": "board",
+   "chapter": "TEMPO, FM, PROB30",
+   "about": "3D: the airport above a time line; at TEMPO a single shower crosses the field and is gone; at FM a gray layer slides in low, the windsock swings round, and it stays",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Aviation Weather Handbook, TAF change groups",
-    "title": "How a TAF changes over time",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.3,
+      24
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@q2>Inside it, FM means from-0.3",
-      "head": "FM",
-      "body": "From: a lasting change; replaces everything before it"
-     },
-     {
-      "t": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary-0.3",
-      "head": "TEMPO",
-      "body": "Temporary: each an hour or less, more likely than not",
-      "tone": "amber"
-     },
-     {
-      "t": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is-0.3",
-      "head": "PROB30",
-      "body": "A chance of",
-      "num": "30%",
-      "tn": "@q2>Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is a 30 percent chance-0.8"
+      "t": [
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+      ],
+      "to": "grey"
      }
     ],
-    "train": "Simulated weather, for training only"
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.6,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.6,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.6,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu6",
+      "x": -15,
+      "y": 3.2,
+      "z": 0.6,
+      "w": 7.0,
+      "shade": 0.4,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04"
+        ],
+        "x": 16
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 2.0,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 2.0,
+      "z": [
+       0.6,
+       -120
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": -15,
+      "w": 4.0,
+      "y0": 0,
+      "y1": 3.3,
+      "z": 0.9,
+      "t": [
+       "@b1>Inside, the day is cut into pieces.+0.04",
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04"
+      ],
+      "k": 0.7,
+      "slant": 0.12,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04"
+        ],
+        "x": 16
+       }
+      ]
+     },
+     {
+      "x": 0,
+      "w": 24,
+      "y0": 0,
+      "y1": 2.0,
+      "z": 0.8,
+      "t": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04",
+      "k": 0.6,
+      "slant": 0.12
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -2.4,
+       0,
+       1.7
+      ],
+      "k": 0.9,
+      "from": 200,
+      "kt": 10,
+      "to": [
+       {
+        "t": [
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+         "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04"
+        ],
+        "from": 300,
+        "kt": 18
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Inside, the day is cut into pieces.+0.04",
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04"
+      ],
+      "text": "TEMPO: comes and goes",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed. The old piece is over.+0.04"
+      ],
+      "text": "FM: from now on",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed. The old piece is over.+0.04",
+       "@end"
+      ],
+      "text": "PROB30:",
+      "xy": [
+       960,
+       110
+      ],
+      "num": "30 percent chance",
+      "nt": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed. The old piece is over. And PROB {30|thirty} is a+0.04",
+      "kind": "big hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": 0.2,
+      "box": [
+       90,
+       668,
+       1740
+      ],
+      "from": 18,
+      "to": 42,
+      "step": 3,
+      "off": -6,
+      "rows": 2,
+      "rh": 84,
+      "bars": [
+       {
+        "t": "@b1>Inside,+0.04",
+        "a": 18,
+        "b": 26,
+        "text": "First piece",
+        "row": 0,
+        "dead": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed.+0.04"
+       },
+       {
+        "t": "@b1>Inside, the day is cut into pieces.+0.04",
+        "a": 21,
+        "b": 24,
+        "text": "TEMPO",
+        "row": 1,
+        "tone": "tempo",
+        "dead": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed.+0.04"
+       },
+       {
+        "t": "@b1>Inside,+0.24",
+        "a": 26,
+        "b": 33,
+        "text": "FM",
+        "row": 0,
+        "tt": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back.+0.04",
+        "dx": 70
+       },
+       {
+        "t": "@b1>Inside,+0.44",
+        "a": 33,
+        "b": 42,
+        "text": "FM",
+        "row": 0
+       }
+      ],
+      "cur": [
+       {
+        "t": "@b1>Inside,+0.04",
+        "h": 18.4
+       },
+       {
+        "t": "@b1>Inside, the day is cut into pieces.+0.04",
+        "h": 21.2,
+        "d": 1.2
+       },
+       {
+        "t": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time,+0.04",
+        "h": 23.8,
+        "d": 2.5
+       },
+       {
+        "t": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes,+0.04",
+        "h": 27,
+        "d": 1.6
+       },
+       {
+        "t": "@b1>Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed. The old piece is over.+0.04",
+        "h": 29,
+        "d": 2
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "q2",
-     "text": "Inside it, FM means from: a lasting change, which replaces everything before it. TEMPO means temporary changes, each lasting an hour or less, and more likely than not. PROB30 is a 30 percent chance.",
+     "id": "b1",
+     "text": "Inside, the day is cut into pieces. TEMPO means short changes, an hour or less at a time, and then it goes back. F M means from. The weather changes, and it stays changed. The old piece is over. And PROB {30|thirty} is a {30|thirty} percent chance.",
      "cite": [
       "awh-27-15",
       "awh-27-17"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
    "chapter": "Winds aloft",
-   "about": "3D cockpit view cruising toward the ridge, with the winds aloft blocks",
-   "demo": "wx",
+   "about": "Straight down on the Cessna over the fields: a wind arrow from the upper left pushes across it; the code 3035+02 in three parts",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "taf",
-     3
-    ],
-    "views": [
-     "seat"
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      13.5,
+      -3.48
+     ],
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "planes": [
      {
-      "t": "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet-0.3",
-      "tap": "S11.fb1#XYW@6000"
+      "k": 4.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         1.5,
+         6,
+         -3.2
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         -0.6,
+         6,
+         -3.2
+        ],
+        "yaw": 180
+       }
+      ]
      }
     ],
-    "num": [
-     [
-      "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet-0.8",
-      "@end",
-      "6000"
-     ],
-     [
-      "@q3>The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet+0.1",
-      "@end",
-      "3035+02"
-     ]
-    ],
-    "cam": [
+    "flow": [
      {
-      "t": 0,
-      "yaw": -3
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction:+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -3.4,
+        5.2,
+        -5.45
+       ],
+       [
+        3.4,
+        5.2,
+        -1.55
+       ]
+      ],
+      "n": 7,
+      "sp": 2.2,
+      "w": 12,
+      "len": 1.0,
+      "wob": 0.05
      },
      {
-      "t": "@end",
-      "yaw": 3
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction:+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -2.7,
+        5.2,
+        -6.3500000000000005
+       ],
+       [
+        4.1,
+        5.2,
+        -2.45
+       ]
+      ],
+      "n": 7,
+      "sp": 2.2,
+      "w": 12,
+      "len": 1.0,
+      "wob": 0.05
+     },
+     {
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction:+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -4.1,
+        5.2,
+        -4.55
+       ],
+       [
+        2.7,
+        5.2,
+        -0.65
+       ]
+      ],
+      "n": 7,
+      "sp": 2.2,
+      "w": 12,
+      "len": 1.0,
+      "wob": 0.05
      }
     ],
-    "dh": 330
+    "words": [
+     {
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from+0.04",
+       "@end"
+      ],
+      "text": "From",
+      "xy": [
+       330,
+       150
+      ],
+      "num": "300°",
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from {300|three hundred} degrees, true. The next two are speed:+0.04",
+       "@end"
+      ],
+      "text": "Speed",
+      "xy": [
+       960,
+       150
+      ],
+      "num": "35 knots",
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from {300|three hundred} degrees, true. The next two are speed: {35|thirty-five} knots. Then the temperature:+0.04",
+       "@end"
+      ],
+      "text": "Temperature",
+      "xy": [
+       1560,
+       150
+      ],
+      "num": "+2°C",
+      "kind": "big hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "lines",
+      "t": 0.2,
+      "box": [
+       560,
+       840,
+       800
+      ],
+      "fs": 82,
+      "sub": false,
+      "rows": [
+       [
+        [
+         "d",
+         "30"
+        ],
+        [
+         "s",
+         "35"
+        ],
+        [
+         "t",
+         "+02"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": "@c1>Winds aloft is a string of numbers. The first two are direction:+0.04",
+        "k": [
+         "d"
+        ]
+       },
+       {
+        "t": "@c1>Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from {300|three hundred} degrees, true. The next two are speed:+0.04",
+        "k": [
+         "s"
+        ]
+       },
+       {
+        "t": "@c1>Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from {300|three hundred} degrees, true. The next two are speed: {35|thirty-five} knots. Then the temperature:+0.04",
+        "k": [
+         "t"
+        ]
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "q3",
-     "text": "The winds aloft forecast gives wind and temperature at set altitudes. At Cedar Flats, at 6,000 feet, {3035+02|three zero three five, plus zero two} means: from 300 degrees true, at 35 knots, and plus 2 degrees Celsius. The direction is in tens of degrees. No wind is forecast within 1,500 feet of the station, and no temperature within 2,500.",
+     "id": "c1",
+     "text": "Winds aloft is a string of numbers. The first two are direction: {30|thirty} means the wind comes from {300|three hundred} degrees, true. The next two are speed: {35|thirty-five} knots. Then the temperature: plus {2|two}.",
      "cite": [
       "awh-27-4"
      ]
@@ -180,68 +877,74 @@
   },
   {
    "kind": "TEACH",
-   "chapter": "G-AIRMET",
-   "about": "3D from the seat and side of the ridge, with the advisory areas over the route map",
-   "demo": "wx",
+   "chapter": "AIRMET Sierra",
+   "about": "3D slice of the ridge: a layer of cloud hides its top",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "advisories",
-     0
-    ],
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      0,
+      2.8,
+      17
+     ],
+     "at": [
+      0,
+      2.5,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "over",
+    "ceil": [
      {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
-       ]
-      }
-     },
-     {
-      "t": "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is-0.3",
-      "tap": "map#sierra"
-     },
-     {
-      "t": "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
-      "tap": "map#tango"
+      "y": 2.2,
+      "z": [
+       2.2,
+       -120
+      ],
+      "front": true
      }
     ],
-    "chip": [
-     [
-      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is-0.3",
-      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
-      "Sierra: IFR, mountain obscuration"
-     ],
-     [
-      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is-0.3",
-      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is-0.3",
-      "Tango: turbulence, wind, wind shear"
-     ],
-     [
-      "@q4>A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is-0.3",
-      "@end",
-      "Zulu: icing"
-     ]
+    "clouds": [
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 2.2,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.742,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
     ],
-    "dh": 300
+    "words": [
+     {
+      "t": [
+       "@d1>AIRMETs warn of weather that hurts small airplanes.+0.04",
+       "@end"
+      ],
+      "text": "Sierra: you cannot see",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "q4",
-     "text": "A G-AIRMET warns of weather that matters most to small airplanes. Sierra is IFR and mountain obscuration. Tango is moderate turbulence, strong surface wind and low-level wind shear. Zulu is moderate icing.",
+     "id": "d1",
+     "text": "AIRMETs warn of weather that hurts small airplanes. Sierra: you cannot see. Low cloud, or hidden mountains.",
      "cite": [
       "awh-26-15",
       "awh-26-16"
@@ -252,7 +955,253 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "AIRMET Tango",
+   "about": "3D: the Cessna thrown about in the air over the fields",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.0,
+      9
+     ],
+     "at": [
+      0,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -5,
+      "y": 3.4,
+      "z": -9,
+      "w": 4
+     }
+    ],
+    "planes": [
+     {
+      "k": 4.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.2,
+         2.7,
+         0
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         1.2,
+         2.7,
+         0
+        ],
+        "yaw": 0
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         0.2,
+         0.6
+        ],
+        "to": 1.6
+       }
+      ]
+     }
+    ],
+    "flow": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "path": [
+       [
+        -6,
+        2.1,
+        0.8
+       ],
+       [
+        -2,
+        2.5,
+        0.8
+       ],
+       [
+        2,
+        1.7000000000000002,
+        0.8
+       ],
+       [
+        6,
+        2.1,
+        0.8
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 10,
+      "len": 1.2,
+      "wob": 0.25
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "path": [
+       [
+        -6,
+        3.6,
+        0.8
+       ],
+       [
+        -2,
+        4.0,
+        0.8
+       ],
+       [
+        2,
+        3.2,
+        0.8
+       ],
+       [
+        6,
+        3.6,
+        0.8
+       ]
+      ],
+      "n": 6,
+      "sp": 3.4,
+      "w": 10,
+      "len": 1.2,
+      "wob": 0.25
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "Tango: rough air",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Tango: it is rough. Moderate turbulence, or strong wind at the ground.",
+     "cite": [
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "AIRMET Zulu",
+   "about": "A wing cut open in cloud, ice growing on its front edge",
+   "demo": "wxf",
+   "cfg": {
+    "ice": {
+     "kind": "rime",
+     "aoa": 4,
+     "grow": [
+      [
+       0,
+       0.1
+      ],
+      [
+       "@end",
+       0.9
+      ]
+     ],
+     "drops": [
+      -1,
+      "@end"
+     ]
+    },
+    "scaled": false,
+    "marks": [],
+    "words": [
+     {
+      "t": [
+       "@d3",
+       "@end"
+      ],
+      "text": "Zulu: ice",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d3",
+     "text": "Zulu: there is ice, and how low it starts to freeze.",
+     "cite": [
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
      "duck_db": -6
     }
    ]
@@ -260,33 +1209,233 @@
   {
    "kind": "TEACH",
    "chapter": "SIGMET",
-   "about": "3D side view of a mature thunderstorm",
-   "demo": "wx",
+   "about": "3D from the side: the Cessna in clear air, thrown about hard",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "advisories",
-     3
-    ],
-    "dock": false,
-    "cam": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.0,
+      9
+     ],
+     "at": [
+      0,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
      {
-      "t": 0,
-      "zoom": 1.05,
-      "fy": 0.3
+      "id": "cu2",
+      "x": -5,
+      "y": 3.4,
+      "z": -9,
+      "w": 4
      },
      {
-      "t": "@end",
-      "zoom": 1.15,
-      "fy": 0.27
+      "id": "cu3",
+      "x": 6,
+      "y": 2.8,
+      "z": -11,
+      "w": 4
+     }
+    ],
+    "planes": [
+     {
+      "k": 4.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.0,
+         2.75,
+         0
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         1.2,
+         2.75,
+         0
+        ],
+        "yaw": 0
+       }
+      ],
+      "shake": [
+       {
+        "t": [
+         0.2,
+         "@e1>A SIGMET is worse.+0.04"
+        ],
+        "to": 2.6
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1",
+       "@end"
+      ],
+      "text": "SIGMET: severe",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@e1>A SIGMET is worse.+0.04",
+       "@end"
+      ],
+      "text": "Every airplane",
+      "xy": [
+       960,
+       245
+      ],
+      "kind": "big"
      }
     ]
    },
    "lines": [
     {
-     "id": "q5",
-     "text": "A SIGMET is for hazards to every aircraft, such as severe turbulence or severe icing. A Convective SIGMET is for thunderstorms, and it always implies severe turbulence, severe icing and low-level wind shear.",
+     "id": "e1",
+     "text": "A SIGMET is worse. It is for every airplane: severe turbulence, or severe ice.",
      "cite": [
-      "awh-26-5",
+      "awh-26-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Convective SIGMET",
+   "about": "3D from the side: a full thunderstorm over the fields with lightning",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": []
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      26
+     ],
+     "at": [
+      0,
+      4.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "storm": {
+     "x": 1.938,
+     "y": 1.25,
+     "z": 0,
+     "w": 12.5,
+     "u": [
+      [
+       0,
+       1.6
+      ],
+      [
+       "@end",
+       2.0
+      ]
+     ],
+     "sh": true
+    },
+    "rain": [
+     {
+      "x": 0.6,
+      "w": 3.2,
+      "y0": 0,
+      "y1": 1.5,
+      "z": 0.6,
+      "t": 0,
+      "k": 0.95,
+      "slant": 0.1
+     }
+    ],
+    "bolts": [
+     {
+      "t": "@e2>And a convective SIGMET means-0.16",
+      "from": [
+       1.2,
+       1.4,
+       0.9
+      ],
+      "to": [
+       2.0,
+       0,
+       0.9
+      ],
+      "seed": 4
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2>And+0.04",
+       "@end"
+      ],
+      "text": "Convective SIGMET: storms",
+      "xy": [
+       480,
+       130
+      ],
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "And a convective SIGMET means thunderstorms. They bring both.",
+     "cite": [
       "awh-26-7"
      ]
     }
@@ -295,55 +1444,886 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
+     "gain_db": -20,
+     "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Briefings",
-   "about": "Board: standard, abbreviated and outlook briefings",
-   "demo": "board",
+   "chapter": "Three maps",
+   "about": "The training area from above, three times: a blue cold front; colored areas of low cloud; a green area where storms are possible",
+   "demo": "wxf",
    "cfg": {
-    "kicker": "Aviation Weather Handbook, weather briefings",
-    "title": "Three kinds of briefing",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.3,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
      {
-      "t": "@q6>And there are three kinds of briefing. Standard-0.2",
-      "head": "Standard",
-      "body": "The full picture before a flight"
+      "type": "front",
+      "t": [
+       0.2,
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were.+0.04"
+      ],
+      "kind": "cold",
+      "path": [
+       [
+        -47,
+        -19,
+        0
+       ],
+       [
+        -42,
+        4,
+        0
+       ],
+       [
+        -45,
+        29,
+        0
+       ]
+      ],
+      "n": 5,
+      "size": 3.4
      },
      {
-      "t": "@q6>And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated-0.2",
-      "head": "Abbreviated",
-      "body": "An update, or a delayed departure"
+      "type": "area",
+      "t": [
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were.+0.04",
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later.+0.04"
+      ],
+      "pts": [
+       [
+        -70.0,
+        -24.0,
+        0
+       ],
+       [
+        -72.946,
+        -19.122,
+        0
+       ],
+       [
+        -74.945,
+        -12.195,
+        0
+       ],
+       [
+        -76.05,
+        -3.905,
+        0
+       ],
+       [
+        -76.312,
+        5.062,
+        0
+       ],
+       [
+        -75.786,
+        14.022,
+        0
+       ],
+       [
+        -74.523,
+        22.289,
+        0
+       ],
+       [
+        -72.577,
+        29.177,
+        0
+       ],
+       [
+        -70.0,
+        34.0,
+        0
+       ],
+       [
+        -66.185,
+        36.821,
+        0
+       ],
+       [
+        -60.82,
+        38.32,
+        0
+       ],
+       [
+        -54.405,
+        38.737,
+        0
+       ],
+       [
+        -47.438,
+        38.312,
+        0
+       ],
+       [
+        -40.415,
+        37.286,
+        0
+       ],
+       [
+        -33.836,
+        35.898,
+        0
+       ],
+       [
+        -28.198,
+        34.39,
+        0
+       ],
+       [
+        -24.0,
+        33.0,
+        0
+       ],
+       [
+        -21.184,
+        31.466,
+        0
+       ],
+       [
+        -19.25,
+        29.445,
+        0
+       ],
+       [
+        -18.035,
+        27.062,
+        0
+       ],
+       [
+        -17.375,
+        24.438,
+        0
+       ],
+       [
+        -17.105,
+        21.696,
+        0
+       ],
+       [
+        -17.062,
+        18.961,
+        0
+       ],
+       [
+        -17.082,
+        16.354,
+        0
+       ],
+       [
+        -17.0,
+        14.0,
+        0
+       ],
+       [
+        -17.042,
+        11.897,
+        0
+       ],
+       [
+        -17.461,
+        9.93,
+        0
+       ],
+       [
+        -18.134,
+        8.044,
+        0
+       ],
+       [
+        -18.938,
+        6.188,
+        0
+       ],
+       [
+        -19.749,
+        4.308,
+        0
+       ],
+       [
+        -20.445,
+        2.352,
+        0
+       ],
+       [
+        -20.903,
+        0.267,
+        0
+       ],
+       [
+        -21.0,
+        -2.0,
+        0
+       ],
+       [
+        -20.312,
+        -4.613,
+        0
+       ],
+       [
+        -18.773,
+        -7.594,
+        0
+       ],
+       [
+        -16.802,
+        -10.777,
+        0
+       ],
+       [
+        -14.812,
+        -14.0,
+        0
+       ],
+       [
+        -13.222,
+        -17.098,
+        0
+       ],
+       [
+        -12.445,
+        -19.906,
+        0
+       ],
+       [
+        -12.899,
+        -22.262,
+        0
+       ],
+       [
+        -15.0,
+        -24.0,
+        0
+       ],
+       [
+        -19.332,
+        -25.449,
+        0
+       ],
+       [
+        -25.75,
+        -26.906,
+        0
+       ],
+       [
+        -33.574,
+        -28.16,
+        0
+       ],
+       [
+        -42.125,
+        -29.0,
+        0
+       ],
+       [
+        -50.723,
+        -29.215,
+        0
+       ],
+       [
+        -58.688,
+        -28.594,
+        0
+       ],
+       [
+        -65.34,
+        -26.926,
+        0
+       ]
+      ],
+      "color": "#2F7FE0",
+      "o": 0.32
      },
      {
-      "t": "@q6>And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated: an update to an earlier briefing, or for a delayed departure. Outlook-0.2",
-      "head": "Outlook",
-      "body": "Departure six or more hours away"
+      "type": "area",
+      "t": [
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were.+0.04",
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later.+0.04"
+      ],
+      "pts": [
+       [
+        -35.0,
+        -10.0,
+        0
+       ],
+       [
+        -35.515,
+        -8.52,
+        0
+       ],
+       [
+        -35.93,
+        -6.656,
+        0
+       ],
+       [
+        -36.239,
+        -4.527,
+        0
+       ],
+       [
+        -36.438,
+        -2.25,
+        0
+       ],
+       [
+        -36.519,
+        0.059,
+        0
+       ],
+       [
+        -36.477,
+        2.281,
+        0
+       ],
+       [
+        -36.306,
+        4.301,
+        0
+       ],
+       [
+        -36.0,
+        6.0,
+        0
+       ],
+       [
+        -35.515,
+        7.472,
+        0
+       ],
+       [
+        -34.836,
+        8.867,
+        0
+       ],
+       [
+        -34.005,
+        10.157,
+        0
+       ],
+       [
+        -33.062,
+        11.312,
+        0
+       ],
+       [
+        -32.05,
+        12.304,
+        0
+       ],
+       [
+        -31.008,
+        13.102,
+        0
+       ],
+       [
+        -29.978,
+        13.677,
+        0
+       ],
+       [
+        -29.0,
+        14.0,
+        0
+       ],
+       [
+        -28.0,
+        14.065,
+        0
+       ],
+       [
+        -26.906,
+        13.898,
+        0
+       ],
+       [
+        -25.766,
+        13.517,
+        0
+       ],
+       [
+        -24.625,
+        12.938,
+        0
+       ],
+       [
+        -23.531,
+        12.179,
+        0
+       ],
+       [
+        -22.531,
+        11.258,
+        0
+       ],
+       [
+        -21.672,
+        10.192,
+        0
+       ],
+       [
+        -21.0,
+        9.0,
+        0
+       ],
+       [
+        -20.485,
+        7.556,
+        0
+       ],
+       [
+        -20.07,
+        5.789,
+        0
+       ],
+       [
+        -19.761,
+        3.8,
+        0
+       ],
+       [
+        -19.562,
+        1.688,
+        0
+       ],
+       [
+        -19.481,
+        -0.448,
+        0
+       ],
+       [
+        -19.523,
+        -2.508,
+        0
+       ],
+       [
+        -19.694,
+        -4.392,
+        0
+       ],
+       [
+        -20.0,
+        -6.0,
+        0
+       ],
+       [
+        -20.485,
+        -7.417,
+        0
+       ],
+       [
+        -21.164,
+        -8.773,
+        0
+       ],
+       [
+        -21.995,
+        -10.04,
+        0
+       ],
+       [
+        -22.938,
+        -11.188,
+        0
+       ],
+       [
+        -23.95,
+        -12.187,
+        0
+       ],
+       [
+        -24.992,
+        -13.008,
+        0
+       ],
+       [
+        -26.022,
+        -13.622,
+        0
+       ],
+       [
+        -27.0,
+        -14.0,
+        0
+       ],
+       [
+        -28.0,
+        -14.156,
+        0
+       ],
+       [
+        -29.094,
+        -14.125,
+        0
+       ],
+       [
+        -30.234,
+        -13.906,
+        0
+       ],
+       [
+        -31.375,
+        -13.5,
+        0
+       ],
+       [
+        -32.469,
+        -12.906,
+        0
+       ],
+       [
+        -33.469,
+        -12.125,
+        0
+       ],
+       [
+        -34.328,
+        -11.156,
+        0
+       ]
+      ],
+      "color": "#D8321F",
+      "o": 0.45
+     },
+     {
+      "type": "area",
+      "t": [
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later.+0.04",
+       "@end"
+      ],
+      "pts": [
+       [
+        -72.0,
+        -26.0,
+        0
+       ],
+       [
+        -76.765,
+        -20.793,
+        0
+       ],
+       [
+        -79.992,
+        -13.406,
+        0
+       ],
+       [
+        -81.771,
+        -4.566,
+        0
+       ],
+       [
+        -82.188,
+        5.0,
+        0
+       ],
+       [
+        -81.331,
+        14.566,
+        0
+       ],
+       [
+        -79.289,
+        23.406,
+        0
+       ],
+       [
+        -76.149,
+        30.793,
+        0
+       ],
+       [
+        -72.0,
+        36.0,
+        0
+       ],
+       [
+        -65.867,
+        39.076,
+        0
+       ],
+       [
+        -57.25,
+        40.734,
+        0
+       ],
+       [
+        -46.945,
+        41.244,
+        0
+       ],
+       [
+        -35.75,
+        40.875,
+        0
+       ],
+       [
+        -24.461,
+        39.896,
+        0
+       ],
+       [
+        -13.875,
+        38.578,
+        0
+       ],
+       [
+        -4.789,
+        37.189,
+        0
+       ],
+       [
+        2.0,
+        36.0,
+        0
+       ],
+       [
+        6.583,
+        34.779,
+        0
+       ],
+       [
+        9.758,
+        33.172,
+        0
+       ],
+       [
+        11.788,
+        31.26,
+        0
+       ],
+       [
+        12.938,
+        29.125,
+        0
+       ],
+       [
+        13.47,
+        26.85,
+        0
+       ],
+       [
+        13.648,
+        24.516,
+        0
+       ],
+       [
+        13.737,
+        22.205,
+        0
+       ],
+       [
+        14.0,
+        20.0,
+        0
+       ],
+       [
+        14.1,
+        17.914,
+        0
+       ],
+       [
+        13.641,
+        15.875,
+        0
+       ],
+       [
+        12.799,
+        13.836,
+        0
+       ],
+       [
+        11.75,
+        11.75,
+        0
+       ],
+       [
+        10.67,
+        9.57,
+        0
+       ],
+       [
+        9.734,
+        7.25,
+        0
+       ],
+       [
+        9.119,
+        4.742,
+        0
+       ],
+       [
+        9.0,
+        2.0,
+        0
+       ],
+       [
+        10.041,
+        -1.213,
+        0
+       ],
+       [
+        12.359,
+        -4.953,
+        0
+       ],
+       [
+        15.311,
+        -8.998,
+        0
+       ],
+       [
+        18.25,
+        -13.125,
+        0
+       ],
+       [
+        20.533,
+        -17.111,
+        0
+       ],
+       [
+        21.516,
+        -20.734,
+        0
+       ],
+       [
+        20.553,
+        -23.771,
+        0
+       ],
+       [
+        17.0,
+        -26.0,
+        0
+       ],
+       [
+        9.908,
+        -27.764,
+        0
+       ],
+       [
+        -0.516,
+        -29.422,
+        0
+       ],
+       [
+        -13.182,
+        -30.775,
+        0
+       ],
+       [
+        -27.0,
+        -31.625,
+        0
+       ],
+       [
+        -40.881,
+        -31.771,
+        0
+       ],
+       [
+        -53.734,
+        -31.016,
+        0
+       ],
+       [
+        -64.471,
+        -29.158,
+        0
+       ]
+      ],
+      "color": "#3FA35B",
+      "o": 0.4
      }
     ],
-    "train": "Simulated weather, for training only"
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 110,
+      "dy": -50
+     },
+     {
+      "t": [
+       "@f1>{3|three} maps help too.+0.04",
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were.+0.04"
+      ],
+      "text": "Surface analysis: fronts, in the past",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were.+0.04",
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later.+0.04"
+      ],
+      "text": "GFA: cloud and visibility",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@f1>{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later.+0.04",
+       "@end"
+      ],
+      "text": "Outlook: storms today?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "q6",
-     "text": "And there are three kinds of briefing. Standard: the full picture before a flight. Abbreviated: an update to an earlier briefing, or for a delayed departure. Outlook: for a departure six or more hours away.",
+     "id": "f1",
+     "text": "{3|three} maps help too. The surface analysis: where the fronts were. The G F A: cloud and visibility between airports, now and later. The convective outlook: could storms form today?",
      "cite": [
-      "awh-3-3",
-      "awh-3-4"
+      "awh-25-8",
+      "awh-28-2",
+      "awh-27-56"
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

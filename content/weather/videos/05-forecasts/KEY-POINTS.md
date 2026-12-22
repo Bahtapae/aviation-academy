@@ -1,6 +1,6 @@
 # Section 6 videos, module 5 key points: forecasts, advisories and the briefing
 
-**Pending CFI review.** Checked against the FAA sources below on Dec 16, 2026: Aviation Weather Handbook
+**Pending CFI review.** Checked against the FAA sources below on Dec 16 and again on Dec 22, 2026: Aviation Weather Handbook
 FAA-H-8083-28B (2026 revision) chapters 3, 25, 26, 27 and 28, 14 CFR 91.103 (eCFR), and the Private Pilot ACS
 FAA-S-ACS-6C (Nov 2023), Area I, Task C. No airplane-specific (POH) numbers are used in this module.
 
@@ -19,6 +19,8 @@ Time (UTC-6), as in the lessons.
 | FB winds and temperatures aloft | Wind and temperature at set altitudes | Direction true, in tens of degrees; no wind forecast within 1,500 ft of the station elevation, no temperature within 2,500 ft; use the block whose FOR USE period holds your flight time. AWH 27-4, 27-6 |
 | G-AIRMET Sierra, Tango, Zulu | Hazards that matter most to small airplanes | Sierra: IFR and mountain obscuration. Tango: moderate turbulence, sustained surface winds of 30 kt or more, low-level wind shear. Zulu: moderate icing and freezing levels. Snapshots no more than 3 hours apart; assume the hazard between snapshots. AWH 26-15, 26-16 |
 | SIGMET, Convective SIGMET | Hazards to every aircraft | SIGMET: severe or greater turbulence, severe icing (and others). Convective SIGMET: thunderstorms, implying severe or greater turbulence, severe icing and low-level wind shear. AWH 26-5, 26-7 |
+| GFA | Cloud, visibility and other weather between the airports, on a map | Graphical Forecasts for Aviation tool. AWH 28-2 |
+| Convective outlook | Where storms could form today | TSTM: general thunderstorms; MRGL, SLGT, ENH, MDT and HIGH: rising risk of severe ones. AWH 27-56 |
 | Surface analysis | A map of what was observed | An analysis depicts observed data at the time printed on it; it is not a forecast. AWH 25-1 |
 | Standard, abbreviated, outlook briefing | Full, update, early look | Standard: the most complete. Abbreviated: to update an earlier briefing or for a delayed departure. Outlook: departure six or more hours away. AWH 3-3, 3-4 |
 
@@ -38,13 +40,14 @@ Time (UTC-6), as in the lessons.
 
 | ID | Type | Title |
 |---|---|---|
-| wx-5-v1 | Why it matters | A forecast for when you will be there |
+| wx-5-v1 | Why it matters | What will it be like when you land? |
 | wx-5-v2 | Key terms | TAF, winds aloft, AIRMET and SIGMET |
-| wx-5-v3 | How it works | Find the forecast for your arrival |
-| wx-5-v4 | Watch it done | One briefing, two departure times |
+| wx-5-v3 | How it works | Find the piece you land in |
+| wx-5-v4 | Watch it done | Go at 1 PM? |
 | wx-5-v5 | Mistakes and recap | Five ways to misread a forecast |
 
-Every 3D picture is the real Section 6 page (weather/), recorded frame by frame in its recording mode
-(weather/?rec=1): the same airport, forecast scenes, maps, timelines and winds-aloft blocks a student sees, with the
-lesson panel hidden. Forecast scenes are drawn at KXYZ for scale, as the lessons label them. A number appears on
-screen only while the voice says it.
+Second version, December 22, 2026 (the first showed the Section 6 page in its recording mode). Every picture is drawn frame
+by frame from 3D models made for these videos (walkaround/src/plan/demo/wxf.js): farmland cut open like a slice of cake, a
+Cessna 172S, and computed clouds. Cloud and mountain heights are drawn to scale; airplanes and buildings are drawn larger,
+and the frame says so. The reports are the ones Study uses. A number appears on screen only as the voice says it. Forecast scenes stand for the place named on screen;
+the times and heights are the ones in the report.

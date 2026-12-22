@@ -3,57 +3,371 @@
  "module": 5,
  "n": 3,
  "type": "How it works",
- "title": "Find the forecast for your arrival",
+ "title": "Find the piece you land in",
  "music": 2,
- "poster": 40.0,
- "verify": [],
+ "poster": 38.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "TEACH",
-   "chapter": "A TAF is a timeline",
-   "about": "3D from the seat: the weather each forecast group expects, as the arrival time slides along the forecast",
-   "demo": "wx",
+   "chapter": "Which piece?",
+   "about": "3D: the airport above a time line with local time under it; the landing time is turned into Zulu; the cursor slides along the line and stops in the third piece; the sky above turns gray, low and wet",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "taf",
-     1
-    ],
-    "acts": [
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.3,
+      24
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@r1>A TAF is a timeline. Its first group is in force from the start, until the first FM replaces it. Move your arrival-0.3",
-      "slide": "eta",
-      "to": 600,
-      "dur": 7.0
+      "t": [
+       "@a3",
+       "@a3>Now slide along the line. The last F M before you land+0.04"
+      ],
+      "to": "grey"
      }
     ],
-    "reveal": [
-     [
-      0,
-      "S11.taf#type"
-     ],
-     [
-      0,
-      "S11.taf#station"
-     ]
-    ],
-    "cam": [
+    "clouds": [
      {
-      "t": 0,
-      "yaw": -3
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.6,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a3",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "o": 0
+       }
+      ]
      },
      {
-      "t": "@end",
-      "yaw": 3
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.6,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a3",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.6,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "to": [
+       {
+        "t": [
+         "@a3",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "o": 0
+       }
+      ]
+     },
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 2.0,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a3>Now slide along the line.-0.16",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "o": 1
+       }
+      ]
      }
     ],
-    "dh": 230
+    "ceil": [
+     {
+      "y": 2.0,
+      "z": [
+       0.6,
+       -120
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a3>Now slide along the line.-0.16",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 24,
+      "y0": 0,
+      "y1": 2.0,
+      "z": 0.8,
+      "t": "@a3>Now slide along the line. The last F M before you land+0.04",
+      "k": 0.6,
+      "slant": 0.12
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -2.4,
+       0,
+       1.7
+      ],
+      "k": 0.9,
+      "from": 200,
+      "kt": 10,
+      "to": [
+       {
+        "t": [
+         "@a3",
+         "@a3>Now slide along the line. The last F M before you land+0.04"
+        ],
+        "from": 300,
+        "kt": 18
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain,+0.04",
+       "@end"
+      ],
+      "a": [
+       -3.6,
+       0.02,
+       1.4
+      ],
+      "b": [
+       -3.6,
+       1.96,
+       1.4
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>Say you land at+0.04",
+       "@a3"
+      ],
+      "text": "8:30 PM, the 4th",
+      "xy": [
+       360,
+       110
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2>Say you land at {8|eight}:{30|thirty} in the evening, on the 4th. First, make it Zulu. In summer here,+0.04",
+       "@a3"
+      ],
+      "text": "+ 6 hours",
+      "xy": [
+       860,
+       110
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2>Say you land at {8|eight}:{30|thirty} in the evening, on the 4th. First, make it Zulu. In summer here, add {6|six} hours. That is+0.04",
+       "@a3"
+      ],
+      "text": "= 0230Z, the 5th",
+      "xy": [
+       1380,
+       110
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather:+0.04",
+       "@end"
+      ],
+      "text": "4 miles, light rain",
+      "xy": [
+       1500,
+       110
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain,+0.04",
+       "@end"
+      ],
+      "text": "Broken",
+      "p": [
+       -3.6,
+       1.0,
+       1.4
+      ],
+      "num": "2,000 ft",
+      "nt": "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain, and broken cloud at+0.04",
+      "dx": -190,
+      "dy": 0,
+      "line": false
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": 0.2,
+      "box": [
+       90,
+       620,
+       1740
+      ],
+      "from": 18,
+      "to": 42,
+      "step": 3,
+      "off": -6,
+      "rows": 2,
+      "rh": 84,
+      "bars": [
+       {
+        "t": 0.4,
+        "a": 18,
+        "b": 26,
+        "text": "First piece",
+        "row": 0,
+        "dead": "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain, and broken cloud at {2,000|two thousand} feet.+0.04"
+       },
+       {
+        "t": 0.8,
+        "a": 21,
+        "b": 24,
+        "text": "TEMPO",
+        "row": 1,
+        "tone": "tempo",
+        "dead": "@a3>Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain, and broken cloud at {2,000|two thousand} feet.+0.04"
+       },
+       {
+        "t": 1.2,
+        "a": 26,
+        "b": 33,
+        "text": "FM050200",
+        "row": 0,
+        "tt": "@a3>Now slide along the line. The last F M before you land+0.04",
+        "on": [
+         "@a3>Now slide along the line. The last F M before you land+0.04",
+         null
+        ],
+        "dx": 64
+       },
+       {
+        "t": 1.6,
+        "a": 33,
+        "b": 42,
+        "text": "FM",
+        "row": 0
+       }
+      ],
+      "cur": [
+       {
+        "t": "@a3",
+        "h": 18.2
+       },
+       {
+        "t": "@a3>Now slide along the line. The last F M before you land+0.04",
+        "h": 26.5,
+        "d": 3.0
+       }
+      ],
+      "lab": "You land",
+      "local": "@a2>Say you land at-0.56"
+     }
+    ]
    },
    "lines": [
     {
-     "id": "r1",
-     "text": "A TAF is a timeline. Its first group is in force from the start, until the first FM replaces it. Move your arrival along it, and the view shows what each group expects.",
+     "id": "a1",
+     "text": "A TAF is a line of time, cut into pieces. You need one thing from it: which piece do I land in?",
      "cite": [
       "awh-27-15"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Say you land at {8|eight}:{30|thirty} in the evening, on the 4th. First, make it Zulu. In summer here, add {6|six} hours. That is {02|two} {30|thirty}, and it is already the 5th.",
+     "cite": [
+      "awh-27-8"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "Now slide along the line. The last F M before you land starts at {02|two} hundred on the 5th. So that is your weather: {4|four} miles in light rain, and broken cloud at {2,000|two thousand} feet. Everything before it is gone. Then look for a TEMPO that covers your time too. Here, there is none.",
+     "cite": [
+      "awh-27-15",
+      "awh-27-14"
      ]
     }
    ],
@@ -61,182 +375,367 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "Your arrival, in Zulu",
-   "about": "The KXYZ forecast and its timeline: the group in force at 0230Z on the 5th is picked",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "taf",
-     2
-    ],
-    "acts": [
-     {
-      "t": 0,
-      "scene": {
-       "place": "airport",
-       "views": [
-        "seat",
-        "side"
-       ],
-       "all": [
-        "seat",
-        "side"
-       ],
-       "fromTaf": [
-        "S11.taf",
-        2
-       ],
-       "mk": [
-        "landmarks",
-        [
-         "layers",
-         {
-          "ceil": 0
-         }
-        ],
-        "ground"
-       ],
-       "illus": "Simulated view of what the forecast group expects"
-      }
-     },
-     {
-      "t": "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that-0.3",
-      "pick": "S11.taf#g2"
-     },
-     {
-      "t": "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000+0.1",
-      "submit": true
-     }
-    ],
-    "reveal": [
-     [
-      0,
-      "S11.taf#type"
-     ],
-     [
-      0,
-      "S11.taf#station"
-     ],
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred-0.6",
-      "S11.taf#g2.fm"
-     ],
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20-0.5",
-      "S11.taf#g2.wind"
-     ],
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain-0.4",
-      "S11.taf#g2.vis"
-     ],
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain-0.4",
-      "S11.taf#g2.wx0"
-     ],
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000-0.6",
-      "S11.taf#g2.sky0"
-     ]
-    ],
-    "num": [
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000-0.6",
-      "@end",
-      "2,000"
-     ]
-    ],
-    "chip": [
-     [
-      "@r2>Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu-0.5",
-      "@end",
-      "8:30 PM MDT on the 4th = 0230Z on the 5th"
-     ]
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "r2",
-     "text": "Say you land at 8:30 PM Mountain Daylight Time on the 4th. Add six hours for Zulu: that is 02 30 Zulu, and the date is now the 5th. The last FM at or before that is FM, the 5th, 02 hundred: wind from {300|three zero zero} at 12, gusting 20, 4 miles in light rain, broken at 2,000. Everything before that FM no longer applies.",
-     "cite": [
-      "awh-27-15"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
    "chapter": "Winds aloft: three choices",
-   "about": "The three winds aloft blocks and their for-use periods on the timeline",
-   "demo": "wx",
+   "about": "3D slice of the ridge down to sea level: the Cessna cruises west, wind blows at three heights, stronger higher up; first a time line of three blocks, then the table with one entry picked",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "taf",
-     3
-    ],
-    "views": [
-     "seat"
-    ],
-    "acts": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "base": 1.45,
+     "floor": 0,
+     "airport": {
+      "x": 7.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      6.6,
+      24
+     ],
+     "at": [
+      1.2,
+      3.2,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "planes": [
      {
-      "t": 0,
-      "scene": {
-       "place": "mtn",
-       "views": [
-        "seat"
-       ],
-       "p": {
-        "cap": 0,
-        "wave": false
+      "k": 3.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         6.8,
+         6.0,
+         1.6
+        ],
+        "yaw": 180
        },
-       "illus": "Illustration: cruising west toward the ridge"
-      }
-     },
-     {
-      "t": "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block-0.3",
-      "tap": "S11.fb1"
-     },
-     {
-      "t": "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet-0.3",
-      "tap": "S11.fb1#XYW@6000"
+       {
+        "t": "@end",
+        "p": [
+         1.0,
+         6.0,
+         1.6
+        ],
+        "yaw": 180
+       }
+      ]
      }
     ],
-    "num": [
-     [
-      "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet-0.8",
-      "@end",
-      "6000"
-     ],
-     [
-      "@r3>For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots, and plus 2 degrees-0.5",
-      "@end",
-      "3035+02"
-     ]
+    "flow": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        -12,
+        3.0,
+        0.8
+       ],
+       [
+        0,
+        4.6,
+        0.8
+       ],
+       [
+        14,
+        3.0,
+        0.8
+       ]
+      ],
+      "n": 7,
+      "sp": 1.7,
+      "w": 10,
+      "len": 1.425,
+      "wob": 0.12
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        -12,
+        6.0,
+        0.8
+       ],
+       [
+        0,
+        6.3,
+        0.8
+       ],
+       [
+        14,
+        6.0,
+        0.8
+       ]
+      ],
+      "n": 9,
+      "sp": 3.6,
+      "w": 10,
+      "len": 1.9,
+      "wob": 0.12
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        -12,
+        8.2,
+        0.8
+       ],
+       [
+        0,
+        8.299999999999999,
+        0.8
+       ],
+       [
+        14,
+        8.2,
+        0.8
+       ]
+      ],
+      "n": 9,
+      "sp": 4.6,
+      "w": 10,
+      "len": 2.15,
+      "wob": 0.12
+     }
     ],
-    "dh": 330
+    "words": [
+     {
+      "t": [
+       "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route. Then the height nearest yours. Near Cedar Flats at+0.04",
+       "@b2+0.3"
+      ],
+      "text": "You",
+      "p": [
+       3.2,
+       6.0,
+       1.6
+      ],
+      "num": "6,000 ft",
+      "dx": 0,
+      "dy": -90,
+      "kind": "hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": [
+       0.2,
+       "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time.-0.16"
+      ],
+      "box": [
+       90,
+       745,
+       1740
+      ],
+      "from": 12,
+      "to": 42,
+      "step": 3,
+      "off": -6,
+      "rows": 1,
+      "rh": 84,
+      "bars": [
+       {
+        "t": "@b1>Winds aloft work the same way.+0.04",
+        "a": 14,
+        "b": 21,
+        "text": "First block",
+        "row": 0
+       },
+       {
+        "t": "@b1>Winds aloft work the same way.+0.34",
+        "a": 21,
+        "b": 30,
+        "text": "Second block",
+        "row": 0,
+        "on": [
+         "@b1>Winds aloft work the same way. They come in blocks of hours.+0.84",
+         null
+        ]
+       },
+       {
+        "t": "@b1>Winds aloft work the same way.+0.64",
+        "a": 30,
+        "b": 42,
+        "text": "Third block",
+        "row": 0
+       }
+      ],
+      "cur": [
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours.+0.04",
+        "h": 14.5
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours.+1.24",
+        "h": 26.5
+       }
+      ],
+      "lab": "Your time"
+     },
+     {
+      "type": "lines",
+      "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time.-0.16",
+      "box": [
+       330,
+       640,
+       1260
+      ],
+      "fs": 46,
+      "rows": [
+       [
+        [
+         "ft",
+         "FEET"
+        ],
+        [
+         "h3",
+         "3000"
+        ],
+        [
+         "h6",
+         "6000"
+        ],
+        [
+         "h9",
+         "9000"
+        ]
+       ],
+       [
+        [
+         "xyz",
+         "XYZ"
+        ],
+        [
+         "a3",
+         "2818"
+        ],
+        [
+         "a6",
+         "2930+03"
+        ],
+        [
+         "a9",
+         "2942-03"
+        ]
+       ],
+       [
+        [
+         "xyw",
+         "XYW"
+        ],
+        [
+         "w3",
+         "2916"
+        ],
+        [
+         "w6",
+         "3035+02"
+        ],
+        [
+         "w9",
+         "3045-04"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": -1,
+        "k": [
+         "ft",
+         "xyz",
+         "xyw",
+         "h3",
+         "h6",
+         "h9"
+        ]
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time.+0.04",
+        "k": [
+         "xyw"
+        ],
+        "head": "Cedar Flats: XYW"
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route.+0.04",
+        "k": [
+         "h6"
+        ],
+        "head": "The height nearest yours"
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route. Then the height nearest yours. Near Cedar Flats at {6,000|six thousand} feet:+0.04",
+        "k": [
+         "w6"
+        ],
+        "head": "From 300°"
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route. Then the height nearest yours. Near Cedar Flats at {6,000|six thousand} feet: from {300|three hundred} degrees at+0.04",
+        "k": [
+         "w6"
+        ],
+        "head": "From 300° at 35 knots"
+       },
+       {
+        "t": "@b1>Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route. Then the height nearest yours. Near Cedar Flats at {6,000|six thousand} feet: from {300|three hundred} degrees at {35|thirty-five} knots, plus+0.04",
+        "k": [
+         "w6"
+        ],
+        "head": "From 300° at 35 knots, +2°C"
+       },
+       {
+        "t": "@b2",
+        "k": [
+         "w3"
+        ],
+        "head": "No temperature",
+        "body": "too close to the ground"
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "r3",
-     "text": "For the winds aloft, make three choices: the block whose for-use period holds your flight time, the station nearest that part of the route, and the altitude nearest your cruise. For 02 30 Zulu that is the second block, not the first on the page. Near Cedar Flats at 6,000 feet: from 300 degrees at 35 knots, and plus 2 degrees.",
+     "id": "b1",
+     "text": "Winds aloft work the same way. They come in blocks of hours. Pick the block marked for your time. Then the station nearest your route. Then the height nearest yours. Near Cedar Flats at {6,000|six thousand} feet: from {300|three hundred} degrees at {35|thirty-five} knots, plus {2|two}. You are flying west, so most of that wind is in your face, and the trip takes longer.",
      "cite": [
       "awh-27-4",
       "awh-27-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "At {3,000|three thousand} there is no temperature. That is too close to the ground.",
+     "cite": [
+      "awh-27-4"
      ]
     }
    ],
@@ -251,81 +750,224 @@
   },
   {
    "kind": "TEACH",
-   "chapter": "Four facts",
-   "about": "The advisories over the route, in the terrain figure and on the timeline",
-   "demo": "wx",
+   "chapter": "An AIRMET: four questions",
+   "about": "The training area from above: the route crosses a red area over the ridge; a time line above shows two snapshots and the flight between them",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "advisories",
-     0
-    ],
-    "acts": [
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.16,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
      {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
+      "type": "area",
+      "t": [
+       "@c1>Now an AIRMET. Ask what, where, how high, and when.+0.04",
+       "@end"
+      ],
+      "pts": [
+       [
+        -36,
+        -14,
+        0
+       ],
+       [
+        -36,
+        13.5,
+        0
+       ],
+       [
+        -19,
+        13.5,
+        0
+       ],
+       [
+        -19,
+        -14,
+        0
        ]
-      }
+      ],
+      "color": "no",
+      "o": 0.32
      },
      {
-      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra-0.3",
-      "tap": "map#sierra"
+      "type": "path",
+      "t": [
+       "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area,-0.26",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -26,
+        1.2,
+        0
+       ],
+       [
+        -50,
+        0.6,
+        0
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 2.0,
+      "w": 10
      },
      {
-      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango-0.3",
-      "tap": "map#tango"
-     },
-     {
-      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-1.0",
-      "tab": 1
-     },
-     {
-      "t": "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-0.8",
-      "tap": "alt#tango"
-     },
-     {
-      "t": "@r5>G-AIRMETs are snapshots-0.4",
-      "tab": 2
-     },
-     {
-      "t": "@r5>G-AIRMETs are snapshots-0.3",
-      "tap": "time#sierra"
+      "type": "area",
+      "t": [
+       "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high:+0.04",
+       "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too.+0.04"
+      ],
+      "pts": [
+       [
+        -40,
+        -19,
+        0
+       ],
+       [
+        -40,
+        29,
+        0
+       ],
+       [
+        -4,
+        29,
+        0
+       ],
+       [
+        -4,
+        -19,
+        0
+       ]
+      ],
+      "color": "#B86E00",
+      "o": 0.26
      }
     ],
-    "num": [
-     [
-      "@r4>An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet-1.0",
-      "@end",
-      "14,000"
-     ]
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 0,
+      "dy": -100,
+      "kind": "big"
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 30,
+      "dy": -100,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Now an AIRMET. Ask what, where, how high, and when.+0.04",
+       "@end"
+      ],
+      "text": "Sierra: hidden",
+      "p": [
+       -27.5,
+       -9
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high:+0.04",
+       "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too.+0.04"
+      ],
+      "text": "Tango: rough",
+      "p": [
+       -15,
+       21
+      ],
+      "num": "up to 14,000 ft",
+      "nt": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to+0.04",
+      "dy": 0,
+      "line": false,
+      "kind": "big"
+     }
     ],
-    "dh": 330
+    "cards": [
+     {
+      "type": "tline",
+      "t": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too.-0.16",
+      "box": [
+       330,
+       30,
+       1260
+      ],
+      "from": 15,
+      "to": 24,
+      "step": 3,
+      "off": -6,
+      "rows": 1,
+      "rh": 84,
+      "bars": [
+       {
+        "t": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too. When: it is drawn as+0.04",
+        "a": 17.85,
+        "b": 18.15,
+        "text": "",
+        "row": 0
+       },
+       {
+        "t": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too. When: it is drawn as+0.44",
+        "a": 20.85,
+        "b": 21.15,
+        "text": "",
+        "row": 0
+       },
+       {
+        "t": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too. When: it is drawn as snapshots, up to {3|three} hours apart. Between two of them,+0.04",
+        "a": 18.2,
+        "b": 20.8,
+        "text": "Still there",
+        "row": 0,
+        "tone": "bad"
+       }
+      ],
+      "cur": [
+       {
+        "t": "@c1>Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too. When: it is drawn as snapshots, up to {3|three} hours apart.+0.04",
+        "h": 20.35
+       }
+      ]
+     }
+    ]
    },
    "lines": [
     {
-     "id": "r4",
-     "text": "An advisory comes down to four facts: what, where, how high, and when. Here, Sierra: mountains obscured, over the pass. Tango: moderate turbulence, below 14,000 feet, over the whole route.",
-     "cite": [
-      "awh-26-16"
-     ]
-    },
-    {
-     "id": "r5",
-     "text": "G-AIRMETs are snapshots no more than three hours apart. Between two of them, assume the hazard is there. And an advisory matters to you only when your route, your altitude and your time are all inside it. So check every snapshot that covers your flight, not only the first one.",
+     "id": "c1",
+     "text": "Now an AIRMET. Ask what, where, how high, and when. What: Sierra, mountains hidden. Where: this area, and your route goes through it. How high: Tango, for rough air, goes up to {14,000|fourteen thousand} feet. So you are in that one too. When: it is drawn as snapshots, up to {3|three} hours apart. Between two of them, assume it is still there.",
      "cite": [
       "awh-26-15",
       "awh-26-16"
@@ -336,15 +978,231 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Change the flight",
+   "about": "The same map: the route through the red area is struck out, and a green route goes round the north end of the ridge outside it",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.16,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "area",
+      "t": [
+       0,
+       "@end"
+      ],
+      "pts": [
+       [
+        -36,
+        -14,
+        0
+       ],
+       [
+        -36,
+        13.5,
+        0
+       ],
+       [
+        -19,
+        13.5,
+        0
+       ],
+       [
+        -19,
+        -14,
+        0
+       ]
+      ],
+      "color": "no",
+      "o": 0.32
+     },
+     {
+      "type": "path",
+      "t": [
+       0,
+       "@d1>It only touches you if your route, your height and your time are all inside. So change one of them.+0.04"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -26,
+        1.2,
+        0
+       ],
+       [
+        -50,
+        0.6,
+        0
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 0,
+      "w": 10
+     },
+     {
+      "type": "path",
+      "t": [
+       "@d1>It only touches you if your route, your height and your time are all inside. So change one of them.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -12,
+        14,
+        0
+       ],
+       [
+        -27,
+        20.5,
+        0
+       ],
+       [
+        -41,
+        14,
+        0
+       ],
+       [
+        -50,
+        0.6,
+        0
+       ]
+      ],
+      "color": "ok",
+      "dash": false,
+      "dur": 2.4,
+      "w": 13
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 0,
+      "dy": 100,
+      "kind": "big"
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 30,
+      "dy": 100,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>It only touches you if+0.04",
+       "@end"
+      ],
+      "text": "Route",
+      "xy": [
+       1480,
+       120
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>It only touches you if your route,+0.04",
+       "@end"
+      ],
+      "text": "Height",
+      "xy": [
+       1480,
+       235
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>It only touches you if your route, your height and+0.04",
+       "@end"
+      ],
+      "text": "Time",
+      "xy": [
+       1480,
+       350
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>It only touches you if your route, your height and your time are all inside. So change one of them.+0.64",
+       "@end"
+      ],
+      "text": "Around it",
+      "p": [
+       -27,
+       20.5
+      ],
+      "dy": -70,
+      "line": false,
+      "kind": "big ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "It only touches you if your route, your height and your time are all inside. So change one of them. Go around the end of the ridge. Or go at another time.",
+     "cite": [
+      "awh-26-15",
+      "awh-26-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
      "duck_db": -6
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

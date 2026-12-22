@@ -3,119 +3,222 @@
  "module": 5,
  "n": 1,
  "type": "Why it matters",
- "title": "A forecast for when you will be there",
+ "title": "What will it be like when you land?",
  "music": 0,
- "poster": 60.0,
- "verify": [],
+ "poster": 25.0,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
  "shots": [
   {
    "kind": "SCENE",
-   "chapter": "Why it matters",
-   "about": "3D from the seat: a fine morning at the field, the wind sock barely moving",
-   "demo": "wx",
+   "chapter": "Same place, five hours later",
+   "about": "3D: an airport beside a ridge on a bright morning; then the light goes gray, a low layer of cloud slides over, the ridge disappears into it and it rains",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "flight",
-     0
-    ],
-    "dock": false,
-    "cam": [
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": -6.6,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      -2.4,
+      2.5,
+      18
+     ],
+     "at": [
+      -2.4,
+      2.35,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": 0,
-      "yaw": -8
+      "t": [
+       "@a2+0.1",
+       "@a2>Now look at the forecast for {1|one}:{20|twenty}. Rain.+0.84"
+      ],
+      "to": "grey"
+     }
+    ],
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -7.5,
+      "y": 5.0,
+      "z": -3,
+      "w": 3.4,
+      "t": [
+       0,
+       "@a2+0.1"
+      ]
      },
      {
-      "t": "@end",
-      "yaw": 6
+      "id": "cu3",
+      "x": 3.5,
+      "y": 5.0,
+      "z": -2,
+      "w": 3.0,
+      "t": [
+       0,
+       "@a2+0.1"
+      ]
+     },
+     {
+      "id": "ns1",
+      "x": 0,
+      "y": 2.4,
+      "z": 2.5,
+      "w": 30,
+      "tile": 2,
+      "sy": 0.95,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ],
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a2+0.1",
+         "@a2>Now look at the forecast for {1|one}:{20|twenty}. Rain.+0.84"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "ceil": [
+     {
+      "y": 2.4,
+      "z": [
+       2.2,
+       -120
+      ],
+      "front": true,
+      "o": 0,
+      "to": [
+       {
+        "t": [
+         "@a2+0.1",
+         "@a2>Now look at the forecast for {1|one}:{20|twenty}. Rain.+0.84"
+        ],
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": -2.4,
+      "w": 17,
+      "y0": 0,
+      "y1": 2.4,
+      "z": 1.6,
+      "t": "@a2>Now look at the forecast for {1|one}:{20|twenty}.+0.04",
+      "k": 0.7,
+      "slant": 0.12
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -5.4,
+       0,
+       2.0
+      ],
+      "k": 0.5,
+      "from": 250,
+      "kt": 8,
+      "to": [
+       {
+        "t": [
+         "@a2+0.1",
+         "@a2>Now look at the forecast for {1|one}:{20|twenty}. Rain.+0.84"
+        ],
+        "from": 270,
+        "kt": 14
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a2+0.1"
+      ],
+      "text": "8 AM",
+      "xy": [
+       250,
+       130
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Saturday, {8|eight} in the morning. This is Cedar Flats, the airport you want to visit.+0.04",
+       "@a2+0.1"
+      ],
+      "text": "10 miles",
+      "xy": [
+       250,
+       250
+      ],
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@a2>Now look at the forecast for+0.04",
+       "@end"
+      ],
+      "text": "1:20 PM",
+      "xy": [
+       250,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a2>Now look at the forecast for {1|one}:{20|twenty}. Rain. Low cloud. And the ridge next to it is+0.04",
+       "@end"
+      ],
+      "text": "Ridge: hidden",
+      "p": [
+       0.2,
+       3.2,
+       2.6
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big no"
      }
     ]
    },
    "lines": [
     {
-     "id": "p1",
-     "text": "Saturday morning at Aviationary Field. Light wind, a few high clouds, and good visibility. Out of the windshield it is a fine day to fly through the pass to Cedar Flats.",
-     "cite": []
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -19,
-     "duck_db": -6
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "Everything observed",
-   "about": "The briefing desk: the two airport reports and the pilot report from the pass",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "flight",
-     1
-    ],
-    "reveal": [
-     [
-      0,
-      "J.m1353#type"
-     ],
-     [
-      0,
-      "J.w1355#type"
-     ],
-     [
-      0,
-      "J.m1353#station"
-     ],
-     [
-      0,
-      "J.w1355#station"
-     ],
-     [
-      0,
-      "J.ua#type"
-     ],
-     [
-      "@p2>And everything observed agrees. Both airports report 10 miles-0.6",
-      "J.m1353#vis"
-     ],
-     [
-      "@p2>And everything observed agrees. Both airports report 10 miles-0.6",
-      "J.w1355#vis"
-     ],
-     [
-      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu-0.6",
-      "J.ua#tm"
-     ],
-     [
-      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear-0.5",
-      "J.ua#rm"
-     ]
-    ],
-    "ring": [
-     [
-      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear-0.5",
-      "@p2>And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear. But all of it-0.3",
-      "J.ua#rm"
-     ]
-    ],
-    "dh": 300
-   },
-   "lines": [
-    {
-     "id": "p2",
-     "text": "And everything observed agrees. Both airports report 10 miles, and at 14 20 Zulu a pilot found the pass open, the ridge tops clear. But all of it was seen around 8 this morning, and you leave at 1 PM.",
+     "id": "a1",
+     "text": "Saturday, {8|eight} in the morning. This is Cedar Flats, the airport you want to visit. {10|ten} miles, and a few clouds. You plan to land here at {1|one}:{20|twenty} this afternoon. Good to go?",
      "cite": [
-      "awh-3-2"
+      "awh-24-11"
      ]
     },
     {
-     "id": "p2b",
-     "text": "Weather changes, and every report has an age. What matters is the weather for the time you will actually be flying, and at the place where you will land.",
+     "id": "a2",
+     "text": "Now look at the forecast for {1|one}:{20|twenty}. Rain. Low cloud. And the ridge next to it is hidden. The morning report was not wrong. It was about the morning.",
      "cite": [
-      "awh-3-2"
+      "awh-3-2",
+      "awh-27-6"
      ]
     }
    ],
@@ -123,275 +226,1170 @@
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -20,
      "duck_db": -6
     }
    ]
   },
   {
    "kind": "TEACH",
-   "chapter": "What is forecast",
-   "about": "The Cedar Flats forecast: the group in force when you would land, and the side view of that weather drawn at the field",
-   "demo": "wx",
+   "chapter": "A photo and a movie",
+   "about": "3D: the airport above a time line; the report is one thin mark in the past; then a cursor runs along the forecast and the sky above changes with it, from clear to gray rain and back to clear",
+   "demo": "wxf",
    "cfg": {
-    "study": [
-     "flight",
-     2
-    ],
-    "acts": [
-     {
-      "t": 0,
-      "scene": {
-       "place": "airport",
-       "views": [
-        "seat",
-        "side"
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
        ],
-       "all": [
-        "seat",
-        "side"
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
        ],
-       "fromTaf": [
-        "J.taf2",
-        1
-       ],
-       "mk": [
-        [
-         "layers",
-         {
-          "ceil": 0
-         }
-        ],
-        "ground"
-       ],
-       "illus": "Simulated view of that forecast, drawn at KXYZ for scale"
+       "k": 1.2
       }
-     },
-     {
-      "t": "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in-0.3",
-      "pick": "J.taf2#g1"
-     },
-     {
-      "t": "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in+0.2",
-      "submit": true
-     }
-    ],
-    "reveal": [
-     [
+     ]
+    },
+    "cam": {
+     "pos": [
       0,
-      "J.taf2#type"
+      3.3,
+      24
      ],
-     [
+     "at": [
       0,
-      "J.taf2#station"
+      -0.05,
+      0
      ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th-0.5",
-      "J.taf2#g1.fm"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12-0.3",
-      "J.taf2#g1.wind"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles-0.4",
-      "J.taf2#g1.vis"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers-0.6",
-      "J.taf2#g1.wx0"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet-0.9",
-      "J.taf2#g1.sky0"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000-0.6",
-      "J.taf2#g1.sky1"
-     ]
-    ],
-    "num": [
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet-0.9",
-      "@end",
-      "2,500"
-     ],
-     [
-      "@p3>The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000-0.6",
-      "@end",
-      "4,000"
-     ]
-    ],
-    "dh": 230
-   },
-   "lines": [
-    {
-     "id": "p3",
-     "text": "The forecast for Cedar Flats says that from 18 hundred Zulu on the 16th: wind from {270|two seven zero} at 12, 5 miles in light rain showers, broken cloud at 2,500 feet, overcast at 4,000. That is what you would land in.",
-     "cite": [
-      "awh-27-15"
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "wind",
-     "at": 0,
-     "gain_db": -17,
-     "duck_db": -5
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "The rule",
-   "about": "Board: 14 CFR 91.103, preflight action",
-   "demo": "board",
-   "cfg": {
-    "kicker": "14 CFR 91.103, Preflight action",
-    "title": "Reports and forecasts, before you go",
-    "layout": "grid",
-    "cols": 2,
-    "items": [
+     "fov": 27
+    },
+    "mood": "day",
+    "moods": [
      {
-      "t": "@p4>The rule says that before a flight away from the airport-0.4",
-      "head": "Every pilot in command",
-      "body": "Before a flight away from the vicinity of an airport"
+      "t": [
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie.+0.04",
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what+0.04"
+      ],
+      "to": "grey"
      },
      {
-      "t": "@p4>The rule says that before a flight away from the airport, the pilot in command must become familiar with all available information-0.4",
-      "head": "All available information",
-      "body": "Including weather reports and forecasts",
-      "tone": "amber"
+      "t": [
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,-0.06",
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.64"
+      ],
+      "to": "day"
      }
     ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "p4",
-     "text": "The rule says that before a flight away from the airport, the pilot in command must become familiar with all available information, including weather reports and forecasts.",
-     "cite": [
-      "cfr-91-103"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "TEACH",
-   "chapter": "On the test",
-   "about": "Board: the ACS weather products and the decision",
-   "demo": "board",
-   "cfg": {
-    "kicker": "Private Pilot ACS, PA.I.C Weather Information",
-    "title": "What the test expects you to know",
-    "layout": "grid",
-    "cols": 3,
-    "items": [
+    "clouds": [
      {
-      "t": "@p5>The private pilot test expects you to read a TAF-0.2",
-      "head": "TAF",
-      "body": "The forecast for one airport"
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "t": [
+       0,
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie.+0.04"
+      ]
      },
      {
-      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft-0.2",
-      "head": "Winds aloft",
-      "body": "Wind and temperature at altitude"
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "t": [
+       0,
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie.+0.04"
+      ]
      },
      {
-      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs-0.3",
-      "head": "AIRMET and SIGMET",
-      "body": "Hazards along the route"
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "t": [
+       0,
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie.+0.04"
+      ]
      },
      {
-      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts-0.3",
-      "head": "GFA and outlook",
-      "body": "The picture between airports"
+      "id": "deck1",
+      "x": 0,
+      "y": 2.5,
+      "z": 0.7,
+      "w": 34,
+      "tile": 2,
+      "tint": [
+       0.9,
+       0.92,
+       0.95
+      ],
+      "t": [
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie.+0.04",
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.34"
+      ]
      },
      {
-      "t": "@p5>The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts and the convective outlook, and then to make a go or no-go decision-0.4",
-      "head": "The decision",
-      "body": "Go, wait, or change the plan",
-      "tone": "amber"
+      "id": "cu2",
+      "x": -4.4,
+      "y": 5.0,
+      "z": -0.4,
+      "w": 2.7,
+      "sh": true,
+      "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.34"
+     },
+     {
+      "id": "cu4",
+      "x": 0.4,
+      "y": 5.0,
+      "z": -1.4,
+      "w": 3.0,
+      "sh": true,
+      "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.34"
+     },
+     {
+      "id": "cu3",
+      "x": 5.0,
+      "y": 5.0,
+      "z": 0.1,
+      "w": 2.3,
+      "sh": true,
+      "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.34"
      }
     ],
-    "train": "Simulated weather, for training only"
-   },
-   "lines": [
-    {
-     "id": "p5",
-     "text": "The private pilot test expects you to read a TAF, the winds aloft, AIRMETs and SIGMETs, the graphical forecasts and the convective outlook, and then to make a go or no-go decision from all of it.",
-     "cite": [
-      "acs-wx"
-     ]
-    }
-   ]
-  },
-  {
-   "kind": "SCENE",
-   "chapter": "This module",
-   "about": "3D from the seat and the side: the ridge with cloud on its tops",
-   "demo": "wx",
-   "cfg": {
-    "study": [
-     "advisories",
-     0
-    ],
-    "dock": false,
-    "acts": [
+    "rain": [
      {
-      "t": 0,
-      "p": {
-       "cap": 0.6,
-       "wave": true
-      }
-     },
-     {
-      "t": 0,
-      "fx": {
-       "mk": [
-        [
-         "mtn",
-         {
-          "flow": true,
-          "seat": true
-         }
-        ]
-       ]
-      }
+      "x": 0,
+      "w": 22,
+      "y0": 0,
+      "y1": 2.5,
+      "z": 0.8,
+      "t": [
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what-0.26",
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.14"
+      ],
+      "k": 0.6,
+      "slant": 0.12
      }
     ],
-    "cam": [
+    "words": [
      {
-      "t": 0,
-      "yaw": 4
+      "t": [
+       "@b1>A report is+0.04",
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over.+0.04"
+      ],
+      "text": "Report: a photo",
+      "xy": [
+       360,
+       110
+      ],
+      "kind": "big"
      },
      {
-      "t": "@end",
-      "yaw": -4
+      "t": [
+       "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is+0.04",
+       "@end"
+      ],
+      "text": "Forecast: the movie",
+      "xy": [
+       390,
+       110
+      ],
+      "kind": "big hot"
+     }
+    ],
+    "cards": [
+     {
+      "type": "tline",
+      "t": 0.2,
+      "box": [
+       90,
+       596,
+       1740
+      ],
+      "from": 12,
+      "to": 30,
+      "step": 3,
+      "off": -6,
+      "rows": 2,
+      "rh": 84,
+      "bars": [
+       {
+        "t": "@b1",
+        "a": 13.6,
+        "b": 14.3,
+        "text": "",
+        "row": 0
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is+0.04",
+        "a": 12,
+        "b": 18,
+        "text": "Forecast",
+        "row": 1
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is+0.24",
+        "a": 18,
+        "b": 24,
+        "text": "Rain",
+        "row": 1,
+        "tone": "bad"
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is+0.44",
+        "a": 24,
+        "b": 30,
+        "text": "Better",
+        "row": 1,
+        "tone": "good"
+       }
+      ],
+      "cur": [
+       {
+        "t": "@b1>A report is like a photo.+0.04",
+        "h": 13.95
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over.+0.04",
+        "h": 13.95
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what+0.44",
+        "h": 20,
+        "d": 1.6
+       },
+       {
+        "t": "@b1>A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next,+0.64",
+        "h": 26.5,
+        "d": 1.4
+       }
+      ],
+      "local": 0.2
      }
     ]
    },
    "lines": [
     {
-     "id": "p6",
-     "text": "In this module: the key terms, how to find the forecast for the time you will actually be there, how to lay an advisory over your route, a whole briefing worked through, and the mistakes to avoid.",
-     "cite": []
+     "id": "b1",
+     "text": "A report is like a photo. It shows one moment, and that moment is already over. A forecast is like the movie. It shows what should come next, hour by hour. And a forecast can change, so always look for the newest one.",
+     "cite": [
+      "awh-3-2",
+      "awh-27-6",
+      "awh-27-8"
+     ]
     }
    ],
    "sfx": [
     {
      "name": "wind",
      "at": 0,
-     "gain_db": -19,
+     "gain_db": -27,
      "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "There, and then",
+   "about": "The training area from above: the route from KXYZ over the ridge to Cedar Flats, with a time at each place",
+   "demo": "wxf",
+   "cfg": {
+    "map": {
+     "view": [
+      -62,
+      -19.5,
+      88
+     ],
+     "wash": 0.1,
+     "apts": []
+    },
+    "scaled": false,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -26,
+        1.2,
+        0
+       ],
+       [
+        -50,
+        0.6,
+        0
+       ]
+      ],
+      "color": "hot",
+      "dash": true,
+      "dur": 2.0,
+      "w": 10
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@c1>So ask one question. What will it be like there, when I am there?+0.04",
+       "@end"
+      ],
+      "p": [
+       -26,
+       1.2
+      ],
+      "r": 86,
+      "ry": 86,
+      "color": "hot"
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@c1>So ask one question. What will it be like there, when I am there? There means the ridge on the way, and+0.04",
+       "@end"
+      ],
+      "p": [
+       -50,
+       0.6
+      ],
+      "r": 86,
+      "ry": 86,
+      "color": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "KXYZ",
+      "p": [
+       0,
+       0
+      ],
+      "dx": 0,
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>So ask one question. What will it be like there, when I am there? There means+0.04",
+       "@end"
+      ],
+      "text": "The ridge",
+      "p": [
+       -26,
+       1.2
+      ],
+      "dx": 0,
+      "dy": -220,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>So ask one question. What will it be like there, when I am there? There means the ridge on the way, and+0.04",
+       "@end"
+      ],
+      "text": "Where you land",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 40,
+      "dy": -220,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>So ask one question. What will it be like there, when I am there? There means the ridge on the way, and the place you land. And when means+0.04",
+       "@end"
+      ],
+      "text": "When you get there",
+      "p": [
+       -50,
+       0.6
+      ],
+      "dx": 60,
+      "dy": 190,
+      "line": false,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So ask one question. What will it be like there, when I am there? There means the ridge on the way, and the place you land. And when means your arrival time. The weather outside your window right now cannot answer that.",
+     "cite": [
+      "awh-3-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It is the rule",
+   "about": "3D: the Cessna parked by the runway in the morning; two words appear, reports and forecasts, then the decision",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      -0.55,
+      0.42,
+      2.32
+     ],
+     "at": [
+      0.35,
+      0.24,
+      0.4
+     ],
+     "fov": 34
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu5",
+      "x": -3.9,
+      "y": 5.0,
+      "z": -0.6,
+      "w": 1.7,
+      "sh": true
+     },
+     {
+      "id": "cu3",
+      "x": 4.6,
+      "y": 5.0,
+      "z": -1.2,
+      "w": 2.1,
+      "sh": true
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "socks": [
+     {
+      "p": [
+       -0.62,
+       0,
+       -0.75
+      ],
+      "k": 0.42,
+      "from": 250,
+      "kt": 8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The rules ask for this too. Before a flight away from the airport, you must know+0.04",
+       "@end"
+      ],
+      "text": "Reports",
+      "xy": [
+       1500,
+       230
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>The rules ask for this too. Before a flight away from the airport, you must know the weather reports and+0.04",
+       "@end"
+      ],
+      "text": "Forecasts",
+      "xy": [
+       1500,
+       350
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>The rules ask for this too. Before a flight away from the airport, you must know the weather reports and the forecasts. On the test, you read them, and then you decide:+0.04",
+       "@end"
+      ],
+      "text": "Go, or no go?",
+      "xy": [
+       1500,
+       520
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The rules ask for this too. Before a flight away from the airport, you must know the weather reports and the forecasts. On the test, you read them, and then you decide: go, or no go.",
+     "cite": [
+      "cfr-91-103",
+      "acs-wx"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four tools",
+   "about": "3D slice of the ridge and an airport: a ring lights up around the airport, wind arrows at cruise height, a red zone over the ridge, and a small weather map",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60,
+     "airport": {
+      "x": 6.4,
+      "z0": 1.6,
+      "z1": -1.8
+     }
+    },
+    "cam": {
+     "pos": [
+      1.2,
+      3.4,
+      20
+     ],
+     "at": [
+      1.2,
+      3.0,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "flow": [
+     {
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -10,
+        5.0,
+        1.0
+       ],
+       [
+        0,
+        5.5,
+        1.0
+       ],
+       [
+        12,
+        5.0,
+        1.0
+       ]
+      ],
+      "n": 8,
+      "sp": 3.6,
+      "w": 11,
+      "len": 1.8,
+      "wob": 0.1
+     },
+     {
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -10,
+        5.7,
+        0
+       ],
+       [
+        0,
+        6.2,
+        0
+       ],
+       [
+        12,
+        5.7,
+        0
+       ]
+      ],
+      "n": 8,
+      "sp": 3.6,
+      "w": 11,
+      "len": 1.8,
+      "wob": 0.1
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         6.5,
+         5.2,
+         1.5
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         2.6,
+         5.2,
+         1.5
+        ],
+        "yaw": 180
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@e1>You get {4|four} tools.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        4.4,
+        0.05,
+        0.2
+       ],
+       [
+        6.4,
+        0.05,
+        1.9
+       ],
+       [
+        8.4,
+        0.05,
+        0.2
+       ],
+       [
+        6.4,
+        0.05,
+        -2.4
+       ]
+      ],
+      "closed": true,
+      "color": "hot",
+      "dur": 0.8,
+      "w": 10
+     },
+     {
+      "type": "area",
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour. Winds aloft tells you the wind up at your height. AIRMETs and SIGMETs tell you-0.26",
+       "@end"
+      ],
+      "pts": [
+       [
+        -2.4,
+        2.4,
+        2.4
+       ],
+       [
+        -2.39,
+        2.537,
+        2.4
+       ],
+       [
+        -2.317,
+        2.703,
+        2.4
+       ],
+       [
+        -2.196,
+        2.89,
+        2.4
+       ],
+       [
+        -2.038,
+        3.087,
+        2.4
+       ],
+       [
+        -1.856,
+        3.287,
+        2.4
+       ],
+       [
+        -1.664,
+        3.478,
+        2.4
+       ],
+       [
+        -1.474,
+        3.652,
+        2.4
+       ],
+       [
+        -1.3,
+        3.8,
+        2.4
+       ],
+       [
+        -1.132,
+        3.931,
+        2.4
+       ],
+       [
+        -0.953,
+        4.057,
+        2.4
+       ],
+       [
+        -0.767,
+        4.175,
+        2.4
+       ],
+       [
+        -0.575,
+        4.281,
+        2.4
+       ],
+       [
+        -0.38,
+        4.371,
+        2.4
+       ],
+       [
+        -0.184,
+        4.44,
+        2.4
+       ],
+       [
+        0.01,
+        4.484,
+        2.4
+       ],
+       [
+        0.2,
+        4.5,
+        2.4
+       ],
+       [
+        0.39,
+        4.484,
+        2.4
+       ],
+       [
+        0.584,
+        4.44,
+        2.4
+       ],
+       [
+        0.78,
+        4.371,
+        2.4
+       ],
+       [
+        0.975,
+        4.281,
+        2.4
+       ],
+       [
+        1.167,
+        4.175,
+        2.4
+       ],
+       [
+        1.353,
+        4.057,
+        2.4
+       ],
+       [
+        1.532,
+        3.931,
+        2.4
+       ],
+       [
+        1.7,
+        3.8,
+        2.4
+       ],
+       [
+        1.874,
+        3.652,
+        2.4
+       ],
+       [
+        2.064,
+        3.478,
+        2.4
+       ],
+       [
+        2.256,
+        3.287,
+        2.4
+       ],
+       [
+        2.438,
+        3.087,
+        2.4
+       ],
+       [
+        2.596,
+        2.89,
+        2.4
+       ],
+       [
+        2.717,
+        2.703,
+        2.4
+       ],
+       [
+        2.79,
+        2.537,
+        2.4
+       ],
+       [
+        2.8,
+        2.4,
+        2.4
+       ],
+       [
+        2.742,
+        2.291,
+        2.4
+       ],
+       [
+        2.624,
+        2.2,
+        2.4
+       ],
+       [
+        2.459,
+        2.125,
+        2.4
+       ],
+       [
+        2.256,
+        2.062,
+        2.4
+       ],
+       [
+        2.028,
+        2.011,
+        2.4
+       ],
+       [
+        1.785,
+        1.969,
+        2.4
+       ],
+       [
+        1.539,
+        1.932,
+        2.4
+       ],
+       [
+        1.3,
+        1.9,
+        2.4
+       ],
+       [
+        1.054,
+        1.873,
+        2.4
+       ],
+       [
+        0.783,
+        1.853,
+        2.4
+       ],
+       [
+        0.496,
+        1.841,
+        2.4
+       ],
+       [
+        0.2,
+        1.837,
+        2.4
+       ],
+       [
+        -0.096,
+        1.841,
+        2.4
+       ],
+       [
+        -0.383,
+        1.853,
+        2.4
+       ],
+       [
+        -0.654,
+        1.873,
+        2.4
+       ],
+       [
+        -0.9,
+        1.9,
+        2.4
+       ],
+       [
+        -1.139,
+        1.932,
+        2.4
+       ],
+       [
+        -1.385,
+        1.969,
+        2.4
+       ],
+       [
+        -1.628,
+        2.011,
+        2.4
+       ],
+       [
+        -1.856,
+        2.062,
+        2.4
+       ],
+       [
+        -2.059,
+        2.125,
+        2.4
+       ],
+       [
+        -2.224,
+        2.2,
+        2.4
+       ],
+       [
+        -2.342,
+        2.291,
+        2.4
+       ]
+      ],
+      "color": "no",
+      "o": 0.36
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour. Winds aloft tells you the wind up at your height. AIRMETs and SIGMETs tell you where the danger is.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"80\" y=\"80\" width=\"440\" height=\"180\" rx=\"14\" fill=\"#fff\"/><text x=\"300\" y=\"128\" text-anchor=\"middle\" style=\"font:700 32px Archivo,sans-serif;fill:#14181B\">On a weather map</text><line x1=\"120\" x2=\"480\" y1=\"184\" y2=\"184\" stroke=\"#1D5FD0\" stroke-width=\"10\" stroke-linecap=\"round\"/><polygon points=\"150,184 210,184 180,230\" fill=\"#1D5FD0\"/><polygon points=\"270,184 330,184 300,230\" fill=\"#1D5FD0\"/><polygon points=\"390,184 450,184 420,230\" fill=\"#1D5FD0\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>You get {4|four} tools.+0.04",
+       "@end"
+      ],
+      "text": "TAF",
+      "p": [
+       6.4,
+       0.5,
+       1.6
+      ],
+      "dx": 0,
+      "dy": 150,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour.+0.04",
+       "@end"
+      ],
+      "text": "Winds aloft",
+      "p": [
+       7.6,
+       5.9,
+       1.0
+      ],
+      "dy": -60,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>You get {4|four} tools. A TAF tells you about one airport, hour by hour. Winds aloft tells you the wind up at your height.+0.04",
+       "@end"
+      ],
+      "text": "AIRMET, SIGMET",
+      "p": [
+       0.3,
+       1.6,
+       2.4
+      ],
+      "dy": 70,
+      "line": false,
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "You get {4|four} tools. A TAF tells you about one airport, hour by hour. Winds aloft tells you the wind up at your height. AIRMETs and SIGMETs tell you where the danger is. And charts give you the big picture: fronts, cloud, and where storms may form.",
+     "cite": [
+      "awh-27-6",
+      "awh-27-4",
+      "awh-26-15",
+      "awh-25-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "In this module",
+   "about": "A board of the four videos that follow",
+   "demo": "wboard",
+   "cfg": {
+    "title": "In this module",
+    "items": [
+     {
+      "t": "@f1>In this module:+0.04",
+      "head": "The key words",
+      "big": "1"
+     },
+     {
+      "t": "@f1>In this module: the key words,+0.04",
+      "head": "Finding the right piece",
+      "big": "2"
+     },
+     {
+      "t": "@f1>In this module: the key words, finding the right piece of a forecast,+0.04",
+      "head": "One flight, decided",
+      "big": "3"
+     },
+     {
+      "t": "@f1>In this module: the key words, finding the right piece of a forecast, one flight decided from start to end, and+0.04",
+      "head": "The mistakes",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "In this module: the key words, finding the right piece of a forecast, one flight decided from start to end, and the mistakes. By the end, you can say go or no go, and show why.",
+     "cite": []
     }
    ]
   }
  ],
  "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
  "course": "weather",
  "hold": 2.0,
- "crf": 30,
- "shotnote": "3D shots are recorded frame by frame from Section 6's own lesson page (weather/?rec=1): its airport, cloud, front, storm, ridge and wing scenes, the site's Cessna, and its report desk and figures, driven by the lessons' own code (no AI footage). All weather shown is simulated from the course's fictional reports. Side views stretch heights so thin layers can be seen. A report group, label or figure entry holding a number appears only when the voice says it; the page's other numbers are hidden while recording."
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
 }

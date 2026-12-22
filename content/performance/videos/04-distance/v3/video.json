@@ -5,7 +5,7 @@
  "type": "How it works",
  "title": "Reading the table, then correcting it",
  "music": 2,
- "poster": 36.0,
+ "poster": 56.0,
  "verify": [
   "Table values are the ones Study uses: a third-party copy of the Cessna 172S Section 5 tables, checked against the Information Manual's summary figures only. Verify against the POH/AFM.",
   "The 50% margin is this course's own rule. The FAA and the handbook do not set one: ask your instructor what to use."
@@ -460,7 +460,57 @@
    "about": "A takeoff drawn to scale: the distance fits, the margin runs past the end of the runway",
    "demo": "wbf",
    "cfg": {
-    "flat": "sky",
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
     "cards": [
      {
       "type": "run",

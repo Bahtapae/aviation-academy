@@ -42,7 +42,7 @@ def v1():
 
     c1 = v.line('c1', 'And those numbers move. 10 percent more weight means at least 21 percent more takeoff distance. A tailwind of only 10 percent of your takeoff speed adds about 21 percent too. Hot air and high airports stretch it further, as you saw in the last module.', 'phak-11-14', 'phak-11-16')
     v.shot('TEACH', 'What stretches it', 'Two bars: the takeoff distance grows with weight, and with a tailwind',
-           'wbf', wb(flat='sky', cards=[card('terms', [180, 210, 1560], 0.3, fs=66, items=[item(c('c1', '10 percent more', -0.2), '10% more weight', num='at least 21% more distance', tn=c('c1', '21 percent more', -0.6)), item(c('c1', 'A tailwind', -0.1), 'Tailwind, 10% of takeoff speed', num='about 21% more distance', tn=c('c1', 'about 21', -0.2))])]),
+           'wbf', wb(**open_sky(), cards=[card('terms', [180, 210, 1560], 0.3, fs=66, items=[item(c('c1', '10 percent more', -0.2), '10% more weight', num='at least 21% more distance', tn=c('c1', '21 percent more', -0.6)), item(c('c1', 'A tailwind', -0.1), 'Tailwind, 10% of takeoff speed', num='about 21% more distance', tn=c('c1', 'about 21', -0.2))])]),
            [c1])
 
     d1 = v.line('d1', 'And the tables come from test flights, in a new airplane, in good working order, flown with average skill. Your airplane may not be new. If anything is worse than that, the real distance is longer. So you leave extra room.', 'phak-11-19')
@@ -56,7 +56,7 @@ def v1():
 
 # ---------------------------------------------------------------- v2 Key terms
 def v2():
-    v = WBVideo(F + '/v2', 'wb-4-v2', 4, 2, 'Key terms', 'Ground roll, total distance, margin', music=1, poster=14.0, verify=[VERIFY_MARGIN])
+    v = WBVideo(F + '/v2', 'wb-4-v2', 4, 2, 'Key terms', 'Ground roll, total distance, margin', music=1, poster=28.0, verify=[VERIFY_MARGIN])
     c = v.cue
     a1 = v.line('a1', 'The tables use a few words in a very exact way. Learn them once, and every table gets easier.', 'phak-11-19')
     b1 = v.line('b1', 'Ground roll is the part on the wheels. On takeoff, it starts when you release the brakes, and ends when the wheels leave the runway.', 'phak-11-21', 'phak-11-20')
@@ -89,7 +89,7 @@ def v2():
 
 # ---------------------------------------------------------------- v3 How it works
 def v3():
-    v = WBVideo(F + '/v3', 'wb-4-v3', 4, 3, 'How it works', 'Reading the table, then correcting it', music=2, poster=36.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
+    v = WBVideo(F + '/v3', 'wb-4-v3', 4, 3, 'How it works', 'Reading the table, then correcting it', music=2, poster=56.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
     c = v.cue
     a1 = v.line('a1', 'Step one: pick the table. The 172S has takeoff tables for 2,550, 2,400 and 2,200 pounds. Use the one at or above your weight. We weigh 2,451, so we use 2,550.', 'wb-tables', 'phak-11-20')
     b1 = v.line('b1', 'Step two: find the row. That is your pressure altitude, 3,000 feet. Step three: find the column. That is the temperature, 20 degrees. Between two rows, interpolate, or simply use the worse row.', 'phak-11-20', 'phak-11-16')
@@ -114,7 +114,7 @@ def v3():
 
     d1 = v.line('d1', 'Step six: add your margin, and compare. If the answer is longer than the runway, you do not go. You wait for cooler air, carry less, or pick another runway. Waiting is better than a runway that ends too soon.', 'acs-if', 'wb-margin', 'phak-11-16')
     v.shot('TEACH', 'Compare with the runway', 'A takeoff drawn to scale: the distance fits, the margin runs past the end of the runway',
-           'wbf', wb(flat='sky', cards=[card('run', [60, 120, 1800], 0.2, fs=30, trees=True, h=400, rwy=2800, margin=True, P={'elev': 2000, 'altim': 29.92, 'oat': 10, 'kind': 'takeoff', 'grass': True, 'rwy': 2800, 'margin': 0.5}, runs=[{'t': [0.1, c('d1', 'add your margin,', -0.3)]}], show=show((c('d1', 'add your margin,', 0), 'mar'))),
+           'wbf', wb(**open_sky(), cards=[card('run', [60, 120, 1800], 0.2, fs=30, trees=True, h=400, rwy=2800, margin=True, P={'elev': 2000, 'altim': 29.92, 'oat': 10, 'kind': 'takeoff', 'grass': True, 'rwy': 2800, 'margin': 0.5}, runs=[{'t': [0.1, c('d1', 'add your margin,', -0.3)]}], show=show((c('d1', 'add your margin,', 0), 'mar'))),
                                         card('checks', [260, 650, 1400], c('d1', 'You wait', -0.3), fs=46, items=[{'t': c('d1', 'You wait', -0.1), 'name': 'Wait for cooler air', 'vt': c('d1', 'You wait', 0.4), 'ok': True}, {'t': c('d1', 'carry less,', -0.1), 'name': 'Carry less', 'vt': c('d1', 'carry less,', 0.4), 'ok': True}, {'t': c('d1', 'or pick another', -0.1), 'name': 'Pick another runway', 'vt': c('d1', 'or pick another', 0.4), 'ok': True}])]),
            [d1])
     v.save()
@@ -122,7 +122,7 @@ def v3():
 
 # ---------------------------------------------------------------- v4 Watch it done
 def v4():
-    v = WBVideo(F + '/v4', 'wb-4-v4', 4, 4, 'Watch it done', 'Between the rows, on grass, and into the wind', music=3, poster=62.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
+    v = WBVideo(F + '/v4', 'wb-4-v4', 4, 4, 'Watch it done', 'Between the rows, on grass, and into the wind', music=3, poster=81.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
     c = v.cue
     a1 = v.line('a1', 'Three real questions. One: a pressure altitude of 2,500 feet, at 25 degrees. The table has no such row, and no such column.', 'phak-11-20', 'wb-tables')
     a2 = v.line('a2', 'So go halfway, twice. At 2,000 feet, halfway from 2,035 to 2,190 is about 2,113. At 3,000 feet, halfway from 2,240 to 2,420 is 2,330. Halfway between those two is 2,221 feet.', 'phak-11-20', 'wb-tables')
@@ -154,7 +154,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WBVideo(F + '/v5', 'wb-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to run out of runway', music=0, poster=6.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
+    v = WBVideo(F + '/v5', 'wb-4-v5', 4, 5, 'Mistakes and recap', 'Five ways to run out of runway', music=0, poster=15.0, verify=[VERIFY_TAB, VERIFY_MARGIN])
     c = v.cue
     b1 = v.line('b1', 'Mistake one: using the ground roll when there are trees. The wheels leave the ground at 1,310 feet, but the airplane is not 50 feet high until 2,240. A 2,000-foot runway would look fine, and end in the trees.', 'wb-tables', 'phak-11-21')
     v.shot('TEACH', 'The wrong number', '3D: the airplane at the start of a runway with trees at the end; the takeoff to scale with both distances',

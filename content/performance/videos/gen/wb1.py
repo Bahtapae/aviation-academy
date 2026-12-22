@@ -184,7 +184,7 @@ def v3():
 
     e1 = v.line('e1', 'Now the whole method, in four steps. First, list every weight. Second, multiply each weight by its arm. Third, add the weights, and add the moments. Fourth, divide the total moment by the total weight. That answer is the CG.', 'phak-10-7')
     v.shot('TEACH', 'Four steps', 'The four steps on the left while the worksheet on the right lights up the same way',
-           'wbf', wb(flat='sky', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('terms', [70, 180, 700], 0.3, fs=33, items=[item(c('e1', 'First,', -0.2), 'List', 'every weight'), item(c('e1', 'Second,', -0.2), 'Multiply', 'each weight by its arm'), item(c('e1', 'Third,', -0.2), 'Add', 'the weights, then the moments'), item(c('e1', 'Fourth,', -0.2), 'Divide', 'total moment by total weight')]),
                card('ws', [810, 180, 1050], 0.3, fs=28, load='s2', show=[], hi=[
                    {'t': [c('e1', 'First,', 0), c('e1', 'Second,', -0.1)], 'k': ['empty.w', 'front.w', 'rear.w', 'b1.w', 'b2.w', 'fuel.w']}, {'t': [c('e1', 'Second,', -0.1), c('e1', 'Third,', -0.1)], 'k': [f'{r}.{k}' for r in ('empty', 'front', 'rear', 'b1', 'b2', 'fuel') for k in 'mi']},
@@ -261,7 +261,7 @@ def v5():
 
     b2 = v.line('b2', 'Mistake two: averaging the arms. Never add up the arms and divide by the number of rows. The CG is always total moment divided by total weight.', 'phak-10-7')
     v.shot('TEACH', 'Averaging arms', 'The worksheet with its arm column lit and crossed out, then the totals lit',
-           'wbf', wb(flat='sky', cards=[
+           'wbf', wb(**open_sky(), cards=[
                card('ws', [70, 180, 1060], 0.3, fs=28, load='s2', show=[], hi=[{'t': [c('b2', 'averaging the arms.', -0.6), c('b2', 'The CG is', -0.1)], 'k': [f'{r}.a' for r in ('empty', 'front', 'rear', 'b1', 'b2', 'fuel')]}, {'t': [c('b2', 'total moment', -0.4), '@end'], 'k': ['takeoff', 'cg']}]),
                card('checks', [1180, 330, 670], c('b2', 'averaging', -0.3), fs=36, items=[{'t': c('b2', 'averaging', -0.2), 'name': 'Average of the arms', 'vt': c('b2', 'Never', 0), 'ok': False}, {'t': c('b2', 'The CG is', -0.1), 'name': 'Total moment ÷ total weight', 'vt': c('b2', 'total weight.', -0.6), 'ok': True}])]),
            [b2])

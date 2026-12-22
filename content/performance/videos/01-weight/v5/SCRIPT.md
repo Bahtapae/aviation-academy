@@ -58,7 +58,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 2: TEACH, demo `wbf`
 
 ```json
-{"flat": "sky", "cards": [{"type": "ws", "box": [70, 180, 1060], "t": 0.3, "fs": 28, "load": "s2", "show": [], "hi": [{"t": [2.84, 9.06], "k": ["empty.a", "front.a", "rear.a", "b1.a", "b2.a", "fuel.a"]}, {"t": [10.36, 13.64], "k": ["takeoff", "cg"]}]}, {"type": "checks", "box": [1180, 330, 670], "t": 2.6, "fs": 36, "items": [{"t": 2.7, "name": "Average of the arms", "vt": 4.16, "ok": false}, {"t": 9.06, "name": "Total moment ÷ total weight", "vt": 12.34, "ok": true}]}], "duration": 13.99}
+{"scene": {"load": {"seats": {"pilot": 1, "front": 0, "rearL": 1, "rearR": 1}, "bags": [{"id": "duffel", "at": "b1"}, {"id": "backpack", "at": "b1"}], "fuelGal": 24}, "world": true, "place": {"x": 9000, "z": 9000, "h": 300, "hdg": 0.0}, "scale": 1, "cam": [{"t": 0, "pos": [900, 260, 1400], "at": [0, 500.0, 400], "fov": 52}]}, "push": {"from": 1, "to": 1.05, "x": 50, "y": 80}, "cards": [{"type": "ws", "box": [70, 180, 1060], "t": 0.3, "fs": 28, "load": "s2", "show": [], "hi": [{"t": [2.84, 9.06], "k": ["empty.a", "front.a", "rear.a", "b1.a", "b2.a", "fuel.a"]}, {"t": [10.36, 13.64], "k": ["takeoff", "cg"]}]}, {"type": "checks", "box": [1180, 330, 670], "t": 2.6, "fs": 36, "items": [{"t": 2.7, "name": "Average of the arms", "vt": 4.16, "ok": false}, {"t": 9.06, "name": "Total moment ÷ total weight", "vt": 12.34, "ok": true}]}], "duration": 13.99}
 ```
 
 ### Shot 3: TEACH, demo `wbf`

@@ -243,8 +243,8 @@
        "x": 0.3
       },
       "num": "30 lb",
-      "dx": -120,
-      "dy": -330,
+      "dx": 10,
+      "dy": -375,
       "kind": "b1"
      }
     ],
@@ -283,7 +283,7 @@
       "box": [
        70,
        60,
-       900
+       650
       ],
       "t": "@b1>What can we move? People like their seats, so start with the bags. The {50|fifty}-pound duffel is in Baggage Area {2|two}, at {123|one hundred twenty-three} inches. Area {1|one} is at {95|ninety-five}. That is {28|twenty-eight}-0.3",
       "fs": 46,
@@ -358,7 +358,57 @@
    "about": "3D: the fixed cabin; the shift rule worked beside the envelope as the point crosses back inside",
    "demo": "wbf",
    "cfg": {
-    "flat": "sky",
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
     "cards": [
      {
       "type": "env",

@@ -12,7 +12,7 @@ TERM = [70, 40, 1180]
 
 # ---------------------------------------------------------------- v1 Why it matters
 def v1():
-    v = WBVideo(F + '/v1', 'wb-2-v1', 2, 1, 'Why it matters', 'Nose heavy, tail heavy: why the CG has limits', music=1, poster=9.0, verify=[VERIFY_POH])
+    v = WBVideo(F + '/v1', 'wb-2-v1', 2, 1, 'Why it matters', 'Nose heavy, tail heavy: why the CG has limits', music=1, poster=22.0, verify=[VERIFY_POH])
     c = v.cue
     a1 = v.line('a1', 'An airplane in the air balances like a scale. The wing\'s lift sits a little behind the center of gravity, so the nose wants to drop. The tail pushes down to hold it level.', 'wbh-1-4', 'phak-10-6')
     b1 = v.line('b1', 'Move the CG forward, and the tail has to push down harder. To the wing, that is like carrying extra weight. The stalling speed goes up. On takeoff, the nose may be hard to raise, and on landing there may not be enough elevator to flare.', 'wbh-1-4', 'phak-10-3')
@@ -76,13 +76,13 @@ def v2():
 
     c1 = v.line('c1', 'You may see the same envelope drawn with moments along the bottom instead of inches. That is the moment envelope, and you read it the same way.', 'phak-10-7')
     v.shot('TEACH', 'Moment envelope', 'The same limits as a moment envelope',
-           'wbf', wb(flat='sky', cards=[card('env', [110, 100, 900], 0.2, fs=30, mode='moment', show=[], pts=[{'t': c('c1', 'you read it', -0.2), 'cg': 43.3, 'w': 2350, 'name': 'Allowed', 'an': 'middle', 'dx': 0, 'dy': 24}]),
+           'wbf', wb(**open_sky(), cards=[card('env', [110, 100, 900], 0.2, fs=30, mode='moment', show=[], pts=[{'t': c('c1', 'you read it', -0.2), 'cg': 43.3, 'w': 2350, 'name': 'Allowed', 'an': 'middle', 'dx': 0, 'dy': 24}]),
                                         card('terms', [1090, 330, 740], c('c1', 'That is the moment', -0.2), fs=36, items=[item(c('c1', 'That is the moment', -0.1), 'Moment envelope', 'The same limits, with moment ÷ 1,000 along the bottom'.replace(' ÷ 1,000', ' index'))])]),
            [c1])
 
     c2 = v.line('c2', 'The loading graph does the multiplying for you. Find the weight on the left, go across to the line for that seat or bag, then straight down to read the moment.', 'phak-10-7')
     v.shot('TEACH', 'Loading graph', 'Study\'s loading graph with one reading traced: across to the rear-seat line, then down',
-           'wbf', wb(flat='sky', cards=[card('fig', [700, 100, 1120], 0.2, fs=30, states=[{'t': -1, 'name': 'lg', 'args': {}}, {'t': c('c2', 'Find the weight', -0.1), 'name': 'lg', 'args': {'trace': {'st': 'rear', 'w': 300}, 'emph': 'rear', 'hideRead': True}}, {'t': c('c2', 'then straight down', -0.1), 'name': 'lg', 'args': {'trace': {'st': 'rear', 'w': 300}, 'emph': 'rear'}}], show=[], rename=[['Pilot and front passenger', 'Front seats'], ['Rear passengers', 'Rear seats'], ['Moment ÷ 1,000', 'Moment index'], ['Load moment ÷ 1,000 (lb-in)', 'Moment index'], ['Baggage Area 1', 'Forward baggage'], ['Baggage Area 2', 'Aft baggage']]),
+           'wbf', wb(**open_sky(), cards=[card('fig', [700, 100, 1120], 0.2, fs=30, states=[{'t': -1, 'name': 'lg', 'args': {}}, {'t': c('c2', 'Find the weight', -0.1), 'name': 'lg', 'args': {'trace': {'st': 'rear', 'w': 300}, 'emph': 'rear', 'hideRead': True}}, {'t': c('c2', 'then straight down', -0.1), 'name': 'lg', 'args': {'trace': {'st': 'rear', 'w': 300}, 'emph': 'rear'}}], show=[], rename=[['Pilot and front passenger', 'Front seats'], ['Rear passengers', 'Rear seats'], ['Moment ÷ 1,000', 'Moment index'], ['Load moment ÷ 1,000 (lb-in)', 'Moment index'], ['Baggage Area 1', 'Forward baggage'], ['Baggage Area 2', 'Aft baggage']]),
                                         card('terms', [70, 330, 580], 0.3, fs=34, items=[item(c('c2', 'The loading graph', -0.2), 'Loading graph', 'A shortcut: weight in, moment out')])]),
            [c2])
 
@@ -158,16 +158,16 @@ def v4():
     b3 = v.line('b3', 'So we move the duffel.')
     v.shot('TEACH', 'Find a load to move', '3D side view: the two baggage areas on the ruler; the duffel is carried forward beside the backpack',
            'wbf', wb(scene=side('core', up=1.0, z=-4.05, fov=11.5, datum=[{'t': 0, 'on': False}], moves=[{'bag': 'duffel', 'to': 'b1', 't': [c('b3', 'So we move', -0.2), c('b3', '$', 0.5)]}]), push=push(1, 1.03, 60, 60),
-                     words=[word([c('b1', 'The 50-pound duffel', -0.2), c('b3', 'So we move', -0.2)], 'Duffel', {'st': 123, 'y': 1.0, 'x': 0.3}, num='50 lb', dx=230, dy=-270, kind='b2'), word([c('b2', '30-pound', -0.6), c('b3', 'So we move', -0.2)], 'Backpack', {'st': 95, 'y': 0.9, 'x': 0.3}, num='30 lb', dx=-120, dy=-330, kind='b1')],
+                     words=[word([c('b1', 'The 50-pound duffel', -0.2), c('b3', 'So we move', -0.2)], 'Duffel', {'st': 123, 'y': 1.0, 'x': 0.3}, num='50 lb', dx=230, dy=-270, kind='b2'), word([c('b2', '30-pound', -0.6), c('b3', 'So we move', -0.2)], 'Backpack', {'st': 95, 'y': 0.9, 'x': 0.3}, num='30 lb', dx=10, dy=-375, kind='b1')],
                      ruler={'t': [c('b1', 'in Baggage', -0.2), '@end'], 'from': 50, 'to': 146, 'y': -0.3, 'x': 0.35, 'marks': [{'t': c('b1', 'at 123 inches.', -1.0), 'st': 123, 'kind': 'b2', 'name': 'Area 2', 'num': '123', 'dy': 78}, {'t': c('b1', 'Area 1', -0.3), 'st': 95, 'kind': 'b1', 'name': 'Area 1', 'num': '95', 'nt': c('b1', 'at 95.', -0.6), 'dy': 78}]},
-                     cards=[card('calc', [70, 60, 900], c('b1', 'That is 28', -0.3), fs=46, lines=[[[c('b1', 'That is 28', -0.2), 'Move:', 'mut'], [c('b1', '28 inches', -0.8), '28 in forward', 'res']], [[c('b2', 'Area 1 has', -0.1), 'Area 1:', 'mut'], [c('b2', '80 pounds.', -0.8), '80 lb'], [c('b2', '120.', -0.8), 'of 120 lb', 'ok']]])]),
+                     cards=[card('calc', [70, 60, 650], c('b1', 'That is 28', -0.3), fs=46, lines=[[[c('b1', 'That is 28', -0.2), 'Move:', 'mut'], [c('b1', '28 inches', -0.8), '28 in forward', 'res']], [[c('b2', 'Area 1 has', -0.1), 'Area 1:', 'mut'], [c('b2', '80 pounds.', -0.8), '80 lb'], [c('b2', '120.', -0.8), 'of 120 lb', 'ok']]])]),
            [b1, b2, b3], sfx=RAMP)
 
     c1 = v.line('c1', 'Now the shift rule. 50 pounds times 28 inches is 1,400. Divide by 2,451 pounds, and the CG moves 0.57 inches forward.', 'phak-10-10', 'wb-sheet')
     c2 = v.line('c2', '47.60 minus 0.57 is about 47.03. The full worksheet, without rounding, says 47.02. That is inside the limit of 47.3.', 'wb-sheet', 'tcds')
     c3 = v.line('c3', 'And the weight is still 2,451 pounds. Nothing was left behind.', 'phak-10-10')
     v.shot('TEACH', 'Work it out', '3D: the fixed cabin; the shift rule worked beside the envelope as the point crosses back inside',
-           'wbf', wb(flat='sky',
+           'wbf', wb(**open_sky(),
                      cards=[card('env', [960, 100, 880], 0.3, fs=30, show=show((c('c2', 'the limit of 47.3.', -1.1), 'aft')), lim=[{'t': [0.3, '@end'], 'k': 'aft'}], shade=[{'t': [0.2, '@end'], 'k': 'aft'}],
                                  pts=[{'t': 0.4, 'cg': 47.596, 'w': 2451, 'trail': True, 'name': 'Takeoff', 'dx': -30, 'dy': 4, 'path': [{'t': [c('c2', '47.60', -0.2), c('c2', '47.02.', 0)], 'cg': 47.025}], 'nums': [{'t': c('c2', '47.02.', -1.2), 's': '47.02 in'}, {'t': c('c3', '2,451 pounds.', -1.4), 's': '2,451 lb'}]}]),
                             card('calc', [70, 130, 830], 0.3, fs=56, title='The shift rule', lines=[
@@ -188,7 +188,7 @@ def v4():
 
 # ---------------------------------------------------------------- v5 Mistakes and recap
 def v5():
-    v = WBVideo(F + '/v5', 'wb-2-v5', 2, 5, 'Mistakes and recap', 'Five ways to miss a bad loading', music=1, poster=8.0, verify=[VERIFY_POH])
+    v = WBVideo(F + '/v5', 'wb-2-v5', 2, 5, 'Mistakes and recap', 'Five ways to miss a bad loading', music=1, poster=15.0, verify=[VERIFY_POH])
     c = v.cue
     b1 = v.line('b1', 'Mistake one: under the maximum, so it must be fine. Weight is only the first check. You also check the CG and every baggage area. An airplane can be light, and still be unsafe to fly.', 'wbh-1-2', 'phak-10-3')
     v.shot('TEACH', 'Only the weight', '3D: the loaded airplane; the weight check is green, the balance check red',
@@ -201,7 +201,7 @@ def v5():
            [b2], sfx=RAMP)
     b3 = v.line('b3', 'Mistake three: reading the forward limit at the wrong weight. It is 35 inches only when the airplane is light. At 2,447 pounds, it is already close to 40. Go across at your own weight, and read the limit there.', 'tcds', 'wb-sheet')
     v.shot('TEACH', 'The sloping limit', 'The envelope: the forward limit read low down, then at the real weight',
-           'wbf', wb(flat='sky', cards=[card('env', [110, 100, 900], 0.2, fs=30, show=show((c('b3', '35 inches', -0.9), 'fwd0')), lim=[{'t': [0.4, '@end'], 'k': 'fwd'}], pts=[{'t': c('b3', '2,447 pounds,', -1.4), 'cg': 39.97, 'w': 2447, 'name': 'Forward limit here', 'dx': 16, 'dy': 24, 'nums': [{'t': c('b3', 'close to 40.', -0.6), 's': 'about 40 in'}]}]),
+           'wbf', wb(**open_sky(), cards=[card('env', [110, 100, 900], 0.2, fs=30, show=show((c('b3', '35 inches', -0.9), 'fwd0')), lim=[{'t': [0.4, '@end'], 'k': 'fwd'}], pts=[{'t': c('b3', '2,447 pounds,', -1.4), 'cg': 39.97, 'w': 2447, 'name': 'Forward limit here', 'dx': 16, 'dy': 24, 'nums': [{'t': c('b3', 'close to 40.', -0.6), 's': 'about 40 in'}]}]),
                                         card('terms', [1090, 330, 740], c('b3', 'Mistake three:', 0.2), fs=36, items=[item(c('b3', 'reading the forward', -0.2), 'Use your weight', 'Go across at your takeoff weight, then read the limit')])]),
            [b3])
     b4 = v.line('b4', 'Mistake four: changing the total weight after a shift. The bag is still on board. Only its arm changed. If your total changed, look for an arithmetic mistake.', 'phak-10-10')
@@ -214,7 +214,7 @@ def v5():
     c2 = v.line('c2', 'Now open Study. Finish the worksheet, plot the point yourself, and then move the duffel. The checkride asks for the same thing: find a loading that is out of limits, and fix it.', 'acs-if')
     v.shot('TEACH', 'Recap', 'Board: the module in four steps, then on to Study',
            'wboard', board('Before every flight', [
-               item(c('c1', 'find the takeoff', -0.2), 'Find the weight and the CG'), item(c('c1', 'Put the point', -0.2), 'Plot the point', 'Inside the envelope, or not'), item(c('c1', 'Check each', -0.2), 'Check each baggage area'), item(c('c1', 'If it fails,', -0.2), 'If it fails, move weight', 'Then check everything again'), item(c('c2', 'Now open Study.', -0.2), 'Next: Study', 'Skills: The loading worksheet, and Moving weight', big='▶')], cols=2, flat='sec'),
+               item(c('c1', 'find the takeoff', -0.2), 'Find the weight and the CG'), item(c('c1', 'Put the point', -0.2), 'Plot the point', 'Inside the envelope, or not'), item(c('c1', 'Check each', -0.2), 'Check each baggage area'), item(c('c1', 'If it fails,', -0.2), 'If it fails, move weight', 'Then check everything again'), item(c('c2', 'Now open Study.', -0.2), 'Next: Study', 'The loading worksheet and the envelope, then Same weight, different balance', big='▶')], cols=2, flat='sec'),
            [c1, c2])
     v.save()
 

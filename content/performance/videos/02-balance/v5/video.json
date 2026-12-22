@@ -5,7 +5,7 @@
  "type": "Mistakes and recap",
  "title": "Five ways to miss a bad loading",
  "music": 1,
- "poster": 8.0,
+ "poster": 15.0,
  "verify": [
   "The 172S arms (front seats 37, Baggage Area 1 95, Baggage Area 2 123), the 8 lb taxi fuel and the course airplane (1,705 lb at 40.00 in, fictional) are training numbers: check them in the POH/AFM and the weight and balance record of the airplane you fly."
  ],
@@ -214,7 +214,57 @@
    "about": "The envelope: the forward limit read low down, then at the real weight",
    "demo": "wbf",
    "cfg": {
-    "flat": "sky",
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
     "cards": [
      {
       "type": "env",
@@ -439,7 +489,7 @@
      {
       "t": "@c2>Now open Study.-0.2",
       "head": "Next: Study",
-      "body": "Skills: The loading worksheet, and Moving weight",
+      "body": "The loading worksheet and the envelope, then Same weight, different balance",
       "big": "▶"
      }
     ],

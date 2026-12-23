@@ -1,0 +1,882 @@
+{
+ "id": "as-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "How it works",
+ "title": "The big ring around it: the Mode C veil",
+ "music": 4,
+ "poster": 26,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A huge thin circle",
+   "about": "The chart: a thin magenta circle, 30 miles around Riverbend, lights up; the blue circles of Class B are much smaller",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -42,
+       -37,
+       64,
+       23
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@a1>Look at+0.04",
+         "@end"
+        ],
+        "id": "b-veil"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at this thin circle around Riverbend. It is huge:+0.04",
+       "@a1>Look at this thin circle around Riverbend. It is huge: {30|thirty} miles in every direction.+0.04"
+      ],
+      "text": "30 miles",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a1>Look at this thin circle around Riverbend. It is huge: {30|thirty} miles in every direction. Many students think that all of it is Class B.+0.04",
+       "@end"
+      ],
+      "text": "Not Class B",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at this thin circle around Riverbend. It is huge: {30|thirty} miles in every direction. Many students think that all of it is Class B. It is not.",
+     "cite": [
+      "aim-3-2-3",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The Mode C veil",
+   "about": "3D: a very wide, thin ring round Riverbend, from the ground up to 10,000 feet; Class B stands small in its middle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      14,
+      -78,
+      26000
+     ],
+     "t": [
+      38,
+      -6,
+      1500
+     ],
+     "hfov": 56
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     },
+     {
+      "k": "VEIL",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 30
+      },
+      "lo": "sfc",
+      "hi": 10000,
+      "t": "@b1+0.3",
+      "grow": 1.4,
+      "fill": 0.3
+     }
+    ],
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@b1>It is called+0.04",
+       "@b1>It is called the Mode C veil.+0.04"
+      ],
+      "text": "Mode C veil",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>It is called the Mode C veil.+0.04",
+       "@b1>It is called the Mode C veil. Mode C is the part of your transponder that sends your height. And that is all it asks for.+0.04"
+      ],
+      "text": "Mode C = sends your height",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>It is called the Mode C veil. Mode C is the part of your transponder that sends your height. And that is all it asks for. From the ground+0.04",
+       "@b1>It is called the Mode C veil. Mode C is the part of your transponder that sends your height. And that is all it asks for. From the ground up to {10,000|ten thousand} feet, your airplane must show itself,+0.04"
+      ],
+      "text": "Ground to 10,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>It is called the Mode C veil. Mode C is the part of your transponder that sends your height. And that is all it asks for. From the ground up to {10,000|ten thousand} feet, your airplane must show itself,+0.04",
+       "@end"
+      ],
+      "text": "Transponder + ADS-B Out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It is called the Mode C veil. Mode C is the part of your transponder that sends your height. And that is all it asks for. From the ground up to {10,000|ten thousand} feet, your airplane must show itself, with a transponder that sends your height, and with A D S B Out.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-215",
+      "cfr-91-225"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Like a bicycle light",
+   "about": "Drawn: a bicycle in the evening with its light on; then the words: no call, no clearance, just be seen",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"180\" y=\"250\" width=\"1560\" height=\"730\" rx=\"36\" fill=\"#F7B98A\"/><clipPath id=\"bk\"><rect x=\"180\" y=\"250\" width=\"1560\" height=\"730\" rx=\"36\"/></clipPath><g clip-path=\"url(#bk)\"><rect x=\"180\" y=\"250\" width=\"1560\" height=\"210\" fill=\"#8FB4D9\"/><path d=\"M180 420C520 380 980 470 1740 400V640H180Z\" fill=\"#F4CDA6\"/><circle cx=\"430\" cy=\"560\" r=\"84\" fill=\"#FFE27A\"/><path d=\"M180 640C480 560 900 620 1740 560V900H180Z\" fill=\"#7C9B63\"/><rect x=\"180\" y=\"880\" width=\"1560\" height=\"120\" fill=\"#5D6A73\"/><path d=\"M200 944H1740\" stroke=\"#fff\" stroke-width=\"7\" stroke-dasharray=\"46 36\"/><circle cx=\"620\" cy=\"790\" r=\"118\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"16\"/><circle cx=\"620\" cy=\"790\" r=\"104\" fill=\"none\" stroke=\"#C9D2D8\" stroke-width=\"5\"/><path d=\"M620 790L724 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L516 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L620 894\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L620 686\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L693 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L547 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L693 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L547 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><circle cx=\"980\" cy=\"790\" r=\"118\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"16\"/><circle cx=\"980\" cy=\"790\" r=\"104\" fill=\"none\" stroke=\"#C9D2D8\" stroke-width=\"5\"/><path d=\"M980 790L1084 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L876 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L980 894\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L980 686\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L1053 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L907 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L1053 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L907 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M620 790L728 610H934L800 790H620M728 610L800 790M934 610L980 790\"/></g><g fill=\"none\" stroke=\"#14181B\" stroke-width=\"14\" stroke-linecap=\"round\"><path d=\"M728 610L714 560M680 556H750M934 610L920 548L972 536\"/></g><circle cx=\"800\" cy=\"790\" r=\"22\" fill=\"#14181B\"/><rect x=\"1006\" y=\"632\" width=\"62\" height=\"46\" rx=\"12\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M940 640L1008 652\" stroke=\"#14181B\" stroke-width=\"10\"/><circle cx=\"560\" cy=\"640\" r=\"20\" fill=\"#E5261B\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M580 648L640 690\" stroke=\"#14181B\" stroke-width=\"8\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Think of a bicycle in the evening. You do not ask anybody for permission to ride. But your+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"180\" y=\"250\" width=\"1560\" height=\"730\" rx=\"36\" fill=\"#F7B98A\"/><clipPath id=\"bk\"><rect x=\"180\" y=\"250\" width=\"1560\" height=\"730\" rx=\"36\"/></clipPath><g clip-path=\"url(#bk)\"><rect x=\"180\" y=\"250\" width=\"1560\" height=\"210\" fill=\"#8FB4D9\"/><path d=\"M180 420C520 380 980 470 1740 400V640H180Z\" fill=\"#F4CDA6\"/><circle cx=\"430\" cy=\"560\" r=\"84\" fill=\"#FFE27A\"/><path d=\"M180 640C480 560 900 620 1740 560V900H180Z\" fill=\"#7C9B63\"/><rect x=\"180\" y=\"880\" width=\"1560\" height=\"120\" fill=\"#5D6A73\"/><path d=\"M200 944H1740\" stroke=\"#fff\" stroke-width=\"7\" stroke-dasharray=\"46 36\"/><path d=\"M1068 640L1740 470V880L1068 672Z\" fill=\"#FFF3A6\" fill-opacity=\".85\"/><circle cx=\"620\" cy=\"790\" r=\"118\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"16\"/><circle cx=\"620\" cy=\"790\" r=\"104\" fill=\"none\" stroke=\"#C9D2D8\" stroke-width=\"5\"/><path d=\"M620 790L724 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L516 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L620 894\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L620 686\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L693 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L547 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L693 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M620 790L547 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><circle cx=\"980\" cy=\"790\" r=\"118\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"16\"/><circle cx=\"980\" cy=\"790\" r=\"104\" fill=\"none\" stroke=\"#C9D2D8\" stroke-width=\"5\"/><path d=\"M980 790L1084 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L876 790\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L980 894\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L980 686\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L1053 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L907 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L1053 717\" stroke=\"#8A97A1\" stroke-width=\"3\"/><path d=\"M980 790L907 863\" stroke=\"#8A97A1\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M620 790L728 610H934L800 790H620M728 610L800 790M934 610L980 790\"/></g><g fill=\"none\" stroke=\"#14181B\" stroke-width=\"14\" stroke-linecap=\"round\"><path d=\"M728 610L714 560M680 556H750M934 610L920 548L972 536\"/></g><circle cx=\"800\" cy=\"790\" r=\"22\" fill=\"#14181B\"/><rect x=\"1006\" y=\"632\" width=\"62\" height=\"46\" rx=\"12\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M940 640L1008 652\" stroke=\"#14181B\" stroke-width=\"10\"/><circle cx=\"560\" cy=\"640\" r=\"20\" fill=\"#E5261B\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M580 648L640 690\" stroke=\"#14181B\" stroke-width=\"8\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Think of a bicycle in the evening.+0.04",
+       "@c1>Think of a bicycle in the evening. You do not ask anybody for permission to ride.+0.04"
+      ],
+      "text": "No permission needed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Think of a bicycle in the evening. You do not ask anybody for permission to ride.+0.04",
+       "@c2"
+      ],
+      "text": "But the light is on",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c2>The veil is the same.+0.04",
+       "@c2>The veil is the same. No call. No clearance.+0.04"
+      ],
+      "text": "No call, no clearance",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c2>The veil is the same. No call. No clearance.+0.04",
+       "@end"
+      ],
+      "text": "Just be seen",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Think of a bicycle in the evening. You do not ask anybody for permission to ride. But your light must be on, so that others see you.",
+     "cite": []
+    },
+    {
+     "id": "c2",
+     "text": "The veil is the same. No call. No clearance. Just your light: the transponder.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-215"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A flight under the cake",
+   "about": "The chart: your airplane flies from Aviationary east to Orchard; it crosses the thin magenta circle, then the outer blue circle, and lands",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -8,
+       -14,
+       40,
+       13
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         "@d1>Watch a flight+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          22.5,
+          -2
+         ]
+        ],
+        "d": 1.4,
+        "w": 9,
+        "tone": "#FF5E1A",
+        "dash": true
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles,+0.04",
+         "@d2"
+        ],
+        "id": "b-veil"
+       },
+       {
+        "t": [
+         "@d2>A little later,+0.04",
+         "@d2>A little later, the outer shelf of Class B is above you. It begins at {5,000|five thousand}.+0.04"
+        ],
+        "id": "b-shelf2"
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 0.2,
+         "y": 0,
+         "hdg": 95
+        },
+        {
+         "t": "@d1>Watch a flight from Aviationary to Orchard,+0.04",
+         "x": 1.4,
+         "y": -0.1,
+         "hdg": 95
+        },
+        {
+         "t": "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles,+0.54",
+         "x": 10.6,
+         "y": -0.95,
+         "hdg": 95
+        },
+        {
+         "t": "@d2",
+         "x": 13.4,
+         "y": -1.2,
+         "hdg": 95
+        },
+        {
+         "t": "@d2>A little later, the outer shelf of Class B is+0.04",
+         "x": 18.4,
+         "y": -1.65,
+         "hdg": 95
+        },
+        {
+         "t": "@d2$",
+         "x": 22.3,
+         "y": -2,
+         "hdg": 95
+        }
+       ],
+       "s": 1.05
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Watch a flight from Aviationary to Orchard,+0.04",
+       "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles,+0.04"
+      ],
+      "text": "3,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles,+0.04",
+       "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles, you cross the circle. What do you do?+0.04"
+      ],
+      "text": "Into the veil",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles, you cross the circle. What do you do?+0.04",
+       "@d2"
+      ],
+      "text": "Transponder is on: go",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d2>A little later, the outer shelf of Class B is above you.+0.04",
+       "@d2>A little later, the outer shelf of Class B is above you. It begins at {5,000|five thousand}. You stay below it, and you land at Orchard.+0.04"
+      ],
+      "text": "Shelf above you: 5,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d2>A little later, the outer shelf of Class B is above you. It begins at {5,000|five thousand}. You stay below it, and you land at Orchard.+0.04",
+       "@end"
+      ],
+      "text": "No clearance, no call",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Watch a flight from Aviationary to Orchard, at {3,500|three thousand five hundred} feet. After about {10|ten} miles, you cross the circle. What do you do? Nothing. You already checked that the transponder is on.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-215"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "A little later, the outer shelf of Class B is above you. It begins at {5,000|five thousand}. You stay below it, and you land at Orchard. No clearance, and no call to Riverbend.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "An exception for very old airplanes",
+   "about": "3D: your Cessna under the outer shelf, on the way to Orchard; the words: very old airplanes without electricity",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      14.6,
+      -9.4,
+      4700
+     ],
+     "t": [
+      24,
+      -1.8,
+      2900
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         17.5,
+         -5.5,
+         3500
+        ],
+        "hdg": 66
+       },
+       {
+        "t": 14,
+        "p": [
+         18.8,
+         -4.95,
+         3500
+        ],
+        "hdg": 66
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>There is an exception for a few+0.04",
+       "@end"
+      ],
+      "text": "Except: no electrical system",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "There is an exception for a few very old airplanes that were built without an electrical system. Yours is not one of them.",
+     "cite": [
+      "cfr-91-215",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The chart: Orchard is ringed; after a pause the big thin circle lights up: Orchard is inside it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -8,
+       -14,
+       40,
+       13
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@f1>Your turn. Your transponder stops working. You want to fly+0.04",
+         "@end"
+        ],
+        "x": 22.5,
+        "y": -2,
+        "r": 74
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@f2",
+         "@end"
+        ],
+        "id": "b-veil"
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         -1,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          22.5,
+          -2
+         ]
+        ],
+        "d": 0.1,
+        "w": 8,
+        "tone": "#FF5E1A",
+        "dash": true
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 0.4,
+         "y": 0,
+         "hdg": 95
+        },
+        {
+         "t": "@end",
+         "x": 1.2,
+         "y": -0.1,
+         "hdg": 95
+        }
+       ],
+       "s": 1.05
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "May you go?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. Your transponder+0.04",
+       "@f1$+0.1"
+      ],
+      "text": "No transponder",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f2",
+       "@f2>No. Orchard is inside the veil.+0.04"
+      ],
+      "text": "No: inside the veil",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@f2>No. Orchard is inside the veil.+0.04",
+       "@end"
+      ],
+      "text": "Ask ATC first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Your transponder stops working. You want to fly to Orchard, low, far below Class B. May you just go?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f2",
+     "text": "No. Orchard is inside the veil. You ask air traffic control first, before the flight. Only if they agree may you go.",
+     "cite": [
+      "cfr-91-215",
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

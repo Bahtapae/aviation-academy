@@ -1,0 +1,964 @@
+{
+ "id": "as-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "Who may fly in Class B, and in which airplane",
+ "music": 3,
+ "poster": 46,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two questions",
+   "about": "3D: your Cessna under the outer shelf of Class B, with Riverbend ahead; the words: the pilot, and the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      15.6,
+      -15.4,
+      4400
+     ],
+     "t": [
+      31,
+      -7.2,
+      3300
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         20.4,
+         -12.6,
+         3800
+        ],
+        "hdg": 66
+       },
+       {
+        "t": 16,
+        "p": [
+         21.6,
+         -12.1,
+         3800
+        ],
+        "hdg": 66
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Before you even ask for that clearance, there are+0.04",
+       "@a1>Before you even ask for that clearance, there are two questions.+0.04"
+      ],
+      "text": "Two questions",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Before you even ask for that clearance, there are two questions.+0.04",
+       "@a1>Before you even ask for that clearance, there are two questions. Is the pilot ready for Class B?+0.04"
+      ],
+      "text": "1  The pilot?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a1>Before you even ask for that clearance, there are two questions. Is the pilot ready for Class B?+0.04",
+       "@end"
+      ],
+      "text": "2  The airplane?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before you even ask for that clearance, there are two questions. Is the pilot ready for Class B? And is the airplane ready?",
+     "cite": [
+      "cfr-91-131",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The pilot",
+   "about": "A list: private pilot, yes; student with an instructor, yes; student alone, only with special training",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       420,
+       230,
+       1080
+      ],
+      "t": [
+       "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does.-0.26",
+       "@end"
+      ],
+      "fs": 66,
+      "items": [
+       {
+        "t": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does.+0.04",
+        "name": "Private pilot",
+        "ok": true,
+        "vt": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does.+0.04"
+       },
+       {
+        "t": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does. With a private pilot certificate, you may ask.+0.04",
+        "name": "Student with an instructor",
+        "ok": true,
+        "vt": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does. With a private pilot certificate, you may ask.+0.04"
+       },
+       {
+        "t": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does. With a private pilot certificate, you may ask. As a student, you may fly here with your instructor.+0.04",
+        "name": "Student alone: special training",
+        "ok": true,
+        "vt": "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does. With a private pilot certificate, you may ask. As a student, you may fly here with your instructor.+0.04"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The pilot first.+0.04",
+       "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does.-0.26"
+      ],
+      "svg": "<rect x=\"375\" y=\"335\" width=\"170\" height=\"170\" rx=\"34\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"460\" y=\"469\" text-anchor=\"middle\" style=\"font:850 139px Archivo;fill:#fff\">C</text><rect x=\"575\" y=\"335\" width=\"170\" height=\"170\" rx=\"34\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"469\" text-anchor=\"middle\" style=\"font:850 139px Archivo;fill:#fff\">D</text><rect x=\"842\" y=\"370\" width=\"756\" height=\"86\" rx=\"17\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"1220\" y=\"434\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">No certificate asked</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The pilot first. Class C and D did not ask for a certificate.+0.04",
+       "@b1>The pilot first. Class C and D did not ask for a certificate. Class B does.-0.26"
+      ],
+      "svg": "<rect x=\"575\" y=\"575\" width=\"170\" height=\"170\" rx=\"34\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"709\" text-anchor=\"middle\" style=\"font:850 139px Archivo;fill:#fff\">B</text><rect x=\"877\" y=\"610\" width=\"685\" height=\"86\" rx=\"17\" fill=\"#fff\" stroke=\"#BF3E00\" stroke-width=\"5\"/><text x=\"1220\" y=\"674\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#BF3E00\">Certificate needed</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The pilot",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The pilot first. Class C and D did not ask for a certificate. Class B does. With a private pilot certificate, you may ask. As a student, you may fly here with your instructor. And alone? Only with special training.",
+     "cite": [
+      "cfr-91-131",
+      "cfr-61-95"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A signature in your logbook",
+   "about": "Drawn: a page of a student logbook: trained for solo flight in Riverbend Class B; the instructor signs it; a stamp: 90 days",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(-2 620 580)\"><rect x=\"180\" y=\"270\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#C9D2D8\"/><rect x=\"160\" y=\"250\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M250 250V870\" stroke=\"#F0A8B4\" stroke-width=\"5\"/><path d=\"M160 430H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 512H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 594H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 676H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 758H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 840H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><text x=\"290\" y=\"350\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"60\" fill=\"#14181B\">Student logbook</text><text x=\"290\" y=\"480\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"44\" fill=\"#14181B\">Trained for solo flight in</text><text x=\"290\" y=\"562\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#1257C4\">Riverbend Class B</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(-2 620 580)\"><rect x=\"180\" y=\"270\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#C9D2D8\"/><rect x=\"160\" y=\"250\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M250 250V870\" stroke=\"#F0A8B4\" stroke-width=\"5\"/><path d=\"M160 430H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 512H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 594H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 676H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 758H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 840H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><text x=\"290\" y=\"350\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"60\" fill=\"#14181B\">Student logbook</text><text x=\"290\" y=\"480\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"44\" fill=\"#14181B\">Trained for solo flight in</text><text x=\"290\" y=\"562\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#1257C4\">Riverbend Class B</text><path d=\"M300 742C330 660 350 660 346 720C342 780 380 700 404 700C424 700 404 748 430 742C460 736 456 690 490 690C516 690 480 760 520 744C560 728 580 690 640 712C690 730 720 716 760 700\" fill=\"none\" stroke=\"#1D3F8F\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M290 772H760\" stroke=\"#14181B\" stroke-width=\"4\"/><text x=\"290\" y=\"818\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"34\" fill=\"#56616A\">Flight instructor</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(-2 620 580)\"><rect x=\"180\" y=\"270\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#C9D2D8\"/><rect x=\"160\" y=\"250\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M250 250V870\" stroke=\"#F0A8B4\" stroke-width=\"5\"/><path d=\"M160 430H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 512H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 594H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 676H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 758H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 840H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><text x=\"290\" y=\"350\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"60\" fill=\"#14181B\">Student logbook</text><text x=\"290\" y=\"480\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"44\" fill=\"#14181B\">Trained for solo flight in</text><text x=\"290\" y=\"562\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#1257C4\">Riverbend Class B</text><path d=\"M300 742C330 660 350 660 346 720C342 780 380 700 404 700C424 700 404 748 430 742C460 736 456 690 490 690C516 690 480 760 520 744C560 728 580 690 640 712C690 730 720 716 760 700\" fill=\"none\" stroke=\"#1D3F8F\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M290 772H760\" stroke=\"#14181B\" stroke-width=\"4\"/><text x=\"290\" y=\"818\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"34\" fill=\"#56616A\">Flight instructor</text><g transform=\"translate(75 205) rotate(-8 860 480)\"><rect x=\"735\" y=\"410\" width=\"250\" height=\"150\" rx=\"20\" fill=\"#fff\" fill-opacity=\".9\" stroke=\"#C62A1F\" stroke-width=\"9\"/><text x=\"860\" y=\"482\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"70\" fill=\"#C62A1F\">90</text><text x=\"860\" y=\"534\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"42\" fill=\"#C62A1F\">days</text></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Your instructor teaches you+0.04",
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B.+0.04"
+      ],
+      "text": "Ground and flight training",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B.+0.04",
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for+0.04"
+      ],
+      "text": "They sign it",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for+0.04",
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for {90|ninety} days,+0.04"
+      ],
+      "text": "Good for 90 days",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for {90|ninety} days,+0.04",
+       "@end"
+      ],
+      "text": "Only for this place",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Your instructor teaches you on the ground, and in the air, in this exact Class B. Then they sign your logbook. That signature is good for {90|ninety} days, and only for this one place. For another Class B, you start again.",
+     "cite": [
+      "cfr-61-95"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Landing alone",
+   "about": "3D: your Cessna comes down to the runway of Riverbend, with the city behind; then the words: 12 biggest airports, no solo students",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      33.0,
+      -14.4,
+      3700
+     ],
+     "t": [
+      40.2,
+      -6,
+      1300
+     ],
+     "hfov": 50
+    },
+    "air": [],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         35.6,
+         -10.8,
+         2500
+        ],
+        "hdg": 48
+       },
+       {
+        "t": 20,
+        "p": [
+         38.2,
+         -8.4,
+         1750
+        ],
+        "hdg": 48,
+        "pitch": -3
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         43.6,
+         -3.4,
+         2200
+        ],
+        "hdg": 228
+       },
+       {
+        "t": 20,
+        "p": [
+         41.2,
+         -5.4,
+         1450
+        ],
+        "hdg": 228
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#1D5FA8"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>To land at Riverbend alone, you need that training at+0.04",
+       "@d1>To land at Riverbend alone, you need that training at this very airport.+0.04"
+      ],
+      "text": "Trained at this very airport",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>To land at Riverbend alone, you need that training at this very airport.+0.04",
+       "@end"
+      ],
+      "text": "12 biggest: never alone as a student",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "To land at Riverbend alone, you need that training at this very airport. And at {12|twelve} of the biggest airports, like Atlanta or Los Angeles, a student may not land alone at all.",
+     "cite": [
+      "cfr-61-95",
+      "cfr-91-131",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The airplane",
+   "about": "Drawn: a round radar screen where your airplane has a name and a height; a list: two-way radio, transponder with altitude, ADS-B Out",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Now the airplane. It needs three things. A radio, to talk and to listen.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g><path d=\"M574 586L640 530\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"646\" y=\"520\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#fff\">172AV</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g><path d=\"M574 586L640 530\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"646\" y=\"520\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#fff\">172AV</text><text x=\"646\" y=\"574\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#FFD0B5\">035</text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1160,
+       330,
+       690
+      ],
+      "t": [
+       "@e1>Now the airplane. It needs three things.-0.26",
+       "@end"
+      ],
+      "fs": 52,
+      "items": [
+       {
+        "t": "@e1>Now the airplane. It needs three things.+0.04",
+        "name": "Two-way radio",
+        "ok": true,
+        "vt": "@e1>Now the airplane. It needs three things.+0.04"
+       },
+       {
+        "t": "@e1>Now the airplane. It needs three things. A radio, to talk and to listen.+0.04",
+        "name": "Transponder with altitude",
+        "ok": true,
+        "vt": "@e1>Now the airplane. It needs three things. A radio, to talk and to listen.+0.04"
+       },
+       {
+        "t": "@e1>Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends your height.+0.04",
+        "name": "ADS-B Out",
+        "ok": true,
+        "vt": "@e1>Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends your height.+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1",
+       "@e1>Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends your height. And A D S B Out.+0.04"
+      ],
+      "text": "The airplane",
+      "xy": [
+       1480,
+       200
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends your height. And A D S B Out.+0.04",
+       "@end"
+      ],
+      "text": "The same as in Class C",
+      "xy": [
+       1480,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the airplane. It needs three things. A radio, to talk and to listen. A transponder that also sends your height. And A D S B Out. The same equipment as in Class C.",
+     "cite": [
+      "cfr-91-131",
+      "cfr-91-215",
+      "cfr-91-225",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: 100 days",
+   "about": "The logbook page with a stamp that says 100 days; after a pause: no, get a new signature first",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(-2 620 580)\"><rect x=\"180\" y=\"270\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#C9D2D8\"/><rect x=\"160\" y=\"250\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M250 250V870\" stroke=\"#F0A8B4\" stroke-width=\"5\"/><path d=\"M160 430H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 512H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 594H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 676H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 758H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 840H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><text x=\"290\" y=\"350\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"60\" fill=\"#14181B\">Student logbook</text><text x=\"290\" y=\"480\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"44\" fill=\"#14181B\">Trained for solo flight in</text><text x=\"290\" y=\"562\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#1257C4\">Riverbend Class B</text><path d=\"M300 742C330 660 350 660 346 720C342 780 380 700 404 700C424 700 404 748 430 742C460 736 456 690 490 690C516 690 480 760 520 744C560 728 580 690 640 712C690 730 720 716 760 700\" fill=\"none\" stroke=\"#1D3F8F\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M290 772H760\" stroke=\"#14181B\" stroke-width=\"4\"/><text x=\"290\" y=\"818\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"34\" fill=\"#56616A\">Flight instructor</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f0>Your turn. You are a student, alone. Your signature is+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(-2 620 580)\"><rect x=\"180\" y=\"270\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#C9D2D8\"/><rect x=\"160\" y=\"250\" width=\"900\" height=\"620\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M250 250V870\" stroke=\"#F0A8B4\" stroke-width=\"5\"/><path d=\"M160 430H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 512H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 594H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 676H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 758H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><path d=\"M160 840H1060\" stroke=\"#CFE0EC\" stroke-width=\"3\"/><text x=\"290\" y=\"350\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"60\" fill=\"#14181B\">Student logbook</text><text x=\"290\" y=\"480\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"44\" fill=\"#14181B\">Trained for solo flight in</text><text x=\"290\" y=\"562\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#1257C4\">Riverbend Class B</text><path d=\"M300 742C330 660 350 660 346 720C342 780 380 700 404 700C424 700 404 748 430 742C460 736 456 690 490 690C516 690 480 760 520 744C560 728 580 690 640 712C690 730 720 716 760 700\" fill=\"none\" stroke=\"#1D3F8F\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M290 772H760\" stroke=\"#14181B\" stroke-width=\"4\"/><text x=\"290\" y=\"818\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"34\" fill=\"#56616A\">Flight instructor</text><g transform=\"translate(75 205) rotate(-8 860 480)\"><rect x=\"735\" y=\"410\" width=\"250\" height=\"150\" rx=\"20\" fill=\"#fff\" fill-opacity=\".9\" stroke=\"#C62A1F\" stroke-width=\"9\"/><text x=\"860\" y=\"482\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"70\" fill=\"#C62A1F\">100</text><text x=\"860\" y=\"534\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"42\" fill=\"#C62A1F\">days</text></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f0>Your turn. You are+0.04",
+       "@f0$+0.1"
+      ],
+      "text": "Student, alone",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1",
+       "@f1>No. {90|ninety} days is the limit.+0.04"
+      ],
+      "text": "No: 90 is the limit",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@f1>No. {90|ninety} days is the limit.+0.04",
+       "@end"
+      ],
+      "text": "New signature first",
+      "xy": [
+       1480,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1190,
+       340,
+       600
+      ],
+      "t": [
+       "@f0$+0.1",
+       "@f1-0.1"
+      ],
+      "fs": 32,
+      "a": "@f0$+0.1",
+      "b": "@f1-0.1",
+      "text": "May you ask?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f0",
+     "text": "Your turn. You are a student, alone. Your signature is {100|one hundred} days old. May you ask for the clearance?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "f1",
+     "text": "No. {90|ninety} days is the limit. First you fly with your instructor again, and get a new signature.",
+     "cite": [
+      "cfr-61-95"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f0$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: a broken transponder",
+   "about": "3D: your Cessna in front of the shelf of Class B; after a pause: no, the airplane is not ready",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4,
+      -17,
+      7000
+     ],
+     "t": [
+      33,
+      -6.4,
+      3300
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         13.6,
+         -13.0,
+         4500
+        ],
+        "hdg": 78
+       },
+       {
+        "t": 26,
+        "p": [
+         15.8,
+         -12.5,
+         4500
+        ],
+        "hdg": 78
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@g0>And a private pilot, whose+0.04",
+       "@g0$+0.1"
+      ],
+      "text": "Transponder broken",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@g1",
+       "@g1>Also no, unless the controllers agree to it. And you ask them for that at least an hour before.+0.04"
+      ],
+      "text": "No, unless ATC agrees",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@g1>Also no, unless the controllers agree to it. And you ask them for that at least an hour before.+0.04",
+       "@end"
+      ],
+      "text": "Both must be ready",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       620,
+       90,
+       680
+      ],
+      "t": [
+       "@g0$+0.1",
+       "@g1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g0$+0.1",
+      "b": "@g1-0.1",
+      "text": "Yes or no?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g0",
+     "text": "And a private pilot, whose transponder is broken?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "g1",
+     "text": "Also no, unless the controllers agree to it. And you ask them for that at least an hour before. The pilot is ready, but the airplane is not.",
+     "cite": [
+      "cfr-91-215",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g0$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

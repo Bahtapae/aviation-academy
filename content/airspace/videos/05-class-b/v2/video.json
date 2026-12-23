@@ -1,0 +1,1134 @@
+{
+ "id": "as-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "How it works",
+ "title": "The one word you need: cleared",
+ "music": 2,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Not enough here",
+   "about": "3D: from behind your Cessna: the blue layers of Class B fill the sky ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4,
+      -17,
+      7000
+     ],
+     "t": [
+      33,
+      -6.4,
+      3300
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         13.6,
+         -13.0,
+         4500
+        ],
+        "hdg": 78
+       },
+       {
+        "t": 20,
+        "p": [
+         15.8,
+         -12.5,
+         4500
+        ],
+        "hdg": 78
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>You want to fly through Class B. In Class C and D,+0.04",
+       "@a1>You want to fly through Class B. In Class C and D, they say your call sign, and you may go in.+0.04"
+      ],
+      "text": "C and D: your call sign",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>You want to fly through Class B. In Class C and D, they say your call sign, and you may go in.+0.04",
+       "@end"
+      ],
+      "text": "B: that is not enough",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You want to fly through Class B. In Class C and D, they say your call sign, and you may go in. Here, that is not enough.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two doors",
+   "about": "Drawn: two doors; the first, with the letters C and D, opens when your name is said; the second, with the letter B, stays shut until somebody says come in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"810\" width=\"1920\" height=\"270\" fill=\"#6FA657\"/><rect y=\"810\" width=\"1920\" height=\"12\" fill=\"#A5D17B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"371.0\" y=\"226\" width=\"378\" height=\"584\" rx=\"8\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"395.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"#A0468C\"/><rect x=\"435.0\" y=\"440\" width=\"115\" height=\"130\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"435.0\" y=\"600\" width=\"115\" height=\"160\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"570.0\" y=\"440\" width=\"115\" height=\"130\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"570.0\" y=\"600\" width=\"115\" height=\"160\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><circle cx=\"691.0\" cy=\"558\" r=\"17\" fill=\"#F6C945\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"395.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"440\" y=\"290\" width=\"241\" height=\"112\" rx=\"22\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"560\" y=\"378\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#A0468C\">C D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Think of two doors. One opens as soon as+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"371.0\" y=\"226\" width=\"378\" height=\"584\" rx=\"8\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"395.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"#FFF6D8\"/><path d=\"M395.0 250L245.0 296V856L395.0 810Z\" fill=\"#A0468C\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"/><circle cx=\"273.0\" cy=\"598\" r=\"13\" fill=\"#F6C945\" stroke=\"#14181B\" stroke-width=\"4\"/><rect x=\"395.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"440\" y=\"290\" width=\"241\" height=\"112\" rx=\"22\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"560\" y=\"378\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#A0468C\">C D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"1171.0\" y=\"226\" width=\"378\" height=\"584\" rx=\"8\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"1195.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"#1257C4\"/><rect x=\"1235.0\" y=\"440\" width=\"115\" height=\"130\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"1235.0\" y=\"600\" width=\"115\" height=\"160\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"1370.0\" y=\"440\" width=\"115\" height=\"130\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><rect x=\"1370.0\" y=\"600\" width=\"115\" height=\"160\" rx=\"8\" fill=\"#fff\" fill-opacity=\".18\"/><circle cx=\"1491.0\" cy=\"558\" r=\"17\" fill=\"#F6C945\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"1195.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"1304\" y=\"290\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1360\" y=\"378\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#1257C4\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Think of two doors. One opens as soon as somebody says your name. The other stays shut, until somebody says: come in. Class B is the second door. You need a clearance. That is+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1171.0\" y=\"226\" width=\"378\" height=\"584\" rx=\"8\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"1195.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"#FFF6D8\"/><path d=\"M1195.0 250L1045.0 296V856L1195.0 810Z\" fill=\"#1257C4\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"/><circle cx=\"1073.0\" cy=\"598\" r=\"13\" fill=\"#F6C945\" stroke=\"#14181B\" stroke-width=\"4\"/><rect x=\"1195.0\" y=\"250\" width=\"330\" height=\"560\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"1304\" y=\"290\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1360\" y=\"378\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#1257C4\">B</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Think of two doors. One opens as soon as+0.04",
+       "@end"
+      ],
+      "text": "“172AV, …”",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>Think of two doors. One opens as soon as somebody says your name. The other stays shut, until somebody says:+0.04",
+       "@b1>Think of two doors. One opens as soon as somebody says your name. The other stays shut, until somebody says: come in. Class B is the second door.+0.04"
+      ],
+      "text": "“Come in”",
+      "xy": [
+       1360,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>Think of two doors. One opens as soon as somebody says your name. The other stays shut, until somebody says: come in. Class B is the second door.+0.04",
+       "@end"
+      ],
+      "text": "Clearance = a clear yes",
+      "xy": [
+       1360,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Think of two doors. One opens as soon as somebody says your name. The other stays shut, until somebody says: come in. Class B is the second door. You need a clearance. That is a clear yes from the controller.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wait for the word",
+   "about": "3D: your Cessna west of Class B; Approach says radar contact, and you wait outside; then Approach says cleared into the Class Bravo airspace",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4.5,
+      -20.5,
+      8000
+     ],
+     "t": [
+      33,
+      -8.2,
+      2600
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         12.9,
+         -14.4,
+         4500
+        ],
+        "hdg": 72
+       },
+       {
+        "t": "@t1$",
+        "p": [
+         15.0,
+         -13.7,
+         4500
+        ],
+        "hdg": 72
+       },
+       {
+        "t": "@c1>Are you in? No. They said your call sign. They even see you on radar. But nobody said cleared. So you stay outside.+0.04",
+        "p": [
+         16.4,
+         -13.5,
+         4500
+        ],
+        "hdg": 110,
+        "bank": 24
+       },
+       {
+        "t": "@c1$",
+        "p": [
+         15.6,
+         -14.9,
+         4500
+        ],
+        "hdg": 250,
+        "bank": 24
+       },
+       {
+        "t": "@t2+0.4",
+        "p": [
+         14.6,
+         -14.2,
+         4500
+        ],
+        "hdg": 340,
+        "bank": 24
+       },
+       {
+        "t": "@t2$",
+        "p": [
+         15.4,
+         -13.3,
+         4700
+        ],
+        "hdg": 432,
+        "bank": 0
+       },
+       {
+        "t": "@y2$+2.0",
+        "p": [
+         18.4,
+         -12.4,
+         5500
+        ],
+        "hdg": 432
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "app": [
+      40,
+      -6,
+      1300
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       170,
+       690
+      ],
+      "t": 0.2,
+      "fs": 40,
+      "h": 700
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Are you in? No.+0.04"
+      ],
+      "text": "No",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 90
+     },
+     {
+      "t": [
+       "@c1>Are you in? No. They said your call sign. They even see you on radar.+0.04",
+       "@c1>Are you in? No. They said your call sign. They even see you on radar. But nobody said cleared.+0.04"
+      ],
+      "text": "Nobody said “cleared”",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Are you in? No. They said your call sign. They even see you on radar. But nobody said cleared.+0.04",
+       "@t2"
+      ],
+      "text": "Stay outside, and wait",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "text": "Now the door is open",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Riverbend Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "two five miles west, four thousand five hundred, request clearance through the Class Bravo.",
+        "t": "@y1>Riverbend Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "app",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Riverbend Approach,"
+       },
+       {
+        "k": "r",
+        "s": "radar contact.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Riverbend Approach,"
+       }
+      ],
+      "hl": [
+       "r:hr"
+      ],
+      "strip": false
+     },
+     {
+      "id": "t2",
+      "who": "app",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "cleared into the Class Bravo airspace,",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "m",
+        "s": "maintain five thousand five hundred.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor, cleared into the Class Bravo airspace,"
+       }
+      ],
+      "hl": [
+       "c:hg",
+       "m:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Cleared into the Class Bravo airspace, maintain five thousand five hundred,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Cleared into the Class Bravo airspace, maintain five thousand five hundred,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y1",
+     "text": "Riverbend Approach, Cessna One Seven Two Alpha Victor, two five miles west, four thousand five hundred, request clearance through the Class Bravo.",
+     "cite": [
+      "aim-3-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Riverbend Approach, radar contact.",
+     "cite": [
+      "pcg",
+      "aim-3-2-3"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "c1",
+     "text": "Are you in? No. They said your call sign. They even see you on radar. But nobody said cleared. So you stay outside. You circle, or you stay under it, and you wait.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, cleared into the Class Bravo airspace, maintain five thousand five hundred.",
+     "cite": [
+      "cfr-91-131",
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y2",
+     "text": "Cleared into the Class Bravo airspace, maintain five thousand five hundred, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The exact words",
+   "about": "The sentence of the controller in large letters, part by part; then the question of the pilot",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       260,
+       200,
+       1400
+      ],
+      "t": "@d1>Those are the words.-0.31",
+      "fs": 58,
+      "items": [
+       {
+        "t": "@d1>Those are the words.+0.04",
+        "head": "“Cleared into the Class Bravo airspace”",
+        "body": "You may go in"
+       },
+       {
+        "t": "@d1>Those are the words. Cleared, into, the Class Bravo airspace.+0.04",
+        "head": "“Maintain 5,500”",
+        "body": "Stay at that height"
+       },
+       {
+        "t": "@d1>Those are the words. Cleared, into, the Class Bravo airspace. Maintain means: stay at that height.+0.04",
+        "head": "Not sure?",
+        "body": "Ask: “Am I cleared into the Class Bravo?”"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Those are the words.-0.36"
+      ],
+      "text": "Listen for these words",
+      "xy": [
+       960,
+       430
+      ],
+      "kind": "big",
+      "fs": 90
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Those are the words. Cleared, into, the Class Bravo airspace. Maintain means: stay at that height. If you are not sure that you heard cleared, ask. Am I cleared into the Class Bravo?",
+     "cite": [
+      "cfr-91-131",
+      "pcg",
+      "aim-4-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why so strict",
+   "about": "3D: inside Class B, your Cessna and two airliners, with a ring round each: the controllers keep them apart",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      26,
+      -24,
+      8600
+     ],
+     "t": [
+      36.5,
+      -6.5,
+      4100
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         29.4,
+         -11.6,
+         5500
+        ],
+        "hdg": 60
+       },
+       {
+        "t": 26,
+        "p": [
+         31.6,
+         -10.4,
+         5500
+        ],
+        "hdg": 60
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         44,
+         -9.6,
+         5200
+        ],
+        "hdg": 290
+       },
+       {
+        "t": 26,
+        "p": [
+         39.6,
+         -8.0,
+         3600
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#1D5FA8"
+     },
+     "p1": {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         32.0,
+         -4.4,
+         5200
+        ],
+        "hdg": 80
+       },
+       {
+        "t": 26,
+        "p": [
+         36.0,
+         -3.6,
+         5600
+        ],
+        "hdg": 80
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#C9503F"
+     }
+    },
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@e1>Why so strict? In Class B, the controllers+0.04",
+       "@end"
+      ],
+      "p": "you",
+      "r": 80
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@e1>Why so strict? In Class B, the controllers+0.04",
+       "@end"
+      ],
+      "p": "oth",
+      "r": 92
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@e1>Why so strict? In Class B, the controllers+0.04",
+       "@end"
+      ],
+      "p": "p1",
+      "r": 86
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Why so strict? In Class B, the controllers+0.04",
+       "@e1>Why so strict? In Class B, the controllers keep all airplanes apart. Also you.+0.04"
+      ],
+      "text": "They keep all airplanes apart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>Why so strict? In Class B, the controllers keep all airplanes apart. Also you.+0.04",
+       "@end"
+      ],
+      "text": "In any weather",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Why so strict? In Class B, the controllers keep all airplanes apart. Also you. So the rule is the same in any weather.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in front of Class B; Approach says remain outside; after a pause it turns and stays under the shelf",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4,
+      -17,
+      7000
+     ],
+     "t": [
+      33,
+      -6.4,
+      3300
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         13.6,
+         -13.0,
+         4500
+        ],
+        "hdg": 78
+       },
+       {
+        "t": "@f2",
+        "p": [
+         15.6,
+         -12.5,
+         4500
+        ],
+        "hdg": 78
+       },
+       {
+        "t": "@f2+3.0",
+        "p": [
+         16.9,
+         -13.3,
+         4400
+        ],
+        "hdg": 140,
+        "bank": 24
+       },
+       {
+        "t": 60,
+        "p": [
+         18.6,
+         -17.4,
+         4300
+        ],
+        "hdg": 165
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. You hear: Cessna One Seven Two Alpha Victor,+0.04",
+       "@f1>Your turn. You hear: Cessna One Seven Two Alpha Victor, remain outside the Class Bravo airspace.+0.04"
+      ],
+      "text": "“Remain outside”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f2",
+       "@f2>You stay out. You go under it, or around it.+0.04"
+      ],
+      "text": "Stay out: under or around",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@f2>You stay out. You go under it, or around it.+0.04",
+       "@end"
+      ],
+      "text": "Ask again later",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "What do you do?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You hear: Cessna One Seven Two Alpha Victor, remain outside the Class Bravo airspace. What do you do?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "f2",
+     "text": "You stay out. You go under it, or around it. And you may ask again later.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

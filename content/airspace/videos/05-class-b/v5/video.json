@@ -1,0 +1,1339 @@
+{
+ "id": "as-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Flying past Class B, and three mistakes",
+ "music": 0,
+ "poster": 44,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three ways past",
+   "about": "3D: Class B from the southwest; three lines appear: one under the outer shelf, one over the top, one around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      10,
+      -58,
+      21000
+     ],
+     "t": [
+      39,
+      -7,
+      3600
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {},
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past:+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        14,
+        -23,
+        3500
+       ],
+       [
+        26,
+        -21.5,
+        3500
+       ],
+       [
+        48,
+        -23,
+        3500
+       ],
+       [
+        62,
+        -26,
+        3500
+       ]
+      ],
+      "color": "#1E7A46",
+      "w": 9,
+      "d": 1.2
+     },
+     {
+      "type": "path",
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past: under it,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        14,
+        -7,
+        12500
+       ],
+       [
+        40,
+        -7,
+        12500
+       ],
+       [
+        68,
+        -7,
+        12500
+       ]
+      ],
+      "color": "#FF5E1A",
+      "w": 9,
+      "d": 1.2
+     },
+     {
+      "type": "path",
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past: under it, over it, or+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        10,
+        -20,
+        4500
+       ],
+       [
+        22,
+        -31,
+        4500
+       ],
+       [
+        42,
+        -35,
+        4500
+       ],
+       [
+        62,
+        -29,
+        4500
+       ]
+      ],
+      "color": "#1D5FA8",
+      "w": 9,
+      "d": 1.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are+0.04",
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past:+0.04"
+      ],
+      "text": "Three ways past",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past:+0.04",
+       "@end"
+      ],
+      "text": "Under",
+      "p": [
+       27,
+       -21.5,
+       3500
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "color": "green",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past: under it,+0.04",
+       "@end"
+      ],
+      "text": "Over",
+      "p": [
+       40,
+       -7,
+       12500
+      ],
+      "dy": -60,
+      "line": false,
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@a1>Most days, you do not want to go into Class B. You just fly near it. There are three ways past: under it, over it, or+0.04",
+       "@end"
+      ],
+      "text": "Around",
+      "p": [
+       42,
+       -35,
+       4500
+      ],
+      "dy": 60,
+      "line": false,
+      "kind": "big",
+      "color": "blue",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Most days, you do not want to go into Class B. You just fly near it. There are three ways past: under it, over it, or around it.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Under it: narrow and busy",
+   "about": "3D: under the shelf: your Cessna and two other small airplanes in the narrow air between the shelf and the ground",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      17.6,
+      -25.4,
+      4700
+     ],
+     "t": [
+      31.5,
+      -7.6,
+      2300
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         23.2,
+         -17.2,
+         2700
+        ],
+        "hdg": 62
+       },
+       {
+        "t": 20,
+        "p": [
+         25.4,
+         -16.2,
+         2700
+        ],
+        "hdg": 62
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         30.6,
+         -12.6,
+         2500
+        ],
+        "hdg": 250
+       },
+       {
+        "t": 20,
+        "p": [
+         28.0,
+         -13.4,
+         2500
+        ],
+        "hdg": 250
+       }
+      ],
+      "drop": true,
+      "tint": "#C48A1C"
+     },
+     "p1": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         26.0,
+         -8.8,
+         2900
+        ],
+        "hdg": 170
+       },
+       {
+        "t": 20,
+        "p": [
+         26.4,
+         -11.0,
+         2900
+        ],
+        "hdg": 170
+       }
+      ],
+      "drop": true,
+      "tint": "#2C7A4B"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Under it, you need+0.04",
+       "@b1>Under it, you need no clearance.+0.04"
+      ],
+      "text": "Under it: no clearance",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b1>Under it, you need no clearance.+0.04",
+       "@b1>Under it, you need no clearance. But the air there is narrow, and everybody else without a clearance is there too.+0.04"
+      ],
+      "text": "Narrow and busy: look out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Under it, you need no clearance. But the air there is narrow, and everybody else without a clearance is there too. So look outside, and go no faster than+0.04",
+       "@end"
+      ],
+      "text": "200 knots or less",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Under it, you need no clearance. But the air there is narrow, and everybody else without a clearance is there too. So look outside, and go no faster than {200|two hundred} knots.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-117"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 1: radar contact",
+   "about": "3D: your Cessna reaches the wall of Class B; the words radar contact with a red mark: not a clearance",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4,
+      -17,
+      7000
+     ],
+     "t": [
+      33,
+      -6.4,
+      3300
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         13.6,
+         -13.0,
+         5600
+        ],
+        "hdg": 78
+       },
+       {
+        "t": "@m0>Now three mistakes that you will not make. Mistake one. You hear radar contact,+0.04",
+        "p": [
+         16.4,
+         -12.4,
+         5600
+        ],
+        "hdg": 78
+       },
+       {
+        "t": 18,
+        "p": [
+         19.6,
+         -11.7,
+         5600
+        ],
+        "hdg": 78
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@m0>Now+0.04",
+       "@m0>Now three mistakes that you will not make.+0.04"
+      ],
+      "text": "Three mistakes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@m0>Now three mistakes that you will not make. Mistake one.+0.04",
+       "@m0>Now three mistakes that you will not make. Mistake one. You hear radar contact, and you fly in.+0.04"
+      ],
+      "text": "“Radar contact”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@m0>Now three mistakes that you will not make. Mistake one. You hear radar contact, and you fly in.+0.04",
+       "@end"
+      ],
+      "text": "Not a clearance",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m0",
+     "text": "Now three mistakes that you will not make. Mistake one. You hear radar contact, and you fly in. But radar contact is not a clearance.",
+     "cite": [
+      "pcg",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 2: the floor drops",
+   "about": "3D from the side, cut open: your Cessna flies level at 3,500 feet under the outer shelf; then the floor drops and it is inside the inner shelf",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      26.5,
+      -31,
+      4300
+     ],
+     "t": [
+      27.5,
+      -6,
+      3900
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         20.6,
+         -6.3,
+         3500
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well.+0.04",
+        "p": [
+         23.4,
+         -6.3,
+         3500
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@m1$+0.6",
+        "p": [
+         28.2,
+         -6.3,
+         3500
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": -6,
+    "cutBase": -2400,
+    "around": true,
+    "words": [
+     {
+      "t": [
+       "@m1>Mistake two. You fly toward Riverbend at+0.04",
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well. But then the floor drops to {3,000|three thousand}.+0.04"
+      ],
+      "text": "3,500 ft",
+      "p": "you",
+      "dy": 105,
+      "line": false,
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf,+0.04",
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well.+0.04"
+      ],
+      "text": "Under it: fine",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well.+0.04",
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well. But then the floor drops to {3,000|three thousand}.+0.04"
+      ],
+      "text": "The floor drops to 3,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@m1>Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well. But then the floor drops to {3,000|three thousand}.+0.04",
+       "@end"
+      ],
+      "text": "Now you are in Class B",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Mistake two. You fly toward Riverbend at {3,500|three thousand five hundred} feet. Under the outer shelf, all is well. But then the floor drops to {3,000|three thousand}. You did not climb, and still you are in Class B.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake 3: right at the line",
+   "about": "3D from the side, cut open: your Cessna flies exactly at the bottom of the shelf; then it goes lower and has room",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      30.5,
+      -20,
+      3300
+     ],
+     "t": [
+      29.6,
+      -6,
+      3000
+     ],
+     "hfov": 46
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         26.4,
+         -6.3,
+         3000
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@m2>Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B. So {3,000|three thousand} is already inside.+0.04",
+        "p": [
+         29.6,
+         -6.3,
+         3000
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@m2$+0.6",
+        "p": [
+         31.2,
+         -6.3,
+         2500
+        ],
+        "hdg": 90,
+        "pitch": -3
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": -6,
+    "cutBase": -2400,
+    "around": true,
+    "words": [
+     {
+      "t": [
+       "@m2>Mistake three. You fly+0.04",
+       "@m2>Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B.+0.04"
+      ],
+      "text": "Right at the line",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@m2>Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B.+0.04",
+       "@m2>Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B. So {3,000|three thousand} is already inside.+0.04"
+      ],
+      "text": "3,000 ft is already inside",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@m2>Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B. So {3,000|three thousand} is already inside.+0.04",
+       "@end"
+      ],
+      "text": "Leave some room",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m2",
+     "text": "Mistake three. You fly right at the line. A floor of {3,000|three thousand} feet belongs to Class B. So {3,000|three thousand} is already inside. Leave some room.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Read the floors before you fly",
+   "about": "The chart: a route from Aviationary Field east toward Riverbend; it stops at each solid blue line, where the floor is read: 5,000 feet, then 3,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       2,
+       -14.5,
+       42,
+       8
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         "@p1>How do you avoid all three? On the ground, before you fly.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          2,
+          0
+         ],
+         [
+          31.5,
+          -4.4
+         ]
+        ],
+        "d": 2.4,
+        "w": 10,
+        "tone": "#FF5E1A"
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart.+0.04",
+         "@end"
+        ],
+        "id": "b-shelf2"
+       },
+       {
+        "t": [
+         "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart.+0.54",
+         "@end"
+        ],
+        "id": "b-shelf1"
+       }
+      ],
+      "dots": [
+       {
+        "t": [
+         "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line,+0.04",
+         null
+        ],
+        "x": 18.4,
+        "y": -2.45,
+        "n": "1"
+       },
+       {
+        "t": [
+         "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line,+0.54",
+         null
+        ],
+        "x": 25.2,
+        "y": -3.46,
+        "n": "2"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@p1>How do you avoid all three?+0.04",
+       "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart.+0.04"
+      ],
+      "text": "Before you fly",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line, stop.+0.04",
+       "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line, stop. Read the floor.+0.04"
+      ],
+      "text": "Floor = the bottom number",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@p1>How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line, stop. Read the floor.+0.04",
+       "@end"
+      ],
+      "text": "Stay below the lowest",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p1",
+     "text": "How do you avoid all three? On the ground, before you fly. Put your finger on your route, and follow it on the chart. At every blue line, stop. Read the floor. Then pick a height that stays well below the lowest one.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Which words open the door?",
+   "about": "Four rows: D, C, B and the veil; after each pause the words that you need appear",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"360\" y=\"270\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"420\" y=\"365\" text-anchor=\"middle\" style=\"font:850 98px Archivo;fill:#fff\">D</text><rect x=\"360\" y=\"430\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"420\" y=\"525\" text-anchor=\"middle\" style=\"font:850 98px Archivo;fill:#fff\">C</text><rect x=\"360\" y=\"590\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"420\" y=\"685\" text-anchor=\"middle\" style=\"font:850 98px Archivo;fill:#fff\">B</text><rect x=\"330\" y=\"763\" width=\"180\" height=\"81\" rx=\"16\" fill=\"#fff\" stroke=\"#C01C78\" stroke-width=\"5\"/><text x=\"420\" y=\"823\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#C01C78\">Veil</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r1",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"281\" width=\"390\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"755\" y=\"344\" text-anchor=\"middle\" style=\"font:800 58px Archivo;fill:#14181B\">“172AV, …”</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"441\" width=\"390\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"755\" y=\"504\" text-anchor=\"middle\" style=\"font:800 58px Archivo;fill:#14181B\">“172AV, …”</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r3",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"601\" width=\"1075\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"5\"/><text x=\"1097\" y=\"664\" text-anchor=\"middle\" style=\"font:800 58px Archivo;fill:#1257C4\">“Cleared into the Class Bravo”</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r4>No words at all.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"761\" width=\"835\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#C01C78\" stroke-width=\"5\"/><text x=\"978\" y=\"824\" text-anchor=\"middle\" style=\"font:800 58px Archivo;fill:#C01C78\">Transponder + ADS-B Out</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Which words open the door?",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       268,
+       560
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       428,
+       560
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       588,
+       560
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       748,
+       560
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q",
+     "text": "Last, the words that open each door. Say them before I do.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "q1",
+     "text": "Class D?",
+     "cite": [],
+     "wait": 1.5
+    },
+    {
+     "id": "r1",
+     "text": "My call sign.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "Class C?",
+     "cite": [],
+     "wait": 1.4
+    },
+    {
+     "id": "r2",
+     "text": "My call sign.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Class B?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "r3",
+     "text": "Cleared into the Class Bravo airspace.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "And the veil?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "r4",
+     "text": "No words at all. Just the transponder, and A D S B Out.",
+     "cite": [
+      "cfr-91-215"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,1010 @@
+{
+ "id": "as-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Key idea",
+ "title": "Class B: a wedding cake, upside down",
+ "music": 1,
+ "poster": 40,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The busiest airports",
+   "about": "3D: the city of Riverbend with airliners coming from three sides; then the words Class B",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      30.5,
+      -23.5,
+      7600
+     ],
+     "t": [
+      39.6,
+      -6,
+      1500
+     ],
+     "hfov": 54
+    },
+    "air": [],
+    "planes": {
+     "oth": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         45.4,
+         -9.6,
+         4300
+        ],
+        "hdg": 300
+       },
+       {
+        "t": 24,
+        "p": [
+         41.2,
+         -7.4,
+         2100
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#1D5FA8"
+     },
+     "p1": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         32.6,
+         -13.6,
+         5000
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 24,
+        "p": [
+         36.0,
+         -9.8,
+         3300
+        ],
+        "hdg": 40
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#C9503F"
+     },
+     "p2": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         38.2,
+         1.6,
+         4500
+        ],
+        "hdg": 160
+       },
+       {
+        "t": 24,
+        "p": [
+         39.4,
+         -1.8,
+         2900
+        ],
+        "hdg": 160
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#2C7A4B"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>This is Riverbend, the biggest city around. Airliners come to its airport from every side, all day long. They are+0.04",
+       "@a1>This is Riverbend, the biggest city around. Airliners come to its airport from every side, all day long. They are big, heavy and fast.+0.04"
+      ],
+      "text": "Big, heavy, fast",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a2>So the busiest airports in the country get the strictest airspace of all:+0.04",
+       "@end"
+      ],
+      "text": "Class B: the strictest",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is Riverbend, the biggest city around. Airliners come to its airport from every side, all day long. They are big, heavy and fast. A small airplane that wanders in here by mistake is a real danger.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "So the busiest airports in the country get the strictest airspace of all: Class B. Think B, for busy.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Turn the cake over",
+   "about": "Drawn: a wedding cake with three layers, wide at the bottom; it turns upside down: small at the bottom, wide at the top",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"880\" width=\"1920\" height=\"200\" fill=\"#6FA657\"/><rect y=\"880\" width=\"1920\" height=\"12\" fill=\"#A5D17B\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M-330 90V220A330 53 0 0 0 330 220V90Z\" fill=\"#FFE9D9\" stroke=\"#14181B\" stroke-width=\"6\"/><ellipse cx=\"0\" cy=\"90\" rx=\"330\" ry=\"53\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><circle cx=\"-290\" cy=\"182\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"-232\" cy=\"196\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"-174\" cy=\"206\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"-116\" cy=\"214\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"-58\" cy=\"219\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"0\" cy=\"220\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"58\" cy=\"219\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"116\" cy=\"214\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"174\" cy=\"206\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"232\" cy=\"196\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"290\" cy=\"182\" r=\"11\" fill=\"#FF5E1A\"/><path d=\"M-225 -50V80A225 36 0 0 0 225 80V-50Z\" fill=\"#DCEBFA\" stroke=\"#14181B\" stroke-width=\"6\"/><ellipse cx=\"0\" cy=\"-50\" rx=\"225\" ry=\"36\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><circle cx=\"-185\" cy=\"42\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"-127\" cy=\"54\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"-69\" cy=\"61\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"-11\" cy=\"64\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"47\" cy=\"63\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"105\" cy=\"57\" r=\"11\" fill=\"#1257C4\"/><circle cx=\"163\" cy=\"47\" r=\"11\" fill=\"#1257C4\"/><path d=\"M-120 -190V-60A120 19 0 0 0 120 -60V-190Z\" fill=\"#FFE9D9\" stroke=\"#14181B\" stroke-width=\"6\"/><ellipse cx=\"0\" cy=\"-190\" rx=\"120\" ry=\"19\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"6\"/><circle cx=\"-80\" cy=\"-99\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"-22\" cy=\"-92\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"36\" cy=\"-93\" r=\"11\" fill=\"#FF5E1A\"/><circle cx=\"94\" cy=\"-102\" r=\"11\" fill=\"#FF5E1A\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 960,
+        "y": 610,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top.+0.04",
+        "x": 960,
+        "y": 610,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top.+1.54",
+        "x": 960,
+        "y": 625,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 960,
+        "y": 625,
+        "rot": 180
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Its shape is easy to remember.+0.04",
+       "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top.+0.04"
+      ],
+      "text": "A wedding cake",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top.+0.04",
+       "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top. Now turn it upside down. Small at the bottom, and wider and wider on the way up.+0.04"
+      ],
+      "text": "Upside down",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top. Now turn it upside down. Small at the bottom, and wider and wider on the way up.+0.04",
+       "@end"
+      ],
+      "text": "Class B",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 90
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Its shape is easy to remember. Take a wedding cake. Wide at the bottom, small at the top. Now turn it upside down. Small at the bottom, and wider and wider on the way up. That is Class B.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three layers, cut open",
+   "about": "3D: the ground at Riverbend cut open; the three blue layers grow one after another, each wider and higher than the one before",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      39.3,
+      -52,
+      7400
+     ],
+     "t": [
+      39.3,
+      -6,
+      6500
+     ],
+     "hfov": 54.6
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": "@c1>Here is the one at Riverbend, cut open. In the middle,+0.04",
+      "lid": false,
+      "grow": 0.8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then+0.04",
+      "lid": false,
+      "r0": 8,
+      "grow": 0.8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then+0.04",
+      "r0": 15,
+      "grow": 1
+     }
+    ],
+    "planes": {},
+    "cut": -6,
+    "cutBase": -3900,
+    "around": true,
+    "words": [
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground,+0.04",
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction.+0.04"
+      ],
+      "text": "Core: 8 miles",
+      "p": [
+       40,
+       -6,
+       100
+      ],
+      "dy": 30,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches+0.04",
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet.+0.04"
+      ],
+      "text": "15 miles",
+      "p": [
+       60,
+       -6,
+       3600
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at+0.04",
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet.+0.04"
+      ],
+      "text": "from 3,000 ft",
+      "p": [
+       19.6,
+       -6,
+       3600
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to+0.04",
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to {22|twenty-two} miles. It begins at {5,000|five thousand}.+0.04"
+      ],
+      "text": "22 miles",
+      "p": [
+       57,
+       -6,
+       7500
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to {22|twenty-two} miles. It begins+0.04",
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to {22|twenty-two} miles. It begins at {5,000|five thousand}.+0.04"
+      ],
+      "text": "from 5,000 ft",
+      "p": [
+       23,
+       -6,
+       7500
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to {22|twenty-two} miles. It begins at {5,000|five thousand}. And all of it ends at+0.04",
+       "@end"
+      ],
+      "text": "Top: 10,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Here is the one at Riverbend, cut open. In the middle, the core. It stands on the ground, {8|eight} miles in every direction. Then the first shelf. It reaches {15|fifteen} miles, and it begins at {3,000|three thousand} feet. Then the second shelf, out to {22|twenty-two} miles. It begins at {5,000|five thousand}. And all of it ends at {10,000|ten thousand} feet.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The long slide",
+   "about": "3D from the side: an airliner comes down on a long slide through the layers to the runway; under the layers the air is free",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      39.3,
+      -52,
+      7400
+     ],
+     "t": [
+      39.3,
+      -6,
+      6500
+     ],
+     "hfov": 54.6
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "oth": {
+      "k": 4.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         61,
+         -5.5,
+         9200
+        ],
+        "hdg": 270,
+        "pitch": -3
+       },
+       {
+        "t": "@d1$+1.0",
+        "p": [
+         45.5,
+         -5.5,
+         3000
+        ],
+        "hdg": 270,
+        "pitch": -3
+       }
+      ],
+      "drop": false,
+      "jet": true,
+      "tint": "#1D5FA8"
+     }
+    },
+    "cut": -6,
+    "cutBase": -3900,
+    "around": true,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@d1>Why like this? The same reason as in Class C. An airliner+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        62,
+        -6,
+        9500
+       ],
+       [
+        40.5,
+        -6,
+        1250
+       ]
+      ],
+      "straight": true,
+      "color": "#FF5E1A",
+      "w": 7,
+      "d": 1.4,
+      "dash": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Why like this? The same reason as in Class C. An airliner comes down on a long slide.+0.04",
+       "@end"
+      ],
+      "text": "Still high",
+      "p": [
+       52,
+       -6,
+       9400
+      ],
+      "dy": -70,
+      "line": false,
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Why like this? The same reason as in Class C. An airliner comes down on a long slide. Far away it is still high. So the airspace can begin high there, and the air below+0.04",
+       "@end"
+      ],
+      "text": "Free",
+      "p": [
+       59.6,
+       -6,
+       3000
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "color": "green",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Why like this? The same reason as in Class C. An airliner comes down on a long slide. Far away it is still high. So the airspace can begin high there, and the air below+0.04",
+       "@end"
+      ],
+      "text": "Free",
+      "p": [
+       20.4,
+       -6,
+       3000
+      ],
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "color": "green",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Why like this? The same reason as in Class C. An airliner comes down on a long slide. Far away it is still high. So the airspace can begin high there, and the air below is free for you.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Solid blue lines",
+   "about": "The chart around Riverbend: the three solid blue circles of Class B light up from the inside out",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       13,
+       -21.2,
+       67,
+       9.2
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and+0.04",
+         "@end"
+        ],
+        "id": "b-core"
+       },
+       {
+        "t": [
+         "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and+0.39",
+         "@end"
+        ],
+        "id": "b-shelf1"
+       },
+       {
+        "t": [
+         "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and+0.74",
+         "@end"
+        ],
+        "id": "b-shelf2"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart.+0.04",
+       "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and+0.04"
+      ],
+      "text": "Learn the shape",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and look for the+0.04",
+       "@end"
+      ],
+      "text": "Class B: solid blue",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Every Class B is cut to fit its own airport. So do not learn these numbers by heart. Learn the shape, and look for the solid blue lines on the chart.",
+     "cite": [
+      "aim-3-2-3",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D from the side: your Cessna under the outer shelf at 4,000 feet; after a pause: not in Class B; then it is in the shelf at 6,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      27,
+      -34,
+      5000
+     ],
+     "t": [
+      28,
+      -6,
+      4700
+     ],
+     "hfov": 56
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 3.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         21.2,
+         -6.3,
+         4000
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@f3",
+        "p": [
+         23.0,
+         -6.3,
+         4000
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@f3+1.8",
+        "p": [
+         24.0,
+         -6.3,
+         6000
+        ],
+        "hdg": 90,
+        "pitch": 5
+       },
+       {
+        "t": 60,
+        "p": [
+         28,
+         -6.3,
+         6000
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": -6,
+    "cutBase": -2400,
+    "around": true,
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. You are {18|eighteen} miles from Riverbend, at+0.04",
+       "@f3"
+      ],
+      "text": "4,000 ft",
+      "p": "you",
+      "dy": 130,
+      "kind": "big",
+      "line": false
+     },
+     {
+      "t": [
+       "@f3>And at+0.04",
+       "@end"
+      ],
+      "text": "6,000 ft",
+      "p": "you",
+      "dy": 130,
+      "kind": "big",
+      "line": false
+     },
+     {
+      "t": [
+       "@f2",
+       "@f3"
+      ],
+      "text": "No: under it",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@f4",
+       "@end"
+      ],
+      "text": "Yes: permission first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "In Class B?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@f3$+0.1",
+       "@f4-0.1"
+      ],
+      "fs": 32,
+      "a": "@f3$+0.1",
+      "b": "@f4-0.1",
+      "text": "In Class B?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are {18|eighteen} miles from Riverbend, at {4,000|four thousand} feet. Are you in Class B?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f2",
+     "text": "No. Out there it begins at {5,000|five thousand}. You are under it.",
+     "cite": [
+      "aim-3-2-3"
+     ]
+    },
+    {
+     "id": "f3",
+     "text": "And at {6,000|six thousand}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "f4",
+     "text": "Yes. And for that you need permission.",
+     "cite": [
+      "aim-3-2-3",
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

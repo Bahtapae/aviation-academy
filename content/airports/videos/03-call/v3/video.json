@@ -1,0 +1,692 @@
+{
+ "id": "ap-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "Watch it done",
+ "title": "Listen for your name",
+ "music": 2,
+ "poster": 49.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The short way of writing a clearance (18, A, HS 27) is common practice, not an FAA rule. Every pilot has their own."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Which one is yours?",
+   "about": "3D: your Cessna on the ramp; three calls in a row, two for other airplanes and the third for you: your name lights up",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       90,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 800
+     }
+    ],
+    "marks": [
+     {
+      "type": "badge",
+      "t": [
+       "@g3>Cessna One Seven Two Alpha Victor,+0.04",
+       "@end"
+      ],
+      "p": "you",
+      "dy": -130,
+      "ok": true
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Two Seven Alpha Victor, taxi to the T-hangars via Alpha, Charlie."
+       }
+      ],
+      "color": "#8A949B",
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Skyhawk Four Eight Six Lima Mike, hold position."
+       }
+      ],
+      "color": "#8A949B",
+      "strip": false
+     },
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "cs",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "say your position.",
+        "t": "@g3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "cs:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The radio talks all day, and most of it is not for you. So listen for one thing: your name.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Two Seven Alpha Victor, taxi to the T-hangars via Alpha, Charlie.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "g2",
+     "text": "Skyhawk Four Eight Six Lima Mike, hold position.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, say your position.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "That one was yours. The controller says your name first, so that you know to listen.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three things to catch",
+   "about": "3D: your Cessna; the controller gives a taxi instruction, and a note sheet fills in: the runway, the taxiway, where to stop",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "sheet",
+      "box": [
+       1060,
+       70,
+       780
+      ],
+      "t": "@b1>When you hear it, catch three things. Which runway. Which way to go. And where to stop.+0.04",
+      "fs": 66,
+      "title": "What you write",
+      "rows": [
+       {
+        "s": "18",
+        "t": "@g4>Cessna One Seven Two Alpha Victor, runway one eight,"
+       },
+       {
+        "s": "A",
+        "t": "@g4>Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha,"
+       },
+       {
+        "s": "HS 27",
+        "t": "@g4$"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>When you hear it, catch three things.+0.04",
+       "@b1>When you hear it, catch three things. Which runway. Which way to go. And where to stop.+0.04"
+      ],
+      "text": "1  Which runway",
+      "xy": [
+       1400,
+       260
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>When you hear it, catch three things. Which runway.+0.04",
+       "@b1>When you hear it, catch three things. Which runway. Which way to go. And where to stop.+0.04"
+      ],
+      "text": "2  Which way",
+      "xy": [
+       1400,
+       420
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>When you hear it, catch three things. Which runway. Which way to go.+0.04",
+       "@b1>When you hear it, catch three things. Which runway. Which way to go. And where to stop.+0.04"
+      ],
+      "text": "3  Where to stop",
+      "xy": [
+       1400,
+       580
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g4",
+      "who": "gnd",
+      "t0": "@g4+0.08",
+      "t1": "@g4$-0.15",
+      "env": "@env:g4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight,",
+        "t": "@g4>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@g4>Cessna One Seven Two Alpha Victor, runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g4>Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "When you hear it, catch three things. Which runway. Which way to go. And where to stop. Write them down, short.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "g4",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn: write it down",
+   "about": "An empty note sheet; you hear an instruction and have time to write; then the sheet fills in with the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "sheet",
+      "box": [
+       180,
+       170,
+       760
+      ],
+      "t": [
+       0.1,
+       "@d1"
+      ],
+      "fs": 92,
+      "title": "HS = hold short",
+      "rows": [
+       {
+        "s": "18",
+        "t": -1
+       },
+       {
+        "s": "A",
+        "t": -1
+       },
+       {
+        "s": "HS 27",
+        "t": -1
+       }
+      ]
+     },
+     {
+      "type": "sheet",
+      "box": [
+       180,
+       170,
+       760
+      ],
+      "t": "@d1>Your turn. You are at the T-hangars.+0.04",
+      "fs": 92,
+      "title": "Your note",
+      "rows": [
+       {
+        "s": "36",
+        "t": "@d2"
+       },
+       {
+        "s": "C  A",
+        "t": "@d2>Runway three six.+0.04"
+       },
+       {
+        "s": "HS 27",
+        "t": "@d2>Runway three six. Charlie, then Alpha.+0.04"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1060,
+       420,
+       760
+      ],
+      "t": [
+       "@g5$+0.1",
+       "@d2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g5$+0.1",
+      "b": "@d2-0.1",
+      "text": "Write it down"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g5-0.6",
+       "@g5$"
+      ],
+      "text": "Listen",
+      "xy": [
+       1440,
+       500
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ],
+    "talk": [
+     {
+      "id": "g5",
+      "who": "gnd",
+      "t0": "@g5+0.08",
+      "t1": "@g5$-0.15",
+      "env": "@env:g5",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway three six,",
+        "t": "@g5>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Charlie, Alpha,",
+        "t": "@g5>Cessna One Seven Two Alpha Victor, runway three six,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g5>Cessna One Seven Two Alpha Victor, runway three six, taxi via Charlie, Alpha,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "H S means hold short. Now you have everything, on paper. Nothing to remember.",
+     "cite": []
+    },
+    {
+     "id": "d1",
+     "text": "Your turn. You are at the T-hangars. Get a pencil. Write down what you hear.",
+     "cite": [],
+     "gap": 0.8
+    },
+    {
+     "id": "g5",
+     "text": "Cessna One Seven Two Alpha Victor, runway three six, taxi via Charlie, Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 5.0
+    },
+    {
+     "id": "d2",
+     "text": "Runway three six. Charlie, then Alpha. Hold short of two seven. Did you get all three?",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g5$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Missed it? Say again",
+   "about": "3D: your Cessna on the ramp asks the controller to repeat the message, then asks for one part only",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       150,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 50,
+      "h": 700
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, say again, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Say again the taxi route, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Missed it? Never guess. Ask for it again. Everyone does.",
+     "cite": [
+      "aim-4-4-1",
+      "cfr-91-123"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, say again, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "e2",
+     "text": "And if you only missed one part, ask for that part.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "y2",
+     "text": "Say again the taxi route, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: hear your name, catch three things, write it down, say it back",
+   "demo": "wboard",
+   "cfg": {
+    "title": "When Ground calls you",
+    "items": [
+     {
+      "t": "@f1",
+      "head": "Hear your name",
+      "big": "1"
+     },
+     {
+      "t": "@f1>Hear your name.+0.04",
+      "head": "Runway, route, stop",
+      "big": "2"
+     },
+     {
+      "t": "@f1>Hear your name. Catch the runway, the route, and the stop.+0.04",
+      "head": "Write it down",
+      "big": "3"
+     },
+     {
+      "t": "@f1>Hear your name. Catch the runway, the route, and the stop. Write it down. Then comes the most important part:+0.04",
+      "head": "Say it back",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Hear your name. Catch the runway, the route, and the stop. Write it down. Then comes the most important part: saying it back.",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

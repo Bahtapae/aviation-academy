@@ -9,7 +9,7 @@ NAME = lambda t, text, **kw: word(t, text, xy=[960, 130], kind='big', fs=60, **k
 
 
 def v1():
-    v = RX(F + '/v1', 4, 1, 'Key idea', 'Who is who, on one flight', music=0, poster=60.0, verify=['Many airports have no Approach of their own, and at a small towered airport one person may work Ground and Tower. The video shows the usual order.']); S, E = v.S, v.E
+    v = RX(F + '/v1', 4, 1, 'Key idea', 'Who is who, on one flight', music=0, poster=70, verify=['Many airports have no Approach of their own, and at a small towered airport one person may work Ground and Tower. The video shows the usual order.']); S, E = v.S, v.E
     a1 = v.n('a1', 'Now you know how to talk. But who is on the other end? Let us follow one flight, and meet them one by one.')
     v.sh('SCENE', 'One flight', 'A flight drawn from the side, from one airport to another, with a question mark over each part of it; the airplane starts to roll',
          flat('sky', marks=Trip.marks({}, fly=[(.1, 150), (S('a1', 'Let us', 1.2), 250), ('@end', 330)])), [a1], sfx=QUIET)

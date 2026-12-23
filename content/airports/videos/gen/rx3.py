@@ -87,7 +87,7 @@ def note(rows, t, box=(1060, 150, 780), title='What you write', fs=72): return c
 
 
 def v3():
-    v = RX(F + '/v3', 3, 3, 'Watch it done', 'Listen for your name', music=2, poster=52.0, verify=['The short way of writing a clearance (18, A, HS 27) is common practice, not an FAA rule. Every pilot has their own.']); S, E = v.S, v.E
+    v = RX(F + '/v3', 3, 3, 'Watch it done', 'Listen for your name', music=2, poster=49, verify=['The short way of writing a clearance (18, A, HS 27) is common practice, not an FAA rule. Every pilot has their own.']); S, E = v.S, v.E
     a1 = v.n('a1', 'The radio talks all day, and most of it is not for you. So listen for one thing: your name.', 'aim-4-2-4')
     g1 = v.call('g1', 'gnd', [('x', OTH + ', taxi to the T-hangars via Alpha, Charlie.')], color='#8A949B')
     g2 = v.call('g2', 'gnd', [('x', SKY + ', hold position.')], color='#8A949B')
@@ -129,7 +129,7 @@ def v4():
     b1 = v.n('b1', 'What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short. Permission to cross, or to line up on, a runway. And in the air, altitudes and headings.', 'aim-4-3-18', 'aim-4-4-7')
     b2 = v.n('b2', 'The wind, or the weather? Those you do not need to repeat. Roger is enough.', 'pcg')
     v.sh('TEACH', 'What to read back', '3D: an airplane waiting at a runway while another one lands; the list of what to read back fills in',
-         scene(cam((-152, 912, 8), (-66, 985, 1.5), 62), {'you': at(-120, 948, 0, k=1.3), 'p2': go((0, (420, 1000, 34), 270), (15, (60, 1000, 2), 270), (26, (-160, 1000, 0), 270), k=1.8)}, cards=[checks([1010, 110, 830], [ck(S('b1', 'Your runway'), 'Your runway'), ck(S('b1', 'Hold short'), 'Hold short'), ck(S('b1', 'Permission'), 'Cross, or line up'), ck(S('b1', 'altitudes'), 'Altitudes, headings'), ck(S('b2'), 'Wind, weather', ok=False, body='Roger is enough', vt=S('b2', 'Those'))], fs=50)]), [b1, b2], sfx=TAXI)
+         scene(cam((-152, 912, 8), (-66, 985, 1.5), 62), {'you': at(-120, 948, 0, k=1.3), 'p2': go((0, (420, 1000, 34), 270), (15, (60, 1000, 2), 270), (26, (-160, 1000, 0), 270), k=1.8)}, cards=[checks([1010, 110, 830], [ck(S('b1', 'Your runway'), 'Your runway'), ck(S('b1', 'Hold short'), 'Hold short'), ck(S('b1', 'Permission'), 'Cross, or line up'), ck(S('b1', 'altitudes'), 'Altitudes, headings'), ck(S('b2'), 'Wind, weather', ok=False, body='Roger is enough', vt=S('b2', 'Those'))], S('b1', 'Your runway', -.25), fs=50)], words=[word([S('b1', None, -.6), S('b1', 'Your runway', -.3)], 'What do you read back?', xy=[1420, 230], kind='big', fs=62)]), [b1, b2], sfx=TAXI)
     c1 = v.n('c1', 'Now, watch why this matters. This pilot heard something wrong.', gap=.3)
     g2 = v.call('g2', 'gnd', [('n', OTH + ','), ('v', 'taxi via Charlie,'), ('h', 'hold short of runway two seven.')], 'aim-4-3-18')
     o1 = v.call('o1', 'oth', [('v', 'Taxi via Charlie,'), ('h', 'cross runway two seven,'), ('n', OTH + '.')], hl=['h:hl'])
@@ -170,7 +170,7 @@ def v5():
     d2 = v.n('d2', 'Two: telling a story. Four short answers are enough.', 'aim-4-2-1')
     d3 = v.n('d3', 'Three: saying nothing. If somebody calls you, always answer. Even stand by is an answer.', 'aim-4-2-3', 'pcg')
     d4 = v.n('d4', 'And when a wrong word comes out, say correction, and then the right one. It happens to everybody.', 'pcg')
-    v.sh('TEACH', 'Three mistakes', '3D: your Cessna on the ramp with three mistakes listed one by one', scene(NEAR2, {'you': YOU}, cards=[checks([860, 200, 980], [ck(S('d1', 'holding'), 'Thinking with the button down', ok=False), ck(S('d2', 'telling'), 'Telling a story', ok=False), ck(S('d3', 'saying'), 'Saying nothing', ok=False), ck(S('d4', 'say correction'), 'Wrong word? "Correction"', ok=True)], fs=54)]), [d1, d2, d3, d4], sfx=RAMPS)
+    v.sh('TEACH', 'Three mistakes', '3D: your Cessna on the ramp with three mistakes listed one by one', scene(NEAR2, {'you': YOU}, cards=[checks([860, 200, 980], [ck(S('d1', 'holding'), 'Thinking with the button down', ok=False), ck(S('d2', 'telling'), 'Telling a story', ok=False), ck(S('d3', 'saying'), 'Saying nothing', ok=False), ck(S('d4', 'say correction'), 'Wrong word? "Correction"', ok=True)], S('d1', 'holding', -.25), fs=54)], words=[word([S('d1', None, -.6), S('d1', 'holding', -.3)], 'Three mistakes', xy=[1350, 280], kind='big', fs=72)]), [d1, d2, d3, d4], sfx=RAMPS)
     e1 = v.n('e1', 'You can build any call now. Next: who are all these people, and which one do you call?')
     v.sh('LIST', 'Remember', 'A board: listen, call, listen, read back', board('Every conversation', [item(.3, 'Listen', big='1'), item(.9, 'Call', big='2'), item(1.5, 'Listen', big='3'), item(2.1, 'Read back', big='4')], cols=4), [e1], demo='wboard')
     v.save()

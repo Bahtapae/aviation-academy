@@ -1,0 +1,766 @@
+{
+ "id": "ap-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "The rule that saves lives",
+ "title": "Read it back",
+ "music": 3,
+ "poster": 30.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The FAA requires controllers to get a readback of hold short instructions, and asks pilots to read back the runway assignment, any clearance to enter a runway, hold short and line up and wait (AIM 4-3-18), and altitudes, headings and runways in the air (AIM 4-4-7). That a wind or an altimeter setting needs no readback follows from those lists: a flight instructor should check it."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Say it back",
+   "about": "3D: your Cessna on the ramp; the controller's instruction and your readback, with the matching parts in the same colors",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       90,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 860
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway one eight,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@y1>Runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven,",
+        "t": "@y1>Runway one eight, taxi via Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Runway one eight, taxi via Alpha, hold short of runway two seven,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The controller told you where to go. But how do they know that you heard it right? Simple. You say it back.",
+     "cite": [
+      "aim-4-4-7"
+     ]
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y1",
+     "text": "Runway one eight, taxi via Alpha, hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "The same words, and then your name. That is a readback.",
+     "cite": [
+      "aim-4-4-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What to read back",
+   "about": "3D: an airplane waiting at a runway while another one lands; the list of what to read back fills in",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "p2": {
+      "k": 1.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         420,
+         1000,
+         34
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 15,
+        "p": [
+         60,
+         1000,
+         2
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 26,
+        "p": [
+         -160,
+         1000,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1010,
+       110,
+       830
+      ],
+      "t": "@b1>What do you read back? Anything that could put two airplanes in the same place.-0.21",
+      "fs": 50,
+      "items": [
+       {
+        "t": "@b1>What do you read back? Anything that could put two airplanes in the same place.+0.04",
+        "name": "Your runway",
+        "ok": true,
+        "vt": "@b1>What do you read back? Anything that could put two airplanes in the same place.+0.04"
+       },
+       {
+        "t": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway.+0.04",
+        "name": "Hold short",
+        "ok": true,
+        "vt": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway.+0.04"
+       },
+       {
+        "t": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short.+0.04",
+        "name": "Cross, or line up",
+        "ok": true,
+        "vt": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short.+0.04"
+       },
+       {
+        "t": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short. Permission to cross, or to line up on, a runway. And in the air,+0.04",
+        "name": "Altitudes, headings",
+        "ok": true,
+        "vt": "@b1>What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short. Permission to cross, or to line up on, a runway. And in the air,+0.04"
+       },
+       {
+        "t": "@b2",
+        "name": "Wind, weather",
+        "ok": false,
+        "vt": "@b2>The wind, or the weather?+0.04",
+        "body": "Roger is enough"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.6",
+       "@b1>What do you read back? Anything that could put two airplanes in the same place.-0.26"
+      ],
+      "text": "What do you read back?",
+      "xy": [
+       1420,
+       230
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What do you read back? Anything that could put two airplanes in the same place. Your runway. Hold short. Permission to cross, or to line up on, a runway. And in the air, altitudes and headings.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-4-4-7"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "The wind, or the weather? Those you do not need to repeat. Roger is enough.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The mistake that a readback catches",
+   "about": "3D: another Cessna on Charlie taxis toward runway 27 while an airplane is about to land on it; the wrong readback is corrected in time",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -610,
+      850,
+      62
+     ],
+     "t": [
+      -440,
+      1000,
+      2
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "oth": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -470,
+         860,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 22,
+        "p": [
+         -470,
+         945,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "p2": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         900,
+         1000,
+         75
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 30,
+        "p": [
+         -150,
+         1000,
+         8
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@o1>Taxi via Charlie,+0.04",
+       "@g3"
+      ],
+      "text": "Wrong",
+      "p": "oth",
+      "dy": -130,
+      "kind": "big",
+      "color": "no"
+     },
+     {
+      "t": [
+       "@g3>Cessna One Two Seven Alpha Victor,+0.04",
+       "@c2"
+      ],
+      "text": "Caught",
+      "p": "oth",
+      "dy": -130,
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Charlie,",
+        "t": "@g2>Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g2>Cessna One Two Seven Alpha Victor, taxi via Charlie,"
+       }
+      ]
+     },
+     {
+      "id": "o1",
+      "who": "oth",
+      "t0": "@o1+0.08",
+      "t1": "@o1$-0.15",
+      "env": "@env:o1",
+      "parts": [
+       {
+        "k": "v",
+        "s": "Taxi via Charlie,"
+       },
+       {
+        "k": "h",
+        "s": "cross runway two seven,",
+        "t": "@o1>Taxi via Charlie,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Two Seven Alpha Victor.",
+        "t": "@o1>Taxi via Charlie, cross runway two seven,"
+       }
+      ],
+      "hl": [
+       "h:hl"
+      ]
+     },
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "no",
+        "s": "negative.",
+        "t": "@g3>Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "Hold short of runway two seven.",
+        "t": "@g3>Cessna One Two Seven Alpha Victor, negative."
+       }
+      ],
+      "hl": [
+       "no:hl",
+       "h:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now, watch why this matters. This pilot heard something wrong.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Two Seven Alpha Victor, taxi via Charlie, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "o1",
+     "text": "Taxi via Charlie, cross runway two seven, Cessna One Two Seven Alpha Victor.",
+     "cite": [],
+     "voice": "am_puck",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Cessna 127AV"
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Two Seven Alpha Victor, negative. Hold short of runway two seven.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "c2",
+     "text": "The readback caught it. If that pilot had only said roger, they would have crossed in front of a landing airplane.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna on the ramp; you hear an instruction, a ring runs down while you read it back out loud, then the right readback is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       130,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 50,
+      "h": 640
+     },
+     {
+      "type": "turn",
+      "box": [
+       480,
+       850,
+       960
+      ],
+      "t": [
+       "@g4$+0.1",
+       "@y2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g4$+0.1",
+      "b": "@y2-0.1",
+      "text": "Your turn: read it back"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g4",
+      "who": "gnd",
+      "t0": "@g4+0.08",
+      "t1": "@g4$-0.15",
+      "env": "@env:g4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway three six,",
+        "t": "@g4>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha.",
+        "t": "@g4>Cessna One Seven Two Alpha Victor, runway three six,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway three six,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@y2>Runway three six,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Runway three six, taxi via Alpha,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Your turn. Read this back.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g4",
+     "text": "Cessna One Seven Two Alpha Victor, runway three six, taxi via Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 6.5
+    },
+    {
+     "id": "y2",
+     "text": "Runway three six, taxi via Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: say it back, add your name, listen for a correction",
+   "demo": "wboard",
+   "cfg": {
+    "title": "A good readback",
+    "items": [
+     {
+      "t": 0.4,
+      "head": "The important parts",
+      "big": "1"
+     },
+     {
+      "t": "@e1>Always+0.04",
+      "head": "Your name, every time",
+      "big": "2"
+     },
+     {
+      "t": "@e1>Always end with your name, so the controller knows who answered.+0.04",
+      "head": "Then listen: any correction?",
+      "big": "3"
+     }
+    ],
+    "cols": 3,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Always end with your name, so the controller knows who answered. Then keep listening: if you got it wrong, they will correct you. And if you are not sure, ask.",
+     "cite": [
+      "aim-4-4-7",
+      "cfr-91-123"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

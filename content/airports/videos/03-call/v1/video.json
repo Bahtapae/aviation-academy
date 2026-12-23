@@ -1,0 +1,780 @@
+{
+ "id": "ap-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Key idea",
+ "title": "The four parts of a call",
+ "music": 0,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Four questions",
+   "about": "3D: your Cessna on the ramp; the four questions appear one by one beside it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       930,
+       170,
+       900
+      ],
+      "t": "@a1>Here is the secret of almost every radio call. It answers four questions, always in the same order.-0.16",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@a1>Here is the secret of almost every radio call. It answers four questions, always in the same order.+0.04",
+        "head": "Who are you calling?"
+       },
+       {
+        "t": "@a1>Here is the secret of almost every radio call. It answers four questions, always in the same order. Who are you calling?+0.04",
+        "head": "Who are you?"
+       },
+       {
+        "t": "@a1>Here is the secret of almost every radio call. It answers four questions, always in the same order. Who are you calling? Who are you?+0.04",
+        "head": "Where are you?"
+       },
+       {
+        "t": "@a1>Here is the secret of almost every radio call. It answers four questions, always in the same order. Who are you calling? Who are you? Where are you?+0.04",
+        "head": "What do you want?"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Here is the secret of almost every radio call. It answers four questions, always in the same order. Who are you calling? Who are you? Where are you? And what do you want?",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Build it, piece by piece",
+   "about": "The four questions as four colored rows; each answer is filled in as it is said, then the whole call is heard while its rows light up",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Let us build one.-0.16"
+      ],
+      "text": "Let us build one",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "build",
+      "box": [
+       110,
+       150,
+       1700
+      ],
+      "t": "@b1>Let us build one.-0.16",
+      "fs": 58,
+      "rows": [
+       {
+        "n": 1,
+        "label": "Who you are calling",
+        "k": "",
+        "tone": "green",
+        "text": "Aviationary Ground",
+        "lt": "@b1>Let us build one.+0.04",
+        "t": "@b1>Let us build one. Who are you calling?+0.04",
+        "hot": [
+         [
+          "@y1",
+          "@y1>Aviationary Ground,+0.04"
+         ]
+        ]
+       },
+       {
+        "n": 2,
+        "label": "Who you are",
+        "k": "",
+        "tone": "hot",
+        "text": "Cessna One Seven Two Alpha Victor",
+        "lt": "@b2",
+        "t": "@b2>Who are you?+0.04",
+        "hot": [
+         [
+          "@y1>Aviationary Ground,+0.04",
+          "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor,+0.04"
+         ]
+        ]
+       },
+       {
+        "n": 3,
+        "label": "Where you are",
+        "k": "",
+        "tone": "blue",
+        "text": "at the main ramp",
+        "lt": "@b3",
+        "t": "@b3>Where are you?+0.04",
+        "hot": [
+         [
+          "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor,+0.04",
+          "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp,+0.04"
+         ]
+        ]
+       },
+       {
+        "n": 4,
+        "label": "What you want",
+        "k": "",
+        "tone": "violet",
+        "text": "ready to taxi",
+        "lt": "@b4",
+        "t": "@b4>And what do you want? You are+0.04",
+        "hot": [
+         [
+          "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp,+0.04",
+          "@y1$"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Aviationary Ground,"
+       },
+       {
+        "k": "pos",
+        "s": "at the main ramp,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "ready to taxi.",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Let us build one. Who are you calling? Aviationary Ground. Say the airport's name first, then the job.",
+     "cite": [
+      "aim-4-2-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Who are you? Cessna one seven two Alpha Victor. This is the first call, so say your whole name.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Where are you? At the main ramp. The controller has to find you.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "And what do you want? You are ready to taxi.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The same in the air",
+   "about": "3D: your Cessna in the air over farmland calls the tower; the four parts of the call light up in their colors",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 22,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@y2",
+       "@y2>Aviationary Tower,+0.04"
+      ],
+      "text": "Who you are calling",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "color": "green"
+     },
+     {
+      "t": [
+       "@y2>Aviationary Tower,+0.04",
+       "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor,+0.04"
+      ],
+      "text": "Who you are",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "color": "hot"
+     },
+     {
+      "t": [
+       "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor,+0.04",
+       "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred,+0.04"
+      ],
+      "text": "Where you are",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred,+0.04",
+       "@end"
+      ],
+      "text": "What you want",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "color": "violet"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Tower,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y2>Aviationary Tower,"
+       },
+       {
+        "k": "pos",
+        "s": "one zero miles north, three thousand five hundred,",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "landing.",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred,"
+       }
+      ],
+      "hl": [
+       "to:hg",
+       "you:hl",
+       "pos:hb",
+       "want:hv"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The same four questions work in the air. Only the answers change. Now you are calling Tower, and you want to land.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred, landing.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A long request",
+   "about": "3D: your Cessna in the air; you call Approach with only your name and the word request, and the controller says go ahead",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      600,
+      20,
+      285
+     ],
+     "t": [
+      430,
+      180,
+      215
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         541,
+         44,
+         266
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 24,
+        "p": [
+         541,
+         60,
+         266
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       930,
+       150,
+       930
+      ],
+      "t": 0.2,
+      "fs": 48,
+      "h": 640
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Cessna One Seven Two Alpha Victor, Aviationary Approach,+0.04",
+       "@end"
+      ],
+      "text": "Now say the rest",
+      "xy": [
+       1395,
+       880
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Approach,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y4>Aviationary Approach,"
+       },
+       {
+        "k": "want",
+        "s": "VFR request.",
+        "t": "@y4>Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Approach, go ahead."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "What if you want something long? Then do not say it all at once. Say who you are, and that you have a request. Then wait.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, {VFR|V F R} request.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Approach, go ahead.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna at the fuel island; a ring runs down while you say the call out loud, then the call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -120,
+      505,
+      9
+     ],
+     "t": [
+      -182,
+      556,
+      4
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -166,
+         536,
+         0
+        ],
+        "hdg": 120
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       980,
+       130,
+       880
+      ],
+      "t": "@d1>Your turn.-0.16",
+      "fs": 44,
+      "items": [
+       {
+        "t": "@d1>Your turn.+0.04",
+        "head": "You are at the fuel island"
+       },
+       {
+        "t": "@d1>Your turn. You are at the fuel island.+0.04",
+        "head": "You want the T-hangars"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       480,
+       850,
+       960
+      ],
+      "t": [
+       "@d1$+0.1",
+       "@y3-0.1"
+      ],
+      "fs": 32,
+      "a": "@d1$+0.1",
+      "b": "@y3-0.1",
+      "text": "Your turn: call Ground"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y3>Aviationary Ground,"
+       },
+       {
+        "k": "pos",
+        "s": "at the fuel island,",
+        "t": "@y3>Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "taxi to the T-hangars.",
+        "t": "@y3>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the fuel island,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Your turn. You are at the fuel island. You want to taxi to the T-hangars. Call Ground. Say it out loud.",
+     "cite": [],
+     "wait": 8.5
+    },
+    {
+     "id": "y3",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the fuel island, taxi to the T-hangars.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@d1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: who you are calling, who you are, where you are, what you want",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Every first call",
+    "items": [
+     {
+      "t": "@e1",
+      "head": "Who you are calling",
+      "big": "1"
+     },
+     {
+      "t": "@e1>Who,+0.04",
+      "head": "Who you are",
+      "big": "2"
+     },
+     {
+      "t": "@e1>Who, who,+0.04",
+      "head": "Where you are",
+      "big": "3"
+     },
+     {
+      "t": "@e1>Who, who, where,+0.04",
+      "head": "What you want",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Who, who, where, what. No hello, no how are you, no story. Four short answers, and then let go of the button.",
+     "cite": [
+      "aim-4-2-1"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

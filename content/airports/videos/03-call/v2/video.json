@@ -1,0 +1,1007 @@
+{
+ "id": "ap-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "How it works",
+ "title": "Say where you are",
+ "music": 1,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The trick with the tail (nose at the airport, tail on your side) is common teaching, not from the AIM."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Say your position",
+   "about": "3D: from the controller's windows over the ramp; you call without saying where you are, and the controller has to ask",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -338,
+      452,
+      30
+     ],
+     "t": [
+      -190,
+      300,
+      1
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         255,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "p2": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -172,
+         338,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@y1$+0.2",
+       "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,+0.04"
+      ],
+      "text": "You?",
+      "p": "you",
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y1$+0.2",
+       "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,+0.04"
+      ],
+      "text": "You?",
+      "p": "oth",
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y1$+0.2",
+       "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,+0.04"
+      ],
+      "text": "You?",
+      "p": "p2",
+      "dy": -120,
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, ready to taxi."
+       }
+      ]
+     },
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "q",
+        "s": "say your position.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is the part of a call that new pilots forget. And the controller cannot guess. Listen.",
+     "cite": []
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, ready to taxi.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, say your position.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "One missing piece, and now you both have to talk again.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the ground: the place",
+   "about": "3D: the airport from above; the ramp, the fuel island, the hangars and a taxiway are named as they are said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      140,
+      90,
+      380
+     ],
+     "t": [
+      -275,
+      575,
+      0
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>On the ground, say the name of the place.+0.04",
+       "@end"
+      ],
+      "text": "Main ramp",
+      "p": [
+       -215,
+       290,
+       0
+      ],
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>On the ground, say the name of the place. The main ramp.+0.04",
+       "@end"
+      ],
+      "text": "Fuel island",
+      "p": [
+       -190,
+       548,
+       0
+      ],
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>On the ground, say the name of the place. The main ramp. The fuel island.+0.04",
+       "@end"
+      ],
+      "text": "T-hangars",
+      "p": [
+       -470,
+       1215,
+       0
+      ],
+      "dx": -290,
+      "dy": 10,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b1>On the ground, say the name of the place. The main ramp. The fuel island. The hangars.+0.04",
+       "@end"
+      ],
+      "text": "Taxiway Alpha",
+      "p": [
+       -120,
+       820,
+       0
+      ],
+      "dy": -120,
+      "dx": 60,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "On the ground, say the name of the place. The main ramp. The fuel island. The hangars. Or the taxiway you are standing on.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "After landing: the taxiway",
+   "about": "3D: your Cessna has just turned off the runway onto a taxiway; the part of the call that says where it is lights up in blue",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -92,
+      597,
+      11
+     ],
+     "t": [
+      -48,
+      645,
+      1
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -52,
+         640,
+         0
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 14,
+        "p": [
+         -58,
+         640,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "clear of runway one eight at Alpha Three,",
+        "t": "@y4>Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "taxi to the main ramp.",
+        "t": "@y4>Aviationary Ground, Cessna One Seven Two Alpha Victor, clear of runway one eight at Alpha Three,"
+       }
+      ],
+      "hl": [
+       "p:hb"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b2",
+     "text": "After you land, say which taxiway you turned onto.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, clear of runway one eight at Alpha Three, taxi to the main ramp.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "In the air: how far, which way, how high",
+   "about": "A map with the airport in the middle and your airplane above it; the distance, the direction and the altitude appear as they are said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><circle cx=\"640\" cy=\"520\" r=\"380\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"458\" x2=\"640\" y2=\"582\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"640\" y1=\"464\" x2=\"640\" y2=\"576\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"595\" y1=\"520\" x2=\"685\" y2=\"520\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"600\" y1=\"520\" x2=\"680\" y2=\"520\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"449\" y=\"601\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"637\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>In the air, say three things.+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"2 17\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "svg": "<line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"2 17\"/><rect x=\"516\" y=\"271\" width=\"247\" height=\"62\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"317\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">10 miles</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(640 140) rotate(180) scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>In the air, say three things.+0.04",
+       "@end"
+      ],
+      "text": "1  How far",
+      "xy": [
+       1550,
+       250
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>In the air, say three things. How far away.+0.04",
+       "@end"
+      ],
+      "text": "2  Which way",
+      "xy": [
+       1550,
+       470
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>In the air, say three things. How far away. In which direction.+0.04",
+       "@end"
+      ],
+      "text": "3  How high",
+      "xy": [
+       1550,
+       690
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "text": "10 miles",
+      "xy": [
+       1550,
+       364
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y2>One zero miles+0.04",
+       "@end"
+      ],
+      "text": "north",
+      "xy": [
+       1550,
+       584
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y2>One zero miles north,+0.04",
+       "@end"
+      ],
+      "text": "3,500 feet",
+      "xy": [
+       1550,
+       804
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "d",
+        "s": "One zero miles"
+       },
+       {
+        "k": "b",
+        "s": "north,",
+        "t": "@y2>One zero miles"
+       },
+       {
+        "k": "a",
+        "s": "three thousand five hundred.",
+        "t": "@y2>One zero miles north,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In the air, say three things. How far away. In which direction. And how high.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    },
+    {
+     "id": "y2",
+     "text": "One zero miles north, three thousand five hundred.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "North of the airport",
+   "about": "The same map: your airplane points south, toward the airport, but it is on the north side of it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><circle cx=\"640\" cy=\"520\" r=\"380\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"458\" x2=\"640\" y2=\"582\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"640\" y1=\"464\" x2=\"640\" y2=\"576\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"595\" y1=\"520\" x2=\"685\" y2=\"520\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"600\" y1=\"520\" x2=\"680\" y2=\"520\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"449\" y=\"601\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"637\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Careful. North does not mean that you are flying north.+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"497\" x2=\"640\" y2=\"193\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"2 17\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(640 140) rotate(180) scale(1.25)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@d1>Careful. North does not mean that you are flying north. It means you are north of the airport. This airplane is+0.04",
+       "@end"
+      ],
+      "a": {
+       "xy": [
+        760,
+        130
+       ]
+      },
+      "b": {
+       "xy": [
+        760,
+        330
+       ]
+      },
+      "w": 20
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Careful. North does not mean that you are flying north. It means you are north of the airport. This airplane is+0.04",
+       "@end"
+      ],
+      "text": "Flying south",
+      "xy": [
+       1550,
+       300
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Careful. North does not mean that you are flying north. It means you are north of the airport. This airplane is flying south.+0.04",
+       "@end"
+      ],
+      "text": "North of the airport",
+      "xy": [
+       1550,
+       440
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Careful. North does not mean that you are flying north. It means you are north of the airport. This airplane is flying south. But it is north of the field.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A trick: look at the tail",
+   "about": "The same map: a line from the airport through your airplane shows that the tail points to the side that you are on",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><circle cx=\"640\" cy=\"520\" r=\"380\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"458\" x2=\"640\" y2=\"582\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"640\" y1=\"464\" x2=\"640\" y2=\"576\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"595\" y1=\"520\" x2=\"685\" y2=\"520\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"600\" y1=\"520\" x2=\"680\" y2=\"520\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"449\" y=\"601\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"637\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(640 269) rotate(180) scale(1.5)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@d2>Here is a trick.+0.04",
+       "@d2>Here is a trick. When your nose points at the airport,+0.04"
+      ],
+      "a": {
+       "xy": [
+        820,
+        250
+       ]
+      },
+      "b": {
+       "xy": [
+        820,
+        440
+       ]
+      },
+      "w": 20
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@d2>Here is a trick. When your nose points at the airport,+0.04",
+       "@end"
+      ],
+      "a": {
+       "xy": [
+        820,
+        330
+       ]
+      },
+      "b": {
+       "xy": [
+        820,
+        120
+       ]
+      },
+      "w": 20
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2>Here is a trick.+0.04",
+       "@d2>Here is a trick. When your nose points at the airport,+0.04"
+      ],
+      "text": "Nose: to the airport",
+      "xy": [
+       1550,
+       400
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d2>Here is a trick. When your nose points at the airport,+0.04",
+       "@end"
+      ],
+      "text": "Tail north: you are north",
+      "xy": [
+       1535,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 48
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Here is a trick. When your nose points at the airport, your tail points to the answer. Nose south, tail north: you are north.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "The map with your airplane southwest of the airport, a ring that runs down while you answer, then the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><circle cx=\"640\" cy=\"520\" r=\"380\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"640\" y1=\"458\" x2=\"640\" y2=\"582\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"640\" y1=\"464\" x2=\"640\" y2=\"576\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"595\" y1=\"520\" x2=\"685\" y2=\"520\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"600\" y1=\"520\" x2=\"680\" y2=\"520\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"449\" y=\"397\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"433\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Your turn. Here you are,+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"627\" y1=\"533\" x2=\"455\" y2=\"705\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"627\" y1=\"533\" x2=\"455\" y2=\"705\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"2 17\"/><rect x=\"268\" y=\"601\" width=\"221\" height=\"62\" rx=\"9\" fill=\"#fff\"/><text x=\"378\" y=\"648\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">8 miles</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Your turn.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(425 735) rotate(45) scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Your turn. Here you are, eight miles out,+0.04",
+       "@end"
+      ],
+      "text": "3,000 feet",
+      "xy": [
+       1550,
+       330
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y3",
+       "@end"
+      ],
+      "text": "8 miles southwest",
+      "xy": [
+       1550,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1250,
+       620,
+       600
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@y3-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@y3-0.1",
+      "text": "Where are you?"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Eight miles southwest, three thousand."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. Here you are, eight miles out, at three thousand feet. Where are you? Say it.",
+     "cite": [],
+     "wait": 5.0
+    },
+    {
+     "id": "y3",
+     "text": "Eight miles southwest, three thousand.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A place everyone knows",
+   "about": "The map with a lake and a highway; your airplane is over the lake; then a question mark: not sure? say so",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><path d=\"M70 348 C412 310 583 828 1210 770\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\"/><path d=\"M70 348 C412 310 583 828 1210 770\" fill=\"none\" stroke=\"#9AA3A8\" stroke-width=\"9\"/><path d=\"M803 671 C813 593 893 601 928 615 C1003 601 1028 685 966 713 C916 745 816 737 803 671Z\" fill=\"#7EC3EA\" stroke=\"#4A9CCB\" stroke-width=\"5\"/><line x1=\"640\" y1=\"458\" x2=\"640\" y2=\"582\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"640\" y1=\"464\" x2=\"640\" y2=\"576\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"595\" y1=\"520\" x2=\"685\" y2=\"520\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"600\" y1=\"520\" x2=\"680\" y2=\"520\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"449\" y=\"601\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"640\" y=\"637\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>You can also name a place that everyone knows.+0.04",
+       "@f1>You can also name a place that everyone knows. Over the lake, two thousand five hundred.+0.04"
+      ],
+      "svg": "<g transform=\"translate(908 663) rotate(290) scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>You can also name a place that everyone knows. Over the lake, two thousand five hundred.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(393 420) rotate(20) scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#B9C0C5\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#B9C0C5\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>You can also name a place that everyone knows.+0.04",
+       "@f1>You can also name a place that everyone knows. Over the lake, two thousand five hundred.+0.04"
+      ],
+      "text": "Over the lake, 2,500",
+      "xy": [
+       1550,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>You can also name a place that everyone knows. Over the lake, two thousand five hundred.+0.04",
+       "@end"
+      ],
+      "text": "Not sure? Say so.",
+      "xy": [
+       1550,
+       420
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "You can also name a place that everyone knows. Over the lake, two thousand five hundred. And if you are not sure where you are, say that. In plain words. A controller would much rather know.",
+     "cite": [
+      "aim-4-2-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -73,11 +73,11 @@ export async function makeWorld(cfg, root) {
     const p = at(i, u).map((v) => v ?? 0); let hdg; if (c.auto && a !== b) { const e = .02, q = at(i, Math.min(1, u + e)), r = at(i, Math.max(0, u - e)); hdg = Math.atan2(q[0] - r[0], q[1] - r[1]) / D2R; } else { const h0 = a.hdg ?? 0, h1 = b.hdg ?? h0; hdg = h0 + (((h1 - h0 + 540) % 360) - 180) * ease(u0); }
     return { p: [p[0], p[1], p[2] || 0], hdg, pitch: lerp(a.pitch || 0, b.pitch ?? a.pitch ?? 0, ease(u0)), bank: lerp(a.bank || 0, b.bank ?? a.bank ?? 0, ease(u0)), k: lerp(a.k ?? c.k ?? 1, b.k ?? c.k ?? 1, u0) };
   }
-  const M1 = new THREE.Matrix4(), SH = new THREE.Matrix4();
+  const M1 = new THREE.Matrix4(), SH = new THREE.Matrix4(), phase = (t) => Math.round(t * 9 / (Math.PI / 10)) % 20;   // the turning propeller: 20 pictures a turn, so that an airplane standing still is drawn 20 times, not in every frame
   function placePlanes(t) {
     const L = sun.position; SH.set(1, -L.x / L.y, 0, 0, 0, 0, 0, .05, 0, -L.z / L.y, 1, 0, 0, 0, 0, 1);
     for (const id in planes) { const q = planes[id], s = q.c.t || [-1, null]; q.vis = t >= s[0] && (s[1] == null || t < s[1]); q.out.visible = q.vis; if (q.sh) q.sh.visible = q.vis && LIGHT[tod].night < .9; q.p = poseAt(q.c, t); if (!q.vis) continue;
-      q.out.position.copy(B(...q.p.p)); q.out.rotation.set(q.p.bank * D2R, (90 - q.p.hdg) * D2R, q.p.pitch * D2R, 'YZX'); q.out.scale.setScalar(q.p.k); q.out.updateMatrixWorld(true); if (q.disc) q.disc.rotation.z = t * 9;
+      q.out.position.copy(B(...q.p.p)); q.out.rotation.set(q.p.bank * D2R, (90 - q.p.hdg) * D2R, q.p.pitch * D2R, 'YZX'); q.out.scale.setScalar(q.p.k); q.out.updateMatrixWorld(true); if (q.disc) q.disc.rotation.z = phase(t) * Math.PI / 10;
       if (q.sh) q.sh.matrix.multiplyMatrices(SH, M1.multiplyMatrices(q.g.matrixWorld, new THREE.Matrix4())); }
   }
 
@@ -113,7 +113,7 @@ export async function makeWorld(cfg, root) {
 
   // ---- drawing. back: the world (kept while the camera and the lights stand still); mid: the airplanes; cabin: your own cockpit, in front
   const cv = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d'); };
-  const back = cv(), mid = cv(), cabin = cfg.cam?.seat ? cv() : null; let bs = '', ms = '', cs = '', size = '', ver = 0;
+  const back = cv(), mid = cv(), cabin = cfg.cam?.seat ? cv() : null; let bs = '', ms = '', cs = '', size = '', ver = 0; const kept = { pose: '', at: [], n: 0 };
   const fit = (w, h) => { const k = w + 'x' + h; if (size !== k) { size = k; R.setSize(w, h, false); } R.setViewport(0, 0, w, h); };
   const BUCKET = [[240, 180], [420, 300], [640, 420], [960, 640], [1400, 900], [W, H]];
   const mv = !!(cfg.cams || []).length || cfg.cam?.follow, SS = cfg.ss ?? (mv ? .8 : 1.34);   // a still camera is worth a sharper picture
@@ -129,15 +129,15 @@ export async function makeWorld(cfg, root) {
     // the airplanes, only where they are on the screen
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, any = false; const sg = [];
     const grow = (p, r) => { const q = project(p); if (!q[2]) return; const d = Math.hypot(...[cam.position.x - p[0], cam.position.z + p[1], cam.position.y - (p[2] || 0)]), px = r / d / Math.tan(cam.fov * D2R / 2) * H / 2; if (q[0] + px < 0 || q[0] - px > W || q[1] + px < 0 || q[1] - px > H) return; any = true; x0 = Math.min(x0, q[0] - px); x1 = Math.max(x1, q[0] + px); y0 = Math.min(y0, q[1] - px); y1 = Math.max(y1, q[1] + px); };
-    for (const id in planes) { const q = planes[id]; if (!q.vis) continue; const [x, y, z] = q.p.p; grow([x, y, z + 1.3 * q.p.k], 6.4 * q.p.k); if (q.sh?.visible) grow([x - sun.position.x / sun.position.y * (z + 1), y + sun.position.z / sun.position.y * (z + 1), 0], 7 * q.p.k); sg.push(id, ...q.out.matrixWorld.elements.map((v) => v.toFixed(3)), q.disc ? (t * 9).toFixed(2) : ''); }
+    for (const id in planes) { const q = planes[id]; if (!q.vis) continue; const [x, y, z] = q.p.p; grow([x, y, z + 1.3 * q.p.k], 6.4 * q.p.k); if (q.sh?.visible) grow([x - sun.position.x / sun.position.y * (z + 1), y + sun.position.z / sun.position.y * (z + 1), 0], 7 * q.p.k); sg.push(id, ...q.out.matrixWorld.elements.map((v) => v.toFixed(3)), q.disc ? 'd' : ''); }
     let gs = ''; for (const g of cfg.gun || []) if (t >= g.t[0] && (g.t[1] == null || t < g.t[1])) gs = g.colour + (g.flash ? (Math.floor((t - g.t[0]) * 2) % 2 ? 'b' : 'a') : 's');
-    const sig = any || gs ? sg.join() + gs + camSig : '';
+    const pose = sg.join() + camSig, ph = any && Object.values(planes).some((q) => q.vis && q.disc) ? phase(t) : 0, sig = any || gs ? pose + gs + ph : ''; if (pose !== kept.pose) { kept.pose = pose; kept.at = []; kept.n = 0; } else kept.n++;
     if (sig !== ms) {
       ms = sig; ver++; mid.clearRect(0, 0, W, H);
-      if (any) {
+      const old = any && kept.at[ph]; if (old) mid.drawImage(old.c, old.x, old.y); else if (any) {
         x0 = Math.max(0, Math.floor(x0) - 3); y0 = Math.max(0, Math.floor(y0) - 3); x1 = Math.min(W, Math.ceil(x1) + 3); y1 = Math.min(H, Math.ceil(y1) + 3); const w = x1 - x0, h = y1 - y0;
         if (w > 1 && h > 1) { // a canvas just large enough for them: reading it back is most of the work
-          const [cw, ch] = BUCKET.find((b) => b[0] >= w && b[1] >= h); fit(cw, ch); R.setClearColor(0, 0); R.clear(true, true, true); cam.setViewOffset(W, H, x0, y0, cw, ch); cam.layers.set(0); R.render(fs, cam); cam.clearViewOffset(); cam.updateProjectionMatrix(); mid.drawImage(R.domElement, 0, 0, w, h, x0, y0, w, h);
+          const [cw, ch] = BUCKET.find((b) => b[0] >= w && b[1] >= h); fit(cw, ch); R.setClearColor(0, 0); R.clear(true, true, true); cam.setViewOffset(W, H, x0, y0, cw, ch); cam.layers.set(0); R.render(fs, cam); cam.clearViewOffset(); cam.updateProjectionMatrix(); mid.drawImage(R.domElement, 0, 0, w, h, x0, y0, w, h); if (kept.n > 1) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0, w, h, 0, 0, w, h); kept.at[ph] = { c, x: x0, y: y0 }; }
         }
       }
     }

@@ -1,0 +1,715 @@
+{
+ "id": "ap-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Put it together",
+ "title": "A whole conversation",
+ "music": 4,
+ "poster": 30.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Listen, call, listen, read back",
+   "about": "3D: your Cessna on the ramp and a whole conversation as bubbles: another pilot finishes, you call, the controller answers, you read it back; the step you are on is named",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       860,
+       70,
+       1000
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 920
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@o1",
+       "@y1"
+      ],
+      "text": "1  Listen",
+      "xy": [
+       420,
+       940
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y1",
+       "@g1"
+      ],
+      "text": "2  Call",
+      "xy": [
+       420,
+       940
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@g1",
+       "@y2"
+      ],
+      "text": "3  Listen",
+      "xy": [
+       420,
+       940
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "text": "4  Read back",
+      "xy": [
+       420,
+       940
+      ],
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "o1",
+      "who": "p1",
+      "t0": "@o1+0.08",
+      "t1": "@o1$-0.15",
+      "env": "@env:o1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Hold short of runway two seven, Skyhawk Four Eight Six Lima Mike."
+       }
+      ],
+      "name": "Skyhawk 486LM",
+      "strip": false
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Aviationary Ground,"
+       },
+       {
+        "k": "st",
+        "s": "student pilot,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "pos",
+        "s": "at the main ramp,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot,"
+       },
+       {
+        "k": "want",
+        "s": "ready to taxi.",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the main ramp,"
+       }
+      ],
+      "hl": [
+       "st:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight, taxi via Alpha, hold short of runway two seven.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway one eight, taxi via Alpha, hold short of runway two seven,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Runway one eight, taxi via Alpha, hold short of runway two seven,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You have all the pieces. Here is a whole conversation. Listen. Call. Listen. Read back.",
+     "cite": [],
+     "gap": 0.6
+    },
+    {
+     "id": "o1",
+     "text": "Hold short of runway two seven, Skyhawk Four Eight Six Lima Mike.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_aoede",
+     "speed": 0.94,
+     "radio": "air",
+     "who": "Skyhawk 486LM"
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the main ramp, ready to taxi.",
+     "cite": [
+      "aim-4-2-3",
+      "aim-4-2-4"
+     ],
+     "gap": 1.0,
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y2",
+     "text": "Runway one eight, taxi via Alpha, hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Say \"student pilot\"",
+   "about": "3D: from the controller's windows over the ramp; your airplane is named with the words student pilot",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -338,
+      452,
+      30
+     ],
+     "t": [
+      -190,
+      300,
+      1
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         255,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Did you hear two extra words?+0.04",
+       "@end"
+      ],
+      "text": "Student pilot",
+      "p": "you",
+      "dy": -120,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b1>Did you hear two extra words? Student pilot. Say them the first time you call each controller. The FAA recommends it,+0.04",
+       "@end"
+      ],
+      "text": "You get extra help",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Did you hear two extra words? Student pilot. Say them the first time you call each controller. The FAA recommends it, and controllers give you extra help. There is nothing to be shy about.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Then it gets shorter",
+   "about": "3D: your Cessna waits at the hold line of runway 27; three short calls, and it is cleared to cross",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@y4$-0.6",
+        "p": [
+         -120,
+         948.6,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@y4$+3.0",
+        "p": [
+         -120,
+         953,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       90,
+       880
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 700
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "holding short of runway two seven.",
+        "t": "@y3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "cross runway two seven at Alpha.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "w",
+        "s": "Cross runway two seven at Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Cross runway two seven at Alpha,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "After that first call, everything gets shorter. They know who you are. You can leave out their name.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.4
+    },
+    {
+     "id": "y3",
+     "text": "Cessna One Seven Two Alpha Victor, holding short of runway two seven.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, cross runway two seven at Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y4",
+     "text": "Cross runway two seven at Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three mistakes",
+   "about": "3D: your Cessna on the ramp with three mistakes listed one by one",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       860,
+       200,
+       980
+      ],
+      "t": "@d1>Three mistakes. One:-0.21",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@d1>Three mistakes. One:+0.04",
+        "name": "Thinking with the button down",
+        "ok": false,
+        "vt": "@d1>Three mistakes. One:+0.04"
+       },
+       {
+        "t": "@d2>Two:+0.04",
+        "name": "Telling a story",
+        "ok": false,
+        "vt": "@d2>Two:+0.04"
+       },
+       {
+        "t": "@d3>Three:+0.04",
+        "name": "Saying nothing",
+        "ok": false,
+        "vt": "@d3>Three:+0.04"
+       },
+       {
+        "t": "@d4>And when a wrong word comes out,+0.04",
+        "name": "Wrong word? \"Correction\"",
+        "ok": true,
+        "vt": "@d4>And when a wrong word comes out,+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1-0.6",
+       "@d1>Three mistakes. One:-0.26"
+      ],
+      "text": "Three mistakes",
+      "xy": [
+       1350,
+       280
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three mistakes. One: holding the button while you think. Um, uh. Think first, then press.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Two: telling a story. Four short answers are enough.",
+     "cite": [
+      "aim-4-2-1"
+     ]
+    },
+    {
+     "id": "d3",
+     "text": "Three: saying nothing. If somebody calls you, always answer. Even stand by is an answer.",
+     "cite": [
+      "aim-4-2-3",
+      "pcg"
+     ]
+    },
+    {
+     "id": "d4",
+     "text": "And when a wrong word comes out, say correction, and then the right one. It happens to everybody.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: listen, call, listen, read back",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Every conversation",
+    "items": [
+     {
+      "t": 0.3,
+      "head": "Listen",
+      "big": "1"
+     },
+     {
+      "t": 0.9,
+      "head": "Call",
+      "big": "2"
+     },
+     {
+      "t": 1.5,
+      "head": "Listen",
+      "big": "3"
+     },
+     {
+      "t": 2.1,
+      "head": "Read back",
+      "big": "4"
+     }
+    ],
+    "cols": 4,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "You can build any call now. Next: who are all these people, and which one do you call?",
+     "cite": []
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

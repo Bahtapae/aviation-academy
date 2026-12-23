@@ -1,0 +1,810 @@
+{
+ "id": "as-7-v1",
+ "module": 7,
+ "n": 1,
+ "type": "Key idea",
+ "title": "Lines on the chart: color, solid or dashed",
+ "music": 1,
+ "poster": 36,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two questions about a line",
+   "about": "The whole chart of the region; then the view moves in to the circles; two questions: which color, solid or dashed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -42,
+       -38,
+       64,
+       32
+      ],
+      "still": true,
+      "bare": true,
+      "views": [
+       {
+        "t": "@a1>At first, a chart looks like a plate of spaghetti. Do not worry.+0.04",
+        "v": [
+         -14,
+         -34,
+         30,
+         -9
+        ],
+        "d": 2.4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>At first, a chart looks like a plate of spaghetti. Do not worry. To read the airspace, you ask only two questions about a line.+0.04",
+       "@a1>At first, a chart looks like a plate of spaghetti. Do not worry. To read the airspace, you ask only two questions about a line. What color is it?+0.04"
+      ],
+      "text": "1  What color?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>At first, a chart looks like a plate of spaghetti. Do not worry. To read the airspace, you ask only two questions about a line. What color is it?+0.04",
+       "@end"
+      ],
+      "text": "2  Solid or dashed?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "At first, a chart looks like a plate of spaghetti. Do not worry. To read the airspace, you ask only two questions about a line. What color is it? And is it solid, or dashed?",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four kinds of lines",
+   "about": "Drawn: a table with blue and magenta on top, solid and dashed at the side; the four circles appear one after another with B, D, C and E",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors:+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"677\" y=\"173\" width=\"166\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"5\"/><text x=\"760\" y=\"227\" text-anchor=\"middle\" style=\"font:800 50px Archivo;fill:#1257C4\">Blue</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1243\" y=\"173\" width=\"254\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#C01C78\" stroke-width=\"5\"/><text x=\"1370\" y=\"227\" text-anchor=\"middle\" style=\"font:800 50px Archivo;fill:#C01C78\">Magenta</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"202\" y=\"408\" width=\"196\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"300\" y=\"462\" text-anchor=\"middle\" style=\"font:800 50px Archivo;fill:#14181B\">Solid</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now, solid blue is Class B.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"188\" y=\"778\" width=\"225\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"300\" y=\"832\" text-anchor=\"middle\" style=\"font:800 50px Archivo;fill:#14181B\">Dashed</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"760\" cy=\"450\" r=\"150\" fill=\"#1257C4\" fill-opacity=\".10\" stroke=\"#1257C4\" stroke-width=\"22\" /><rect x=\"695\" y=\"385\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"488\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now, solid blue is Class B.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"760\" cy=\"820\" r=\"150\" fill=\"#1257C4\" fill-opacity=\".10\" stroke=\"#1257C4\" stroke-width=\"22\" stroke-dasharray=\"46 30\"/><rect x=\"695\" y=\"755\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"858\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now, solid blue is Class B. Dashed blue is Class D.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1370\" cy=\"450\" r=\"150\" fill=\"#C01C78\" fill-opacity=\".10\" stroke=\"#C01C78\" stroke-width=\"22\" /><rect x=\"1305\" y=\"385\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1370\" y=\"488\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two colors: blue, and magenta. Magenta is the pink one. Now, solid blue is Class B. Dashed blue is Class D. Solid magenta is Class C. And+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1370\" cy=\"820\" r=\"150\" fill=\"#C01C78\" fill-opacity=\".10\" stroke=\"#C01C78\" stroke-width=\"22\" stroke-dasharray=\"46 30\"/><rect x=\"1305\" y=\"755\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1370\" y=\"858\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b2>A little help:+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"550\" y=\"272\" width=\"1030\" height=\"356\" rx=\"40\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>There are two colors:+0.04"
+      ],
+      "text": "Two colors",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b2>A little help:+0.04",
+       "@end"
+      ],
+      "text": "Solid = the big ones",
+      "xy": [
+       960,
+       95
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "There are two colors: blue, and magenta. Magenta is the pink one. Now, solid blue is Class B. Dashed blue is Class D. Solid magenta is Class C. And dashed magenta is Class E that goes down to the ground.",
+     "cite": [
+      "cug",
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "A little help: solid lines are for the two big ones, B and C. Dashed lines are for the small ones around a single airport.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Find them on the chart",
+   "about": "The chart goes from airport to airport: Riverbend, Aviationary, Harlow, Northfork; each time the lines light up and the letter appears",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.1,
+      "view": [
+       -20,
+       -30,
+       50,
+       10
+      ],
+      "still": true,
+      "bare": true,
+      "views": [
+       {
+        "t": "@c1>Now find them on the chart.+0.04",
+        "v": [
+         13,
+         -21.2,
+         67,
+         9.2
+        ],
+        "d": 1.0
+       },
+       {
+        "t": "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.04",
+        "v": [
+         -10.6,
+         -6,
+         10.6,
+         6
+        ],
+        "d": 1.0
+       },
+       {
+        "t": "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.04",
+        "v": [
+         -13,
+         -36.7,
+         25,
+         -15.3
+        ],
+        "d": 1.0
+       },
+       {
+        "t": "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.04",
+        "v": [
+         -13.6,
+         15,
+         7.6,
+         27
+        ],
+        "d": 1.0
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@c1>Now find them on the chart.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.04"
+        ],
+        "id": "b-core"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.04"
+        ],
+        "id": "b-shelf1"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.04"
+        ],
+        "id": "b-shelf2"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.04"
+        ],
+        "id": "d-xyz"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.04"
+        ],
+        "id": "c-core"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.74",
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.04"
+        ],
+        "id": "c-shelf"
+       },
+       {
+        "t": [
+         "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.74",
+         "@end"
+        ],
+        "id": "e-sfc-xyn"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now find them on the chart.+0.94",
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.04"
+      ],
+      "svg": "<rect x=\"105\" y=\"105\" width=\"190\" height=\"190\" rx=\"38\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"200\" y=\"255\" text-anchor=\"middle\" style=\"font:850 156px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared.+0.94",
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.04"
+      ],
+      "svg": "<rect x=\"105\" y=\"105\" width=\"190\" height=\"190\" rx=\"38\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"200\" y=\"255\" text-anchor=\"middle\" style=\"font:850 156px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower.+0.94",
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.04"
+      ],
+      "svg": "<rect x=\"105\" y=\"105\" width=\"190\" height=\"190\" rx=\"38\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"200\" y=\"255\" text-anchor=\"middle\" style=\"font:850 156px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach.+0.94",
+       "@end"
+      ],
+      "svg": "<rect x=\"105\" y=\"105\" width=\"190\" height=\"190\" rx=\"38\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"200\" y=\"255\" text-anchor=\"middle\" style=\"font:850 156px Archivo;fill:#fff\">E</text>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now find them on the chart. Riverbend: solid blue, so B. There, you must be cleared. Aviationary: dashed blue, so D. You call the tower. Harlow: solid magenta, so C. You call Approach. And Northfork: dashed magenta, so E, down to the ground. In good weather, no call at all.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The fade and the thin circle",
+   "about": "The chart: around Orchard the magenta fade lights up; then the thin circle of the veil",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       9,
+       -10,
+       36,
+       6
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@d1>Two more are soft or thin.+0.04",
+         "@d1>Two more are soft or thin. A magenta line that fades: here, Class E begins at {700|seven hundred} feet above the ground, not at {1,200|one thousand two hundred}.+0.04"
+        ],
+        "id": "e700-xyo"
+       },
+       {
+        "t": [
+         "@d1>Two more are soft or thin. A magenta line that fades: here, Class E begins at {700|seven hundred} feet above the ground, not at {1,200|one thousand two hundred}.+0.04",
+         "@end"
+        ],
+        "id": "b-veil"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Two more are soft or thin. A magenta line that fades:+0.04",
+       "@d1>Two more are soft or thin. A magenta line that fades: here, Class E begins at {700|seven hundred} feet above the ground, not at {1,200|one thousand two hundred}.+0.04"
+      ],
+      "text": "Fade: E from 700 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Two more are soft or thin. A magenta line that fades: here, Class E begins at {700|seven hundred} feet above the ground, not at {1,200|one thousand two hundred}. And a thin magenta circle that says Mode C:+0.04",
+       "@end"
+      ],
+      "text": "Thin circle: the veil",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Two more are soft or thin. A magenta line that fades: here, Class E begins at {700|seven hundred} feet above the ground, not at {1,200|one thousand two hundred}. And a thin magenta circle that says Mode C: that is the veil.",
+     "cite": [
+      "cug",
+      "aim-3-2-6",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: only a piece of a line",
+   "about": "The chart very close: three pieces of lines, one after another; after each pause the letter appears",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3.0,
+      "view": [
+       1.2,
+       -4.6,
+       6.4,
+       -1.7
+      ],
+      "still": true,
+      "bare": true,
+      "views": [
+       {
+        "t": "@e1-0.1",
+        "v": [
+         11.2,
+         -36.6,
+         20.8,
+         -31.2
+        ],
+        "d": 0.1
+       },
+       {
+        "t": "@e2-0.1",
+        "v": [
+         23.6,
+         -24.4,
+         36.4,
+         -17.2
+        ],
+        "d": 0.1
+       },
+       {
+        "t": "@e3-0.1",
+        "v": [
+         -1.4,
+         22.4,
+         4.0,
+         25.4
+        ],
+        "d": 0.1
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         0.4,
+         "@e1-0.2"
+        ],
+        "x": 2.83,
+        "y": -2.83,
+        "r": 84
+       },
+       {
+        "t": [
+         "@e1+0.3",
+         "@e2-0.2"
+        ],
+        "x": 13.5,
+        "y": -32.6,
+        "r": 84
+       },
+       {
+        "t": [
+         "@e2+0.3",
+         "@e3-0.2"
+        ],
+        "x": 25,
+        "y": -22.1,
+        "r": 84
+       },
+       {
+        "t": [
+         "@e3+0.3",
+         "@end"
+        ],
+        "x": -0.03,
+        "y": 23.97,
+        "r": 84
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e0$+0.1",
+       "@r0-0.1"
+      ],
+      "fs": 32,
+      "a": "@e0$+0.1",
+      "b": "@r0-0.1",
+      "text": "Which class?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Which class?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Which class?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@e3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Which class?"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@r0",
+       "@e1"
+      ],
+      "svg": "<rect x=\"860\" y=\"80\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"238\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r1",
+       "@e2"
+      ],
+      "svg": "<rect x=\"860\" y=\"80\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"238\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r2",
+       "@e3"
+      ],
+      "svg": "<rect x=\"860\" y=\"80\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"238\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r3",
+       "@end"
+      ],
+      "svg": "<rect x=\"860\" y=\"80\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"238\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">E</text>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e0",
+     "text": "Your turn. You see only a piece of a line. Which class?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r0",
+     "text": "Dashed blue. D.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "e1",
+     "text": "And this one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r1",
+     "text": "Solid magenta. C.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "And this one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r2",
+     "text": "Solid blue. B.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "e3",
+     "text": "And the last one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r3",
+     "text": "Dashed magenta. E, down to the ground.",
+     "cite": [
+      "cug",
+      "aim-3-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e0$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

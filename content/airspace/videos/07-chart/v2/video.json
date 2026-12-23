@@ -1,0 +1,816 @@
+{
+ "id": "as-7-v2",
+ "module": 7,
+ "n": 2,
+ "type": "How it works",
+ "title": "Numbers on the chart: from where to where",
+ "music": 2,
+ "poster": 39.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where, and how high",
+   "about": "The chart near Riverbend: the numbers 100 over 30 between two blue circles get a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.6,
+      "view": [
+       26,
+       -8,
+       54,
+       8
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@a1>A line tells you where. A number tells you how high.+0.04",
+         "@end"
+        ],
+        "x": 40,
+        "y": 5.6,
+        "r": 96
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a1>A line tells you where.+0.04"
+      ],
+      "text": "A line: where",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>A line tells you where.+0.04",
+       "@a1>A line tells you where. A number tells you how high.+0.04"
+      ],
+      "text": "A number: how high",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>A line tells you where. A number tells you how high. Look at this pair near Riverbend:+0.04",
+       "@end"
+      ],
+      "text": "100 over 30",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A line tells you where. A number tells you how high. Look at this pair near Riverbend: {100|one hundred} over {30|thirty}.",
+     "cite": [
+      "cug",
+      "aim-3-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Put two zeros back",
+   "about": "The pair 100 over 30 in large; then two zeros appear after each number: 10,000 feet and 3,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 580) scale(1.0)\"><rect x=\"-215.0\" y=\"-280\" width=\"430\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"0\" y=\"-40\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">100</text><path d=\"M-150 0H150\" stroke=\"#1257C4\" stroke-width=\"14\"/><text x=\"0\" y=\"200\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">30</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The people who draw charts leave out+0.04",
+       "@b1>The people who draw charts leave out two zeros, to save space. You put them back.+0.04"
+      ],
+      "text": "+ two zeros",
+      "xy": [
+       1330,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>The people who draw charts leave out two zeros, to save space. You put them back.+0.04",
+       "@end"
+      ],
+      "text": "10,000 ft",
+      "xy": [
+       1330,
+       430
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@b1>The people who draw charts leave out two zeros, to save space. You put them back. {100|one hundred} becomes {10,000|ten thousand} feet.+0.04",
+       "@end"
+      ],
+      "text": "3,000 ft",
+      "xy": [
+       1330,
+       710
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@b1>The people who draw charts leave out two zeros, to save space. You put them back. {100|one hundred} becomes {10,000|ten thousand} feet. {30|thirty} becomes {3,000|three thousand} feet.+0.04",
+       "@end"
+      ],
+      "text": "Above sea level (MSL)",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The people who draw charts leave out two zeros, to save space. You put them back. {100|one hundred} becomes {10,000|ten thousand} feet. {30|thirty} becomes {3,000|three thousand} feet. Always above sea level.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Like a room",
+   "about": "Drawn: a room beside the number pair; the ceiling of the room and the top number light up, then the floor and the bottom number",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(430 590) scale(1.0)\"><rect x=\"-215.0\" y=\"-280\" width=\"430\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"0\" y=\"-40\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">100</text><path d=\"M-150 0H150\" stroke=\"#1257C4\" stroke-width=\"14\"/><text x=\"0\" y=\"200\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">30</text></g><path d=\"M820 330H1780V850H820Z\" fill=\"#DCEBFA\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M820 330L960 420H1640L1780 330M820 850L960 760H1640L1780 850M960 420V760M1640 420V760\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"1230\" y=\"520\" width=\"150\" height=\"120\" fill=\"#BFE4F7\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1305 520V640M1230 580H1380\" stroke=\"#14181B\" stroke-width=\"4\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And why one over the other? Because it is like a room.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M820 330L960 420H1640L1780 330Z\" fill=\"#FF5E1A\" fill-opacity=\".55\" stroke=\"#14181B\" stroke-width=\"6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M820 850L960 760H1640L1780 850Z\" fill=\"#1E7A46\" fill-opacity=\".55\" stroke=\"#14181B\" stroke-width=\"6\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And why one over the other? Because it is like a room.+0.04",
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling. The bottom number is the floor. So this room begins at {3,000|three thousand} feet, and ends at+0.04"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1300,
+       262
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling. The bottom number is the floor. So this room begins at {3,000|three thousand} feet, and ends at+0.04",
+       "@end"
+      ],
+      "text": "Ceiling: 10,000 ft",
+      "xy": [
+       1300,
+       262
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling.+0.04",
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling. The bottom number is the floor. So this room begins at+0.04"
+      ],
+      "text": "Floor",
+      "xy": [
+       1300,
+       930
+      ],
+      "kind": "big",
+      "color": "green",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>And why one over the other? Because it is like a room. The top number is the ceiling. The bottom number is the floor. So this room begins at+0.04",
+       "@end"
+      ],
+      "text": "Floor: 3,000 ft",
+      "xy": [
+       1300,
+       930
+      ],
+      "kind": "big",
+      "color": "green",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And why one over the other? Because it is like a room. The top number is the ceiling. The bottom number is the floor. So this room begins at {3,000|three thousand} feet, and ends at {10,000|ten thousand}.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "SFC, a box, and a minus",
+   "about": "Three signs as printed on the chart: 100 over SFC; 40 in a dashed box; and minus 40 in a dashed box",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(380 560) scale(0.95)\"><rect x=\"-215.0\" y=\"-280\" width=\"430\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"0\" y=\"-40\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">100</text><path d=\"M-150 0H150\" stroke=\"#1257C4\" stroke-width=\"14\"/><text x=\"0\" y=\"200\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"150\" text-anchor=\"middle\" fill=\"#1257C4\">SFC</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Sometimes the bottom says S F C. That means surface: the floor is the ground.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 560) scale(1.0)\"><rect x=\"-230\" y=\"-190\" width=\"460\" height=\"380\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><rect x=\"-165\" y=\"-120\" width=\"330\" height=\"240\" fill=\"#fff\" fill-opacity=\".6\" stroke=\"#1257C4\" stroke-width=\"12\" stroke-dasharray=\"34 22\"/><text x=\"0\" y=\"66\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"180\" text-anchor=\"middle\" fill=\"#1257C4\">40</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1520 560) scale(1.0)\"><rect x=\"-230\" y=\"-190\" width=\"460\" height=\"380\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><rect x=\"-165\" y=\"-120\" width=\"330\" height=\"240\" fill=\"#fff\" fill-opacity=\".6\" stroke=\"#1257C4\" stroke-width=\"12\" stroke-dasharray=\"34 22\"/><text x=\"0\" y=\"66\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"140\" text-anchor=\"middle\" fill=\"#1257C4\">−40</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Sometimes the bottom says S F C. That means+0.04",
+       "@end"
+      ],
+      "text": "SFC = ground",
+      "xy": [
+       380,
+       900
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Sometimes the bottom says S F C. That means surface: the floor is the ground. And Class D has only one number, in a dashed box.+0.04",
+       "@end"
+      ],
+      "text": "Only the ceiling",
+      "xy": [
+       960,
+       840
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d2>If you see a minus in front of it, it means:+0.04",
+       "@end"
+      ],
+      "text": "Below 4,000 ft",
+      "xy": [
+       1520,
+       840
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Sometimes the bottom says S F C. That means surface: the floor is the ground. And Class D has only one number, in a dashed box. That is the ceiling. It needs no floor, because Class D+0.04",
+       "@d2"
+      ],
+      "text": "Class D begins at the ground",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Sometimes the bottom says S F C. That means surface: the floor is the ground. And Class D has only one number, in a dashed box. That is the ceiling. It needs no floor, because Class D always begins at the ground.",
+     "cite": [
+      "cug",
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "If you see a minus in front of it, it means: up to {4,000|four thousand}, but {4,000|four thousand} itself is not in it.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Class E has no number",
+   "about": "The chart around Orchard: inside the magenta fade 700 feet above the ground, outside 1,200 feet above the ground",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       10,
+       -11.4,
+       36,
+       4.6
+      ],
+      "still": true,
+      "bare": true,
+      "tags": [
+       {
+        "t": [
+         "@e1>And Class E? Most of the time, it has no number. A fade means+0.04",
+         null
+        ],
+        "x": 22.5,
+        "y": -5.4,
+        "text": "700 ft AGL",
+        "dx": 0,
+        "dy": 0,
+        "tone": "hot"
+       },
+       {
+        "t": [
+         "@e1>And Class E? Most of the time, it has no number. A fade means {700|seven hundred} feet. No fade means+0.04",
+         null
+        ],
+        "x": 14.2,
+        "y": -8.6,
+        "text": "1,200 ft AGL",
+        "dx": 0,
+        "dy": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And Class E? Most of the time, it has+0.04",
+       "@e1>And Class E? Most of the time, it has no number.+0.04"
+      ],
+      "text": "E: no number",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>And Class E? Most of the time, it has no number. A fade means {700|seven hundred} feet. No fade means {1,200|one thousand two hundred}.+0.04",
+       "@end"
+      ],
+      "text": "Counted from the ground (AGL)",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And Class E? Most of the time, it has no number. A fade means {700|seven hundred} feet. No fade means {1,200|one thousand two hundred}. Careful: these two count from the ground, not from the sea.",
+     "cite": [
+      "cug",
+      "aim-3-2-6",
+      "aim-3-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Three signs, one after another: 100 over 50; 29 in a dashed box; 52 over SFC; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@f2"
+      ],
+      "svg": "<g transform=\"translate(560 590) scale(1.0)\"><rect x=\"-215.0\" y=\"-280\" width=\"430\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"0\" y=\"-40\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">100</text><path d=\"M-150 0H150\" stroke=\"#1257C4\" stroke-width=\"14\"/><text x=\"0\" y=\"200\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#1257C4\">50</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2",
+       "@f3"
+      ],
+      "svg": "<g transform=\"translate(560 590) scale(1.15)\"><rect x=\"-230\" y=\"-190\" width=\"460\" height=\"380\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><rect x=\"-165\" y=\"-120\" width=\"330\" height=\"240\" fill=\"#fff\" fill-opacity=\".6\" stroke=\"#1257C4\" stroke-width=\"12\" stroke-dasharray=\"34 22\"/><text x=\"0\" y=\"66\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"180\" text-anchor=\"middle\" fill=\"#1257C4\">29</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f3",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 590) scale(1.0)\"><rect x=\"-215.0\" y=\"-280\" width=\"430\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"0\" y=\"-40\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#C01C78\">52</text><path d=\"M-150 0H150\" stroke=\"#C01C78\" stroke-width=\"14\"/><text x=\"0\" y=\"200\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"150\" text-anchor=\"middle\" fill=\"#C01C78\">SFC</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@f1>Your turn. {100|one hundred} over {50|fifty}.+0.04"
+      ],
+      "text": "Your turn",
+      "xy": [
+       1330,
+       400
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@r1",
+       "@f2"
+      ],
+      "text": "From 5,000 ft",
+      "xy": [
+       1330,
+       590
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r2",
+       "@f3"
+      ],
+      "text": "Class D, to 2,900 ft",
+      "xy": [
+       1330,
+       590
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@f3>{52|fifty-two} over S F C, and you are+0.04",
+       "@end"
+      ],
+      "text": "You: 3,000 ft",
+      "xy": [
+       1330,
+       400
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@r3",
+       "@end"
+      ],
+      "text": "In it",
+      "xy": [
+       1330,
+       590
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       520,
+       560
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       520,
+       560
+      ],
+      "t": [
+       "@f2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       520,
+       560
+      ],
+      "t": [
+       "@f3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@f3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. {100|one hundred} over {50|fifty}. Where does it begin?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r1",
+     "text": "At {5,000|five thousand} feet.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "{29|twenty-nine}, in a dashed blue box?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r2",
+     "text": "Class D, up to {2,900|two thousand nine hundred}.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "f3",
+     "text": "{52|fifty-two} over S F C, and you are at {3,000|three thousand}. In it, or not?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r3",
+     "text": "In it. From the ground up to {5,200|five thousand two hundred}.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

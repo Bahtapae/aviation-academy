@@ -1,0 +1,825 @@
+{
+ "id": "as-7-v5",
+ "module": 7,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Airports on the chart, and one easy mistake",
+ "music": 0,
+ "poster": 24,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Blue: tower. Magenta: no tower",
+   "about": "The chart: Aviationary Field in blue and Orchard in magenta get a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.5,
+      "view": [
+       -6,
+       -9,
+       27,
+       9.6
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@a1>The airports on the chart have two colors as well.+0.04",
+         "@end"
+        ],
+        "x": 0,
+        "y": 0,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@a1>The airports on the chart have two colors as well. Blue means: there is a control tower.+0.04",
+         "@end"
+        ],
+        "x": 22.5,
+        "y": -2,
+        "r": 62
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The airports on the chart have two colors as well.+0.04",
+       "@a1>The airports on the chart have two colors as well. Blue means: there is a control tower.+0.04"
+      ],
+      "text": "Blue airport: tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a1>The airports on the chart have two colors as well. Blue means: there is a control tower.+0.04",
+       "@end"
+      ],
+      "text": "Magenta airport: no tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The airports on the chart have two colors as well. Blue means: there is a control tower. Magenta means: no tower.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Circle and airport are two things",
+   "about": "The chart around Harlow: the magenta circles light up; then a ring around the blue airport symbol in the middle",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -13,
+       -36.7,
+       25,
+       -15.3
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C.+0.04",
+         "@end"
+        ],
+        "x": 6,
+        "y": -26,
+        "r": 66,
+        "tone": "blue"
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@b1>Now the easy mistake. Look at Harlow.+0.04",
+         "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C.+0.04"
+        ],
+        "id": "c-core"
+       },
+       {
+        "t": [
+         "@b1>Now the easy mistake. Look at Harlow.+0.04",
+         "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C.+0.04"
+        ],
+        "id": "c-shelf"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now the easy mistake. Look at Harlow. The circles are magenta.+0.04",
+       "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong.+0.04"
+      ],
+      "text": "No tower?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong.+0.04",
+       "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C.+0.04"
+      ],
+      "text": "Circles = airspace",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@b1>Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C.+0.04",
+       "@b2"
+      ],
+      "text": "Blue airport = tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b2>So look at two different things.+0.04",
+       "@b2>So look at two different things. The circle: which airspace?+0.04"
+      ],
+      "text": "Circle: which airspace?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b2>So look at two different things. The circle: which airspace?+0.04",
+       "@end"
+      ],
+      "text": "Airport: tower or not?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now the easy mistake. Look at Harlow. The circles are magenta. So, no tower? Wrong. The circles show the airspace, Class C. The airport itself, in the middle, is blue. It has a tower.",
+     "cite": [
+      "cug",
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "So look at two different things. The circle: which airspace? The airport: tower or not?",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The small words",
+   "about": "The chart very close: the words next to Aviationary Field; a ring moves from the tower frequency to the ATIS, the height, the lights and the runway length",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       -850,
+       -440,
+       3072
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 3072,
+      "h": 1728,
+      "s": 5.12,
+      "view": [
+       -9,
+       -5.6,
+       9,
+       5.6
+      ],
+      "still": true,
+      "bare": true,
+      "boxes": [
+       {
+        "t": [
+         "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few.+0.04",
+         "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few. C T is the control tower, with its frequency.+0.04"
+        ],
+        "x": 1603,
+        "y": 902,
+        "w": 262,
+        "h": 38
+       },
+       {
+        "t": [
+         "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few. C T is the control tower, with its frequency.+0.04",
+         "@c2"
+        ],
+        "x": 1603,
+        "y": 967,
+        "w": 275,
+        "h": 38
+       },
+       {
+        "t": [
+         "@c2>And the line below:+0.04",
+         "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet.+0.04"
+        ],
+        "x": 1603,
+        "y": 1030,
+        "w": 104,
+        "h": 38
+       },
+       {
+        "t": [
+         "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet.+0.04",
+         "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights.+0.04"
+        ],
+        "x": 1729,
+        "y": 1030,
+        "w": 42,
+        "h": 38
+       },
+       {
+        "t": [
+         "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights.+0.04",
+         "@end"
+        ],
+        "x": 1790,
+        "y": 1030,
+        "w": 48,
+        "h": 38
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few.+0.04",
+       "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few. C T is the control tower, with its frequency.+0.04"
+      ],
+      "text": "CT = control tower",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Next to each airport there are a few small words. They look like a code, but you need only a few. C T is the control tower, with its frequency.+0.04",
+       "@c2"
+      ],
+      "text": "ATIS = recording",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c2>And the line below:+0.04",
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet.+0.04"
+      ],
+      "text": "Airport height: 1,450 ft",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet.+0.04",
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights.+0.04"
+      ],
+      "text": "L = lights",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights.+0.04",
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights. {50|fifty} is the longest runway: put two zeros back.+0.04"
+      ],
+      "text": "The longest runway",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c2>And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights. {50|fifty} is the longest runway: put two zeros back.+0.04",
+       "@end"
+      ],
+      "text": "Runway: 5,000 ft",
+      "xy": [
+       1230,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Next to each airport there are a few small words. They look like a code, but you need only a few. C T is the control tower, with its frequency. ATIS is the recording with the weather.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "And the line below: {1450|one thousand four hundred fifty} is how high the airport is, in feet. L means it has lights. {50|fifty} is the longest runway: put two zeros back. {5,000|five thousand} feet.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A small C in a circle",
+   "about": "The chart very close: the words next to Orchard; a ring around the small letter C in a circle after 122.7",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 4.2,
+      "view": [
+       17.5,
+       -5.1,
+       28.5,
+       1.1
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@d1>At an airport with no tower, look for+0.04",
+         "@d1>At an airport with no tower, look for a small C in a circle.+0.04"
+        ],
+        "x": 25.99,
+        "y": 0.14,
+        "r": 46
+       },
+       {
+        "t": [
+         "@d1>At an airport with no tower, look for a small C in a circle.+0.04",
+         "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other.+0.04"
+        ],
+        "x": 25.45,
+        "y": 0.14,
+        "r": 70
+       },
+       {
+        "t": [
+         "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other.+0.04",
+         "@end"
+        ],
+        "x": 22.5,
+        "y": -2,
+        "r": 74
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>At an airport with no tower, look for+0.04",
+       "@d1>At an airport with no tower, look for a small C in a circle.+0.04"
+      ],
+      "text": "C in a circle",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>At an airport with no tower, look for a small C in a circle.+0.04",
+       "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other.+0.04"
+      ],
+      "text": "= common frequency (CTAF)",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other.+0.04",
+       "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other. And the lines inside the round symbol show how the runways lie.+0.04"
+      ],
+      "text": "The lines = the runways",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other. And the lines inside the round symbol show how the runways lie.+0.04",
+       "@end"
+      ],
+      "text": "Empty circle: grass or dirt",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "At an airport with no tower, look for a small C in a circle. The number before it is the common frequency, where all pilots talk to each other. And the lines inside the round symbol show how the runways lie. An empty circle means: no hard runway, but grass or dirt.",
+     "cite": [
+      "cug",
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: Northfork, then Pine Hollow",
+   "about": "The chart around Northfork; after a pause: no tower; after another: Class E down to the ground",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.6,
+      "view": [
+       -13.6,
+       15,
+       7.6,
+       27
+      ],
+      "still": true,
+      "bare": true,
+      "views": [
+       {
+        "t": "@q2-0.1",
+        "v": [
+         -31.6,
+         -16,
+         -10.4,
+         -4
+        ],
+        "d": 1.2
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         0.3,
+         "@q1"
+        ],
+        "x": -3,
+        "y": 21,
+        "r": 62
+       },
+       {
+        "t": [
+         "@q2>One more.+0.64",
+         "@end"
+        ],
+        "x": -21,
+        "y": -10,
+        "r": 62
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@q1>And+0.04",
+         "@q2"
+        ],
+        "id": "e-sfc-xyn"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Which class?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@q0$+0.1",
+       "@r0-0.1"
+      ],
+      "fs": 32,
+      "a": "@q0$+0.1",
+      "b": "@r0-0.1",
+      "text": "Tower or not?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "What is it?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r0",
+       "@q1"
+      ],
+      "text": "Magenta: no tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "E, down to the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "text": "Class G",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "Your turn. This is Northfork. Does it have a tower?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r0",
+     "text": "No. The airport is magenta.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "q1",
+     "text": "And the dashed magenta circle around it?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "r1",
+     "text": "Class E, down to the ground.",
+     "cite": [
+      "cug",
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "One more. Pine Hollow. No fade, no dashed line. Which class is at the runway?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r2",
+     "text": "G. No tower, no controller. You just need the weather.",
+     "cite": [
+      "aim-3-3-1",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q0$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

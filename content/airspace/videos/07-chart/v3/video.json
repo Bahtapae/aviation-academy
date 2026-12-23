@@ -1,0 +1,735 @@
+{
+ "id": "as-7-v3",
+ "module": 7,
+ "n": 3,
+ "type": "Watch it done",
+ "title": "Which airspace is this? Three steps",
+ "music": 3,
+ "poster": 40,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "What airspace is this?",
+   "about": "The chart near Harlow: a ring marks one spot; the question: what airspace is this, at 3,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -9,
+       -40,
+       27,
+       -19.7
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@a1>Somebody+0.04",
+         "@end"
+        ],
+        "x": 13.2,
+        "y": -30.8,
+        "r": 54
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Somebody points at your chart and asks:+0.04",
+       "@a1>Somebody points at your chart and asks: what airspace is this, at {3,000|three thousand} feet?+0.04"
+      ],
+      "text": "What airspace? At 3,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Somebody points at your chart and asks: what airspace is this, at {3,000|three thousand} feet? An examiner may ask you exactly that. Here is a way that always works.+0.04",
+       "@end"
+      ],
+      "text": "Three steps",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Somebody points at your chart and asks: what airspace is this, at {3,000|three thousand} feet? An examiner may ask you exactly that. Here is a way that always works. Three steps.",
+     "cite": [
+      "acs"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Example one: near Harlow",
+   "about": "The chart near Harlow with the spot; the outer circle lights up; then the numbers 52 over 24 get a ring; then the answer Class C; the three steps are checked off at the right",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -3.6,
+       -40,
+       32.4,
+       -19.7
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         0.05,
+         "@end"
+        ],
+        "x": 13.2,
+        "y": -30.8,
+        "r": 54
+       },
+       {
+        "t": [
+         "@b2>Step two. Read the numbers.+0.04",
+         "@b3"
+        ],
+        "x": 6,
+        "y": -33.5,
+        "r": 80
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@b1>Step one. Which lines go around this spot? Here,+0.04",
+         "@end"
+        ],
+        "id": "c-shelf"
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1240,
+       210,
+       620
+      ],
+      "t": [
+       "@b1-0.1",
+       "@end"
+      ],
+      "fs": 48,
+      "items": [
+       {
+        "t": "@b1>Step one.+0.04",
+        "name": "1  Which lines?",
+        "ok": true,
+        "vt": "@b1>Step one.+0.04"
+       },
+       {
+        "t": "@b2>Step two.+0.04",
+        "name": "2  Which numbers?",
+        "ok": true,
+        "vt": "@b2>Step two.+0.04"
+       },
+       {
+        "t": "@b3>Step three.+0.04",
+        "name": "3  My height in between?",
+        "ok": true,
+        "vt": "@b3>Step three.+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>Step two. Read the numbers. {52|fifty-two} over {24|twenty-four}.+0.04",
+       "@b3>Step three. Is your height in between? You are at {3,000|three thousand}. Yes.+0.04"
+      ],
+      "text": "2,400 to 5,200 ft",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b3>Step three. Is your height in between? You are at {3,000|three thousand}. Yes.+0.04",
+       "@end"
+      ],
+      "text": "Class C: talk first",
+      "xy": [
+       560,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step one. Which lines go around this spot? Here, one circle: the big one, solid magenta. So maybe it is Class C.",
+     "cite": [
+      "cug",
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Step two. Read the numbers. {52|fifty-two} over {24|twenty-four}. From {2,400|two thousand four hundred} up to {5,200|five thousand two hundred} feet.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Step three. Is your height in between? You are at {3,000|three thousand}. Yes. So this is Class C, and you must talk to Approach first.",
+     "cite": [
+      "aim-3-2-4",
+      "cfr-91-130"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Example two: near Orchard",
+   "about": "The chart near Orchard with the spot; the outer blue circle and the veil light up; the answer: Class E, under Class B, inside the veil",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       8,
+       -8.2,
+       48,
+       14.3
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@c1>Another spot,+0.04",
+         "@end"
+        ],
+        "x": 25.5,
+        "y": 5,
+        "r": 54
+       },
+       {
+        "t": [
+         "@c2>The numbers:+0.04",
+         "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}.+0.04"
+        ],
+        "x": 40,
+        "y": 12.6,
+        "r": 74
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@c1>Another spot, near Orchard, at {4,000|four thousand} feet. Which lines go around it?+0.04",
+         "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}. You are at {4,000|four thousand}. Not in between. You are under it, in Class E.+0.04"
+        ],
+        "id": "b-shelf2"
+       },
+       {
+        "t": [
+         "@c1>Another spot, near Orchard, at {4,000|four thousand} feet. Which lines go around it? The outer blue circle of Class B. And the thin circle,+0.04",
+         "@end"
+        ],
+        "id": "b-veil"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Another spot, near Orchard, at+0.04",
+       "@c1>Another spot, near Orchard, at {4,000|four thousand} feet.+0.04"
+      ],
+      "text": "4,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@c1>Another spot, near Orchard, at {4,000|four thousand} feet. Which lines go around it?+0.04",
+       "@c2"
+      ],
+      "text": "Class B and the veil",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c2>The numbers:+0.04",
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at+0.04"
+      ],
+      "text": "100 over 50",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at+0.04",
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}.+0.04"
+      ],
+      "text": "100 over 50: from 5,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}. You are at {4,000|four thousand}. Not in between. You are+0.04",
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}. You are at {4,000|four thousand}. Not in between. You are under it, in Class E.+0.04"
+      ],
+      "text": "Under it: Class E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c2>The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}. You are at {4,000|four thousand}. Not in between. You are under it, in Class E.+0.04",
+       "@end"
+      ],
+      "text": "Transponder + ADS-B on",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Another spot, near Orchard, at {4,000|four thousand} feet. Which lines go around it? The outer blue circle of Class B. And the thin circle, the veil.",
+     "cite": [
+      "cug",
+      "aim-3-2-3"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "The numbers: {100|one hundred} over {50|fifty}. So Class B begins at {5,000|five thousand}. You are at {4,000|four thousand}. Not in between. You are under it, in Class E. But you are in the veil, so your transponder and A D S B Out must be on.",
+     "cite": [
+      "aim-3-2-3",
+      "aim-3-2-6",
+      "cfr-91-215"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Now you",
+   "about": "The chart around Aviationary Field with a spot inside the dashed blue circle; the three steps as questions; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.6,
+      "view": [
+       -9,
+       -5.4,
+       11,
+       5.8
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         0.3,
+         "@end"
+        ],
+        "x": -2.4,
+        "y": -2.1,
+        "r": 54
+       },
+       {
+        "t": [
+         "@r2",
+         "@d3"
+        ],
+        "x": -2.2,
+        "y": 1.85,
+        "r": 62
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@r1",
+         "@end"
+        ],
+        "id": "d-xyz"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@d1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@d1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@d2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@d2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@d3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@d3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@d4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@d4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r1",
+       "@d2"
+      ],
+      "text": "Dashed blue: D",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@r2",
+       "@d3"
+      ],
+      "text": "40: up to 4,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@r3",
+       "@d4"
+      ],
+      "text": "Yes: call the tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@r4",
+       "@end"
+      ],
+      "text": "No: over it, Class E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>Now you. This spot,+0.04",
+       "@d1$+0.1"
+      ],
+      "text": "3,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d4>And at+0.04",
+       "@d4$+0.1"
+      ],
+      "text": "4,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now you. This spot, at {3,000|three thousand} feet. One: which lines?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r1",
+     "text": "Dashed blue. Class D.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Two: which number?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r2",
+     "text": "{40|forty}. From the ground up to {4,000|four thousand}.",
+     "cite": [
+      "cug",
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "d3",
+     "text": "Three: at {3,000|three thousand}, are you in it?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r3",
+     "text": "Yes. Class D. Call the tower.",
+     "cite": [
+      "aim-3-2-5",
+      "cfr-91-129"
+     ]
+    },
+    {
+     "id": "d4",
+     "text": "And at {4,500|four thousand five hundred}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "r4",
+     "text": "No. Over it, in Class E.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@d1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@d2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@d3$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@d4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

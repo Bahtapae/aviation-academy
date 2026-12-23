@@ -811,6 +811,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="as-status">${best != null ? `Your best Test: ${best} of ${AIRSPACE_QS}. ` : ''}${d ? `You have done ${d} of ${AIRSPACE_PARTS} Study parts. ` : ''}Progress is saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="as-videos" aria-labelledby="asv-h">
+        <div class="bv-hd"><h2 id="asv-h">Videos: airspace, from zero</h2><span class="small bv-count">55 short videos, about 2 minutes each</span><span class="small">Eleven parts of five, in order. Start with the first one if you have never heard the word airspace. Same region, chart and airports as Study. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="as-src-h">
         <h2 id="as-src-h">Where the facts come from</h2>
         <ul>
@@ -822,6 +826,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('airspace')}
     </div>`;
+    if (window.AAAirspaceVideos) window.AAAirspaceVideos.mount($main.querySelector('#as-videos'));
   }
   // ---------- SECTION 9: Charts and navigation, one fictional cross-country leg on a chart beside the 3D land (navigation/) ----------
   // The store: { v: 1, study: { '1'..'6': { ..., fin } }, test, testBest, navlog, practice }. A Study part counts once fin is

@@ -11,6 +11,8 @@
 //   zones: [{ c: [x, y], r, h: [low, high], color, t, o }]   a see-through block of airspace
 //   talk: [{ id, who, name, t0, t1, parts: [{ k, s, t }], env, at: 'twr'|'you'|[x, y, z], hear: ['oth'], strip: false, hl: ['hold'], lane }]
 //   radioAt: [{ t, com1: { act, sby }, com2 }]     the frequencies on the cockpit's radios
+//   world: 'region': Section 8's region with its airspace instead of an airport (asworld.js: miles and feet)
+//   places: { twr: [x, y, z] }                     where somebody talks from, if not at KXYZ's tower
 //   words, marks, cards, push, dim: see below; train: false hides the training line }
 import * as THREE from 'three';
 import { ease, seg, lerp } from './anim.js';
@@ -22,9 +24,11 @@ import { WXCSS } from './wxf.css.js';
 import { RXCSS } from './rxf.css.js';
 import { makeWorld, mix3 } from './rxworld.js';
 import { SIDE } from './rxart.js';
+import { makeRegion } from './asworld.js';
+import { ASCARDS, ASCSS } from './ascards.js';
 
 const W = 1920, H = 1080, el = (html, root) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstElementChild; root.appendChild(e); return e; };
-let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS], ['rxf-css', RXCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
+let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS], ['rxf-css', RXCSS], ['as-css', ASCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
 const PLACE = { twr: [-352, 470, 31], gnd: [-352, 470, 31], atis: [-352, 470, 31], app: [-3000, -6000, 900], uni: [-355, 330, 9], fss: [-352, 470, 31] };
 const at = (v0, L, key, t, mix = lerp) => { let v = v0; for (const q of L || []) { if (q[key] == null || t < q.t[0]) continue; v = mix(v, q[key], ease(seg(t, q.t[0], q.t[1]))); } return v; };
 const hull = (P) => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = []; for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of P.reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return [...lo.slice(0, -1), ...up.slice(0, -1)]; };
@@ -34,18 +38,18 @@ export const rxf = {
   async setup(stage, D, cfg = {}) {
     style(); this.duration = cfg.duration || this.duration; setEnd(this.duration); await Promise.all(['700 40px "IBM Plex Mono"', '800 40px Archivo'].map((f) => document.fonts.load(f).catch(() => 0)));
     const D3 = !!cfg.cam, talk = (cfg.talk || []).map((q) => ({ ...q, parts: q.parts.map((p) => ({ ...p })) }));
-    stage.innerHTML = `<div class="wbf wxf rxf ${cfg.flat ? 'flat-' + cfg.flat : ''}">${D3 ? '<div class="rx-w"></div><canvas class="rx-comp" width="1920" height="1080"></canvas>' : ''}<div class="wf-ov"><svg width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div><div class="wf-cards"></div>${cfg.train === false ? '' : `<p class="wf-train">Training only, not a real airport${D3 && Object.entries(cfg.planes || {}).some(([id, p]) => (p.k || 1) > 1.4 && !(cfg.cam?.seat && (id === 'you' || id === cfg.cam.follow))) ? ', airplanes drawn larger' : ''}</p>`}</div>`;
+    stage.innerHTML = `<div class="wbf wxf rxf ${cfg.flat ? 'flat-' + cfg.flat : ''}">${D3 ? '<div class="rx-w"></div><canvas class="rx-comp" width="1920" height="1080"></canvas>' : ''}<div class="wf-ov"><svg width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div><div class="wf-cards"></div>${cfg.train === false ? '' : `<p class="wf-train">${typeof cfg.train === 'string' ? cfg.train : cfg.world === 'region' ? 'Training only, not real airspace. Heights are stretched' : ((cfg.cards || []).some((c) => c.type === 'sect') ? 'Training only, not a real chart' : 'Training only, not a real airport')}${D3 && Object.entries(cfg.planes || {}).some(([id, p]) => (p.k || 1) > 1.4 && !(cfg.cam?.seat && (id === 'you' || id === cfg.cam.follow))) ? ', airplanes drawn larger' : ''}</p>`}</div>`;
     const q = (s) => stage.querySelector(s), ov = q('.wf-ov'), svg = q('.wf-ov svg'), cards = q('.wf-cards'), comp = q('.rx-comp')?.getContext('2d'); let w3 = null, zoom = 1, zx = W / 2, zy = H / 2, key = '';
     if ((cfg.cards || []).some((c) => c.box[0] <= 0 && c.box[2] >= W)) ov.style.zIndex = 4;   // a card as large as the picture: the words go on top of it
-    if (D3) { const RA = cfg.radioAt; if (RA) { cfg.radioKey = (t) => { let i = 0; RA.forEach((r, j) => { if (t >= r.t) i = j; }); return 'r' + i; }; const L = RA; cfg.radioAt = (t) => { let r = L[0]; for (const x of L) if (t >= x.t) r = { com1: { ...r.com1, ...x.com1 }, com2: { ...r.com2, ...x.com2 } }; return r; }; } w3 = await makeWorld(cfg, q('.rx-w')); }
+    if (D3) { const RA = cfg.radioAt; if (RA) { cfg.radioKey = (t) => { let i = 0; RA.forEach((r, j) => { if (t >= r.t) i = j; }); return 'r' + i; }; const L = RA; cfg.radioAt = (t) => { let r = L[0]; for (const x of L) if (t >= x.t) r = { com1: { ...r.com1, ...x.com1 }, com2: { ...r.com2, ...x.com2 } }; return r; }; } w3 = await (cfg.world === 'region' ? makeRegion : makeWorld)(cfg, q('.rx-w')); }
     const P0 = (p) => (w3 ? w3.project(p) : [p[0], p[1], true]), P = (p) => { const a = P0(p); return zoom === 1 ? a : [zx + (a[0] - zx) * zoom, zy + (a[1] - zy) * zoom, a[2]]; };
     // a place: a name (an airplane, the tower), a point, or a point on the screen { xy }
-    const place = (a, t) => { if (a == null) return null; if (typeof a === 'string') { const pl = w3?.planes[a]; if (pl) { const p = pl.p || w3.poseAt(pl.c, t); return P([p.p[0], p.p[1], p.p[2] + 1.7 * p.k]); } return PLACE[a] && w3 ? P(PLACE[a]) : null; } if (a.xy) return [...a.xy, true]; return P(a); };
+    const place = (a, t) => { if (a == null) return null; if (typeof a === 'string') { if (cfg.places?.[a]) return P(cfg.places[a]); const pl = w3?.planes[a]; if (pl) { const p = pl.p || w3.poseAt(pl.c, t); return P([p.p[0], p.p[1], p.p[2] + (w3.region ? 0 : 1.7 * p.k)]); } return PLACE[a] && w3 ? P(PLACE[a]) : null; } if (a.xy) return [...a.xy, true]; return P(a); };
 
     const words = (cfg.words || []).map((w) => ({ ...w, el: el(`<div class="wl ${w.kind || ''}"${w.color || w.fs ? ` style="${w.color ? `border-color:${TONE[w.color] || w.color};border-width:4px;` : ''}${w.fs ? `font-size:${w.fs}px` : ''}"` : ''}><b>${esc(w.text)}</b>${w.num ? `<i>${esc(w.num)}</i>` : ''}</div>`, ov) }));
     const strips = talk.filter((k) => k.strip !== false).map((k) => { const [n, c, i] = WHO[k.who] || WHO.p1, len = k.parts.reduce((a, p) => a + p.s.length + 1, 0); const e = el(`<section class="tk ${len > 175 ? 's' : len > 112 ? 'm' : ''}" style="--c:${k.color || c}"><header><div>${icon(i, 44)}<b>${esc(k.name || n)}</b></div>${bars(26)}</header><p>${wordsHtml(k)}</p></section>`, cards); for (const h of k.hl || []) { const [kk, cl] = h.split(':'); e.querySelectorAll('.k-' + kk).forEach((x) => x.classList.add(cl || 'hl')); } return { k, e, up: revealer(k, e) }; });
-    const ALL = { ...CARDS, ...WXCARDS, ...RXCARDS }, X = { talk, ov, svg };
-    const deck = (cfg.cards || []).map((c) => { const [x, y, w] = c.box; if (!ALL[c.type]) throw new Error('no card type ' + c.type); const e = el(`<section class="wc wc-${c.type} ${c.bare ? 'bare' : ''}" style="left:${x}px;top:${y}px;width:${w}px;font-size:${c.fs || 40}px">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<div class="wc-b"></div></section>`, cards); return { c, e, t: span(c.t), up: ALL[c.type](c, e.querySelector('.wc-b'), X) }; });
+    const ALL = { ...CARDS, ...WXCARDS, ...RXCARDS, ...ASCARDS }, X = { talk, ov, svg };
+    const deck = (cfg.cards || []).map((c) => { const [x, y, w] = c.box; if (!ALL[c.type]) throw new Error('no card type ' + c.type); const e = el(`<section class="wc wc-${c.type} ${c.cls || ""} ${c.bare ? 'bare' : ''}" style="left:${x}px;top:${y}px;width:${w}px;font-size:${c.fs || 40}px">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<div class="wc-b"></div></section>`, cards); return { c, e, t: span(c.t), up: ALL[c.type](c, e.querySelector('.wc-b'), X) }; });
     const put = (e, x, y, o, a = .5, b = .5) => { e.style.opacity = o.toFixed(3); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${-a * 100}%,${-b * 100}%)`; };
 
     const MARK = {
@@ -95,7 +99,8 @@ export const rxf = {
       for (const c of deck) { const o = t < c.t[0] ? 0 : vis(t, c.t[0], c.t[1]); c.e.style.opacity = o.toFixed(3); c.e.style.visibility = o > 0 ? 'visible' : 'hidden'; if (o > 0) { c.e.style.transform = c.c.still ? '' : `translateY(${((1 - ease(seg(t, c.t[0], c.t[0] + .4))) * 26).toFixed(1)}px)`; c.up(t); } }
     };
     // nothing on the screen changed since the last frame: the recorder can use that frame again
-    this.sig = () => ver + ov.innerHTML + cards.innerHTML;   // ov: the drawing and every word on it
+    const big = deck.some((c) => c.up.sig);
+    this.sig = () => ver + ov.innerHTML + (big ? deck.map((c) => c.e.style.cssText + (c.up.sig ? c.up.sig() : c.e.innerHTML)).join('|') + strips.map((x) => x.e.outerHTML).join('') : cards.innerHTML);   // ov: the drawing and every word on it
     this.talk = talk; return this;
   },
 };

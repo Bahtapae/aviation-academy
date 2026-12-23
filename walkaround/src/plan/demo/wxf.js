@@ -24,6 +24,8 @@ import { skyEnv, propBlur } from '../../home/stage.js';
 import { ease, seg, lerp, clamp01 } from './anim.js';
 import { esc, vis, span, setEnd, CARDS } from './wbcards.js';
 import { WXCARDS } from './wxcards.js';
+import { RXCARDS } from './rxcards.js';
+import { TURNCSS } from './rxf.css.js';
 import { CSS } from './wbf.css.js';
 import { WXCSS } from './wxf.css.js';
 import { makeLand, MOOD, rng } from './wxland.js';
@@ -35,7 +37,7 @@ const smoothU = (u) => ease(seg(u, .35, 1.25));   // a small cloud is white all 
 const V = (a) => new THREE.Vector3(...a), mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const TONE = { hot: '#FF5E1A', ink: '#14181B', cold: '#1D6FD0', blue: '#1D5FA8', warm: '#F2542D', ok: '#1E7A46', no: '#C62A1F', white: '#FFFFFF', rain: '#2F6FB0', dry: '#C48A1C', grey: '#7D8A93' };
 const TINT = { day: [1, 1, 1], noon: [1, 1, 1], dull: [.90, .925, .95], over: [.97, .985, 1], grey: [.77, .81, .85], fog: [.93, .95, .96], dawn: [1, .955, .915], dusk: [.97, .84, .82], night: [.30, .37, .53] };
-let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
+let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS + TURNCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
 
 // ---------------------------------------------------------------- pictures of clouds
 const texL = new THREE.TextureLoader(), texs = new Map(), metas = new Map();
@@ -62,10 +64,10 @@ const rainMat = () => new THREE.ShaderMaterial({ ...blend, side: THREE.DoubleSid
 const at = (v0, L, key, t, mixer = lerp) => { let v = v0; for (const q of L || []) { if (q[key] == null || t < q.t[0]) continue; v = mixer(v, q[key], ease(seg(t, q.t[0], q.t[1]))); } return v; };
 
 function blurProp(g) { const np = g.userData.np, blades = np.byName('Propeller'); if (!blades) return; const b = np.partBox('Propeller'), c = b.getCenter(new THREE.Vector3()); blades.visible = false; const d = new THREE.Mesh(new THREE.CircleGeometry(0.98, 48), new THREE.MeshBasicMaterial({ map: propBlur(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); np.group.updateMatrixWorld(true); np.group.worldToLocal(c); d.position.copy(c); d.rotation.y = Math.PI / 2; d.renderOrder = 60; np.group.add(d); }
-let planeP = null; // one Cessna, loaded once and copied; nose along +x, its middle at the origin
+let planeN = 0, planeP = null; // one Cessna, loaded once and copied; nose along +x, its middle at the origin
 async function cessna(prop = true) {
   planeP ||= loadPlane2({ base: '../../walkaround/models/', keep: ['Propeller'] }).then((np) => { np.set('nav_lights', 1); np.set('beacon', 1); for (let i = 0; i < 20; i++) np.step(0.25, i * 0.25); return np; });
-  const np = await planeP, g = new THREE.Group(), inner = new THREE.Group(); inner.add(np.group); np.group.position.set(2.6, -1.25, 0); g.add(inner); g.userData.np = np; if (prop) blurProp(g); return g;
+  const np = await planeP, g = new THREE.Group(), inner = new THREE.Group(), ac = planeN++ ? np.group.clone(true) : np.group; inner.add(ac); ac.position.set(2.6, -1.25, 0); g.add(inner); g.userData.np = np; if (prop && ac === np.group) blurProp(g); return g;   // a second airplane is a copy of the first one, blurred propeller and all
 }
 function windsock(k = 1) {
   const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 1.2, 14), new THREE.MeshLambertMaterial({ color: '#F3F5F6' })); pole.position.y = 0.6; g.add(pole); const segs = []; let parent = new THREE.Group(); parent.position.y = 1.2; g.add(parent); g.userData.head = parent;
@@ -147,7 +149,7 @@ export const wxf = {
     // ---------------------------------------------------------------- words, marks and cards
     const words = (cfg.words || []).map((w) => ({ ...w, el: el(`<div class="wl ${w.kind || ''}"><b>${esc(w.text)}</b>${w.num ? `<i>${esc(w.num)}</i>` : ''}</div>`, ov) }));
     const says = (cfg.say || []).map((w) => ({ ...w, el: el(`<p class="wt ${w.kind || ''}" style="left:${w.box[0]}px;top:${w.box[1]}px;${w.fs ? `font-size:${w.fs}px;` : ''}${w.box[2] ? `width:${w.box[2]}px;white-space:normal;` : ''}">${esc(w.text)}</p>`, cards) }));
-    const ALL = { ...CARDS, ...WXCARDS };
+    const ALL = { ...CARDS, ...WXCARDS, turn: RXCARDS.turn };
     const deck = (cfg.cards || []).map((c) => { const [x, y, w] = c.box; if (!ALL[c.type]) throw new Error('no card type ' + c.type); const e = el(`<section class="wc wc-${c.type} ${c.bare ? 'bare' : ''}" style="left:${x}px;top:${y}px;width:${w}px;font-size:${c.fs || 32}px">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<div class="wc-b"></div></section>`, cards), first = c.title ? null : c.type === 'calc' ? Math.min(...c.lines.flat().map((v) => v[0])) : ['terms', 'checks'].includes(c.type) ? Math.min(...c.items.map((v) => v.t)) : null, tt = span(c.t); if (first != null) tt[0] = Math.max(tt[0], first - .2); return { c, e, t: tt, up: ALL[c.type](c, e.querySelector('.wc-b'), { ov, svg }) }; });
     for (const im of cards.querySelectorAll('image')) { const a = new Image(); a.src = im.getAttribute('href'); await a.decode(); }
     for (const c of deck) if (c.up?.then) c.up = await c.up;

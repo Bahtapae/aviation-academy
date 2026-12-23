@@ -576,7 +576,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
   // ---------------------------------------------------------------- view
   // want: the area the lesson asked for (NM bounds) and its padding; home: the last view the lesson set (the reset)
   let vb = { x: bx0, y: -by1, w: bx1 - bx0, h: by1 - by0 }, want = [bx0, by0, bx1, by1], wantPad = 0.03, home = want.slice(), anim = 0, ppn = 1, moved = false;
-  const size = () => { const r = svg.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
+  const size = () => { if (opts.film) return [host.clientWidth, host.clientHeight]; const r = svg.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
   // keep a view of width w round (cx, cy) inside the region and between the closest and the farthest zoom
   function clampV(cx, cy, w) {
     const [W, H] = size(), A = W / H, RW = bx1 - bx0, RH = by1 - by0, far = Math.max(RW, RH * A) * 1.06;
@@ -647,6 +647,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
   // ---- a sharper relief for a close view (made after the view settles, then kept while it still covers the view)
   let tileJob = 0, tileAt = null, tileUrl = null, tileMs = 0;
   function wantTile() {
+    if (opts.film) return;                              // a video is recorded picture by picture: nothing may come in later
     const dpr = Math.min(2, window.devicePixelRatio || 1), need = ppn * dpr;
     if (need < LAND.pxPerNm * LAND.detail.over) { timg.style.display = 'none'; tileJob++; return; }
     const [x0, y0, x1, y1] = bounds(), mx = (x1 - x0) * 0.15, my = (y1 - y0) * 0.15;
@@ -731,7 +732,7 @@ ${ZOOM ? `<div class="as-zoom"><button type="button" data-z="in" aria-label="Zoo
   }
 
   // ---------------------------------------------------------------- highlight and hover
-  const GROUPS = (id) => { if (!id) return []; const out = []; for (const [k, e] of els) if (k === id || e.a.group === id) out.push(e); return out; };
+  const GROUPS = (id) => { if (!id) return []; const ids = [].concat(id), out = []; for (const [k, e] of els) if (ids.includes(k) || ids.includes(e.a.group)) out.push(e); return out; };   // id: one, or a list (videos)
   let hlId = null, hvId = null;
   function mark(id, cls) {
     for (const [, e] of els) e.g?.classList.remove(cls);

@@ -5,7 +5,7 @@
  "type": "Mistakes to avoid",
  "title": "They help, but they do not direct",
  "music": 4,
- "poster": 69.0,
+ "poster": 69,
  "verify": [
   "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
   "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
@@ -215,43 +215,43 @@
   {
    "kind": "TEACH",
    "chapter": "UNICOM",
-   "about": "3D: your Cessna in the air near Cedar Flats; you ask UNICOM for the wind and the runway, and a friendly voice answers",
+   "about": "3D: your Cessna in the air; Cedar Flats is small and far ahead, with a ring around it; you ask UNICOM for the wind and the runway, and a friendly voice answers",
    "demo": "rxf",
    "cfg": {
     "cam": {
      "p": [
-      -560,
-      -330,
-      190
+      650,
+      4255,
+      494
      ],
      "t": [
-      -254,
-      -108,
-      78
+      594,
+      3257,
+      363
      ],
-     "hfov": 56
+     "hfov": 50
     },
     "planes": {
      "you": {
-      "k": 1.7,
+      "k": 1.6,
       "keys": [
        {
         "t": 0,
         "p": [
-         -505,
-         -262,
-         166
+         664,
+         4202,
+         481
         ],
-        "hdg": 40
+        "hdg": 188
        },
        {
-        "t": 30,
+        "t": 32,
         "p": [
-         -497,
-         -254,
-         166
+         661.3,
+         4187,
+         481
         ],
-        "hdg": 40
+        "hdg": 188
        }
       ]
      }
@@ -261,17 +261,36 @@
      320,
      8
     ],
-    "cards": [
+    "marks": [
      {
-      "type": "chat",
-      "box": [
-       880,
-       110,
-       960
+      "type": "ring",
+      "t": [
+       "@c1>Now UNICOM. At a+0.04",
+       "@end"
       ],
-      "t": 0.2,
-      "fs": 46,
-      "h": 760
+      "p": {
+       "xy": [
+        1135,
+        512
+       ]
+      },
+      "r": 250,
+      "ry": 62
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now UNICOM. At a+0.04",
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "xy": [
+       1135,
+       402
+      ],
+      "kind": "big",
+      "fs": 46
      }
     ],
     "talk": [
@@ -299,8 +318,7 @@
       ],
       "hl": [
        "r:hl"
-      ],
-      "strip": false
+      ]
      },
      {
       "id": "u1",
@@ -321,8 +339,7 @@
       ],
       "hl": [
        "r:hb"
-      ],
-      "strip": false
+      ]
      }
     ]
    },

@@ -1,0 +1,885 @@
+{
+ "id": "ap-11-v3",
+ "module": 11,
+ "n": 3,
+ "type": "Put it together",
+ "title": "Flight two: leaving without a tower",
+ "music": 2,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Weather first",
+   "about": "3D: your Cessna on the small ramp of Cedar Flats; the weather is heard; then: runway 15",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -55,
+      -20,
+      9
+     ],
+     "t": [
+      -130,
+      -80,
+      3
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -122,
+         -60,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     160,
+     10
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>Wind from the south.+0.04",
+       "@end"
+      ],
+      "text": "Runway 15",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "r1",
+      "who": "awos",
+      "t0": "@r1+0.08",
+      "t1": "@r1$-0.15",
+      "env": "@env:r1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats automated weather observation, two zero five five Zulu."
+       },
+       {
+        "k": "w",
+        "s": "Wind one six zero at one zero.",
+        "t": "@r1>Cedar Flats automated weather observation, two zero five five Zulu."
+       },
+       {
+        "k": "a",
+        "s": "Altimeter two niner niner eight.",
+        "t": "@r1>Cedar Flats automated weather observation, two zero five five Zulu. Wind one six zero at one zero."
+       }
+      ],
+      "hl": [
+       "w:hb",
+       "a:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Later that day, you fly home. No tower here, so you begin with your ears. First, the weather.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "r1",
+     "text": "Cedar Flats automated weather observation, two zero five five Zulu. Wind one six zero at one zero. Altimeter two niner niner eight.",
+     "cite": [
+      "aim-7-1-2"
+     ],
+     "voice": "am_adam",
+     "speed": 0.9,
+     "radio": "rec",
+     "who": "AWOS"
+    },
+    {
+     "id": "a2",
+     "text": "Wind from the south. So, runway one five.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Tell them that you taxi",
+   "about": "Cedar Flats from above: the route from the ramp along the taxiway to the start of runway 15",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"207\" width=\"216\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"773\" y=\"99\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"92\" y=\"716\" width=\"259\" height=\"255\" fill=\"#DCE9BE\"/><rect x=\"816\" y=\"716\" width=\"292\" height=\"265\" fill=\"#BFD9A0\"/><path d=\"M313 214L743 959\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M313 214L385 172\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M528 586L600 545\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M743 959L815 918\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M500 546L549 632L462 682L412 596Z\" fill=\"#8C979E\" stroke=\"#8C979E\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g transform=\"translate(442 653) rotate(-30) scale(1.87)\"><rect x=\"-17\" y=\"-26\" width=\"34\" height=\"52\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/></g><line x1=\"385\" y1=\"172\" x2=\"815\" y2=\"918\" stroke=\"#39424A\" stroke-width=\"86\"/><line x1=\"469\" y1=\"318\" x2=\"731\" y2=\"772\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"24 18\"/><text transform=\"translate(413 221) rotate(150) scale(1.87)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">15</text><text transform=\"translate(787 869) rotate(330) scale(1.87)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">33</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M500 603L540 608L313 214L351 192\" fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linejoin=\"round\"/><path d=\"M500 603L540 608L313 214L351 192\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.95)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.05,
+        "x": 492.1,
+        "y": 607.2,
+        "rot": 60
+       },
+       {
+        "t": "@b1>Nobody says no. You look,-0.36",
+        "x": 492.1,
+        "y": 607.2,
+        "rot": 60
+       },
+       {
+        "t": "@b1>Nobody says no. You look,+0.34",
+        "x": 540.3,
+        "y": 608.1,
+        "rot": 60
+       },
+       {
+        "t": "@b1>Nobody says no. You look,+0.54",
+        "x": 540.3,
+        "y": 608.1,
+        "rot": 330
+       },
+       {
+        "t": "@end",
+        "x": 492.1,
+        "y": 524.3,
+        "rot": 330
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 560
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway one five, Cedar Flats."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y1",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b1",
+     "text": "Nobody says no. You look, and you roll.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Someone is on final: wait",
+   "about": "3D: your Cessna at the hold line of runway 15; the Skyhawk that just called comes down the final approach",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -290,
+      385,
+      6.5
+     ],
+     "t": [
+      -308,
+      486,
+      3
+     ],
+     "hfov": 64
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -300,
+         425.4,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     },
+     "p1": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -560,
+         970,
+         62
+        ],
+        "hdg": 150
+       },
+       {
+        "t": 22,
+        "p": [
+         -395,
+         684,
+         24
+        ],
+        "hdg": 150
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     160,
+     10
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@c1>Stop. You hear it,+0.04",
+       "@end"
+      ],
+      "p": "p1",
+      "r": 110,
+      "ry": 80
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Stop. You hear it, and now you see it. Someone is on final.+0.04",
+       "@end"
+      ],
+      "text": "On final: you wait",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "p1",
+      "who": "p1",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike,"
+       },
+       {
+        "k": "p",
+        "s": "final runway one five, full stop,",
+        "t": "@p1>Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@p1>Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike, final runway one five, full stop,"
+       }
+      ],
+      "name": "Skyhawk 486LM",
+      "hl": [
+       "p:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p1",
+     "text": "Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike, final runway one five, full stop, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_aoede",
+     "speed": 0.94,
+     "radio": "air",
+     "who": "Skyhawk 486LM"
+    },
+    {
+     "id": "c1",
+     "text": "Stop. You hear it, and now you see it. Someone is on final. So you wait at the line.",
+     "cite": [
+      "ac-90-66c",
+      "cfr-91-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn to go",
+   "about": "3D: the runway is free; you say what you do, and roll onto it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -290,
+      385,
+      6.5
+     ],
+     "t": [
+      -308,
+      486,
+      3
+     ],
+     "hfov": 64
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -300,
+         425.4,
+         0
+        ],
+        "hdg": 60
+       },
+       {
+        "t": "@c2>One more look.-0.16",
+        "p": [
+         -300,
+         425.4,
+         0
+        ],
+        "hdg": 60
+       },
+       {
+        "t": "@end",
+        "p": [
+         -291,
+         430.6,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     160,
+     10
+    ],
+    "talk": [
+     {
+      "id": "p2",
+      "who": "p1",
+      "t0": "@p2+0.08",
+      "t1": "@p2$-0.15",
+      "env": "@env:p2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike, clear of runway one five, Cedar Flats."
+       }
+      ],
+      "name": "Skyhawk 486LM"
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, departing runway one five, departing the pattern to the south, climbing to three thousand five hundred, Cedar Flats."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p2",
+     "text": "Cedar Flats traffic, Skyhawk Four Eight Six Lima Mike, clear of runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_aoede",
+     "speed": 0.94,
+     "radio": "air",
+     "who": "Skyhawk 486LM"
+    },
+    {
+     "id": "y2",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, departing runway one five, departing the pattern to the south, climbing to three thousand five hundred, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "One more look. And go.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two pilots, one frequency",
+   "about": "A map with a circle ten miles around Cedar Flats: you fly south, the Skylane comes toward you; you talk, and it passes beside you",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"92\" y=\"99\" width=\"281\" height=\"216\" fill=\"#BFD9A0\"/><rect x=\"730\" y=\"148\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"168\" y=\"658\" width=\"259\" height=\"294\" fill=\"#DCE9BE\"/><rect x=\"794\" y=\"697\" width=\"302\" height=\"255\" fill=\"#BFD9A0\"/><rect x=\"492\" y=\"814\" width=\"216\" height=\"196\" fill=\"#E9E3BD\"/><circle cx=\"620\" cy=\"560\" r=\"360\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"589\" y1=\"506\" x2=\"651\" y2=\"614\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"592\" y1=\"512\" x2=\"648\" y2=\"608\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"490\" y=\"453\" width=\"260\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"489\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Cedar Flats</text></g><circle cx=\"130\" cy=\"142\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 104 L143 130 L117 130Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"168\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 620.0,
+        "y": 675.2,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 620.0,
+        "y": 772.4,
+        "rot": 180
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@p3>Cedar Flats traffic, Skylane Niner Three Kilo Echo,+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@p3>Cedar Flats traffic, Skylane Niner Three Kilo Echo,+0.04",
+        "x": 717.8,
+        "y": 925.1,
+        "rot": 0
+       },
+       {
+        "t": "@p4>Cessna One Seven Two Alpha Victor, Skylane Three Kilo Echo,+0.04",
+        "x": 813.3,
+        "y": 846.5,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 823.9,
+        "y": 811.8,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 940
+     }
+    ],
+    "talk": [
+     {
+      "id": "p3",
+      "who": "p2",
+      "t0": "@p3+0.08",
+      "t1": "@p3$-0.15",
+      "env": "@env:p3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Skylane Niner Three Kilo Echo,"
+       },
+       {
+        "k": "p",
+        "s": "one zero miles south, three thousand five hundred, inbound for landing,",
+        "t": "@p3>Cedar Flats traffic, Skylane Niner Three Kilo Echo,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@p3>Cedar Flats traffic, Skylane Niner Three Kilo Echo, one zero miles south, three thousand five hundred, inbound for landing,"
+       }
+      ],
+      "name": "Skylane 93KE",
+      "hl": [
+       "p:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Skylane Three Kilo Echo, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "five miles south, southbound, three thousand five hundred,",
+        "t": "@y3>Skylane Three Kilo Echo, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y3>Skylane Three Kilo Echo, Cessna One Seven Two Alpha Victor, five miles south, southbound, three thousand five hundred,"
+       }
+      ],
+      "hl": [
+       "p:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "p4",
+      "who": "p2",
+      "t0": "@p4+0.08",
+      "t1": "@p4$-0.15",
+      "env": "@env:p4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Skylane Three Kilo Echo,"
+       },
+       {
+        "k": "s",
+        "s": "traffic in sight,",
+        "t": "@p4>Cessna One Seven Two Alpha Victor, Skylane Three Kilo Echo,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@p4>Cessna One Seven Two Alpha Victor, Skylane Three Kilo Echo, traffic in sight,"
+       }
+      ],
+      "name": "Skylane 93KE",
+      "hl": [
+       "s:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p3",
+     "text": "Cedar Flats traffic, Skylane Niner Three Kilo Echo, one zero miles south, three thousand five hundred, inbound for landing, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "am_eric",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Skylane 93KE"
+    },
+    {
+     "id": "d1",
+     "text": "It comes from where you are going, at your height. So talk to it.",
+     "cite": [
+      "ac-90-66c"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "y3",
+     "text": "Skylane Three Kilo Echo, Cessna One Seven Two Alpha Victor, five miles south, southbound, three thousand five hundred, Cedar Flats.",
+     "cite": [
+      "ac-90-66c"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "p4",
+     "text": "Cessna One Seven Two Alpha Victor, Skylane Three Kilo Echo, traffic in sight, Cedar Flats.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_eric",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Skylane 93KE"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in the air; a ring runs down, then the answer: the recording, letter Lima",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 22,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       990,
+       170,
+       870
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "What comes first?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "text": "The recording",
+      "xy": [
+       1420,
+       250
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f2>The recording. It has a new letter now:+0.04",
+       "@end"
+      ],
+      "text": "Lima",
+      "xy": [
+       1420,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Ten miles away, you may leave this frequency. You fly to the airport with the tower. What do you listen to first?",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "f2",
+     "text": "The recording. It has a new letter now: Lima.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

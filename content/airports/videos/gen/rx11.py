@@ -13,6 +13,7 @@ def at_(x, y): return lambda t, text, **kw: word(t, text, xy=[x, y], kind=kw.pop
 def dtalk(h, y=60, **kw): return chat([880, y, 980], h, fs=kw.pop('fs', 46), **kw)     # beside the airport diagram
 def mtalk(y=60, h=900, **kw): return chat([1190, y, 690], h, fs=kw.pop('fs', 42), **kw)  # beside a map
 AIRC = cam((-560, -330, 190), (-254, -108, 78), 56)           # beside you in the air at Cedar Flats, the field below
+INSIGHT = cam((-650, -4255, 494), (-594, -3257, 363), 50)       # behind you, coming from the south: the airport is small and far ahead
 def aircedar(b=30): return go((0, (-505, -262, 166), 40), (b, (-497, -254, 166), 40), k=1.7)
 TENUP = Map(620, 560, 36, rwy=((150, 1.0),), name='Cedar Flats', name_at=(0, -76), box=(60, 50, 1080, 980))   # the name above, clear of an airplane to the south
 NOTE = 'The code 4211 and the frequency of Approach are made up for these videos.'
@@ -62,7 +63,7 @@ def v2():
     b1 = v.n('b1', 'You see the airport. So you say goodbye.', gap=.25)
     y5 = v.call('y5', 'you', AP + ME + ', Cedar Flats in sight, cancel flight following.', 'aim-4-1-15')
     g5 = v.call('g5', 'app', ME + ', radar service terminated, squawk {VFR|V F R}, frequency change approved.', 'pcg')
-    v.sh('TEACH', 'Goodbye, Approach', '3D: your Cessna near Cedar Flats; flight following ends', scene(AIRC, {'you': aircedar(24)}, ap='KXYW', wind=[160, 10]), [b1, y5, g5], sfx=CABIN)
+    v.sh('TEACH', 'Goodbye, Approach', '3D: your Cessna in the air; Cedar Flats is small and far ahead, with a ring around it; flight following ends', scene(INSIGHT, {'you': go((0, (-664, -4202, 481), 8), (30, (-661.5, -4188, 481), 8), k=1.6)}, ap='KXYW', wind=[160, 10], marks=[mk('ring', [S('b1', 'the airport', .1), '@end'], p={'xy': [1135, 512]}, r=250, ry=62)], words=[at_(1135, 402)([S('b1', 'the airport', .1), '@end'], 'Cedar Flats', fs=46)]), [b1, y5, g5], sfx=CABIN)
     c1 = v.n('c1', 'Now the {CTAF|see taff}. You listen first. The wind is from the south, so they use runway one five. Then you tell everyone.', 'aim-4-1-9', 'ac-90-66c', gap=.25)
     y6 = v.call('y6', 'you', CF + ME + ', one zero miles south, three thousand five hundred, inbound for landing runway one five, ' + CFE, 'aim-4-1-9')
     y7 = v.call('y7', 'you', CF + ME + ', on the forty-five, entering left downwind runway one five, ' + CFE, 'aim-4-1-9')
@@ -101,7 +102,7 @@ def v3():
     y3 = v.call('y3', 'you', [('x', 'Skylane Three Kilo Echo, ' + ME + ','), ('p', 'five miles south, southbound, three thousand five hundred,'), ('e', CFE)], 'ac-90-66c', hl=['p:hb'])
     p4 = v.call('p4', 'p2', [('n', ME + ', Skylane Three Kilo Echo,'), ('s', 'traffic in sight,'), ('e', CFE)], 'pcg', hl=['s:hg'])
     v.sh('TEACH', 'Two pilots, one frequency', 'A map with a circle ten miles around Cedar Flats: you fly south, the Skylane comes toward you; you talk, and it passes beside you',
-         flat('sky', marks=[html([.05, '@end'], TENUP.base(rings=(10,))), sprite([mv(.1, TEN.at(180, 3.2), 180), mv('@end', TEN.at(180, 6.6), 180)], topplane()), sprite([mv(S('p3', 'one zero'), TEN.at(174, 10.4), 0), mv(S('p4', 'traffic in'), TEN.at(164, 8.6), 8), mv('@end', TEN.at(156, 7.4), 8)], topplane(LANEC), t=(S('p3', 'one zero'), '@end'))], cards=[mtalk(60, 940)]), [p3, d1, y3, p4], sfx=CABIN)
+         flat('sky', marks=[html([.05, '@end'], TENUP.base(rings=(10,))), sprite([mv(.1, TEN.at(180, 3.2), 180), mv('@end', TEN.at(180, 5.9), 180)], topplane()), sprite([mv(S('p3', 'one zero'), TEN.at(165, 10.5), 0), mv(S('p4', 'traffic in'), TEN.at(146, 9.6), 0), mv('@end', TEN.at(141, 9.0), 0)], topplane(LANEC), t=(S('p3', 'one zero'), '@end'))], cards=[mtalk(60, 940)]), [p3, d1, y3, p4], sfx=CABIN)
     f1 = v.n('f1', 'Ten miles away, you may leave this frequency. You fly to the airport with the tower. What do you listen to first?', wait=3.4)
     f2 = v.n('f2', 'The recording. It has a new letter now: Lima.', 'aim-4-1-13')
     v.sh('LIST', 'Your turn', '3D: your Cessna in the air; a ring runs down, then the answer: the recording, letter Lima', scene(PROFILE, {'you': hover(22, k=1.9)}, cards=[turn([990, 170, 870], E('f1', '$', .1), S('f2', None, -.1), text='What comes first?')], words=[at_(1420, 250)([S('f2'), '@end'], 'The recording', fs=72), at_(1420, 420)([S('f2', 'Lima'), '@end'], 'Lima', kind='big hot', fs=84)]), [f1, f2], sfx=[*CABIN, beep(E('f1', '$', .1))])
@@ -109,7 +110,7 @@ def v3():
 
 
 def v4():
-    v = RX(F + '/v4', 11, 4, 'Put it together', 'Flight two: back to the tower', music=3, poster=60.0); S, E = v.S, v.E
+    v = RX(F + '/v4', 11, 4, 'Put it together', 'Flight two: back to the tower', music=3, poster=71); S, E = v.S, v.E
     P = Pattern()
     a1 = v.n('a1', 'Fifteen miles north of home. You have information Lima. Now Tower.', gap=.25)
     y1 = v.call('y1', 'you', TW + ME + ', student pilot, one five miles north, three thousand five hundred, landing, with information Lima.', 'aim-4-3-2', 'aim-4-2-3')
@@ -159,7 +160,11 @@ def v5():
     v.sh('LIST', '3  You do not see it', '3D: your Cessna in the air; Approach warns you; a ring runs down, then: negative contact', scene(PROFILE, {'you': hover(24, k=1.9)}, cards=[T([1010, 140, 850], 'c2', 'y3', '3  Answer')], strips=True), [c1, g2, c2, y3], sfx=[*CABIN, beep(E('c2', '$', .1))])
     d1 = v.n('d1', 'Four. Cedar Flats, no tower. You are ten miles south, at three thousand five hundred. You want runway one five.', wait=8.0)
     y4 = v.call('y4', 'you', CF + ME + ', one zero miles south, three thousand five hundred, inbound for landing runway one five, ' + CFE, 'aim-4-1-9')
-    v.sh('LIST', '4  Tell everyone', '3D: your Cessna in the air near Cedar Flats; a ring runs down, then the call', scene(AIRC, {'you': aircedar(32)}, ap='KXYW', wind=[160, 10], cards=[T([960, 110, 900], 'd1', 'y4', '4  Tell everyone')], strips=True), [d1, y4], sfx=[*CABIN, beep(E('d1', '$', .1))])
+    till = S('y4', None, -.2)
+    v.sh('LIST', '4  Tell everyone', 'A map with a circle ten miles around Cedar Flats: you come from the south; your distance, height and runway stand beside it; a ring runs down, then the call',
+         flat('sky', marks=[html([.05, '@end'], TENUP.base(rings=(10,))), html([S('d1', 'ten miles'), '@end'], mtag(TEN.cx + 262, TEN.cy - 330, '10 miles', '#1D5FA8', 46)), sprite([mv(.1, TEN.at(180, 11.0), 0), mv('@end', TEN.at(180, 9.4), 0)], topplane())],
+              words=[at_(1535, 240)([S('d1', 'ten miles'), till], '10 miles south'), at_(1535, 370)([S('d1', 'three thousand'), till], '3,500 feet'), at_(1535, 500)([S('d1', 'runway one'), till], 'Runway 15')],
+              cards=[mtalk(60, 900), T([1190, 720, 690], 'd1', 'y4', '4  Tell everyone')]), [d1, y4], sfx=[*CABIN, beep(E('d1', '$', .1))])
     e1 = v.n('e1', 'You can do this. In the first video, it was only noise. Now it is a language, and you speak it. Next, open Study. The same airports are waiting for you.')
     v.sh('LIST', 'Now open Study', '3D: your Cessna on the ramp in front of the tower; the words: you speak it now; next: Study', scene(RAMP, {'you': at(*SPOT6, k=K)}, words=[top([S('e1', 'Now it is'), S('e1', 'Next')], 'You speak it now'), top([S('e1', 'Next'), '@end'], 'Next: Study', kind='big hot')]), [e1], sfx=RAMPS)
     v.save()

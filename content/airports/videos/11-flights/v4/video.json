@@ -1,0 +1,931 @@
+{
+ "id": "ap-11-v4",
+ "module": 11,
+ "n": 4,
+ "type": "Put it together",
+ "title": "Flight two: back to the tower",
+ "music": 3,
+ "poster": 71,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Tower, fifteen miles out",
+   "about": "A map: your airplane comes from the north toward the blue block of air around Aviationary Field; Tower says your name",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"70\" y=\"60\" width=\"1140\" height=\"960\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"104\" y=\"108\" width=\"296\" height=\"211\" fill=\"#BFD9A0\"/><rect x=\"777\" y=\"156\" width=\"342\" height=\"192\" fill=\"#DCE9BE\"/><rect x=\"184\" y=\"655\" width=\"274\" height=\"288\" fill=\"#DCE9BE\"/><rect x=\"845\" y=\"694\" width=\"319\" height=\"250\" fill=\"#BFD9A0\"/><rect x=\"526\" y=\"809\" width=\"228\" height=\"192\" fill=\"#E9E3BD\"/><line x1=\"620\" y1=\"478\" x2=\"620\" y2=\"602\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"620\" y1=\"484\" x2=\"620\" y2=\"596\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><line x1=\"575\" y1=\"540\" x2=\"665\" y2=\"540\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"580\" y1=\"540\" x2=\"660\" y2=\"540\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"429\" y=\"685\" width=\"383\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"721\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Aviationary Field</text></g><circle cx=\"140\" cy=\"152\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M140 114 L153 140 L127 140Z\" fill=\"#FF5E1A\"/><text x=\"140\" y=\"178\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text><circle cx=\"620\" cy=\"540\" r=\"116\" fill=\"#1D5FA8\" fill-opacity=\".20\" stroke=\"#1D5FA8\" stroke-width=\"7\" stroke-dasharray=\"22 14\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a1",
+       "@end"
+      ],
+      "svg": "<line x1=\"620\" y1=\"418\" x2=\"620\" y2=\"192\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"620\" y1=\"418\" x2=\"620\" y2=\"192\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"2 17\"/><rect x=\"496\" y=\"248\" width=\"247\" height=\"62\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"295\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">15 miles</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.1)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 620.0,
+        "y": 113.4,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 620.0,
+        "y": 199.8,
+        "rot": 180
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 940
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, student pilot, one five miles north, three thousand five hundred, landing, with information Lima."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       },
+       {
+        "k": "e",
+        "s": "enter left downwind, runway one eight, report midfield.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       }
+      ],
+      "hl": [
+       "n:hg",
+       "e:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "e",
+        "s": "Left downwind, runway one eight, report midfield,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Left downwind, runway one eight, report midfield,"
+       }
+      ],
+      "hl": [
+       "e:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Fifteen miles north of home. You have information Lima. Now Tower.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, student pilot, one five miles north, three thousand five hundred, landing, with information Lima.",
+     "cite": [
+      "aim-4-3-2",
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Tower, enter left downwind, runway one eight, report midfield.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y2",
+     "text": "Left downwind, runway one eight, report midfield, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "They said your name. So you may fly in.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "In the pattern: number two",
+   "about": "The pattern from above: you are on downwind, the Skylane is on final in front of you",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M560 290 V120 H860 V960 H560 V790\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"370\" y1=\"452\" x2=\"690\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"534\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"560\" y1=\"370\" x2=\"560\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(560 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"560\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 860.0,
+        "y": 582.0,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 860.0,
+        "y": 178.8,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 560.0,
+        "y": 80.0,
+        "rot": 180
+       },
+       {
+        "t": "@b1",
+        "x": 560,
+        "y": 320,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 560,
+        "y": 620,
+        "rot": 180
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 900
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, midfield left downwind, runway one eight."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "f",
+        "s": "number two, follow the Skylane on final.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "f:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "f",
+        "s": "Number two, traffic in sight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Number two, traffic in sight,"
+       }
+      ],
+      "hl": [
+       "f:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y3",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, midfield left downwind, runway one eight.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, number two, follow the Skylane on final.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y4",
+     "text": "Number two, traffic in sight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b1",
+     "text": "You let it land first. Then you turn. Base, and final.",
+     "cite": [
+      "cfr-91-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cleared to land",
+   "about": "3D: from behind, your Cessna on final approach to runway 18",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      34,
+      2024,
+      76
+     ],
+     "t": [
+      -14,
+      1700,
+      30
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1972,
+         64
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 18,
+        "p": [
+         0,
+         1930,
+         60
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "t3",
+      "who": "twr",
+      "t0": "@t3+0.08",
+      "t1": "@t3$-0.15",
+      "env": "@env:t3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared to land.",
+        "t": "@t3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     },
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Runway one eight, cleared to land,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y5>Runway one eight, cleared to land,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "t3",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, cleared to land.",
+     "cite": [
+      "aim-4-3-2",
+      "cfr-91-129"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y5",
+     "text": "Runway one eight, cleared to land, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Cleared to land. Now, and not before, you land.",
+     "cite": [
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Off the runway",
+   "about": "3D: your Cessna rolls slowly on runway 18 and turns off at Alpha Three",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -54,
+      592,
+      7
+     ],
+     "t": [
+      -32,
+      646,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         668,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@y6$-0.8",
+        "p": [
+         0,
+         646,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@y6$+0.5",
+        "p": [
+         -9,
+         640,
+         0
+        ],
+        "hdg": 265
+       },
+       {
+        "t": "@end",
+        "p": [
+         -30,
+         640,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "t4",
+      "who": "twr",
+      "t0": "@t4+0.08",
+      "t1": "@t4$-0.15",
+      "env": "@env:t4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "turn right at Alpha Three, contact Ground, point seven.",
+        "t": "@t4>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "x:hl"
+      ]
+     },
+     {
+      "id": "y6",
+      "who": "you",
+      "t0": "@y6+0.08",
+      "t1": "@y6$-0.15",
+      "env": "@env:y6",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Right at Alpha Three, Ground, point seven,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y6>Right at Alpha Three, Ground, point seven,"
+       }
+      ],
+      "hl": [
+       "x:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "t4",
+     "text": "Cessna One Seven Two Alpha Victor, turn right at Alpha Three, contact Ground, point seven.",
+     "cite": [
+      "aim-4-3-14",
+      "aim-4-3-21"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y6",
+     "text": "Right at Alpha Three, Ground, point seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-21"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b3",
+     "text": "Over the four lines, tail too. Then Ground.",
+     "cite": [
+      "aim-4-3-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ground: the way home",
+   "about": "The airport diagram: from Alpha Three along Alpha back to the ramp",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -130,
+       "y": 520,
+       "w": 900
+      },
+      "route": [
+       {
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,+0.04",
+        "d": 1.6,
+        "pts": [
+         [
+          -62,
+          640
+         ],
+         [
+          -120,
+          640
+         ],
+         [
+          -120,
+          380
+         ],
+         [
+          -175,
+          345
+         ],
+         [
+          -203,
+          315
+         ]
+        ]
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -62,
+         "y": 640,
+         "hdg": 270
+        },
+        {
+         "t": "@y8$-0.6",
+         "x": -62,
+         "y": 640,
+         "hdg": 270
+        },
+        {
+         "t": "@end",
+         "x": -95,
+         "y": 640,
+         "hdg": 270
+        }
+       ]
+      }
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 940
+     }
+    ],
+    "talk": [
+     {
+      "id": "y7",
+      "who": "you",
+      "t0": "@y7+0.08",
+      "t1": "@y7$-0.15",
+      "env": "@env:y7",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, clear of runway one eight at Alpha Three, taxi to the main ramp."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "x",
+        "s": "taxi to the main ramp via Alpha.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       }
+      ],
+      "hl": [
+       "x:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y8",
+      "who": "you",
+      "t0": "@y8+0.08",
+      "t1": "@y8$-0.15",
+      "env": "@env:y8",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Main ramp via Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y8>Main ramp via Alpha,"
+       }
+      ],
+      "hl": [
+       "x:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y7",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, clear of runway one eight at Alpha Three, taxi to the main ramp.",
+     "cite": [
+      "aim-4-3-21"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, taxi to the main ramp via Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y8",
+     "text": "Main ramp via Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Home",
+   "about": "3D: your Cessna back on the ramp in front of the tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      291,
+      5.6
+     ],
+     "t": [
+      -236,
+      352,
+      6.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>And you are home. Two flights, and+0.04",
+       "@end"
+      ],
+      "text": "Two flights, nothing new",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And you are home. Two flights, and not one call was new to you.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

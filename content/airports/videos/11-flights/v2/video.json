@@ -1,0 +1,972 @@
+{
+ "id": "ap-11-v2",
+ "module": 11,
+ "n": 2,
+ "type": "Put it together",
+ "title": "Flight one: across the country, and down",
+ "music": 1,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The code 4211 and the frequency of Approach are made up for these videos."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Ask for flight following",
+   "about": "3D: your Cessna in the air; the short call to Approach, the answer, and the details",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 30,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       60,
+       900
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 940
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor, VFR request."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Approach, go ahead."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary, three thousand five hundred, to Cedar Flats, request flight following."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You left Tower's airspace. Now you want someone who watches with you.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, {VFR|V F R} request.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Approach, go ahead.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y2",
+     "text": "Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary, three thousand five hundred, to Cedar Flats, request flight following.",
+     "cite": [
+      "aim-4-1-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Now they see you",
+   "about": "The radar screen and the transponder: 4211 is set, and your dot gets its name",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": [
+         {
+          "t": "@g3>Cessna One Seven Two Alpha Victor,+0.04",
+          "l1": "172AV",
+          "l2": "3,500"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "xpdr",
+      "box": [
+       1000,
+       60,
+       860
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@y3+0.3",
+        "code": "4211",
+        "dt": 0.4
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       390,
+       860
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 640
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "app",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "squawk four two one one.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Four two one one,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Four two one one,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g3",
+      "who": "app",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "radar contact.",
+        "t": "@g3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "r:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, squawk four two one one.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y3",
+     "text": "Four two one one, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, radar contact.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Traffic, ten o'clock",
+   "about": "The clock around your airplane: another airplane appears ahead to the left",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "clock",
+      "box": [
+       90,
+       60,
+       960
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "tr": [
+       {
+        "t": [
+         "@g4>Cessna One Seven Two Alpha Victor, traffic,+0.04",
+         "@end"
+        ],
+        "oc": 10,
+        "r": 0.72,
+        "dir": 180
+       }
+      ],
+      "nums": []
+     },
+     {
+      "type": "chat",
+      "box": [
+       1130,
+       200,
+       740
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 620
+     }
+    ],
+    "talk": [
+     {
+      "id": "g4",
+      "who": "app",
+      "t0": "@g4+0.08",
+      "t1": "@g4$-0.15",
+      "env": "@env:g4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "traffic, ten o'clock, two miles, southbound, a Skyhawk.",
+        "t": "@g4>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Traffic in sight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Traffic in sight,"
+       }
+      ],
+      "hl": [
+       "s:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g4",
+     "text": "Cessna One Seven Two Alpha Victor, traffic, ten o'clock, two miles, southbound, a Skyhawk.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y4",
+     "text": "Traffic in sight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Goodbye, Approach",
+   "about": "3D: your Cessna in the air; Cedar Flats is small and far ahead, with a ring around it; flight following ends",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -650,
+      -4255,
+      494
+     ],
+     "t": [
+      -594,
+      -3257,
+      363
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -664,
+         -4202,
+         481
+        ],
+        "hdg": 8
+       },
+       {
+        "t": 30,
+        "p": [
+         -661.5,
+         -4188,
+         481
+        ],
+        "hdg": 8
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     160,
+     10
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@b1>You see+0.14",
+       "@end"
+      ],
+      "p": {
+       "xy": [
+        1135,
+        512
+       ]
+      },
+      "r": 250,
+      "ry": 62
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>You see+0.14",
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "xy": [
+       1135,
+       402
+      ],
+      "kind": "big",
+      "fs": 46
+     }
+    ],
+    "talk": [
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor, Cedar Flats in sight, cancel flight following."
+       }
+      ]
+     },
+     {
+      "id": "g5",
+      "who": "app",
+      "t0": "@g5+0.08",
+      "t1": "@g5$-0.15",
+      "env": "@env:g5",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, radar service terminated, squawk VFR, frequency change approved."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You see the airport. So you say goodbye.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y5",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, Cedar Flats in sight, cancel flight following.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g5",
+     "text": "Cessna One Seven Two Alpha Victor, radar service terminated, squawk {VFR|V F R}, frequency change approved.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Cedar Flats: tell everyone",
+   "about": "First a map with your airplane ten miles south; then the pattern of runway 15 from above, and your airplane flies it with its calls",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@y7-0.3"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"92\" y=\"99\" width=\"281\" height=\"216\" fill=\"#BFD9A0\"/><rect x=\"730\" y=\"148\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"168\" y=\"658\" width=\"259\" height=\"294\" fill=\"#DCE9BE\"/><rect x=\"794\" y=\"697\" width=\"302\" height=\"255\" fill=\"#BFD9A0\"/><rect x=\"492\" y=\"814\" width=\"216\" height=\"196\" fill=\"#E9E3BD\"/><circle cx=\"620\" cy=\"560\" r=\"360\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"589\" y1=\"506\" x2=\"651\" y2=\"614\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"592\" y1=\"512\" x2=\"648\" y2=\"608\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"490\" y=\"641\" width=\"260\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"677\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Cedar Flats</text></g><circle cx=\"130\" cy=\"142\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 104 L143 130 L117 130Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"168\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@y7-0.3"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 620.0,
+        "y": 970.4,
+        "rot": 0
+       },
+       {
+        "t": "@y7-0.3",
+        "x": 620.0,
+        "y": 898.4,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@y7-0.3",
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"207\" width=\"216\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"773\" y=\"99\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"92\" y=\"716\" width=\"259\" height=\"255\" fill=\"#DCE9BE\"/><rect x=\"816\" y=\"716\" width=\"292\" height=\"265\" fill=\"#BFD9A0\"/><path d=\"M455 610L645 939L896 794L516 136L265 281L455 610\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><path d=\"M301 433L531 831\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M301 433L340 411\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M416 632L455 610\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M531 831L570 809\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M401 610L428 657L381 683L355 637Z\" fill=\"#8C979E\" stroke=\"#8C979E\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g transform=\"translate(371 668) rotate(-30) scale(1.00)\"><rect x=\"-17\" y=\"-26\" width=\"34\" height=\"52\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/></g><line x1=\"340\" y1=\"411\" x2=\"570\" y2=\"809\" stroke=\"#39424A\" stroke-width=\"46\"/><line x1=\"385\" y1=\"489\" x2=\"525\" y2=\"731\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"24 18\"/><text transform=\"translate(355 437) rotate(150) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">15</text><text transform=\"translate(555 783) rotate(330) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">33</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@y7-0.3",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.8)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@y7-0.3",
+        "x": 923.5,
+        "y": 523.2,
+        "rot": 285
+       },
+       {
+        "t": "@y7$-1.2",
+        "x": 718.2,
+        "y": 468.2,
+        "rot": 285
+       },
+       {
+        "t": "@y7$-0.8",
+        "x": 706.1,
+        "y": 465.0,
+        "rot": 330
+       },
+       {
+        "t": "@y7$",
+        "x": 535.1,
+        "y": 168.8,
+        "rot": 330
+       },
+       {
+        "t": "@y7$+0.25",
+        "x": 491.0,
+        "y": 150.4,
+        "rot": 240
+       },
+       {
+        "t": "@y8-0.1",
+        "x": 277.6,
+        "y": 273.7,
+        "rot": 240
+       },
+       {
+        "t": "@y8+0.4",
+        "x": 268.8,
+        "y": 287.4,
+        "rot": 150
+       },
+       {
+        "t": "@y8$-0.2",
+        "x": 321.2,
+        "y": 378.3,
+        "rot": 150
+       },
+       {
+        "t": "@y8$+0.8",
+        "x": 388.4,
+        "y": 494.6,
+        "rot": 150
+       },
+       {
+        "t": "@y8$+1.7",
+        "x": 452.8,
+        "y": 607.3,
+        "rot": 150
+       },
+       {
+        "t": "@y8$+1.85",
+        "x": 452.8,
+        "y": 607.3,
+        "rot": 240
+       },
+       {
+        "t": "@y8$+2.6",
+        "x": 423.0,
+        "y": 628.6,
+        "rot": 240
+       },
+       {
+        "t": "@end",
+        "x": 423.0,
+        "y": 628.6,
+        "rot": 240
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 940
+     }
+    ],
+    "talk": [
+     {
+      "id": "y6",
+      "who": "you",
+      "t0": "@y6+0.08",
+      "t1": "@y6$-0.15",
+      "env": "@env:y6",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles south, three thousand five hundred, inbound for landing runway one five, Cedar Flats."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y7",
+      "who": "you",
+      "t0": "@y7+0.08",
+      "t1": "@y7$-0.15",
+      "env": "@env:y7",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, on the forty-five, entering left downwind runway one five, Cedar Flats."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y8",
+      "who": "you",
+      "t0": "@y8+0.08",
+      "t1": "@y8$-0.15",
+      "env": "@env:y8",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, final runway one five, full stop, Cedar Flats."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y9",
+      "who": "you",
+      "t0": "@y9+0.08",
+      "t1": "@y9$-0.15",
+      "env": "@env:y9",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway one five, Cedar Flats."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the {CTAF|see taff}. You listen first. The wind is from the south, so they use runway one five. Then you tell everyone.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "y6",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles south, three thousand five hundred, inbound for landing runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "y7",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, on the forty-five, entering left downwind runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "y8",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, final runway one five, full stop, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You",
+     "wait": 2.8
+    },
+    {
+     "id": "y9",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

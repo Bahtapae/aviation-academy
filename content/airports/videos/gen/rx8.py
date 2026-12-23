@@ -81,7 +81,7 @@ def v1():
     f1 = v.n('f1', 'Your turn. You are ten miles south of Cedar Flats, at three thousand five hundred. You want to land on runway three three. Tell everyone.', wait=7.6)
     y2 = v.call('y2', 'you', [('x', CF + ME + ', one zero miles south, three thousand five hundred, inbound for landing runway three three, ' + CFE)], 'aim-4-1-9')
     v.sh('LIST', 'Your turn', '3D: your Cessna in the air; the facts, a ring that runs down, and then the call',
-         scene(cam((-560, -330, 190), (-254, -108, 78), 56), {'you': go((0, (-505, -262, 166), 40), (34, (-497, -254, 166), 40), k=1.7)}, ap='KXYW', wind=[320, 8], cards=[terms([950, 70, 900], t=S('f1', 'You are ten', -.2), fs=46, items=[term(S('f1', 'You are ten'), '10 miles south'), term(S('f1', 'at three thousand'), '3,500 feet'), term(S('f1', 'You want'), 'Landing, runway 33')]), turn([950, 520, 900], E('f1', '$', .1), S('y2', None, -.1), text='Your turn: tell everyone')], strips=True), [f1, y2], sfx=[*CABIN, beep(E('f1', '$', .1))])
+         scene(PROFILE, {'you': hover(36, k=1.9)}, cards=[terms([950, 70, 900], t=S('f1', 'You are ten', -.2), fs=46, items=[term(S('f1', 'You are ten'), '10 miles south'), term(S('f1', 'at three thousand'), '3,500 feet'), term(S('f1', 'You want'), 'Landing, runway 33')]), turn([950, 520, 900], E('f1', '$', .1), S('y2', None, -.1), text='Your turn: tell everyone')], strips=True), [f1, y2], sfx=[*CABIN, beep(E('f1', '$', .1))])
     v.save()
 
 

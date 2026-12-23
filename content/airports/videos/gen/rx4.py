@@ -163,8 +163,9 @@ def v5():
     c1 = v.n('c1', 'Now UNICOM. At a small airport, that is often the person at the front desk. You can ask about the wind and the runway.', 'aim-4-1-9', gap=.3)
     y1 = v.call('y1', 'you', [('a', 'Cedar Flats UNICOM, ' + ME + ', one zero miles north, landing Cedar Flats,'), ('r', 'request wind and runway information,'), ('b', 'Cedar Flats.')], 'aim-4-1-9', hl=['r:hl'])
     u1 = v.call('u1', 'uni', [('x', ME + ', Cedar Flats UNICOM. Wind three two zero at eight.'), ('r', 'Runway three three is in use.')], 'aim-4-1-9', hl=['r:hb'])
-    v.sh('TEACH', 'UNICOM', '3D: your Cessna in the air near Cedar Flats; you ask UNICOM for the wind and the runway, and a friendly voice answers',
-         scene(DOWNW2, {'you': go((0, (-505, -262, 166), 40), (30, (-497, -254, 166), 40), k=1.7)}, ap='KXYW', wind=[320, 8], cards=[chat([880, 110, 960], 760, fs=46)]), [c1, y1, u1], sfx=CRUISE)
+    v.sh('TEACH', 'UNICOM', '3D: your Cessna in the air; Cedar Flats is small and far ahead, with a ring around it; you ask UNICOM for the wind and the runway, and a friendly voice answers',
+         scene(cam((650, 4255, 494), (594, 3257, 363), 50), {'you': go((0, (664, 4202, 481), 188), (32, (661.3, 4187, 481), 188), k=1.6)}, ap='KXYW', wind=[320, 8], marks=[mk('ring', [S('c1', 'small airport'), '@end'], p={'xy': [1135, 512]}, r=250, ry=62)], words=[word([S('c1', 'small airport'), '@end'], 'Cedar Flats', xy=[1135, 402], kind='big', fs=46)]), [c1, y1, u1]   # ten miles north: the airport small and far ahead
+        , sfx=CRUISE)
     d1 = v.n('d1', 'Was that a clearance to land? No. It was only information. Nobody here can clear you to land. You look outside, you listen to the other pilots, and you decide.', 'aim-4-1-9', 'ac-90-66c')
     v.sh('TEACH', 'Information, not permission', '3D: Cedar Flats from the air; a red cross: not a clearance; a green check: information',
          scene(DOWNW2, {'you': go((0, (-505, -262, 166), 40), (18, (-499, -256, 166), 40), k=1.7)}, ap='KXYW', cards=[checks([1010, 170, 830], [ck(S('d1', 'No.'), 'Permission to land', ok=False), ck(S('d1', 'It was only'), 'Only information'), ck(S('d1', 'You look'), 'You look, and you decide')], S('d1', 'No.', -.3), fs=54)]), [d1], sfx=CRUISE)

@@ -1,0 +1,795 @@
+{
+ "id": "ap-8-v2",
+ "module": 8,
+ "n": 2,
+ "type": "Watch it done",
+ "title": "Leaving: say it before you do it",
+ "music": 1,
+ "poster": 50.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "First, only listen",
+   "about": "3D: your Cessna on the small ramp of Cedar Flats; the steps weather, CTAF, listen appear",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -55,
+      -20,
+      9
+     ],
+     "t": [
+      -130,
+      -80,
+      3
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -122,
+         -60,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are on the ramp at Cedar Flats. The engine runs. First,+0.04",
+       "@end"
+      ],
+      "text": "1  Weather",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@a1>You are on the ramp at Cedar Flats. The engine runs. First, listen to the weather.+0.04",
+       "@end"
+      ],
+      "text": "2  CTAF",
+      "xy": [
+       930,
+       140
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@a1>You are on the ramp at Cedar Flats. The engine runs. First, listen to the weather. Then turn to the {CTAF|see taff},+0.04",
+       "@end"
+      ],
+      "text": "3  Listen first",
+      "xy": [
+       1470,
+       140
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are on the ramp at Cedar Flats. The engine runs. First, listen to the weather. Then turn to the {CTAF|see taff}, and only listen for a while. Who is here? Which runway are they using?",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Call one: before you taxi",
+   "about": "Cedar Flats from above: your airplane taxis from the ramp along the taxiway to the start of runway 33",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"207\" width=\"216\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"773\" y=\"99\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"92\" y=\"716\" width=\"259\" height=\"255\" fill=\"#DCE9BE\"/><rect x=\"816\" y=\"716\" width=\"292\" height=\"265\" fill=\"#BFD9A0\"/><path d=\"M313 214L743 959\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M313 214L385 172\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M528 586L600 545\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M743 959L815 918\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"28.043478260869566\" stroke-linejoin=\"round\"/><path d=\"M500 546L549 632L462 682L412 596Z\" fill=\"#8C979E\" stroke=\"#8C979E\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g transform=\"translate(442 653) rotate(-30) scale(1.87)\"><rect x=\"-17\" y=\"-26\" width=\"34\" height=\"52\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/></g><line x1=\"385\" y1=\"172\" x2=\"815\" y2=\"918\" stroke=\"#39424A\" stroke-width=\"86\"/><line x1=\"469\" y1=\"318\" x2=\"731\" y2=\"772\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"24 18\"/><text transform=\"translate(413 221) rotate(150) scale(1.87)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">15</text><text transform=\"translate(787 869) rotate(330) scale(1.87)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">33</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M500 603L540 608L743 959L770 943\" fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linejoin=\"round\"/><path d=\"M500 603L540 608L743 959L770 943\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.95)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.05,
+        "x": 492.1,
+        "y": 607.2,
+        "rot": 60
+       },
+       {
+        "t": "@b2>Nobody has to agree. You check with your own eyes,+0.04",
+        "x": 492.1,
+        "y": 607.2,
+        "rot": 60
+       },
+       {
+        "t": "@b2>Nobody has to agree. You check with your own eyes,+0.74",
+        "x": 540.3,
+        "y": 608.1,
+        "rot": 60
+       },
+       {
+        "t": "@b2>Nobody has to agree. You check with your own eyes,+0.94",
+        "x": 540.3,
+        "y": 608.1,
+        "rot": 150
+       },
+       {
+        "t": "@end",
+        "x": 624.9,
+        "y": 754.1,
+        "rot": 150
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The wind is from the north-west, so you want runway three three, into the wind.+0.04",
+       "@end"
+      ],
+      "text": "1  Before you taxi",
+      "xy": [
+       1535,
+       760
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "ap",
+        "s": "Cedar Flats traffic,"
+       },
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Cedar Flats traffic,"
+       },
+       {
+        "k": "pos",
+        "s": "at the ramp,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "taxiing to runway three three,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp,"
+       },
+       {
+        "k": "ap2",
+        "s": "Cedar Flats.",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway three three,"
+       }
+      ],
+      "hl": [
+       "pos:hb",
+       "want:hv"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The wind is from the north-west, so you want runway three three, into the wind. Before you roll, make the first call.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Nobody has to agree. You check with your own eyes, and you go. And you keep listening.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Look before you enter",
+   "about": "3D: your Cessna at the hold line of runway 33; another airplane is on final approach, a ring around it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      184,
+      -446,
+      6.5
+     ],
+     "t": [
+      262,
+      -512,
+      3
+     ],
+     "hfov": 64
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         220,
+         -471.5,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     },
+     "p1": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         452,
+         -783,
+         26
+        ],
+        "hdg": 330
+       },
+       {
+        "t": "@c1>Now you are at the runway. Stop at the hold line. And this is the most important moment. Look up the final approach. Look at the other end, too. Is someone coming?+1.54",
+        "p": [
+         389,
+         -674,
+         18
+        ],
+        "hdg": 330
+       }
+      ],
+      "curve": false
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@c1>Now you are at the runway. Stop at the hold line. And this is the most important moment. Look up the final approach. Look at the other end, too.+0.04",
+       "@end"
+      ],
+      "p": "p1",
+      "r": 110,
+      "ry": 80
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now you are at the runway. Stop at the hold line. And this is the most important moment.+0.04",
+       "@c1>Now you are at the runway. Stop at the hold line. And this is the most important moment. Look up the final approach. Look at the other end, too.+0.04"
+      ],
+      "text": "Look both ways",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Now you are at the runway. Stop at the hold line. And this is the most important moment. Look up the final approach. Look at the other end, too. Is someone coming?+0.04",
+       "@end"
+      ],
+      "text": "Someone on final: wait",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now you are at the runway. Stop at the hold line. And this is the most important moment. Look up the final approach. Look at the other end, too. Is someone coming? Then wait.",
+     "cite": [
+      "ac-90-66c",
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Call two: before you enter the runway",
+   "about": "3D: your Cessna at the hold line, the approach is empty; the second call is heard, then it rolls onto the runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      184,
+      -446,
+      6.5
+     ],
+     "t": [
+      262,
+      -512,
+      3
+     ],
+     "hfov": 64
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         220,
+         -471.5,
+         0
+        ],
+        "hdg": 60
+       },
+       {
+        "t": "@d2>One last look at the final approach.+0.04",
+        "p": [
+         220,
+         -471.5,
+         0
+        ],
+        "hdg": 60
+       },
+       {
+        "t": "@end",
+        "p": [
+         229,
+         -466.3,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>It is clear now.+0.04",
+       "@end"
+      ],
+      "text": "2  Before you enter the runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "departing runway three three,",
+        "t": "@y2>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "pos",
+        "s": "departing the pattern to the north, climbing to three thousand five hundred,",
+        "t": "@y2>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, departing runway three three,"
+       },
+       {
+        "k": "ap2",
+        "s": "Cedar Flats.",
+        "t": "@y2>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, departing runway three three, departing the pattern to the north, climbing to three thousand five hundred,"
+       }
+      ],
+      "hl": [
+       "want:hv",
+       "pos:hb"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "It is clear now. Second call: which runway, and which way you fly.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, departing runway three three, departing the pattern to the north, climbing to three thousand five hundred, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "One last look at the final approach. And go.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Keep listening for ten miles",
+   "about": "A map: your airplane flies away to the north, another one comes in; a circle ten miles around the airport, and you leave it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"92\" y=\"99\" width=\"281\" height=\"216\" fill=\"#BFD9A0\"/><rect x=\"730\" y=\"148\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"168\" y=\"658\" width=\"259\" height=\"294\" fill=\"#DCE9BE\"/><rect x=\"794\" y=\"697\" width=\"302\" height=\"255\" fill=\"#BFD9A0\"/><rect x=\"492\" y=\"814\" width=\"216\" height=\"196\" fill=\"#E9E3BD\"/><circle cx=\"620\" cy=\"560\" r=\"360\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"589\" y1=\"506\" x2=\"651\" y2=\"614\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"592\" y1=\"512\" x2=\"648\" y2=\"608\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"490\" y=\"641\" width=\"260\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"677\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Cedar Flats</text></g><circle cx=\"130\" cy=\"142\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 104 L143 130 L117 130Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"168\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>You are in the air. Do not switch away yet. Someone may be coming in, exactly where you are going out. Stay on this frequency+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"755\" y=\"191\" width=\"255\" height=\"66\" rx=\"10\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"882\" y=\"242\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">10 miles</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 620.0,
+        "y": 502.4,
+        "rot": 350
+       },
+       {
+        "t": "@e1>You are in the air. Do not switch away yet. Someone may be coming in, exactly where you are going out. Stay on this frequency+0.04",
+        "x": 589.9,
+        "y": 346.1,
+        "rot": 350
+       },
+       {
+        "t": "@end",
+        "x": 549.4,
+        "y": 159.4,
+        "rot": 350
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@e1>You are in the air. Do not switch away yet.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@e1>You are in the air. Do not switch away yet.+0.04",
+        "x": 818.0,
+        "y": 217.1,
+        "rot": 215
+       },
+       {
+        "t": "@end",
+        "x": 766.2,
+        "y": 482.3,
+        "rot": 215
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>You are in the air.+0.04",
+       "@end"
+      ],
+      "text": "Do not switch away yet",
+      "xy": [
+       1535,
+       300
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@e1>You are in the air. Do not switch away yet. Someone may be coming in, exactly where you are going out.+0.04",
+       "@end"
+      ],
+      "text": "Stay for 10 miles",
+      "xy": [
+       1535,
+       440
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "You are in the air. Do not switch away yet. Someone may be coming in, exactly where you are going out. Stay on this frequency until you are ten miles away.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna on the ramp; a ring runs down, then the call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -55,
+      -20,
+      9
+     ],
+     "t": [
+      -130,
+      -80,
+      3
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -122,
+         -60,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     150,
+     8
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       960,
+       90,
+       900
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@y3-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@y3-0.1",
+      "text": "Your turn: the first call"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway one five, Cedar Flats."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are at the ramp. You want runway one five. Make the first call.",
+     "cite": [],
+     "wait": 6.5
+    },
+    {
+     "id": "y3",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, at the ramp, taxiing to runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

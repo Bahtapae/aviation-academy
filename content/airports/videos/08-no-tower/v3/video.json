@@ -1,0 +1,800 @@
+{
+ "id": "ap-8-v3",
+ "module": 8,
+ "n": 3,
+ "type": "How it works",
+ "title": "Coming in: five calls to the ground",
+ "music": 2,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Flying the 45-degree entry and the pattern legs is in Section 3 and with your instructor; here only the calls count."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "One: ten miles out",
+   "about": "A map with a circle ten miles around Cedar Flats: your airplane comes in from the north and makes its first call at the circle",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><clipPath id=\"mp\"><rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\"/></clipPath><g clip-path=\"url(#mp)\"><rect x=\"92\" y=\"99\" width=\"281\" height=\"216\" fill=\"#BFD9A0\"/><rect x=\"730\" y=\"148\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"168\" y=\"658\" width=\"259\" height=\"294\" fill=\"#DCE9BE\"/><rect x=\"794\" y=\"697\" width=\"302\" height=\"255\" fill=\"#BFD9A0\"/><rect x=\"492\" y=\"814\" width=\"216\" height=\"196\" fill=\"#E9E3BD\"/><circle cx=\"620\" cy=\"560\" r=\"360\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"5\" stroke-dasharray=\"6 16\" stroke-linecap=\"round\"/><line x1=\"589\" y1=\"506\" x2=\"651\" y2=\"614\" stroke=\"#14181B\" stroke-width=\"17\"/><line x1=\"592\" y1=\"512\" x2=\"648\" y2=\"608\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"12 9\"/><rect x=\"490\" y=\"641\" width=\"260\" height=\"48\" rx=\"9\" fill=\"#fff\"/><text x=\"620\" y=\"677\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">Cedar Flats</text></g><circle cx=\"130\" cy=\"142\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 104 L143 130 L117 130Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"168\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a1>You are coming in to land at Cedar Flats. More than ten miles out, you get the weather, and you listen. Then come five calls.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"755\" y=\"191\" width=\"255\" height=\"66\" rx=\"10\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"882\" y=\"242\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">10 miles</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 643.4,
+        "y": 114.2,
+        "rot": 183
+       },
+       {
+        "t": "@y1",
+        "x": 639.6,
+        "y": 186.1,
+        "rot": 183
+       },
+       {
+        "t": "@end",
+        "x": 637.0,
+        "y": 236.4,
+        "rot": 183
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are coming in to land at Cedar Flats. More than ten miles out, you get the weather, and you listen. Then come five calls.+0.04",
+       "@end"
+      ],
+      "text": "1  Ten miles out",
+      "xy": [
+       1535,
+       760
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 600
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "one zero miles north, three thousand five hundred,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "inbound for landing runway three three,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred, inbound for landing runway three three,"
+       }
+      ],
+      "hl": [
+       "p:hb",
+       "w:hv"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are coming in to land at Cedar Flats. More than ten miles out, you get the weather, and you listen. Then come five calls. The first one, ten miles out.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred, inbound for landing runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two: entering downwind",
+   "about": "Cedar Flats from above with its traffic pattern; your airplane comes in at an angle and joins the downwind leg",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"207\" width=\"216\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"773\" y=\"99\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"92\" y=\"716\" width=\"259\" height=\"255\" fill=\"#DCE9BE\"/><rect x=\"816\" y=\"716\" width=\"292\" height=\"265\" fill=\"#BFD9A0\"/><path d=\"M455 610L265 281L516 136L896 794L645 939L455 610\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><path d=\"M301 433L531 831\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M301 433L340 411\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M416 632L455 610\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M531 831L570 809\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M401 610L428 657L381 683L355 637Z\" fill=\"#8C979E\" stroke=\"#8C979E\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g transform=\"translate(371 668) rotate(-30) scale(1.00)\"><rect x=\"-17\" y=\"-26\" width=\"34\" height=\"52\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/></g><line x1=\"340\" y1=\"411\" x2=\"570\" y2=\"809\" stroke=\"#39424A\" stroke-width=\"46\"/><line x1=\"385\" y1=\"489\" x2=\"525\" y2=\"731\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"24 18\"/><text transform=\"translate(355 437) rotate(150) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">15</text><text transform=\"translate(555 783) rotate(330) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">33</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Near the airport, everyone flies the same path around the runway.+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"771\" y1=\"224\" x2=\"706\" y2=\"465\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"771\" y1=\"224\" x2=\"706\" y2=\"465\" stroke=\"#FF5E1A\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(732 368) rotate(105)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Near the airport, everyone flies the same path around the runway. You join it from the side, in the middle+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"714\" y=\"628\" width=\"414\" height=\"63\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"921\" y=\"676\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#1D5FA8\">Right downwind</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 780.6,
+        "y": 187.3,
+        "rot": 195
+       },
+       {
+        "t": "@y2",
+        "x": 741.7,
+        "y": 332.2,
+        "rot": 195
+       },
+       {
+        "t": "@end",
+        "x": 715.9,
+        "y": 428.8,
+        "rot": 195
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Near the airport, everyone flies the same path around the runway. You join it from the side, in the middle of the long leg.+0.04",
+       "@end"
+      ],
+      "text": "2  Entering downwind",
+      "xy": [
+       1535,
+       760
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 600
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "on the forty-five, entering right downwind runway three three,",
+        "t": "@y2>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y2>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, on the forty-five, entering right downwind runway three three,"
+       }
+      ],
+      "hl": [
+       "p:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Near the airport, everyone flies the same path around the runway. You join it from the side, in the middle of the long leg. That is where the second call comes.",
+     "cite": [
+      "ac-90-66c",
+      "aim-4-3-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, on the forty-five, entering right downwind runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three and four: base, final",
+   "about": "The same picture: your airplane turns base, then final, with a call on each",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"207\" width=\"216\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"773\" y=\"99\" width=\"324\" height=\"196\" fill=\"#DCE9BE\"/><rect x=\"92\" y=\"716\" width=\"259\" height=\"255\" fill=\"#DCE9BE\"/><rect x=\"816\" y=\"716\" width=\"292\" height=\"265\" fill=\"#BFD9A0\"/><path d=\"M455 610L265 281L516 136L896 794L645 939L455 610\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><path d=\"M301 433L531 831\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M301 433L340 411\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M416 632L455 610\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M531 831L570 809\" fill=\"none\" stroke=\"#8C979E\" stroke-width=\"15.0\" stroke-linejoin=\"round\"/><path d=\"M401 610L428 657L381 683L355 637Z\" fill=\"#8C979E\" stroke=\"#8C979E\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g transform=\"translate(371 668) rotate(-30) scale(1.00)\"><rect x=\"-17\" y=\"-26\" width=\"34\" height=\"52\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/></g><line x1=\"340\" y1=\"411\" x2=\"570\" y2=\"809\" stroke=\"#39424A\" stroke-width=\"46\"/><line x1=\"385\" y1=\"489\" x2=\"525\" y2=\"731\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"24 18\"/><text transform=\"translate(355 437) rotate(150) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">15</text><text transform=\"translate(555 783) rotate(330) scale(1.00)\" y=\"13\" text-anchor=\"middle\" style=\"font:850 37px Archivo;fill:#fff\">33</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Third call,+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"896\" y1=\"794\" x2=\"645\" y2=\"939\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"896\" y1=\"794\" x2=\"645\" y2=\"939\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(745 881) rotate(150)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Third call,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"816\" y=\"888\" width=\"150\" height=\"63\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"891\" y=\"936\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#1D5FA8\">Base</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Third call, when you turn base. Fourth,+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"645\" y1=\"939\" x2=\"570\" y2=\"809\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"645\" y1=\"939\" x2=\"570\" y2=\"809\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(600 861) rotate(-120)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Third call, when you turn base. Fourth,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"390\" y=\"867\" width=\"176\" height=\"63\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"478\" y=\"915\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#1D5FA8\">Final</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 827.7,
+        "y": 675.6,
+        "rot": 150
+       },
+       {
+        "t": "@y3-0.3",
+        "x": 888.5,
+        "y": 780.9,
+        "rot": 150
+       },
+       {
+        "t": "@y3+0.5",
+        "x": 871.0,
+        "y": 808.6,
+        "rot": 240
+       },
+       {
+        "t": "@y4-0.3",
+        "x": 665.1,
+        "y": 927.5,
+        "rot": 240
+       },
+       {
+        "t": "@y4+0.5",
+        "x": 631.5,
+        "y": 915.7,
+        "rot": 330
+       },
+       {
+        "t": "@end",
+        "x": 581.3,
+        "y": 828.7,
+        "rot": 330
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "3  Base",
+      "xy": [
+       1535,
+       790
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Third call, when you turn base.+0.04",
+       "@end"
+      ],
+      "text": "4  Final",
+      "xy": [
+       1535,
+       910
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 640
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "right base runway three three,",
+        "t": "@y3>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y3>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, right base runway three three,"
+       }
+      ],
+      "hl": [
+       "p:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "final runway three three,",
+        "t": "@y4>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "f",
+        "s": "full stop,",
+        "t": "@y4>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, final runway three three,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y4>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, final runway three three, full stop,"
+       }
+      ],
+      "hl": [
+       "p:hb",
+       "f:hv"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Third call, when you turn base. Fourth, on final.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y3",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, right base runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "y4",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, final runway three three, full stop, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "Full stop means: I land, and I stay. Say touch and go if you want to take off again.",
+     "cite": [
+      "pcg",
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Five: clear of the runway",
+   "about": "3D: your Cessna rolls off the runway at Cedar Flats and stops behind the hold line; the last call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -62,
+      14,
+      7
+     ],
+     "t": [
+      -34,
+      -24,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -12,
+         -7,
+         0
+        ],
+        "hdg": 240
+       },
+       {
+        "t": "@d1>You have landed, and you leave the runway. Stop behind the hold line.+0.04",
+        "p": [
+         -47,
+         -27.2,
+         0
+        ],
+        "hdg": 240,
+        "ease": "out"
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>You have landed, and you leave the runway. Stop behind the hold line. Only now can the next one {use|yooz} it. So tell them.+0.04",
+       "@end"
+      ],
+      "text": "5  Clear of the runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "clear of runway three three,",
+        "t": "@y5>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "e",
+        "s": "Cedar Flats.",
+        "t": "@y5>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway three three,"
+       }
+      ],
+      "hl": [
+       "p:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You have landed, and you leave the runway. Stop behind the hold line. Only now can the next one {use|yooz} it. So tell them. Call five.",
+     "cite": [
+      "aim-4-1-9",
+      "pcg"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y5",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The first two calls as a list; after a pause, the third one appears and is heard",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       110,
+       70,
+       860
+      ],
+      "t": 0.2,
+      "fs": 64,
+      "items": [
+       {
+        "t": 0.3,
+        "name": "10 miles out",
+        "ok": true,
+        "vt": 0.3
+       },
+       {
+        "t": 0.7,
+        "name": "Entering downwind",
+        "ok": true,
+        "vt": 0.7
+       },
+       {
+        "t": "@y6",
+        "name": "Base",
+        "ok": true,
+        "vt": "@y6"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1090,
+       90,
+       760
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@y6-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@y6-0.1",
+      "text": "Say the call"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y6",
+      "who": "you",
+      "t0": "@y6+0.08",
+      "t1": "@y6$-0.15",
+      "env": "@env:y6",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, right base runway three three, Cedar Flats."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You are on downwind, and you turn. Which call comes now? Say it out loud.",
+     "cite": [],
+     "wait": 6.0
+    },
+    {
+     "id": "y6",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, right base runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

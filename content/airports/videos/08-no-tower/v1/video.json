@@ -1,0 +1,805 @@
+{
+ "id": "ap-8-v1",
+ "module": 8,
+ "n": 1,
+ "type": "Start here",
+ "title": "No tower: pilots talk to pilots",
+ "music": 0,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "No tower here",
+   "about": "3D: Cedar Flats from the air: one runway, a small ramp, no tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -560,
+      -420,
+      190
+     ],
+     "t": [
+      20,
+      60,
+      0
+     ],
+     "hfov": 54
+    },
+    "planes": {
+     "p1": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         190,
+         -330,
+         105
+        ],
+        "hdg": 330
+       },
+       {
+        "t": 16,
+        "p": [
+         60,
+         -105,
+         120
+        ],
+        "hdg": 330
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at this airport. There is no tower. So who tells you when you may take off, and when you may land?+0.04",
+       "@end"
+      ],
+      "text": "You decide",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at this airport. There is no tower. So who tells you when you may take off, and when you may land? Nobody. You decide.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c",
+      "cfr-91-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One shared frequency",
+   "about": "One wide lane named CTAF 122.8 with four airplanes on it: everyone hears everyone",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "lanes",
+      "box": [
+       130,
+       240,
+       1660
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "w": 1660,
+      "h": 230,
+      "lanes": [
+       {
+        "name": "CTAF",
+        "tone": "violet",
+        "freq": "122.8"
+       }
+      ],
+      "tok": [
+       {
+        "id": "you",
+        "lane": 0,
+        "x": 0.12,
+        "name": "You",
+        "icon": "plane"
+       },
+       {
+        "id": "p1",
+        "lane": 0,
+        "x": 0.36,
+        "name": "Skyhawk",
+        "icon": "plane"
+       },
+       {
+        "id": "p2",
+        "lane": 0,
+        "x": 0.62,
+        "name": "Skylane",
+        "icon": "plane"
+       },
+       {
+        "id": "p3",
+        "lane": 0,
+        "x": 0.88,
+        "name": "Cessna",
+        "icon": "plane"
+       }
+      ],
+      "lh": 230
+     }
+    ],
+    "talk": [
+     {
+      "id": "q1",
+      "who": "you",
+      "t0": "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other+0.04",
+      "t1": "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other where they are,+0.04",
+      "parts": [],
+      "strip": false,
+      "lane": 0
+     },
+     {
+      "id": "q2",
+      "who": "p2",
+      "t0": "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other where they are,+0.34",
+      "t1": "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other where they are, and what they do next.-0.26",
+      "parts": [],
+      "strip": false,
+      "lane": 0
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>But you are not alone here. So all the pilots share+0.04",
+       "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other where they are, and what they do next.+0.04"
+      ],
+      "text": "Everyone hears everyone",
+      "xy": [
+       960,
+       720
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>But you are not alone here. So all the pilots share one frequency, and tell each other where they are, and what they do next.+0.04",
+       "@end"
+      ],
+      "text": "CTAF: the shared frequency",
+      "xy": [
+       960,
+       720
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "But you are not alone here. So all the pilots share one frequency, and tell each other where they are, and what they do next. That shared frequency is called the {CTAF|see taff}.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A call to everyone: five parts",
+   "about": "Five colored rows fill in as the call is heard: the airport and the word traffic, who you are, where you are, what you will do, the airport again",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "build",
+      "box": [
+       110,
+       100,
+       1700
+      ],
+      "t": "@y1-0.6",
+      "fs": 60,
+      "rows": [
+       {
+        "n": 1,
+        "label": "Airport + traffic",
+        "k": "ap",
+        "tone": "green"
+       },
+       {
+        "n": 2,
+        "label": "Who you are",
+        "k": "you",
+        "tone": "hot"
+       },
+       {
+        "n": 3,
+        "label": "Where you are",
+        "k": "pos",
+        "tone": "blue"
+       },
+       {
+        "n": 4,
+        "label": "What you will do",
+        "k": "want",
+        "tone": "violet"
+       },
+       {
+        "n": 5,
+        "label": "Airport again",
+        "k": "ap2",
+        "tone": "green"
+       }
+      ],
+      "id": "y1"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>So your calls change a little.-0.06"
+      ],
+      "text": "Your calls change",
+      "xy": [
+       960,
+       520
+      ],
+      "kind": "big",
+      "fs": 110
+     },
+     {
+      "t": [
+       "@c1>So your calls change a little.+0.04",
+       "@y1-0.6"
+      ],
+      "text": "5 parts",
+      "xy": [
+       960,
+       520
+      ],
+      "kind": "big",
+      "fs": 110
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "ap",
+        "s": "Cedar Flats traffic,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Cedar Flats traffic,"
+       },
+       {
+        "k": "pos",
+        "s": "one zero miles north, three thousand five hundred,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "inbound for landing runway three three,",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred,"
+       },
+       {
+        "k": "ap2",
+        "s": "Cedar Flats.",
+        "t": "@y1>Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred, inbound for landing runway three three,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So your calls change a little. Listen for five parts.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles north, three thousand five hundred, inbound for landing runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "Traffic means: everyone who is flying here.",
+     "cite": [
+      "aim-4-1-9",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Say the airport twice",
+   "about": "A map with two airports that share the frequency 122.8: a call without a name leaves a question mark on both, then a call with the name marks one of them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"90\" y=\"90\" width=\"250\" height=\"200\" fill=\"#BFD9A0\"/><rect x=\"760\" y=\"110\" width=\"330\" height=\"200\" fill=\"#DCE9BE\"/><rect x=\"100\" y=\"740\" width=\"300\" height=\"240\" fill=\"#DCE9BE\"/><rect x=\"800\" y=\"720\" width=\"280\" height=\"260\" fill=\"#BFD9A0\"/><rect x=\"480\" y=\"430\" width=\"190\" height=\"170\" fill=\"#E9E3BD\"/><line x1=\"296\" y1=\"314\" x2=\"384\" y2=\"466\" stroke=\"#14181B\" stroke-width=\"26\"/><line x1=\"303\" y1=\"325\" x2=\"377\" y2=\"455\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/><rect x=\"191\" y=\"498\" width=\"298\" height=\"58\" rx=\"10\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"340\" y=\"542\" text-anchor=\"middle\" style=\"font:800 40px Archivo;fill:#14181B\">Cedar Flats</text><rect x=\"263\" y=\"564\" width=\"154\" height=\"58\" rx=\"10\" fill=\"#fff\" stroke=\"#B0247A\" stroke-width=\"5\"/><text x=\"340\" y=\"608\" text-anchor=\"middle\" style=\"font:800 40px Archivo;fill:#B0247A\">122.8</text><line x1=\"816\" y1=\"524\" x2=\"904\" y2=\"676\" stroke=\"#14181B\" stroke-width=\"26\"/><line x1=\"823\" y1=\"535\" x2=\"897\" y2=\"665\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/><rect x=\"699\" y=\"708\" width=\"322\" height=\"58\" rx=\"10\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"860\" y=\"752\" text-anchor=\"middle\" style=\"font:800 40px Archivo;fill:#14181B\">Willow Creek</text><rect x=\"783\" y=\"774\" width=\"154\" height=\"58\" rx=\"10\" fill=\"#fff\" stroke=\"#B0247A\" stroke-width=\"5\"/><text x=\"860\" y=\"818\" text-anchor=\"middle\" style=\"font:800 40px Archivo;fill:#B0247A\">122.8</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@p1",
+       "@p2>Skyhawk Four Eight Six Lima Mike, final, runway one five,+0.04"
+      ],
+      "svg": "<circle cx=\"340\" cy=\"235\" r=\"58\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"9\"/><text x=\"340\" y=\"262\" text-anchor=\"middle\" style=\"font:850 78px Archivo;fill:#14181B\">?</text><circle cx=\"860\" cy=\"445\" r=\"58\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"9\"/><text x=\"860\" y=\"472\" text-anchor=\"middle\" style=\"font:850 78px Archivo;fill:#14181B\">?</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@p2>Skyhawk Four Eight Six Lima Mike, final, runway one five,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"340\" cy=\"386\" r=\"101\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><circle cx=\"340\" cy=\"386\" r=\"101\" fill=\"none\" stroke=\"#1E7A46\" stroke-width=\"13\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       60,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d3>So it is+0.04",
+       "@end"
+      ],
+      "text": "First word, last word",
+      "xy": [
+       1535,
+       760
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "talk": [
+     {
+      "id": "p1",
+      "who": "p4",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "...final, runway one five."
+       }
+      ],
+      "name": "Somebody",
+      "strip": false
+     },
+     {
+      "id": "p2",
+      "who": "p1",
+      "t0": "@p2+0.08",
+      "t1": "@p2$-0.15",
+      "env": "@env:p2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Skyhawk Four Eight Six Lima Mike, final, runway one five,"
+       },
+       {
+        "k": "ap",
+        "s": "Cedar Flats.",
+        "t": "@p2>Skyhawk Four Eight Six Lima Mike, final, runway one five,"
+       }
+      ],
+      "name": "Skyhawk 486LM",
+      "hl": [
+       "ap:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Why the name of the airport two times? Because other airports {use|yooz} the same frequency. Listen.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "p1",
+     "text": "...final, runway one five.",
+     "cite": [],
+     "voice": "bf_emma",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Somebody"
+    },
+    {
+     "id": "d2",
+     "text": "Final where? Here, or over there? Now with the name.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "p2",
+     "text": "Skyhawk Four Eight Six Lima Mike, final, runway one five, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_aoede",
+     "speed": 0.94,
+     "radio": "air",
+     "who": "Skyhawk 486LM"
+    },
+    {
+     "id": "d3",
+     "text": "So it is the first word, and the last word, of every call.",
+     "cite": [
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You tell, you do not ask",
+   "about": "3D: your Cessna in the air near the airport; the words: silence is normal, you tell, you do not ask",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -560,
+      -330,
+      190
+     ],
+     "t": [
+      -254,
+      -108,
+      78
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -505,
+         -262,
+         166
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 22,
+        "p": [
+         -497,
+         -254,
+         166
+        ],
+        "hdg": 40
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And then? Often, nobody answers.+0.04",
+       "@end"
+      ],
+      "text": "Silence is normal",
+      "xy": [
+       1370,
+       260
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>And then? Often, nobody answers. That is normal. You did not ask for anything.+0.04",
+       "@end"
+      ],
+      "text": "You tell. You do not ask.",
+      "xy": [
+       1370,
+       410
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>And then? Often, nobody answers. That is normal. You did not ask for anything. You told them.+0.04",
+       "@end"
+      ],
+      "text": "Self-announce",
+      "xy": [
+       1370,
+       560
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>And then? Often, nobody answers. That is normal. You did not ask for anything. You told them. The FAA calls that: self-announce.+0.04",
+       "@end"
+      ],
+      "text": "Nobody says: cleared",
+      "xy": [
+       1370,
+       710
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And then? Often, nobody answers. That is normal. You did not ask for anything. You told them. The FAA calls that: self-announce. And nobody here will ever say: cleared to land.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in the air; the facts, a ring that runs down, and then the call",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -560,
+      -330,
+      190
+     ],
+     "t": [
+      -254,
+      -108,
+      78
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -505,
+         -262,
+         166
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 34,
+        "p": [
+         -497,
+         -254,
+         166
+        ],
+        "hdg": 40
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       950,
+       70,
+       900
+      ],
+      "t": "@f1>Your turn.-0.16",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@f1>Your turn.+0.04",
+        "head": "10 miles south"
+       },
+       {
+        "t": "@f1>Your turn. You are ten miles south of Cedar Flats,+0.04",
+        "head": "3,500 feet"
+       },
+       {
+        "t": "@f1>Your turn. You are ten miles south of Cedar Flats, at three thousand five hundred.+0.04",
+        "head": "Landing, runway 33"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       950,
+       520,
+       900
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@y2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@y2-0.1",
+      "text": "Your turn: tell everyone"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles south, three thousand five hundred, inbound for landing runway three three, Cedar Flats."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are ten miles south of Cedar Flats, at three thousand five hundred. You want to land on runway three three. Tell everyone.",
+     "cite": [],
+     "wait": 7.6
+    },
+    {
+     "id": "y2",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, one zero miles south, three thousand five hundred, inbound for landing runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

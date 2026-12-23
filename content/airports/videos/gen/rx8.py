@@ -48,7 +48,7 @@ def tag(x, y, s, col, size=36):
 def two_fields():
     """two airports a few miles apart, both on 122.8"""
     g = '<rect x="60" y="50" width="1080" height="980" rx="22" fill="#CFE3B4"/>' + ''.join(f'<rect x="{x}" y="{y}" width="{w_}" height="{h}" fill="{c}"/>' for x, y, w_, h, c in ((90, 90, 250, 200, '#BFD9A0'), (760, 110, 330, 200, '#DCE9BE'), (100, 740, 300, 240, '#DCE9BE'), (800, 720, 280, 260, '#BFD9A0'), (480, 430, 190, 170, '#E9E3BD')))
-    for x, y, a, n in ((340, 390, 150, 'Cedar Flats'), (860, 620, 90, 'Willow Creek')):
+    for x, y, a, n in ((340, 390, 150, 'Cedar Flats'), (860, 600, 150, 'Willow Creek')):
         dx, dy = math.sin(math.radians(a)) * 88, -math.cos(math.radians(a)) * 88; g += f'<line x1="{x - dx:.0f}" y1="{y - dy:.0f}" x2="{x + dx:.0f}" y2="{y + dy:.0f}" stroke="#14181B" stroke-width="26"/><line x1="{x - dx * .85:.0f}" y1="{y - dy * .85:.0f}" x2="{x + dx * .85:.0f}" y2="{y + dy * .85:.0f}" stroke="#fff" stroke-width="4" stroke-dasharray="16 12"/>' + tag(x, y + 142, n, '#14181B', 40) + tag(x, y + 208, '122.8', '#B0247A', 40)
     return g
 ROWS = [row(1, 'Airport + traffic', 'ap', 'green'), row(2, 'Who you are', 'you', 'hot'), row(3, 'Where you are', 'pos', 'blue'), row(4, 'What you will do', 'want', 'violet'), row(5, 'Airport again', 'ap2', 'green')]
@@ -73,7 +73,7 @@ def v1():
     p2 = v.call('p2', 'p1', [('x', SKY + ', final, runway one five,'), ('ap', 'Cedar Flats.')], 'aim-4-1-9', hl=['ap:hg'])
     d3 = v.n('d3', 'So it is the first word, and the last word, of every call.', 'aim-4-1-9')
     v.sh('TEACH', 'Say the airport twice', 'A map with two airports that share the frequency 122.8: a call without a name leaves a question mark on both, then a call with the name marks one of them',
-         flat('sky', marks=[html([.05, '@end'], two_fields()), html([S('p1'), S('p2', 'Cedar')], ''.join(f'<circle cx="{x}" cy="{y}" r="58" fill="#FF5E1A" stroke="#fff" stroke-width="9"/><text x="{x}" y="{y + 27}" text-anchor="middle" style="font:850 78px Archivo;fill:#14181B">?</text>' for x, y in ((340, 235), (860, 500)))), html([S('p2', 'Cedar'), '@end'], '<circle cx="340" cy="400" r="150" fill="none" stroke="#fff" stroke-width="26"/><circle cx="340" cy="400" r="150" fill="none" stroke="#1E7A46" stroke-width="14"/>')],
+         flat('sky', marks=[html([.05, '@end'], two_fields()), html([S('p1'), S('p2', 'Cedar')], ''.join(f'<circle cx="{x}" cy="{y}" r="58" fill="#FF5E1A" stroke="#fff" stroke-width="9"/><text x="{x}" y="{y + 27}" text-anchor="middle" style="font:850 78px Archivo;fill:#14181B">?</text>' for x, y in ((340, 235), (860, 445)))), html([S('p2', 'Cedar'), '@end'], '<circle cx="340" cy="386" r="101" fill="none" stroke="#fff" stroke-width="22"/><circle cx="340" cy="386" r="101" fill="none" stroke="#1E7A46" stroke-width="13"/>')],
               cards=[talk(60, 560)], words=[side([S('d3', 'the first'), '@end'], 'First word, last word', 760)]), [d1, p1, d2, p2, d3], sfx=CABIN)
     e1 = v.n('e1', 'And then? Often, nobody answers. That is normal. You did not ask for anything. You told them. The FAA calls that: self-announce. And nobody here will ever say: cleared to land.', 'aim-4-1-9', 'ac-90-66c')
     v.sh('TEACH', 'You tell, you do not ask', '3D: your Cessna in the air near the airport; the words: silence is normal, you tell, you do not ask',
@@ -159,7 +159,7 @@ def v4():
          flat('sky', marks=[html([.05, '@end'], C33.base()),
              sprite([C33.mv(S('p1', 'midfield'), 'dw', .5), C33.mv('@end', 'dw', .93)], topplane(SKYC), t=(S('p1', 'midfield'), '@end')), html([S('p1', 'midfield'), S('p2')], tag(C33.at('dw', .5)[0] + 200, C33.at('dw', .5)[1] - 20, 'Skyhawk', SKYC)),
              sprite([mv(S('p2', 'departing'), C33.xy(200, -346), 330), mv('@end', C33.at('dep', .5), 330)], topplane(CESC, .8), t=(S('p2', 'departing'), '@end')), html([S('p2', 'departing'), S('p3')], tag(300, 760, 'Cessna', CESC)),
-             sprite([mv(S('p3', 'one zero'), (sx - 200, sy + 30), 0), mv('@end', (sx - 200, sy - 10), 0)], topplane(LANEC, .8), t=(S('p3', 'one zero'), '@end')), html([S('p3', 'one zero'), '@end'], tag(sx - 20, sy + 40, 'Skylane, 10 miles', LANEC))],
+             sprite([mv(S('p3', 'one zero'), (sx - 200, sy + 30), 0), mv('@end', (sx - 200, sy - 10), 0)], topplane(LANEC, .8), t=(S('p3', 'one zero'), '@end')), html([S('p3', 'one zero'), '@end'], tag(sx - 346, sy + 2, 'Skylane', LANEC))],
               cards=[talk(60, 920)]), [p1, p2, p3], sfx=CABIN)
     b1 = v.n('b1', 'What do you know now? Everyone {uses|yoozes} runway three three. Everyone turns to the right. And the Skyhawk will land first. So you use the same runway, and you come in behind it.', 'ac-90-66c')
     v.sh('TEACH', 'Now you know a lot', 'The same picture with all three airplanes; three facts appear: runway 33, right turns, the Skyhawk is first; you join behind it',

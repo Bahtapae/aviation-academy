@@ -1,0 +1,598 @@
+{
+ "id": "ap-8-v5",
+ "module": 8,
+ "n": 5,
+ "type": "Mistakes to avoid",
+ "title": "Lights, a closed tower, and four mistakes",
+ "music": 4,
+ "poster": 30.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Lights by radio: not every airport has them, and not always on the CTAF. The Chart Supplement of the airport tells you (AIM 2-1-8)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where is the runway?",
+   "about": "3D: evening over Cedar Flats, seen from the final approach: the runway is dark",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      352,
+      -610,
+      64
+     ],
+     "t": [
+      40,
+      -70,
+      -16
+     ],
+     "hfov": 54
+    },
+    "planes": {},
+    "ap": "KXYW",
+    "tod": "dusk",
+    "lights": 0,
+    "words": [
+     {
+      "t": [
+       "@a1>It is getting dark, and you cannot find the runway.+0.04",
+       "@end"
+      ],
+      "text": "The runway lights are off",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is getting dark, and you cannot find the runway. Its lights are off. But at many airports, you can switch them on, from your airplane, with your radio.",
+     "cite": [
+      "aim-2-1-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Seven clicks: light",
+   "about": "3D: the same view; a talk button is clicked seven times and the runway lights come on; then the numbers for medium and low",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      352,
+      -610,
+      64
+     ],
+     "t": [
+      40,
+      -70,
+      -16
+     ],
+     "hfov": 54
+    },
+    "planes": {},
+    "ap": "KXYW",
+    "tod": "dusk",
+    "lights": 0,
+    "lits": [
+     {
+      "t": "@b1>On that airport's frequency, click your talk button.+1.79",
+      "k": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>On that airport's frequency, click your talk button.+0.04",
+       "@end"
+      ],
+      "text": "7 clicks: full",
+      "xy": [
+       1560,
+       210
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>On that airport's frequency, click your talk button. Seven clicks within five seconds: full light.+0.04",
+       "@end"
+      ],
+      "text": "5 clicks: medium",
+      "xy": [
+       1560,
+       350
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>On that airport's frequency, click your talk button. Seven clicks within five seconds: full light. Five clicks: medium.+0.04",
+       "@end"
+      ],
+      "text": "3 clicks: low",
+      "xy": [
+       1560,
+       490
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "cards": [
+     {
+      "type": "ptt",
+      "box": [
+       30,
+       560,
+       560
+      ],
+      "t": 0.3,
+      "fs": 32,
+      "press": [
+       [
+        "@b1>On that airport's frequency, click your talk button.+0.04",
+        "@b1>On that airport's frequency, click your talk button.+0.16"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+0.28",
+        "@b1>On that airport's frequency, click your talk button.+0.4"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+0.52",
+        "@b1>On that airport's frequency, click your talk button.+0.64"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+0.76",
+        "@b1>On that airport's frequency, click your talk button.+0.88"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+1.0",
+        "@b1>On that airport's frequency, click your talk button.+1.12"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+1.24",
+        "@b1>On that airport's frequency, click your talk button.+1.36"
+       ],
+       [
+        "@b1>On that airport's frequency, click your talk button.+1.48",
+        "@b1>On that airport's frequency, click your talk button.+1.6"
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "On that airport's frequency, click your talk button. Seven clicks within five seconds: full light. Five clicks: medium. Three clicks: low. Start with seven. They stay on for fifteen minutes. Nothing happens? Some airports {use|yooz} another frequency for the lights. Look it up before you fly.",
+     "cite": [
+      "aim-2-1-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+0.04",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+0.28",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+0.52",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+0.76",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+1.0",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+1.24",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@b1>On that airport's frequency, click your talk button.+1.48",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The tower is closed",
+   "about": "3D: Aviationary Field in the evening with its tower; the words tower closed, then the call begins with Aviationary traffic",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -300,
+      395,
+      12
+     ],
+     "t": [
+      -352,
+      470,
+      22
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "tod": "dusk",
+    "lights": 1,
+    "words": [
+     {
+      "t": [
+       "@c1>Next. This airport has a tower, but it is late now, and+0.04",
+       "@end"
+      ],
+      "text": "Tower closed",
+      "xy": [
+       1370,
+       200
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Next. This airport has a tower, but it is late now, and the tower is closed. So now it is an airport without a tower.+0.04",
+       "@end"
+      ],
+      "text": "Now it is the CTAF",
+      "xy": [
+       1370,
+       340
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "ap",
+        "s": "Aviationary traffic,"
+       },
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, left downwind runway one eight, Aviationary.",
+        "t": "@y1>Aviationary traffic,"
+       }
+      ],
+      "hl": [
+       "ap:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Next. This airport has a tower, but it is late now, and the tower is closed. So now it is an airport without a tower. The same frequency is now the {CTAF|see taff}. And you talk to the others, not to Tower.",
+     "cite": [
+      "aim-4-1-9",
+      "ac-90-66c"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary traffic, Cessna One Seven Two Alpha Victor, left downwind runway one eight, Aviationary.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four mistakes",
+   "about": "A list with four red crosses: any traffic please advise, clear of the active, number two for landing, a long chat; under each the better words",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@p1-0.25"
+      ],
+      "text": "Four mistakes",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       150,
+       80,
+       1620
+      ],
+      "t": "@p1-0.2",
+      "fs": 62,
+      "items": [
+       {
+        "t": "@p1",
+        "name": "Any traffic, please advise",
+        "ok": false,
+        "vt": "@d2",
+        "body": "Better: say where you are"
+       },
+       {
+        "t": "@d3>Two.+0.04",
+        "name": "Clear of the active",
+        "ok": false,
+        "vt": "@d3>Two. Clear of the active.+0.04",
+        "body": "Better: say the runway number"
+       },
+       {
+        "t": "@d4>Three.+0.04",
+        "name": "Number two for landing",
+        "ok": false,
+        "vt": "@d4>Three. Number two for landing.+0.04",
+        "body": "Better: say where you are in the pattern"
+       },
+       {
+        "t": "@d5>Four.+0.04",
+        "name": "A long chat",
+        "ok": false,
+        "vt": "@d5>Four. A long chat.+0.04",
+        "body": "Better: only what the others need"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "p1",
+      "who": "p4",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Any traffic in the area, please advise."
+       }
+      ],
+      "name": "Somebody",
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now four mistakes that you will hear on every radio. One.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "p1",
+     "text": "Any traffic in the area, please advise.",
+     "cite": [
+      "ac-90-66c"
+     ],
+     "voice": "bf_emma",
+     "speed": 0.92,
+     "radio": "air",
+     "who": "Somebody"
+    },
+    {
+     "id": "d2",
+     "text": "Never say that. It tells nobody where you are. Say your own position.",
+     "cite": [
+      "ac-90-66c",
+      "aim-4-1-9"
+     ]
+    },
+    {
+     "id": "d3",
+     "text": "Two. Clear of the active. Which one is that? Say the number of the runway.",
+     "cite": [
+      "ac-90-66c",
+      "aim-4-1-9"
+     ]
+    },
+    {
+     "id": "d4",
+     "text": "Three. Number two for landing. Nobody gives out numbers here. Say only where you are.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    },
+    {
+     "id": "d5",
+     "text": "Four. A long chat. While you talk, nobody else can say: I am on final.",
+     "cite": [
+      "ac-90-66c"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna behind the hold line at Cedar Flats; a ring runs down, then the call",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -62,
+      14,
+      7
+     ],
+     "t": [
+      -34,
+      -24,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -47,
+         -27.2,
+         0
+        ],
+        "hdg": 240
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       960,
+       90,
+       900
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@y2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@y2-0.1",
+      "text": "Your turn: tell the others"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway three three, Cedar Flats."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You landed at Cedar Flats, and you left runway three three. Tell the others.",
+     "cite": [],
+     "wait": 6.0
+    },
+    {
+     "id": "y2",
+     "text": "Cedar Flats traffic, Cessna One Seven Two Alpha Victor, clear of runway three three, Cedar Flats.",
+     "cite": [
+      "aim-4-1-9"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

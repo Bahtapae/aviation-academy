@@ -1,0 +1,910 @@
+{
+ "id": "as-10-v4",
+ "module": 10,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "A comb on your route: ask four questions",
+ "music": 1,
+ "poster": 46,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "The list at the edge of the chart is drawn in our own layout. A real chart has the same facts in small print.",
+  "Flight Service gives the status of a MOA; the controlling agency gives traffic advisories (AIM 3-4-5)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Four questions",
+   "about": "The chart: a route line runs into the comb of R-9001; the four questions appear one after another",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -44,
+       -35.4,
+       -8,
+       -7
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "pts": [
+         [
+          -21,
+          -10
+         ],
+         [
+          -31,
+          -24
+         ]
+        ],
+        "d": 1.6
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1080,
+       130,
+       780
+      ],
+      "t": "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions.-0.16",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions.+0.04",
+        "head": "1  What is it?"
+       },
+       {
+        "t": "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions. What is it?+0.04",
+        "head": "2  How high?"
+       },
+       {
+        "t": "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions. What is it? How high does it go?+0.04",
+        "head": "3  When?"
+       },
+       {
+        "t": "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions. What is it? How high does it go? When is it active?+0.04",
+        "head": "4  Who can I ask?"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You draw your route on the chart, and there is a comb right in the way. No panic.+0.04",
+       "@a1>You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions.-0.26"
+      ],
+      "text": "Four questions",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You draw your route on the chart, and there is a comb right in the way. No panic. Ask four questions. What is it? How high does it go? When is it active? And who can I ask? The answers are in a list at the edge of the chart.",
+     "cite": [
+      "cug",
+      "aim-3-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trip one: restricted, and active",
+   "about": "The chart around R-9001 with the route into it; below, a row of the list fills in: what, how high, when, who",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -46,
+       -38,
+       -10,
+       -8
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         0.3,
+         "@end"
+        ],
+        "pts": [
+         [
+          -21,
+          -10
+         ],
+         [
+          -31,
+          -24
+         ]
+        ],
+        "d": 1.8
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it?+0.04",
+         "@end"
+        ],
+        "id": "r-9001"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it?+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"50\" y=\"690\" width=\"1820\" height=\"300\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#1257C4\" stroke-width=\"8\"/><text x=\"100\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">What</text><text x=\"430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">How high</text><text x=\"860\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">When</text><text x=\"1430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">Who</text><path d=\"M60 784H1860\" stroke=\"#1257C4\" stroke-width=\"5\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"100\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">R-9001</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Ground to</text><text x=\"430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">10,000 ft</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"860\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Mon to Fri</text><text x=\"860\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">7 AM to 7 PM</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When? Monday to Friday, {7|seven} to {7|seven}. So right now, it is active. Who?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"1430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Riverbend</text><text x=\"1430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Center</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa.+0.04"
+      ],
+      "text": "Trip 1: Tuesday morning",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When? Monday to Friday, {7|seven} to {7|seven}.+0.04",
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When? Monday to Friday, {7|seven} to {7|seven}. So right now, it is active. Who? Riverbend Center.+0.04"
+      ],
+      "text": "Now: active",
+      "xy": [
+       1330,
+       110
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When? Monday to Friday, {7|seven} to {7|seven}. So right now, it is active. Who? Riverbend Center.+0.04",
+       "@end"
+      ],
+      "text": "Stay out, or go around",
+      "xy": [
+       1330,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Trip one, on Tuesday morning. From Pine Hollow to Red Mesa. What is it? R {9001|nine thousand one}: restricted. How high? From the ground up to {10,000|ten thousand}. When? Monday to Friday, {7|seven} to {7|seven}. So right now, it is active. Who? Riverbend Center. No permission? Then you go somewhere else, or around it.",
+     "cite": [
+      "cfr-91-133",
+      "aim-3-4-3",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trip two: a MOA",
+   "about": "The chart around the Coyote MOA with the route into it; the row of the list fills in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -44,
+       3.4,
+       -2,
+       38.4
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         0.3,
+         "@end"
+        ],
+        "pts": [
+         [
+          -3,
+          21
+         ],
+         [
+          -32,
+          25
+         ]
+        ],
+        "d": 1.8
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@c1>Trip two, on Thursday. From Northfork to the west. What is it?+0.04",
+         "@end"
+        ],
+        "id": "moa-coyote"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it?+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"50\" y=\"690\" width=\"1820\" height=\"300\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#C01C78\" stroke-width=\"8\"/><text x=\"100\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">What</text><text x=\"430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">How high</text><text x=\"860\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">When</text><text x=\"1430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">Who</text><path d=\"M60 784H1860\" stroke=\"#C01C78\" stroke-width=\"5\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"100\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">Coyote</text><text x=\"100\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">MOA</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">7,000 ft</text><text x=\"430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">and up</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"860\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Mon to Fri</text><text x=\"860\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">8 AM to 6 PM</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When? Monday to Friday, {8|eight} to {6|six}. Active. Who?+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"1430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Flight Service</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Trip two, on Thursday. From Northfork to the west.+0.04"
+      ],
+      "text": "Trip 2: Thursday",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When? Monday to Friday, {8|eight} to {6|six}. Active. Who? Flight Service.+0.04",
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When? Monday to Friday, {8|eight} to {6|six}. Active. Who? Flight Service. So you may go in, with extreme caution.+0.04"
+      ],
+      "text": "You may: extreme caution",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When? Monday to Friday, {8|eight} to {6|six}. Active. Who? Flight Service. So you may go in, with extreme caution. But look at the floor.+0.04",
+       "@end"
+      ],
+      "text": "6,500 ft: under it",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Trip two, on Thursday. From Northfork to the west. What is it? Coyote MOA. How high? From {7,000|seven thousand} feet up. When? Monday to Friday, {8|eight} to {6|six}. Active. Who? Flight Service. So you may go in, with extreme caution. But look at the floor. At {6,500|six thousand five hundred}, you are simply under it.",
+     "cite": [
+      "aim-3-4-5",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trip three: too close",
+   "about": "The chart: the route from Harlow to Pine Hollow passes close to P-901; then a second line keeps farther away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -27,
+       -31.6,
+       10,
+       -4.6
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         0.3,
+         "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside.+0.04"
+        ],
+        "pts": [
+         [
+          6,
+          -26
+         ],
+         [
+          -21,
+          -10
+         ]
+        ],
+        "d": 1.8
+       },
+       {
+        "t": [
+         "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          6,
+          -26
+         ],
+         [
+          -5.0,
+          -14.6
+         ],
+         [
+          -21,
+          -10
+         ]
+        ],
+        "d": 1.6,
+        "tone": "green"
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@d1>Trip three. From Harlow to Pine Hollow. Your line passes+0.04",
+         "@end"
+        ],
+        "id": "p-901"
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and+0.04",
+         "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside.+0.04"
+        ],
+        "x": -8.7,
+        "y": -18.0,
+        "r": 70
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1",
+       "@d1>Trip three. From Harlow to Pine Hollow.+0.04"
+      ],
+      "text": "Trip 3: past P-901",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and+0.04",
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge.+0.04"
+      ],
+      "text": "Only 1 mile",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge.+0.04",
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes.+0.04"
+      ],
+      "text": "Allowed: yes",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes.+0.04",
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside.+0.04"
+      ],
+      "text": "Smart: no",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d1>Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside.+0.04",
+       "@end"
+      ],
+      "text": "Leave some room",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Trip three. From Harlow to Pine Hollow. Your line passes P {901|nine hundred one}, and only {1|one} mile is left between you and the edge. Is that allowed? Yes. Is it smart? No. A little wind, and you are inside. So move the line, and leave some room.",
+     "cite": [
+      "aim-3-4-2",
+      "cfr-91-133"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Now you: A-901",
+   "about": "The chart around A-901; after a pause the row of the list fills in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -22,
+       -23,
+       8,
+       -2.6
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@f1>Now you. This one lies right beside Aviationary:+0.04",
+         "@end"
+        ],
+        "id": "a-901"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       90,
+       800
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "What is it? Permission?"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "svg": "<rect x=\"50\" y=\"690\" width=\"1820\" height=\"300\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#C01C78\" stroke-width=\"8\"/><text x=\"100\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">What</text><text x=\"430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">How high</text><text x=\"860\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">When</text><text x=\"1430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">Who</text><path d=\"M60 784H1860\" stroke=\"#C01C78\" stroke-width=\"5\"/><text x=\"100\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">A-901</text><text x=\"100\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">Alert</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2>It is an alert area. No permission.+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Ground to</text><text x=\"430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">6,000 ft</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2>It is an alert area. No permission. It goes up to {6,000|six thousand} feet,+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"860\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Sunrise to</text><text x=\"860\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">sunset</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2>It is an alert area.+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"1430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Nobody:</text><text x=\"1430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">just look out</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2>It is an alert area.+0.04",
+       "@f2>It is an alert area. No permission. It goes up to {6,000|six thousand} feet, from sunrise to sunset, and it is full of student pilots.+0.04"
+      ],
+      "text": "No permission needed",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@f2>It is an alert area. No permission. It goes up to {6,000|six thousand} feet, from sunrise to sunset, and it is full of student pilots.+0.04",
+       "@end"
+      ],
+      "text": "Look out, or fly over it",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Now you. This one lies right beside Aviationary: A {901|nine hundred one}. What is it, and do you need permission?",
+     "cite": [],
+     "wait": 2.8
+    },
+    {
+     "id": "f2",
+     "text": "It is an alert area. No permission. It goes up to {6,000|six thousand} feet, from sunrise to sunset, and it is full of student pilots. So look out, or fly over it.",
+     "cite": [
+      "aim-3-4-6",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What, how high, when, who",
+   "about": "3D: your Cessna flies on over the farmland; the four words appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -15.2,
+      -9.5,
+      5200
+     ],
+     "t": [
+      -10.2,
+      -3.2,
+      3700
+     ],
+     "hfov": 50
+    },
+    "air": [],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -12.6,
+         -6.6,
+         4000
+        ],
+        "hdg": 60
+       },
+       {
+        "t": 12,
+        "p": [
+         -10.6,
+         -5.5,
+         4000
+        ],
+        "hdg": 60
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Say them once with me.+0.04",
+       "@end"
+      ],
+      "text": "What?",
+      "xy": [
+       340,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>Say them once with me. What?+0.04",
+       "@end"
+      ],
+      "text": "How high?",
+      "xy": [
+       760,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>Say them once with me. What? How high?+0.04",
+       "@end"
+      ],
+      "text": "When?",
+      "xy": [
+       1200,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>Say them once with me. What? How high? When?+0.04",
+       "@end"
+      ],
+      "text": "Who?",
+      "xy": [
+       1560,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Say them once with me. What? How high? When? Who?",
+     "cite": [],
+     "wait": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

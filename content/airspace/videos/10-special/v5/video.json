@@ -1,0 +1,911 @@
+{
+ "id": "as-10-v5",
+ "module": 10,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Mistakes, and a short quiz",
+ "music": 0,
+ "poster": 24,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake one: it is off today",
+   "about": "3D: R-9001, pale and empty; then shells fly in it after all",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -20,
+      -66,
+      14500
+     ],
+     "t": [
+      -29.6,
+      -23,
+      4700
+     ],
+     "hfov": 42
+    },
+    "air": [
+     {
+      "id": "r-9001",
+      "t": -1,
+      "o": 0.5,
+      "os": [
+       {
+        "t": "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM.+0.04",
+        "o": 1
+       }
+      ]
+     }
+    ],
+    "planes": {},
+    "shots": [
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM.+0.04",
+       99
+      ],
+      "from": [
+       -26.6,
+       -26.6
+      ],
+      "to": [
+       -35.4,
+       -22.0
+      ],
+      "h": 4600,
+      "every": 2.6,
+      "d": 2.6
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM.+1.34",
+       99
+      ],
+      "from": [
+       -27.4,
+       -28.6
+      ],
+      "to": [
+       -36.0,
+       -25.4
+      ],
+      "h": 3600,
+      "every": 2.6,
+      "d": 2.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Three mistakes that many students make.+0.04"
+      ],
+      "text": "3 mistakes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make.+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go.+0.04"
+      ],
+      "text": "1  “It is Saturday, so I go”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says:+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM. Somebody may have switched it on, just for today. The chart in your hand cannot know that.+0.04"
+      ],
+      "text": "Other times by NOTAM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM. Somebody may have switched it on, just for today. The chart in your hand cannot know that.+0.04",
+       "@end"
+      ],
+      "text": "First look at the news",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Three mistakes that many students make. Mistake one: it is Saturday, so the restricted area is off, and you just go. But the chart says: other times by NOTAM. Somebody may have switched it on, just for today. The chart in your hand cannot know that. So look at the news first, every time.",
+     "cite": [
+      "aim-3-4-3",
+      "aim-5-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake two: no NOTAM, so it is off",
+   "about": "The chart row of R-9001 with its hours; Tuesday 10 AM lies inside them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -42,
+       -34,
+       -14,
+       -14
+      ],
+      "still": true,
+      "bare": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"50\" y=\"690\" width=\"1820\" height=\"300\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#1257C4\" stroke-width=\"8\"/><text x=\"100\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">What</text><text x=\"430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">How high</text><text x=\"860\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">When</text><text x=\"1430\" y=\"756\" font-family=\"Archivo\" font-weight=\"700\" font-size=\"38\" fill=\"#56616A\">Who</text><path d=\"M60 784H1860\" stroke=\"#1257C4\" stroke-width=\"5\"/><text x=\"100\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">R-9001</text><text x=\"430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Ground to</text><text x=\"430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">10,000 ft</text><text x=\"860\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Mon to Fri</text><text x=\"860\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">7 AM to 7 PM</text><text x=\"1430\" y=\"852\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Riverbend</text><text x=\"1430\" y=\"918\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">Center</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"835\" y=\"794\" width=\"470\" height=\"182\" rx=\"16\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Mistake two is the other way around.+0.04",
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off.+0.04"
+      ],
+      "text": "2  “No NOTAM, so it is off”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart.+0.04",
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart. For the normal hours, nobody sends a NOTAM.+0.04"
+      ],
+      "text": "Normal hours: no NOTAM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart. For the normal hours, nobody sends a NOTAM.+0.04",
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart. For the normal hours, nobody sends a NOTAM. It is Tuesday, {10|ten} o'clock.+0.04"
+      ],
+      "text": "Tuesday, 10 AM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart. For the normal hours, nobody sends a NOTAM. It is Tuesday, {10|ten} o'clock.+0.04",
+       "@end"
+      ],
+      "text": "It is active",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake two is the other way around. There is no NOTAM, so you think: it is off. But look at the hours on the chart. For the normal hours, nobody sends a NOTAM. It is Tuesday, {10|ten} o'clock. It is active, even with no NOTAM.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake three: the word military",
+   "about": "3D: your Cessna in the Coyote MOA while two jets pass high above",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -21.4,
+      12.8,
+      9500
+     ],
+     "t": [
+      -29.4,
+      24.4,
+      8650
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "id": "moa-coyote",
+      "t": -1,
+      "fill": 0.42
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -26.4,
+         18.0,
+         8500
+        ],
+        "hdg": 300
+       },
+       {
+        "t": 26,
+        "p": [
+         -28.2,
+         19.1,
+         8500
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     },
+     "p1": {
+      "k": 3.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -52,
+         33,
+         10400
+        ],
+        "hdg": 82
+       },
+       {
+        "t": 20,
+        "p": [
+         -10,
+         38,
+         10400
+        ],
+        "hdg": 82
+       }
+      ],
+      "drop": false,
+      "jet": "mil"
+     },
+     "p2": {
+      "k": 3.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -53.6,
+         35,
+         10100
+        ],
+        "hdg": 82
+       },
+       {
+        "t": 20,
+        "p": [
+         -11.6,
+         40,
+         10100
+        ],
+        "hdg": 82
+       }
+      ],
+      "drop": false,
+      "jet": "mil"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Mistake three: you see the word military, and you think you may not go in.+0.04"
+      ],
+      "text": "3  “Military: not for me”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: you see the word military, and you think you may not go in.+0.04",
+       "@c1>Mistake three: you see the word military, and you think you may not go in. Or you think it is nothing. Both are wrong.+0.04"
+      ],
+      "text": "“It is nothing”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: you see the word military, and you think you may not go in. Or you think it is nothing. Both are wrong.+0.04",
+       "@c1>Mistake three: you see the word military, and you think you may not go in. Or you think it is nothing. Both are wrong. A MOA is open for you.+0.04"
+      ],
+      "text": "A MOA is open for you",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: you see the word military, and you think you may not go in. Or you think it is nothing. Both are wrong. A MOA is open for you.+0.04",
+       "@end"
+      ],
+      "text": "But look out, all the time",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake three: you see the word military, and you think you may not go in. Or you think it is nothing. Both are wrong. A MOA is open for you. But ask if it is active, and look out, all the time.",
+     "cite": [
+      "aim-3-4-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Quick quiz",
+   "about": "Five questions with drawings; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "svg": "<circle cx=\"480\" cy=\"545\" r=\"118\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"480\" cy=\"545\" r=\"100.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"30\" stroke-dasharray=\"7 9.982\"/><rect x=\"438\" y=\"503\" width=\"84\" height=\"84\" rx=\"17\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"480\" y=\"569\" text-anchor=\"middle\" style=\"font:850 69px Archivo;fill:#fff\">P</text><circle cx=\"800\" cy=\"545\" r=\"118\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"800\" cy=\"545\" r=\"100.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"30\" stroke-dasharray=\"7 9.982\"/><rect x=\"758\" y=\"503\" width=\"84\" height=\"84\" rx=\"17\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"800\" y=\"569\" text-anchor=\"middle\" style=\"font:850 69px Archivo;fill:#fff\">R</text><circle cx=\"1120\" cy=\"545\" r=\"118\" fill=\"#C01C78\" fill-opacity=\".08\" stroke=\"#C01C78\" stroke-width=\"10\"/><circle cx=\"1120\" cy=\"545\" r=\"100.0\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"30\" stroke-dasharray=\"7 9.982\"/><rect x=\"1078\" y=\"503\" width=\"84\" height=\"84\" rx=\"17\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1120\" y=\"569\" text-anchor=\"middle\" style=\"font:850 69px Archivo;fill:#fff\">A</text><circle cx=\"1440\" cy=\"545\" r=\"118\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"1440\" cy=\"545\" r=\"100.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"30\" stroke-dasharray=\"7 9.982\"/><rect x=\"1398\" y=\"503\" width=\"84\" height=\"84\" rx=\"17\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1440\" y=\"569\" text-anchor=\"middle\" style=\"font:850 69px Archivo;fill:#fff\">W</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"545\" r=\"170\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"960\" cy=\"545\" r=\"144.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"46\" stroke-dasharray=\"7 10.071\"/><rect x=\"900\" y=\"485\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"580\" text-anchor=\"middle\" style=\"font:850 98px Archivo;fill:#fff\">R</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"545\" r=\"170\" fill=\"#C01C78\" fill-opacity=\".08\" stroke=\"#C01C78\" stroke-width=\"10\"/><circle cx=\"960\" cy=\"545\" r=\"144.0\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"46\" stroke-dasharray=\"7 10.071\"/><rect x=\"852\" y=\"495\" width=\"215\" height=\"100\" rx=\"20\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"574\" text-anchor=\"middle\" style=\"font:850 82px Archivo;fill:#fff\">MOA</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "svg": "<circle cx=\"640\" cy=\"545\" r=\"170\" fill=\"#C01C78\" fill-opacity=\".08\" stroke=\"#C01C78\" stroke-width=\"10\"/><circle cx=\"640\" cy=\"545\" r=\"144.0\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"46\" stroke-dasharray=\"7 10.071\"/><rect x=\"532\" y=\"495\" width=\"215\" height=\"100\" rx=\"20\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"640\" y=\"574\" text-anchor=\"middle\" style=\"font:850 82px Archivo;fill:#fff\">MOA</text><g transform=\"translate(1310 545)\" stroke=\"#14181B\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M-110 20C-110 -120 110 -120 110 20\" stroke-width=\"16\"/><rect x=\"-140\" y=\"4\" width=\"54\" height=\"100\" rx=\"20\" fill=\"#FF5E1A\"/><rect x=\"86\" y=\"4\" width=\"54\" height=\"100\" rx=\"20\" fill=\"#FF5E1A\"/><path d=\"M-110 104C-110 160 -60 160 -20 150\"/><circle cx=\"-8\" cy=\"150\" r=\"12\" fill=\"#14181B\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q5",
+       "@z"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"545\" r=\"170\" fill=\"#C01C78\" fill-opacity=\".08\" stroke=\"#C01C78\" stroke-width=\"10\"/><circle cx=\"960\" cy=\"545\" r=\"144.0\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"46\" stroke-dasharray=\"7 10.071\"/><rect x=\"900\" y=\"485\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"580\" text-anchor=\"middle\" style=\"font:850 98px Archivo;fill:#fff\">A</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q1"
+      ],
+      "text": "5 questions",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "text": "Which letter: not allowed?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "P = prohibited",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "text": "Active restricted area: you need?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "text": "Permission",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "text": "Active MOA: permission?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "text": "No, but extreme caution",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "text": "MOA active? Who knows?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@r4",
+       "@q5"
+      ],
+      "text": "Flight Service",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q5",
+       "@z"
+      ],
+      "text": "Alert area: who looks out?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@r5",
+       "@z"
+      ],
+      "text": "Everybody",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@z+0.1",
+       "@end"
+      ],
+      "text": "Next: the news of the day",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "And now five short questions.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "q1",
+     "text": "Which letter means: not allowed?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r1",
+     "text": "P. Prohibited.",
+     "cite": [
+      "aim-3-4-2"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "A restricted area is active. What do you need?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r2",
+     "text": "Permission.",
+     "cite": [
+      "cfr-91-133"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "An active MOA, VFR. Do you need permission?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r3",
+     "text": "No. But extreme caution.",
+     "cite": [
+      "aim-3-4-5"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "Who can tell you if a MOA is active?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r4",
+     "text": "Flight Service, within {100|one hundred} miles.",
+     "cite": [
+      "aim-3-4-5"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "An alert area: who looks out?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r5",
+     "text": "Everybody.",
+     "cite": [
+      "aim-3-4-6"
+     ]
+    },
+    {
+     "id": "z",
+     "text": "You have heard the word NOTAM a few times now. It is news for pilots: something is different today. The next videos show you how to read it.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

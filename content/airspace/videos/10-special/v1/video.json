@@ -1,0 +1,862 @@
+{
+ "id": "as-10-v1",
+ "module": 10,
+ "n": 1,
+ "type": "Key idea",
+ "title": "Some places in the sky are special",
+ "music": 2,
+ "poster": 34.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Something extra on top",
+   "about": "3D: the south-west of the region; the restricted area and the prohibited area stand on the land; shells fly in an arc",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -12,
+      -66,
+      20500
+     ],
+     "t": [
+      -19.5,
+      -18,
+      3500
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "id": "r-9001",
+      "t": -1
+     },
+     {
+      "id": "p-901",
+      "t": -1
+     }
+    ],
+    "planes": {},
+    "shots": [
+     {
+      "t": [
+       0,
+       99
+      ],
+      "from": [
+       -26.6,
+       -26.6
+      ],
+      "to": [
+       -35.4,
+       -22.0
+      ],
+      "h": 4600,
+      "every": 2.6,
+      "d": 2.6
+     },
+     {
+      "t": [
+       1.3,
+       99
+      ],
+      "from": [
+       -27.4,
+       -28.6
+      ],
+      "to": [
+       -36.0,
+       -25.4
+      ],
+      "h": 3600,
+      "every": 2.6,
+      "d": 2.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You know the six classes now. They tell you who controls the sky.+0.04",
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There,+0.04"
+      ],
+      "text": "Something extra",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There,+0.04",
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot.+0.04"
+      ],
+      "text": "Soldiers shoot",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot.+0.04",
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot. Or jets practice.+0.04"
+      ],
+      "text": "Jets practice",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot. Or jets practice.+0.04",
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot. Or jets practice. Or something on the ground must be protected.+0.04"
+      ],
+      "text": "Something is protected",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot. Or jets practice. Or something on the ground must be protected.+0.04",
+       "@end"
+      ],
+      "text": "Special use airspace",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You know the six classes now. They tell you who controls the sky. But some places have something extra on top. There, soldiers shoot. Or jets practice. Or something on the ground must be protected. Such a place is called special use airspace.",
+     "cite": [
+      "aim-3-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A fence, or a warning sign",
+   "about": "Drawn: left, a building site behind a fence with a red keep out sign; right, a street with children and a yellow warning sign",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<clipPath id=\"f1\"><rect x=\"60\" y=\"230\" width=\"860\" height=\"650\" rx=\"26\"/></clipPath><g clip-path=\"url(#f1)\"><rect x=\"60\" y=\"230\" width=\"860\" height=\"650\" fill=\"#CFE9F8\"/><rect x=\"60\" y=\"720\" width=\"860\" height=\"160\" fill=\"#C9A877\"/><path d=\"M620 720V330H650V720M480 372H880M650 330L880 372M650 330L520 372\" fill=\"none\" stroke=\"#F2A900\" stroke-width=\"16\"/><path d=\"M820 372V500\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"784\" y=\"500\" width=\"72\" height=\"46\" fill=\"#B8C4CC\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"420\" y=\"520\" width=\"170\" height=\"200\" fill=\"#B9A58C\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M420 586H590M420 652H590M505 520V720\" stroke=\"#14181B\" stroke-width=\"4\"/><g stroke=\"#5D6A73\" stroke-width=\"5\" fill=\"none\"><path d=\"M-100 820L100 620M-100 620L100 820\"/><path d=\"M-60 820L140 620M-60 620L140 820\"/><path d=\"M-20 820L180 620M-20 620L180 820\"/><path d=\"M20 820L220 620M20 620L220 820\"/><path d=\"M60 820L260 620M60 620L260 820\"/><path d=\"M100 820L300 620M100 620L300 820\"/><path d=\"M140 820L340 620M140 620L340 820\"/><path d=\"M180 820L380 620M180 620L380 820\"/><path d=\"M220 820L420 620M220 620L420 820\"/><path d=\"M260 820L460 620M260 620L460 820\"/><path d=\"M300 820L500 620M300 620L500 820\"/><path d=\"M340 820L540 620M340 620L540 820\"/><path d=\"M380 820L580 620M380 620L580 820\"/><path d=\"M420 820L620 620M420 620L620 820\"/><path d=\"M460 820L660 620M460 620L660 820\"/><path d=\"M500 820L700 620M500 620L700 820\"/><path d=\"M540 820L740 620M540 620L740 820\"/><path d=\"M580 820L780 620M580 620L780 820\"/><path d=\"M620 820L820 620M620 620L820 820\"/><path d=\"M660 820L860 620M660 620L860 820\"/><path d=\"M700 820L900 620M700 620L900 820\"/><path d=\"M740 820L940 620M740 620L940 820\"/><path d=\"M780 820L980 620M780 620L980 820\"/><path d=\"M820 820L1020 620M820 620L1020 820\"/><path d=\"M860 820L1060 620M860 620L1060 820\"/><path d=\"M900 820L1100 620M900 620L1100 820\"/><path d=\"M940 820L1140 620M940 620L1140 820\"/><path d=\"M980 820L1180 620M980 620L1180 820\"/></g><g fill=\"#39424A\"><rect x=\"90\" y=\"596\" width=\"14\" height=\"240\"/><rect x=\"370\" y=\"596\" width=\"14\" height=\"240\"/><rect x=\"650\" y=\"596\" width=\"14\" height=\"240\"/><rect x=\"900\" y=\"596\" width=\"14\" height=\"240\"/><rect x=\"60\" y=\"604\" width=\"860\" height=\"12\"/><rect x=\"60\" y=\"814\" width=\"860\" height=\"12\"/></g><rect x=\"165\" y=\"640\" width=\"380\" height=\"150\" rx=\"12\" fill=\"#C62A1F\" stroke=\"#fff\" stroke-width=\"9\"/><text x=\"355\" y=\"740\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#fff\">KEEP OUT</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Think of a town. At a building site there is a fence, and a sign: keep out. You need permission to go in.+0.04",
+       "@end"
+      ],
+      "svg": "<clipPath id=\"f2\"><rect x=\"1000\" y=\"230\" width=\"860\" height=\"650\" rx=\"26\"/></clipPath><g clip-path=\"url(#f2)\"><rect x=\"1000\" y=\"230\" width=\"860\" height=\"650\" fill=\"#CFE9F8\"/><rect x=\"1000\" y=\"640\" width=\"860\" height=\"240\" fill=\"#6FA657\"/><path d=\"M1000 740H1860V840H1000Z\" fill=\"#5D6A73\"/><path d=\"M1000 790H1860\" stroke=\"#fff\" stroke-width=\"7\" stroke-dasharray=\"44 34\"/><g transform=\"translate(1480 640)\"><rect x=\"-80\" y=\"-130\" width=\"160\" height=\"130\" fill=\"#F4E3C3\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M-98 -130L0 -210L98 -130Z\" fill=\"#B5513C\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"-18\" y=\"-66\" width=\"36\" height=\"66\" fill=\"#5B4632\"/></g><g transform=\"translate(1730 640)\"><rect x=\"-80\" y=\"-130\" width=\"160\" height=\"130\" fill=\"#DCEBFA\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M-98 -130L0 -210L98 -130Z\" fill=\"#B5513C\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"-18\" y=\"-66\" width=\"36\" height=\"66\" fill=\"#5B4632\"/></g><g transform=\"translate(1520 742) scale(0.8)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-6 -46L-26 0M6 -46L24 -6M-2 -92L-40 -66M4 -92L42 -108\" fill=\"none\"/><path d=\"M-20 -44L-14 -104H16L20 -44Z\" fill=\"#1D5FA8\"/><circle cy=\"-128\" r=\"23\" fill=\"#F3C9A5\"/></g><g transform=\"translate(1660 752) scale(0.8)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-6 -46L-26 0M6 -46L24 -6M-2 -92L-40 -66M4 -92L42 -108\" fill=\"none\"/><path d=\"M-20 -44L-14 -104H16L20 -44Z\" fill=\"#FF7A2F\"/><circle cy=\"-128\" r=\"23\" fill=\"#F3C9A5\"/></g><circle cx=\"1592\" cy=\"720\" r=\"17\" fill=\"#C62A1F\" stroke=\"#14181B\" stroke-width=\"5\"/><rect x=\"1165\" y=\"560\" width=\"14\" height=\"250\" fill=\"#5D6A73\"/><path d=\"M1172 330L1302 460L1172 590L1042 460Z\" fill=\"#FFC629\" stroke=\"#14181B\" stroke-width=\"10\" stroke-linejoin=\"round\"/><g transform=\"translate(1172 520) scale(0.74)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-6 -46L-26 0M6 -46L24 -6M-2 -92L-40 -66M4 -92L42 -108\" fill=\"none\"/><path d=\"M-20 -44L-14 -104H16L20 -44Z\" fill=\"#14181B\"/><circle cy=\"-128\" r=\"23\" fill=\"#14181B\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Think of a town. At a building site there is a fence, and a sign: keep out.+0.04",
+       "@end"
+      ],
+      "text": "You need permission",
+      "xy": [
+       490,
+       165
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Think of a town. At a building site there is a fence, and a sign: keep out. You need permission to go in. And in a street where children play, there is only a yellow sign.+0.04",
+       "@end"
+      ],
+      "text": "You may go: look out",
+      "xy": [
+       1430,
+       165
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Think of a town. At a building site there is a fence, and a sign: keep out. You need permission to go in. And in a street where children play, there is only a yellow sign. You may drive there. But you look out, very well. The sky has both kinds, too.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "With a fence: prohibited and restricted",
+   "about": "3D: the prohibited area lights up, then the restricted area",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -12,
+      -66,
+      20500
+     ],
+     "t": [
+      -19.5,
+      -18,
+      3500
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "id": "p-901",
+      "t": -1,
+      "hot": [
+       [
+        "@c1>Two kinds have a fence:+0.04",
+        "@c1>Two kinds have a fence: prohibited areas,+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "r-9001",
+      "t": -1,
+      "hot": [
+       [
+        "@c1>Two kinds have a fence: prohibited areas,+0.04",
+        "@c1>Two kinds have a fence: prohibited areas, and restricted areas.+0.04"
+       ]
+      ]
+     }
+    ],
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@c1>Two kinds have a fence:+0.04",
+       "@end"
+      ],
+      "text": "Prohibited",
+      "p": [
+       -10,
+       -20,
+       5000
+      ],
+      "dy": -120,
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Two kinds have a fence: prohibited areas,+0.04",
+       "@end"
+      ],
+      "text": "Restricted",
+      "p": [
+       -30.5,
+       -24,
+       10000
+      ],
+      "dy": -110,
+      "dx": 60,
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Two kinds have a fence: prohibited areas, and restricted areas. There,+0.04",
+       "@end"
+      ],
+      "text": "Only with a yes",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Two kinds have a fence: prohibited areas, and restricted areas. There, the law stops you. You go in only if somebody in charge says yes.",
+     "cite": [
+      "aim-3-4-1",
+      "cfr-91-133"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Only a sign: MOA, alert, warning",
+   "about": "3D: the military operations area with two jets in it; the three names appear one after another",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -19,
+      -31,
+      11500
+     ],
+     "t": [
+      -27.6,
+      22,
+      10900
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "moa-coyote",
+      "t": -1,
+      "fill": 0.42
+     }
+    ],
+    "planes": {
+     "p1": {
+      "k": 5.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -39,
+         18,
+         12800
+        ],
+        "hdg": 84
+       },
+       {
+        "t": 18,
+        "p": [
+         -19.5,
+         19.6,
+         12000
+        ],
+        "hdg": 84
+       }
+      ],
+      "drop": false,
+      "jet": "mil"
+     },
+     "p2": {
+      "k": 5.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -40.4,
+         20.6,
+         12100
+        ],
+        "hdg": 84
+       },
+       {
+        "t": 18,
+        "p": [
+         -20.9,
+         22.2,
+         11300
+        ],
+        "hdg": 84
+       }
+      ],
+      "drop": false,
+      "jet": "mil"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>Three kinds have only a warning sign:+0.04",
+       "@end"
+      ],
+      "text": "Military operations area",
+      "xy": [
+       520,
+       760
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Three kinds have only a warning sign: military operations areas,+0.04",
+       "@end"
+      ],
+      "text": "Alert area",
+      "xy": [
+       520,
+       865
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Three kinds have only a warning sign: military operations areas, alert areas,+0.04",
+       "@end"
+      ],
+      "text": "Warning area",
+      "xy": [
+       520,
+       970
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Three kinds have only a warning sign: military operations areas, alert areas, and warning areas.+0.04",
+       "@end"
+      ],
+      "text": "You may fly in: look out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three kinds have only a warning sign: military operations areas, alert areas, and warning areas. You may fly in. But something is going on there that other pilots need to know about. So you find out what it is, and you look out, all the time.",
+     "cite": [
+      "aim-3-4-1",
+      "aim-3-4-5",
+      "aim-3-4-6",
+      "aim-3-4-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Combs on the chart",
+   "about": "The chart: the blue comb line around R-9001; then drawn: a blue comb with P, R and W, and a magenta comb with A and MOA",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": [
+       0.05,
+       "@e1>On the chart, look for a line with little stripes, like a comb.+0.04"
+      ],
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -42,
+       -34,
+       -14,
+       -14
+      ],
+      "still": true,
+      "bare": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"330\" cy=\"330\" r=\"150\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"330\" cy=\"330\" r=\"124.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"46\" stroke-dasharray=\"7 9.577\"/><text x=\"560\" y=\"355\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"76\" fill=\"#1257C4\">Blue</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"330\" cy=\"760\" r=\"150\" fill=\"#C01C78\" fill-opacity=\".08\" stroke=\"#C01C78\" stroke-width=\"10\"/><circle cx=\"330\" cy=\"760\" r=\"124.0\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"46\" stroke-dasharray=\"7 9.577\"/><text x=\"560\" y=\"785\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"76\" fill=\"#C01C78\">Magenta</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means:+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"954\" y=\"274\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1010\" y=\"362\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">P</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1264\" y=\"274\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1320\" y=\"362\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">R</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1554\" y=\"274\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1610\" y=\"362\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">W</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning. A magenta comb means:+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1010\" y=\"704\" width=\"241\" height=\"112\" rx=\"22\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1130\" y=\"792\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">MOA</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning. A magenta comb means: military operations area,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1554\" y=\"704\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1610\" y=\"792\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">A</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes,+0.04",
+       "@e1>On the chart, look for a line with little stripes, like a comb.+0.04"
+      ],
+      "text": "Like a comb",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means:+0.04",
+       "@end"
+      ],
+      "text": "Prohibited",
+      "xy": [
+       1010,
+       455
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited,+0.04",
+       "@end"
+      ],
+      "text": "Restricted",
+      "xy": [
+       1320,
+       455
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted,+0.04",
+       "@end"
+      ],
+      "text": "Warning",
+      "xy": [
+       1610,
+       455
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning. A magenta comb means: military operations area, or alert area. The letter tells you the rest. P, R, W, or A.+0.04",
+       "@end"
+      ],
+      "text": "Written out by name",
+      "xy": [
+       1130,
+       885
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@e1>On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning. A magenta comb means: military operations area,+0.04",
+       "@end"
+      ],
+      "text": "Alert",
+      "xy": [
+       1610,
+       885
+      ],
+      "kind": "big",
+      "fs": 44
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "On the chart, look for a line with little stripes, like a comb. A blue comb means: prohibited, restricted, or warning. A magenta comb means: military operations area, or alert area. The letter tells you the rest. P, R, W, or A. And the military operations area is written out by name.",
+     "cite": [
+      "cug",
+      "phak-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: fence or sign?",
+   "about": "The chart: R-9001, then the Coyote MOA; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -42,
+       -34,
+       -14,
+       -14
+      ],
+      "still": true,
+      "bare": true,
+      "views": [
+       {
+        "t": "@f2-0.1",
+        "v": [
+         -46,
+         10,
+         -8,
+         32
+        ],
+        "d": 0.1
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       580,
+       90,
+       760
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Fence, or a sign?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       580,
+       90,
+       760
+      ],
+      "t": [
+       "@f2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Fence, or a sign?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r1",
+       "@f2"
+      ],
+      "text": "Restricted: a fence",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "text": "MOA: only a sign",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. This one: fence, or only a sign?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r1",
+     "text": "R: restricted. A fence.",
+     "cite": [
+      "aim-3-4-3"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "And this one?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r2",
+     "text": "Coyote MOA. Only a sign.",
+     "cite": [
+      "aim-3-4-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

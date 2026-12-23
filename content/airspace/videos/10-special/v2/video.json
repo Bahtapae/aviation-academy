@@ -1,0 +1,894 @@
+{
+ "id": "as-10-v2",
+ "module": 10,
+ "n": 2,
+ "type": "How it works",
+ "title": "The two with a fence: prohibited and restricted",
+ "music": 3,
+ "poster": 56.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "The radio call to Riverbend Center is an example, not official wording.",
+  "R-9001, P-901 and their hours are fictional."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A prohibited area",
+   "about": "3D: the blue can of P-901; your Cessna flies around it, outside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -10.8,
+      -36.5,
+      6100
+     ],
+     "t": [
+      -10,
+      -20,
+      2900
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "id": "p-901",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -17.4,
+         -19.5,
+         3300
+        ],
+        "hdg": 118
+       },
+       {
+        "t": "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet.+0.04",
+        "p": [
+         -13.8,
+         -21.6,
+         3300
+        ],
+        "hdg": 118
+       },
+       {
+        "t": "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet. So you never fly through it.+0.04",
+        "p": [
+         -13.0,
+         -22.2,
+         3300
+        ],
+        "hdg": 128,
+        "bank": 14
+       },
+       {
+        "t": "@end",
+        "p": [
+         -9.4,
+         -24.2,
+         3300
+        ],
+        "hdg": 104
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>First fence: a prohibited area.+0.04",
+       "@a1>First fence: a prohibited area. Prohibited means: not allowed. It protects something on the ground.+0.04"
+      ],
+      "text": "Prohibited = not allowed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>First fence: a prohibited area. Prohibited means: not allowed. It protects something on the ground.+0.04",
+       "@a2"
+      ],
+      "text": "Like over the White House",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a2>On our map, it is+0.04",
+       "@a2>On our map, it is P {901|nine hundred one}.+0.04"
+      ],
+      "text": "P-901",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 92,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a2>On our map, it is P {901|nine hundred one}.+0.04",
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground+0.04"
+      ],
+      "text": "From the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground+0.04",
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet.+0.04"
+      ],
+      "text": "Ground to 5,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet.+0.04",
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet. So you never fly through it.+0.04"
+      ],
+      "text": "Never through it",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a2>On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet. So you never fly through it.+0.04",
+       "@end"
+      ],
+      "text": "Around, or over the top",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "First fence: a prohibited area. Prohibited means: not allowed. It protects something on the ground. A real one is over the White House, in Washington.",
+     "cite": [
+      "aim-3-4-2",
+      "phak-15",
+      "cfr-91-133"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "On our map, it is P {901|nine hundred one}. It goes from the ground up to {5,000|five thousand} feet. So you never fly through it. Around it, or over the top: that is fine.",
+     "cite": [
+      "aim-3-4-2",
+      "cfr-91-133"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A restricted area",
+   "about": "3D: the big block of R-9001; shells fly through it in high arcs",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -20,
+      -66,
+      14500
+     ],
+     "t": [
+      -29.6,
+      -23,
+      4700
+     ],
+     "hfov": 42
+    },
+    "air": [
+     {
+      "id": "r-9001",
+      "t": -1
+     }
+    ],
+    "planes": {},
+    "shots": [
+     {
+      "t": [
+       0,
+       99
+      ],
+      "from": [
+       -26.6,
+       -26.6
+      ],
+      "to": [
+       -35.4,
+       -22.0
+      ],
+      "h": 4600,
+      "every": 2.6,
+      "d": 2.6
+     },
+     {
+      "t": [
+       1.3,
+       99
+      ],
+      "from": [
+       -27.4,
+       -28.6
+      ],
+      "to": [
+       -36.0,
+       -25.4
+      ],
+      "h": 3600,
+      "every": 2.6,
+      "d": 2.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Second fence: a+0.04",
+       "@b1>Second fence: a restricted area. Here, something dangerous happens.+0.04"
+      ],
+      "text": "Restricted area",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Second fence: a restricted area. Here, something dangerous happens.+0.04",
+       "@b1>Second fence: a restricted area. Here, something dangerous happens. Big guns fire. Rockets fly.+0.04"
+      ],
+      "text": "Guns and rockets",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>Second fence: a restricted area. Here, something dangerous happens. Big guns fire. Rockets fly. And the bad part is: from an airplane,+0.04",
+       "@b1>Second fence: a restricted area. Here, something dangerous happens. Big guns fire. Rockets fly. And the bad part is: from an airplane, you often cannot see it.+0.04"
+      ],
+      "text": "Often invisible",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Second fence: a restricted area. Here, something dangerous happens. Big guns fire. Rockets fly. And the bad part is: from an airplane, you often cannot see it. The sky looks empty.+0.04",
+       "@end"
+      ],
+      "text": "Looks empty. It is not.",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Second fence: a restricted area. Here, something dangerous happens. Big guns fire. Rockets fly. And the bad part is: from an airplane, you often cannot see it. The sky looks empty. It is not.",
+     "cite": [
+      "aim-3-4-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It has hours, like a shop",
+   "about": "Drawn: a shop sign for R-9001 with its hours: Monday to Friday, 7 to 7, other times by NOTAM",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(960 560)\"><path d=\"M0 -330L-120 -250M0 -330L120 -250\" stroke=\"#39424A\" stroke-width=\"7\"/><circle cy=\"-334\" r=\"13\" fill=\"#39424A\"/><rect x=\"-430\" y=\"-250\" width=\"860\" height=\"560\" rx=\"30\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"9\"/><rect x=\"-404\" y=\"-224\" width=\"808\" height=\"508\" rx=\"20\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"7\"/><text y=\"-118\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"86\" fill=\"#1257C4\">R-9001</text><text y=\"-40\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#56616A\">ACTIVE</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But many restricted areas have hours, like a shop. R {9001|nine thousand one} is active+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"960\" y=\"620\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"74\" fill=\"#14181B\">Monday to Friday</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But many restricted areas have hours, like a shop. R {9001|nine thousand one} is active Monday to Friday,+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"960\" y=\"706\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"74\" fill=\"#14181B\">7 AM to 7 PM</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But many restricted areas have hours, like a shop. R {9001|nine thousand one} is active Monday to Friday, from {7|seven} in the morning to {7|seven} in the evening. And it says:+0.04",
+       "@end"
+      ],
+      "svg": "<text x=\"960\" y=\"790\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#C62A1F\">other times by NOTAM</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But many restricted areas have hours, like a shop. R {9001|nine thousand one} is active Monday to Friday, from {7|seven} in the morning to {7|seven} in the evening. And it says: other times by NOTAM.+0.04",
+       "@end"
+      ],
+      "text": "NOTAM = news for pilots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But many restricted areas have hours, like a shop. R {9001|nine thousand one} is active Monday to Friday, from {7|seven} in the morning to {7|seven} in the evening. And it says: other times by NOTAM. A NOTAM is a message with news for pilots.",
+     "cite": [
+      "aim-3-4-1",
+      "cfr-91-133",
+      "aim-3-4-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Not sure? Ask",
+   "about": "3D: your Cessna in front of R-9001; the call to Riverbend Center is written at the right; then the airplane turns away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.5,
+      -2.5,
+      11500
+     ],
+     "t": [
+      -28.6,
+      -21.8,
+      4700
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "r-9001",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -15.4,
+         -11.6,
+         5500
+        ],
+        "hdg": 236
+       },
+       {
+        "t": "@d2",
+        "p": [
+         -18.4,
+         -13.8,
+         5500
+        ],
+        "hdg": 236
+       },
+       {
+        "t": "@d4",
+        "p": [
+         -19.8,
+         -14.8,
+         5500
+        ],
+        "hdg": 236
+       },
+       {
+        "t": "@d4>If the answer is yes, and you have no permission,+0.84",
+        "p": [
+         -20.5,
+         -15.8,
+         5500
+        ],
+        "hdg": 190,
+        "bank": -22
+       },
+       {
+        "t": "@d4$+1.2",
+        "p": [
+         -20.0,
+         -17.4,
+         5500
+        ],
+        "hdg": 158
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>When it is active,+0.04",
+       "@d1>When it is active, you need permission, from the people who use it or control it. The chart tells you who.+0.04"
+      ],
+      "text": "Active: permission",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d1>When it is active, you need permission, from the people who use it or control it. The chart tells you who.+0.04",
+       "@d1>When it is active, you need permission, from the people who use it or control it. The chart tells you who. When it is not active, you may fly through, like everywhere else.+0.04"
+      ],
+      "text": "Not active: fly through",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>When it is active, you need permission, from the people who use it or control it. The chart tells you who. When it is not active, you may fly through, like everywhere else.+0.04",
+       "@d2"
+      ],
+      "text": "Not sure? Ask",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d4>If the answer is yes, and you have no permission,+0.04",
+       "@end"
+      ],
+      "text": "Go around",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1150,
+       250,
+       700
+      ],
+      "t": [
+       "@d2-0.2",
+       "@d4"
+      ],
+      "fs": 46,
+      "h": 420
+     }
+    ],
+    "talk": [
+     {
+      "id": "d2",
+      "who": "you",
+      "t0": "@d2+0.08",
+      "t1": "@d2$-0.15",
+      "env": "@env:d2",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Riverbend Center, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "b",
+        "s": "is restricted area R niner zero zero one active?",
+        "t": "@d2>Riverbend Center, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "b:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "When it is active, you need permission, from the people who use it or control it. The chart tells you who. When it is not active, you may fly through, like everywhere else. Not sure? Ask.",
+     "cite": [
+      "cfr-91-133",
+      "aim-3-4-3",
+      "cug"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Riverbend Center, Cessna One Seven Two Alpha Victor, is restricted area R niner zero zero one active?",
+     "cite": [
+      "cug"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d4",
+     "text": "If the answer is yes, and you have no permission, you go around.",
+     "cite": [
+      "cfr-91-133"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: Tuesday and Saturday",
+   "about": "3D: R-9001 on Tuesday with shells in it: no; then on Saturday without shells: yes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -8,
+      -64,
+      14500
+     ],
+     "t": [
+      -27.2,
+      -22.6,
+      4700
+     ],
+     "hfov": 44
+    },
+    "air": [
+     {
+      "id": "r-9001",
+      "t": [
+       -1,
+       "@e2-0.1"
+      ]
+     },
+     {
+      "id": "r-9001",
+      "t": "@e2-0.1",
+      "grow": null,
+      "o": 0.42
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -15.4,
+         -27.4,
+         6500
+        ],
+        "hdg": 272
+       },
+       {
+        "t": 70,
+        "p": [
+         -19.4,
+         -27.3,
+         6500
+        ],
+        "hdg": 272
+       }
+      ],
+      "drop": true
+     }
+    },
+    "shots": [
+     {
+      "t": [
+       0,
+       "@e2-1.6"
+      ],
+      "from": [
+       -26.6,
+       -26.6
+      ],
+      "to": [
+       -35.4,
+       -22.0
+      ],
+      "h": 4600,
+      "every": 2.6,
+      "d": 2.6
+     },
+     {
+      "t": [
+       1.3,
+       "@e2-1.6"
+      ],
+      "from": [
+       -27.4,
+       -28.6
+      ],
+      "to": [
+       -36.0,
+       -25.4
+      ],
+      "h": 3600,
+      "every": 2.6,
+      "d": 2.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Your turn.+0.04",
+       "@e1$"
+      ],
+      "text": "Tuesday, 10 AM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r1",
+       "@e2"
+      ],
+      "text": "No: it is active",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@e2",
+       "@e2$"
+      ],
+      "text": "Saturday, 10 AM, no NOTAM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "text": "Yes: not active today",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       580,
+       90,
+       760
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Fly through?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       580,
+       90,
+       760
+      ],
+      "t": [
+       "@e2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Fly through?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. Tuesday, {10|ten} in the morning. You have no permission. Through R {9001|nine thousand one}?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "r1",
+     "text": "No. It is active.",
+     "cite": [
+      "cfr-91-133"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Saturday, {10|ten} in the morning, and no NOTAM about it?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "r2",
+     "text": "Yes. Today it is not active.",
+     "cite": [
+      "cfr-91-133",
+      "aim-3-4-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

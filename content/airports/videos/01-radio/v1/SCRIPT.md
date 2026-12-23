@@ -6,7 +6,7 @@
 - Module 1, video 1 of 5: Start here
 - Title: What the radio is for
 - Target length: 2:00
-- Made: 2:00.033 (120.033 s), 275 words of narration as spoken (281 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.9 dBTP
+- Made: 1:59.940 (119.94 s), 275 words of narration as spoken (281 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.9 dBTP
 
 ## VERIFY
 
@@ -52,9 +52,9 @@ The pictures are drawn frame by frame from Section 7's own 3D airports and Cessn
 | 2 | SCENE | 29.39 s | 26.61 s | 3D: from the controller's windows, looking down at the ramp; the controller answers and the words light up | "Who is listening? Here, it is a controller, up in the tower. Their job is to keep the airplanes moving safely, and in order." "Ground: Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven." "The controller says your airplane's name, where to go, and where to stop." |
 | 3 | TEACH | 55.49 s | 18.34 s | 3D: the ramp from above; another airplane at the fuel pumps calls, and both you and the tower hear it | "The other pilots hear you too. And you hear them." "Cessna 127AV: Aviationary Ground, Cessna One Two Seven Alpha Victor, at the fuel island, ready to taxi." "You did not see that airplane. You heard it. Listen for a minute, and you know where everyone is." |
 | 4 | TEACH | 73.33 s | 13.88 s | 3D: Cedar Flats, a small airport with no tower; a pilot flying beside the runway says where they are, and you hear it on the ramp | "Many airports have no tower. There, pilots just tell each other where they are." "Skylane 93KE: Cedar Flats traffic, Skylane Niner Three Kilo Echo, left downwind, runway one five, Cedar Flats." |
-| 5 | TEACH | 86.71 s | 19.73 s | 3D: your Cessna in flight over farmland; two cards: understanding comes first on the radio, and flying comes before talking | "The FAA says the most important thing on the radio is understanding. You know what they want. They know what you want. If plain words work better, use plain words." "And always, fly the airplane first. Then know where you are. Then talk." |
-| 6 | LIST | 105.94 s | 12.34 s | A board of what the next videos teach, in order | "We will go in order: the radio, the language, building a call, and who you talk to. Then taxiing, flying, and what to do when something goes wrong." |
-| 7 | END | 117.77 s | 2.25 s | The Aviationary end card | (none) |
+| 5 | TEACH | 86.71 s | 19.64 s | 3D: your Cessna in flight over farmland; two cards: understanding comes first on the radio, and flying comes before talking | "The FAA says the most important thing on the radio is understanding. You know what they want. They know what you want. If plain words work better, use plain words." "And always, fly the airplane first. Then know where you are. Then talk." |
+| 6 | LIST | 105.86 s | 12.34 s | A board of what the next videos teach, in order | "We will go in order: the radio, the language, building a call, and who you talk to. Then taxiing, flying, and what to do when something goes wrong." |
+| 7 | END | 117.69 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -87,7 +87,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 5: TEACH, demo `rxf`
 
 ```json
-{"cam": {"p": [-330, -2600, 440], "t": [-170, -2380, 425], "hfov": 58}, "planes": {"you": {"k": 1.7, "keys": [{"t": 0, "p": [-319, -2545, 434], "hdg": 116}, {"t": 26, "p": [-287, -2569, 435], "hdg": 116}]}}, "cards": [{"type": "terms", "box": [150, 90, 1620], "t": 5.109, "fs": 50, "items": [{"t": 5.109, "head": "Understand each other", "body": "You know what they want. They know what you want.", "num": "", "bt": 6.249}]}], "words": [{"t": [15.059, 19.725], "text": "1  Fly", "xy": [430, 940], "kind": "big hot"}, {"t": [16.639, 19.725], "text": "2  Know where you are", "xy": [960, 940], "kind": "big"}, {"t": [18.099, 19.725], "text": "3  Talk", "xy": [1490, 940], "kind": "big"}], "duration": 20.075}
+{"cam": {"p": [-330, -2600, 440], "t": [-170, -2380, 425], "hfov": 58}, "planes": {"you": {"k": 1.7, "keys": [{"t": 0, "p": [-319, -2545, 434], "hdg": 116}, {"t": 26, "p": [-287, -2569, 435], "hdg": 116}]}}, "cards": [{"type": "terms", "box": [150, 90, 1620], "t": 5.109, "fs": 50, "items": [{"t": 5.109, "head": "Understand each other", "body": "You know what they want. They know what you want.", "num": "", "bt": 6.249}]}], "words": [{"t": [14.979, 19.645], "text": "1  Fly", "xy": [430, 940], "kind": "big hot"}, {"t": [16.559, 19.645], "text": "2  Know where you are", "xy": [960, 940], "kind": "big"}, {"t": [18.019, 19.645], "text": "3  Talk", "xy": [1490, 940], "kind": "big"}], "duration": 19.995}
 ```
 
 ### Shot 6: LIST, demo `wboard`

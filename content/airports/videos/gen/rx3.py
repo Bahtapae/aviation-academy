@@ -29,7 +29,7 @@ def v1():
     y4 = v.call('y4', 'you', [('to', 'Aviationary Approach,'), ('you', ME + ','), ('want', '{VFR|V F R} request.')], 'aim-4-2-3')
     g1 = v.call('g1', 'app', [('x', ME + ', Aviationary Approach, go ahead.')], 'pcg')
     v.sh('TEACH', 'A long request', '3D: your Cessna in the air; you call Approach with only your name and the word request, and the controller says go ahead',
-         scene(DOWNW, {'you': downwind(24)}, cards=[chat([930, 150, 930], 640, fs=48)], words=[word([S('g1', 'go ahead'), '@end'], 'Now say the rest', xy=[1395, 760], kind='big')]), [c2, y4, g1], sfx=CRUISE)
+         scene(DOWNW, {'you': downwind(24)}, cards=[chat([930, 150, 930], 640, fs=48)], words=[word([S('g1', 'go ahead'), '@end'], 'Now say the rest', xy=[1395, 880], kind='big')]), [c2, y4, g1], sfx=CRUISE)
     d1 = v.n('d1', 'Your turn. You are at the fuel island. You want to taxi to the T-hangars. Call Ground. Say it out loud.', wait=8.5)
     y3 = v.call('y3', 'you', [('to', 'Aviationary Ground,'), ('you', ME + ','), ('pos', 'at the fuel island,'), ('want', 'taxi to the T-hangars.')], 'aim-4-2-3')
     v.sh('TEACH', 'Your turn', '3D: your Cessna at the fuel island; a ring runs down while you say the call out loud, then the call is heard',
@@ -62,7 +62,7 @@ def v2():
     y2 = v.call('y2', 'you', [('d', 'One zero miles'), ('b', 'north,'), ('a', 'three thousand five hundred.')], 'aim-4-2-3', strip=False)
     v.sh('TEACH', 'In the air: how far, which way, how high', 'A map with the airport in the middle and your airplane above it; the distance, the direction and the altitude appear as they are said',
          flat('sky', marks=[html([.05, '@end'], M.base(rings=(10,))), html([S('c1', 'How far'), '@end'], M.line(0, 10)), html([S('y2'), '@end'], M.line(0, 10, '10 miles', k=.55)), html([.05, '@end'], M.plane(0, 10, 180))],
-              words=[word([S('c1', 'How far'), '@end'], '1  How far', xy=[1550, 250], kind='big', fs=62), word([S('c1', 'In which'), '@end'], '2  Which way', xy=[1550, 470], kind='big', fs=62), word([S('c1', 'And how'), '@end'], '3  How high', xy=[1550, 690], kind='big', fs=62), word([S('y2'), '@end'], '10 miles', xy=[1550, 345], kind='big hot', fs=62), word([S('y2', 'north'), '@end'], 'north', xy=[1550, 565], kind='big hot', fs=62), word([S('y2', 'three'), '@end'], '3,500 feet', xy=[1550, 785], kind='big hot', fs=62)]), [c1, y2], sfx=CRUISE)
+              words=[word([S('c1', 'How far'), '@end'], '1  How far', xy=[1550, 250], kind='big', fs=62), word([S('c1', 'In which'), '@end'], '2  Which way', xy=[1550, 470], kind='big', fs=62), word([S('c1', 'And how'), '@end'], '3  How high', xy=[1550, 690], kind='big', fs=62), word([S('y2'), '@end'], '10 miles', xy=[1550, 364], kind='big hot', fs=62), word([S('y2', 'north'), '@end'], 'north', xy=[1550, 584], kind='big hot', fs=62), word([S('y2', 'three'), '@end'], '3,500 feet', xy=[1550, 804], kind='big hot', fs=62)]), [c1, y2], sfx=CRUISE)
     d1 = v.n('d1', 'Careful. North does not mean that you are flying north. It means you are north of the airport. This airplane is flying south. But it is north of the field.', 'aim-4-2-3')
     v.sh('TEACH', 'North of the airport', 'The same map: your airplane points south, toward the airport, but it is on the north side of it',
          flat('sky', marks=[html([.05, '@end'], M.base(rings=(10,))), html([S('d1', 'It means'), '@end'], M.line(0, 10)), html([.05, '@end'], M.plane(0, 10, 180, s=1.25)), mk('arrow', [S('d1', 'flying south'), '@end'], a={'xy': [760, 130]}, b={'xy': [760, 330]}, w=20)],

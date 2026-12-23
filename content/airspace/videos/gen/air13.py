@@ -28,7 +28,7 @@ VMOA = (-42, 7.6, 0, 31.2)
 
 
 def v1():
-    v = AIR(F + '/v1', 13, 1, 'Three answers', 'Go, ask first, or stay out', music=0, poster=36); S, E = v.S, v.E
+    v = AIR(F + '/v1', 13, 1, 'Three answers', 'Go, ask first, or stay out', music=0, poster=44); S, E = v.S, v.E
     a1 = v.n('a1', 'You know all the rooms now. But in the air it is loud, and you are busy. So let us make it very simple. At every line on the chart, there are only three answers. Go. Ask first. Or stay out. Like a traffic light. Only here, you are the one who switches it.', 'aim-3-1-1')
     v.sh('SCENE', 'Three answers', '3D: your Cessna flies toward the blue can of Aviationary; a traffic light at the right lights up green, yellow and red', reg(DR, [classD(-1)], {'you': pl((0, (-2.2, -8.8, 3500), 12), ('@end', (-1.9, -7.2, 3400), 12), k=.9)}, marks=[ANS([S('a1', 'three answers'), S('a1', 'Go.')], None), ANS([S('a1', 'Go.'), S('a1', 'Ask first')], 'go'), ANS([S('a1', 'Ask first'), S('a1', 'Or stay')], 'ask'), ANS([S('a1', 'Or stay'), '@end'], 'out')], words=[lab([.2, S('a1', 'But in the air')], 'You know all the rooms', fs=78), lab([S('a1', 'But in the air'), S('a1', 'So let us')], 'Up there: loud and busy', fs=78), lab([S('a1', 'So let us'), S('a1', 'three answers')], 'So: very simple', kind='big hot', fs=80), lab([S('a1', 'three answers'), S('a1', 'Go.')], '3 answers', kind='big hot', fs=80), lab([S('a1', 'Go.'), S('a1', 'Ask first')], 'Go', color='green', fs=92), lab([S('a1', 'Ask first'), S('a1', 'Or stay')], 'Ask first', kind='big hot', fs=88), lab([S('a1', 'Or stay'), '@end'], 'Stay out', color='no', fs=88)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'Green: go. No call, no permission. That is Class G, and Class E. Most of your flying happens in these two. An alert area, or a MOA, with your eyes wide open. The space under a Class B or C shelf. And the veil, if your transponder and ADS B Out are on.', 'aim-3-2-6', 'aim-3-4-5', 'aim-3-4-6', 'cfr-91-215', 'cfr-91-225')
@@ -75,7 +75,7 @@ def v2():
 
 
 def v3():
-    v = AIR(F + '/v3', 13, 3, 'A whole flight', 'Aviationary to Orchard', music=1, poster=60); S, E = v.S, v.E
+    v = AIR(F + '/v3', 13, 3, 'A whole flight', 'Aviationary to Orchard', music=1, poster=73); S, E = v.S, v.E
     a1 = v.n('a1', 'Let us fly a whole trip. From Aviationary to Orchard, 23 miles to the east, at 3,500 feet. With your finger on the line, you ask at every ring: go, ask first, or stay out?', 'aim-3-1-1')
     VW = (-6, -14.6, 30, 5.7); RT = [[0, 0], [22.5, -2]]
     v.sh('SCENE', 'The line on the chart', 'The chart from Aviationary to Orchard; the line grows, then small rings mark each boundary on the way', flat('sky', cards=[chart(VW, s=2.3, lines=[{'t': [S('a1', 'From Aviationary'), None], 'pts': RT, 'd': 2.2}], rings=[ring([S('a1', 'at every ring', i * .5), '@end'], x, y, r=52) for i, (x, y) in enumerate(((3.98, -.35), (10.4, -.93), (18.4, -1.64)))])], words=[lab([S('a1', '23 miles'), S('a1', '3,500')], '23 miles', fs=72), lab([S('a1', '3,500'), S('a1', 'With your', .6)], '23 miles, 3,500 ft', fs=72), lab([S('a1', 'go, ask'), '@end'], 'Go, ask first, stay out?', kind='big hot', fs=74)]), [a1], sfx=QUIET)
@@ -119,7 +119,7 @@ def v4():
 
 
 def v5():
-    v = AIR(F + '/v5', 13, 5, 'Recap of everything', 'The whole section in two minutes', music=0, poster=34); S, E = v.S, v.E
+    v = AIR(F + '/v5', 13, 5, 'Recap of everything', 'The whole section in two minutes', music=0, poster=9); S, E = v.S, v.E
     a1 = v.n('a1', 'This is where we started: a sky that looks empty. Now you can see the rooms. And you know what each of them wants from you.', 'aim-3-1-1')
     k = S('a1', 'Now you')
     v.sh('SCENE', 'Now you see the rooms', '3D: the farmland with its three big airports; the see-through blocks of airspace grow out of the ground', reg(cam((-15, -24, 9500), (13, -6, 1500), 62), [classD(k)] + classC(S('a1', 'Now you', .3), S('a1', 'Now you', .6)) + classB(S('a1', 'Now you', .6), S('a1', 'Now you', .9), S('a1', 'Now you', 1.2)), {'you': pl((0, (-9.4, -15.5, 6600), 60), ('@end', (-7.8, -14.6, 6600), 60), k=1.5, drop=True)}, words=[lab([k, '@end'], 'Now you see the rooms', kind='big hot', fs=76)]), [a1], sfx=CRUISE)

@@ -1,0 +1,1024 @@
+{
+ "id": "as-13-v2",
+ "module": 13,
+ "n": 2,
+ "type": "Practice",
+ "title": "Six lines, six answers",
+ "music": 2,
+ "poster": 22,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Class D at 3,000",
+   "about": "3D: toward the can of Aviationary at 3,000 feet; then the yellow lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.4,
+      -13.6,
+      5400
+     ],
+     "t": [
+      0.6,
+      0.4,
+      2550
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.1,
+         -8.4,
+         3000
+        ],
+        "hdg": 12
+       },
+       {
+        "t": "@end",
+        "p": [
+         -1.85,
+         -7.0,
+         3000
+        ],
+        "hdg": 12
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q1-0.1",
+       "@r1"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r1",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#FFC02E\"/><circle cx=\"-16\" cy=\"-18\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Practice time. Six lines come toward you.+0.04"
+      ],
+      "text": "Practice: 6 lines",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a1>Practice time. Six lines come toward you.+0.04",
+       "@q1"
+      ],
+      "text": "Go, ask first, or stay out?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@q1",
+       "@r1"
+      ],
+      "text": "Class D, you at 3,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r1",
+       "@end"
+      ],
+      "text": "Ask first: call the tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Practice time. Six lines come toward you. Say it out loud: go, ask first, or stay out.",
+     "cite": []
+    },
+    {
+     "id": "q1",
+     "text": "Number one. A dashed blue ring, top {4,000|four thousand}. You are at {3,000|three thousand}, and the tower is open.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r1",
+     "text": "Ask first. It is Class D. Call the tower, and hear your call sign.",
+     "cite": [
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Class D from above",
+   "about": "3D: over the can at 4,500 feet; then the green lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.4,
+      -14.4,
+      6300
+     ],
+     "t": [
+      0.6,
+      0.4,
+      3150
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.7,
+         -7.4,
+         4500
+        ],
+        "hdg": 12
+       },
+       {
+        "t": "@end",
+        "p": [
+         -0.3,
+         -0.6,
+         4500
+        ],
+        "hdg": 12
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@r2"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q2",
+       "@r2"
+      ],
+      "text": "Same ring, you at 4,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "text": "Go: over the top",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q2",
+     "text": "Number two. The same ring. But now you are at {4,500|four thousand five hundred}.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r2",
+     "text": "Go. The ring ends at {4,000|four thousand}. You fly over the top.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Under a Class C shelf",
+   "about": "3D: under the shelf of Harlow at 2,000 feet; then the green lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -10.5,
+      -44.5,
+      3700
+     ],
+     "t": [
+      2.6,
+      -28.2,
+      2350
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.4,
+         -34.6,
+         2000
+        ],
+        "hdg": 50
+       },
+       {
+        "t": "@end",
+        "p": [
+         -1.4,
+         -32.0,
+         2000
+        ],
+        "hdg": 50
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@r3"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r3",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q3",
+       "@r3"
+      ],
+      "text": "52 over 24, you at 2,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r3",
+       "@end"
+      ],
+      "text": "Go: under the shelf",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q3",
+     "text": "Number three. Harlow, Class C. On this ring it says {52|fifty-two} over {24|twenty-four}. You are at {2,000|two thousand}.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r3",
+     "text": "Go. Its floor here is {2,400|two thousand four hundred}. You fly under it. But do not go farther in: the inner ring starts at the ground.",
+     "cite": [
+      "cfr-91-130",
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "P-901",
+   "about": "3D: toward the prohibited area; the red lamp; the airplane turns away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -18.6,
+      -31.4,
+      5200
+     ],
+     "t": [
+      -9.8,
+      -19.6,
+      2900
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "id": "p-901",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -15.2,
+         -25.0,
+         3500
+        ],
+        "hdg": 45
+       },
+       {
+        "t": "@r4>Stay out. Prohibited. Nobody gets a yes on the radio here.+0.04",
+        "p": [
+         -13.4,
+         -23.2,
+         3500
+        ],
+        "hdg": 45
+       },
+       {
+        "t": "@r4>Stay out. Prohibited. Nobody gets a yes on the radio here.+1.44",
+        "p": [
+         -12.5,
+         -23.2,
+         3500
+        ],
+        "hdg": 110,
+        "bank": 26
+       },
+       {
+        "t": "@end",
+        "p": [
+         -9.6,
+         -24.2,
+         3500
+        ],
+        "hdg": 105
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@r4"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r4",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#E5261B\"/><circle cx=\"-16\" cy=\"-160\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q4",
+       "@r4"
+      ],
+      "text": "A P on the chart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r4",
+       "@end"
+      ],
+      "text": "Stay out: prohibited",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q4",
+     "text": "Number four. A blue ring with teeth, and the letter P.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r4",
+     "text": "Stay out. Prohibited. Nobody gets a yes on the radio here. Go around, with some room.",
+     "cite": [
+      "cfr-91-133",
+      "aim-3-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Class B",
+   "about": "3D: toward the big blue layers of Riverbend at 3,500 feet; then the yellow lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      9.5,
+      -21.5,
+      7200
+     ],
+     "t": [
+      31.5,
+      -7.4,
+      3100
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         16.6,
+         -13.6,
+         3500
+        ],
+        "hdg": 68
+       },
+       {
+        "t": "@end",
+        "p": [
+         20.4,
+         -12.0,
+         3500
+        ],
+        "hdg": 68
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q5",
+       "@r5"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r5",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#FFC02E\"/><circle cx=\"-16\" cy=\"-18\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q5",
+       "@r5"
+      ],
+      "text": "Class B, you at 3,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r5",
+       "@end"
+      ],
+      "text": "Ask first: “cleared”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q5",
+     "text": "Number five. Solid blue rings: Riverbend, Class B. You are at {3,500|three thousand five hundred}, and here the floor is {3,000|three thousand}.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r5",
+     "text": "Ask first. And wait for one word: cleared.",
+     "cite": [
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The tower is closed",
+   "about": "3D in the evening light: the can turns from blue to magenta; then the green lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.4,
+      -13.6,
+      5400
+     ],
+     "t": [
+      0.6,
+      0.4,
+      2550
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": [
+       -1,
+       "@q6>The last one is a trick. Aviationary again, at {11|eleven} o'clock at night.+0.04"
+      ]
+     },
+     {
+      "id": "d-xyz",
+      "k": "E",
+      "t": "@q6>The last one is a trick. Aviationary again, at {11|eleven} o'clock at night.+0.04",
+      "grow": 0.8
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.1,
+         -8.4,
+         3000
+        ],
+        "hdg": 12
+       },
+       {
+        "t": "@end",
+        "p": [
+         -1.85,
+         -7.0,
+         3000
+        ],
+        "hdg": 12
+       }
+      ],
+      "drop": true
+     }
+    },
+    "tod": "dusk",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q6",
+       "@r6"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r6",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       845,
+       760
+      ],
+      "t": [
+       "@q6$+0.1",
+       "@r6-0.1"
+      ],
+      "fs": 32,
+      "a": "@q6$+0.1",
+      "b": "@r6-0.1",
+      "text": "Which answer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q6",
+       "@r6"
+      ],
+      "text": "11 PM: tower closed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r6",
+       "@end"
+      ],
+      "text": "Go: Class E at night",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q6",
+     "text": "The last one is a trick. Aviationary again, at {11|eleven} o'clock at night. The tower is closed.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "r6",
+     "text": "Go. With no tower at work, it is Class E now, down to the ground. No permission. But you say where you are, and the weather must be good.",
+     "cite": [
+      "aim-3-2-5",
+      "cs",
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q6$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,1168 @@
+{
+ "id": "as-13-v5",
+ "module": 13,
+ "n": 5,
+ "type": "Recap of everything",
+ "title": "The whole section in two minutes",
+ "music": 0,
+ "poster": 9.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Now you see the rooms",
+   "about": "3D: the farmland with its three big airports; the see-through blocks of airspace grow out of the ground",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -15,
+      -24,
+      9500
+     ],
+     "t": [
+      13,
+      -6,
+      1500
+     ],
+     "hfov": 62
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": "@a1>This is where we started: a sky that looks empty.+0.04",
+      "grow": 1.2
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": "@a1>This is where we started: a sky that looks empty.+0.34",
+      "lid": false,
+      "grow": 0.8
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": "@a1>This is where we started: a sky that looks empty.+0.64",
+      "r0": 5,
+      "grow": 0.9
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": "@a1>This is where we started: a sky that looks empty.+0.64",
+      "lid": false,
+      "grow": 0.8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": "@a1>This is where we started: a sky that looks empty.+0.94",
+      "lid": false,
+      "r0": 8,
+      "grow": 0.8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": "@a1>This is where we started: a sky that looks empty.+1.24",
+      "r0": 15,
+      "grow": 1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.4,
+         -15.5,
+         6600
+        ],
+        "hdg": 60
+       },
+       {
+        "t": "@end",
+        "p": [
+         -7.8,
+         -14.6,
+         6600
+        ],
+        "hdg": 60
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>This is where we started: a sky that looks empty.+0.04",
+       "@end"
+      ],
+      "text": "Now you see the rooms",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is where we started: a sky that looks empty. Now you can see the rooms. And you know what each of them wants from you.",
+     "cite": [
+      "aim-3-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Six rooms, six short rules",
+   "about": "The six classes from the side; each lights up while its short rule is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930V880C200 850 380 890 620 872S1000 850 1200 880S1700 846 1920 876V930Z\" fill=\"#9CC98A\" opacity=\".8\"/><rect x=\"250\" y=\"870\" width=\"30\" height=\"60\" fill=\"#B8C4CC\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"284\" y=\"838\" width=\"26\" height=\"92\" fill=\"#A5B4BF\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"314\" y=\"882\" width=\"34\" height=\"48\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"468\" y=\"856\" width=\"28\" height=\"74\" fill=\"#B0BEC8\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"500\" y=\"880\" width=\"34\" height=\"50\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"900\" y=\"888\" width=\"24\" height=\"42\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#6FA657\"/><rect y=\"930\" width=\"1920\" height=\"11\" fill=\"#A5D17B\"/><rect x=\"300.0\" y=\"926\" width=\"200\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"910.0\" y=\"926\" width=\"150\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1270.0\" y=\"926\" width=\"130\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1630.0\" y=\"926\" width=\"120\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><g transform=\"translate(400 930) scale(0.95)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(985 930) scale(0.85)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1335 930) scale(0.75)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1756 930)\"><rect x=\"-26\" y=\"-26\" width=\"52\" height=\"28\" fill=\"#E7E2D6\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M-32 -26L0 -46L32 -26Z\" fill=\"#B4553C\" stroke=\"#14181B\" stroke-width=\"3\"/></g><g transform=\"translate(60 932) scale(1)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(92 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(745 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(820 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1175 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1490 932) scale(0.8)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1880 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846V930H0Z M295 846H505V930H295ZM897 846H1073V930H897ZM1251 846H1419V930H1251Z\" fill-rule=\"evenodd\" fill=\"#35B777\" fill-opacity=\"0.46\"/><rect x=\"670\" y=\"862\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"700\" y=\"909\" text-anchor=\"middle\" style=\"font:850 49px Archivo;fill:#fff\">G</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1",
+       "@b1>G, the quiet layer: look out.+0.04"
+      ],
+      "svg": "<path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846V930H0Z M295 846H505V930H295ZM897 846H1073V930H897ZM1251 846H1419V930H1251Z\" fill-rule=\"evenodd\" fill=\"#35B777\" fill-opacity=\"0.62\"/><rect x=\"664\" y=\"856\" width=\"72\" height=\"72\" rx=\"14\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"700\" y=\"913\" text-anchor=\"middle\" style=\"font:850 59px Archivo;fill:#fff\">G</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.55\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"6\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><rect x=\"716\" y=\"256\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"326\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>G, the quiet layer: look out.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds.+0.04"
+      ],
+      "svg": "<path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.85\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"10\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><rect x=\"704\" y=\"244\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"332\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M1419 930L1419 700L1251 700L1251 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-dasharray=\"22 14\"/><rect x=\"1291\" y=\"762\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1335\" y=\"832\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower.+0.04"
+      ],
+      "svg": "<path d=\"M1419 930L1419 700L1251 700L1251 930Z\" fill=\"#1257C4\" fill-opacity=\"0.46\" stroke=\"#1257C4\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-dasharray=\"22 14\"/><rect x=\"1279\" y=\"750\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1335\" y=\"838\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M1073 930L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 930Z\" fill=\"#C01C78\" fill-opacity=\"0.26\" stroke=\"#C01C78\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"941\" y=\"640\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"985\" y=\"710\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder.+0.04"
+      ],
+      "svg": "<path d=\"M1073 930L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 930Z\" fill=\"#C01C78\" fill-opacity=\"0.46\" stroke=\"#C01C78\" stroke-width=\"11\" stroke-linejoin=\"round\" /><rect x=\"929\" y=\"628\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"985\" y=\"716\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M505 930L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"356\" y=\"408\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"400\" y=\"478\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder. B: wait for the word cleared.+0.04"
+      ],
+      "svg": "<path d=\"M505 930L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 930Z\" fill=\"#1257C4\" fill-opacity=\"0.46\" stroke=\"#1257C4\" stroke-width=\"11\" stroke-linejoin=\"round\" /><rect x=\"344\" y=\"396\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"400\" y=\"484\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"-10\" width=\"1920\" height=\"160\" fill=\"#4A5C6A\" fill-opacity=\"0.26\"/><path d=\"M0 150H1920\" stroke=\"#4A5C6A\" stroke-width=\"7\"/><rect x=\"916\" y=\"40\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#4A5C6A\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"110\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">A</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder. B: wait for the word cleared.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"-10\" width=\"1920\" height=\"160\" fill=\"#4A5C6A\" fill-opacity=\"0.46\"/><path d=\"M0 150H1920\" stroke=\"#4A5C6A\" stroke-width=\"11\"/><rect x=\"904\" y=\"28\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#4A5C6A\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"116\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">A</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@b1>G, the quiet layer: look out.+0.04"
+      ],
+      "text": "G: look out",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>G, the quiet layer: look out.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds.+0.04"
+      ],
+      "text": "E: farther from clouds",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower.+0.04"
+      ],
+      "text": "D: talk to the tower",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder.+0.04"
+      ],
+      "text": "C: Approach + transponder",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder.+0.04",
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder. B: wait for the word cleared.+0.04"
+      ],
+      "text": "B: “cleared”",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder. B: wait for the word cleared.+0.04",
+       "@end"
+      ],
+      "text": "A: only on instruments",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "G, the quiet layer: look out. E, everywhere else: look out, and stay farther from clouds. D: talk to the tower. C: talk to Approach, with a transponder. B: wait for the word cleared. And A: only on instruments.",
+     "cite": [
+      "aim-3-2-1",
+      "aim-3-3-1",
+      "cfr-91-129",
+      "cfr-91-130",
+      "cfr-91-131",
+      "cfr-91-135"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Before every flight",
+   "about": "The chart with a line at the left; at the right a list of five things fills in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       150,
+       930
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 930,
+      "h": 800,
+      "s": 1.7,
+      "view": [
+       -30,
+       -12,
+       6,
+       14
+      ],
+      "lines": [
+       {
+        "t": [
+         "@c1>And before every flight, five things.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -27,
+          2.8
+         ],
+         [
+          0,
+          0
+         ]
+        ],
+        "d": 1.6
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1040,
+       170,
+       820
+      ],
+      "t": "@c1>And before every flight, five things.-0.16",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@c1>And before every flight, five things.+0.04",
+        "name": "My line on the chart",
+        "ok": true,
+        "vt": "@c1>And before every flight, five things.+0.04"
+       },
+       {
+        "t": "@c1>And before every flight, five things. Your line on the chart.+0.04",
+        "name": "The rooms along it",
+        "ok": true,
+        "vt": "@c1>And before every flight, five things. Your line on the chart.+0.04"
+       },
+       {
+        "t": "@c1>And before every flight, five things. Your line on the chart. The rooms along it.+0.04",
+        "name": "The weather",
+        "ok": true,
+        "vt": "@c1>And before every flight, five things. Your line on the chart. The rooms along it.+0.04"
+       },
+       {
+        "t": "@c1>And before every flight, five things. Your line on the chart. The rooms along it. The weather, so you can see and stay away from clouds.+0.04",
+        "name": "The news: NOTAMs",
+        "ok": true,
+        "vt": "@c1>And before every flight, five things. Your line on the chart. The rooms along it. The weather, so you can see and stay away from clouds.+0.04"
+       },
+       {
+        "t": "@c1>And before every flight, five things. Your line on the chart. The rooms along it. The weather, so you can see and stay away from clouds. The news.+0.04",
+        "name": "My altitude",
+        "ok": true,
+        "vt": "@c1>And before every flight, five things. Your line on the chart. The rooms along it. The weather, so you can see and stay away from clouds. The news.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And before every flight, five things. Your line on the chart. The rooms along it. The weather, so you can see and stay away from clouds. The news. And your altitude.",
+     "cite": [
+      "cfr-91-103",
+      "cfr-91-155",
+      "cfr-91-159",
+      "aim-5-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The last quiz",
+   "about": "Eight questions with drawings; after each pause the answer; at the end the six rooms again",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "svg": "<path d=\"M0 930V880C200 850 380 890 620 872S1000 850 1200 880S1700 846 1920 876V930Z\" fill=\"#9CC98A\" opacity=\".8\"/><rect x=\"250\" y=\"870\" width=\"30\" height=\"60\" fill=\"#B8C4CC\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"284\" y=\"838\" width=\"26\" height=\"92\" fill=\"#A5B4BF\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"314\" y=\"882\" width=\"34\" height=\"48\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"468\" y=\"856\" width=\"28\" height=\"74\" fill=\"#B0BEC8\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"500\" y=\"880\" width=\"34\" height=\"50\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"900\" y=\"888\" width=\"24\" height=\"42\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#6FA657\"/><rect y=\"930\" width=\"1920\" height=\"11\" fill=\"#A5D17B\"/><rect x=\"300.0\" y=\"926\" width=\"200\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"910.0\" y=\"926\" width=\"150\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1270.0\" y=\"926\" width=\"130\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1630.0\" y=\"926\" width=\"120\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><g transform=\"translate(400 930) scale(0.95)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(985 930) scale(0.85)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1335 930) scale(0.75)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1756 930)\"><rect x=\"-26\" y=\"-26\" width=\"52\" height=\"28\" fill=\"#E7E2D6\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M-32 -26L0 -46L32 -26Z\" fill=\"#B4553C\" stroke=\"#14181B\" stroke-width=\"3\"/></g><g transform=\"translate(60 932) scale(1)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(92 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(745 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(820 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1175 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1490 932) scale(0.8)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1880 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846V930H0Z M295 846H505V930H295ZM897 846H1073V930H897ZM1251 846H1419V930H1251Z\" fill-rule=\"evenodd\" fill=\"#35B777\" fill-opacity=\"0.46\"/><path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.55\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"6\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><path d=\"M1419 930L1419 700L1251 700L1251 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-dasharray=\"22 14\"/><path d=\"M1073 930L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 930Z\" fill=\"#C01C78\" fill-opacity=\"0.26\" stroke=\"#C01C78\" stroke-width=\"7\" stroke-linejoin=\"round\" /><path d=\"M505 930L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"0\" y=\"-10\" width=\"1920\" height=\"160\" fill=\"#4A5C6A\" fill-opacity=\"0.26\"/><path d=\"M0 150H1920\" stroke=\"#4A5C6A\" stroke-width=\"7\"/><g transform=\"translate(960 88) scale(.5)\"><g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"550\" r=\"210\" fill=\"#1257C4\" fill-opacity=\"0.12\" stroke=\"#1257C4\" stroke-width=\"13\" /><circle cx=\"960\" cy=\"550\" r=\"130\" fill=\"#1257C4\" fill-opacity=\"0.12\" stroke=\"#1257C4\" stroke-width=\"13\" /><circle cx=\"960\" cy=\"550\" r=\"66\" fill=\"#1257C4\" fill-opacity=\"0.12\" stroke=\"#1257C4\" stroke-width=\"13\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"550\" r=\"190\" fill=\"#1257C4\" fill-opacity=\"0.12\" stroke=\"#1257C4\" stroke-width=\"13\" stroke-dasharray=\"34 22\"/><g transform=\"translate(960 550)\"><circle r=\"34\" fill=\"#1257C4\"/><path d=\"M-18 0H18M0 -18V18\" stroke=\"#fff\" stroke-width=\"9\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "svg": "<g transform=\"translate(560 560)\"><g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g><g transform=\"translate(720 560) rotate(0.0)\"><path d=\"M26 0H544\" stroke=\"#fff\" stroke-width=\"24\"/><path d=\"M30 0H540\" stroke=\"#1D5FA8\" stroke-width=\"12\"/><path d=\"M40 -24L0 0L40 24ZM530 -24L570 0L530 24Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"4\"/></g><g transform=\"translate(1400 640) scale(1.4)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q5",
+       "@q6"
+      ],
+      "svg": "<g transform=\"translate(960 700) scale(1.3)\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"><path d=\"M-170 40C-230 40 -230 -40 -160 -40C-160 -110 -60 -130 -30 -80C0 -140 110 -120 110 -50C190 -60 200 40 130 40Z\"/></g><g transform=\"translate(960 390)\"><g transform=\"scale(0.8)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g><g transform=\"translate(1110 438) rotate(90.0)\"><path d=\"M26 0H136\" stroke=\"#fff\" stroke-width=\"24\"/><path d=\"M30 0H132\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><path d=\"M40 -24L0 0L40 24ZM122 -24L162 0L122 24Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q6",
+       "@q7"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"545\" r=\"165\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M960.0 380.0L960.0 424.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M988.7 382.5L984.5 406.1\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1016.4 390.0L1008.2 412.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1042.5 402.1L1030.5 422.9\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1066.1 418.6L1050.6 437.0\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1086.4 438.9L1068.0 454.4\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1102.9 462.5L1082.1 474.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1115.0 488.6L1092.5 496.8\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1122.5 516.3L1098.9 520.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1125.0 545.0L1081.0 545.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M1122.5 573.7L1098.9 569.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1115.0 601.4L1092.5 593.2\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1102.9 627.5L1082.1 615.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1086.4 651.1L1068.0 635.6\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1066.1 671.4L1050.6 653.0\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1042.5 687.9L1030.5 667.1\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M1016.4 700.0L1008.2 677.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M988.7 707.5L984.5 683.9\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M960.0 710.0L960.0 666.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M931.3 707.5L935.5 683.9\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M903.6 700.0L911.8 677.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M877.5 687.9L889.5 667.1\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M853.9 671.4L869.4 653.0\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M833.6 651.1L852.0 635.6\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M817.1 627.5L837.9 615.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M805.0 601.4L827.5 593.2\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M797.5 573.7L821.1 569.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M795.0 545.0L839.0 545.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M797.5 516.3L821.1 520.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M805.0 488.6L827.5 496.8\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M817.1 462.5L837.9 474.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M833.6 438.9L852.0 454.4\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M853.9 418.6L869.4 437.0\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M877.5 402.1L889.5 422.9\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M903.6 390.0L911.8 412.5\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M931.3 382.5L935.5 406.1\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"960.0\" y=\"346.0\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">N</text><text x=\"1187.0\" y=\"567.0\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">E</text><text x=\"960.0\" y=\"788.0\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">S</text><text x=\"733.0\" y=\"567.0\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"62\" fill=\"#14181B\">W</text><g transform=\"translate(960 545) rotate(250)\"><g transform=\"scale(1.45)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#14181B\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q7",
+       "@q8"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"550\" r=\"180\" fill=\"#1257C4\" fill-opacity=\".08\" stroke=\"#1257C4\" stroke-width=\"10\"/><circle cx=\"960\" cy=\"550\" r=\"154.0\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"46\" stroke-dasharray=\"7 10.279\"/><rect x=\"895\" y=\"485\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"588\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">P</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q8",
+       "@z"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"550\" r=\"190\" fill=\"#D8261C\" fill-opacity=\"0.12\" stroke=\"#D8261C\" stroke-width=\"13\" stroke-dasharray=\"34 22\"/><text x=\"960\" y=\"582\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"92\" fill=\"#D8261C\">TFR</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@z",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930V880C200 850 380 890 620 872S1000 850 1200 880S1700 846 1920 876V930Z\" fill=\"#9CC98A\" opacity=\".8\"/><rect x=\"250\" y=\"870\" width=\"30\" height=\"60\" fill=\"#B8C4CC\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"284\" y=\"838\" width=\"26\" height=\"92\" fill=\"#A5B4BF\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"314\" y=\"882\" width=\"34\" height=\"48\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"468\" y=\"856\" width=\"28\" height=\"74\" fill=\"#B0BEC8\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"500\" y=\"880\" width=\"34\" height=\"50\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"900\" y=\"888\" width=\"24\" height=\"42\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#6FA657\"/><rect y=\"930\" width=\"1920\" height=\"11\" fill=\"#A5D17B\"/><rect x=\"300.0\" y=\"926\" width=\"200\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"910.0\" y=\"926\" width=\"150\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1270.0\" y=\"926\" width=\"130\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1630.0\" y=\"926\" width=\"120\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><g transform=\"translate(400 930) scale(0.95)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(985 930) scale(0.85)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1335 930) scale(0.75)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1756 930)\"><rect x=\"-26\" y=\"-26\" width=\"52\" height=\"28\" fill=\"#E7E2D6\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M-32 -26L0 -46L32 -26Z\" fill=\"#B4553C\" stroke=\"#14181B\" stroke-width=\"3\"/></g><g transform=\"translate(60 932) scale(1)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(92 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(745 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(820 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1175 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1490 932) scale(0.8)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1880 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846V930H0Z M295 846H505V930H295ZM897 846H1073V930H897ZM1251 846H1419V930H1251Z\" fill-rule=\"evenodd\" fill=\"#35B777\" fill-opacity=\"0.46\"/><rect x=\"670\" y=\"862\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"700\" y=\"909\" text-anchor=\"middle\" style=\"font:850 49px Archivo;fill:#fff\">G</text><path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.55\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"6\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><rect x=\"716\" y=\"256\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"326\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">E</text><path d=\"M1419 930L1419 700L1251 700L1251 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-dasharray=\"22 14\"/><rect x=\"1291\" y=\"762\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1335\" y=\"832\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">D</text><path d=\"M1073 930L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 930Z\" fill=\"#C01C78\" fill-opacity=\"0.26\" stroke=\"#C01C78\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"941\" y=\"640\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"985\" y=\"710\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">C</text><path d=\"M505 930L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"356\" y=\"408\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"400\" y=\"478\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">B</text><rect x=\"0\" y=\"-10\" width=\"1920\" height=\"160\" fill=\"#4A5C6A\" fill-opacity=\"0.26\"/><path d=\"M0 150H1920\" stroke=\"#4A5C6A\" stroke-width=\"7\"/><rect x=\"916\" y=\"40\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#4A5C6A\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"110\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">A</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q0>And now, the last quiz.+0.04"
+      ],
+      "text": "The last quiz",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q0>And now, the last quiz.+0.04",
+       "@q1"
+      ],
+      "text": "8 questions",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "text": "At 20,000 ft: which class?",
+      "xy": [
+       1360,
+       330
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "A",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "text": "Which one needs “cleared”?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "text": "B",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "text": "Dashed blue ring?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "text": "D",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "text": "Class D: how far must you see?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r4",
+       "@q5"
+      ],
+      "text": "3 statute miles",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q5",
+       "@q6"
+      ],
+      "text": "How far above a cloud?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r5",
+       "@q6"
+      ],
+      "text": "1,000 ft",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q6",
+       "@q7"
+      ],
+      "text": "Course 250°: odd or even?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r6",
+       "@q7"
+      ],
+      "text": "Even + 500",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q7",
+       "@q8"
+      ],
+      "text": "Prohibited area?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r7",
+       "@q8"
+      ],
+      "text": "Stay out",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q8",
+       "@z"
+      ],
+      "text": "Where do you find a TFR?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@r8",
+       "@z"
+      ],
+      "text": "In the NOTAMs",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@z>You can read the sky now. Good work.+0.04",
+       "@end"
+      ],
+      "text": "Now: Study",
+      "xy": [
+       1360,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q6$+0.1",
+       "@r6-0.1"
+      ],
+      "fs": 32,
+      "a": "@q6$+0.1",
+      "b": "@r6-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q7$+0.1",
+       "@r7-0.1"
+      ],
+      "fs": 32,
+      "a": "@q7$+0.1",
+      "b": "@r7-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       830,
+       700
+      ],
+      "t": [
+       "@q8$+0.1",
+       "@r8-0.1"
+      ],
+      "fs": 32,
+      "a": "@q8$+0.1",
+      "b": "@r8-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "And now, the last quiz. Eight questions about the whole section.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "q1",
+     "text": "Which class is at {20,000|twenty thousand} feet?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r1",
+     "text": "A.",
+     "cite": [
+      "cfr-71-33"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "Which class needs the word cleared?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r2",
+     "text": "B.",
+     "cite": [
+      "cfr-91-131"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Dashed blue ring. Which class?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r3",
+     "text": "D.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "Class D, by day. How far must you see?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r4",
+     "text": "{3|three} miles.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "In Class E below {10,000|ten thousand}: how far above a cloud?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r5",
+     "text": "{1,000|one thousand} feet.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "q6",
+     "text": "Course {250|two hundred fifty}. Odd, or even?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r6",
+     "text": "Even, plus {500|five hundred}.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    },
+    {
+     "id": "q7",
+     "text": "Prohibited area. Go, ask, or stay out?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r7",
+     "text": "Stay out.",
+     "cite": [
+      "cfr-91-133"
+     ]
+    },
+    {
+     "id": "q8",
+     "text": "Where do you find a TFR?",
+     "cite": [],
+     "wait": 1.7
+    },
+    {
+     "id": "r8",
+     "text": "In the NOTAMs.",
+     "cite": [
+      "aim-3-5-3"
+     ]
+    },
+    {
+     "id": "z",
+     "text": "You can read the sky now. Good work. Click Study, and fly these airports yourself.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q6$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q7$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q8$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

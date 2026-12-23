@@ -1,0 +1,1055 @@
+{
+ "id": "as-13-v3",
+ "module": 13,
+ "n": 3,
+ "type": "A whole flight",
+ "title": "Aviationary to Orchard",
+ "music": 1,
+ "poster": 73.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The line on the chart",
+   "about": "The chart from Aviationary to Orchard; the line grows, then small rings mark each boundary on the way",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -6,
+       -14.6,
+       30,
+       5.7
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         "@a1>Let us fly a whole trip.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          22.5,
+          -2
+         ]
+        ],
+        "d": 2.2
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet. With your finger on the line, you ask+0.04",
+         "@end"
+        ],
+        "x": 3.98,
+        "y": -0.35,
+        "r": 52
+       },
+       {
+        "t": [
+         "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet. With your finger on the line, you ask+0.54",
+         "@end"
+        ],
+        "x": 10.4,
+        "y": -0.93,
+        "r": 52
+       },
+       {
+        "t": [
+         "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet. With your finger on the line, you ask+1.04",
+         "@end"
+        ],
+        "x": 18.4,
+        "y": -1.64,
+        "r": 52
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Let us fly a whole trip. From Aviationary to Orchard,+0.04",
+       "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at+0.04"
+      ],
+      "text": "23 miles",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at+0.04",
+       "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet.+0.64"
+      ],
+      "text": "23 miles, 3,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet. With your finger on the line, you ask at every ring:+0.04",
+       "@end"
+      ],
+      "text": "Go, ask first, stay out?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let us fly a whole trip. From Aviationary to Orchard, {23|twenty-three} miles to the east, at {3,500|three thousand five hundred} feet. With your finger on the line, you ask at every ring: go, ask first, or stay out?",
+     "cite": [
+      "aim-3-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Class D: ask first",
+   "about": "3D: your Cessna takes off from Aviationary inside the blue can; the Tower clears it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -7.4,
+      -5.2,
+      2900
+     ],
+     "t": [
+      0.2,
+      -0.2,
+      2050
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 0.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         0.72,
+         1465
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@b2",
+        "p": [
+         0,
+         0.7,
+         1470
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         -1.7,
+         2150
+        ],
+        "hdg": 180,
+        "pitch": 6
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>It starts on the ground. You stand inside Class D already.+0.04",
+       "@b2"
+      ],
+      "svg": "<g transform=\"translate(150 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#FFC02E\"/><circle cx=\"-16\" cy=\"-18\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       250,
+       700
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 330
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>It starts on the ground. You stand+0.04",
+       "@b1>It starts on the ground. You stand inside Class D already.+0.04"
+      ],
+      "text": "You are in Class D",
+      "xy": [
+       700,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>It starts on the ground. You stand inside Class D already.+0.04",
+       "@b2"
+      ],
+      "text": "Ask first",
+      "xy": [
+       700,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "Cleared for takeoff",
+      "xy": [
+       700,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared for takeoff.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It starts on the ground. You stand inside Class D already. So: ask first.",
+     "cite": [
+      "cfr-91-129"
+     ],
+     "gap": 0.5
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, cleared for takeoff.",
+     "cite": [
+      "cfr-91-129"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "b2",
+     "text": "There is your yes. Off you go.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Class E, then the veil",
+   "about": "3D: your Cessna leaves the can to the east, green lamp; then the chart: the airplane crosses the thin magenta ring of the veil",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      3.0,
+      -13.4,
+      6200
+     ],
+     "t": [
+      5.4,
+      0.2,
+      2700
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         1.6,
+         -0.14,
+         3300
+        ],
+        "hdg": 95
+       },
+       {
+        "t": "@c1$+0.4",
+        "p": [
+         6.6,
+         -0.6,
+         3500
+        ],
+        "hdg": 95
+       },
+       {
+        "t": "@end",
+        "p": [
+         9.6,
+         -0.85,
+         3500
+        ],
+        "hdg": 95
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>{4|four} miles out, you leave the can. Now you are in Class E. Nobody has to say yes.+0.04",
+       "@c2"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2",
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call. But your transponder and ADS B Out must be on. They are.+0.04"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call. But your transponder and ADS B Out must be on. They are.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       480,
+       900
+      ],
+      "t": [
+       "@c2",
+       "@end"
+      ],
+      "fs": 32,
+      "w": 900,
+      "h": 560,
+      "s": 1.6,
+      "view": [
+       4,
+       -9,
+       20,
+       6
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": "@c2",
+         "x": 7.4,
+         "y": -0.66,
+         "hdg": 95
+        },
+        {
+         "t": "@end",
+         "x": 13.2,
+         "y": -1.17,
+         "hdg": 95
+        }
+       ],
+       "s": 0.9
+      },
+      "hl": [
+       {
+        "t": [
+         "@c2>{10|ten} miles out comes a thin magenta ring:+0.04",
+         null
+        ],
+        "id": "b-veil"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>{4|four} miles out,+0.04",
+       "@c1>{4|four} miles out, you leave the can. Now you are in Class E. Nobody has to say yes.+0.04"
+      ],
+      "text": "Out of D, into E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>{4|four} miles out, you leave the can. Now you are in Class E. Nobody has to say yes.+0.04",
+       "@c2"
+      ],
+      "text": "Class E: go",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c2>{10|ten} miles out comes a thin magenta ring:+0.04",
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call.+0.04"
+      ],
+      "text": "The veil: no call",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call.+0.04",
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call. But your transponder and ADS B Out must be on. They are.+0.04"
+      ],
+      "text": "Transponder + ADS-B Out: on",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c2>{10|ten} miles out comes a thin magenta ring: the veil. No call. But your transponder and ADS B Out must be on. They are.+0.04",
+       "@end"
+      ],
+      "text": "Go",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 88,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "{4|four} miles out, you leave the can. Now you are in Class E. Nobody has to say yes. Go. And look out, all the time.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "{10|ten} miles out comes a thin magenta ring: the veil. No call. But your transponder and ADS B Out must be on. They are. So: go.",
+     "cite": [
+      "cfr-91-215",
+      "cfr-91-225"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Under the Class B shelf",
+   "about": "3D: your Cessna flies under the wide top layer of Riverbend, toward Orchard; the number 5,000 on the floor above; green lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      10.4,
+      -14.5,
+      3900
+     ],
+     "t": [
+      22.6,
+      -3.6,
+      3550
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 8
+      },
+      "lo": "sfc",
+      "hi": 3000,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 15
+      },
+      "lo": 3000,
+      "hi": 5000,
+      "t": -1,
+      "lid": false,
+      "r0": 8
+     },
+     {
+      "k": "B",
+      "shape": {
+       "type": "circle",
+       "cx": 40,
+       "cy": -6,
+       "r": 22
+      },
+      "lo": 5000,
+      "hi": 10000,
+      "t": -1,
+      "r0": 15
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         15.4,
+         -1.37,
+         3500
+        ],
+        "hdg": 95
+       },
+       {
+        "t": "@end",
+        "p": [
+         20.0,
+         -1.78,
+         3500
+        ],
+        "hdg": 95
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here, its floor is {5,000|five thousand}, and you are at {3,500|three thousand five hundred}. So you fly under it.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>{18|eighteen} miles out: a solid blue ring.+0.04",
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here,+0.04"
+      ],
+      "text": "Class B is above you",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here,+0.04",
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here, its floor is {5,000|five thousand}, and you are at {3,500|three thousand five hundred}. So you fly under it.+0.04"
+      ],
+      "text": "Its floor here: 5,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here, its floor is {5,000|five thousand}, and you are at {3,500|three thousand five hundred}. So you fly under it.+0.04",
+       "@end"
+      ],
+      "text": "Go: under it, 200 knots or less",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here, its floor is {5,000|five thousand}, and you are at+0.04",
+       "@end"
+      ],
+      "text": "3,500 ft",
+      "p": "you",
+      "dx": 0,
+      "dy": 80,
+      "line": false,
+      "kind": "big",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "{18|eighteen} miles out: a solid blue ring. Class B is above you now. But here, its floor is {5,000|five thousand}, and you are at {3,500|three thousand five hundred}. So you fly under it. Go, at {200|two hundred} knots or less.",
+     "cite": [
+      "cfr-91-131",
+      "cfr-91-117"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Orchard",
+   "about": "3D: your Cessna comes down toward the runway of Orchard",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      18.4,
+      -6.4,
+      2600
+     ],
+     "t": [
+      22.6,
+      -1.9,
+      1500
+     ],
+     "hfov": 46
+    },
+    "air": [],
+    "planes": {
+     "you": {
+      "k": 0.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         19.0,
+         -2.62,
+         2250
+        ],
+        "hdg": 80,
+        "pitch": -3
+       },
+       {
+        "t": "@end",
+        "p": [
+         21.6,
+         -2.16,
+         1480
+        ],
+        "hdg": 80,
+        "pitch": -3
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And there is Orchard.+0.04",
+       "@e1>And there is Orchard. No tower. You say where you are, on the frequency from the chart, and you land.+0.04"
+      ],
+      "text": "No tower: say where you are",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>And there is Orchard. No tower. You say where you are, on the frequency from the chart, and you land.+0.04",
+       "@end"
+      ],
+      "text": "Only 1 question on the radio",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And there is Orchard. No tower. You say where you are, on the frequency from the chart, and you land. A whole trip, and only one question on the radio.",
+     "cite": [
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: fly on?",
+   "about": "The chart east of Orchard with the airplane before the next blue ring, marked 100 over 30; after a pause the yellow lamp",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       14,
+       -8.6,
+       36,
+       3.9
+      ],
+      "still": true,
+      "bare": true,
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 21.0,
+         "y": -2.1,
+         "hdg": 95
+        },
+        {
+         "t": "@f2",
+         "x": 24.0,
+         "y": -2.5,
+         "hdg": 95
+        },
+        {
+         "t": "@end",
+         "x": 24.0,
+         "y": -2.5,
+         "hdg": 95
+        }
+       ],
+       "s": 1.2
+      },
+      "rings": [
+       {
+        "t": [
+         "@f1>Your turn. What if you do not land, and fly on to the east, at {3,500|three thousand five hundred}? Look at+0.04",
+         "@end"
+        ],
+        "x": 25.45,
+        "y": -2.6,
+        "r": 70
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@f2>Yellow.+0.04",
+         "@end"
+        ],
+        "id": "b-shelf1"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       845,
+       760
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "Which color?"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@f1>Your turn. What if you do not land, and fly on to the east, at {3,500|three thousand five hundred}? Look at the next ring.+0.04",
+       "@f2"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#FFC02E\"/><circle cx=\"-16\" cy=\"-18\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. What if you do not land, and+0.04",
+       "@f1>Your turn. What if you do not land, and fly on to the east, at+0.04"
+      ],
+      "text": "On to the east",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f1>Your turn. What if you do not land, and fly on to the east, at+0.04",
+       "@f2"
+      ],
+      "text": "East, at 3,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f2>Yellow.+0.04",
+       "@f2>Yellow. The next floor is {3,000|three thousand}. At {3,500|three thousand five hundred} you would fly right into Class B.+0.04"
+      ],
+      "text": "Next floor: 3,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@f2>Yellow. The next floor is {3,000|three thousand}. At {3,500|three thousand five hundred} you would fly right into Class B.+0.04",
+       "@end"
+      ],
+      "text": "Ask first: “cleared”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. What if you do not land, and fly on to the east, at {3,500|three thousand five hundred}? Look at the next ring. Which color?",
+     "cite": [],
+     "wait": 3.0
+    },
+    {
+     "id": "f2",
+     "text": "Yellow. The next floor is {3,000|three thousand}. At {3,500|three thousand five hundred} you would fly right into Class B. So you ask, and wait for cleared. Or you stay lower.",
+     "cite": [
+      "cfr-91-131"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,1005 @@
+{
+ "id": "as-13-v4",
+ "module": 13,
+ "n": 4,
+ "type": "A whole flight",
+ "title": "Cedar Flats to Harlow",
+ "music": 3,
+ "poster": 40,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "Distances and heights on this line are measured in the model of the course: 44 miles, 141 degrees magnetic, highest rock within 2 miles about 5,080 ft."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The line on the chart",
+   "about": "The chart from Cedar Flats to Harlow with the line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.1,
+      "view": [
+       -37,
+       -29.6,
+       20,
+       5.2
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         "@a1>Now a longer one.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -27,
+          2.8
+         ],
+         [
+          6,
+          -26
+         ]
+        ],
+        "d": 3.0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Now a longer one.+0.04",
+       "@a1>Now a longer one. From Cedar Flats, across the end of the mountains, down to Harlow. {44|forty-four} miles.+0.04"
+      ],
+      "text": "Cedar Flats to Harlow",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Now a longer one. From Cedar Flats, across the end of the mountains, down to Harlow. {44|forty-four} miles.+0.04",
+       "@end"
+      ],
+      "text": "First: news and altitude",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now a longer one. From Cedar Flats, across the end of the mountains, down to Harlow. {44|forty-four} miles. This time, you start at home, with the news and the altitude.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "News and altitude",
+   "about": "The chart: the TFR on the ridge appears; the line passes it with room; then course 141 degrees, odd plus 500, 7,500 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -34,
+       -13.4,
+       0,
+       5.8
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         -9,
+         null
+        ],
+        "pts": [
+         [
+          -27,
+          2.8
+         ],
+         [
+          6,
+          -26
+         ]
+        ],
+        "d": 0.1
+       }
+      ],
+      "tfr": [
+       {
+        "t": [
+         "@b1>The news first. A NOTAM:+0.04",
+         null
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The news first.+0.04",
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}.+0.04"
+      ],
+      "text": "NOTAM: a fire on the ridge",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}.+0.04",
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good.+0.04"
+      ],
+      "text": "6 miles away: good",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is+0.04",
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is {141|one hundred forty-one} degrees:+0.04"
+      ],
+      "text": "Course 141°",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is {141|one hundred forty-one} degrees:+0.04",
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is {141|one hundred forty-one} degrees: odd, plus {500|five hundred}. {5,500|five thousand five hundred} is too close to the rocks.+0.04"
+      ],
+      "text": "Odd + 500",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is {141|one hundred forty-one} degrees: odd, plus {500|five hundred}. {5,500|five thousand five hundred} is too close to the rocks.+0.04",
+       "@end"
+      ],
+      "text": "Your altitude: 7,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The news first. A NOTAM: a fire on the ridge. The red circle goes {3|three} miles out, up to {7,500|seven thousand five hundred}. Your line stays {6|six} miles away from its center. Good. Now the altitude. The course is {141|one hundred forty-one} degrees: odd, plus {500|five hundred}. {5,500|five thousand five hundred} is too close to the rocks. So: {7,500|seven thousand five hundred}.",
+     "cite": [
+      "cfr-91-137",
+      "cfr-91-159",
+      "aim-5-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cedar Flats: go",
+   "about": "3D: your Cessna climbs out from Cedar Flats through the magenta fade; green lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -33.6,
+      -4.6,
+      3500
+     ],
+     "t": [
+      -26.2,
+      1.8,
+      2250
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "e700-xyw",
+      "t": -1,
+      "hi": 3600,
+      "o": 0.16
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 0.95,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -27.0,
+         2.9,
+         1500
+        ],
+        "hdg": 150
+       },
+       {
+        "t": "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are,+0.04",
+        "p": [
+         -26.6,
+         2.2,
+         1750
+        ],
+        "hdg": 150,
+        "pitch": 6
+       },
+       {
+        "t": "@end",
+        "p": [
+         -24.6,
+         -0.6,
+         3000
+        ],
+        "hdg": 140,
+        "pitch": 6
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb. {700|seven hundred} feet above the ground, you are in Class E.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Takeoff at Cedar Flats.+0.04",
+       "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb.+0.04"
+      ],
+      "text": "No tower, no permission",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb.+0.04",
+       "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb. {700|seven hundred} feet above the ground, you are in Class E.+0.04"
+      ],
+      "text": "700 ft above the ground: E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb. {700|seven hundred} feet above the ground, you are in Class E.+0.04",
+       "@end"
+      ],
+      "text": "Go",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 90,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Takeoff at Cedar Flats. No tower, so no permission. You say where you are, and you climb. {700|seven hundred} feet above the ground, you are in Class E. Go.",
+     "cite": [
+      "aim-3-2-6",
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Over A-901, past P-901",
+   "about": "3D: your Cessna at 7,500 feet over the magenta alert area; to the right the blue can of the prohibited area; green lamp, then red lamp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -21.8,
+      0.8,
+      11800
+     ],
+     "t": [
+      -8.6,
+      -14.6,
+      4500
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "a-901",
+      "t": -1
+     },
+     {
+      "id": "p-901",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -14.9,
+         -7.8,
+         7500
+        ],
+        "hdg": 131
+       },
+       {
+        "t": "@end",
+        "p": [
+         -8.0,
+         -13.8,
+         7500
+        ],
+        "hdg": 131
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it.+0.04",
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it. Go.+0.04"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it. Go. And there, on your right: P {901|nine hundred one}.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#E5261B\"/><circle cx=\"-16\" cy=\"-160\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Halfway, a magenta area with teeth:+0.04",
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at+0.04"
+      ],
+      "text": "A-901: student pilots",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at+0.04",
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it.+0.04"
+      ],
+      "text": "A-901: up to 6,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it.+0.04",
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it. Go. And there, on your right:+0.04"
+      ],
+      "text": "Go: over it",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it. Go. And there, on your right:+0.04",
+       "@end"
+      ],
+      "text": "P-901: stay out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Halfway, a magenta area with teeth: A {901|nine hundred one}. Student pilots. It ends at {6,000|six thousand}, and you fly over it. Go. And there, on your right: P {901|nine hundred one}. Prohibited. You look at it from {4|four} miles away, and you stay out.",
+     "cite": [
+      "aim-3-4-6",
+      "aim-3-4-2",
+      "cfr-91-133"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Harlow: ask first",
+   "about": "3D: your Cessna comes down toward the two layers of Harlow and calls; Approach answers with the call sign; yellow lamp, then green",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -15.8,
+      -6.4,
+      9400
+     ],
+     "t": [
+      3.6,
+      -23.6,
+      3000
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10.4,
+         -11.7,
+         6900
+        ],
+        "hdg": 131,
+        "pitch": -2
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.4,
+         -16.9,
+         5300
+        ],
+        "hdg": 131,
+        "pitch": -2
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "app": [
+      6,
+      -26,
+      1300
+     ]
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>Now Harlow. Class C, up to {5,200|five thousand two hundred}. You want to land there, so you go down, and you call early, {20|twenty} miles out.+0.04",
+       "@e2"
+      ],
+      "svg": "<g transform=\"translate(150 620) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#FFC02E\"/><circle cx=\"-16\" cy=\"-18\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 620) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#1FA45B\"/><circle cx=\"-16\" cy=\"124\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1160,
+       230,
+       720
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now Harlow.+0.04",
+       "@e1>Now Harlow. Class C, up to {5,200|five thousand two hundred}. You want to land there, so you go down, and you call early, {20|twenty} miles out.+0.04"
+      ],
+      "text": "Class C, up to 5,200 ft",
+      "xy": [
+       660,
+       140
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@e1>Now Harlow. Class C, up to {5,200|five thousand two hundred}. You want to land there, so you go down, and you call early, {20|twenty} miles out.+0.04",
+       "@e2"
+      ],
+      "text": "Ask first",
+      "xy": [
+       660,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "Your call sign: go in",
+      "xy": [
+       660,
+       140
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Harlow Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "two zero miles north-west, six thousand, landing Harlow, with information Bravo.",
+        "t": "@y1>Harlow Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "app",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "m",
+        "s": "Harlow Approach, squawk four two one five.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "n:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now Harlow. Class C, up to {5,200|five thousand two hundred}. You want to land there, so you go down, and you call early, {20|twenty} miles out. Ask first.",
+     "cite": [
+      "cfr-91-130",
+      "aim-3-2-4"
+     ],
+     "gap": 0.5
+    },
+    {
+     "id": "y1",
+     "text": "Harlow Approach, Cessna One Seven Two Alpha Victor, two zero miles north-west, six thousand, landing Harlow, with information Bravo.",
+     "cite": [
+      "aim-3-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Harlow Approach, squawk four two one five.",
+     "cite": [
+      "aim-3-2-4"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "e2",
+     "text": "Your call sign. So you may go in.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in front of the outer ring of Harlow; after a pause: no, it turns and stays outside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -15.8,
+      -6.4,
+      7400
+     ],
+     "t": [
+      3.6,
+      -23.6,
+      2700
+     ],
+     "hfov": 48
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.4,
+         -14.3,
+         4900
+        ],
+        "hdg": 131
+       },
+       {
+        "t": "@f2",
+        "p": [
+         -5.2,
+         -16.2,
+         4900
+        ],
+        "hdg": 131
+       },
+       {
+        "t": "@f2+1.5",
+        "p": [
+         -5.4,
+         -17.6,
+         4900
+        ],
+        "hdg": 225,
+        "bank": 26
+       },
+       {
+        "t": "@end",
+        "p": [
+         -8.4,
+         -19.6,
+         4900
+        ],
+        "hdg": 240
+       }
+      ],
+      "drop": true
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@f1>Your turn. Same trip, but Approach says: aircraft calling, stand by.+0.04",
+       "@f2"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#39424A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1780 560) scale(1.0)\"><rect x=\"-84\" y=\"-226\" width=\"168\" height=\"452\" rx=\"44\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><circle cy=\"142\" r=\"56\" fill=\"#39424A\"/><circle cy=\"0\" r=\"56\" fill=\"#39424A\"/><circle cy=\"-142\" r=\"56\" fill=\"#E5261B\"/><circle cx=\"-16\" cy=\"-160\" r=\"16\" fill=\"#fff\" fill-opacity=\".45\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. Same trip, but Approach says:+0.04",
+       "@f1>Your turn. Same trip, but Approach says: aircraft calling, stand by.+0.04"
+      ],
+      "text": "“Aircraft calling, stand by”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@f2",
+       "@f2>No. They did not say your call sign.+0.04"
+      ],
+      "text": "No call sign: no",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@f2>No. They did not say your call sign.+0.04",
+       "@end"
+      ],
+      "text": "Stay outside, call again",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       560,
+       845,
+       760
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "May you go in?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Same trip, but Approach says: aircraft calling, stand by. May you go in?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f2",
+     "text": "No. They did not say your call sign. You stay outside, and call again.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

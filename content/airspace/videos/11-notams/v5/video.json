@@ -1,0 +1,876 @@
+{
+ "id": "as-11-v5",
+ "module": 11,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Mistakes, and a short quiz",
+ "music": 0,
+ "poster": 18.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "Denver, winter: Mountain Standard Time is UTC minus 7 hours (AIM TBL 4-2-12)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake one: not on my chart",
+   "about": "3D: your Cessna flies toward the ridge with smoke; the red can appears right in front of it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      8200
+     ],
+     "t": [
+      -13.8,
+      -0.4,
+      5000
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "tfr-fire",
+      "t": "@a1>Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there.+0.04",
+      "grow": 1.2
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.4,
+         -5.4,
+         5500
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -9.4,
+         -3.1,
+         5500
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": true
+     }
+    },
+    "fire": {
+     "p": [
+      -14,
+      -0.6
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Three mistakes that many students make.+0.04"
+      ],
+      "text": "3 mistakes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make.+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there.+0.04"
+      ],
+      "text": "1  “Not on my chart”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there.+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there. You know now: a T F R is never printed on the chart.+0.04"
+      ],
+      "text": "A TFR is never printed there",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there. You know now: a T F R is never printed on the chart.+0.04",
+       "@end"
+      ],
+      "text": "Only in the NOTAMs",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there. You know now: a T F R is never printed on the chart. It lives only in the NOTAMs. An app can draw it for you. But that, too, comes from a NOTAM.",
+     "cite": [
+      "aim-3-5-3",
+      "phak-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake two: I looked yesterday",
+   "about": "Drawn: left the evening with a moon, right the morning with a sun; both get a check mark",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect width=\"960\" height=\"1080\" fill=\"#3C5A86\"/><path d=\"M430 330A150 150 0 1 0 590 520A124 124 0 0 1 430 330Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"8\"/><circle cx=\"140\" cy=\"300\" r=\"6\" fill=\"#fff\"/><circle cx=\"250\" cy=\"520\" r=\"6\" fill=\"#fff\"/><circle cx=\"700\" cy=\"280\" r=\"6\" fill=\"#fff\"/><circle cx=\"820\" cy=\"460\" r=\"6\" fill=\"#fff\"/><circle cx=\"180\" cy=\"700\" r=\"6\" fill=\"#fff\"/><circle cx=\"760\" cy=\"660\" r=\"6\" fill=\"#fff\"/><g transform=\"translate(1440 480)\"><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(0)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(45)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(90)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(135)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(180)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(225)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(270)\"/><path d=\"M0 -170V-220\" stroke=\"#F2A900\" stroke-width=\"22\" stroke-linecap=\"round\" transform=\"rotate(315)\"/><circle r=\"124\" fill=\"#FFC629\" stroke=\"#14181B\" stroke-width=\"8\"/></g><rect y=\"880\" width=\"1920\" height=\"200\" fill=\"#6FA657\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: I looked yesterday.+0.04",
+       "@b1>Mistake two: I looked yesterday. But a fire can start in the night.+0.04"
+      ],
+      "svg": "<g transform=\"translate(300 890) scale(1.0)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M0 0C-70 0 -86 -60 -52 -108C-46 -80 -30 -76 -26 -92C-34 -140 6 -170 10 -206C46 -170 40 -130 56 -112C66 -124 66 -136 62 -150C100 -96 84 0 0 0Z\" fill=\"#FF5E1A\"/><path d=\"M4 -4C-34 -4 -38 -44 -14 -70C-8 -54 4 -56 6 -72C10 -92 22 -98 24 -112C54 -76 54 -4 4 -4Z\" fill=\"#FFC629\" stroke=\"none\"/></g><g transform=\"translate(420 900) scale(0.7)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M0 0C-70 0 -86 -60 -52 -108C-46 -80 -30 -76 -26 -92C-34 -140 6 -170 10 -206C46 -170 40 -130 56 -112C66 -124 66 -136 62 -150C100 -96 84 0 0 0Z\" fill=\"#FF5E1A\"/><path d=\"M4 -4C-34 -4 -38 -44 -14 -70C-8 -54 4 -56 6 -72C10 -92 22 -98 24 -112C54 -76 54 -4 4 -4Z\" fill=\"#FFC629\" stroke=\"none\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: I looked yesterday. But a fire can start in the night. So look+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"218\" y=\"708\" width=\"524\" height=\"89\" rx=\"17\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"480\" y=\"775\" text-anchor=\"middle\" style=\"font:800 62px Archivo;fill:#14181B\">When you plan</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: I looked yesterday. But a fire can start in the night. So look when you plan. And look again,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1068\" y=\"748\" width=\"743\" height=\"89\" rx=\"17\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"1440\" y=\"815\" text-anchor=\"middle\" style=\"font:800 62px Archivo;fill:#14181B\">Right before you go</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@b1>Mistake two: I looked yesterday.+0.04"
+      ],
+      "text": "2  “I looked yesterday”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: I looked yesterday. But a fire can start in the night.+0.04",
+       "@end"
+      ],
+      "text": "Look twice",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 86
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake two: I looked yesterday. But a fire can start in the night. So look when you plan. And look again, right before you go.",
+     "cite": [
+      "aim-5-1-3",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake three: the wrong time",
+   "about": "Drawn: a runway from above; first with a thought of 3 PM, then a yellow X at each end: 1500 UTC is 8 AM in Denver",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"0\" width=\"1920\" height=\"1080\" fill=\"#7DB264\"/><path d=\"M0 0L-260 1080H-130L130 0Z\" fill=\"#74A95C\"/><path d=\"M260 0L0 1080H130L390 0Z\" fill=\"#74A95C\"/><path d=\"M520 0L260 1080H390L650 0Z\" fill=\"#74A95C\"/><path d=\"M780 0L520 1080H650L910 0Z\" fill=\"#74A95C\"/><path d=\"M1040 0L780 1080H910L1170 0Z\" fill=\"#74A95C\"/><path d=\"M1300 0L1040 1080H1170L1430 0Z\" fill=\"#74A95C\"/><path d=\"M1560 0L1300 1080H1430L1690 0Z\" fill=\"#74A95C\"/><path d=\"M1820 0L1560 1080H1690L1950 0Z\" fill=\"#74A95C\"/><path d=\"M2080 0L1820 1080H1950L2210 0Z\" fill=\"#74A95C\"/><g transform=\"translate(960 560) scale(1.0)\"><rect x=\"-764.0\" y=\"-119.0\" width=\"1528\" height=\"238\" rx=\"10\" fill=\"#A9C98F\"/><rect x=\"-750.0\" y=\"-105.0\" width=\"1500\" height=\"210\" rx=\"6\" fill=\"#39424A\"/><rect x=\"666.0\" y=\"-85\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"-59\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"-33\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"-7\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"19\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"45\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"666.0\" y=\"71\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"-85\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"-59\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"-33\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"-7\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"19\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"45\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-720.0\" y=\"71\" width=\"54\" height=\"13\" fill=\"#fff\"/><path d=\"M-530.0 0H530.0\" stroke=\"#fff\" stroke-width=\"9\" stroke-dasharray=\"64 46\"/><text transform=\"translate(-600.0 0) rotate(90)\" y=\"24\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"72\" fill=\"#fff\">18</text><text transform=\"translate(600.0 0) rotate(-90)\" y=\"24\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"72\" fill=\"#fff\">36</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is {8|eight} in the morning.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(360.0 560) scale(0.95)\"><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#14181B\" stroke-width=\"58\"/><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#FFC629\" stroke-width=\"42\"/></g><g transform=\"translate(1560.0 560) scale(0.95)\"><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#14181B\" stroke-width=\"58\"/><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#FFC629\" stroke-width=\"42\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred.+0.04",
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time.+0.04"
+      ],
+      "svg": "<g transform=\"translate(1300 330)\"><path d=\"M-260 -110H260V80H-100L-170 160L-160 80H-260Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"54\" fill=\"#14181B\">3 PM? I have time</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred.+0.04"
+      ],
+      "text": "3  The wrong time",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time.+0.04",
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is+0.04"
+      ],
+      "text": "1500 UTC",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is+0.04",
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is {8|eight} in the morning. It is+0.04"
+      ],
+      "text": "1500 UTC = 8 AM in Denver",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is {8|eight} in the morning. It is+0.04",
+       "@end"
+      ],
+      "text": "Closed already",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake three: the time. The NOTAM says: closed from {15|fifteen} hundred. You think: {3|three} in the afternoon, I have time. But it is U T C. In Denver, in winter, that is {8|eight} in the morning. It is closed already.",
+     "cite": [
+      "aim-4-2-12",
+      "aim-5-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Quick quiz",
+   "about": "Six questions with drawings; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "svg": "<path d=\"M640 700C760 560 860 470 960 440C1060 470 1160 560 1280 700Z\" fill=\"#8B7355\" stroke=\"#14181B\" stroke-width=\"6\"/><g transform=\"translate(960 470) scale(0.8)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M0 0C-70 0 -86 -60 -52 -108C-46 -80 -30 -76 -26 -92C-34 -140 6 -170 10 -206C46 -170 40 -130 56 -112C66 -124 66 -136 62 -150C100 -96 84 0 0 0Z\" fill=\"#FF5E1A\"/><path d=\"M4 -4C-34 -4 -38 -44 -14 -70C-8 -54 4 -56 6 -72C10 -92 22 -98 24 -112C54 -76 54 -4 4 -4Z\" fill=\"#FFC629\" stroke=\"none\"/></g><g transform=\"translate(1050 500) scale(0.6)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M0 0C-70 0 -86 -60 -52 -108C-46 -80 -30 -76 -26 -92C-34 -140 6 -170 10 -206C46 -170 40 -130 56 -112C66 -124 66 -136 62 -150C100 -96 84 0 0 0Z\" fill=\"#FF5E1A\"/><path d=\"M4 -4C-34 -4 -38 -44 -14 -70C-8 -54 4 -56 6 -72C10 -92 22 -98 24 -112C54 -76 54 -4 4 -4Z\" fill=\"#FFC629\" stroke=\"none\"/></g><g transform=\"translate(880 505) scale(0.6)\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M0 0C-70 0 -86 -60 -52 -108C-46 -80 -30 -76 -26 -92C-34 -140 6 -170 10 -206C46 -170 40 -130 56 -112C66 -124 66 -136 62 -150C100 -96 84 0 0 0Z\" fill=\"#FF5E1A\"/><path d=\"M4 -4C-34 -4 -38 -44 -14 -70C-8 -54 4 -56 6 -72C10 -92 22 -98 24 -112C54 -76 54 -4 4 -4Z\" fill=\"#FFC629\" stroke=\"none\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "svg": "<g transform=\"translate(0 -20)\"><g transform=\"translate(960 560) scale(1.0)\"><rect x=\"-614.0\" y=\"-109.0\" width=\"1228\" height=\"218\" rx=\"10\" fill=\"#A9C98F\"/><rect x=\"-600.0\" y=\"-95.0\" width=\"1200\" height=\"190\" rx=\"6\" fill=\"#39424A\"/><rect x=\"516.0\" y=\"-75\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"516.0\" y=\"-49\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"516.0\" y=\"-23\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"516.0\" y=\"3\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"516.0\" y=\"29\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"516.0\" y=\"55\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"-75\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"-49\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"-23\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"3\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"29\" width=\"54\" height=\"13\" fill=\"#fff\"/><rect x=\"-570.0\" y=\"55\" width=\"54\" height=\"13\" fill=\"#fff\"/><path d=\"M-380.0 0H380.0\" stroke=\"#fff\" stroke-width=\"9\" stroke-dasharray=\"64 46\"/><text transform=\"translate(-450.0 0) rotate(90)\" y=\"24\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"72\" fill=\"#fff\">18</text><text transform=\"translate(450.0 0) rotate(-90)\" y=\"24\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"72\" fill=\"#fff\">36</text></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "svg": "<g transform=\"translate(960 560) scale(0.72) rotate(-3)\"><rect x=\"-370\" y=\"-250\" width=\"760\" height=\"530\" rx=\"10\" fill=\"#C9D2D8\"/><rect x=\"-390\" y=\"-270\" width=\"760\" height=\"530\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"-10\" y=\"-150\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"130\" fill=\"#14181B\">NOTAM</text><path d=\"M-350 -118H330\" stroke=\"#14181B\" stroke-width=\"7\"/><rect x=\"-350\" y=\"-84\" width=\"330\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"-40\" width=\"290\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"4\" width=\"250\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"48\" width=\"330\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"92\" width=\"290\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"136\" width=\"250\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"-350\" y=\"180\" width=\"330\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"-84\" width=\"290\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"-40\" width=\"250\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"4\" width=\"330\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"48\" width=\"290\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"92\" width=\"250\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"136\" width=\"330\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/><rect x=\"0\" y=\"180\" width=\"290\" height=\"20\" rx=\"6\" fill=\"#B8C4CC\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "svg": "<g transform=\"translate(960 540)\"><circle r=\"170\" fill=\"#FFFDF7\" stroke=\"#1257C4\" stroke-width=\"16\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(0)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(30)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(60)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(90)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(120)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(150)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(180)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(210)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(240)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(270)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(300)\"/><path d=\"M0 -146V-126\" stroke=\"#14181B\" stroke-width=\"8\" transform=\"rotate(330)\"/><path d=\"M0 0V-78\" stroke=\"#14181B\" stroke-width=\"17\" stroke-linecap=\"round\" transform=\"rotate(90)\"/><path d=\"M0 0V-118\" stroke=\"#14181B\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle r=\"12\" fill=\"#14181B\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q5",
+       "@q6"
+      ],
+      "svg": "<path d=\"M700 420A260 60 0 0 1 1220 420V690A260 60 0 0 1 700 690Z\" fill=\"#D3281C\" fill-opacity=\".22\" stroke=\"#D3281C\" stroke-width=\"9\"/><path d=\"M700 420A260 60 0 0 0 1220 420\" fill=\"none\" stroke=\"#D3281C\" stroke-width=\"9\"/><g transform=\"translate(960 570)\"><g transform=\"scale(0.7)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q6",
+       "@z"
+      ],
+      "svg": "<g transform=\"translate(960 540) scale(.62)\"><rect x=\"-135\" y=\"-280\" width=\"270\" height=\"540\" rx=\"40\" fill=\"#14181B\"/><rect x=\"-114\" y=\"-236\" width=\"228\" height=\"440\" rx=\"10\" fill=\"#DCEBFA\"/><circle cy=\"-20\" r=\"80\" fill=\"#1E7A46\"/><path d=\"M-30 -46C-30 0 0 26 34 18L38 -6L14 -18L4 -6C-6 -10 -14 -20 -16 -30L-4 -38L-10 -62Z\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "svg": "<g transform=\"translate(510.0 540) scale(0.86)\"><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#14181B\" stroke-width=\"58\"/><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#FFC629\" stroke-width=\"42\"/></g><g transform=\"translate(1410.0 540) scale(0.86)\"><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#14181B\" stroke-width=\"58\"/><path d=\"M-80 -80L80 80M80 -80L-80 80\" stroke=\"#FFC629\" stroke-width=\"42\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q1"
+      ],
+      "text": "6 questions",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "text": "Wildfire TFR: who may go in?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "Fire airplanes, police, a few others",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "text": "CLSD means?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "text": "Closed",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "text": "Where do you find a TFR?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "text": "In the NOTAMs",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "text": "NOTAM times: local or UTC?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r4",
+       "@q5"
+      ],
+      "text": "UTC",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q5",
+       "@q6"
+      ],
+      "text": "TFR to 7,500 ft, you at 6,500: allowed?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r5",
+       "@q6"
+      ],
+      "text": "No: you are inside",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q6",
+       "@z"
+      ],
+      "text": "Who reads you the news?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@r6",
+       "@z"
+      ],
+      "text": "Flight Service",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@z+0.1",
+       "@end"
+      ],
+      "text": "Next: the rules of the air",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       780,
+       700
+      ],
+      "t": [
+       "@q6$+0.1",
+       "@r6-0.1"
+      ],
+      "fs": 32,
+      "a": "@q6$+0.1",
+      "b": "@r6-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "And now six short questions.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "q1",
+     "text": "A wildfire T F R. Who may go in?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r1",
+     "text": "Fire airplanes, the police, and a few others.",
+     "cite": [
+      "cfr-91-137"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "What does C L S D mean?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r2",
+     "text": "Closed.",
+     "cite": [
+      "aim-5-1-3"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Where do you find a T F R?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r3",
+     "text": "In the NOTAMs.",
+     "cite": [
+      "aim-3-5-3"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "The times in a NOTAM: local time, or U T C?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r4",
+     "text": "U T C.",
+     "cite": [
+      "aim-4-2-12"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "A T F R goes up to {7,500|seven thousand five hundred} feet. You are at {6,500|six thousand five hundred}, on a training flight. Allowed?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r5",
+     "text": "No. You are inside it.",
+     "cite": [
+      "cfr-91-137"
+     ]
+    },
+    {
+     "id": "q6",
+     "text": "Who can read you the news on the phone?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r6",
+     "text": "Flight Service.",
+     "cite": [
+      "aim-5-1-3"
+     ]
+    },
+    {
+     "id": "z",
+     "text": "Next, the rules of the air. How high, how low, and who goes first.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q6$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

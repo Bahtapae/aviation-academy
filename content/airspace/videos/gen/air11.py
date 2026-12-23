@@ -43,7 +43,7 @@ def HOT(q, y=870, size=66, s=None): x, w_ = q; return f'<rect x="{x - 14:.0f}" y
 
 
 def v1():
-    v = AIR(F + '/v1', 11, 1, 'Key idea', 'NOTAMs: the news of the day', music=1, poster=44, verify=['Sectional charts are revised every 56 days (AIM 9-1-5), so "up to eight weeks old" is our own arithmetic.']); S, E = v.S, v.E
+    v = AIR(F + '/v1', 11, 1, 'Key idea', 'NOTAMs: the news of the day', music=1, poster=38, verify=['Sectional charts are revised every 56 days (AIM 9-1-5), so "up to eight weeks old" is our own arithmetic.']); S, E = v.S, v.E
     a1 = v.n('a1', 'A new chart comes out every 56 days. So the one in your bag can be weeks old. And since then, things have changed. A runway is closed. A crane stands next to an airport. And today, a fire burns on the ridge. How does a pilot find out?', 'aim-9-1-5', 'aim-5-1-3')
     v.sh('SCENE', 'Since the chart was printed', 'The chart; then drawn one after another: a runway with a yellow X at each end, a tall crane, a fire on a hill', flat('sky', cards=[chart(V_ALL, t=[.05, S('a1', 'A runway')], s=2.0)], marks=[html([S('a1', 'A runway'), S('a1', 'A crane')], GRASS + RWY() + X2()), html([S('a1', 'A crane'), '@end'], CLOUDS_() + '<rect y="860" width="1920" height="220" fill="#6FA657"/><rect y="860" width="1920" height="12" fill="#A5D17B"/>' + f'<g transform="translate(520 862)">{CRANE}</g>'), html([S('a1', 'And today'), '@end'], '<path d="M980 862C1120 700 1200 560 1330 520C1440 500 1560 640 1900 862Z" fill="#8B7355" stroke="#14181B" stroke-width="6"/><path d="M1330 500C1260 380 1420 330 1360 220C1330 150 1420 90 1500 60" fill="none" stroke="#6B7178" stroke-width="80" stroke-linecap="round" opacity=".5"/>' + FLAME(1330, 540, .9) + FLAME(1430, 580, .7) + FLAME(1240, 590, .7))], words=[lab([S('a1', 'every 56'), S('a1', 'So the one')], 'New chart: every 56 days', fs=70), lab([S('a1', 'So the one'), S('a1', 'A runway')], 'Yours can be weeks old', fs=70), lab([S('a1', 'A runway', .2), S('a1', 'A crane')], 'Runway closed', fs=74), lab([S('a1', 'How does'), '@end'], 'How do you find out?', kind='big hot', x=860, fs=74)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Think of a road map, and the traffic news. The map shows all the roads. But the news says: today, the bridge is closed. You need both.')
@@ -67,7 +67,7 @@ def v1():
 
 
 def v2():
-    v = AIR(F + '/v2', 11, 2, 'How it works', 'Read a NOTAM, one piece at a time', music=2, poster=30, verify=[MADE]); S, E = v.S, v.E
+    v = AIR(F + '/v2', 11, 2, 'How it works', 'Read a NOTAM, one piece at a time', music=2, poster=34, verify=[MADE]); S, E = v.S, v.E
     T1 = ['!XYZ', 'XYZ', 'RWY', '18/36', 'CLSD', '2612231500-2612232200']; ST, BX = LINE(T1); on_ = lambda i, a, b: html([a, b], HOT(BX[i], s=T1[i]))
     a1 = v.n('a1', 'At first, a NOTAM looks like a secret code. It is not. It is only very short. Look, here is one. We take it apart, piece by piece.', 'aim-5-1-3')
     v.sh('SCENE', 'It looks like a code', 'A white strip with one short line of letters and numbers', flat('sky', marks=[html([.05, '@end'], CLOUDS_()), html([.3, '@end'], LINE(T1, y=560)[0])], words=[lab([S('a1', 'It is not'), S('a1', 'Look')], 'Not secret. Only short.', y=300, fs=76), lab([S('a1', 'We take'), '@end'], 'Piece by piece', y=300, kind='big hot', fs=80)]), [a1], sfx=QUIET)
@@ -135,7 +135,7 @@ def v4():
 
 
 def v5():
-    v = AIR(F + '/v5', 11, 5, 'Mistakes and recap', 'Mistakes, and a short quiz', music=0, poster=22, verify=['Denver, winter: Mountain Standard Time is UTC minus 7 hours (AIM TBL 4-2-12).']); S, E = v.S, v.E
+    v = AIR(F + '/v5', 11, 5, 'Mistakes and recap', 'Mistakes, and a short quiz', music=0, poster=18, verify=['Denver, winter: Mountain Standard Time is UTC minus 7 hours (AIM TBL 4-2-12).']); S, E = v.S, v.E
     a1 = v.n('a1', 'Three mistakes that many students make. Mistake one: it is not on my chart, so it is not there. You know now: a T F R is never printed on the chart. It lives only in the NOTAMs. An app can draw it for you. But that, too, comes from a NOTAM.', 'aim-3-5-3', 'phak-15')
     v.sh('SCENE', 'Mistake one: not on my chart', '3D: your Cessna flies toward the ridge with smoke; the red can appears right in front of it', reg(FCAM, [on(TFR, S('a1', 'You know'))], {'you': pl((0, (-5.4, -5.4, 5500), 300), ('@end', (-9.4, -3.1, 5500), 300), k=1.2)}, fire=FIRE, words=[lab([.2, S('a1', 'Mistake one')], '3 mistakes', fs=92), lab([S('a1', 'Mistake one'), S('a1', 'You know')], '1  “Not on my chart”', color='no', fs=76), lab([S('a1', 'You know'), S('a1', 'It lives')], 'A TFR is never printed there', fs=70), lab([S('a1', 'It lives'), '@end'], 'Only in the NOTAMs', kind='big hot', fs=78)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'Mistake two: I looked yesterday. But a fire can start in the night. So look when you plan. And look again, right before you go.', 'aim-5-1-3', 'cfr-91-103')

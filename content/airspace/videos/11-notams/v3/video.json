@@ -1,0 +1,973 @@
+{
+ "id": "as-11-v3",
+ "module": 11,
+ "n": 3,
+ "type": "How it works",
+ "title": "TFR: a fence for a few hours or days",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "Only a disaster relief TFR under 14 CFR 91.137(a)(2) is shown in detail. Its short list has five cases; the video names two and says there are a few more.",
+  "The size of the TFR here (3 NM, up to 7,500 ft MSL) is fictional. The AIM says normally within 2,000 ft of the surface and 3 NM."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A fence that comes and goes",
+   "about": "3D: the ridge near Aviationary; a red can appears, and then goes away again",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      8200
+     ],
+     "t": [
+      -13.8,
+      -0.4,
+      5000
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "tfr-fire",
+      "t": [
+       "@a1>Some news closes a piece of sky.+0.04",
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time. Restriction means: you may not simply fly in. It is a fence that comes today,+0.04"
+      ]
+     }
+    ],
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@a1>Some news closes a piece of sky. That is a T F R:+0.04",
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction.+0.04"
+      ],
+      "text": "TFR: temporary flight restriction",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction.+0.04",
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time.+0.04"
+      ],
+      "text": "Only for some time",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time.+0.04",
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time. Restriction means: you may not simply fly in.+0.04"
+      ],
+      "text": "You may not simply fly in",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time. Restriction means: you may not simply fly in.+0.04",
+       "@end"
+      ],
+      "text": "Here today, gone tomorrow",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Some news closes a piece of sky. That is a T F R: a temporary flight restriction. Temporary means: only for some time. Restriction means: you may not simply fly in. It is a fence that comes today, and is gone tomorrow.",
+     "cite": [
+      "aim-3-5-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A fire on the ridge",
+   "about": "3D: smoke rises from the ridge; a yellow airplane flies low past the fire; your Cessna comes closer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      8200
+     ],
+     "t": [
+      -13.8,
+      -0.4,
+      5000
+     ],
+     "hfov": 50
+    },
+    "air": [],
+    "planes": {
+     "p1": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -19.4,
+         -2.6,
+         5900
+        ],
+        "hdg": 76
+       },
+       {
+        "t": 7,
+        "p": [
+         -14.8,
+         -1.5,
+         5400
+        ],
+        "hdg": 78,
+        "bank": -6
+       },
+       {
+        "t": 11,
+        "p": [
+         -11.0,
+         -0.6,
+         5500
+        ],
+        "hdg": 60,
+        "bank": -34
+       },
+       {
+        "t": 15,
+        "p": [
+         -9.8,
+         2.8,
+         6200
+        ],
+        "hdg": 350,
+        "bank": -34
+       },
+       {
+        "t": 22,
+        "p": [
+         -13.6,
+         6,
+         6600
+        ],
+        "hdg": 280
+       }
+      ],
+      "drop": true,
+      "tint": "#E0A21E"
+     },
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.6,
+         -6.4,
+         5000
+        ],
+        "hdg": 312
+       },
+       {
+        "t": 26,
+        "p": [
+         -10.8,
+         -3.0,
+         5000
+        ],
+        "hdg": 312
+       }
+      ],
+      "drop": true,
+      "t": [
+       "@b1>Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard.-0.36",
+       99
+      ]
+     }
+    },
+    "fire": {
+     "p": [
+      -14,
+      -0.6
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Why? Look here.+0.04",
+       "@b1>Why? Look here. A fire burns on the ridge.+0.04"
+      ],
+      "text": "A wildfire",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Why? Look here. A fire burns on the ridge.+0.04",
+       "@b1>Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard.+0.04"
+      ],
+      "text": "Low, smoke, hard turns",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@b1>Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard.+0.04",
+       "@b1>Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard. Now think of a small Cessna that comes to take pictures.+0.04"
+      ],
+      "text": "And then you?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard. Now think of a small Cessna that comes to take pictures.+0.04",
+       "@end"
+      ],
+      "text": "Very dangerous",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Why? Look here. A fire burns on the ridge. Airplanes fight it. They fly low, through smoke, and they turn hard. Now think of a small Cessna that comes to take pictures. That can end very badly.",
+     "cite": [
+      "aim-3-5-3",
+      "cfr-91-137"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The can around the fire",
+   "about": "3D: the red can grows around the fire, 3 miles, up to 7,500 feet; your Cessna turns away outside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      8200
+     ],
+     "t": [
+      -13.8,
+      -0.4,
+      5000
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "tfr-fire",
+      "t": "@c1>So the FAA+0.04",
+      "grow": 1.2
+     }
+    ],
+    "planes": {
+     "p1": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -16.4,
+         -3.0,
+         5600
+        ],
+        "hdg": 60
+       },
+       {
+        "t": 9,
+        "p": [
+         -12.2,
+         -0.8,
+         5400
+        ],
+        "hdg": 60,
+        "bank": 8
+       },
+       {
+        "t": 16,
+        "p": [
+         -11.6,
+         2.0,
+         6000
+        ],
+        "hdg": 330,
+        "bank": -30
+       },
+       {
+        "t": 24,
+        "p": [
+         -15.4,
+         2.0,
+         6300
+        ],
+        "hdg": 240,
+        "bank": -30
+       },
+       {
+        "t": 34,
+        "p": [
+         -16.6,
+         -2.4,
+         5800
+        ],
+        "hdg": 120,
+        "bank": -20
+       }
+      ],
+      "drop": true,
+      "tint": "#E0A21E"
+     },
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.8,
+         -6.2,
+         5000
+        ],
+        "hdg": 312
+       },
+       {
+        "t": "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in? The airplanes that fight the fire. The police. And a few others on a short list.+0.04",
+        "p": [
+         -9.0,
+         -4.4,
+         5000
+        ],
+        "hdg": 312
+       },
+       {
+        "t": "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in? The airplanes that fight the fire. The police. And a few others on a short list.+2.24",
+        "p": [
+         -9.3,
+         -5.4,
+         5000
+        ],
+        "hdg": 210,
+        "bank": -28
+       },
+       {
+        "t": "@end",
+        "p": [
+         -10.6,
+         -7.6,
+         5000
+        ],
+        "hdg": 210
+       }
+      ],
+      "drop": true
+     }
+    },
+    "fire": {
+     "p": [
+      -14,
+      -0.6
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>So the FAA puts a red can around the fire. Here, it is+0.04",
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around,+0.04"
+      ],
+      "text": "3 miles around",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around,+0.04",
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet.+0.04"
+      ],
+      "text": "Ground to 7,500 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in?+0.04",
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in? The airplanes that fight the fire. The police. And a few others on a short list.+0.04"
+      ],
+      "text": "Fire airplanes, police, a few others",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c1>So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in? The airplanes that fight the fire. The police. And a few others on a short list.+0.04",
+       "@end"
+      ],
+      "text": "You: stay out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 82,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So the FAA puts a red can around the fire. Here, it is {3|three} miles around, from the ground up to {7,500|seven thousand five hundred} feet. Who may go in? The airplanes that fight the fire. The police. And a few others on a short list. A training flight is not on it.",
+     "cite": [
+      "cfr-91-137",
+      "aim-3-5-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Other reasons",
+   "about": "Drawn: three tiles: a presidential airplane, a rocket, a stadium",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>There are other reasons.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"120\" y=\"300\" width=\"480\" height=\"480\" rx=\"40\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><g transform=\"translate(360 520)\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M-196 -6L-224 -84H-182L-132 -20Z\" fill=\"#1D5FA8\"/><path d=\"M-200 -8C-150 -26 -120 -28 -80 -28H130C170 -26 196 -8 200 2C196 12 170 24 130 26H-80C-140 24 -180 10 -200 -2Z\" fill=\"#fff\"/><path d=\"M-198 0C-120 8 100 10 198 4C190 14 170 24 130 26H-80C-140 24 -180 10 -198 0Z\" fill=\"#8CC6EA\"/><path d=\"M-24 6L-96 66H-58L52 12Z\" fill=\"#DDE5EB\"/></g><text x=\"360\" y=\"720\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"50\" fill=\"#14181B\">The President</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>There are other reasons. The President comes to town.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"720\" y=\"300\" width=\"480\" height=\"480\" rx=\"40\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><g transform=\"translate(960 506)\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M-34 90L-70 130V60L-34 20ZM34 90L70 130V60L34 20Z\" fill=\"#C62A1F\"/><path d=\"M-36 100V-80C-36 -130 -12 -160 0 -174C12 -160 36 -130 36 -80V100Z\" fill=\"#fff\"/><circle cy=\"-60\" r=\"17\" fill=\"#8CC6EA\"/></g><text x=\"960\" y=\"738\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"50\" fill=\"#14181B\">A rocket</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>There are other reasons. The President comes to town. A rocket goes to space.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1320\" y=\"300\" width=\"480\" height=\"480\" rx=\"40\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><g transform=\"translate(1560 540)\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M-196 -40C-196 -130 196 -130 196 -40V60C196 130 -196 130 -196 60Z\" fill=\"#B8C4CC\"/><ellipse cy=\"-40\" rx=\"196\" ry=\"70\" fill=\"#DDE5EB\"/><ellipse cy=\"-34\" rx=\"128\" ry=\"42\" fill=\"#6FA657\"/><path d=\"M0 -76V8M-44 -34A44 15 0 0 0 44 -34A44 15 0 0 0 -44 -34\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-170 -120V-190M170 -120V-190\" /><rect x=\"-198\" y=\"-214\" width=\"56\" height=\"30\" fill=\"#FFC629\"/><rect x=\"142\" y=\"-214\" width=\"56\" height=\"30\" fill=\"#FFC629\"/></g><text x=\"1560\" y=\"738\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"850\" font-size=\"46\" fill=\"#14181B\">Big game, air show</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>There are other reasons. The President comes to town. A rocket goes to space. A very big game, or an air show.+0.04"
+      ],
+      "text": "Other reasons",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@d1>There are other reasons. The President comes to town. A rocket goes to space. A very big game, or an air show.+0.04",
+       "@end"
+      ],
+      "text": "The sky can close",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "There are other reasons. The President comes to town. A rocket goes to space. A very big game, or an air show. Then, too, a piece of sky can close.",
+     "cite": [
+      "cfr-91-141",
+      "cfr-91-143",
+      "cfr-91-145",
+      "aim-3-5-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It is not on your chart",
+   "about": "The chart around the ridge, with nothing on it; then the red circle from the NOTAM appears, and an airplane flies into it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -33,
+       -11.4,
+       6,
+       10.5
+      ],
+      "still": true,
+      "bare": true,
+      "tfr": [
+       {
+        "t": [
+         "@e1>And here is the trap. A T F R is not printed on your chart.+0.04",
+         null
+        ]
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -2.4,
+         "y": 0.2,
+         "hdg": 276
+        },
+        {
+         "t": "@e1>And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs.+0.04",
+         "x": -5.6,
+         "y": 0.6,
+         "hdg": 276
+        },
+        {
+         "t": "@end",
+         "x": -13.4,
+         "y": 1.4,
+         "hdg": 276
+        }
+       ],
+       "s": 1.2
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And here is the trap. A T F R is+0.04",
+       "@e1>And here is the trap. A T F R is not printed on your chart.+0.04"
+      ],
+      "text": "Not on your chart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@e1>And here is the trap. A T F R is not printed on your chart.+0.04",
+       "@e1>And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs.+0.04"
+      ],
+      "text": "Only in the NOTAMs",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@e1>And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs.+0.04",
+       "@e1>And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs. So the pilot who does not look flies right in, and does not even know it.+0.04"
+      ],
+      "text": "No look? You fly right in",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@e1>And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs. So the pilot who does not look flies right in, and does not even know it.+0.04",
+       "@end"
+      ],
+      "text": "It has really happened",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And here is the trap. A T F R is not printed on your chart. You find it only in the NOTAMs. So the pilot who does not look flies right in, and does not even know it. This has really happened. Some pilots then lost their license for a while.",
+     "cite": [
+      "aim-3-5-3",
+      "phak-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: over the top",
+   "about": "3D: your Cessna above the red can; after a pause: yes; then lower, inside the height of the can: no",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -7.0,
+      -15.4,
+      9800
+     ],
+     "t": [
+      -14,
+      0.4,
+      7300
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "tfr-fire",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.8,
+         -1.8,
+         8500
+        ],
+        "hdg": 278
+       },
+       {
+        "t": "@f2",
+        "p": [
+         -12.2,
+         -1.5,
+         8500
+        ],
+        "hdg": 278
+       },
+       {
+        "t": "@f2+1.6",
+        "p": [
+         -12.6,
+         -1.5,
+         6500
+        ],
+        "hdg": 278
+       },
+       {
+        "t": "@end",
+        "p": [
+         -13.6,
+         -1.4,
+         6500
+        ],
+        "hdg": 278
+       }
+      ],
+      "drop": true
+     }
+    },
+    "fire": {
+     "p": [
+      -14,
+      -0.6
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. You are above this fire, at+0.04",
+       "@f2"
+      ],
+      "text": "8,500 ft",
+      "p": "you",
+      "dx": 230,
+      "dy": 10,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f2>And at+0.04",
+       "@end"
+      ],
+      "text": "6,500 ft",
+      "p": "you",
+      "dx": 230,
+      "dy": 10,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@r1",
+       "@f2"
+      ],
+      "text": "Yes: it ends at 7,500 ft",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@r2",
+       "@end"
+      ],
+      "text": "No: you are inside",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       580,
+       845,
+       760
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Is it allowed?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       580,
+       845,
+       760
+      ],
+      "t": [
+       "@f2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Is it allowed?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are above this fire, at {8,500|eight thousand five hundred} feet. Is that allowed?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "r1",
+     "text": "Yes. The can ends at {7,500|seven thousand five hundred}.",
+     "cite": [
+      "cfr-91-137"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "And at {6,500|six thousand five hundred}?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r2",
+     "text": "No. Then you are inside.",
+     "cite": [
+      "cfr-91-137"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,818 @@
+{
+ "id": "ap-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Changing to someone else",
+ "music": 3,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Going back to the last frequency when nobody answers is common practice; AIM 4-2-3 says to check your radios and try again."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Contact Tower",
+   "about": "3D: your Cessna waits near the runway; Ground tells you to contact Tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      1462,
+      8
+     ],
+     "t": [
+      -60,
+      1530,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         1497,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "contact Tower, one one eight point three.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "w:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, contact Tower, one one eight point three.",
+     "cite": [
+      "pcg",
+      "aim-4-3-14"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a1",
+     "text": "You will hear this on every flight. It means: you are finished with me. Go and talk to someone else.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four steps",
+   "about": "The drawn radio: Ground is active and Tower waits in standby; the numbers swap at step two; the four steps are named one by one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       110,
+       80,
+       1700
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "121.70",
+        "sby": ""
+       }
+      },
+      "keys": [
+       {
+        "t": "@y1>One one eight point three,",
+        "set": {
+         "com1": {
+          "sby": "118.30"
+         }
+        },
+        "press": "tune1"
+       },
+       {
+        "t": "@b2>Two:+0.04",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b2>Two:-0.26",
+         "@b3"
+        ],
+        "k": "flip1"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Four steps. One:+0.04",
+       "@b2"
+      ],
+      "text": "1  Say it back",
+      "xy": [
+       960,
+       620
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b2",
+       "@b3"
+      ],
+      "text": "2  Swap",
+      "xy": [
+       960,
+       620
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b3",
+       "@b4"
+      ],
+      "text": "3  Listen",
+      "xy": [
+       960,
+       620
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b4",
+       "@end"
+      ],
+      "text": "4  Call",
+      "xy": [
+       960,
+       620
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "One one eight point three, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": true
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff."
+       }
+      ],
+      "strip": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Four steps. One: say the number back. Do not just disappear, or they will wonder if you heard it.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "One one eight point three, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Two: swap the number on your radio.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Three: listen first. Somebody may be talking.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "Four: call.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Contact or monitor",
+   "about": "3D: your Cessna near the runway; the word monitor lights up in the call; then two rows: contact means go and talk, monitor means go and listen",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      1462,
+      8
+     ],
+     "t": [
+      -60,
+      1530,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         1497,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       900,
+       90,
+       950
+      ],
+      "t": "@c2-0.2",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@c2",
+        "b": "Contact",
+        "s": "Go there and talk.",
+        "tone": "ok",
+        "st": "@c2>Contact means:+0.04"
+       },
+       {
+        "t": "@c2>Contact means: go there and talk.+0.04",
+        "b": "Monitor",
+        "s": "Go there and only listen.",
+        "note": "They will call you.",
+        "st": "@c2>Contact means: go there and talk. Monitor means: go there and-0.36",
+        "nt": "@c2>Contact means: go there and talk. Monitor means: go there and only listen. Do not call. They know about you, and+0.04"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "m",
+        "s": "monitor",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "Tower, one one eight point three.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, monitor"
+       }
+      ],
+      "hl": [
+       "m:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now one word changes everything. Listen.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, monitor Tower, one one eight point three.",
+     "cite": [
+      "pcg",
+      "aim-4-3-14"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "c2",
+     "text": "Contact means: go there and talk. Monitor means: go there and only listen. Do not call. They know about you, and they will call you.",
+     "cite": [
+      "pcg",
+      "aim-4-3-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Point seven",
+   "about": "3D: your Cessna has turned off the runway; Tower says point seven; the full number 121.7 is put together",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -86,
+      603,
+      9
+     ],
+     "t": [
+      -52,
+      641,
+      1.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -54,
+         640,
+         0
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 16,
+        "p": [
+         -60,
+         640,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       700,
+       60,
+       1100
+      ],
+      "t": 0.2,
+      "fs": 104,
+      "sets": [
+       {
+        "t": "@d2",
+        "items": [
+         {
+          "d": "1",
+          "w": "One",
+          "t": "@d2>Point seven? Ground is almost always one two one point something. So they say only the end."
+         },
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@d2>Point seven? Ground is almost always one two one point something. So they say only the end. One"
+         },
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@d2>Point seven? Ground is almost always one two one point something. So they say only the end. One two"
+         },
+         {
+          "d": ".",
+          "w": "point",
+          "t": "@d2>Point seven? Ground is almost always one two one point something. So they say only the end. One two one",
+          "sep": true
+         },
+         {
+          "d": "7",
+          "w": "seven",
+          "t": "@d2>Point seven? Ground is almost always one two one point something. So they say only the end. One two one point"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "contact Ground, point seven.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "w:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "After landing, you may hear a short version.",
+     "cite": [
+      "aim-4-3-14"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, contact Ground, point seven.",
+     "cite": [
+      "aim-4-3-14"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "d2",
+     "text": "Point seven? Ground is almost always one two one point something. So they say only the end. One two one point seven.",
+     "cite": [
+      "aim-4-3-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nobody answers?",
+   "about": "3D: your Cessna in the air; a short list: check the number, check the volume, call again, go back",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      600,
+      20,
+      285
+     ],
+     "t": [
+      430,
+      180,
+      215
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         541,
+         44,
+         266
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 18,
+        "p": [
+         541,
+         60,
+         266
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1010,
+       150,
+       830
+      ],
+      "t": "@e1>What if nobody answers on the new number?-0.16",
+      "fs": 56,
+      "items": [
+       {
+        "t": "@e1>What if nobody answers on the new number?+0.04",
+        "head": "Right number?"
+       },
+       {
+        "t": "@e1>What if nobody answers on the new number? Check it.+0.04",
+        "head": "Volume up?"
+       },
+       {
+        "t": "@e1>What if nobody answers on the new number? Check it. Check the volume.+0.04",
+        "head": "Call once more"
+       },
+       {
+        "t": "@e1>What if nobody answers on the new number? Check it. Check the volume. Call once more. Still nothing?+0.04",
+        "head": "Go back, and say so"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What if nobody answers on the new number? Check it. Check the volume. Call once more. Still nothing? Go back to the last one, and say so.",
+     "cite": [
+      "aim-4-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: the airplane near the runway; the call with the word monitor; after a pause the three steps of the answer",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      1462,
+      8
+     ],
+     "t": [
+      -60,
+      1530,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         1497,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1040,
+       330,
+       780
+      ],
+      "t": [
+       "@g3$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g3$+0.1",
+      "b": "@f2-0.1",
+      "text": "What do you do?"
+     },
+     {
+      "type": "terms",
+      "box": [
+       1010,
+       150,
+       830
+      ],
+      "t": "@f2-0.1",
+      "fs": 60,
+      "items": [
+       {
+        "t": "@f2",
+        "head": "Say it back"
+       },
+       {
+        "t": "@f2>Say it back.+0.04",
+        "head": "Swap"
+       },
+       {
+        "t": "@f2>Say it back. Swap.+0.04",
+        "head": "Stay quiet, listen"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, monitor Tower, one one eight point three."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. What do you do now?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, monitor Tower, one one eight point three.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 4.0
+    },
+    {
+     "id": "f2",
+     "text": "Say it back. Swap. And then stay quiet, and listen. Tower will call you.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

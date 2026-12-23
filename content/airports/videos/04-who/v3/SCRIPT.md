@@ -1,0 +1,100 @@
+# ap-4-v3: Where do the numbers come from?
+
+**Pending CFI review.** This script has not been checked by a certificated flight instructor yet.
+
+- ID: ap-4-v3
+- Module 4, video 3 of 5: Watch it done
+- Title: Where do the numbers come from?
+- Target length: 2:00
+- Made: 1:57.967 (117.967 s), 243 words of narration as spoken (243 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -1.5 dBTP
+
+## VERIFY
+
+- VERIFY: Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.
+- VERIFY: The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.
+- VERIFY: The Chart Supplement page and the chart labels are simplified. Real ones hold much more.
+- VERIFY: Aviationary Field's tower is open from 6 AM to 10 PM local time (fictional).
+
+## Narration
+
+Each line with its sources. Words in captions match the voice word for word.
+
+- Everyone on the radio has a number. But nobody will read you the list while you fly. So find the numbers on the ground, before the flight.  
+  _Source: Private Pilot Airplane ACS, FAA-S-ACS-6C (Nov 2023), Area of Operation III, Task A, Communications, Light Signals, and Runway Lighting Systems_
+- The best place is the Chart Supplement. It is a free book from the FAA, online, and almost every airport is in it. Look for the word communications.  
+  _Source: Private Pilot Airplane ACS, FAA-S-ACS-6C (Nov 2023), Area of Operation III, Task A, Communications, Light Signals, and Runway Lighting Systems; Aeronautical Information Manual (FAA, faa.gov online edition, read Dec 22, 2026), 4-1-9, Traffic Advisory Practices at Airports Without Operating Control Towers_
+- There they are. ATIS, one two five point six five. Ground, one two one point seven. Tower, one one eight point three.  
+  _Source: Private Pilot Airplane ACS, FAA-S-ACS-6C (Nov 2023), Area of Operation III, Task A, Communications, Light Signals, and Runway Lighting Systems_
+- Your chart has them too, right beside the airport. C T means control tower. And look at the color. Blue: this airport has a tower.  
+  _Source: FAA Aeronautical Chart Users' Guide (July 9, 2026 edition, aeronav.faa.gov), VFR Terms and Symbols, p. 15: airport information beside the symbol, tower in blue, others in magenta_
+- This one is magenta: no tower. So look for the C in a circle. The number beside it is the CTAF, the one channel that all the pilots here share. One two two point eight.  
+  _Source: FAA Aeronautical Chart Users' Guide (July 9, 2026 edition, aeronav.faa.gov), VFR Terms and Symbols, p. 15: airport information beside the symbol, tower in blue, others in magenta; Aeronautical Information Manual (FAA, faa.gov online edition, read Dec 22, 2026), 4-1-9, Traffic Advisory Practices at Airports Without Operating Control Towers_
+- One more thing. See the little star? It means that this tower is not open all the time. Ours closes at ten at night. Then there is no Tower and no Ground, and the same number becomes the CTAF.  
+  _Source: FAA Aeronautical Chart Users' Guide (July 9, 2026 edition, aeronav.faa.gov), VFR Terms and Symbols, p. 15: airport information beside the symbol, tower in blue, others in magenta; AC 90-66C, Non-Towered Airport Flight Operations (FAA, June 6, 2023)_
+- Now write them down in the order you will use them. The weather. Ground. Tower. And then, for the airport where you are going: its weather, and its CTAF.  
+  _Source: Private Pilot Airplane ACS, FAA-S-ACS-6C (Nov 2023), Area of Operation III, Task A, Communications, Light Signals, and Runway Lighting Systems_
+- Your turn. Here is an airport you have never seen. Does it have a tower? And which number do you talk on?
+- It is magenta, so there is no tower. You talk on one two three point zero.  
+  _Source: FAA Aeronautical Chart Users' Guide (July 9, 2026 edition, aeronav.faa.gov), VFR Terms and Symbols, p. 15: airport information beside the symbol, tower in blue, others in magenta_
+
+## Shot list
+
+The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py.
+
+| # | Kind | Starts | Length | Shows | Narration |
+|---|---|---|---|---|---|
+| 1 | SCENE | 0.00 s | 12.24 s | 3D: the airport from above with the tower, the taxiway and the runway, each with an empty number box: three dots | "Everyone on the radio has a number. But nobody will read you the list while you fly. So find the numbers on the ground, before the flight." |
+| 2 | TEACH | 11.74 s | 25.05 s | A page of a book about Aviationary Field: the word communications is lit, then the three frequencies appear one by one | "The best place is the Chart Supplement. It is a free book from the FAA, online, and almost every airport is in it. Look for the word communications." "There they are. ATIS, one two five point six five. Ground, one two one point seven. Tower, one one eight point three." |
+| 3 | TEACH | 36.30 s | 12.98 s | A piece of a chart: Aviationary Field printed in blue, with CT and the tower's frequency; the letters CT are lit | "Your chart has them too, right beside the airport. C T means control tower. And look at the color. Blue: this airport has a tower." |
+| 4 | TEACH | 48.77 s | 16.32 s | The same piece of chart with Cedar Flats, printed in magenta, no tower; the C in a circle and its frequency are lit | "This one is magenta: no tower. So look for the C in a circle. The number beside it is the CTAF, the one channel that all the pilots here share. One two two point eight." |
+| 5 | TEACH | 64.59 s | 18.00 s | 3D: the airport at dusk with its lights on; the chart label with its star; then the words tower closed: talk on the CTAF | "One more thing. See the little star? It means that this tower is not open all the time. Ours closes at ten at night. Then there is no Tower and no Ground, and the same number becomes the CTAF." |
+| 6 | TEACH | 82.09 s | 13.40 s | 3D: your Cessna on the ramp; a note with five lines in order: weather, Ground, Tower, then the other airport's weather and CTAF | "Now write them down in the order you will use them. The weather. Ground. Tower. And then, for the airport where you are going: its weather, and its CTAF." |
+| 7 | LIST | 95.00 s | 21.21 s | A piece of chart with an unknown airport printed in magenta; after a pause the answer: no tower, and the frequency beside the circled C | "Your turn. Here is an airport you have never seen. Does it have a tower? And which number do you talk on?" "It is magenta, so there is no tower. You talk on one two three point zero." |
+| 8 | END | 115.71 s | 2.25 s | The Aviationary end card | (none) |
+
+## Demo-mode sequences
+
+Each shot's settings as recorded (times in seconds into the shot). Open planning/demo/?demo=<demo> to see a demo live.
+
+### Shot 1: SCENE, demo `rxf`
+
+```json
+{"cam": {"p": [-330, -60, 210], "t": [-120, 620, 0], "hfov": 56}, "planes": {"you": {"k": 3, "keys": [{"t": 0, "p": [-203, 315, 0], "hdg": 90}]}}, "words": [{"t": [1.52, 12.24], "text": "Weather: ?", "p": [-352, 470, 40], "dy": -70, "kind": "big"}, {"t": [2.02, 12.24], "text": "Ground: ?", "p": [-120, 560, 0], "dy": -110, "kind": "big", "color": "green"}, {"t": [2.52, 12.24], "text": "Tower: ?", "p": [0, 900, 0], "dy": -110, "dx": 130, "kind": "big", "color": "blue"}], "duration": 12.59}
+```
+
+### Shot 2: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "cards": [{"type": "sheet", "box": [110, 90, 1000], "t": 2.96, "fs": 58, "title": "Aviationary Field", "rows": [{"s": [{"k": "com", "s": "COMMUNICATIONS"}], "t": 7.84}, {"s": "ATIS  125.65", "t": 17.595, "cls": "m"}, {"s": "GND  121.7", "t": 20.495, "cls": "m"}, {"s": "TOWER  118.3", "t": 23.575, "cls": "m"}], "hi": [{"t": [10.32, 25.055], "k": "com"}]}], "words": [{"t": [0.1, 2.86], "text": "Where are the frequencies?", "xy": [960, 540], "kind": "big", "fs": 92}, {"t": [2.96, 25.055], "text": "Chart Supplement", "xy": [1500, 330], "kind": "big", "fs": 58}, {"t": [4.92, 25.055], "text": "Free, on faa.gov", "xy": [1500, 470], "kind": "big", "fs": 50}], "duration": 25.405}
+```
+
+### Shot 3: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "marks": [{"type": "html", "t": [0.05, 12.98], "svg": "<rect x=\"80\" y=\"70\" width=\"1080\" height=\"900\" rx=\"20\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M100 808C404 700 620 970 1140 844\" fill=\"none\" stroke=\"#C9D7A8\" stroke-width=\"16\"/><path d=\"M110 340C296 178 728 160 1130 268\" fill=\"none\" stroke=\"#7EC3EA\" stroke-width=\"12\"/>"}, {"type": "html", "t": [0.05, 12.98], "svg": "<g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-0\" y1=\"-84\" x2=\"0\" y2=\"84\" stroke=\"#1F6FB5\" stroke-width=\"34\"/><line x1=\"-63\" y1=\"0\" x2=\"63\" y2=\"-0\" stroke=\"#1F6FB5\" stroke-width=\"34\"/><line x1=\"-0\" y1=\"-72\" x2=\"0\" y2=\"72\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><line x1=\"-54\" y1=\"0\" x2=\"54\" y2=\"-0\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#1F6FB5\">AVIATIONARY (KXYZ)</text><text x=\"-163\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">CT</text><text x=\"-97\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">-</text><text x=\"17\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">118.3</text><text x=\"124\" y=\"252\" text-anchor=\"middle\" style=\"font:850 66px Archivo;fill:#1F6FB5\">*</text><g transform=\"translate(168 218)\"><circle r=\"24\" fill=\"#1F6FB5\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-111\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">ATIS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">125.65</text></g>"}, {"type": "html", "t": [4.88, 7.4], "svg": "<rect x=\"360\" y=\"527\" width=\"110\" height=\"88\" rx=\"16\" fill=\"#FFD36B\"/><g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-0\" y1=\"-84\" x2=\"0\" y2=\"84\" stroke=\"#1F6FB5\" stroke-width=\"34\"/><line x1=\"-63\" y1=\"0\" x2=\"63\" y2=\"-0\" stroke=\"#1F6FB5\" stroke-width=\"34\"/><line x1=\"-0\" y1=\"-72\" x2=\"0\" y2=\"72\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><line x1=\"-54\" y1=\"0\" x2=\"54\" y2=\"-0\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#1F6FB5\">AVIATIONARY (KXYZ)</text><text x=\"-163\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">CT</text><text x=\"-97\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">-</text><text x=\"17\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">118.3</text><text x=\"124\" y=\"252\" text-anchor=\"middle\" style=\"font:850 66px Archivo;fill:#1F6FB5\">*</text><g transform=\"translate(168 218)\"><circle r=\"24\" fill=\"#1F6FB5\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-111\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">ATIS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">125.65</text></g>"}], "words": [{"t": [6.12, 12.98], "text": "CT = control tower", "xy": [1530, 380], "kind": "big", "fs": 54}, {"t": [8.9, 12.98], "text": "Blue = has a tower", "xy": [1530, 530], "kind": "big", "fs": 54, "color": "blue"}], "duration": 13.33}
+```
+
+### Shot 4: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "marks": [{"type": "html", "t": [0.05, 16.32], "svg": "<rect x=\"80\" y=\"70\" width=\"1080\" height=\"900\" rx=\"20\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M100 808C404 700 620 970 1140 844\" fill=\"none\" stroke=\"#C9D7A8\" stroke-width=\"16\"/><path d=\"M110 340C296 178 728 160 1130 268\" fill=\"none\" stroke=\"#7EC3EA\" stroke-width=\"12\"/>"}, {"type": "html", "t": [0.05, 16.32], "svg": "<g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-42\" y1=\"-73\" x2=\"42\" y2=\"73\" stroke=\"#B0247A\" stroke-width=\"34\"/><line x1=\"-36\" y1=\"-63\" x2=\"36\" y2=\"63\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#B0247A\">CEDAR FLATS (KXYW)</text><text x=\"-32\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">122.8</text><g transform=\"translate(85 218)\"><circle r=\"24\" fill=\"#B0247A\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-127\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">AWOS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">119.025</text></g>"}, {"type": "html", "t": [4.56, 16.32], "svg": "<rect x=\"660\" y=\"527\" width=\"90\" height=\"88\" rx=\"16\" fill=\"#FFD36B\"/><g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-42\" y1=\"-73\" x2=\"42\" y2=\"73\" stroke=\"#B0247A\" stroke-width=\"34\"/><line x1=\"-36\" y1=\"-63\" x2=\"36\" y2=\"63\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#B0247A\">CEDAR FLATS (KXYW)</text><text x=\"-32\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">122.8</text><g transform=\"translate(85 218)\"><circle r=\"24\" fill=\"#B0247A\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-127\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">AWOS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">119.025</text></g>"}, {"type": "html", "t": [6.22, 16.32], "svg": "<rect x=\"468\" y=\"527\" width=\"290\" height=\"88\" rx=\"16\" fill=\"#FFD36B\"/><g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-42\" y1=\"-73\" x2=\"42\" y2=\"73\" stroke=\"#B0247A\" stroke-width=\"34\"/><line x1=\"-36\" y1=\"-63\" x2=\"36\" y2=\"63\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#B0247A\">CEDAR FLATS (KXYW)</text><text x=\"-32\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">122.8</text><g transform=\"translate(85 218)\"><circle r=\"24\" fill=\"#B0247A\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-127\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">AWOS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">119.025</text></g>"}], "words": [{"t": [3.18, 16.32], "text": "Magenta = no tower", "xy": [1530, 380], "kind": "big", "fs": 54}, {"t": [8.34, 16.32], "text": "Circled C = CTAF", "xy": [1530, 530], "kind": "big", "fs": 54}], "duration": 16.67}
+```
+
+### Shot 5: TEACH, demo `rxf`
+
+```json
+{"cam": {"p": [-255, 330, 9], "t": [-308, 492, 19], "hfov": 58}, "planes": {}, "tod": "dusk", "lights": 1, "marks": [{"type": "html", "t": [2.58, 7.9], "svg": "<rect x=\"860\" y=\"330\" width=\"960\" height=\"250\" rx=\"20\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/>"}, {"type": "html", "t": [2.58, 7.9], "svg": "<text x=\"1000\" y=\"480\" style=\"font:750 76px &quot;IBM Plex Mono&quot;;fill:#1F6FB5\">CT - 118.3</text><text x=\"1580\" y=\"512\" text-anchor=\"middle\" style=\"font:850 110px Archivo;fill:#1F6FB5\">*</text>"}, {"type": "ring", "t": [3.04, 7.9], "p": {"xy": [1580, 462]}, "r": 62}], "words": [{"t": [7.9, 10.6], "text": "Closes at 10 PM", "xy": [1340, 400], "kind": "big", "fs": 60}, {"t": [11.74, 18.0], "text": "Tower closed", "xy": [1340, 340], "kind": "big", "fs": 60}, {"t": [14.02, 18.0], "text": "Now it is the CTAF", "xy": [1340, 480], "kind": "big hot", "fs": 60}], "duration": 18.35}
+```
+
+### Shot 6: TEACH, demo `rxf`
+
+```json
+{"cam": {"p": [-158, 296, 5], "t": [-222, 338, 5], "hfov": 52}, "planes": {"you": {"k": 1.75, "keys": [{"t": 0, "p": [-203, 315, 0], "hdg": 90}]}}, "cards": [{"type": "sheet", "box": [1000, 90, 840], "t": 1.52, "fs": 60, "title": "My frequencies", "rows": [{"s": "1  Weather", "t": 4.52}, {"s": "2  Ground", "t": 5.5}, {"s": "3  Tower", "t": 6.26}, {"s": "4  Weather there", "t": 10.16}, {"s": "5  CTAF there", "t": 10.96}]}], "duration": 13.75}
+```
+
+### Shot 7: LIST, demo `rxf`
+
+```json
+{"flat": "warm", "marks": [{"type": "html", "t": [0.05, 21.215], "svg": "<rect x=\"80\" y=\"70\" width=\"1080\" height=\"900\" rx=\"20\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M100 808C404 700 620 970 1140 844\" fill=\"none\" stroke=\"#C9D7A8\" stroke-width=\"16\"/><path d=\"M110 340C296 178 728 160 1130 268\" fill=\"none\" stroke=\"#7EC3EA\" stroke-width=\"12\"/>"}, {"type": "html", "t": [0.05, 21.215], "svg": "<g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-73\" y1=\"-42\" x2=\"73\" y2=\"42\" stroke=\"#B0247A\" stroke-width=\"34\"/><line x1=\"-63\" y1=\"-36\" x2=\"63\" y2=\"36\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#B0247A\">RED MESA (KXYV)</text><text x=\"-32\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">123.0</text><g transform=\"translate(85 218)\"><circle r=\"24\" fill=\"#B0247A\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-127\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">AWOS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">118.375</text></g>"}, {"type": "html", "t": [17.115, 21.215], "svg": "<rect x=\"468\" y=\"527\" width=\"290\" height=\"88\" rx=\"16\" fill=\"#FFD36B\"/><g transform=\"translate(620 300) scale(1.25)\"><circle r=\"66\" fill=\"none\"/><line x1=\"-73\" y1=\"-42\" x2=\"73\" y2=\"42\" stroke=\"#B0247A\" stroke-width=\"34\"/><line x1=\"-63\" y1=\"-36\" x2=\"63\" y2=\"36\" stroke=\"#EEF3DF\" stroke-width=\"14\"/><text y=\"168\" text-anchor=\"middle\" style=\"font:800 56px Archivo;fill:#B0247A\">RED MESA (KXYV)</text><text x=\"-32\" y=\"236\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">123.0</text><g transform=\"translate(85 218)\"><circle r=\"24\" fill=\"#B0247A\"/><text y=\"14\" text-anchor=\"middle\" style=\"font:850 38px Archivo;fill:#fff\">C</text></g><text x=\"-127\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">AWOS</text><text x=\"67\" y=\"304\" text-anchor=\"middle\" style=\"font:750 54px &quot;IBM Plex Mono&quot;;fill:#B0247A\">118.375</text></g>"}], "words": [{"t": [14.375, 21.215], "text": "No tower", "xy": [1530, 380], "kind": "big", "fs": 60}, {"t": [19.275, 21.215], "text": "123.0", "xy": [1530, 530], "kind": "big hot", "fs": 72}], "cards": [{"type": "turn", "box": [1210, 420, 640], "t": [8.62, 14.275], "fs": 32, "a": 8.62, "b": 14.275, "text": "Tower? Number?"}], "duration": 21.565}
+```
+

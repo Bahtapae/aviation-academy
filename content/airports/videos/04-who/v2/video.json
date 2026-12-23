@@ -1,0 +1,763 @@
+{
+ "id": "ap-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "How it works",
+ "title": "The recording: ATIS",
+ "music": 1,
+ "poster": 57.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The recording is worded like the examples in AIM 4-1-13, a little shorter. A real one can also hold notices about closed taxiways, birds and more."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A voice that never stops",
+   "about": "3D: the control tower on a clear day, sending out rings: the recording",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -300,
+      395,
+      14
+     ],
+     "t": [
+      -352,
+      470,
+      23
+     ],
+     "hfov": 56
+    },
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@a1>Before you call anybody, listen to this. It is a recording. It gives the weather and the runway in use, over and over, all day. It is called+0.04",
+       "@a2"
+      ],
+      "text": "ATIS",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a2",
+       "@end"
+      ],
+      "text": "Listen only",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "r0",
+      "who": "atis",
+      "t0": "@r0+0.08",
+      "t1": "@r0$-0.15",
+      "env": "@env:r0",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Aviationary Field, information Kilo."
+       }
+      ],
+      "at": "twr"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "r0",
+     "text": "Aviationary Field, information Kilo.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.92,
+     "radio": "rec",
+     "who": "ATIS"
+    },
+    {
+     "id": "a1",
+     "text": "Before you call anybody, listen to this. It is a recording. It gives the weather and the runway in use, over and over, all day. It is called ATIS.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "You do not answer it. You just listen, as many times as you like.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Every part of it",
+   "about": "As the recording is heard, a table fills in: time, wind, visibility, clouds, temperature and dew point, altimeter, runway",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@r1-0.2"
+      ],
+      "text": "What each part means",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       110,
+       60,
+       1700
+      ],
+      "t": "@r1-0.2",
+      "fs": 52,
+      "items": [
+       {
+        "t": "@r1",
+        "b": "Time",
+        "s": "1653 Zulu",
+        "st": "@r1>One six five three Zulu.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu.+0.04",
+        "b": "Wind",
+        "s": "from 190 degrees, 8 knots",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight.+0.04",
+        "b": "Visibility",
+        "s": "10 miles",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero.+0.04",
+        "b": "Clouds",
+        "s": "a few, 5,000 feet up",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand.+0.04",
+        "b": "Temperature",
+        "s": "18, dew point 6",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six.+0.04",
+        "b": "Altimeter",
+        "s": "30.12",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two.-0.35"
+       },
+       {
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two.+0.04",
+        "b": "Runway",
+        "s": "18",
+        "st": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two. Landing and departing runway one eight.-0.35"
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "r1",
+      "who": "atis",
+      "t0": "@r1+0.08",
+      "t1": "@r1$-0.15",
+      "env": "@env:r1",
+      "parts": [
+       {
+        "k": "t",
+        "s": "One six five three Zulu."
+       },
+       {
+        "k": "w",
+        "s": "Wind one niner zero at eight.",
+        "t": "@r1>One six five three Zulu."
+       },
+       {
+        "k": "v",
+        "s": "Visibility one zero.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight."
+       },
+       {
+        "k": "c",
+        "s": "Few clouds at five thousand.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero."
+       },
+       {
+        "k": "d",
+        "s": "Temperature one eight, dew point six.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand."
+       },
+       {
+        "k": "a",
+        "s": "Altimeter three zero one two.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six."
+       },
+       {
+        "k": "r",
+        "s": "Landing and departing runway one eight.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two."
+       },
+       {
+        "k": "i",
+        "s": "Advise on initial contact you have information Kilo.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two. Landing and departing runway one eight."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here is the whole thing. Look at what each part means.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "r1",
+     "text": "One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Few clouds at five thousand. Temperature one eight, dew point six. Altimeter three zero one two. Landing and departing runway one eight. Advise on initial contact you have information Kilo.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.9,
+     "radio": "rec",
+     "who": "ATIS"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Write down four things",
+   "about": "3D: your Cessna on the ramp; a small note with four lines: letter, wind, altimeter, runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "sheet",
+      "box": [
+       1060,
+       110,
+       780
+      ],
+      "t": "@c1>You do not need to remember it all.+0.04",
+      "fs": 66,
+      "title": "Your note",
+      "rows": [
+       {
+        "s": "Letter",
+        "t": "@c1>You do not need to remember it all. Write down four things.+0.04"
+       },
+       {
+        "s": "Wind",
+        "t": "@c1>You do not need to remember it all. Write down four things. The letter.+0.04"
+       },
+       {
+        "s": "Altimeter",
+        "t": "@c1>You do not need to remember it all. Write down four things. The letter. The wind.+0.04"
+       },
+       {
+        "s": "Runway",
+        "t": "@c1>You do not need to remember it all. Write down four things. The letter. The wind. The altimeter.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You do not need to remember it all. Write down four things. The letter. The wind. The altimeter. And the runway.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Which one do you have?",
+   "about": "3D: your Cessna on the ramp and two letters, K and then L; then your first call, with the words information Kilo lit",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       960,
+       210,
+       880
+      ],
+      "t": [
+       "@d1>Why a letter?+0.04",
+       "@d2"
+      ],
+      "fs": 170,
+      "sets": [
+       {
+        "t": "@d1>Why a letter?+0.04",
+        "items": [
+         {
+          "d": "K",
+          "w": "Kilo",
+          "t": "@d1>Why a letter? This one is+0.04"
+         }
+        ]
+       },
+       {
+        "t": "@d1>Why a letter? This one is Kilo. When the weather or the runway changes, they make a new one, and it gets the next letter.-0.11",
+        "items": [
+         {
+          "d": "L",
+          "w": "Lima",
+          "t": "@d1>Why a letter? This one is Kilo. When the weather or the runway changes, they make a new one, and it gets the next letter.+0.04"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi,"
+       },
+       {
+        "k": "k",
+        "s": "with information Kilo.",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi,"
+       }
+      ],
+      "hl": [
+       "k:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Why a letter? This one is Kilo. When the weather or the runway changes, they make a new one, and it gets the next letter. Lima.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "So on your first call, you say which one you have.",
+     "cite": [
+      "aim-4-1-13",
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, at the main ramp, ready to taxi, with information Kilo.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A machine: AWOS",
+   "about": "3D: the small airport Cedar Flats with its runway and its windsock; the machine reads out the wind",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      106,
+      121,
+      5.4
+     ],
+     "t": [
+      121,
+      141,
+      7.4
+     ],
+     "hfov": 40
+    },
+    "planes": {},
+    "ap": "KXYW",
+    "wind": [
+     320,
+     10
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>At a small airport, a machine often reads the weather. It is called+0.04",
+       "@e1>At a small airport, a machine often reads the weather. It is called AWOS, or ASOS.+0.04"
+      ],
+      "text": "AWOS or ASOS",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>At a small airport, a machine often reads the weather. It is called AWOS, or ASOS.+0.04",
+       "@e1>At a small airport, a machine often reads the weather. It is called AWOS, or ASOS. It has no letter.+0.04"
+      ],
+      "text": "No letter",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>At a small airport, a machine often reads the weather. It is called AWOS, or ASOS. It has no letter.+0.04",
+       "@r2"
+      ],
+      "text": "No runway: you choose",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "r2",
+      "who": "awos",
+      "t0": "@r2+0.08",
+      "t1": "@r2$-0.15",
+      "env": "@env:r2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cedar Flats automated weather observation. Wind three two zero at eight."
+       }
+      ],
+      "at": [
+       120,
+       140,
+       8
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "At a small airport, a machine often reads the weather. It is called AWOS, or ASOS. It has no letter. And it never tells you the runway. You choose that yourself, from the wind.",
+     "cite": [
+      "aim-4-3-27",
+      "ac-90-66c"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Cedar Flats automated weather observation. Wind three two zero at eight.",
+     "cite": [
+      "aim-4-3-27"
+     ],
+     "voice": "am_adam",
+     "speed": 0.9,
+     "radio": "rec",
+     "who": "AWOS"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: write it down",
+   "about": "An empty note; a new recording is heard, there is time to write, and then the four answers appear",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "sheet",
+      "box": [
+       180,
+       130,
+       800
+      ],
+      "t": 0.1,
+      "fs": 88,
+      "title": "Your note",
+      "rows": [
+       {
+        "s": "L",
+        "t": "@f2"
+       },
+       {
+        "s": "210 at 12",
+        "t": "@f2>Lima.+0.04"
+       },
+       {
+        "s": "30.09",
+        "t": "@f2>Lima. Two one zero at one two.+0.04"
+       },
+       {
+        "s": "Runway 18",
+        "t": "@f2>Lima. Two one zero at one two. Three zero zero niner.+0.04"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1080,
+       420,
+       760
+      ],
+      "t": [
+       "@r3$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@r3$+0.1",
+      "b": "@f2-0.1",
+      "text": "Write it down"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r3-0.5",
+       "@r3$"
+      ],
+      "text": "Listen",
+      "xy": [
+       1460,
+       500
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ],
+    "talk": [
+     {
+      "id": "r3",
+      "who": "atis",
+      "t0": "@r3+0.08",
+      "t1": "@r3$-0.15",
+      "env": "@env:r3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Aviationary Field, information Lima."
+       },
+       {
+        "k": "w",
+        "s": "Wind two one zero at one two.",
+        "t": "@r3>Aviationary Field, information Lima."
+       },
+       {
+        "k": "v",
+        "s": "Visibility one zero.",
+        "t": "@r3>Aviationary Field, information Lima. Wind two one zero at one two."
+       },
+       {
+        "k": "a",
+        "s": "Altimeter three zero zero niner.",
+        "t": "@r3>Aviationary Field, information Lima. Wind two one zero at one two. Visibility one zero."
+       },
+       {
+        "k": "r",
+        "s": "Landing and departing runway one eight.",
+        "t": "@r3>Aviationary Field, information Lima. Wind two one zero at one two. Visibility one zero. Altimeter three zero zero niner."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Get a pencil, and write down the four things.",
+     "cite": [],
+     "gap": 0.7
+    },
+    {
+     "id": "r3",
+     "text": "Aviationary Field, information Lima. Wind two one zero at one two. Visibility one zero. Altimeter three zero zero niner. Landing and departing runway one eight.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.92,
+     "radio": "rec",
+     "who": "ATIS",
+     "wait": 2.5
+    },
+    {
+     "id": "f2",
+     "text": "Lima. Two one zero at one two. Three zero zero niner. Runway one eight.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@r3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

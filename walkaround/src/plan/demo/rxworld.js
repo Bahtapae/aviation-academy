@@ -50,8 +50,14 @@ export async function makeWorld(cfg, root) {
   const fs = new THREE.Scene(), fsun = sun.clone(), fhemi = hemi.clone(); fsun.layers.enableAll(); fhemi.layers.enableAll(); fs.add(fsun, fsun.target, fhemi); fs.environment = sc.environment;
   // what can stand in front of an airplane: buildings, the tower, signs and trees (shape only, no colour)
   const hide = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }), bb = new THREE.Box3(), sz = new THREE.Vector3(); A.grp.updateMatrixWorld(true);
+  // cut into pieces of 60 m, so that only the few near an airplane are drawn with it
+  const front = [], pieces = (o) => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, P = g.attributes.position, cells = new Map(), a = new THREE.Vector3(), q = [];
+    for (let i = 0; i + 2 < P.count; i += 3) { q.length = 0; for (let k = 0; k < 3; k++) { a.fromBufferAttribute(P, i + k).applyMatrix4(o.matrixWorld); q.push(a.x, a.y, a.z); } const key = Math.floor((q[0] + q[3] + q[6]) / 180) + ',' + Math.floor((q[2] + q[5] + q[8]) / 180); let c = cells.get(key); if (!c) cells.set(key, c = []); c.push(...q); }
+    return [...cells.values()].map((v) => { const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3)); return new THREE.Mesh(h, hide); }); };
   A.grp.traverse((o) => { if (!o.isMesh || o.material?.transparent || o === A.land.near || o === A.land.far) return; for (let q = o; q && q !== A.grp; q = q.parent) if (!q.visible) return; bb.setFromObject(o); bb.getSize(sz); if (sz.y < .7) return;
-    const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, hide, o.count) : new THREE.Mesh(o.geometry, hide); if (o.isInstancedMesh) m.instanceMatrix = o.instanceMatrix; m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); m.renderOrder = -100; m.frustumCulled = false; fs.add(m); });
+    if (!o.isInstancedMesh) return front.push(...pieces(o));
+    const m = new THREE.InstancedMesh(o.geometry, hide, o.count); m.instanceMatrix = o.instanceMatrix; m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); m.renderOrder = -100; m.frustumCulled = false; fs.add(m); });
+  for (const m of front) { m.renderOrder = -100; m.geometry.computeBoundingSphere(); fs.add(m); }
   const np = S.np; craft.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(np.group), MIDX = -2.6, FOOT = box.min.y - craft.position.y;
   const propAt = (() => { const c = np.partBox('Propeller').getCenter(new THREE.Vector3()); return np.group.worldToLocal(c); })();
   const blur = new THREE.MeshBasicMaterial({ map: propBlur(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
@@ -127,8 +133,8 @@ export async function makeWorld(cfg, root) {
       back.imageSmoothingQuality = 'high'; back.drawImage(R.domElement, 0, 0, w, h, 0, 0, W, H);
     }
     // the airplanes, only where they are on the screen
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, any = false; const sg = [];
-    const grow = (p, r) => { const q = project(p); if (!q[2]) return; const d = Math.hypot(...[cam.position.x - p[0], cam.position.z + p[1], cam.position.y - (p[2] || 0)]), px = r / d / Math.tan(cam.fov * D2R / 2) * H / 2; if (q[0] + px < 0 || q[0] - px > W || q[1] + px < 0 || q[1] - px > H) return; any = true; x0 = Math.min(x0, q[0] - px); x1 = Math.max(x1, q[0] + px); y0 = Math.min(y0, q[1] - px); y1 = Math.max(y1, q[1] + px); };
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, any = false, deep = 0; const sg = [];
+    const grow = (p, r) => { const q = project(p); if (!q[2]) return; const d = Math.hypot(...[cam.position.x - p[0], cam.position.z + p[1], cam.position.y - (p[2] || 0)]), px = r / d / Math.tan(cam.fov * D2R / 2) * H / 2; if (q[0] + px < 0 || q[0] - px > W || q[1] + px < 0 || q[1] - px > H) return; any = true; deep = Math.max(deep, d + r); x0 = Math.min(x0, q[0] - px); x1 = Math.max(x1, q[0] + px); y0 = Math.min(y0, q[1] - px); y1 = Math.max(y1, q[1] + px); };
     for (const id in planes) { const q = planes[id]; if (!q.vis) continue; const [x, y, z] = q.p.p; grow([x, y, z + 1.3 * q.p.k], 6.4 * q.p.k); if (q.sh?.visible) grow([x - sun.position.x / sun.position.y * (z + 1), y + sun.position.z / sun.position.y * (z + 1), 0], 7 * q.p.k); sg.push(id, ...q.out.matrixWorld.elements.map((v) => v.toFixed(3)), q.disc ? 'd' : ''); }
     let gs = ''; for (const g of cfg.gun || []) if (t >= g.t[0] && (g.t[1] == null || t < g.t[1])) gs = g.colour + (g.flash ? (Math.floor((t - g.t[0]) * 2) % 2 ? 'b' : 'a') : 's');
     const pose = sg.join() + camSig, ph = any && Object.values(planes).some((q) => q.vis && q.disc) ? phase(t) : 0, sig = any || gs ? pose + gs + ph : ''; if (pose !== kept.pose) { kept.pose = pose; kept.at = []; kept.n = 0; } else kept.n++;
@@ -137,7 +143,7 @@ export async function makeWorld(cfg, root) {
       const old = any && kept.at[ph]; if (old) mid.drawImage(old.c, old.x, old.y); else if (any) {
         x0 = Math.max(0, Math.floor(x0) - 3); y0 = Math.max(0, Math.floor(y0) - 3); x1 = Math.min(W, Math.ceil(x1) + 3); y1 = Math.min(H, Math.ceil(y1) + 3); const w = x1 - x0, h = y1 - y0;
         if (w > 1 && h > 1) { // a canvas just large enough for them: reading it back is most of the work
-          const [cw, ch] = BUCKET.find((b) => b[0] >= w && b[1] >= h); fit(cw, ch); R.setClearColor(0, 0); R.clear(true, true, true); cam.setViewOffset(W, H, x0, y0, cw, ch); cam.layers.set(0); R.render(fs, cam); cam.clearViewOffset(); cam.updateProjectionMatrix(); mid.drawImage(R.domElement, 0, 0, w, h, x0, y0, w, h); if (kept.n > 1) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0, w, h, 0, 0, w, h); kept.at[ph] = { c, x: x0, y: y0 }; }
+          const [cw, ch] = BUCKET.find((b) => b[0] >= w && b[1] >= h); fit(cw, ch); R.setClearColor(0, 0); R.clear(true, true, true); cam.setViewOffset(W, H, x0, y0, cw, ch); cam.layers.set(0); for (const m of front) { const b = m.geometry.boundingSphere; m.visible = b.center.distanceTo(cam.position) - b.radius < deep; } R.render(fs, cam); cam.clearViewOffset(); cam.updateProjectionMatrix(); mid.drawImage(R.domElement, 0, 0, w, h, x0, y0, w, h); if (kept.n > 1) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0, w, h, 0, 0, w, h); kept.at[ph] = { c, x: x0, y: y0 }; }
         }
       }
     }

@@ -46,7 +46,7 @@ ATIS = [('t', 'One six five three Zulu.'), ('w', 'Wind one niner zero at eight.'
 
 
 def v2():
-    v = RX(F + '/v2', 4, 2, 'How it works', 'The recording: ATIS', music=1, poster=45.0, verify=['The recording is worded like the examples in AIM 4-1-13, a little shorter. A real one can also hold notices about closed taxiways, birds and more.']); S, E = v.S, v.E
+    v = RX(F + '/v2', 4, 2, 'How it works', 'The recording: ATIS', music=1, poster=57, verify=['The recording is worded like the examples in AIM 4-1-13, a little shorter. A real one can also hold notices about closed taxiways, birds and more.']); S, E = v.S, v.E
     r0 = v.call('r0', 'atis', [('n', 'Aviationary Field, information Kilo.')], 'aim-4-1-13', at='twr')
     a1 = v.n('a1', 'Before you call anybody, listen to this. It is a recording. It gives the weather and the runway in use, over and over, all day. It is called ATIS.', 'aim-4-1-13')
     a2 = v.n('a2', 'You do not answer it. You just listen, as many times as you like.', 'aim-4-1-13')
@@ -85,7 +85,7 @@ page = lambda rows, t, **kw: card('sheet', [110, 90, 1000], t, fs=58, title='Avi
 
 
 def v3():
-    v = RX(F + '/v3', 4, 3, 'Watch it done', 'Where do the numbers come from?', music=2, poster=40.0, verify=['The Chart Supplement page and the chart labels are simplified. Real ones hold much more.', 'Aviationary Field\'s tower is open from 6 AM to 10 PM local time (fictional).']); S, E = v.S, v.E
+    v = RX(F + '/v3', 4, 3, 'Watch it done', 'Where do the numbers come from?', music=2, poster=62, verify=['The Chart Supplement page and the chart labels are simplified. Real ones hold much more.', 'Aviationary Field\'s tower is open from 6 AM to 10 PM local time (fictional).']); S, E = v.S, v.E
     a1 = v.n('a1', 'Everyone on the radio has a number. But nobody will read you the list while you fly. So find the numbers on the ground, before the flight.', 'acs-iii-a')
     v.sh('SCENE', 'Everyone has a number', '3D: the airport from above with the tower, the taxiway and the runway, each with an empty number box: three dots',
          scene(cam((-330, -60, 210), (-120, 620, 0), 56), {'you': at(*SPOT6, k=3)}, words=[word([S('a1', 'Everyone'), '@end'], 'Weather: ?', [-352, 470, 40], dy=-70, kind='big'), word([S('a1', 'Everyone', .5), '@end'], 'Ground: ?', [-120, 560, 0], dy=-110, kind='big', color='green'), word([S('a1', 'Everyone', 1), '@end'], 'Tower: ?', [0, 900, 0], dy=-110, dx=130, kind='big', color='blue')]), [a1], sfx=QUIET)
@@ -151,7 +151,7 @@ def v4():
 
 
 def v5():
-    v = RX(F + '/v5', 4, 5, 'Mistakes to avoid', 'They help, but they do not direct', music=4, poster=40.0, verify=['Flight Service on 122.2: AIM 4-2-14 says most stations have it; local frequencies are printed on the chart.', 'The UNICOM answer is an example. Many small airports have nobody at the desk.']); S, E = v.S, v.E
+    v = RX(F + '/v5', 4, 5, 'Mistakes to avoid', 'They help, but they do not direct', music=4, poster=69, verify=['Flight Service on 122.2: AIM 4-2-14 says most stations have it; local frequencies are printed on the chart.', 'The UNICOM answer is an example. Many small airports have nobody at the desk.']); S, E = v.S, v.E
     a1 = v.n('a1', 'Two friendly voices are not air traffic control. If you mix them up, you could think that you have permission when you do not.', 'aim-4-1-9')
     v.sh('SCENE', 'Not control', '3D: the small airport Cedar Flats with its ramp and building; the names Flight Service and UNICOM appear',
          scene(CEDARR, {'you': at(-122, -60, 60, k=2.2)}, ap='KXYW', words=[word([.4, '@end'], 'Flight Service', xy=[700, 140], kind='big', fs=60), word([1.0, '@end'], 'UNICOM', xy=[1250, 140], kind='big', fs=60)]), [a1], sfx=RAMPS)

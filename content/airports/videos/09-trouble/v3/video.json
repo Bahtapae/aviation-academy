@@ -1,0 +1,891 @@
+{
+ "id": "ap-9-v3",
+ "module": 9,
+ "n": 3,
+ "type": "The skill that keeps you safe",
+ "title": "The radio is dead: how you still land",
+ "music": 2,
+ "poster": 28,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Landing at a tower airport without a radio: 14 CFR 91.129(d) and AIM 4-2-13 (weather at least the basic VFR minimums, the tower in sight, and a clearance to land, here by light)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Just fly",
+   "about": "3D: your Cessna in the air, no rings, no words from anyone",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 22,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>You checked everything.+0.04",
+       "@a1>You checked everything. The radio is dead. How bad is that? Less than you think. The wings do not need a radio. The engine does not need a radio.+0.04"
+      ],
+      "text": "Radio dead",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a1>You checked everything. The radio is dead. How bad is that? Less than you think. The wings do not need a radio. The engine does not need a radio.+0.04",
+       "@end"
+      ],
+      "text": "First: just fly",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You checked everything. The radio is dead. How bad is that? Less than you think. The wings do not need a radio. The engine does not need a radio. So first, you just fly.",
+     "cite": [
+      "fly-first",
+      "aim-6-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "7600",
+   "about": "The radar screen beside the transponder: the code 7600 is entered and your dot starts to flash",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": [
+         {
+          "t": 0,
+          "l1": "172AV",
+          "l2": "3,500"
+         }
+        ],
+        "ident": [
+         [
+          "@b1>Then tell the radar. Set the transponder to seven six zero zero.+0.64",
+          "@end"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "xpdr",
+      "box": [
+       1000,
+       60,
+       860
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@b1>Then tell the radar. Set the transponder to+0.04",
+        "code": "7600",
+        "dt": 0.42
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Then tell the radar.+0.04",
+         "@end"
+        ],
+        "k": "code"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Then tell the radar. Set the transponder to seven six zero zero.+0.04",
+       "@end"
+      ],
+      "text": "7600 = no radio",
+      "xy": [
+       1430,
+       520
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Then tell the radar. Set the transponder to seven six zero zero. It says: my radio does not work. If a radar can see you, the controller knows now. But maybe no radar sees you at all. So keep looking outside.",
+     "cite": [
+      "aim-6-4-2",
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The easy way: no tower",
+   "about": "3D: your Cessna in the air beside Cedar Flats, the small airport without a tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -560,
+      -330,
+      190
+     ],
+     "t": [
+      -254,
+      -108,
+      78
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -505,
+         -262,
+         166
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 24,
+        "p": [
+         -497,
+         -254,
+         166
+        ],
+        "hdg": 40
+       }
+      ]
+     }
+    },
+    "ap": "KXYW",
+    "wind": [
+     320,
+     8
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And where do you land? The easy answer:+0.04",
+       "@end"
+      ],
+      "text": "No tower: no radio needed",
+      "xy": [
+       1370,
+       260
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>And where do you land? The easy answer: at an airport without a tower. There, nobody needs a radio. You look, you join the pattern, and you land.+0.04",
+       "@end"
+      ],
+      "text": "Nobody hears you: look!",
+      "xy": [
+       1370,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And where do you land? The easy answer: at an airport without a tower. There, nobody needs a radio. You look, you join the pattern, and you land. Be extra careful: nobody can hear you.",
+     "cite": [
+      "cfr-91-126",
+      "aim-4-1-9",
+      "aim-6-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "With a tower: outside, or above",
+   "about": "3D: from high above, Tower's block of air in blue; your airplane stays above it, then goes down and joins the pattern",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -9000,
+      -17500,
+      6000
+     ],
+     "t": [
+      1500,
+      -3500,
+      0
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 160,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3500,
+         -11600,
+         1350
+        ],
+        "hdg": 70
+       },
+       {
+        "t": "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into its air. Stay outside, or above it, and watch. Which way do the others fly?-0.36",
+        "p": [
+         900,
+         -10100,
+         1350
+        ],
+        "hdg": 70
+       },
+       {
+        "t": "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into its air. Stay outside, or above it, and watch. Which way do the others fly?+0.84",
+        "p": [
+         1500,
+         -9600,
+         1350
+        ],
+        "hdg": 25
+       },
+       {
+        "t": "@end",
+        "p": [
+         3600,
+         -4800,
+         900
+        ],
+        "hdg": 25
+       }
+      ]
+     }
+    },
+    "zones": [
+     {
+      "c": [
+       0,
+       762
+      ],
+      "r": 7400,
+      "h": [
+       0,
+       762
+      ],
+      "color": "blue",
+      "t": "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into+0.04",
+      "o": 0.8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into its air.+0.04",
+       "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into its air. Stay outside, or above it, and watch. Which way do the others fly?+0.04"
+      ],
+      "text": "Outside or above: watch",
+      "p": "you",
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@d1>Must it be the airport with the tower? That works, too. But do not fly straight into its air. Stay outside, or above it, and watch. Which way do the others fly?+0.04",
+       "@end"
+      ],
+      "text": "Join, and watch the tower",
+      "p": "you",
+      "dy": -120,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Must it be the airport with the tower? That works, too. But do not fly straight into its air. Stay outside, or above it, and watch. Which way do the others fly? Then join them, and look at the tower. It will talk to you with a light, and without that light you do not land. That is the next video.",
+     "cite": [
+      "aim-4-2-13",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Half broken",
+   "about": "3D: your Cessna in the air; Tower asks, and it rocks its wings left and right",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": "@t1$-0.3",
+        "p": [
+         -309,
+         -2553,
+         434
+        ],
+        "hdg": 116,
+        "bank": 0
+       },
+       {
+        "t": "@t1$+0.3",
+        "p": [
+         -308,
+         -2553.6,
+         434
+        ],
+        "hdg": 116,
+        "bank": 24
+       },
+       {
+        "t": "@t1$+1.0",
+        "p": [
+         -307,
+         -2554.4,
+         434
+        ],
+        "hdg": 116,
+        "bank": -24
+       },
+       {
+        "t": "@t1$+1.7",
+        "p": [
+         -306,
+         -2555.2,
+         434
+        ],
+        "hdg": 116,
+        "bank": 24
+       },
+       {
+        "t": "@t1$+2.4",
+        "p": [
+         -305,
+         -2556.0,
+         434
+        ],
+        "hdg": 116,
+        "bank": -24
+       },
+       {
+        "t": "@t1$+3.1",
+        "p": [
+         -304,
+         -2556.7999999999997,
+         434
+        ],
+        "hdg": 116,
+        "bank": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -296,
+         -2562,
+         434
+        ],
+        "hdg": 116,
+        "bank": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@t1>Cessna One Seven Two Alpha Victor, if you hear me,+0.04",
+       "@e2"
+      ],
+      "text": "Rock your wings = yes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e2>You cannot hear, but maybe they hear you?+0.04",
+       "@end"
+      ],
+      "text": "Keep telling them",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "if you hear me, rock your wings.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "x:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Maybe only half of it is broken. They cannot hear you, but you hear them? Then answer with your wings.",
+     "cite": [
+      "aim-4-2-13"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, if you hear me, rock your wings.",
+     "cite": [
+      "aim-4-2-13"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "e2",
+     "text": "You cannot hear, but maybe they hear you? Then keep telling them where you are, and ask for the light.",
+     "cite": [
+      "aim-4-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Broken before you leave",
+   "about": "3D: your Cessna on the ramp with the tower behind it; the words: repair it, or telephone the tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@h1>And if it breaks on the ramp, before you leave?+0.04",
+       "@end"
+      ],
+      "text": "1  Repair it",
+      "xy": [
+       1500,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@h1>And if it breaks on the ramp, before you leave? Then stay, and have it repaired. If that does not work,+0.04",
+       "@end"
+      ],
+      "text": "2  Telephone the tower",
+      "xy": [
+       1500,
+       262
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "And if it breaks on the ramp, before you leave? Then stay, and have it repaired. If that does not work, call the tower by telephone, and ask.",
+     "cite": [
+      "aim-4-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The transponder; after a pause 7600 is entered",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "xpdr",
+      "box": [
+       330,
+       90,
+       1260
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@f2",
+        "code": "7600",
+        "dt": 0.4
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f2",
+         "@end"
+        ],
+        "k": "code"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       660,
+       800
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "Which number?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "text": "7600 = no radio",
+      "xy": [
+       960,
+       780
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. The radio is dead. Which number goes into the transponder?",
+     "cite": [],
+     "wait": 3.0
+    },
+    {
+     "id": "f2",
+     "text": "Seven six zero zero.",
+     "cite": [
+      "aim-6-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

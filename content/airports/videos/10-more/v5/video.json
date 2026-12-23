@@ -1,0 +1,870 @@
+{
+ "id": "ap-10-v5",
+ "module": 10,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Full speed: can you catch it?",
+ "music": 4,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Full speed",
+   "about": "3D: the tower close up",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -300,
+      395,
+      12
+     ],
+     "t": [
+      -352,
+      470,
+      22
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@a1>A real radio is fast. So here it comes, at full speed. Do not try to catch every word.+0.04",
+       "@end"
+      ],
+      "text": "Your name",
+      "xy": [
+       1500,
+       210
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>A real radio is fast. So here it comes, at full speed. Do not try to catch every word. Catch your name.+0.04",
+       "@end"
+      ],
+      "text": "Two or three things",
+      "xy": [
+       1500,
+       370
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A real radio is fast. So here it comes, at full speed. Do not try to catch every word. Catch your name. And then only two or three things.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "One: from Ground",
+   "about": "3D: your Cessna on the ramp; a fast call is heard without words; after a pause the three things appear, and the call is repeated slowly with its words",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1010,
+       120,
+       840
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@b1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@b1-0.1",
+      "text": "Three things?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1-0.3",
+       "@g1$"
+      ],
+      "text": "Only listen",
+      "xy": [
+       1420,
+       210
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1",
+       "@end"
+      ],
+      "text": "Runway 18",
+      "xy": [
+       1430,
+       160
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>One eight.+0.04",
+       "@end"
+      ],
+      "text": "Via Alpha",
+      "xy": [
+       1430,
+       300
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>One eight. Alpha.+0.04",
+       "@end"
+      ],
+      "text": "Stop before 27",
+      "xy": [
+       1430,
+       440
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight,",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b0",
+     "text": "One. You are on the ramp. Which runway? Which taxiway? And where do you stop?",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 1.3,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 4.0
+    },
+    {
+     "id": "b1",
+     "text": "One eight. Alpha. And before two seven. Once more, slowly.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Two: from Tower",
+   "about": "The pattern from above; a fast call is heard; after a pause the airplanes appear with their numbers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M540 460 V290 H840 V1010 H540 V840\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"350\" y1=\"562\" x2=\"670\" y2=\"562\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"514\" y=\"460\" width=\"52\" height=\"380\" fill=\"#39424A\"/><line x1=\"540\" y1=\"540\" x2=\"540\" y2=\"760\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(540 486) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"540\" y=\"822\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.05,
+        "x": 840.0,
+        "y": 866.0,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 840.0,
+        "y": 563.6,
+        "rot": 0
+       }
+      ],
+      "lin": 1
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.9)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#9A6A00\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@c1",
+        "x": 540.0,
+        "y": 350.0,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 540.0,
+        "y": 470.0,
+        "rot": 180
+       }
+      ],
+      "lin": 1
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.9)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#0B6B7A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#0B6B7A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@c1",
+        "x": 810.0,
+        "y": 290.0,
+        "rot": 270
+       },
+       {
+        "t": "@end",
+        "x": 660.0,
+        "y": 290.0,
+        "rot": 270
+       }
+      ],
+      "lin": 1
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1210,
+       380,
+       660
+      ],
+      "t": [
+       "@t1$+0.1",
+       "@c1-0.1"
+      ],
+      "fs": 32,
+      "a": "@t1$+0.1",
+      "b": "@c1-0.1",
+      "text": "Number? Who?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@t1-0.3",
+       "@t1$"
+      ],
+      "text": "Only listen",
+      "xy": [
+       1535,
+       460
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "You: number 3",
+      "xy": [
+       1535,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Number three.+0.04",
+       "@end"
+      ],
+      "text": "Follow the Skyhawk",
+      "xy": [
+       1535,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, number three, follow the Skyhawk turning base, runway one eight."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c0",
+     "text": "Two. You are on downwind. What is your number, and who is in front of you?",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, number three, follow the Skyhawk turning base, runway one eight.",
+     "cite": [
+      "jo-3-8-1"
+     ],
+     "voice": "am_fenrir",
+     "speed": 1.3,
+     "radio": "atc",
+     "who": "Tower",
+     "wait": 3.4
+    },
+    {
+     "id": "c1",
+     "text": "Number three. And the Skyhawk, on base. You find it first, and then you follow it.",
+     "cite": [
+      "aim-4-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@t1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three: from Approach",
+   "about": "3D: your Cessna in the air; a fast call; after a pause the name and the number",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 24,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1010,
+       170,
+       840
+      ],
+      "t": [
+       "@p1$+0.1",
+       "@d1-0.1"
+      ],
+      "fs": 32,
+      "a": "@p1$+0.1",
+      "b": "@d1-0.1",
+      "text": "Who? Which number?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@p1-0.3",
+       "@p1$"
+      ],
+      "text": "Only listen",
+      "xy": [
+       1420,
+       210
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1",
+       "@end"
+      ],
+      "text": "Prairie Center",
+      "xy": [
+       1430,
+       220
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Prairie Center.+0.04",
+       "@end"
+      ],
+      "text": "128.5",
+      "xy": [
+       1430,
+       380
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ],
+    "talk": [
+     {
+      "id": "p1",
+      "who": "app",
+      "t0": "@p1+0.08",
+      "t1": "@p1$-0.15",
+      "env": "@env:p1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, contact Prairie Center, one two eight point five."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d0",
+     "text": "Three. You are far from home. Who do you call next, and on which number?",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "p1",
+     "text": "Cessna One Seven Two Alpha Victor, contact Prairie Center, one two eight point five.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 1.3,
+     "radio": "atc",
+     "who": "Approach",
+     "wait": 3.6
+    },
+    {
+     "id": "d1",
+     "text": "Prairie Center. One two eight point five.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@p1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Four: was that you?",
+   "about": "3D: your Cessna at the hold line of runway 9-27; a fast call for an airplane with a similar name; after a pause: not you",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.35,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         962,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1010,
+       120,
+       840
+      ],
+      "t": [
+       "@g3$+0.1",
+       "@e1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g3$+0.1",
+      "b": "@e1-0.1",
+      "text": "Do you go?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g3-0.3",
+       "@g3$"
+      ],
+      "text": "Only listen",
+      "xy": [
+       1420,
+       210
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Did you go?+0.04",
+       "@end"
+      ],
+      "text": "1 2 7: not you",
+      "xy": [
+       1430,
+       180
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Two Seven Alpha Victor, cross runway two seven at Charlie."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e0",
+     "text": "And four. You wait at the runway.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Two Seven Alpha Victor, cross runway two seven at Charlie.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 1.3,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 2.6
+    },
+    {
+     "id": "e1",
+     "text": "Did you go? That was one two seven. You are one seven two.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Again tomorrow",
+   "about": "3D: your Cessna on the ramp in the sun",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      291,
+      5.6
+     ],
+     "t": [
+      -236,
+      352,
+      6.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>Was it too fast? That is normal.+0.04",
+       "@end"
+      ],
+      "text": "Again tomorrow",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Was it too fast? That is normal. Play this video again tomorrow. Your ears learn it, a little more each day.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

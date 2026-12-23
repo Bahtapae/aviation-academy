@@ -72,7 +72,7 @@ def v2():
 
 
 def v3():
-    v = RX(F + '/v3', 9, 3, 'The skill that keeps you safe', 'The radio is dead: how you still land', music=2, poster=50.0, verify=['Landing at a tower airport without a radio: 14 CFR 91.129(d) and AIM 4-2-13 (weather at least the basic VFR minimums, the tower in sight, and a clearance to land, here by light).']); S, E = v.S, v.E
+    v = RX(F + '/v3', 9, 3, 'The skill that keeps you safe', 'The radio is dead: how you still land', music=2, poster=28, verify=['Landing at a tower airport without a radio: 14 CFR 91.129(d) and AIM 4-2-13 (weather at least the basic VFR minimums, the tower in sight, and a clearance to land, here by light).']); S, E = v.S, v.E
     a1 = v.n('a1', 'You checked everything. The radio is dead. How bad is that? Less than you think. The wings do not need a radio. The engine does not need a radio. So first, you just fly.', 'fly-first', 'aim-6-4-1')
     v.sh('SCENE', 'Just fly', '3D: your Cessna in the air, no rings, no words from anyone', scene(PROFILE, {'you': fly(0, 22, k=2.0)}, words=[top([S('a1', 'The radio is dead'), S('a1', 'So first')], 'Radio dead', color='no'), top([S('a1', 'So first'), '@end'], 'First: just fly', kind='big hot')]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'Then tell the radar. Set the transponder to seven six zero zero. It says: my radio does not work. If a radar can see you, the controller knows now. But maybe no radar sees you at all. So keep looking outside.', 'aim-6-4-2', 'aim-4-1-20')
@@ -129,14 +129,14 @@ def v4():
 
 
 def v5():
-    v = RX(F + '/v5', 9, 5, 'Put it together', 'Mayday, and pan-pan', music=4, poster=60.0, verify=['The answer of Approach is an example. The order of the message is from AIM 6-3-2: say as many parts as you have time for.']); S, E = v.S, v.E
+    v = RX(F + '/v5', 9, 5, 'Put it together', 'Mayday, and pan-pan', music=4, poster=40, verify=['The answer of Approach is an example. The order of the message is from AIM 6-3-2: say as many parts as you have time for.']); S, E = v.S, v.E
     a1 = v.n('a1', 'Two words on the radio make everyone else stop talking. You will probably never need them. But you must have them ready.', 'aim-6-3-1')
     a2 = v.n('a2', 'Mayday means: I am in great danger, right now. An engine that stopped. A fire. Pan-pan means: I am not in danger yet, but I need help soon.', 'pcg', 'aim-6-1-2')
     v.sh('SCENE', 'Two words', '3D: your Cessna over farmland; the words mayday and pan-pan with their meanings', scene(PROFILE, {'you': hover(26, k=1.9)}, cards=[terms([960, 110, 900], t=S('a2', None, -.2), fs=60, items=[term(S('a2'), 'Mayday', 'Great danger, right now'), term(S('a2', 'Pan-pan'), 'Pan-pan', 'Help needed soon')])]), [a1, a2], sfx=CABIN)
     b1 = v.n('b1', 'Say it three times. Then who you call, who you are, what is wrong, what you will do, and where you are.', 'aim-6-3-2', 'aim-6-3-1', gap=.3)
     y1 = v.call('y1', 'you', [('m', 'Mayday, mayday, mayday,'), ('to', AP.strip()), ('you', ME + ','), ('bad', 'engine failure,'), ('want', 'landing in a field,'), ('pos', 'five miles north of Aviationary, two thousand feet, two people on board.')], 'aim-6-3-2')
     v.sh('TEACH', 'The mayday call', 'Six colored rows fill in as the call is heard: mayday three times, who you call, who you are, what is wrong, what you will do, where and how high',
-         flat('sky', cards=[build([110, 60, 1700], [row(1, 'Three times', 'm', 'no'), row(2, 'Who you call', 'to', 'green'), row(3, 'Who you are', 'you', 'hot'), row(4, 'What is wrong', 'bad', 'no'), row(5, 'What you will do', 'want', 'violet'), row(6, 'Where, how high', 'pos', 'blue')], t=S('b1', 'Say it', .2), fs=54, id='y1')]), [b1, y1], sfx=CABIN)
+         flat('sky', cards=[build([110, 60, 1700], [row(1, 'Three times', 'm', 'no', lt=S('b1', 'three times', -.15)), row(2, 'Who you call', 'to', 'green', lt=S('b1', 'who you call', -.1)), row(3, 'Who you are', 'you', 'hot', lt=S('b1', 'who you are', -.1)), row(4, 'What is wrong', 'bad', 'no', lt=S('b1', 'what is wrong', -.1)), row(5, 'What you will do', 'want', 'violet', lt=S('b1', 'what you will do', -.1)), row(6, 'Where, how high', 'pos', 'blue', lt=S('b1', 'where you are', -.1))], t=S('b1', 'Say it', .2), fs=55, id='y1')]), [b1, y1], sfx=CABIN)
     c1 = v.n('c1', 'You do not have time for all of it? Then say what you can. And fly first. The airplane comes before the radio. Always.', 'aim-6-3-2', 'fly-first')
     v.sh('TEACH', 'Fly first', '3D: your Cessna goes down toward a field, its nose a little low', scene(cam((-352, -2582, 440), (-240, -2500, 424), 60), {'you': go((0, (-319, -2545, 434), 90, {'pitch': -3}), (16, (-300, -2543, 427), 90, {'pitch': -3}), k=1.8, prop=False)}, words=[top([S('c1', 'And fly'), '@end'], '1  Fly.   2  Then talk.', kind='big hot')]), [c1], sfx=QUIET)
     d1 = v.n('d1', 'On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five. That is the emergency frequency. And set seven seven zero zero. That rings an alarm at the radar.', 'aim-6-3-1', 'aim-6-2-2', 'aim-6-3-2')

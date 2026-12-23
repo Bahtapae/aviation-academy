@@ -1,0 +1,776 @@
+{
+ "id": "ap-9-v1",
+ "module": 9,
+ "n": 1,
+ "type": "Start here",
+ "title": "You did not understand: what now?",
+ "music": 0,
+ "poster": 50.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Too fast",
+   "about": "3D: your Cessna on the ramp; a long instruction is spoken very fast; then: do not guess, ask",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a2>Did you get all of that? No? Good. Now you will learn what to say. Because the danger is not the question.+0.04",
+       "@end"
+      ],
+      "text": "Do not guess. Ask.",
+      "xy": [
+       1330,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha, hold short of runway two seven, traffic is a Skyhawk holding short at Charlie."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sooner or later, this happens to every pilot.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha, hold short of runway two seven, traffic is a Skyhawk holding short at Charlie.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 1.32,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "Did you get all of that? No? Good. Now you will learn what to say. Because the danger is not the question. The danger is to guess.",
+     "cite": [
+      "cfr-91-123"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three ways to ask",
+   "about": "The conversation: say again; say again all after Alpha, and Ground repeats only that part; speak slower",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       60,
+       60,
+       1020
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 940
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@y1-0.2"
+      ],
+      "text": "You missed everything?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@y1",
+       "@end"
+      ],
+      "text": "1  Say again",
+      "xy": [
+       1500,
+       240
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "text": "2  Say again all after...",
+      "xy": [
+       1500,
+       420
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@y3",
+       "@end"
+      ],
+      "text": "3  Speak slower",
+      "xy": [
+       1500,
+       600
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "q",
+        "s": "Say again,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Say again,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "q",
+        "s": "Say again all after Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Say again all after Alpha,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "h:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "q",
+        "s": "Speak slower,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, student pilot.",
+        "t": "@y3>Speak slower,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You missed everything? Then say this.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y1",
+     "text": "Say again, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "You missed only one part? Then ask for that part.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y2",
+     "text": "Say again all after Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "b3",
+     "text": "It was too fast? There are words for that, too.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y3",
+     "text": "Speak slower, Cessna One Seven Two Alpha Victor, student pilot.",
+     "cite": [
+      "pcg",
+      "aim-4-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Verify: am I right?",
+   "about": "3D: your Cessna at the hold line of runway 27; you ask Ground to confirm, and hear: affirmative",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      905,
+      9
+     ],
+     "t": [
+      -108,
+      985,
+      1
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@y4",
+       "@end"
+      ],
+      "text": "Verify = am I right?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "q",
+        "s": "Verify"
+       },
+       {
+        "k": "x",
+        "s": "hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Verify"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ]
+     },
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "a",
+        "s": "affirmative.",
+        "t": "@g3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "a:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And sometimes you think that you heard it, but you are not sure. Then use this word.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y4",
+     "text": "Verify hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, affirmative.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Unable: I cannot do that",
+   "about": "3D: your Cessna in the air; Tower gives you a runway, you answer unable, the reason and what you want",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 32,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       60,
+       900
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 720
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "Unable + why + what instead",
+      "xy": [
+       1410,
+       880
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "make straight-in, runway two seven.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "u",
+        "s": "Unable,"
+       },
+       {
+        "k": "r",
+        "s": "too much crosswind,",
+        "t": "@y5>Unable,"
+       },
+       {
+        "k": "w",
+        "s": "request runway one eight,",
+        "t": "@y5>Unable, too much crosswind,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y5>Unable, too much crosswind, request runway one eight,"
+       }
+      ],
+      "hl": [
+       "u:hl",
+       "r:hb",
+       "w:hv"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now something else. You understood every word. But you cannot do it. The wind on that runway is too strong for you.",
+     "cite": [
+      "cfr-91-3"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, make straight-in, runway two seven.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y5",
+     "text": "Unable, too much crosswind, request runway one eight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg",
+      "aim-4-4-1"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Unable. Then why. Then what you want instead. You fly the airplane, so the last word is yours.",
+     "cite": [
+      "cfr-91-3",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna on the ramp; a ring runs down, then the question is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       980,
+       110,
+       880
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@y6-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@y6-0.1",
+      "text": "Your turn: ask for the rest"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y6",
+      "who": "you",
+      "t0": "@y6+0.08",
+      "t1": "@y6$-0.15",
+      "env": "@env:y6",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Say again all after taxi via, Cessna One Seven Two Alpha Victor."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You are on the ramp. You heard: runway one eight, taxi via... and then only noise. Ask for the rest.",
+     "cite": [],
+     "wait": 5.5
+    },
+    {
+     "id": "y6",
+     "text": "Say again all after taxi via, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -1,0 +1,730 @@
+{
+ "id": "ap-9-v5",
+ "module": 9,
+ "n": 5,
+ "type": "Put it together",
+ "title": "Mayday, and pan-pan",
+ "music": 4,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The answer of Approach is an example. The order of the message is from AIM 6-3-2: say as many parts as you have time for."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two words",
+   "about": "3D: your Cessna over farmland; the words mayday and pan-pan with their meanings",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       960,
+       110,
+       900
+      ],
+      "t": "@a2-0.2",
+      "fs": 60,
+      "items": [
+       {
+        "t": "@a2",
+        "head": "Mayday",
+        "body": "Great danger, right now"
+       },
+       {
+        "t": "@a2>Mayday means: I am in great danger, right now. An engine that stopped. A fire.+0.04",
+        "head": "Pan-pan",
+        "body": "Help needed soon"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Two words on the radio make everyone else stop talking. You will probably never need them. But you must have them ready.",
+     "cite": [
+      "aim-6-3-1"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Mayday means: I am in great danger, right now. An engine that stopped. A fire. Pan-pan means: I am not in danger yet, but I need help soon.",
+     "cite": [
+      "pcg",
+      "aim-6-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The mayday call",
+   "about": "Six colored rows fill in as the call is heard: mayday three times, who you call, who you are, what is wrong, what you will do, where and how high",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "build",
+      "box": [
+       110,
+       60,
+       1700
+      ],
+      "t": "@b1+0.2",
+      "fs": 55,
+      "rows": [
+       {
+        "n": 1,
+        "label": "Three times",
+        "k": "m",
+        "tone": "no",
+        "lt": "@b1>Say it-0.11"
+       },
+       {
+        "n": 2,
+        "label": "Who you call",
+        "k": "to",
+        "tone": "green",
+        "lt": "@b1>Say it three times. Then-0.06"
+       },
+       {
+        "n": 3,
+        "label": "Who you are",
+        "k": "you",
+        "tone": "hot",
+        "lt": "@b1>Say it three times. Then who you call,-0.06"
+       },
+       {
+        "n": 4,
+        "label": "What is wrong",
+        "k": "bad",
+        "tone": "no",
+        "lt": "@b1>Say it three times. Then who you call, who you are,-0.06"
+       },
+       {
+        "n": 5,
+        "label": "What you will do",
+        "k": "want",
+        "tone": "violet",
+        "lt": "@b1>Say it three times. Then who you call, who you are, what is wrong,-0.06"
+       },
+       {
+        "n": 6,
+        "label": "Where, how high",
+        "k": "pos",
+        "tone": "blue",
+        "lt": "@b1>Say it three times. Then who you call, who you are, what is wrong, what you will do, and-0.06"
+       }
+      ],
+      "id": "y1"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "m",
+        "s": "Mayday, mayday, mayday,"
+       },
+       {
+        "k": "to",
+        "s": "Aviationary Approach,",
+        "t": "@y1>Mayday, mayday, mayday,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Mayday, mayday, mayday, Aviationary Approach,"
+       },
+       {
+        "k": "bad",
+        "s": "engine failure,",
+        "t": "@y1>Mayday, mayday, mayday, Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "want",
+        "s": "landing in a field,",
+        "t": "@y1>Mayday, mayday, mayday, Aviationary Approach, Cessna One Seven Two Alpha Victor, engine failure,"
+       },
+       {
+        "k": "pos",
+        "s": "five miles north of Aviationary, two thousand feet, two people on board.",
+        "t": "@y1>Mayday, mayday, mayday, Aviationary Approach, Cessna One Seven Two Alpha Victor, engine failure, landing in a field,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Say it three times. Then who you call, who you are, what is wrong, what you will do, and where you are.",
+     "cite": [
+      "aim-6-3-2",
+      "aim-6-3-1"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Mayday, mayday, mayday, Aviationary Approach, Cessna One Seven Two Alpha Victor, engine failure, landing in a field, five miles north of Aviationary, two thousand feet, two people on board.",
+     "cite": [
+      "aim-6-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fly first",
+   "about": "3D: your Cessna goes down toward a field, its nose a little low",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -352,
+      -2582,
+      440
+     ],
+     "t": [
+      -240,
+      -2500,
+      424
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 90,
+        "pitch": -3
+       },
+       {
+        "t": 16,
+        "p": [
+         -300,
+         -2543,
+         427
+        ],
+        "hdg": 90,
+        "pitch": -3
+       }
+      ],
+      "prop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>You do not have time for all of it? Then say what you can.+0.04",
+       "@end"
+      ],
+      "text": "1  Fly.   2  Then talk.",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You do not have time for all of it? Then say what you can. And fly first. The airplane comes before the radio. Always.",
+     "cite": [
+      "aim-6-3-2",
+      "fly-first"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where to call",
+   "about": "The radio and the transponder: first the frequency in use, then 121.50 is dialed in, and the code 7700",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       110,
+       60,
+       1080
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "124.10",
+        "sby": "121.50"
+       }
+      },
+      "keys": [
+       {
+        "t": "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then+0.04",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>On which frequency?+0.04",
+         "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five.+0.04"
+        ],
+        "k": "act1"
+       }
+      ]
+     },
+     {
+      "type": "xpdr",
+      "box": [
+       110,
+       420,
+       1080
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five. That is the emergency frequency. And set+0.04",
+        "code": "7700",
+        "dt": 0.4
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five. That is the emergency frequency.+0.04",
+         "@end"
+        ],
+        "k": "code"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>On which frequency?+0.04",
+       "@end"
+      ],
+      "text": "1  This one",
+      "xy": [
+       1560,
+       170
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then+0.04",
+       "@end"
+      ],
+      "text": "2  Nobody? 121.5",
+      "xy": [
+       1560,
+       320
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five. That is the emergency frequency. And set+0.04",
+       "@end"
+      ],
+      "text": "7700 = alarm",
+      "xy": [
+       1560,
+       560
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "On which frequency? The one that you are on now. Somebody is already listening. You are not talking to anyone? Then one two one point five. That is the emergency frequency. And set seven seven zero zero. That rings an alarm at the radar.",
+     "cite": [
+      "aim-6-3-1",
+      "aim-6-2-2",
+      "aim-6-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The pan-pan call",
+   "about": "3D: your Cessna over farmland that looks the same everywhere; the pan-pan call, and a calm answer",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 30,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       60,
+       900
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 900
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "p",
+        "s": "Pan-pan, pan-pan, pan-pan,"
+       },
+       {
+        "k": "x",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor, student pilot,",
+        "t": "@y2>Pan-pan, pan-pan, pan-pan,"
+       },
+       {
+        "k": "l",
+        "s": "I am lost,",
+        "t": "@y2>Pan-pan, pan-pan, pan-pan, Aviationary Approach, Cessna One Seven Two Alpha Victor, student pilot,"
+       },
+       {
+        "k": "h",
+        "s": "three thousand five hundred, one hour of fuel.",
+        "t": "@y2>Pan-pan, pan-pan, pan-pan, Aviationary Approach, Cessna One Seven Two Alpha Victor, student pilot, I am lost,"
+       }
+      ],
+      "hl": [
+       "p:hl",
+       "l:hl",
+       "h:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Approach, roger, squawk four two one one, and ident. We will find you."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the quiet kind. You are lost. Nothing is broken, but you do not know where you are. The FAA says: that is the moment to ask. Not later.",
+     "cite": [
+      "aim-6-1-2"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Pan-pan, pan-pan, pan-pan, Aviationary Approach, Cessna One Seven Two Alpha Victor, student pilot, I am lost, three thousand five hundred, one hour of fuel.",
+     "cite": [
+      "aim-6-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Approach, roger, squawk four two one one, and ident. We will find you.",
+     "cite": [
+      "pcg",
+      "aim-6-2-1"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in the air; a ring runs down, then the answer: mayday",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 14,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1010,
+       170,
+       840
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "Which word?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "text": "Mayday",
+      "xy": [
+       1430,
+       270
+      ],
+      "kind": "big",
+      "fs": 110,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. There is smoke in your airplane. Mayday, or pan-pan?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f2",
+     "text": "Mayday. Three times.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

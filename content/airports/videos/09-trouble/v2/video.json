@@ -1,0 +1,711 @@
+{
+ "id": "ap-9-v2",
+ "module": 9,
+ "n": 2,
+ "type": "Watch it done",
+ "title": "Nobody answers: five quick checks",
+ "music": 1,
+ "poster": 50.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The radio is drawn in a common form. Yours may look different: learn its switches on the ground."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Silence",
+   "about": "3D: your Cessna in the air; you call Tower, the rings run out, and nobody answers",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a2",
+       "@a2>Nothing. No answer. Do not get nervous.+0.04"
+      ],
+      "text": "No answer",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a2>Nothing. No answer. Do not get nervous.+0.04",
+       "@end"
+      ],
+      "text": "First: fly the airplane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, landing, with information Kilo."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You call. And you wait.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, one zero miles north, landing, with information Kilo.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "gap": 1.6,
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "Nothing. No answer. Do not get nervous. Keep flying the airplane. It is almost always something small, and you can find it in one minute.",
+     "cite": [
+      "fly-first",
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Number, volume, radio, plugs",
+   "about": "A panel with two radios: 118.80 is wrong and becomes 118.30; the volume is turned up; the microphone button moves from radio 2 to radio 1",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       70,
+       60,
+       1180
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "st": {
+       "com1": {
+        "act": "118.80",
+        "sby": "121.70"
+       },
+       "com2": {
+        "act": "119.02",
+        "sby": ""
+       },
+       "mic": 2,
+       "rx": [
+        1
+       ],
+       "vol1": 0
+      },
+      "keys": [
+       {
+        "t": "@b1>Check one: the number. Tower is one one eight point three. Look closely. This is wrong+0.1",
+        "set": {
+         "com1": {
+          "act": "118.30"
+         }
+        },
+        "press": "tune1"
+       },
+       {
+        "t": "@b2>Check two: the volume. Is it turned all the way down?-0.66",
+        "set": {
+         "vol1": 0.7
+        }
+       },
+       {
+        "t": "@b2$-0.5",
+        "set": {
+         "mic": 1
+        }
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Check one:+0.04",
+         "@b2"
+        ],
+        "k": "act1"
+       },
+       {
+        "t": [
+         "@b2>Check two:+0.04",
+         "@b2>Check two: the volume. Is it turned all the way down?+0.04"
+        ],
+        "k": "vol1"
+       },
+       {
+        "t": [
+         "@b2>Check two: the volume. Is it turned all the way down? Check three:+0.04",
+         "@b3"
+        ],
+        "k": "mic"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Check one:+0.04",
+       "@end"
+      ],
+      "text": "1  Number",
+      "xy": [
+       1585,
+       170
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b2>Check two:+0.04",
+       "@end"
+      ],
+      "text": "2  Volume",
+      "xy": [
+       1585,
+       330
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b2>Check two: the volume. Is it turned all the way down? Check three:+0.04",
+       "@end"
+      ],
+      "text": "3  Right radio",
+      "xy": [
+       1585,
+       490
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b3>Check four:+0.04",
+       "@end"
+      ],
+      "text": "4  Plugs",
+      "xy": [
+       1585,
+       650
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Check one: the number. Tower is one one eight point three. Look closely. This is wrong.",
+     "cite": [
+      "aim-4-2-2"
+     ],
+     "gap": 0.4
+    },
+    {
+     "id": "b2",
+     "text": "Check two: the volume. Is it turned all the way down? Check three: the right radio. This airplane has two. Is the light on the one that you want to talk on?",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Check four: your headset. Are both plugs all the way in?",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Too low, too far?",
+   "about": "Drawn from the side: the tower, a hill, and your Cessna behind it; the line is blocked; the airplane climbs and the line is clear",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sight",
+      "t": -1,
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "fs": 40,
+      "h": 990,
+      "full": true,
+      "still": true,
+      "lift": 150,
+      "alt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@c1>Check five: are you too low, or too far away? Radio waves go straight. A hill or the curve of the earth can be in the way.+0.04",
+        1,
+        2.4
+       ]
+      ],
+      "on": [
+       "@c1>Check five: are you too low, or too far away?+0.04",
+       "@end"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Check five:+0.04",
+       "@end"
+      ],
+      "text": "5  Climb, call again",
+      "xy": [
+       420,
+       200
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Check five: are you too low, or too far away? Radio waves go straight. A hill or the curve of the earth can be in the way. If you can, climb a little, and call again.",
+     "cite": [
+      "aim-4-2-2",
+      "aim-6-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Back to the last one who answered",
+   "about": "3D: your Cessna in the air; you call Approach again and tell them; they help",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       60,
+       900
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 640
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Still nothing?+0.04",
+       "@end"
+      ],
+      "text": "Back to who answered last",
+      "xy": [
+       1410,
+       820
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "q",
+        "s": "no answer from Aviationary Tower.",
+        "t": "@y2>Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "Aviationary Approach, roger. Try Tower again now, one one eight point three.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Still nothing? Go back to the frequency where somebody last answered you. Tell them. They can call Tower for you, or give you another number.",
+     "cite": [
+      "aim-6-4-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, no answer from Aviationary Tower.",
+     "cite": [
+      "aim-6-4-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Approach, roger. Try Tower again now, one one eight point three.",
+     "cite": [
+      "aim-6-4-3"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the ground: stay",
+   "about": "3D: your Cessna waits at the hold line of runway 27",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -160,
+      905,
+      9
+     ],
+     "t": [
+      -108,
+      985,
+      1
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And on the ground? Then it is easy.+0.04",
+       "@end"
+      ],
+      "text": "No answer: do not move",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And on the ground? Then it is easy. You do not move. No answer is never a yes.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A radio with 118.30 active and 121.70 on standby; after a pause the swap button is pressed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       300,
+       90,
+       1320
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "118.30",
+        "sby": "121.70"
+       }
+      },
+      "keys": [
+       {
+        "t": "@f2>The number is right. But it is only on standby.+0.54",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f2>The number is right.+0.04",
+         "@f2>The number is right. But it is only on standby.+0.04"
+        ],
+        "k": "sby1"
+       },
+       {
+        "t": [
+         "@f2>The number is right. But it is only on standby.+0.04",
+         "@end"
+        ],
+        "k": "flip1"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       560,
+       800
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "What is wrong?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You want to talk to Ground, on one two one point seven. What is wrong here?",
+     "cite": [],
+     "wait": 4.0
+    },
+    {
+     "id": "f2",
+     "text": "The number is right. But it is only on standby. Press the swap button.",
+     "cite": [
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -22,7 +22,7 @@ SPEEDF = 1.3                                                       # a controlle
 
 
 def v1():
-    v = RX(F + '/v1', 10, 1, 'How it works', 'When it is busy: Tower moves you around', music=0, poster=60.0, verify=['"I will call your base" is what many controllers add to "extend downwind"; the FAA order gives only "extend downwind".']); S, E = v.S, v.E
+    v = RX(F + '/v1', 10, 1, 'How it works', 'When it is busy: Tower moves you around', music=0, poster=27, verify=['"I will call your base" is what many controllers add to "extend downwind"; the FAA order gives only "extend downwind".']); S, E = v.S, v.E
     a1 = v.n('a1', 'It is a busy day. Four airplanes, and one runway. So Tower moves you around, until everyone fits. You will hear three sentences for that, again and again.', 'aim-4-3-5', 'jo-3-8-1')
     pl = lambda k, u, k2, u2, c: sprite([mv(.05, PX.at(k, u), HD[k]), mv('@end', PX.at(k2, u2), HD[k2])], topplane(c, .85), lin=1)
     HD = {'dw': 0, 'base': 270, 'fin': 180, 'dep': 180, 'xw': 90}
@@ -74,9 +74,9 @@ def v1():
 def swirl(x, y, ccw, s=1.0, op=1.0):
     g = ''
     for r in (34, 66, 98):
-        a0 = -20 if ccw else 200; a1 = a0 + (-285 if ccw else 285); p = lambda a, r=r: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a))); (x0, y0), (x1, y1) = p(a0), p(a1)
-        d = math.degrees(math.atan2(y1, x1)) + (-90 if ccw else 90)
-        g += f'<path d="M{x0:.1f} {y0:.1f}A{r} {r} 0 1 {0 if ccw else 1} {x1:.1f} {y1:.1f}" fill="none" stroke="#1D5FA8" stroke-width="11" stroke-linecap="round"/><path transform="translate({x1:.1f} {y1:.1f}) rotate({d:.0f})" d="M-8 -20L24 0L-8 20Z" fill="#1D5FA8"/>'
+        sw = {34: 300, 66: 215, 98: 275}[r]; a0 = -20 if ccw else 200; a1 = a0 + (-sw if ccw else sw); p = lambda a, r=r: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a))); (x0, y0), (x1, y1) = p(a0), p(a1)
+        d = math.degrees(math.atan2(y1, x1)) + (-90 if ccw else 90) + (-10 if ccw else 10)   # the head leans into the curve
+        g += f'<path d="M{x0:.1f} {y0:.1f}A{r} {r} 0 1 {0 if ccw else 1} {x1:.1f} {y1:.1f}" fill="none" stroke="#1D5FA8" stroke-width="11" stroke-linecap="round"/>' + ('' if r == 34 else f'<path transform="translate({x1:.1f} {y1:.1f}) rotate({d:.0f})" d="M-10 -19L38 0L-10 19L-2 0Z" fill="#1D5FA8"/>')
     return f'<g transform="translate({x} {y}) scale({s})" opacity="{op}">{g}</g>'
 def rear(s=1.0, fill='#39424A', big=True):
     """an airplane seen from behind: big = a business jet with a T-tail, else a small one with its wing on top"""
@@ -97,7 +97,7 @@ def curls():
 
 
 def v2():
-    v = RX(F + '/v2', 10, 2, 'Key terms', 'Caution, wake turbulence', music=1, poster=36.0, verify=['Tower often gives the kind of airplane and how far away it is in the same sentence. The Gulfstream here is an example.', 'How much time to ask for behind a big airplane: go over AIM chapter 7, section 4 with your flight instructor.']); S, E = v.S, v.E
+    v = RX(F + '/v2', 10, 2, 'Key terms', 'Caution, wake turbulence', music=1, poster=32.5, verify=['Tower often gives the kind of airplane and how far away it is in the same sentence. The Gulfstream here is an example.', 'How much time to ask for behind a big airplane: go over AIM chapter 7, section 4 with your flight instructor.']); S, E = v.S, v.E
     a1 = v.n('a1', 'A big jet is landing in front of you. And Tower adds a warning.', gap=.3)
     t1 = v.call('t1', 'twr', [('n', ME + ','), ('s', 'number two, follow the Gulfstream on final,'), ('w', 'caution wake turbulence.')], 'jo-2-1-20', 'jo-3-8-1', hl=['w:hg'])
     v.sh('SCENE', 'A warning', 'The pattern from above: a dark jet is on final, your airplane follows on downwind',
@@ -167,7 +167,7 @@ def v3():
 
 
 def v4():
-    v = RX(F + '/v4', 10, 4, 'How it works', 'Open it, close it: your flight plan', music=3, poster=60.0, verify=['Many pilots open and close flight plans with an app or by phone instead of the radio. Ask your flight instructor how your school does it.', 'Prairie Radio is made up for these videos. The real name and frequency are in the Chart Supplement.']); S, E = v.S, v.E
+    v = RX(F + '/v4', 10, 4, 'How it works', 'Open it, close it: your flight plan', music=3, poster=50, verify=['Many pilots open and close flight plans with an app or by phone instead of the radio. Ask your flight instructor how your school does it.', 'Prairie Radio is made up for these videos. The real name and frequency are in the Chart Supplement.']); S, E = v.S, v.E
     a1 = v.n('a1', 'There is one call that only you can make. If you forget it, people may start to search for you.', 'aim-5-1-14')
     v.sh('SCENE', 'One call only you can make', '3D: your Cessna over farmland, alone', scene(PROFILE, {'you': hover(12, k=1.7)}, words=[top([S('a1', 'If you'), '@end'], 'Do not forget it')]), [a1], sfx=CABIN)
     b1 = v.n('b1', 'It is about your flight plan. That is a note for Flight Service. Who you are. Where you go. And when you will be there. If you do not arrive, they look for you.', 'aim-5-1-5', 'aim-4-1-3')

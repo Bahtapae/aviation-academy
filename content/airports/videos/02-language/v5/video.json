@@ -1,0 +1,597 @@
+{
+ "id": "ap-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Words that matter",
+ "title": "Roger is not yes",
+ "music": 4,
+ "poster": 24.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Roger",
+   "about": "3D: your Cessna on the ramp; the word Roger in large letters, crossed out as a yes, then its real meaning",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       860,
+       190,
+       980
+      ],
+      "t": "@r1-0.2",
+      "fs": 66,
+      "items": [
+       {
+        "t": "@r1",
+        "b": "Roger",
+        "s": "I have received all of your last message.",
+        "note": "It is never yes or no.",
+        "st": "@a2>Roger does not mean yes.+0.04",
+        "nt": "@a3"
+       }
+      ],
+      "solo": true
+     }
+    ],
+    "talk": [
+     {
+      "id": "r1",
+      "who": "you",
+      "t0": "@r1+0.08",
+      "t1": "@r1$-0.15",
+      "env": "@env:r1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Roger."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A few short words have one exact meaning on the radio. This is the one that people get wrong.",
+     "cite": [
+      "pcg"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "r1",
+     "text": "Roger.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "Roger does not mean yes. It means: I have received all of your last message. That is all.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "So if somebody asks a yes or no question, never answer roger. They still would not know.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Yes, no, I will, I cannot, wait",
+   "about": "The words one under another, each with its meaning as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>For yes, say-0.16"
+      ],
+      "text": "Yes, or no?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       110,
+       80,
+       1700
+      ],
+      "t": "@b1>For yes, say-0.16",
+      "fs": 50,
+      "items": [
+       {
+        "t": "@b1>For yes, say+0.04",
+        "b": "Affirmative",
+        "s": "Yes.",
+        "tone": "ok"
+       },
+       {
+        "t": "@b1>For yes, say affirmative. For no, say+0.04",
+        "b": "Negative",
+        "s": "No.",
+        "tone": "no"
+       },
+       {
+        "t": "@b2",
+        "b": "Wilco",
+        "s": "I understand, and I will do it.",
+        "tone": "ok",
+        "st": "@b2>Wilco means:+0.04"
+       },
+       {
+        "t": "@b3",
+        "b": "Unable",
+        "s": "I cannot do that.",
+        "tone": "no",
+        "st": "@b3>Unable means:+0.04"
+       },
+       {
+        "t": "@b4",
+        "b": "Stand by",
+        "s": "Wait a moment. Not a yes, not a no.",
+        "st": "@b4>Stand by means:+0.04"
+       },
+       {
+        "t": "@b5>And careful with+0.04",
+        "b": "Go ahead",
+        "s": "Talk now. It never means move.",
+        "st": "@b5>And careful with go ahead.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "For yes, say affirmative. For no, say negative.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Wilco means: I understand, and I will do it. It is short for will comply.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Unable means: I cannot do that. If it is not safe, say unable.",
+     "cite": [
+      "pcg",
+      "cfr-91-3"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "Stand by means: wait a moment. It is not a yes, and it is not a no.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "b5",
+     "text": "And careful with go ahead. It only means: go ahead and talk. It never means that you may move.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fixing mistakes",
+   "about": "Three more words, each with its meaning",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>And when something is not clear:-0.16"
+      ],
+      "text": "Something is not clear?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       110,
+       170,
+       1700
+      ],
+      "t": "@c1>And when something is not clear:-0.16",
+      "fs": 60,
+      "items": [
+       {
+        "t": "@c1>And when something is not clear:+0.04",
+        "b": "Say again",
+        "s": "Please repeat that.",
+        "st": "@c1>And when something is not clear: say again+0.04"
+       },
+       {
+        "t": "@c1>And when something is not clear: say again asks them to repeat it.+0.04",
+        "b": "Verify",
+        "s": "Please confirm that.",
+        "st": "@c1>And when something is not clear: say again asks them to repeat it. Verify+0.04"
+       },
+       {
+        "t": "@c1>And when something is not clear: say again asks them to repeat it. Verify asks them to confirm it.+0.04",
+        "b": "Correction",
+        "s": "I made a mistake. Here is the right version.",
+        "st": "@c1>And when something is not clear: say again asks them to repeat it. Verify asks them to confirm it. Correction means:+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And when something is not clear: say again asks them to repeat it. Verify asks them to confirm it. Correction means: I made a mistake, here is the right version.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in the air beside the airport; Tower asks a question, then gives an instruction; each time a ring runs down while you answer out loud",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      600,
+      20,
+      285
+     ],
+     "t": [
+      430,
+      180,
+      215
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         541,
+         44,
+         266
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 36,
+        "p": [
+         541,
+         60,
+         266
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       930,
+       90,
+       930
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 740
+     },
+     {
+      "type": "turn",
+      "box": [
+       110,
+       860,
+       1100
+      ],
+      "t": [
+       "@t1$+0.1",
+       "@y2-0.1"
+      ],
+      "fs": 32,
+      "a": "@t1$+0.1",
+      "b": "@y2-0.1",
+      "text": "Your turn: answer out loud"
+     },
+     {
+      "type": "turn",
+      "box": [
+       110,
+       860,
+       1100
+      ],
+      "t": [
+       "@t2$+0.1",
+       "@y3-0.1"
+      ],
+      "fs": 32,
+      "a": "@t2$+0.1",
+      "b": "@y3-0.1",
+      "text": "Your turn: answer out loud"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, do you have information Kilo?"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Affirmative, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, report midfield left downwind."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Wilco, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Your turn. What do you answer?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, do you have information Kilo?",
+     "cite": [],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower",
+     "wait": 3.4
+    },
+    {
+     "id": "y2",
+     "text": "Affirmative, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "It was a yes or no question. Now this one.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, report midfield left downwind.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower",
+     "wait": 3.4
+    },
+    {
+     "id": "y3",
+     "text": "Wilco, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@t1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@t2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: roger is received, affirmative is yes, wilco is I will",
+   "demo": "wboard",
+   "cfg": {
+    "title": "The three to know cold",
+    "items": [
+     {
+      "t": "@e1>One word, and your name. That is a perfect answer.+0.04",
+      "head": "Roger: I heard you",
+      "big": "1"
+     },
+     {
+      "t": "@e1>One word, and your name. That is a perfect answer. Roger: I heard you.+0.04",
+      "head": "Affirmative: yes",
+      "big": "2"
+     },
+     {
+      "t": "@e1>One word, and your name. That is a perfect answer. Roger: I heard you. Affirmative: yes.+0.04",
+      "head": "Wilco: I will do it",
+      "big": "3"
+     }
+    ],
+    "cols": 3,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One word, and your name. That is a perfect answer. Roger: I heard you. Affirmative: yes. Wilco: I will do it. Next: how to build a whole call.",
+     "cite": [
+      "aim-4-2-3",
+      "pcg"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

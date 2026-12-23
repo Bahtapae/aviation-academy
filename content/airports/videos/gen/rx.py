@@ -116,6 +116,7 @@ def word(t, text, p=None, **kw):
     d = {'t': list(t) if isinstance(t, (list, tuple)) else [t, '@end'], 'text': text}
     if p is not None: d['p'] = p if isinstance(p, str) else list(p)
     d.update(kw); return d
+def intro(until, text, y=540, **kw): return word([.1, until], text, xy=[960, y], kind='big', **{'fs': 92, **kw})   # what a drawn shot is about, until its first picture is there: never an empty screen
 def big(t, text, y=150, x=960, kind='big', **kw): return word(t, text, xy=[x, y], kind=kind, **kw)
 def mk(type, t, **kw): return {'type': type, 't': list(t) if isinstance(t, (list, tuple)) else [t, '@end'], **kw}
 def dim(k=.55, t=0): return [{'t': t, 'k': k}]

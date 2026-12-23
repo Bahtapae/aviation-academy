@@ -36,7 +36,7 @@ def v1():
     p1 = v.call('p1', 'p2', [('to', 'Cedar Flats traffic,'), ('you', LANE + ','), ('pos', 'left downwind, runway one five,'), ('n', 'Cedar Flats.')], 'aim-4-1-9', hear=['you'], at='p2')
     v.sh('TEACH', 'No tower? Pilots tell each other', '3D: Cedar Flats, a small airport with no tower; a pilot flying beside the runway says where they are, and you hear it on the ramp',
          scene(cam((-420, -560, 210), (120, 80, 70), 54), {'you': at(-120, -78, 60, k=4.5), 'p2': go((0, (470, 60, 215), 330), (16, (270, 407, 215), 330), k=7)}, ap='KXYW'), [d1, p1], sfx=CRUISE)
-    e1 = v.n('e1', 'The FAA says the most important thing on the radio is understanding. You know what they want. They know what you want. If plain words work better, use plain words.', 'aim-4-2-1')
+    e1 = v.n('e1', 'The FAA says the most important thing on the radio is understanding. You know what they want. They know what you want. If plain words work better, {use|yooz} plain words.', 'aim-4-2-1')
     f1 = v.n('f1', 'And always, fly the airplane first. Then know where you are. Then talk.', 'fly-first')
     v.sh('TEACH', 'What matters most', '3D: your Cessna in flight over farmland; two cards: understanding comes first on the radio, and flying comes before talking',
          scene(PROFILE, {'you': fly()}, cards=[card('terms', [150, 90, 1620], S('e1', 'understanding'), fs=50, items=[item(S('e1', 'understanding'), 'Understand each other', 'You know what they want. They know what you want.', num='', bt=S('e1', 'You know')), ])],
@@ -112,7 +112,7 @@ def v3():
     d3 = v.n('d3', 'And this is Tower.', gap=.3)
     d4 = v.call('d4', 'twr', [('x', 'One one eight point three.')], 'aim-4-2-8', strip=False)
     v.sh('TEACH', 'How to say the number', 'The Ground and Tower frequencies in big digits, each one lighting up as it is said',
-         flat('warm', words=[big([S('d1', 'one digit'), '@end'], 'One digit at a time', y=170)],
+         flat('warm', words=[big([.1, '@end'], 'One digit at a time', y=170)],
                cards=[digits([100, 330, 1720], [{'t': S('d1', 'This is'), 'items': digits_of(v, 'd2', '121.7', ['One', 'two', 'one', 'point', 'seven']), 'label': 'Ground'}, {'t': S('d3'), 'items': digits_of(v, 'd4', '118.3', ['One', 'one', 'eight', 'point', 'three']), 'label': 'Tower'}], fs=140)]), [d1, d2, d3, d4], sfx=QUIET)
     e1 = v.n('e1', 'These radio waves travel in a straight line. A hill can block them. So can the curve of the earth. Down low and far away, you may hear nobody.', 'aim-4-2-2')
     e2 = v.n('e2', 'Climb, and the line is clear. The higher you are, the farther away you can talk and hear.', 'aim-4-2-2')
@@ -172,7 +172,7 @@ def v5():
     y2 = v.call('y2', 'you', [('x', 'Aviationary Ground, ' + ME + '.')], strip=False)
     v.sh('TEACH', 'The microphone', 'The same call twice, with its sound drawn as bars: small and lost in noise with the microphone too far away, tall and clean with it close',
          flat('sky', cards=[card('turns', [110, 270, 1700], .2, w=1700, lh=280, l0=340, rows=[{'who': 'you', 'name': 'Too far', 'ids': ['y1']}, {'who': 'you', 'name': 'Close', 'ids': ['y2']}], **{'from': S('y1', None, -1), 'to': E('y2', '$', .6)})], words=[big([S('c1', 'Three'), '@end'], '3  Microphone close to your lips', y=150)]), [c1, y1, c2, y2], sfx=QUIET)
-    d1 = v.n('d1', 'Four: use a normal voice, the way you talk to a friend. New pilots often rush, like this.', 'aim-4-2-2', gap=.3)
+    d1 = v.n('d1', 'Four: {use|yooz} a normal voice, the way you talk to a friend. New pilots often rush, like this.', 'aim-4-2-2', gap=.3)
     y3 = v.call('y3', 'you', [('x', 'Aviationary Ground, ' + ME + ', at the main ramp, ready to taxi.')], speed=1.55, gap=.5)
     d2 = v.n('d2', 'Nobody can write that down. Now, the same words at a normal speed.', gap=.3)
     y4 = v.call('y4', 'you', [('x', 'Aviationary Ground, ' + ME + ', at the main ramp, ready to taxi.')], speed=.88, hear=['twr'])

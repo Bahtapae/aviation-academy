@@ -36,7 +36,7 @@ const res = []; const ok = (n, c, x = '') => { res.push([c ? 'PASS' : 'FAIL', n,
       const mods = await p.$$eval('#ap-videos .bv-mod', (a) => a.map((m) => m.querySelectorAll('.bv-card').length));
       ok(mode + ' every listed module has five cards', mods.length === ix.modules.length && mods.every((n) => n === 5), mods.join());
       const cnt = await p.$eval('#ap-videos .bv-count', (e) => e.textContent);
-      ok(mode + ' count is out of the planned 50', ix.total === 50 && (readyN === 50 ? /^50 videos/.test(cnt) : cnt.startsWith(`${readyN} of 50 videos ready`)), cnt);
+      ok(mode + ' count is out of the planned 55', ix.total === 55 && (readyN === 55 ? /^55 videos/.test(cnt) : cnt.startsWith(`${readyN} of 55 videos ready`)), cnt);
       if (ix.coming.length) { const cm = await p.$eval('#ap-videos .bv-coming', (e) => e.textContent).catch(() => ''); ok(mode + ' the modules still to come are named', ix.coming.every((m) => cm.includes(`Module ${m.n}, ${m.name}`)), cm); }
       const rc = await p.$$eval('#ap-videos .bv-card.ready', (a) => a.length);
       ok(mode + ' ready cards match index.json', rc === readyN, `${rc} of ${readyN}`);

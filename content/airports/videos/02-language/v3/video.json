@@ -1,0 +1,933 @@
+{
+ "id": "ap-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "Altitude, heading, wind and time",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Altitude",
+   "about": "3D: your Cessna flying over farmland; the altitude appears as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       160,
+       80,
+       1600
+      ],
+      "t": 0.2,
+      "fs": 100,
+      "sets": [
+       {
+        "t": "@a2",
+        "items": [
+         {
+          "d": "3,",
+          "w": "Three thousand",
+          "t": "@a2>Altitude: how high you are, in feet above the sea."
+         },
+         {
+          "d": "500",
+          "w": "five hundred",
+          "t": "@a2>Altitude: how high you are, in feet above the sea. Three thousand"
+         }
+        ],
+        "label": "Altitude, in feet"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You can say any number now. But which number is it? The word in front tells you. Let us take them one at a time.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "Altitude: how high you are, in feet above the sea. Three thousand five hundred.",
+     "cite": [
+      "aim-4-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Heading",
+   "about": "3D from above: your Cessna flying east, with a compass drawn around it; the heading appears digit by digit",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      0,
+      -2400.1,
+      900
+     ],
+     "t": [
+      0,
+      -2400,
+      0
+     ],
+     "hfov": 26
+    },
+    "planes": {
+     "you": {
+      "k": 5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -34,
+         -2400,
+         430
+        ],
+        "hdg": 90
+       },
+       {
+        "t": 16,
+        "p": [
+         -20,
+         -2400,
+         430
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\" opacity=\".9\"/><circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><line x1=\"640.0\" y1=\"140.0\" x2=\"640.0\" y2=\"174.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"709.5\" y1=\"146.1\" x2=\"706.3\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"164.1\" x2=\"770.7\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"193.6\" x2=\"831.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"233.6\" x2=\"885.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"282.9\" x2=\"932.6\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"340.0\" x2=\"970.8\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"403.2\" x2=\"999.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1033.9\" y1=\"470.5\" x2=\"1016.2\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1040.0\" y1=\"540.0\" x2=\"1006.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"1033.9\" y1=\"609.5\" x2=\"1016.2\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"676.8\" x2=\"999.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"740.0\" x2=\"970.8\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"797.1\" x2=\"932.6\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"846.4\" x2=\"885.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"886.4\" x2=\"831.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"915.9\" x2=\"770.7\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"709.5\" y1=\"933.9\" x2=\"706.3\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"640.0\" y1=\"940.0\" x2=\"640.0\" y2=\"906.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"570.5\" y1=\"933.9\" x2=\"573.7\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"915.9\" x2=\"509.3\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"886.4\" x2=\"449.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"846.4\" x2=\"394.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"797.1\" x2=\"347.4\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"740.0\" x2=\"309.2\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"676.8\" x2=\"281.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"246.1\" y1=\"609.5\" x2=\"263.8\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"240.0\" y1=\"540.0\" x2=\"274.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"246.1\" y1=\"470.5\" x2=\"263.8\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"403.2\" x2=\"281.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"340.0\" x2=\"309.2\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"282.9\" x2=\"347.4\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"233.6\" x2=\"394.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"193.6\" x2=\"449.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"164.1\" x2=\"509.3\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"570.5\" y1=\"146.1\" x2=\"573.7\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><circle cx=\"640.0\" cy=\"224.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"242.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">N</text><circle cx=\"956.0\" cy=\"540.0\" r=\"38\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"956.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">E</text><circle cx=\"640.0\" cy=\"856.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"874.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">S</text><circle cx=\"324.0\" cy=\"540.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"324.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">W</text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       1190,
+       330,
+       700
+      ],
+      "t": 0.2,
+      "fs": 92,
+      "sets": [
+       {
+        "t": "@b1>Heading: the direction your nose points, always three digits. This airplane is flying east:+0.04",
+        "items": [
+         {
+          "d": "0",
+          "w": "zero",
+          "t": "@b1>Heading: the direction your nose points, always three digits. This airplane is flying east: heading"
+         },
+         {
+          "d": "9",
+          "w": "niner",
+          "t": "@b1>Heading: the direction your nose points, always three digits. This airplane is flying east: heading zero"
+         },
+         {
+          "d": "0",
+          "w": "zero",
+          "t": "@b1>Heading: the direction your nose points, always three digits. This airplane is flying east: heading zero {niner|niner}"
+         }
+        ],
+        "label": "Heading"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Heading: the direction your nose points, always three digits. This airplane is flying east: heading zero {niner|niner} zero.",
+     "cite": [
+      "aim-4-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind",
+   "about": "3D: the wind sock at the airport, with streaks of wind blowing past; the wind appears as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      57.5,
+      757,
+      5.2
+     ],
+     "t": [
+      44,
+      762.5,
+      6.2
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "wind": [
+     190,
+     14
+    ],
+    "marks": [
+     {
+      "type": "arrow",
+      "t": [
+       "@c1>Wind:+0.04",
+       "@end"
+      ],
+      "a": {
+       "xy": [
+        180,
+        860
+       ]
+      },
+      "b": {
+       "xy": [
+        860,
+        860
+       ]
+      },
+      "w": 26
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Wind:+0.04",
+       "@end"
+      ],
+      "text": "The wind comes from here",
+      "xy": [
+       420,
+       760
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       110,
+       90,
+       1700
+      ],
+      "t": 0.2,
+      "fs": 100,
+      "sets": [
+       {
+        "t": "@c1>Wind: first where it comes from, then how fast.+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@c1>Wind: first where it comes from, then how fast. Wind"
+         },
+         {
+          "d": "9",
+          "w": "niner",
+          "t": "@c1>Wind: first where it comes from, then how fast. Wind one"
+         },
+         {
+          "d": "0",
+          "w": "zero",
+          "t": "@c1>Wind: first where it comes from, then how fast. Wind one {niner|niner}"
+         },
+         {
+          "d": "at",
+          "w": "at",
+          "t": "@c1>Wind: first where it comes from, then how fast. Wind one {niner|niner} zero,"
+         },
+         {
+          "d": "8",
+          "w": "eight",
+          "t": "@c1>Wind: first where it comes from, then how fast. Wind one {niner|niner} zero, at"
+         }
+        ],
+        "label": "From 190 degrees, at 8 knots",
+        "lt": "@c1>Wind: first where it comes from, then how fast. Wind one {niner|niner} zero, at eight.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Wind: first where it comes from, then how fast. Wind one {niner|niner} zero, at eight. It comes from almost due south, at eight knots.",
+     "cite": [
+      "aim-4-2-10",
+      "aim-4-1-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn: the wind",
+   "about": "3D from above the airport with a compass around it; a pause to answer, then an arrow shows the wind blowing in from the west",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      0,
+      -2400.1,
+      900
+     ],
+     "t": [
+      0,
+      -2400,
+      0
+     ],
+     "hfov": 26
+    },
+    "planes": {},
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@c3"
+      ],
+      "svg": "<circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\" opacity=\".9\"/><circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><line x1=\"640.0\" y1=\"140.0\" x2=\"640.0\" y2=\"174.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"709.5\" y1=\"146.1\" x2=\"706.3\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"164.1\" x2=\"770.7\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"193.6\" x2=\"831.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"233.6\" x2=\"885.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"282.9\" x2=\"932.6\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"340.0\" x2=\"970.8\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"403.2\" x2=\"999.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1033.9\" y1=\"470.5\" x2=\"1016.2\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1040.0\" y1=\"540.0\" x2=\"1006.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"1033.9\" y1=\"609.5\" x2=\"1016.2\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"676.8\" x2=\"999.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"740.0\" x2=\"970.8\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"797.1\" x2=\"932.6\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"846.4\" x2=\"885.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"886.4\" x2=\"831.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"915.9\" x2=\"770.7\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"709.5\" y1=\"933.9\" x2=\"706.3\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"640.0\" y1=\"940.0\" x2=\"640.0\" y2=\"906.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"570.5\" y1=\"933.9\" x2=\"573.7\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"915.9\" x2=\"509.3\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"886.4\" x2=\"449.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"846.4\" x2=\"394.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"797.1\" x2=\"347.4\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"740.0\" x2=\"309.2\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"676.8\" x2=\"281.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"246.1\" y1=\"609.5\" x2=\"263.8\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"240.0\" y1=\"540.0\" x2=\"274.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"246.1\" y1=\"470.5\" x2=\"263.8\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"403.2\" x2=\"281.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"340.0\" x2=\"309.2\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"282.9\" x2=\"347.4\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"233.6\" x2=\"394.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"193.6\" x2=\"449.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"164.1\" x2=\"509.3\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"570.5\" y1=\"146.1\" x2=\"573.7\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><circle cx=\"640.0\" cy=\"224.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"242.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">N</text><circle cx=\"956.0\" cy=\"540.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"956.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">E</text><circle cx=\"640.0\" cy=\"856.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"874.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">S</text><circle cx=\"324.0\" cy=\"540.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"324.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">W</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c3",
+       "@end"
+      ],
+      "svg": "<circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\" opacity=\".9\"/><circle cx=\"640\" cy=\"540\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><line x1=\"640.0\" y1=\"140.0\" x2=\"640.0\" y2=\"174.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"709.5\" y1=\"146.1\" x2=\"706.3\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"164.1\" x2=\"770.7\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"193.6\" x2=\"831.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"233.6\" x2=\"885.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"282.9\" x2=\"932.6\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"340.0\" x2=\"970.8\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"403.2\" x2=\"999.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1033.9\" y1=\"470.5\" x2=\"1016.2\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1040.0\" y1=\"540.0\" x2=\"1006.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"1033.9\" y1=\"609.5\" x2=\"1016.2\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"1015.9\" y1=\"676.8\" x2=\"999.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"986.4\" y1=\"740.0\" x2=\"970.8\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"946.4\" y1=\"797.1\" x2=\"932.6\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"897.1\" y1=\"846.4\" x2=\"885.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"840.0\" y1=\"886.4\" x2=\"831.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"776.8\" y1=\"915.9\" x2=\"770.7\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"709.5\" y1=\"933.9\" x2=\"706.3\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"640.0\" y1=\"940.0\" x2=\"640.0\" y2=\"906.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"570.5\" y1=\"933.9\" x2=\"573.7\" y2=\"916.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"915.9\" x2=\"509.3\" y2=\"899.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"886.4\" x2=\"449.0\" y2=\"870.8\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"846.4\" x2=\"394.5\" y2=\"832.6\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"797.1\" x2=\"347.4\" y2=\"785.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"740.0\" x2=\"309.2\" y2=\"731.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"676.8\" x2=\"281.0\" y2=\"670.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"246.1\" y1=\"609.5\" x2=\"263.8\" y2=\"606.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"240.0\" y1=\"540.0\" x2=\"274.0\" y2=\"540.0\" stroke=\"#14181B\" stroke-width=\"9\"/><line x1=\"246.1\" y1=\"470.5\" x2=\"263.8\" y2=\"473.7\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"264.1\" y1=\"403.2\" x2=\"281.0\" y2=\"409.3\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"293.6\" y1=\"340.0\" x2=\"309.2\" y2=\"349.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"333.6\" y1=\"282.9\" x2=\"347.4\" y2=\"294.5\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"382.9\" y1=\"233.6\" x2=\"394.5\" y2=\"247.4\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"440.0\" y1=\"193.6\" x2=\"449.0\" y2=\"209.2\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"503.2\" y1=\"164.1\" x2=\"509.3\" y2=\"181.0\" stroke=\"#14181B\" stroke-width=\"5\"/><line x1=\"570.5\" y1=\"146.1\" x2=\"573.7\" y2=\"163.8\" stroke=\"#14181B\" stroke-width=\"5\"/><circle cx=\"640.0\" cy=\"224.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"242.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">N</text><circle cx=\"956.0\" cy=\"540.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"956.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">E</text><circle cx=\"640.0\" cy=\"856.0\" r=\"38\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"640.0\" y=\"874.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">S</text><circle cx=\"324.0\" cy=\"540.0\" r=\"38\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"324.0\" y=\"558.0\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">W</text>"
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@c3>From the+0.04",
+       "@end"
+      ],
+      "a": {
+       "xy": [
+        330,
+        540
+       ]
+      },
+      "b": {
+       "xy": [
+        780,
+        540
+       ]
+      },
+      "w": 22
+     }
+    ],
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       1150,
+       330,
+       740
+      ],
+      "t": 0.2,
+      "fs": 66,
+      "sets": [
+       {
+        "t": "@c2>Quick check.+0.04",
+        "items": [
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@c2>Quick check. Wind"
+         },
+         {
+          "d": "7",
+          "w": "seven",
+          "t": "@c2>Quick check. Wind two"
+         },
+         {
+          "d": "0",
+          "w": "zero",
+          "t": "@c2>Quick check. Wind two seven"
+         },
+         {
+          "d": "at",
+          "w": "at",
+          "t": "@c2>Quick check. Wind two seven zero"
+         },
+         {
+          "d": "15",
+          "w": "one five",
+          "t": "@c2>Quick check. Wind two seven zero at"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       640,
+       680
+      ],
+      "t": [
+       "@c2$+0.1",
+       "@c3"
+      ],
+      "fs": 32,
+      "a": "@c2$+0.1",
+      "b": "@c3",
+      "text": "From where?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Quick check. Wind two seven zero at one five. Where is it coming from?",
+     "cite": [],
+     "wait": 3.2
+    },
+    {
+     "id": "c3",
+     "text": "From the west, at fifteen knots.",
+     "cite": [
+      "aim-4-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@c2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Altimeter",
+   "about": "An altimeter, drawn large: its little setting window is circled, and the setting turns into view as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@d1>Altimeter: the number you set in this little window, so your altitude is right.+0.04"
+      ],
+      "svg": "<circle cx=\"520\" cy=\"540\" r=\"426\" fill=\"#C9CED2\"/><circle cx=\"520\" cy=\"540\" r=\"400\" fill=\"#14181B\"/><line x1=\"520.0\" y1=\"154.0\" x2=\"520.0\" y2=\"200.0\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"568.4\" y1=\"157.0\" x2=\"565.4\" y2=\"180.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"616.0\" y1=\"166.1\" x2=\"610.0\" y2=\"189.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"662.1\" y1=\"181.1\" x2=\"653.3\" y2=\"203.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"706.0\" y1=\"201.7\" x2=\"694.4\" y2=\"222.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"746.9\" y1=\"227.7\" x2=\"719.8\" y2=\"264.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"784.2\" y1=\"258.6\" x2=\"767.8\" y2=\"276.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"817.4\" y1=\"294.0\" x2=\"798.9\" y2=\"309.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"845.9\" y1=\"333.2\" x2=\"825.6\" y2=\"346.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"869.3\" y1=\"375.6\" x2=\"847.5\" y2=\"385.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"887.1\" y1=\"420.7\" x2=\"843.4\" y2=\"434.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"899.2\" y1=\"467.7\" x2=\"875.6\" y2=\"472.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"905.2\" y1=\"515.8\" x2=\"881.3\" y2=\"517.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"905.2\" y1=\"564.2\" x2=\"881.3\" y2=\"562.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"899.2\" y1=\"612.3\" x2=\"875.6\" y2=\"607.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"887.1\" y1=\"659.3\" x2=\"843.4\" y2=\"645.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"869.3\" y1=\"704.4\" x2=\"847.5\" y2=\"694.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"845.9\" y1=\"746.8\" x2=\"825.6\" y2=\"734.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"817.4\" y1=\"786.0\" x2=\"798.9\" y2=\"770.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"784.2\" y1=\"821.4\" x2=\"767.8\" y2=\"803.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"746.9\" y1=\"852.3\" x2=\"719.8\" y2=\"815.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"706.0\" y1=\"878.3\" x2=\"694.4\" y2=\"857.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"662.1\" y1=\"898.9\" x2=\"653.3\" y2=\"876.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"616.0\" y1=\"913.9\" x2=\"610.0\" y2=\"890.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"568.4\" y1=\"923.0\" x2=\"565.4\" y2=\"899.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"520.0\" y1=\"926.0\" x2=\"520.0\" y2=\"880.0\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"471.6\" y1=\"923.0\" x2=\"474.6\" y2=\"899.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"424.0\" y1=\"913.9\" x2=\"430.0\" y2=\"890.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"377.9\" y1=\"898.9\" x2=\"386.7\" y2=\"876.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"334.0\" y1=\"878.3\" x2=\"345.6\" y2=\"857.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"293.1\" y1=\"852.3\" x2=\"320.2\" y2=\"815.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"255.8\" y1=\"821.4\" x2=\"272.2\" y2=\"803.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"222.6\" y1=\"786.0\" x2=\"241.1\" y2=\"770.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"194.1\" y1=\"746.8\" x2=\"214.4\" y2=\"734.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"170.7\" y1=\"704.4\" x2=\"192.5\" y2=\"694.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"152.9\" y1=\"659.3\" x2=\"196.6\" y2=\"645.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"140.8\" y1=\"612.3\" x2=\"164.4\" y2=\"607.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"134.8\" y1=\"564.2\" x2=\"158.7\" y2=\"562.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"134.8\" y1=\"515.8\" x2=\"158.7\" y2=\"517.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"140.8\" y1=\"467.7\" x2=\"164.4\" y2=\"472.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"152.9\" y1=\"420.7\" x2=\"196.6\" y2=\"434.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"170.7\" y1=\"375.6\" x2=\"192.5\" y2=\"385.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"194.1\" y1=\"333.2\" x2=\"214.4\" y2=\"346.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"222.6\" y1=\"294.0\" x2=\"241.1\" y2=\"309.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"255.8\" y1=\"258.6\" x2=\"272.2\" y2=\"276.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"293.1\" y1=\"227.7\" x2=\"320.2\" y2=\"264.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"334.0\" y1=\"201.7\" x2=\"345.6\" y2=\"222.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"377.9\" y1=\"181.1\" x2=\"386.7\" y2=\"203.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"424.0\" y1=\"166.1\" x2=\"430.0\" y2=\"189.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"471.6\" y1=\"157.0\" x2=\"474.6\" y2=\"180.9\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"520.0\" y=\"274.0\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">0</text><text x=\"691.6\" y=\"329.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">1</text><text x=\"797.7\" y=\"475.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">2</text><text x=\"797.7\" y=\"656.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">3</text><text x=\"691.6\" y=\"802.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">4</text><text x=\"520.0\" y=\"858.0\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">5</text><text x=\"348.4\" y=\"802.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">6</text><text x=\"242.3\" y=\"656.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">7</text><text x=\"242.3\" y=\"475.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">8</text><text x=\"348.4\" y=\"329.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">9</text><rect x=\"622\" y=\"500\" width=\"184\" height=\"80\" rx=\"10\" fill=\"#fff\"/><text x=\"714\" y=\"558\" text-anchor=\"middle\" style=\"font:700 52px IBM Plex Mono;fill:#14181B\"></text><line x1=\"480.6\" y1=\"570.8\" x2=\"669.7\" y2=\"423.0\" stroke=\"#fff\" stroke-width=\"26\" stroke-linecap=\"round\"/><line x1=\"504.5\" y1=\"492.4\" x2=\"622.0\" y2=\"853.8\" stroke=\"#fff\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"520\" cy=\"540\" r=\"26\" fill=\"#C9CED2\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Altimeter: the number you set in this little window, so your altitude is right.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"520\" cy=\"540\" r=\"426\" fill=\"#C9CED2\"/><circle cx=\"520\" cy=\"540\" r=\"400\" fill=\"#14181B\"/><line x1=\"520.0\" y1=\"154.0\" x2=\"520.0\" y2=\"200.0\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"568.4\" y1=\"157.0\" x2=\"565.4\" y2=\"180.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"616.0\" y1=\"166.1\" x2=\"610.0\" y2=\"189.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"662.1\" y1=\"181.1\" x2=\"653.3\" y2=\"203.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"706.0\" y1=\"201.7\" x2=\"694.4\" y2=\"222.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"746.9\" y1=\"227.7\" x2=\"719.8\" y2=\"264.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"784.2\" y1=\"258.6\" x2=\"767.8\" y2=\"276.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"817.4\" y1=\"294.0\" x2=\"798.9\" y2=\"309.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"845.9\" y1=\"333.2\" x2=\"825.6\" y2=\"346.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"869.3\" y1=\"375.6\" x2=\"847.5\" y2=\"385.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"887.1\" y1=\"420.7\" x2=\"843.4\" y2=\"434.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"899.2\" y1=\"467.7\" x2=\"875.6\" y2=\"472.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"905.2\" y1=\"515.8\" x2=\"881.3\" y2=\"517.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"905.2\" y1=\"564.2\" x2=\"881.3\" y2=\"562.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"899.2\" y1=\"612.3\" x2=\"875.6\" y2=\"607.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"887.1\" y1=\"659.3\" x2=\"843.4\" y2=\"645.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"869.3\" y1=\"704.4\" x2=\"847.5\" y2=\"694.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"845.9\" y1=\"746.8\" x2=\"825.6\" y2=\"734.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"817.4\" y1=\"786.0\" x2=\"798.9\" y2=\"770.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"784.2\" y1=\"821.4\" x2=\"767.8\" y2=\"803.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"746.9\" y1=\"852.3\" x2=\"719.8\" y2=\"815.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"706.0\" y1=\"878.3\" x2=\"694.4\" y2=\"857.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"662.1\" y1=\"898.9\" x2=\"653.3\" y2=\"876.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"616.0\" y1=\"913.9\" x2=\"610.0\" y2=\"890.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"568.4\" y1=\"923.0\" x2=\"565.4\" y2=\"899.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"520.0\" y1=\"926.0\" x2=\"520.0\" y2=\"880.0\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"471.6\" y1=\"923.0\" x2=\"474.6\" y2=\"899.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"424.0\" y1=\"913.9\" x2=\"430.0\" y2=\"890.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"377.9\" y1=\"898.9\" x2=\"386.7\" y2=\"876.6\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"334.0\" y1=\"878.3\" x2=\"345.6\" y2=\"857.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"293.1\" y1=\"852.3\" x2=\"320.2\" y2=\"815.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"255.8\" y1=\"821.4\" x2=\"272.2\" y2=\"803.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"222.6\" y1=\"786.0\" x2=\"241.1\" y2=\"770.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"194.1\" y1=\"746.8\" x2=\"214.4\" y2=\"734.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"170.7\" y1=\"704.4\" x2=\"192.5\" y2=\"694.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"152.9\" y1=\"659.3\" x2=\"196.6\" y2=\"645.1\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"140.8\" y1=\"612.3\" x2=\"164.4\" y2=\"607.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"134.8\" y1=\"564.2\" x2=\"158.7\" y2=\"562.7\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"134.8\" y1=\"515.8\" x2=\"158.7\" y2=\"517.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"140.8\" y1=\"467.7\" x2=\"164.4\" y2=\"472.2\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"152.9\" y1=\"420.7\" x2=\"196.6\" y2=\"434.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"170.7\" y1=\"375.6\" x2=\"192.5\" y2=\"385.9\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"194.1\" y1=\"333.2\" x2=\"214.4\" y2=\"346.0\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"222.6\" y1=\"294.0\" x2=\"241.1\" y2=\"309.3\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"255.8\" y1=\"258.6\" x2=\"272.2\" y2=\"276.1\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"293.1\" y1=\"227.7\" x2=\"320.2\" y2=\"264.9\" stroke=\"#fff\" stroke-width=\"9\"/><line x1=\"334.0\" y1=\"201.7\" x2=\"345.6\" y2=\"222.8\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"377.9\" y1=\"181.1\" x2=\"386.7\" y2=\"203.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"424.0\" y1=\"166.1\" x2=\"430.0\" y2=\"189.4\" stroke=\"#fff\" stroke-width=\"4\"/><line x1=\"471.6\" y1=\"157.0\" x2=\"474.6\" y2=\"180.9\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"520.0\" y=\"274.0\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">0</text><text x=\"691.6\" y=\"329.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">1</text><text x=\"797.7\" y=\"475.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">2</text><text x=\"797.7\" y=\"656.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">3</text><text x=\"691.6\" y=\"802.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">4</text><text x=\"520.0\" y=\"858.0\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">5</text><text x=\"348.4\" y=\"802.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">6</text><text x=\"242.3\" y=\"656.2\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">7</text><text x=\"242.3\" y=\"475.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">8</text><text x=\"348.4\" y=\"329.8\" text-anchor=\"middle\" style=\"font:800 72px Archivo;fill:#fff\">9</text><rect x=\"622\" y=\"500\" width=\"184\" height=\"80\" rx=\"10\" fill=\"#fff\"/><text x=\"714\" y=\"558\" text-anchor=\"middle\" style=\"font:700 52px IBM Plex Mono;fill:#14181B\">30.12</text><line x1=\"480.6\" y1=\"570.8\" x2=\"669.7\" y2=\"423.0\" stroke=\"#fff\" stroke-width=\"26\" stroke-linecap=\"round\"/><line x1=\"504.5\" y1=\"492.4\" x2=\"622.0\" y2=\"853.8\" stroke=\"#fff\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"520\" cy=\"540\" r=\"26\" fill=\"#C9CED2\"/>"
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@d1>Altimeter: the number you set+0.04",
+       "@end"
+      ],
+      "p": {
+       "xy": [
+        714,
+        540
+       ]
+      },
+      "r": 132,
+      "ry": 74
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Altimeter: the number you set in this little window, so your altitude is right. Altimeter three zero one two. Four digits, and+0.04",
+       "@end"
+      ],
+      "text": "Nobody says \"point\"",
+      "xy": [
+       1420,
+       760
+      ],
+      "kind": "big"
+     }
+    ],
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       1020,
+       330,
+       800
+      ],
+      "t": 0.2,
+      "fs": 120,
+      "sets": [
+       {
+        "t": "@d1>Altimeter: the number you set in this little window, so your altitude is right.+0.04",
+        "items": [
+         {
+          "d": "3",
+          "w": "three",
+          "t": "@d1>Altimeter: the number you set in this little window, so your altitude is right. Altimeter"
+         },
+         {
+          "d": "0",
+          "w": "zero",
+          "t": "@d1>Altimeter: the number you set in this little window, so your altitude is right. Altimeter three"
+         },
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@d1>Altimeter: the number you set in this little window, so your altitude is right. Altimeter three zero"
+         },
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@d1>Altimeter: the number you set in this little window, so your altitude is right. Altimeter three zero one"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Altimeter: the number you set in this little window, so your altitude is right. Altimeter three zero one two. Four digits, and nobody says point.",
+     "cite": [
+      "aim-4-1-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Runway",
+   "about": "3D: from behind the start of runway 18, looking south along it; the digits appear as they are said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      0,
+      1314,
+      15
+     ],
+     "t": [
+      0,
+      1250,
+      0
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "oth": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1130,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 20,
+        "p": [
+         0,
+         1080,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       160,
+       70,
+       1600
+      ],
+      "t": 0.2,
+      "fs": 92,
+      "sets": [
+       {
+        "t": "@r0>Runway: its number is its direction, without the last zero.+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@r0>Runway: its number is its direction, without the last zero. Runway"
+         },
+         {
+          "d": "8",
+          "w": "eight",
+          "t": "@r0>Runway: its number is its direction, without the last zero. Runway one"
+         }
+        ],
+        "label": "Pointing to 180 degrees: south",
+        "lt": "@r0>Runway: its number is its direction, without the last zero. Runway one eight+0.04"
+       },
+       {
+        "t": "@r0>Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are two side by side, add left or right:+0.04",
+        "items": [
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@r0>Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are"
+         },
+         {
+          "d": "7",
+          "w": "seven",
+          "t": "@r0>Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are two side by side, add left or right: runway two"
+         },
+         {
+          "d": "L",
+          "w": "left",
+          "t": "@r0>Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are two side by side, add left or right: runway two seven"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "r0",
+     "text": "Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are two side by side, add left or right: runway two seven left.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Time",
+   "about": "Two clocks: Zulu time on top, digit by digit, and local time below",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       100,
+       200,
+       1720
+      ],
+      "t": 0.2,
+      "fs": 140,
+      "sets": [
+       {
+        "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time.+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "One",
+          "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time."
+         },
+         {
+          "d": "6",
+          "w": "six",
+          "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time. One"
+         },
+         {
+          "d": "5",
+          "w": "five",
+          "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six"
+         },
+         {
+          "d": "3",
+          "w": "three",
+          "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six five"
+         },
+         {
+          "d": "Z",
+          "w": "Zulu",
+          "t": "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six five three"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e1>Time: all of aviation {uses|yoozes} one clock,-0.06"
+      ],
+      "text": "What time is it?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>Time: all of aviation {uses|yoozes} one clock,+0.04",
+       "@end"
+      ],
+      "text": "Zulu time: one clock for everyone",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e1>Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six five three Zulu. In Denver, in winter, that is+0.04",
+       "@end"
+      ],
+      "text": "Denver in winter: 7 hours behind Zulu",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six five three Zulu. In Denver, in winter, that is seven hours ahead of your watch.",
+     "cite": [
+      "aim-4-2-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All together",
+   "about": "3D: the airport from the tower while the recorded information plays; each part is colored as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -300,
+      395,
+      12
+     ],
+     "t": [
+      -352,
+      470,
+      22
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "words": [],
+    "talk": [
+     {
+      "id": "r1",
+      "who": "atis",
+      "t0": "@r1+0.08",
+      "t1": "@r1$-0.15",
+      "env": "@env:r1",
+      "parts": [
+       {
+        "k": "t",
+        "s": "One six five three Zulu."
+       },
+       {
+        "k": "w",
+        "s": "Wind one niner zero at eight.",
+        "t": "@r1>One six five three Zulu."
+       },
+       {
+        "k": "v",
+        "s": "Visibility one zero.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight."
+       },
+       {
+        "k": "a",
+        "s": "Altimeter three zero one two.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero."
+       },
+       {
+        "k": "r",
+        "s": "Runway one eight in use.",
+        "t": "@r1>One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Altimeter three zero one two."
+       }
+      ],
+      "hl": [
+       "t:hb",
+       "w:hg",
+       "a:hl",
+       "r:hv"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Now listen to all of it, the way you will hear it on the radio.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "r1",
+     "text": "One six five three Zulu. Wind one niner zero at eight. Visibility one zero. Altimeter three zero one two. Runway one eight in use.",
+     "cite": [
+      "aim-4-1-13"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.92,
+     "radio": "rec",
+     "who": "ATIS"
+    },
+    {
+     "id": "f2",
+     "text": "Time. Wind. Altimeter. Runway. You understood that.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

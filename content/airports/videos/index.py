@@ -3,7 +3,7 @@
 
     python3 content/airports/videos/index.py
 
-Ten parts of five videos about the radio, in teaching order. As in Sections 4 to 6 the video files are not in the repo: they
+Eleven parts of five videos about the radio, in teaching order. As in Sections 4 to 6 the video files are not in the repo: they
 are on Bunny Stream, and bunny.json (gen/upload.py) maps each video id to its MP4 address. Captions, posters and transcripts
 stay here. A part is listed once its five videos are finished (their meta.json) and playable (an address in bunny.json for
 that same render); until then it is under "coming". DRAFT=1 lists the unfinished parts too, with their scripts as
@@ -21,7 +21,8 @@ MODULES = [(1, '01-radio', 'How an airplane radio works', '#study/call/1'),
            (7, '07-approach', 'Transponder, Approach and traffic', '#study/traffic/1'),
            (8, '08-no-tower', 'Airports with no tower', '#study/nontowered/1'),
            (9, '09-trouble', 'When something goes wrong', '#study/unclear/1'),
-           (10, '10-flights', 'Whole flights by radio', '#flight')]
+           (10, '10-more', 'What else you will hear', '#study/traffic/1'),
+           (11, '11-flights', 'Whole flights by radio', '#flight')]
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 

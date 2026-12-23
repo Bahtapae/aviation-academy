@@ -34,7 +34,7 @@ export const rxf = {
   async setup(stage, D, cfg = {}) {
     style(); this.duration = cfg.duration || this.duration; setEnd(this.duration); await Promise.all(['700 40px "IBM Plex Mono"', '800 40px Archivo'].map((f) => document.fonts.load(f).catch(() => 0)));
     const D3 = !!cfg.cam, talk = (cfg.talk || []).map((q) => ({ ...q, parts: q.parts.map((p) => ({ ...p })) }));
-    stage.innerHTML = `<div class="wbf wxf rxf ${cfg.flat ? 'flat-' + cfg.flat : ''}">${D3 ? '<div class="rx-w"></div><canvas class="rx-comp" width="1920" height="1080"></canvas>' : ''}<div class="wf-ov"><svg width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div><div class="wf-cards"></div>${cfg.train === false ? '' : `<p class="wf-train">Training only, not a real airport${D3 && !cfg.cam.seat && Object.values(cfg.planes || {}).some((p) => (p.k || 1) > 1.4) ? ', airplanes drawn larger' : ''}</p>`}</div>`;
+    stage.innerHTML = `<div class="wbf wxf rxf ${cfg.flat ? 'flat-' + cfg.flat : ''}">${D3 ? '<div class="rx-w"></div><canvas class="rx-comp" width="1920" height="1080"></canvas>' : ''}<div class="wf-ov"><svg width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div><div class="wf-cards"></div>${cfg.train === false ? '' : `<p class="wf-train">Training only, not a real airport${D3 && Object.entries(cfg.planes || {}).some(([id, p]) => (p.k || 1) > 1.4 && !(cfg.cam?.seat && (id === 'you' || id === cfg.cam.follow))) ? ', airplanes drawn larger' : ''}</p>`}</div>`;
     const q = (s) => stage.querySelector(s), ov = q('.wf-ov'), svg = q('.wf-ov svg'), cards = q('.wf-cards'), comp = q('.rx-comp')?.getContext('2d'); let w3 = null, zoom = 1, zx = W / 2, zy = H / 2, key = '';
     if (D3) { const RA = cfg.radioAt; if (RA) { cfg.radioKey = (t) => { let i = 0; RA.forEach((r, j) => { if (t >= r.t) i = j; }); return 'r' + i; }; const L = RA; cfg.radioAt = (t) => { let r = L[0]; for (const x of L) if (t >= x.t) r = { com1: { ...r.com1, ...x.com1 }, com2: { ...r.com2, ...x.com2 } }; return r; }; } w3 = await makeWorld(cfg, q('.rx-w')); }
     const P0 = (p) => (w3 ? w3.project(p) : [p[0], p[1], true]), P = (p) => { const a = P0(p); return zoom === 1 ? a : [zx + (a[0] - zx) * zoom, zy + (a[1] - zy) * zoom, a[2]]; };
@@ -94,7 +94,7 @@ export const rxf = {
       for (const c of deck) { const o = t < c.t[0] ? 0 : vis(t, c.t[0], c.t[1]); c.e.style.opacity = o.toFixed(3); c.e.style.visibility = o > 0 ? 'visible' : 'hidden'; if (o > 0) { c.e.style.transform = c.c.still ? '' : `translateY(${((1 - ease(seg(t, c.t[0], c.t[0] + .4))) * 26).toFixed(1)}px)`; c.up(t); } }
     };
     // nothing on the screen changed since the last frame: the recorder can use that frame again
-    this.sig = () => ver + svg.innerHTML + ov.lastElementChild?.getAttribute('style') + cards.innerHTML;
+    this.sig = () => ver + ov.innerHTML + cards.innerHTML;   // ov: the drawing and every word on it
     this.talk = talk; return this;
   },
 };

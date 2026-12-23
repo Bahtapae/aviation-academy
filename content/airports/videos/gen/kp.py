@@ -98,6 +98,129 @@ P['04-who'] = dict(title='Who you talk to', more=', the FAA Chart Users\' Guide 
     '"Contact Ground, point seven" means 121.7. AIM 4-3-14.',
     'Flight Service and UNICOM never clear you to land, take off or cross a runway.'])
 
+P['05-ground'] = dict(title='Taxiing with Ground', more=', 14 CFR 91.129', covers='Calling Ground, following a taxi route on the airport diagram, hold short, the three answers at the runway, and what to do when you are not sure.', terms=[
+    ('Airport diagram', 'A map of the runways and taxiways', 'Have it open while you taxi. AIM 4-3-18'),
+    ('Hold short', 'Stop before the runway, do not touch it', 'Read it back every time, with the runway. AIM 4-3-18'),
+    ('Hold line', 'Four yellow lines: two solid, then two dashed', 'Runway holding position markings. AIM 2-3-5'),
+    ('Red sign, white numbers', 'Here begins the runway', 'Mandatory instruction sign. AIM 2-3-8'),
+    ('Black sign, yellow sign', 'You are on it; it is over there', 'Location sign, direction sign. AIM 2-3-9, 2-3-10'),
+    ('Line up and wait', 'Go onto the runway and stop there', '"It is not authorization for takeoff." P/CG'),
+    ('Cleared for takeoff', 'Now you may go', '"ATC authorization for an aircraft to depart." P/CG'),
+    ('Progressive taxi', 'One step at a time', '"Precise taxi instructions given to a pilot unfamiliar with the airport or issued in stages as the aircraft proceeds along the taxi route." P/CG')], must=[
+    'At an airport with a tower, call before you roll onto a taxiway. Say where you are, that you are ready to taxi, and the ATIS letter. AIM 4-3-18, 4-1-13.',
+    'Read a route in its order: the runway you are going to, the taxiways, the place to stop. AIM 4-3-18.',
+    'A runway in the taxi instruction is where you are going. It is not a permission to enter it.',
+    'You need a clear yes for every runway you cross, one runway at a time. AIM 4-3-18, 14 CFR 91.129(i).',
+    '"ATC is required to obtain a readback from the pilot of all runway hold short instructions." AIM 4-3-18.',
+    'Tower has three common answers at the runway: hold short, line up and wait, cleared for takeoff. Only the last one lets you go. AIM 5-2-5, P/CG.',
+    'If another airplane has a name like yours, listen for your whole call sign and your own runway. AIM 5-2-5.',
+    'Lost? Stop, say so, and ask for a progressive taxi. AIM 4-3-18.',
+    '"Stand by" and "roger" are not a yes. P/CG.'])
+P['06-tower'] = dict(title='Tower: from takeoff to landing', more=', 14 CFR 91.129', covers='What you say after takeoff, coming back, when you may enter Class D, the traffic pattern, landing clearances, going around, and leaving the runway.', terms=[
+    ('Traffic pattern', 'The rectangle around the runway', 'Upwind, crosswind, downwind, base, final, departure. AIM 4-3-2, 4-3-3'),
+    ('Closed traffic', 'You stay in the pattern and go around again', 'P/CG, CLOSED TRAFFIC'),
+    ('Class D', 'The block of air that belongs to Tower', 'You and Tower must have talked, both ways, before you enter. AIM 3-2-5, 14 CFR 91.129(c)'),
+    ('Report', 'Call me when you are there', 'P/CG, REPORT'),
+    ('Cleared to land', 'Now you may land', '"ATC authorization for an aircraft to land." P/CG'),
+    ('Go around', 'Do not land, climb, and try again', '"Instructions for a pilot to abandon his/her approach to landing." P/CG'),
+    ('Cleared for the option', 'You choose: land, touch and go, or fly over', '"a touch-and-go, low approach, missed approach, stop and go, or full stop landing at the discretion of the pilot." P/CG'),
+    ('LAHSO', 'Land and stop before another runway', 'Land and hold short operations: not for student pilots. AIM 4-3-11')], must=[
+    'After takeoff, fly first. Stay on Tower\'s frequency and listen.',
+    'Once you are outside the Class D airspace you do not need permission to leave the frequency. AIM 4-3-2.',
+    'Call Tower about 15 miles out, with the ATIS letter. AIM 4-3-2.',
+    'Your call sign in the answer means that you have talked, both ways: you may enter Class D. "Aircraft calling" does not count. "Remain outside" means stay outside. AIM 3-2-5.',
+    'Learn the names of the pattern\'s sides: every instruction from Tower uses them.',
+    'Say "traffic in sight" only when you see it. If not: "negative contact". P/CG.',
+    'At an airport with a tower, never land without "cleared to land". Nobody said it? Ask. Still nothing? Go around. 14 CFR 91.129(i).',
+    'You may always say "unable". Student pilots should refuse land and hold short. AIM 4-3-11.',
+    'After landing: leave at the first taxiway you can or the one Tower names, roll until the whole airplane is past the hold line, and stay on Tower until told to change. AIM 4-3-21.'])
+P['07-approach'] = dict(title='Radar: the transponder, Approach, flight following', more=', 14 CFR 91.130, 91.131 and 61.95, FAA Order JO 7110.65', covers='The transponder, asking for flight following, finding traffic with the clock, the words for Class C and Class B, and being passed on to the next controller.', terms=[
+    ('Transponder', 'The box that answers the radar with your number', 'AIM 4-1-20'),
+    ('Squawk', 'Set this code', '"Used by ATC to instruct a pilot to activate the aircraft transponder and ADS-B Out with altitude reporting enabled." P/CG'),
+    ('Ident', 'Press the button once', '"A request for a pilot to activate the aircraft transponder identification feature." P/CG'),
+    ('1200', 'The code for flying on your own, by looking outside', 'AIM 4-1-20'),
+    ('Flight following', 'A controller watches with you, when there is time', 'P/CG, TRAFFIC ADVISORIES; AIM 4-1-15'),
+    ('Radar contact', 'I see you, and I know that it is you', '"Used by ATC to inform an aircraft that it is identified using an approved ATC surveillance source." P/CG'),
+    ('Safety alert', 'Danger: look and act now', 'P/CG, SAFETY ALERT; AIM 4-1-16'),
+    ('Radar service terminated', 'I stop watching you', 'P/CG')], must=[
+    '7500 hijack, 7600 radio failure, 7700 emergency. Never set one by accident. AIM 4-1-20, 6-2-2, 6-4-2.',
+    'First call for flight following: short. "Aviationary Approach, Cessna One Seven Two Alpha Victor, VFR request." Then the details when they say go ahead. AIM 4-2-3.',
+    'Flight following is extra help, not a promise. You still look outside. AIM 4-1-15.',
+    'Traffic calls: the clock position, how far, which way it flies, what it is, how high. AIM 4-1-15.',
+    'Twelve o\'clock is your nose. In a side wind look a little to both sides, because radar sees your track and not your heading. AIM 4-1-15.',
+    'Class C: your call sign in the answer lets you in. AIM 3-2-4.',
+    'Class B: only "cleared to enter Bravo airspace" lets you in. AIM 3-2-3, 14 CFR 91.131.',
+    'Student pilots need training and a logbook endorsement for that Class B airspace before flying in it alone. 14 CFR 61.95.',
+    'Handed to the next controller: read back the frequency, then a short check-in with your name and altitude. No answer? Go back to the last one. AIM 4-2-3.'])
+P['08-no-tower'] = dict(title='Airports without a tower', more=', AC 90-66C, 14 CFR 91.113 and 91.126', covers='Telling the other pilots what you do on the CTAF: leaving, arriving, building the picture in your head, lights by radio, a closed tower, and four common mistakes.', terms=[
+    ('CTAF', 'The frequency that all pilots at this airport share', 'AIM 4-1-9'),
+    ('Self-announce', 'You tell everyone where you are and what you will do', 'AIM 4-1-9, AC 90-66C'),
+    ('Traffic', 'Everyone who is flying here', '"Cedar Flats traffic, ..." AIM 4-1-9'),
+    ('On the forty-five', 'Joining the middle of the downwind from the side', 'AIM 4-3-3, AC 90-66C'),
+    ('Full stop', 'I land and I stay', 'AIM 4-1-9 examples'),
+    ('Pilot controlled lighting', 'Runway lights that you switch on with your talk button', 'AIM 2-1-8')], must=[
+    'Nobody clears you to take off or land here. You look, you decide, and you tell the others. AC 90-66C.',
+    'Say the airport\'s name first and last: other airports share the frequency. AIM 4-1-9.',
+    'Leaving: call before you taxi, and before you go onto the runway. AIM 4-1-9.',
+    'Arriving: call 10 miles out, entering downwind, on base, on final, and when you are clear of the runway. AIM 4-1-9.',
+    'Keep listening until you are 10 miles away. AIM 4-1-9.',
+    'Some airplanes have no radio. Only your eyes find them. AC 90-66C.',
+    'The airplane on final goes first; between two that come in to land, the lower one. A radio call gives no right of way. 14 CFR 91.113(g).',
+    'Lights by radio: 7 clicks high, 5 medium, 3 low, within 5 seconds; they stay on for 15 minutes. AIM 2-1-8.',
+    'Never say "any traffic in the area, please advise": it "should not be used under any condition." AC 90-66C.',
+    'Say the runway number, not "the active", and do not give yourself a landing number. AC 90-66C.'])
+P['09-trouble'] = dict(title='When it goes wrong', more=', 14 CFR 91.3, 91.123, 91.125 and 91.129', covers='You did not understand, nobody answers, the radio is dead, light signals from the tower, and emergencies.', terms=[
+    ('Say again', 'Repeat it, all or one part', 'P/CG'),
+    ('Speak slower', 'It was too fast for me', '"Used in verbal communications as a request to reduce speech rate." P/CG'),
+    ('Verify', 'Is it right, what I heard?', 'P/CG'),
+    ('Unable', 'I cannot do that', '"inability to comply with a specific instruction, request, or clearance." P/CG'),
+    ('Mayday', 'Great danger, right now', '"When repeated three times, it indicates imminent and grave danger and that immediate assistance is requested." P/CG'),
+    ('Pan-pan', 'Not in danger yet, but I need help soon', '"When repeated three times, indicates uncertainty or alert followed by the nature of the urgency." P/CG'),
+    ('121.5', 'The emergency frequency', 'AIM 6-3-1'),
+    ('Light gun', 'The lamp in the tower', 'AIM 4-3-13, 14 CFR 91.125')], must=[
+    'Never guess. Ask for all of it, or only for the part you missed. 14 CFR 91.123(a), AIM 4-4-1.',
+    'You are responsible for your airplane. If you cannot do it, say "unable", why, and what you want instead. 14 CFR 91.3, P/CG.',
+    'No answer? Frequency, volume, right radio, headset plugs, height and distance. Then go back to the last frequency that worked. AIM 4-2-2, 4-2-3.',
+    'Radio dead in the air: fly, set 7600, look outside, land as soon as practicable. AIM 6-4-1, 6-4-2.',
+    'At an airport with a tower: stay outside or above the Class D surface area, see which way the others fly, join them, and watch for a light. AIM 4-2-13.',
+    'In the air: steady green, cleared to land; flashing green, return for landing; steady red, give way and keep circling; flashing red, airport unsafe, do not land. 14 CFR 91.125.',
+    'On the ground: steady green, cleared for takeoff; flashing green, cleared to taxi; steady red, stop; flashing red, taxi clear of the runway; flashing white, return to your starting point. 14 CFR 91.125.',
+    'Red and green alternating: exercise extreme caution. 14 CFR 91.125.',
+    'Answer a light: rock your wings by day; on the ground move the ailerons or rudder; at night blink the landing light. AIM 4-2-13.',
+    'Mayday three times, who you call, who you are, what is wrong, what you will do, where you are. Use the frequency you are on, or 121.5, and set 7700. AIM 6-3-1, 6-3-2.',
+    'Fly the airplane first. Always.'])
+P['10-more'] = dict(title='What else you will hear', more=', FAA Order JO 7110.65 (chapters 2, 3 and 7)', covers='When Tower moves you around, wake turbulence and visual separation, small words, Flight Service and your flight plan, and calls at full speed.', terms=[
+    ('Extend downwind', 'Do not turn yet, go straight ahead', 'JO 7110.65, 3-8-1'),
+    ('Make short approach', 'Turn in early', '"alter his/her traffic pattern so as to make a short final approach." P/CG'),
+    ('Make left three sixty', 'One full circle to the left', 'JO 7110.65, 3-8-1'),
+    ('Wake turbulence', 'Two tubes of spinning air behind every wing', 'Strongest behind heavy, slow airplanes. AIM 7-4'),
+    ('Maintain visual separation', 'You see it, so you stay away from it', 'AIM 4-4-14'),
+    ('Say altitude, say heading', 'Tell me your altitude, your heading', 'P/CG'),
+    ('Expedite', 'Quickly, please', 'P/CG'),
+    ('Immediately', 'Danger: do it this second', '"to avoid an imminent situation." P/CG'),
+    ('Advise intentions', 'What do you want to do?', '"Tell me what you plan to do." P/CG'),
+    ('Over / out', 'I am done, you talk / we are done', '"I expect a response." / "no response is expected." P/CG'),
+    ('Flight Service ("Radio")', 'The people who keep your flight plan and give weather', 'AIM 4-1-3, 4-2-14')], must=[
+    'Extend downwind: straight ahead until you hear "turn base". JO 7110.65, 3-8-1.',
+    'Too high or too close for a short approach? Say "unable". P/CG, 14 CFR 91.3.',
+    'Never fly a full circle in the pattern on your own. Shallow S turns are expected; tell the tower. AIM 4-3-5.',
+    'Behind a big airplane: stay at or above its path, and land beyond the point where it touched down. AIM 7-4.',
+    'Taking off behind one: leave the ground before the point where it did, or ask for more time before you go onto the runway. AIM 7-4.',
+    'You accepted visual separation and lost sight of the other airplane? Tell them at once. AIM 4-4-14.',
+    'A flight plan opens only when somebody opens it, and only you close it. The tower does not do it for you. AIM 5-1-5, 5-1-14.',
+    'Not closed 30 minutes after your arrival time: a search starts. AIM 5-1-14.',
+    'Calling Flight Service: say which frequency you are on. AIM 4-2-14.',
+    'At full speed: catch your name first, then only the runway, the route, the number or the frequency.'])
+P['11-flights'] = dict(title='Two whole flights, every word', more=', AC 90-66C', covers='Everything together: a flight from the airport with a tower to the one without, the flight home, and one video where you do the talking.', terms=[
+    ('Flight one', 'Aviationary Field to Cedar Flats', 'ATIS, Ground, Tower, Approach, then the CTAF'),
+    ('Flight two', 'Cedar Flats to Aviationary Field', 'AWOS, the CTAF, ATIS, Tower, Ground'),
+    ('Say it out loud', 'The way to learn it', 'Each call comes with a gap or a ring that runs down, so that you can speak first.')], must=[
+    'With a tower: recording, Ground, Tower, and then Approach if you want flight following. AIM 4-1-13, 4-3-18, 4-3-2, 4-1-15.',
+    'Without a tower: weather, listen, and tell everyone. AIM 4-1-9, AC 90-66C.',
+    'Coming back: recording first, then Tower about 15 miles out. AIM 4-3-2.',
+    'Read back the runway, hold short, and every clearance with your call sign. AIM 4-3-18, 4-4-7.',
+    'Every call is still the same four parts: who you call, who you are, where you are, what you want. AIM 4-2-3.'])
+
 
 def write(m):
     d = P[m]; n = int(m[:2]); vids = [json.load(open(f'{ROOT}/{m}/v{k}/video.json')) for k in range(1, 6)]

@@ -1,0 +1,1034 @@
+{
+ "id": "ap-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Key terms",
+ "title": "The alphabet pilots use",
+ "music": 0,
+ "poster": 45.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why letters need words",
+   "about": "3D: your Cessna on the ramp; the controller names a taxiway with one letter, which could be B, D or P; then with a word, which could not be anything else",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       900,
+       150,
+       930
+      ],
+      "t": 0.2,
+      "fs": 58,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>Was that+0.04",
+       "@g2"
+      ],
+      "text": "B?",
+      "xy": [
+       1120,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2>Was that B? Or+0.04",
+       "@g2"
+      ],
+      "text": "D?",
+      "xy": [
+       1330,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2>Was that B? Or D? Or+0.04",
+       "@g2"
+      ],
+      "text": "P?",
+      "xy": [
+       1540,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a3",
+       "@end"
+      ],
+      "text": "Bravo is B",
+      "xy": [
+       1330,
+       900
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Taxi via B."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Taxi via Bravo."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Letters are hard to hear on a radio. Listen to this.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Taxi via {B|bee}.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "Was that B? Or D? Or P? They all sound alike. So pilots say a word for each letter, and pilots all over the world {use|yooz} the same list.",
+     "cite": [
+      "aim-4-2-7"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Taxi via Bravo.",
+     "cite": [
+      "aim-4-2-7"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a3",
+     "text": "Now there is no doubt.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A to Z",
+   "about": "All 26 letters as tiles; each one appears, with its word, as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1-0.2"
+      ],
+      "text": "The alphabet of pilots",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "alpha",
+      "box": [
+       70,
+       90,
+       1780
+      ],
+      "t": 0.1,
+      "fs": 39,
+      "cols": 7,
+      "items": [
+       {
+        "l": "A",
+        "w": "Alfa",
+        "t": "@b1",
+        "s": "also written Alpha"
+       },
+       {
+        "l": "B",
+        "w": "Bravo",
+        "t": "@b1>{Alfa|Alpha}.+0.04"
+       },
+       {
+        "l": "C",
+        "w": "Charlie",
+        "t": "@b1>{Alfa|Alpha}. Bravo.+0.04"
+       },
+       {
+        "l": "D",
+        "w": "Delta",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie.+0.04"
+       },
+       {
+        "l": "E",
+        "w": "Echo",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie. Delta.+0.04"
+       },
+       {
+        "l": "F",
+        "w": "Foxtrot",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie. Delta. Echo.+0.04"
+       },
+       {
+        "l": "G",
+        "w": "Golf",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie. Delta. Echo. Foxtrot.+0.04"
+       },
+       {
+        "l": "H",
+        "w": "Hotel",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie. Delta. Echo. Foxtrot. Golf.+0.04"
+       },
+       {
+        "l": "I",
+        "w": "India",
+        "t": "@b1>{Alfa|Alpha}. Bravo. Charlie. Delta. Echo. Foxtrot. Golf. Hotel.+0.04"
+       },
+       {
+        "l": "J",
+        "w": "Juliett",
+        "t": "@b2"
+       },
+       {
+        "l": "K",
+        "w": "Kilo",
+        "t": "@b2>{Juliett|Juliet}.+0.04"
+       },
+       {
+        "l": "L",
+        "w": "Lima",
+        "t": "@b2>{Juliett|Juliet}. Kilo.+0.04",
+        "s": "LEE-mah"
+       },
+       {
+        "l": "M",
+        "w": "Mike",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima.+0.04"
+       },
+       {
+        "l": "N",
+        "w": "November",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima. Mike.+0.04"
+       },
+       {
+        "l": "O",
+        "w": "Oscar",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima. Mike. November.+0.04"
+       },
+       {
+        "l": "P",
+        "w": "Papa",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima. Mike. November. Oscar.+0.04",
+        "s": "pah-PAH"
+       },
+       {
+        "l": "Q",
+        "w": "Quebec",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima. Mike. November. Oscar. {Papa|pah-pah}.+0.04",
+        "s": "keh-BECK"
+       },
+       {
+        "l": "R",
+        "w": "Romeo",
+        "t": "@b2>{Juliett|Juliet}. Kilo. Lima. Mike. November. Oscar. {Papa|pah-pah}. {Quebec|kebb-eck}.+0.04"
+       },
+       {
+        "l": "S",
+        "w": "Sierra",
+        "t": "@b3"
+       },
+       {
+        "l": "T",
+        "w": "Tango",
+        "t": "@b3>Sierra.+0.04"
+       },
+       {
+        "l": "U",
+        "w": "Uniform",
+        "t": "@b3>Sierra. Tango.+0.04"
+       },
+       {
+        "l": "V",
+        "w": "Victor",
+        "t": "@b3>Sierra. Tango. Uniform.+0.04"
+       },
+       {
+        "l": "W",
+        "w": "Whiskey",
+        "t": "@b3>Sierra. Tango. Uniform. Victor.+0.04"
+       },
+       {
+        "l": "X",
+        "w": "Xray",
+        "t": "@b3>Sierra. Tango. Uniform. Victor. Whiskey.+0.04"
+       },
+       {
+        "l": "Y",
+        "w": "Yankee",
+        "t": "@b3>Sierra. Tango. Uniform. Victor. Whiskey. {Xray|X-ray}.+0.04"
+       },
+       {
+        "l": "Z",
+        "w": "Zulu",
+        "t": "@b3>Sierra. Tango. Uniform. Victor. Whiskey. {Xray|X-ray}. Yankee.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b0",
+     "text": "Here is the whole list. Say each word out loud after me.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    },
+    {
+     "id": "b1",
+     "text": "{Alfa|Alpha}. Bravo. Charlie. Delta. Echo. Foxtrot. Golf. Hotel. India.",
+     "cite": [
+      "aim-4-2-7"
+     ],
+     "gap": 0.8
+    },
+    {
+     "id": "b2",
+     "text": "{Juliett|Juliet}. Kilo. Lima. Mike. November. Oscar. {Papa|pah-pah}. {Quebec|kebb-eck}. Romeo.",
+     "cite": [
+      "aim-4-2-7"
+     ],
+     "gap": 0.8
+    },
+    {
+     "id": "b3",
+     "text": "Sierra. Tango. Uniform. Victor. Whiskey. {Xray|X-ray}. Yankee. Zulu.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "Letters to say and words to turn back into letters, one at a time, each with a pause to answer out loud before the answer appears",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>Two of them surprise people.-0.06"
+      ],
+      "text": "Two surprises",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@c5>Whiskey.+0.19",
+       "@c5>Whiskey. Now the other way.+0.09"
+      ],
+      "text": "Now the other way",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "alpha",
+      "box": [
+       420,
+       280,
+       1080
+      ],
+      "t": [
+       "@c1>Two of them surprise people.+0.04",
+       "@c2"
+      ],
+      "fs": 100,
+      "cols": 2,
+      "items": [
+       {
+        "l": "P",
+        "w": "Papa",
+        "s": "pah-PAH",
+        "t": "@c1>Two of them surprise people.+0.04"
+       },
+       {
+        "l": "Q",
+        "w": "Quebec",
+        "s": "keh-BECK",
+        "t": "@c1>Two of them surprise people. The P word is said {pah-PAH|pah-pah}.+0.04"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c2",
+       "@c3>Kilo.+0.14"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "cover": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "K",
+        "w": "Kilo",
+        "t": "@c3"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c3>Kilo.+0.14",
+       "@c4>Victor.+0.14"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "cover": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "V",
+        "w": "Victor",
+        "t": "@c4"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c4>Victor.+0.14",
+       "@c5>Whiskey.+0.14"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "cover": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "W",
+        "w": "Whiskey",
+        "t": "@c5"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c5>Whiskey. Now the other way.+0.14",
+       "@c6"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "?",
+        "w": "Sierra",
+        "t": "@c5>Whiskey. Now the other way.+0.14"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c6",
+       "@c6>S.+0.14"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "S",
+        "w": "Sierra",
+        "t": "@c6"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c6>S.+0.34",
+       "@c7"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "?",
+        "w": "Yankee",
+        "t": "@c6>S.+0.34"
+       }
+      ]
+     },
+     {
+      "type": "alpha",
+      "box": [
+       660,
+       250,
+       600
+      ],
+      "t": [
+       "@c7",
+       "@end"
+      ],
+      "fs": 150,
+      "cols": 1,
+      "all": 1,
+      "still": true,
+      "items": [
+       {
+        "l": "Y",
+        "w": "Yankee",
+        "t": "@c7"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Two of them surprise people. The P word is said {pah-PAH|pah-pah}. The Q word is said {keh-BECK|kebb-eck}.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Your turn. What is this letter?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "c3",
+     "text": "Kilo. And this one?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "c4",
+     "text": "Victor. One more.",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "c5",
+     "text": "Whiskey. Now the other way. Which letter is Sierra?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "c6",
+     "text": "S. And which letter is Yankee?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "c7",
+     "text": "Y. Very good.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@c2$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@c3$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@c4$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@c5$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@c6$+0.05",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where you will use it",
+   "about": "3D: the tail of your Cessna with its number, close up; then the view turns to a taxiway sign with the letter A",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -211.5,
+      306.5,
+      2.6
+     ],
+     "t": [
+      -206.4,
+      315,
+      2.0
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>You will use it every time you fly, because your airplane's name ends in letters. This one is A V.+0.04",
+       "@end"
+      ],
+      "text": "Alpha Victor",
+      "xy": [
+       1330,
+       880
+      ],
+      "kind": "big hot"
+     }
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@d1>You will use it every time you fly, because your airplane's name ends in letters. This one is+0.04",
+       "@end"
+      ],
+      "p": {
+       "xy": [
+        752,
+        585
+       ]
+      },
+      "r": 54,
+      "ry": 42
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You will use it every time you fly, because your airplane's name ends in letters. This one is A V. On the radio: Alpha Victor.",
+     "cite": [
+      "aim-4-2-4",
+      "aim-4-2-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Taxiway letters",
+   "about": "3D: a taxiway sign with a yellow A on black, beside the taxiway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -128.6,
+      601.5,
+      1.9
+     ],
+     "t": [
+      -134.6,
+      612,
+      1.0
+     ],
+     "hfov": 34
+    },
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@d2>Taxiways have letters too. This one is A.+0.04",
+       "@end"
+      ],
+      "text": "Taxiway Alpha",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Taxiways have letters too. This one is A. So it is called Alpha.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Practice on the road",
+   "about": "A license plate with P G S, read as Papa, Golf, Sierra; then one with J K T to read out loud, and after a pause Juliett, Kilo, Tango",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>How do you learn them all?+0.04",
+       "@e2"
+      ],
+      "svg": "<rect x=\"380\" y=\"180\" width=\"1160\" height=\"480\" rx=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"14\"/><path d=\"M394 226Q394 194 426 194H1494Q1526 194 1526 226V262H394Z\" fill=\"#7EC3EA\"/><path d=\"M394 600C560 520 640 610 800 548S1080 600 1240 540S1440 590 1526 560V614Q1526 646 1494 646H426Q394 646 394 614Z\" fill=\"#8FC08A\"/><circle cx=\"560\" cy=\"228\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"560\" cy=\"616\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"1360\" cy=\"228\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"1360\" cy=\"616\" r=\"15\" fill=\"#5D6A73\"/><text x=\"560\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">P</text><text x=\"960\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">G</text><text x=\"1360\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">S</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "svg": "<rect x=\"380\" y=\"180\" width=\"1160\" height=\"480\" rx=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"14\"/><path d=\"M394 226Q394 194 426 194H1494Q1526 194 1526 226V262H394Z\" fill=\"#7EC3EA\"/><path d=\"M394 600C560 520 640 610 800 548S1080 600 1240 540S1440 590 1526 560V614Q1526 646 1494 646H426Q394 646 394 614Z\" fill=\"#8FC08A\"/><circle cx=\"560\" cy=\"228\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"560\" cy=\"616\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"1360\" cy=\"228\" r=\"15\" fill=\"#5D6A73\"/><circle cx=\"1360\" cy=\"616\" r=\"15\" fill=\"#5D6A73\"/><text x=\"560\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">J</text><text x=\"960\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">K</text><text x=\"1360\" y=\"520\" text-anchor=\"middle\" style=\"font:850 290px Archivo;fill:#14181B\">T</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e1>How do you learn them all?-0.06"
+      ],
+      "text": "How do you learn them?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>How do you learn them all? Read the license plates of cars out loud. This one:+0.04",
+       "@e2"
+      ],
+      "text": "Papa",
+      "xy": [
+       560,
+       800
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>How do you learn them all? Read the license plates of cars out loud. This one: Papa,+0.04",
+       "@e2"
+      ],
+      "text": "Golf",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>How do you learn them all? Read the license plates of cars out loud. This one: Papa, Golf,+0.04",
+       "@e2"
+      ],
+      "text": "Sierra",
+      "xy": [
+       1360,
+       800
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e3",
+       "@end"
+      ],
+      "text": "Juliett",
+      "xy": [
+       560,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e3>Juliett,+0.04",
+       "@end"
+      ],
+      "text": "Kilo",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e3>Juliett, Kilo,+0.04",
+       "@end"
+      ],
+      "text": "Tango",
+      "xy": [
+       1360,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       600,
+       740,
+       720
+      ],
+      "t": [
+       "@e2$+0.1",
+       "@e3-0.1"
+      ],
+      "fs": 32,
+      "a": "@e2$+0.1",
+      "b": "@e3-0.1",
+      "text": "Read it out loud"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "How do you learn them all? Read the license plates of cars out loud. This one: Papa, Golf, Sierra.",
+     "cite": [],
+     "gap": 0.5
+    },
+    {
+     "id": "e2",
+     "text": "And this one?",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "e3",
+     "text": "Juliett, Kilo, Tango. A few every day, and soon you will not even think about it.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

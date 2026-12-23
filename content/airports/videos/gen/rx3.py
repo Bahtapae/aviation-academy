@@ -19,8 +19,8 @@ def v1():
     y1 = v.call('y1', 'you', [('to', 'Aviationary Ground,'), ('you', ME + ','), ('pos', 'at the main ramp,'), ('want', 'ready to taxi.')], 'aim-4-2-3')
     H = lambda p, q: [[S('y1', p) if p else S('y1'), S('y1', q) if q else E('y1')]]
     v.sh('TEACH', 'Build it, piece by piece', 'The four questions as four colored rows; each answer is filled in as it is said, then the whole call is heard while its rows light up',
-         flat('sky', cards=[build([110, 150, 1700], R4([(S('b1', 'Who are'), S('b1', 'Aviationary'), H(None, 'Cessna')), (S('b2'), S('b2', 'Cessna'), H('Cessna', 'at the main')), (S('b3'), S('b3', 'At the main'), H('at the main', 'ready')), (S('b4', 'And what'), S('b4', 'ready to'), H('ready', None))],
-              ['Aviationary Ground', ME, 'at the main ramp', 'ready to taxi']), fs=58)]), [b1, b2, b3, b4, y1], sfx=QUIET)
+         flat('sky', words=[intro(S('b1', 'Who are', -.2), 'Let us build one')], cards=[build([110, 150, 1700], R4([(S('b1', 'Who are'), S('b1', 'Aviationary'), H(None, 'Cessna')), (S('b2'), S('b2', 'Cessna'), H('Cessna', 'at the main')), (S('b3'), S('b3', 'At the main'), H('at the main', 'ready')), (S('b4', 'And what'), S('b4', 'ready to'), H('ready', None))],
+              ['Aviationary Ground', ME, 'at the main ramp', 'ready to taxi']), S('b1', 'Who are', -.2), fs=58)]), [b1, b2, b3, b4, y1], sfx=QUIET)
     c1 = v.n('c1', 'The same four questions work in the air. Only the answers change. Now you are calling Tower, and you want to land.', 'aim-4-2-3')
     y2 = v.call('y2', 'you', [('to', 'Aviationary Tower,'), ('you', ME + ','), ('pos', 'one zero miles north, three thousand five hundred,'), ('want', 'landing.')], 'aim-4-2-3', hl=['to:hg', 'you:hl', 'pos:hb', 'want:hv'])
     v.sh('TEACH', 'The same in the air', '3D: your Cessna in the air over farmland calls the tower; the four parts of the call light up in their colors',
@@ -50,14 +50,14 @@ def v2():
     g1 = v.call('g1', 'gnd', [('n', ME + ', Aviationary Ground,'), ('q', 'say your position.')], 'aim-4-3-18', hl=['q:hl'])
     a2 = v.n('a2', 'One missing piece, and now you both have to talk again.')
     v.sh('SCENE', 'Say your position', '3D: from the controller\'s windows over the ramp; you call without saying where you are, and the controller has to ask',
-         scene(DESK, {'you': at(*SPOT6, k=2.3), 'oth': at(-203, 255, 90, k=2.3), 'p2': at(-172, 205, 0, k=2.3)}, words=[word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'you', dy=-120, kind='big'), word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'oth', dy=-120, kind='big'), word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'p2', dy=-120, kind='big')]), [a1, y1, g1, a2], sfx=QUIET)
+         scene(DESK, {'you': at(*SPOT6, k=2.3), 'oth': at(-203, 255, 90, k=2.3), 'p2': at(-172, 338, 180, k=2.3)}, words=[word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'you', dy=-120, kind='big'), word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'oth', dy=-120, kind='big'), word([E('y1', '$', .2), S('g1', 'say your')], 'You?', 'p2', dy=-120, kind='big')]), [a1, y1, g1, a2], sfx=QUIET)
     b1 = v.n('b1', 'On the ground, say the name of the place. The main ramp. The fuel island. The hangars. Or the taxiway you are standing on.', 'aim-4-3-18')
     v.sh('TEACH', 'On the ground: the place', '3D: the airport from above; the ramp, the fuel island, the hangars and a taxiway are named as they are said',
          scene(cam((140, 90, 380), (-275, 575, 0), 60), {'you': at(*SPOT6, k=4)}, words=[word([S('b1', 'The main'), '@end'], 'Main ramp', [-215, 290, 0], dy=-120, kind='big'), word([S('b1', 'The fuel'), '@end'], 'Fuel island', [-190, 548, 0], dy=-120, kind='big'), word([S('b1', 'The hangars'), '@end'], 'T-hangars', [-470, 1215, 0], dx=-290, dy=10, kind='big'), word([S('b1', 'Or the'), '@end'], 'Taxiway Alpha', [-120, 820, 0], dy=-120, dx=60, kind='big')]), [b1], sfx=RAMPS)
     b2 = v.n('b2', 'After you land, say which taxiway you turned onto.', 'aim-4-3-18', gap=.3)
     y4 = v.call('y4', 'you', [('n', 'Aviationary Ground, ' + ME + ','), ('p', 'clear of runway one eight at Alpha Three,'), ('w', 'taxi to the main ramp.')], 'aim-4-3-18', hl=['p:hb'])
     v.sh('TEACH', 'After landing: the taxiway', '3D: your Cessna has just turned off the runway onto a taxiway; the part of the call that says where it is lights up in blue',
-         scene(cam((-92, 612, 11), (-48, 660, 1), 58), {'you': go((0, (-52, 655.25), 270), (14, (-58, 655.25), 270), k=1.4)}), [b2, y4], sfx=TAXI)
+         scene(cam((-92, 597, 11), (-48, 645, 1), 58), {'you': go((0, (-52, 640), 270), (14, (-58, 640), 270), k=1.4)}), [b2, y4], sfx=TAXI)
     c1 = v.n('c1', 'In the air, say three things. How far away. In which direction. And how high.', 'aim-4-2-3')
     y2 = v.call('y2', 'you', [('d', 'One zero miles'), ('b', 'north,'), ('a', 'three thousand five hundred.')], 'aim-4-2-3', strip=False)
     v.sh('TEACH', 'In the air: how far, which way, how high', 'A map with the airport in the middle and your airplane above it; the distance, the direction and the altitude appear as they are said',
@@ -70,7 +70,7 @@ def v2():
     d2 = v.n('d2', 'Here is a trick. When your nose points at the airport, your tail points to the answer. Nose south, tail north: you are north.')
     v.sh('TEACH', 'A trick: look at the tail', 'The same map: a line from the airport through your airplane shows that the tail points to the side that you are on',
          flat('sky', marks=[html([.05, '@end'], M.base(rings=(10,))), html([.05, '@end'], M.plane(0, 6.6, 180, s=1.5)), mk('arrow', [S('d2', 'When your'), S('d2', 'your tail')], a={'xy': [820, 250]}, b={'xy': [820, 440]}, w=20), mk('arrow', [S('d2', 'your tail'), '@end'], a={'xy': [820, 330]}, b={'xy': [820, 120]}, w=20)],
-              words=[word([S('d2', 'When your'), S('d2', 'your tail')], 'Nose: to the airport', xy=[1550, 400], kind='big', fs=58), word([S('d2', 'your tail'), '@end'], 'Tail: your side', xy=[1550, 400], kind='big hot', fs=62)]), [d2], sfx=CRUISE)
+              words=[word([S('d2', 'When your'), S('d2', 'your tail')], 'Nose: to the airport', xy=[1550, 400], kind='big', fs=58), word([S('d2', 'your tail'), '@end'], 'Tail north: you are north', xy=[1535, 400], kind='big hot', fs=48)]), [d2], sfx=CRUISE)
     e1 = v.n('e1', 'Your turn. Here you are, eight miles out, at three thousand feet. Where are you? Say it.', wait=5.0)
     y3 = v.call('y3', 'you', [('x', 'Eight miles southwest, three thousand.')], strip=False)
     v.sh('TEACH', 'Your turn', 'The map with your airplane southwest of the airport, a ring that runs down while you answer, then the answer',

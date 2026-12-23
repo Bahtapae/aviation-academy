@@ -774,7 +774,7 @@ window.AACourse = (() => {
         </div>
       </section>
       <section class="bvids" id="ap-videos" aria-labelledby="apv-h">
-        <div class="bv-hd"><h2 id="apv-h">Videos: the radio, from zero</h2><span class="small bv-count">50 short videos, about 2 minutes each</span><span class="small">Ten parts of five, in order. Start with the first one if you have never heard an airplane radio. Same airports, voices and calls as Study. Pending CFI review.</span></div>
+        <div class="bv-hd"><h2 id="apv-h">Videos: the radio, from zero</h2><span class="small bv-count">55 short videos, about 2 minutes each</span><span class="small">Eleven parts of five, in order. Start with the first one if you have never heard an airplane radio. Same airports, voices and calls as Study. Pending CFI review.</span></div>
         <div class="bv-body"><p class="small">Loading the video list…</p></div>
       </section>
       <section class="ck-sources" aria-labelledby="ap-src-h">

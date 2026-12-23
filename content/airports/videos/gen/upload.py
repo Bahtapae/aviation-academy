@@ -22,7 +22,7 @@ LIB = 844927
 API = f'https://video.bunnycdn.com/library/{LIB}/videos'
 VIDEOS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(VIDEOS, 'bunny.json')
-MODS = ['01-radio', '02-language', '03-call', '04-who', '05-ground', '06-tower', '07-approach', '08-no-tower', '09-trouble', '10-flights']
+MODS = ['01-radio', '02-language', '03-call', '04-who', '05-ground', '06-tower', '07-approach', '08-no-tower', '09-trouble', '10-more', '11-flights']
 
 
 def headers(extra=None):

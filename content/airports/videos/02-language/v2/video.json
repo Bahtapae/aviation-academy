@@ -1,0 +1,867 @@
+{
+ "id": "ap-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Numbers, one digit at a time",
+ "music": 1,
+ "poster": 101.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The AIM table gives the sounds TREE, FOW-ER, FIFE and NIN-ER. The remark that many pilots in the United States say three, four and five the normal way is common practice, not from the AIM: a flight instructor should check it."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Why one digit at a time",
+   "about": "3D: your Cessna on the ramp; a number is heard as one word, which could be two different numbers, then digit by digit",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       900,
+       150,
+       930
+      ],
+      "t": 0.2,
+      "fs": 66,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2",
+       "@g2"
+      ],
+      "text": "15?",
+      "xy": [
+       1200,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a2",
+       "@g2"
+      ],
+      "text": "50?",
+      "xy": [
+       1460,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a3",
+       "@end"
+      ],
+      "text": "50",
+      "xy": [
+       1330,
+       900
+      ],
+      "kind": "big",
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Fifty."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Five zero."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Is this fifteen, or fifty?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Fifty.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "On a noisy radio, you cannot be sure. So pilots say every digit by itself.",
+     "cite": [
+      "aim-4-2-8"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Five zero.",
+     "cite": [
+      "aim-4-2-8"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a3",
+     "text": "Five zero can only be one thing.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Zero to nine",
+   "about": "The ten digits as tiles, each with its radio sound; then the four that sound different light up one by one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "alpha",
+      "box": [
+       110,
+       170,
+       1700
+      ],
+      "t": 0.1,
+      "fs": 66,
+      "cols": 5,
+      "items": [
+       {
+        "l": "0",
+        "w": "zero",
+        "t": "@b1"
+       },
+       {
+        "l": "1",
+        "w": "one",
+        "t": "@b1>Zero.+0.04"
+       },
+       {
+        "l": "2",
+        "w": "two",
+        "t": "@b1>Zero. One.+0.04"
+       },
+       {
+        "l": "3",
+        "w": "tree",
+        "t": "@b1>Zero. One. Two.+0.04"
+       },
+       {
+        "l": "4",
+        "w": "fow-er",
+        "t": "@b1>Zero. One. Two. {Three.|tree.}+0.04"
+       },
+       {
+        "l": "5",
+        "w": "fife",
+        "t": "@b1>Zero. One. Two. {Three.|tree.} {Four.|foe-er.}+0.04"
+       },
+       {
+        "l": "6",
+        "w": "six",
+        "t": "@b1>Zero. One. Two. {Three.|tree.} {Four.|foe-er.} {Five.|fife.}+0.04"
+       },
+       {
+        "l": "7",
+        "w": "seven",
+        "t": "@b1>Zero. One. Two. {Three.|tree.} {Four.|foe-er.} {Five.|fife.} Six.+0.04"
+       },
+       {
+        "l": "8",
+        "w": "eight",
+        "t": "@b1>Zero. One. Two. {Three.|tree.} {Four.|foe-er.} {Five.|fife.} Six. Seven.+0.04"
+       },
+       {
+        "l": "9",
+        "w": "niner",
+        "t": "@b1>Zero. One. Two. {Three.|tree.} {Four.|foe-er.} {Five.|fife.} Six. Seven. Eight.+0.04"
+       }
+      ],
+      "hi": [
+       {
+        "l": "3",
+        "t": [
+         "@b2>Four of them sound different. The FAA's list says+0.04",
+         "@end"
+        ]
+       },
+       {
+        "l": "4",
+        "t": [
+         "@b2>Four of them sound different. The FAA's list says {tree|tree},+0.04",
+         "@end"
+        ]
+       },
+       {
+        "l": "5",
+        "t": [
+         "@b2>Four of them sound different. The FAA's list says {tree|tree}, {fow-er|foe-er},+0.04",
+         "@end"
+        ]
+       },
+       {
+        "l": "9",
+        "t": [
+         "@b2>Four of them sound different. The FAA's list says {tree|tree}, {fow-er|foe-er}, {fife|fife}, and+0.04",
+         "@end"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Zero. One. Two. {Three.|tree.} {Four.|foe-er.} {Five.|fife.} Six. Seven. Eight. {Nine.|niner.}",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Four of them sound different. The FAA's list says {tree|tree}, {fow-er|foe-er}, {fife|fife}, and {niner|niner}. Many pilots here still say three, four and five the normal way. But almost everyone says niner.",
+     "cite": [
+      "aim-4-2-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A runway number",
+   "about": "3D: from just above the south end of the runway, with 36 painted on it; the digits appear as they are said",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      0,
+      -4,
+      15
+     ],
+     "t": [
+      0,
+      60,
+      0
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       360,
+       70,
+       1200
+      ],
+      "t": 0.2,
+      "fs": 96,
+      "sets": [
+       {
+        "t": "@c1>So this runway is not thirty-six.+0.04",
+        "items": [
+         {
+          "d": "3",
+          "w": "three",
+          "t": "@c1>So this runway is not thirty-six. It is runway"
+         },
+         {
+          "d": "6",
+          "w": "six",
+          "t": "@c1>So this runway is not thirty-six. It is runway three"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So this runway is not thirty-six. It is runway three six.",
+     "cite": [
+      "aim-4-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Point, and zero",
+   "about": "One radio, drawn large, with the Ground frequency in its active window; the same number in big digits as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       330,
+       90,
+       1260
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "",
+        "sby": ""
+       }
+      },
+      "keys": [
+       {
+        "t": "@c2>And in a frequency, the dot is called point.+0.04",
+        "set": {
+         "com1": {
+          "act": "121.70"
+         }
+        }
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@c2>And in a frequency, the dot is called point.+0.04",
+         "@end"
+        ],
+        "k": "act1"
+       }
+      ]
+     },
+     {
+      "type": "digits",
+      "box": [
+       160,
+       590,
+       1600
+      ],
+      "t": 0.2,
+      "fs": 140,
+      "sets": [
+       {
+        "t": "@c2>And in a frequency, the dot is called point.+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@c2>And in a frequency, the dot is called point. This"
+         },
+         {
+          "d": "2",
+          "w": "two",
+          "t": "@c2>And in a frequency, the dot is called point. This one is one"
+         },
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@c2>And in a frequency, the dot is called point. This one is one two"
+         },
+         {
+          "d": ".",
+          "w": "point",
+          "t": "@c2>And in a frequency, the dot is called point. This one is one two one",
+          "sep": true
+         },
+         {
+          "d": "7",
+          "w": "seven",
+          "t": "@c2>And in a frequency, the dot is called point. This one is one two one point"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "And in a frequency, the dot is called point. This one is one two one point seven. If there is a zero, say zero. Never say oh, like the letter.",
+     "cite": [
+      "aim-4-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hundreds and thousands",
+   "about": "3D: your Cessna climbing over farmland; two altitudes in big digits with the words under them",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -321,
+         -2544,
+         428
+        ],
+        "hdg": 116,
+        "pitch": 6
+       },
+       {
+        "t": 24,
+        "p": [
+         -285,
+         -2570,
+         438
+        ],
+        "hdg": 116,
+        "pitch": 6
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       160,
+       80,
+       1600
+      ],
+      "t": 0.2,
+      "fs": 100,
+      "sets": [
+       {
+        "t": "@d1>Hundreds and thousands are the exception.+0.04",
+        "items": [
+         {
+          "d": "4,",
+          "w": "four thousand",
+          "t": "@d1>Hundreds and thousands are the exception. This is"
+         },
+         {
+          "d": "500",
+          "w": "five hundred",
+          "t": "@d1>Hundreds and thousands are the exception. This is four thousand"
+         }
+        ]
+       },
+       {
+        "t": "@d2>From ten thousand up, split the thousands into digits:+0.04",
+        "items": [
+         {
+          "d": "1",
+          "w": "one",
+          "t": "@d2>From ten thousand up, split the thousands into digits:"
+         },
+         {
+          "d": "0,",
+          "w": "zero thousand",
+          "t": "@d2>From ten thousand up, split the thousands into digits: one"
+         },
+         {
+          "d": "500",
+          "w": "five hundred",
+          "t": "@d2>From ten thousand up, split the thousands into digits: one zero thousand,"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Hundreds and thousands are the exception. This is four thousand five hundred.",
+     "cite": [
+      "aim-4-2-8",
+      "aim-4-2-9"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "From ten thousand up, split the thousands into digits: one zero thousand, five hundred.",
+     "cite": [
+      "aim-4-2-8",
+      "aim-4-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your turn",
+   "about": "Four numbers, one at a time: the digits are shown, there is a pause to say them out loud, then the voice says them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "digits",
+      "box": [
+       100,
+       330,
+       1720
+      ],
+      "t": 0.2,
+      "fs": 140,
+      "sets": [
+       {
+        "t": "@e1>Your turn.+0.04",
+        "items": [
+         {
+          "d": "2",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": "7",
+          "t": -1,
+          "pre": true
+         }
+        ],
+        "label": "A runway"
+       },
+       {
+        "t": "@e2>Runway two seven.+0.24",
+        "items": [
+         {
+          "d": "3,",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": "500",
+          "t": -1,
+          "pre": true
+         }
+        ],
+        "label": "An altitude, in feet"
+       },
+       {
+        "t": "@e3>Three thousand five hundred.+0.24",
+        "items": [
+         {
+          "d": "11,",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": "500",
+          "t": -1,
+          "pre": true
+         }
+        ],
+        "label": "An altitude, in feet"
+       },
+       {
+        "t": "@e4>One one thousand five hundred.+0.24",
+        "items": [
+         {
+          "d": "1",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": "2",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": "2",
+          "t": -1,
+          "pre": true
+         },
+         {
+          "d": ".",
+          "t": -1,
+          "pre": true,
+          "sep": true
+         },
+         {
+          "d": "8",
+          "t": -1,
+          "pre": true
+         }
+        ],
+        "label": "A frequency"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@e2>Runway two seven.+0.04"
+      ],
+      "text": "two seven",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e3",
+       "@e3>Three thousand five hundred.+0.04"
+      ],
+      "text": "three thousand five hundred",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e4",
+       "@e4>One one thousand five hundred.+0.04"
+      ],
+      "text": "one one thousand five hundred",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e5",
+       "@end"
+      ],
+      "text": "one two two point eight",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. Say this runway out loud.",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "e2",
+     "text": "Runway two seven. Now this altitude.",
+     "cite": [],
+     "wait": 3.0
+    },
+    {
+     "id": "e3",
+     "text": "Three thousand five hundred. Now a high one.",
+     "cite": [],
+     "wait": 3.2
+    },
+    {
+     "id": "e4",
+     "text": "One one thousand five hundred. Last, this frequency.",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "e5",
+     "text": "One two two point eight. If you said that, you can talk numbers with any pilot in the country.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e2$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e3$+0.05",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e4$+0.05",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The rules",
+   "about": "A board of the three rules",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Numbers on the radio",
+    "items": [
+     {
+      "t": "@f1",
+      "head": "One digit at a time",
+      "big": "1"
+     },
+     {
+      "t": "@f1>One digit at a time,+0.04",
+      "head": "\"Point\" for the dot",
+      "big": "2"
+     },
+     {
+      "t": "@f1>One digit at a time, point for the dot, and+0.04",
+      "head": "Hundreds and thousands as words",
+      "big": "3"
+     }
+    ],
+    "cols": 3,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One digit at a time, point for the dot, and hundreds and thousands as words. That covers almost every number you will ever say.",
+     "cite": [
+      "aim-4-2-8"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -10,7 +10,7 @@ TAIL = cam((-211.5, 306.5, 2.6), (-206.4, 315, 2.0), 50)        # close to the t
 PROFILE = cam((-330, -2600, 440), (-170, -2380, 425), 58)      # an airplane crossing in front of you over farmland, seen from the side
 ABC = [('A', 'Alfa', 'also written Alpha'), ('B', 'Bravo'), ('C', 'Charlie'), ('D', 'Delta'), ('E', 'Echo'), ('F', 'Foxtrot'), ('G', 'Golf'), ('H', 'Hotel'), ('I', 'India'), ('J', 'Juliett'), ('K', 'Kilo'), ('L', 'Lima', 'LEE-mah'), ('M', 'Mike'),
        ('N', 'November'), ('O', 'Oscar'), ('P', 'Papa', 'pah-PAH'), ('Q', 'Quebec', 'keh-BECK'), ('R', 'Romeo'), ('S', 'Sierra'), ('T', 'Tango'), ('U', 'Uniform'), ('V', 'Victor'), ('W', 'Whiskey'), ('X', 'Xray'), ('Y', 'Yankee'), ('Z', 'Zulu')]
-SAY = {'Papa': '{Papa|pah-pah}', 'Quebec': '{Quebec|keh-beck}', 'Xray': '{Xray|X-ray}', 'Juliett': '{Juliett|Juliet}', 'Alfa': '{Alfa|Alpha}'}
+SAY = {'Papa': '{Papa|pah-pah}', 'Quebec': '{Quebec|kebb-eck}', 'Xray': '{Xray|X-ray}', 'Juliett': '{Juliett|Juliet}', 'Alfa': '{Alfa|Alpha}'}
 
 
 def spoken_list(L): return ' '.join(f'{SAY.get(q[1], q[1])}.' for q in L)
@@ -23,10 +23,10 @@ PLATE = lambda q: '<rect x="380" y="180" width="1160" height="480" rx="46" fill=
 
 
 def v1():
-    v = RX(F + '/v1', 2, 1, 'Key terms', 'The alphabet pilots use', music=0, poster=52.0); S, E = v.S, v.E
+    v = RX(F + '/v1', 2, 1, 'Key terms', 'The alphabet pilots use', music=0, poster=45); S, E = v.S, v.E
     a1 = v.n('a1', 'Letters are hard to hear on a radio. Listen to this.', gap=.3)
     g1 = v.call('g1', 'gnd', [('x', 'Taxi via {B|bee}.')], strip=False)
-    a2 = v.n('a2', 'Was that B? Or D? Or P? They all sound alike. So pilots say a word for each letter, and pilots all over the world use the same list.', 'aim-4-2-7', gap=.3)
+    a2 = v.n('a2', 'Was that B? Or D? Or P? They all sound alike. So pilots say a word for each letter, and pilots all over the world {use|yooz} the same list.', 'aim-4-2-7', gap=.3)
     g2 = v.call('g2', 'gnd', [('x', 'Taxi via Bravo.')], 'aim-4-2-7', strip=False)
     a3 = v.n('a3', 'Now there is no doubt.')
     v.sh('SCENE', 'Why letters need words', '3D: your Cessna on the ramp; the controller names a taxiway with one letter, which could be B, D or P; then with a word, which could not be anything else',
@@ -37,13 +37,13 @@ def v1():
     b1 = v.n('b1', spoken_list(A), 'aim-4-2-7', gap=.8); b2 = v.n('b2', spoken_list(B), 'aim-4-2-7', gap=.8); b3 = v.n('b3', spoken_list(C), 'aim-4-2-7')
     T = tiles(v, 'b1', A) + tiles(v, 'b2', B) + tiles(v, 'b3', C)
     v.sh('TEACH', 'A to Z', 'All 26 letters as tiles; each one appears, with its word, as it is said',
-         flat('sky', cards=[card('alpha', [70, 90, 1780], .1, fs=39, cols=7, items=T)]), [b0, b1, b2, b3], sfx=QUIET)
-    c1 = v.n('c1', 'Two of them surprise people. The P word is said {pah-PAH|pah-pah}. The Q word is said {keh-BECK|keh-beck}.', 'aim-4-2-7')
+         flat('sky', words=[intro(S('b1', None, -.2), 'The alphabet of pilots')], cards=[card('alpha', [70, 90, 1780], .1, fs=39, cols=7, items=T)]), [b0, b1, b2, b3], sfx=QUIET)
+    c1 = v.n('c1', 'Two of them surprise people. The P word is said {pah-PAH|pah-pah}. The Q word is said {keh-BECK|kebb-eck}.', 'aim-4-2-7')
     c2 = v.n('c2', 'Your turn. What is this letter?', wait=2.0); c3 = v.n('c3', 'Kilo. And this one?', wait=2.0); c4 = v.n('c4', 'Victor. One more.', wait=2.2); c5 = v.n('c5', 'Whiskey. Now the other way. Which letter is Sierra?', wait=2.0); c6 = v.n('c6', 'S. And which letter is Yankee?', wait=2.0); c7 = v.n('c7', 'Y. Very good.')
     Q = lambda l, w, a, b, t: card('alpha', [660, 250, 600], a, b, fs=150, cols=1, all=1, cover=1, still=True, items=[{'l': l, 'w': w, 't': t}])
     R = lambda l, w, a, b: card('alpha', [660, 250, 600], a, b, fs=150, cols=1, all=1, still=True, items=[{'l': l, 'w': w, 't': a}])
     v.sh('TEACH', 'Your turn', 'Letters to say and words to turn back into letters, one at a time, each with a pause to answer out loud before the answer appears',
-         flat('warm', cards=[card('alpha', [420, 280, 1080], S('c1', 'The P'), S('c2'), fs=100, cols=2, items=[{'l': 'P', 'w': 'Papa', 's': 'pah-PAH', 't': S('c1', 'The P')}, {'l': 'Q', 'w': 'Quebec', 's': 'keh-BECK', 't': S('c1', 'The Q')}]),
+         flat('warm', words=[intro(S('c1', 'The P', -.1), 'Two surprises'), word([S('c5', 'Now', .15), S('c5', 'Which', .05)], 'Now the other way', xy=[960, 540], kind='big', fs=92)], cards=[card('alpha', [420, 280, 1080], S('c1', 'The P'), S('c2'), fs=100, cols=2, items=[{'l': 'P', 'w': 'Papa', 's': 'pah-PAH', 't': S('c1', 'The P')}, {'l': 'Q', 'w': 'Quebec', 's': 'keh-BECK', 't': S('c1', 'The Q')}]),
                              Q('K', 'Kilo', S('c2'), S('c3', 'And', .1), S('c3')), Q('V', 'Victor', S('c3', 'And', .1), S('c4', 'One', .1), S('c4')), Q('W', 'Whiskey', S('c4', 'One', .1), S('c5', 'Now', .1), S('c5')),
                              R('?', 'Sierra', S('c5', 'Which', .1), S('c6')), R('S', 'Sierra', S('c6'), S('c6', 'And', .1)), R('?', 'Yankee', S('c6', 'And', .3), S('c7')), R('Y', 'Yankee', S('c7'), '@end')]), [c1, c2, c3, c4, c5, c6, c7],
          sfx=[*QUIET, beep(E('c2', '$', .05)), beep(E('c3', '$', .05)), beep(E('c4', '$', .05)), beep(E('c5', '$', .05)), beep(E('c6', '$', .05))])
@@ -55,7 +55,7 @@ def v1():
          scene(cam((-128.6, 601.5, 1.9), (-134.6, 612, 1.0), 34), {}, words=[word([S('d2', 'So it is'), '@end'], 'Taxiway Alpha', xy=[960, 900], kind='big')]), [d2], sfx=TAXI)
     e1 = v.n('e1', 'How do you learn them all? Read the license plates of cars out loud. This one: Papa, Golf, Sierra.', gap=.5); e2 = v.n('e2', 'And this one?', wait=3.4); e3 = v.n('e3', 'Juliett, Kilo, Tango. A few every day, and soon you will not even think about it.', 'aim-4-2-7')
     v.sh('LIST', 'Practice on the road', 'A license plate with P G S, read as Papa, Golf, Sierra; then one with J K T to read out loud, and after a pause Juliett, Kilo, Tango',
-         flat('warm', marks=[html([S('e1', 'Read the'), S('e2')], PLATE('PGS')), html([S('e2'), '@end'], PLATE('JKT'))], words=[word([S('e1', w_), S('e2')], w_, xy=[x, 800], kind='big', fs=72) for w_, x in (('Papa', 560), ('Golf', 960), ('Sierra', 1360))] + [word([S('e3', w_), '@end'], w_, xy=[x, 800], kind='big hot', fs=72) for w_, x in (('Juliett', 560), ('Kilo', 960), ('Tango', 1360))],
+         flat('warm', marks=[html([S('e1', 'Read the'), S('e2')], PLATE('PGS')), html([S('e2'), '@end'], PLATE('JKT'))], words=[intro(S('e1', 'Read the', -.1), 'How do you learn them?')] + [word([S('e1', w_), S('e2')], w_, xy=[x, 800], kind='big', fs=72) for w_, x in (('Papa', 560), ('Golf', 960), ('Sierra', 1360))] + [word([S('e3', w_), '@end'], w_, xy=[x, 800], kind='big hot', fs=72) for w_, x in (('Juliett', 560), ('Kilo', 960), ('Tango', 1360))],
               cards=[turn([600, 740, 720], E('e2', '$', .1), S('e3', None, -.1), text='Read it out loud')]), [e1, e2, e3], sfx=[*QUIET, beep(E('e2', '$', .1))])
     v.save()
 
@@ -64,7 +64,7 @@ def dg(v, id, seq, words_, label=None, t=None, **kw): return {'t': t or v.S(id),
 
 
 def v2():
-    v = RX(F + '/v2', 2, 2, 'Key terms', 'Numbers, one digit at a time', music=1, poster=58.0, verify=['The AIM table gives the sounds TREE, FOW-ER, FIFE and NIN-ER. The remark that many pilots in the United States say three, four and five the normal way is common practice, not from the AIM: a flight instructor should check it.']); S, E = v.S, v.E
+    v = RX(F + '/v2', 2, 2, 'Key terms', 'Numbers, one digit at a time', music=1, poster=101, verify=['The AIM table gives the sounds TREE, FOW-ER, FIFE and NIN-ER. The remark that many pilots in the United States say three, four and five the normal way is common practice, not from the AIM: a flight instructor should check it.']); S, E = v.S, v.E
     a1 = v.n('a1', 'Is this fifteen, or fifty?', gap=.3)
     g1 = v.call('g1', 'gnd', [('x', 'Fifty.')], strip=False)
     a2 = v.n('a2', 'On a noisy radio, you cannot be sure. So pilots say every digit by itself.', 'aim-4-2-8', gap=.3)
@@ -122,9 +122,9 @@ def v3():
     r0 = v.n('r0', 'Runway: its number is its direction, without the last zero. Runway one eight points to one eight zero, south. If there are two side by side, add left or right: runway two seven left.', 'aim-2-3-3')
     v.sh('TEACH', 'Runway', '3D: from behind the start of runway 18, looking south along it; the digits appear as they are said',
          scene(cam((0, 1314, 15), (0, 1250, 0), 50), {'oth': go((0, (0, 1130, 0), 180), (20, (0, 1080, 0), 180), k=1.6)}, cards=[digits([160, 70, 1600], [dg(v, 'r0', ['1', '8'], ['one', 'eight'], t=S('r0', 'Runway one'), label='Pointing to 180 degrees: south', lt=S('r0', 'points to')), dg(v, 'r0', ['2', '7', 'L'], ['two', 'seven', 'left.'], t=S('r0', 'runway two'))], fs=92)]), [r0], sfx=RAMPS)
-    e1 = v.n('e1', 'Time: all of aviation uses one clock, called Zulu time. One six five three Zulu. In Denver, in winter, that is seven hours ahead of your watch.', 'aim-4-2-12')
+    e1 = v.n('e1', 'Time: all of aviation {uses|yoozes} one clock, called Zulu time. One six five three Zulu. In Denver, in winter, that is seven hours ahead of your watch.', 'aim-4-2-12')
     v.sh('TEACH', 'Time', 'Two clocks: Zulu time on top, digit by digit, and local time below',
-         flat('sky', cards=[digits([100, 200, 1720], [dg(v, 'e1', ['1', '6', '5', '3', 'Z'], ['One', 'six', 'five', 'three', 'Zulu.'], t=S('e1', 'One six'))], fs=140)], words=[word([S('e1', 'called Zulu'), '@end'], 'Zulu time: one clock for everyone', xy=[960, 130], kind='big'), word([S('e1', 'seven hours'), '@end'], 'Denver in winter: 7 hours behind Zulu', xy=[960, 800], kind='big')]), [e1], sfx=QUIET)
+         flat('sky', cards=[digits([100, 200, 1720], [dg(v, 'e1', ['1', '6', '5', '3', 'Z'], ['One', 'six', 'five', 'three', 'Zulu.'], t=S('e1', 'One six'))], fs=140)], words=[intro(S('e1', 'called Zulu', -.1), 'What time is it?'), word([S('e1', 'called Zulu'), '@end'], 'Zulu time: one clock for everyone', xy=[960, 130], kind='big'), word([S('e1', 'seven hours'), '@end'], 'Denver in winter: 7 hours behind Zulu', xy=[960, 800], kind='big')]), [e1], sfx=QUIET)
     f1 = v.n('f1', 'Now listen to all of it, the way you will hear it on the radio.', gap=.4)
     r1 = v.call('r1', 'atis', [('t', 'One six five three Zulu.'), ('w', 'Wind one niner zero at eight.'), ('v', 'Visibility one zero.'), ('a', 'Altimeter three zero one two.'), ('r', 'Runway one eight in use.')], 'aim-4-1-13', hl=['t:hb', 'w:hg', 'a:hl', 'r:hv'])
     f2 = v.n('f2', 'Time. Wind. Altimeter. Runway. You understood that.')
@@ -214,9 +214,9 @@ def v5():
     b4 = v.n('b4', 'Stand by means: wait a moment. It is not a yes, and it is not a no.', 'pcg')
     b5 = v.n('b5', 'And careful with go ahead. It only means: go ahead and talk. It never means that you may move.', 'pcg')
     v.sh('TEACH', 'Yes, no, I will, I cannot, wait', 'The words one under another, each with its meaning as it is said',
-         flat('sky', cards=[words([110, 80, 1700], [w(S('b1', 'affirmative'), 'Affirmative', 'Yes.', 'ok'), w(S('b1', 'negative'), 'Negative', 'No.', 'no'), w(S('b2'), 'Wilco', 'I understand, and I will do it.', 'ok', st=S('b2', 'I understand')), w(S('b3'), 'Unable', 'I cannot do that.', 'no', st=S('b3', 'I cannot')), w(S('b4'), 'Stand by', 'Wait a moment. Not a yes, not a no.', st=S('b4', 'wait')), w(S('b5', 'go ahead.'), 'Go ahead', 'Talk now. It never means move.', st=S('b5', 'It only'))], fs=50)]), [b1, b2, b3, b4, b5], sfx=QUIET)
+         flat('sky', words=[intro(S('b1', 'affirmative', -.2), 'Yes, or no?')], cards=[words([110, 80, 1700], [w(S('b1', 'affirmative'), 'Affirmative', 'Yes.', 'ok'), w(S('b1', 'negative'), 'Negative', 'No.', 'no'), w(S('b2'), 'Wilco', 'I understand, and I will do it.', 'ok', st=S('b2', 'I understand')), w(S('b3'), 'Unable', 'I cannot do that.', 'no', st=S('b3', 'I cannot')), w(S('b4'), 'Stand by', 'Wait a moment. Not a yes, not a no.', st=S('b4', 'wait')), w(S('b5', 'go ahead.'), 'Go ahead', 'Talk now. It never means move.', st=S('b5', 'It only'))], S('b1', 'affirmative', -.2), fs=50)]), [b1, b2, b3, b4, b5], sfx=QUIET)
     c1 = v.n('c1', 'And when something is not clear: say again asks them to repeat it. Verify asks them to confirm it. Correction means: I made a mistake, here is the right version.', 'pcg')
-    v.sh('TEACH', 'Fixing mistakes', 'Three more words, each with its meaning', flat('sky', cards=[words([110, 170, 1700], [w(S('c1', 'say again'), 'Say again', 'Please repeat that.', st=S('c1', 'asks them to repeat')), w(S('c1', 'Verify'), 'Verify', 'Please confirm that.', st=S('c1', 'asks them to confirm')), w(S('c1', 'Correction'), 'Correction', 'I made a mistake. Here is the right version.', st=S('c1', 'I made'))], fs=60)]), [c1], sfx=QUIET)
+    v.sh('TEACH', 'Fixing mistakes', 'Three more words, each with its meaning', flat('sky', words=[intro(S('c1', 'say again', -.2), 'Something is not clear?')], cards=[words([110, 170, 1700], [w(S('c1', 'say again'), 'Say again', 'Please repeat that.', st=S('c1', 'asks them to repeat')), w(S('c1', 'Verify'), 'Verify', 'Please confirm that.', st=S('c1', 'asks them to confirm')), w(S('c1', 'Correction'), 'Correction', 'I made a mistake. Here is the right version.', st=S('c1', 'I made'))], S('c1', 'say again', -.2), fs=60)]), [c1], sfx=QUIET)
     d1 = v.n('d1', 'Your turn. What do you answer?', gap=.3)
     t1 = v.call('t1', 'twr', [('x', ME + ', do you have information Kilo?')], wait=3.4)
     y2 = v.call('y2', 'you', [('x', 'Affirmative, ' + ME + '.')], 'pcg')

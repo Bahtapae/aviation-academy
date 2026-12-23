@@ -1,0 +1,813 @@
+{
+ "id": "ap-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "How it works",
+ "title": "Where Tower wants you",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The five sides",
+   "about": "The runway from above with a dashed rectangle around it; an airplane flies along it and each side lights up with its name",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"420\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"452\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"1154\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"463\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"1198\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M920 290 V120 H1220 V960 H920 V790\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"730\" y1=\"452\" x2=\"1050\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"894\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"920\" y1=\"370\" x2=\"920\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(920 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"920\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"490\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M490 88 L503 114 L477 114Z\" fill=\"#FF5E1A\"/><text x=\"490\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Beside the runway, the other way:+0.24",
+       "@end"
+      ],
+      "svg": "<line x1=\"1220\" y1=\"960\" x2=\"1220\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"1220\" y1=\"960\" x2=\"1220\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(1220 439) rotate(-90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"1233\" y=\"501\" width=\"265\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"1365\" y=\"552\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Downwind</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Beside the runway, the other way: downwind.+0.24",
+       "@end"
+      ],
+      "svg": "<line x1=\"1220\" y1=\"120\" x2=\"920\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"1220\" y1=\"120\" x2=\"920\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(1034 120) rotate(180)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"993\" y=\"41\" width=\"154\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"1070\" y=\"92\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Base</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Beside the runway, the other way: downwind. Then base.+0.24",
+       "@end"
+      ],
+      "svg": "<line x1=\"920\" y1=\"120\" x2=\"920\" y2=\"320\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"920\" y1=\"120\" x2=\"920\" y2=\"320\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(920 244) rotate(90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"719\" y=\"161\" width=\"182\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"810\" y=\"212\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Final</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Beside the runway, the other way: downwind. Then base. Then final, straight to the runway. After a takeoff:+0.24",
+       "@end"
+      ],
+      "svg": "<line x1=\"920\" y1=\"320\" x2=\"920\" y2=\"960\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"920\" y1=\"320\" x2=\"920\" y2=\"960\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(920 717) rotate(90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"604\" y=\"861\" width=\"292\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"750\" y=\"912\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Departure</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Beside the runway, the other way: downwind. Then base. Then final, straight to the runway. After a takeoff: departure,+0.24",
+       "@end"
+      ],
+      "svg": "<line x1=\"920\" y1=\"960\" x2=\"1220\" y2=\"960\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"920\" y1=\"960\" x2=\"1220\" y2=\"960\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(1106 960) rotate(0)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"924\" y=\"983\" width=\"292\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"1070\" y=\"1034\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Crosswind</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 1010.0,
+        "y": 960.0,
+        "rot": 90
+       },
+       {
+        "t": "@a2",
+        "x": 1220.0,
+        "y": 876.0,
+        "rot": 0
+       },
+       {
+        "t": "@a2>Beside the runway, the other way: downwind.-0.26",
+        "x": 1220.0,
+        "y": 162.0,
+        "rot": 0
+       },
+       {
+        "t": "@a2>Beside the runway, the other way: downwind. Then base.-0.16",
+        "x": 950.0,
+        "y": 120.0,
+        "rot": 270
+       },
+       {
+        "t": "@a2>Beside the runway, the other way: downwind. Then base. Then final, straight to the runway.+0.04",
+        "x": 920.0,
+        "y": 300.0,
+        "rot": 180
+       },
+       {
+        "t": "@a2>Beside the runway, the other way: downwind. Then base. Then final, straight to the runway. After a takeoff: departure,+0.04",
+        "x": 920.0,
+        "y": 940.8,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 1160.0,
+        "y": 960.0,
+        "rot": 90
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "To land, airplanes fly around the runway in a rectangle. It is called the traffic pattern, and every side has a name. Learn them, because Tower {uses|yoozes} them all the time. And airplanes like yours all fly it at the same height.",
+     "cite": [
+      "aim-4-3-2",
+      "aim-4-3-3"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Beside the runway, the other way: downwind. Then base. Then final, straight to the runway. After a takeoff: departure, and crosswind.",
+     "cite": [
+      "aim-4-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Enter left downwind",
+   "about": "The pattern from above: your airplane comes from the side and joins the downwind leg, which lights up blue",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M560 290 V120 H860 V960 H560 V790\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"370\" y1=\"452\" x2=\"690\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"534\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"560\" y1=\"370\" x2=\"560\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(560 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"560\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@t1>Cessna One Seven Two Alpha Victor, Aviationary Tower,+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"860\" y1=\"960\" x2=\"860\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"860\" y1=\"960\" x2=\"860\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(860 439) rotate(-90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"873\" y=\"501\" width=\"265\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"1005\" y=\"552\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Downwind</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b2>Left means that+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(674 120) rotate(180)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b2>Left means that+0.44",
+       "@end"
+      ],
+      "svg": "<line x1=\"560\" y1=\"120\" x2=\"560\" y2=\"320\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"560\" y1=\"120\" x2=\"560\" y2=\"320\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(560 244) rotate(90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 1100,
+        "y": 900,
+        "rot": 315
+       },
+       {
+        "t": "@b2",
+        "x": 860.0,
+        "y": 607.2,
+        "rot": 315
+       },
+       {
+        "t": "@end",
+        "x": 860.0,
+        "y": 355.2,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       120,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 900
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "Left = left turns",
+      "xy": [
+       1535,
+       850
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       },
+       {
+        "k": "e",
+        "s": "enter left downwind, runway one eight.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       }
+      ],
+      "hl": [
+       "e:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "e",
+        "s": "Left downwind, runway one eight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Left downwind, runway one eight,"
+       }
+      ],
+      "hl": [
+       "e:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So when Tower says this, you know where to go.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Tower, enter left downwind, runway one eight.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y1",
+     "text": "Left downwind, runway one eight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Left means that all your turns will be to the left.",
+     "cite": [
+      "aim-4-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Report midfield",
+   "about": "3D: beside your Cessna on the downwind leg, with the airport below it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      612,
+      560,
+      285
+     ],
+     "t": [
+      440,
+      735,
+      212
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         548,
+         590,
+         266
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 26,
+        "p": [
+         548,
+         625,
+         266
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Often you must report. That means:+0.04",
+       "@t2"
+      ],
+      "text": "Report = call me there",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@y2",
+       "@end"
+      ],
+      "text": "Midfield downwind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "report midfield left downwind, runway one eight.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "r:hl"
+      ]
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, midfield left downwind, runway one eight."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Often you must report. That means: call me when you are there.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, report midfield left downwind, runway one eight.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "c2",
+     "text": "You say it back. You fly there. And when you are beside the middle of the runway:",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, midfield left downwind, runway one eight.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Number two",
+   "about": "The pattern from above: another airplane is on final, yours is on downwind behind it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M560 290 V120 H860 V960 H560 V790\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"370\" y1=\"452\" x2=\"690\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"534\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"560\" y1=\"370\" x2=\"560\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(560 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"560\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#B8860B\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#B8860B\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 635.0,
+        "y": 120.0,
+        "rot": 270
+       },
+       {
+        "t": "@t3>Cessna One Seven Two Alpha Victor,+0.04",
+        "x": 560.0,
+        "y": 140.0,
+        "rot": 180
+       },
+       {
+        "t": "@end",
+        "x": 560.0,
+        "y": 280.0,
+        "rot": 180
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 860.0,
+        "y": 708.0,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 860.0,
+        "y": 204.0,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@t3>Cessna One Seven Two Alpha Victor,+0.04",
+       "@end"
+      ],
+      "text": "Number 1: the Skylane",
+      "xy": [
+       1535,
+       130
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@t3>Cessna One Seven Two Alpha Victor,+0.44",
+       "@end"
+      ],
+      "text": "Number 2: you",
+      "xy": [
+       1535,
+       245
+      ],
+      "kind": "big hot",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@y3",
+       "@end"
+      ],
+      "text": "See it: in sight",
+      "xy": [
+       1535,
+       860
+      ],
+      "kind": "big",
+      "fs": 50,
+      "color": "ok"
+     },
+     {
+      "t": [
+       "@d3",
+       "@end"
+      ],
+      "text": "Not: negative contact",
+      "xy": [
+       1535,
+       975
+      ],
+      "kind": "big",
+      "fs": 50,
+      "color": "no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       330,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 470
+     }
+    ],
+    "talk": [
+     {
+      "id": "t3",
+      "who": "twr",
+      "t0": "@t3+0.08",
+      "t1": "@t3$-0.15",
+      "env": "@env:t3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "number two, follow the Skylane on final.",
+        "t": "@t3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Number two, traffic in sight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Number two, traffic in sight,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And when it is busy, you get a number.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t3",
+     "text": "Cessna One Seven Two Alpha Victor, number two, follow the Skylane on final.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "d2",
+     "text": "Find that airplane first. Do you see it?",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y3",
+     "text": "Number two, traffic in sight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d3",
+     "text": "If you do not see it, say: negative contact. Then Tower knows, and can help you.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The empty pattern; after a pause the base leg lights up",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><path d=\"M560 290 V120 H860 V960 H560 V790\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-dasharray=\"26 22\"/><line x1=\"370\" y1=\"452\" x2=\"690\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"534\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"560\" y1=\"370\" x2=\"560\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(560 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"560\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "svg": "<line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(674 120) rotate(180)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"633\" y=\"41\" width=\"154\" height=\"66\" rx=\"13\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"5\"/><text x=\"710\" y=\"92\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#1D5FA8\">Base</text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1230,
+       400,
+       640
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "Which side?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. Tower says: enter left base, runway one eight. Which side is it?",
+     "cite": [],
+     "wait": 2.8
+    },
+    {
+     "id": "e2",
+     "text": "This one. The short side, just before final.",
+     "cite": [
+      "aim-4-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -16,7 +16,7 @@ OFF = cam((-54, 592, 7), (-32, 646, 1.5), 62)                 # where Alpha Thre
 
 
 def v1():
-    v = RX(F + '/v1', 6, 1, 'Watch it done', 'Up and away', music=0, poster=30.0); S, E = v.S, v.E
+    v = RX(F + '/v1', 6, 1, 'Watch it done', 'Up and away', music=0, poster=27); S, E = v.S, v.E
     a1 = v.n('a1', 'The wheels leave the ground. Now what do you say? Nothing. You fly. You stay on Tower, and you listen. If they want something, they will call you.', 'aim-4-3-2', 'fly-first')
     v.sh('SCENE', 'Fly first', '3D: your Cessna leaves runway 18 and climbs',
          scene(LIFT, {'you': go((0, (0, 606, 6), 180, {'pitch': 7}), (12, (0, 530, 22), 180, {'pitch': 7}), k=1.7)}, words=[top([S('a1', 'You fly'), '@end'], 'Fly first. Stay on Tower.')]), [a1], sfx=CRUISE)
@@ -41,7 +41,7 @@ def v1():
     e1 = v.n('e1', 'Your turn. You are at the hold line of runway one eight. You are ready, and you want to leave to the north. Call Tower.', wait=7.5)
     y4 = v.call('y4', 'you', [('x', TW + ME + ', holding short of runway one eight, ready for takeoff, departing to the north.')], 'aim-4-3-2')
     v.sh('LIST', 'Your turn', '3D: your Cessna at the hold line; three facts, a ring that runs down, and then the call',
-         scene(cam((-86, 1484, 7), (-4, 1524, 1.4), 62), {'you': at(-49, 1516.5, 90, k=1.2)}, cards=[terms([1000, 90, 860], t=S('e1', 'You are at', -.2), fs=46, items=[term(S('e1', 'You are at'), 'Holding short of 18'), term(S('e1', 'You are ready'), 'Ready'), term(S('e1', 'and you want'), 'Leaving to the north')]), turn([1000, 540, 860], E('e1', '$', .1), S('y4', None, -.1), text='Your turn: call Tower')]), [e1, y4], sfx=[*TAXI, beep(E('e1', '$', .1))])
+         scene(cam((-86, 1484, 7), (-4, 1524, 1.4), 62), {'you': at(-49, 1516.5, 90, k=1.2)}, cards=[terms([1000, 90, 860], t=S('e1', 'You are at', -.2), fs=46, items=[term(S('e1', 'You are at'), 'Holding short of 18'), term(S('e1', 'You are ready'), 'Ready'), term(S('e1', 'and you want'), 'Leaving to the north')]), turn([1000, 592, 860], E('e1', '$', .1), S('y4', None, -.1), text='Your turn: call Tower')]), [e1, y4], sfx=[*TAXI, beep(E('e1', '$', .1))])
     v.save()
 
 
@@ -49,7 +49,7 @@ FAR = Map(620, 540, 27, name_at=(0, 176))
 
 
 def v2():
-    v = RX(F + '/v2', 6, 2, 'Key idea', 'Coming in: did they say your name?', music=1, poster=50.0, verify=['Aviationary Field has Class D airspace in this course (fictional).']); S, E = v.S, v.E
+    v = RX(F + '/v2', 6, 2, 'Key idea', 'Coming in: did they say your name?', music=1, poster=57, verify=['Aviationary Field has Class D airspace in this course (fictional).']); S, E = v.S, v.E
     a1 = v.n('a1', 'Coming back. First, the recording: get the letter. Then call Tower about fifteen miles out. That leaves time to talk before you are close.', 'aim-4-3-2', 'aim-4-1-13', gap=.3)
     y1 = v.call('y1', 'you', [('a', TW + ME + ', student pilot,'), ('p', 'one five miles north, three thousand five hundred,'), ('w', 'landing,'), ('k', 'with information Kilo.')], 'aim-4-3-2', 'aim-4-2-3', hl=['p:hb', 'w:hv', 'k:hl'])
     v.sh('SCENE', 'Fifteen miles out', 'A map: the airport, its block of airspace in blue, and your airplane fifteen miles to the north; you call Tower',
@@ -150,7 +150,7 @@ def v4():
 
 
 def v5():
-    v = RX(F + '/v5', 6, 5, 'Put it together', 'After you land', music=4, poster=30.0); S, E = v.S, v.E
+    v = RX(F + '/v5', 6, 5, 'Put it together', 'After you land', music=4, poster=40); S, E = v.S, v.E
     a1 = v.n('a1', 'You are down. Slow down, stay on the center line, and leave at the first taxiway you can, or the one Tower names. Do not stop on the runway, and do not turn around on it.', 'aim-4-3-21', gap=.3)
     t1 = v.call('t1', 'twr', [('n', ME + ','), ('r', 'turn right at Alpha Three,'), ('g', 'contact Ground, point seven.')], 'aim-4-3-14', 'aim-4-3-21', hl=['r:hb', 'g:hl'])
     y1 = v.call('y1', 'you', [('r', 'Right at Alpha Three,'), ('g', 'Ground, point seven,'), ('n', ME + '.')], 'aim-4-2-3', hl=['r:hb', 'g:hl'])
@@ -173,7 +173,7 @@ def v5():
     e1 = v.n('e1', 'Your turn. You landed on runway one eight, and you are clear at Alpha Two. You want the T-hangars. Call Ground.', wait=7.0)
     y4 = v.call('y4', 'you', [('x', 'Aviationary Ground, ' + ME + ', clear of runway one eight at Alpha Two, taxi to the T-hangars.')], 'aim-4-3-18')
     v.sh('LIST', 'Your turn', '3D: your Cessna just off the runway; the facts, a ring that runs down, and then the call',
-         scene(cam((-86, 298, 9), (-17, 333, 1.5), 60), {'you': at(-52, 330, 270, k=1.35)}, cards=[terms([960, 110, 900], t=S('e1', 'and you are', -.2), fs=46, items=[term(S('e1', 'and you are'), 'Clear of 18 at Alpha Two'), term(S('e1', 'You want'), 'To the T-hangars')]), turn([960, 470, 900], E('e1', '$', .1), S('y4', None, -.1), text='Your turn: call Ground')]), [e1, y4], sfx=[*TAXI, beep(E('e1', '$', .1))])
+         scene(cam((-86, 298, 9), (-17, 333, 1.5), 60), {'you': at(-52, 330, 270, k=1.35)}, cards=[terms([960, 110, 900], t=S('e1', 'and you are', -.2), fs=46, items=[term(S('e1', 'and you are'), 'Clear of 18 at Alpha Two'), term(S('e1', 'You want'), 'To the T-hangars')]), turn([960, 502, 900], E('e1', '$', .1), S('y4', None, -.1), text='Your turn: call Ground')]), [e1, y4], sfx=[*TAXI, beep(E('e1', '$', .1))])
     v.save()
 
 

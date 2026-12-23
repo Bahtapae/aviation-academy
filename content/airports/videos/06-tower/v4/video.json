@@ -1,0 +1,905 @@
+{
+ "id": "ap-6-v4",
+ "module": 6,
+ "n": 4,
+ "type": "The rule that saves lives",
+ "title": "Cleared to land",
+ "music": 3,
+ "poster": 20.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Student pilots should not take part in land and hold short operations (AIM 4-3-11)."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The words you need",
+   "about": "3D: behind your Cessna on final, runway 18 ahead; Tower clears you to land and you say it back",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      34,
+      2024,
+      76
+     ],
+     "t": [
+      -14,
+      1700,
+      30
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1972,
+         64
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 22,
+        "p": [
+         0,
+         1930,
+         60
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a2>Now you can. At an airport with a tower,+0.04",
+       "@end"
+      ],
+      "text": "No clearance, no landing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared to land.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Runway one eight, cleared to land,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Runway one eight, cleared to land,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are on final. The runway is right there. Can you land?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, cleared to land.",
+     "cite": [
+      "aim-4-3-2",
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y1",
+     "text": "Runway one eight, cleared to land, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "Now you can. At an airport with a tower, nobody lands without these words. And when you say them back, say the runway too.",
+     "cite": [
+      "aim-4-3-2",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nobody said it?",
+   "about": "3D: beside your Cessna on final",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -34,
+      1925,
+      60
+     ],
+     "t": [
+      14,
+      1990,
+      63
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1995,
+         64
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 16,
+        "p": [
+         0,
+         1958,
+         61.5
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>What if you are close, and nobody has said it?+0.04",
+       "@b2"
+      ],
+      "text": "Ask",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b2>Still nothing?+0.04",
+       "@end"
+      ],
+      "text": "Go around",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, on final, runway one eight."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What if you are close, and nobody has said it? Then ask. Do not just hope.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, on final, runway one eight.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Still nothing? You do not land. You go around.",
+     "cite": [
+      "aim-4-3-2",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Go around",
+   "about": "3D: your Cessna over the runway climbs away instead of landing",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -62,
+      1330,
+      9
+     ],
+     "t": [
+      0,
+      1220,
+      21
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1300,
+         13
+        ],
+        "hdg": 180,
+        "pitch": 0
+       },
+       {
+        "t": "@t2>Cessna One Seven Two Alpha Victor,+0.84",
+        "p": [
+         0,
+         1262,
+         11
+        ],
+        "hdg": 180,
+        "pitch": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1130,
+         42
+        ],
+        "hdg": 180,
+        "pitch": 9
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c2",
+       "@y3"
+      ],
+      "text": "1  Fly.   2  Then talk.",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "g",
+        "s": "go around.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "g:hl"
+      ]
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "g",
+        "s": "Going around,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Going around,"
+       }
+      ],
+      "hl": [
+       "g:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Sometimes Tower tells you to.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, go around.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "c2",
+     "text": "Full power. Climb. Fly the airplane first. Then answer.",
+     "cite": [
+      "fly-first",
+      "pcg"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y3",
+     "text": "Going around, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Touch and go, the option",
+   "about": "3D: your Cessna touches the runway and lifts off again; two rows explain touch and go and the option",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -62,
+      1330,
+      9
+     ],
+     "t": [
+      0,
+      1186,
+      6
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1318,
+         14
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 7,
+        "p": [
+         0,
+         1262,
+         1
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 12,
+        "p": [
+         0,
+         1232,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1213,
+         11
+        ],
+        "hdg": 180,
+        "pitch": 7
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       920,
+       70,
+       940
+      ],
+      "t": "@d1>If you practice, you can ask for more.-0.16",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@d1>If you practice, you can ask for more.+0.04",
+        "b": "Touch and go",
+        "s": "Land, and take off again",
+        "st": "@d1>If you practice, you can ask for more. A touch and go:+0.04"
+       },
+       {
+        "t": "@d1>If you practice, you can ask for more. A touch and go: you land, and you take off again.+0.04",
+        "b": "The option",
+        "s": "You choose at the last moment",
+        "st": "@d1>If you practice, you can ask for more. A touch and go: you land, and you take off again. Or the option:+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "If you practice, you can ask for more. A touch and go: you land, and you take off again. Or the option: you choose at the last moment. Land, touch and go, or just fly over.",
+     "cite": [
+      "pcg",
+      "aim-4-3-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ask on the way in",
+   "about": "3D: your Cessna on the downwind leg with the airport below; you ask for a touch and go, and Tower clears you for it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      600,
+      20,
+      285
+     ],
+     "t": [
+      430,
+      180,
+      215
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         541,
+         44,
+         266
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 18,
+        "p": [
+         541,
+         60,
+         266
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "y5",
+      "who": "you",
+      "t0": "@y5+0.08",
+      "t1": "@y5$-0.15",
+      "env": "@env:y5",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, left downwind, runway one eight,"
+       },
+       {
+        "k": "q",
+        "s": "request touch and go.",
+        "t": "@y5>Aviationary Tower, Cessna One Seven Two Alpha Victor, left downwind, runway one eight,"
+       }
+      ],
+      "hl": [
+       "q:hv"
+      ]
+     },
+     {
+      "id": "t4",
+      "who": "twr",
+      "t0": "@t4+0.08",
+      "t1": "@t4$-0.15",
+      "env": "@env:t4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared touch and go.",
+        "t": "@t4>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "You ask for it on the way in.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y5",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, left downwind, runway one eight, request touch and go.",
+     "cite": [
+      "pcg",
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t4",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, cleared touch and go.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Land and hold short: say unable",
+   "about": "The airport diagram: landing on runway 18 with a red bar before runway 27; you answer unable",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 680
+     },
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -60,
+       "y": 1190,
+       "w": 620
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 0,
+         "y": 1560,
+         "hdg": 180
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@t3>Cessna One Seven Two Alpha Victor,+0.04",
+        "pts": [
+         [
+          0,
+          1500
+         ],
+         [
+          0,
+          1080
+         ]
+        ],
+        "d": 1.6
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@t3>Cessna One Seven Two Alpha Victor, cleared to land runway one eight,+0.04",
+         "@end"
+        ],
+        "x": 0,
+        "y": 1052
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@e2>You would have to stop before the other runway.+0.04"
+      ],
+      "text": "Stop before runway 27",
+      "xy": [
+       1370,
+       860
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e2>You would have to stop before the other runway. The FAA says:+0.04",
+       "@end"
+      ],
+      "text": "Students: say unable",
+      "xy": [
+       1370,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t3",
+      "who": "twr",
+      "t0": "@t3+0.08",
+      "t1": "@t3$-0.15",
+      "env": "@env:t3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "cleared to land runway one eight,",
+        "t": "@t3>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven for crossing traffic.",
+        "t": "@t3>Cessna One Seven Two Alpha Victor, cleared to land runway one eight,"
+       }
+      ],
+      "hl": [
+       "h:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "u",
+        "s": "Unable,"
+       },
+       {
+        "k": "x",
+        "s": "student pilot, Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Unable,"
+       }
+      ],
+      "hl": [
+       "u:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And one that you should refuse.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t3",
+     "text": "Cessna One Seven Two Alpha Victor, cleared to land runway one eight, hold short of runway two seven for crossing traffic.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "e2",
+     "text": "You would have to stop before the other runway. The FAA says: student pilots, do not do this. So you answer:",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y4",
+     "text": "Unable, student pilot, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-11",
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

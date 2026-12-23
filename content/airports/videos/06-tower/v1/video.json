@@ -1,0 +1,799 @@
+{
+ "id": "ap-6-v1",
+ "module": 6,
+ "n": 1,
+ "type": "Watch it done",
+ "title": "Up and away",
+ "music": 0,
+ "poster": 27.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Fly first",
+   "about": "3D: your Cessna leaves runway 18 and climbs",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -38,
+      652,
+      8
+     ],
+     "t": [
+      2,
+      540,
+      21
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         606,
+         6
+        ],
+        "hdg": 180,
+        "pitch": 7
+       },
+       {
+        "t": 12,
+        "p": [
+         0,
+         530,
+         22
+        ],
+        "hdg": 180,
+        "pitch": 7
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The wheels leave the ground. Now what do you say? Nothing.+0.04",
+       "@end"
+      ],
+      "text": "Fly first. Stay on Tower.",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The wheels leave the ground. Now what do you say? Nothing. You fly. You stay on Tower, and you listen. If they want something, they will call you.",
+     "cite": [
+      "aim-4-3-2",
+      "fly-first"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Leave, or stay",
+   "about": "The runway from above: one arrow leaves to the south, another path goes around in a rectangle and back to the runway",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"50\" width=\"1080\" height=\"980\" rx=\"22\" fill=\"#CFE3B4\"/><rect x=\"92\" y=\"89\" width=\"324\" height=\"196\" fill=\"#BFD9A0\"/><rect x=\"794\" y=\"128\" width=\"302\" height=\"216\" fill=\"#DCE9BE\"/><rect x=\"103\" y=\"638\" width=\"281\" height=\"314\" fill=\"#DCE9BE\"/><rect x=\"838\" y=\"697\" width=\"270\" height=\"274\" fill=\"#BFD9A0\"/><line x1=\"370\" y1=\"452\" x2=\"690\" y2=\"452\" stroke=\"#7D8A93\" stroke-width=\"26\"/><rect x=\"534\" y=\"290\" width=\"52\" height=\"500\" fill=\"#39424A\"/><line x1=\"560\" y1=\"370\" x2=\"560\" y2=\"710\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"26 20\"/><text transform=\"translate(560 316) rotate(180)\" y=\"0\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">18</text><text x=\"560\" y=\"772\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#fff\">36</text><circle cx=\"130\" cy=\"126\" r=\"46\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M130 88 L143 114 L117 114Z\" fill=\"#FF5E1A\"/><text x=\"130\" y=\"152\" text-anchor=\"middle\" style=\"font:850 40px Archivo;fill:#14181B\">N</text>"
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans.+0.04",
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.04"
+      ],
+      "a": {
+       "xy": [
+        560,
+        700
+       ]
+      },
+      "b": {
+       "xy": [
+        560,
+        1000
+       ]
+      },
+      "w": 22
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.04",
+       "@end"
+      ],
+      "svg": "<line x1=\"560\" y1=\"320\" x2=\"560\" y2=\"960\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"560\" y1=\"320\" x2=\"560\" y2=\"960\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(560 717) rotate(90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.39",
+       "@end"
+      ],
+      "svg": "<line x1=\"560\" y1=\"960\" x2=\"860\" y2=\"960\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"560\" y1=\"960\" x2=\"860\" y2=\"960\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(746 960) rotate(0)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.74",
+       "@end"
+      ],
+      "svg": "<line x1=\"860\" y1=\"960\" x2=\"860\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"860\" y1=\"960\" x2=\"860\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(860 439) rotate(-90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+1.09",
+       "@end"
+      ],
+      "svg": "<line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"860\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(674 120) rotate(180)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+1.44",
+       "@end"
+      ],
+      "svg": "<line x1=\"560\" y1=\"120\" x2=\"560\" y2=\"320\" stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"/><line x1=\"560\" y1=\"120\" x2=\"560\" y2=\"320\" stroke=\"#1D5FA8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path transform=\"translate(560 244) rotate(90)\" d=\"M-24 -34L30 0L-24 34Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.-0.06"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 560,
+        "y": 320,
+        "rot": 180
+       },
+       {
+        "t": "@b1>What you do next, you told them before the takeoff. There are two common plans.-0.16",
+        "x": 560.0,
+        "y": 448.0,
+        "rot": 180
+       },
+       {
+        "t": "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.-0.56",
+        "x": 560,
+        "y": 960,
+        "rot": 180
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.04",
+        "x": 560.0,
+        "y": 384.0,
+        "rot": 180
+       },
+       {
+        "t": "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+2.04",
+        "x": 560.0,
+        "y": 940.8,
+        "rot": 180
+       },
+       {
+        "t": "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+3.04",
+        "x": 845.0,
+        "y": 960.0,
+        "rot": 90
+       },
+       {
+        "t": "@end",
+        "x": 860.0,
+        "y": 288.0,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans.+0.04",
+       "@end"
+      ],
+      "text": "1  Leave: which way?",
+      "xy": [
+       1535,
+       380
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction.+0.04",
+       "@end"
+      ],
+      "text": "2  Stay in the pattern",
+      "xy": [
+       1535,
+       530
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What you do next, you told them before the takeoff. There are two common plans. Leave: you say in which direction. Or stay, and practice landings: that is called remaining in the pattern.",
+     "cite": [
+      "aim-4-3-2",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Say your plan",
+   "about": "3D: your Cessna at the hold line of runway 18; the call with the plan at its end, and Tower's answer: make left closed traffic",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -86,
+      1484,
+      7
+     ],
+     "t": [
+      -4,
+      1524,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -49,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       60,
+       920
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 860
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff,"
+       },
+       {
+        "k": "w",
+        "s": "departing to the south.",
+        "t": "@y1>Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff,"
+       }
+      ],
+      "hl": [
+       "w:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "...ready for takeoff,"
+       },
+       {
+        "k": "w",
+        "s": "remaining in the pattern.",
+        "t": "@y2>...ready for takeoff,"
+       }
+      ],
+      "hl": [
+       "w:hb"
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "m",
+        "s": "make left closed traffic,",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared for takeoff.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, make left closed traffic,"
+       }
+      ],
+      "hl": [
+       "m:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So your call to Tower gets one more part.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff, departing to the south.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "Or this.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y2",
+     "text": "...ready for takeoff, remaining in the pattern.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, make left closed traffic, runway one eight, cleared for takeoff.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "c3",
+     "text": "Closed traffic is Tower's name for the same thing: you stay, and go around. Left tells you which way to turn.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "When may you leave?",
+   "about": "3D: from high above, Tower's block of air as a see-through cylinder around the airport; your airplane flies out of it to the south",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -9000,
+      -17500,
+      6000
+     ],
+     "t": [
+      1500,
+      -3500,
+      0
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 170,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         -3600,
+         600
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@d1>You are leaving. When may you change the frequency? Tower's airspace is only a few miles wide.-0.26",
+        "p": [
+         0,
+         -6400,
+         900
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@d1>You are leaving. When may you change the frequency? Tower's airspace is only a few miles wide. Once you are out of it,+0.04",
+        "p": [
+         0,
+         -9200,
+         950
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         -11600,
+         1000
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "zones": [
+     {
+      "c": [
+       0,
+       762
+      ],
+      "r": 7400,
+      "h": [
+       0,
+       762
+      ],
+      "color": "blue",
+      "t": "@d1>You are leaving. When may you change the frequency?+0.04",
+      "o": 0.8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>You are leaving. When may you change the frequency?+0.04",
+       "@d1>You are leaving. When may you change the frequency? Tower's airspace is only a few miles wide.+0.04"
+      ],
+      "text": "Tower's airspace",
+      "p": [
+       0,
+       762,
+       762
+      ],
+      "dy": -110,
+      "kind": "big",
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d1>You are leaving. When may you change the frequency? Tower's airspace is only a few miles wide. Once you are out of it,+0.04",
+       "@d2"
+      ],
+      "text": "Outside: you may go",
+      "p": "you",
+      "dy": -120,
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "f",
+        "s": "frequency change approved.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "f:hg"
+      ]
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "f",
+        "s": "Frequency change approved,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Frequency change approved,"
+       }
+      ],
+      "hl": [
+       "f:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You are leaving. When may you change the frequency? Tower's airspace is only a few miles wide. Once you are out of it, you may simply go. You do not have to ask.",
+     "cite": [
+      "aim-4-3-2",
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Sometimes, Tower lets you go early.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, frequency change approved.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y3",
+     "text": "Frequency change approved, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna at the hold line; three facts, a ring that runs down, and then the call",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -86,
+      1484,
+      7
+     ],
+     "t": [
+      -4,
+      1524,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -49,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1000,
+       90,
+       860
+      ],
+      "t": "@e1>Your turn.-0.16",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@e1>Your turn.+0.04",
+        "head": "Holding short of 18"
+       },
+       {
+        "t": "@e1>Your turn. You are at the hold line of runway one eight.+0.04",
+        "head": "Ready"
+       },
+       {
+        "t": "@e1>Your turn. You are at the hold line of runway one eight. You are ready,+0.04",
+        "head": "Leaving to the north"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1000,
+       592,
+       860
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@y4-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@y4-0.1",
+      "text": "Your turn: call Tower"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff, departing to the north."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You are at the hold line of runway one eight. You are ready, and you want to leave to the north. Call Tower.",
+     "cite": [],
+     "wait": 7.5
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight, ready for takeoff, departing to the north.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

@@ -1,0 +1,753 @@
+{
+ "id": "ap-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Ready for takeoff",
+ "music": 3,
+ "poster": 61.5,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Call Tower",
+   "about": "3D: your Cessna at the hold line of runway 18 calls Tower",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -79,
+      1485,
+      6.5
+     ],
+     "t": [
+      -22,
+      1528,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.35,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -49.5,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "holding short of runway one eight at Alpha Five,",
+        "t": "@y1>Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "w",
+        "s": "ready for takeoff.",
+        "t": "@y1>Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight at Alpha Five,"
+       }
+      ],
+      "hl": [
+       "p:hb",
+       "w:hv"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are at the end of the taxiway. Your checks are done. Now you leave Ground, and you call Tower.",
+     "cite": [
+      "aim-4-3-14"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, holding short of runway one eight at Alpha Five, ready for takeoff.",
+     "cite": [
+      "aim-4-3-10",
+      "aim-4-3-14"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "a2",
+     "text": "Say which runway, and where you are. Then one of three answers comes back.",
+     "cite": [
+      "aim-4-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Answer one: hold short",
+   "about": "3D: another airplane comes in to land while your Cessna waits at the line",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -83,
+      1482,
+      6.5
+     ],
+     "t": [
+      -6,
+      1556,
+      10
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 1.35,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -49.5,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "p2": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1960,
+         62
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 15,
+        "p": [
+         0,
+         1500,
+         14
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@end"
+      ],
+      "text": "1  Hold short: wait",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway one eight, traffic on final.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Aviationary Tower,"
+       }
+      ],
+      "hl": [
+       "h:hl"
+      ]
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "h",
+        "s": "Hold short of runway one eight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Hold short of runway one eight,"
+       }
+      ],
+      "hl": [
+       "h:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Answer one: wait.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Tower, hold short of runway one eight, traffic on final.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y2",
+     "text": "Hold short of runway one eight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Answer two: line up and wait",
+   "about": "3D: your Cessna turns onto runway 18, lines up on the center line and stops",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -46,
+      1552,
+      11
+     ],
+     "t": [
+      6,
+      1470,
+      1
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.25,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -49,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@y3$-0.4",
+        "p": [
+         -46,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@c2>Line up on the center line.-0.56",
+        "p": [
+         -6,
+         1515,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@c2>Line up on the center line.+1.24",
+        "p": [
+         0,
+         1500,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c2>Line up on the center line. And wait.+0.04"
+      ],
+      "text": "2  Line up, and stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c2>Line up on the center line. And wait.+0.04",
+       "@end"
+      ],
+      "text": "Not a takeoff clearance",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "l",
+        "s": "runway one eight, line up and wait.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "l:hb"
+      ]
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "l",
+        "s": "Runway one eight, line up and wait,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Runway one eight, line up and wait,"
+       }
+      ],
+      "hl": [
+       "l:hb"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Answer two: go onto the runway, and stop there.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, line up and wait.",
+     "cite": [
+      "aim-5-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y3",
+     "text": "Runway one eight, line up and wait, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-5-2-5"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "Line up on the center line. And wait. This is not a takeoff clearance. Pilots have said it back correctly, and then taken off anyway.",
+     "cite": [
+      "aim-5-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Answer three: cleared for takeoff",
+   "about": "3D: from behind, your Cessna on runway 18 starts to roll and gathers speed down the runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -13,
+      1534,
+      6.5
+     ],
+     "t": [
+      3,
+      1440,
+      1.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.25,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1500,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@d2>Only these three words let you go: cleared for takeoff.+0.64",
+        "p": [
+         0,
+         1500,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1410,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@t3>Cessna One Seven Two Alpha Victor,+0.04",
+       "@end"
+      ],
+      "text": "3  Cleared for takeoff",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t3",
+      "who": "twr",
+      "t0": "@t3+0.08",
+      "t1": "@t3$-0.15",
+      "env": "@env:t3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "runway one eight, cleared for takeoff.",
+        "t": "@t3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Runway one eight, cleared for takeoff,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Runway one eight, cleared for takeoff,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Answer three. The one you want.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "t3",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, cleared for takeoff.",
+     "cite": [
+      "aim-5-2-5",
+      "cfr-91-129"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "y4",
+     "text": "Runway one eight, cleared for takeoff, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Only these three words let you go: cleared for takeoff. Look at the sky one more time, and go.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-5-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna waits on runway 18; a takeoff clearance is heard for another airplane; after a pause: not yours",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -13,
+      1534,
+      6.5
+     ],
+     "t": [
+      3,
+      1440,
+      1.5
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.25,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1500,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "Not your name, not your runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "no"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       580,
+       100,
+       760
+      ],
+      "t": [
+       "@t4$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@t4$+0.1",
+      "b": "@e2-0.1",
+      "text": "Do you go?"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t4",
+      "who": "twr",
+      "t0": "@t4+0.08",
+      "t1": "@t4$-0.15",
+      "env": "@env:t4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Two Seven Alpha Victor, runway two seven, cleared for takeoff."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You are on the runway, waiting. You hear this. Do you go?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t4",
+     "text": "Cessna One Two Seven Alpha Victor, runway two seven, cleared for takeoff.",
+     "cite": [
+      "aim-5-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower",
+     "wait": 3.0
+    },
+    {
+     "id": "e2",
+     "text": "No. That was another airplane, with a name like yours, on another runway. Hear your own name, and your own runway. If you are not sure, ask.",
+     "cite": [
+      "aim-5-2-5",
+      "aim-4-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@t4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

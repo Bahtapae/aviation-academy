@@ -1,0 +1,837 @@
+{
+ "id": "ap-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "How it works",
+ "title": "Follow the words on the map",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A route made of words",
+   "about": "The airport diagram: a ring around the start of runway 18, an orange line along Taxiway Alpha, a red bar before runway 27, each as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -80,
+       "y": 772,
+       "w": 1300
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -203,
+         "y": 315,
+         "hdg": 90
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@g1>Runway one eight,+0.04",
+        "pts": [
+         [
+          -203,
+          315
+         ],
+         [
+          -175,
+          345
+         ],
+         [
+          -120,
+          380
+         ],
+         [
+          -120,
+          950
+         ]
+        ],
+        "d": 1.8
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@g1",
+         "@end"
+        ],
+        "x": 0,
+        "y": 1492,
+        "r": 62
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@g1>Runway one eight, taxi via Alpha,+0.04",
+         "@end"
+        ],
+        "x": -120,
+        "y": 955
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 300
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>It always comes in this order. First,+0.04",
+       "@end"
+      ],
+      "text": "1  Where to: runway 18",
+      "xy": [
+       1370,
+       470
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@a2>It always comes in this order. First, where you are going: runway one eight.+0.04",
+       "@end"
+      ],
+      "text": "2  Which way: Alpha",
+      "xy": [
+       1370,
+       610
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a2>It always comes in this order. First, where you are going: runway one eight. Then the road: Alpha.+0.04",
+       "@end"
+      ],
+      "text": "3  Stop before 27",
+      "xy": [
+       1370,
+       750
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway one eight,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@g1>Runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g1>Runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Ground answers with a route made of words. Put your finger on the map, and follow it.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "It always comes in this order. First, where you are going: runway one eight. Then the road: Alpha. Then the place to stop: before runway two seven. Write it down while you listen: it goes fast.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Not onto the runway",
+   "about": "3D: your Cessna at the hold line in front of runway 18; the red bar: you stop here",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -79,
+      1485,
+      6.5
+     ],
+     "t": [
+      -22,
+      1528,
+      1.4
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.35,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -66,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": 4.5,
+        "p": [
+         -49.5,
+         1516.5,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Careful with the first part. Runway one eight does not mean that you may drive onto it.+0.04",
+       "@end"
+      ],
+      "text": "You stop before the runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Careful with the first part. Runway one eight does not mean that you may drive onto it. It only tells you where you are going. You stop before it. The red sign with the white numbers says: here begins the runway.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-2-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Signs help you",
+   "about": "Two taxiway signs, drawn large: a black one with a yellow A, and a yellow one with a black C and an arrow",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>And how do you find Alpha? Look at the signs.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(470 420)\"><rect x=\"-110.0\" y=\"165.0\" width=\"26\" height=\"90\" fill=\"#5D6A73\"/><rect x=\"84.0\" y=\"165.0\" width=\"26\" height=\"90\" fill=\"#5D6A73\"/><rect x=\"-150.0\" y=\"-165.0\" width=\"300\" height=\"330\" rx=\"14\" fill=\"#14181B\" stroke=\"#14181B\" stroke-width=\"10\"/><rect x=\"-128.0\" y=\"-143.0\" width=\"256\" height=\"286\" rx=\"6\" fill=\"none\" stroke=\"#FFC72C\" stroke-width=\"10\"/><text y=\"82\" text-anchor=\"middle\" style=\"font:850 230px Archivo;fill:#FFC72C\">A</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And how do you find Alpha? Look at the signs. Black, with a yellow letter: you are on it.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1450 420)\"><rect x=\"-245.0\" y=\"165.0\" width=\"26\" height=\"90\" fill=\"#5D6A73\"/><rect x=\"219.0\" y=\"165.0\" width=\"26\" height=\"90\" fill=\"#5D6A73\"/><rect x=\"-285.0\" y=\"-165.0\" width=\"570\" height=\"330\" rx=\"14\" fill=\"#FFC72C\" stroke=\"#14181B\" stroke-width=\"10\"/><text y=\"82\" text-anchor=\"middle\" style=\"font:850 230px Archivo;fill:#14181B\">← C</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>And how do you find Alpha? Look at the signs.-0.06"
+      ],
+      "text": "How do you find Alpha?",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@c1>And how do you find Alpha? Look at the signs. Black, with a yellow letter:+0.04",
+       "@end"
+      ],
+      "text": "You are on Alpha",
+      "xy": [
+       470,
+       720
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>And how do you find Alpha? Look at the signs. Black, with a yellow letter: you are on it. Yellow, with a black letter and an arrow:+0.04",
+       "@end"
+      ],
+      "text": "Charlie is to the left",
+      "xy": [
+       1450,
+       720
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And how do you find Alpha? Look at the signs. Black, with a yellow letter: you are on it. Yellow, with a black letter and an arrow: it is over there.",
+     "cite": [
+      "aim-2-3-9",
+      "aim-2-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two taxiways",
+   "about": "The diagram: from the hangars down Charlie, then along Alpha to runway 36; a red bar where Charlie meets runway 27",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -80,
+       "y": 772,
+       "w": 1300
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -470,
+         "y": 1180,
+         "hdg": 180
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@g2>Cessna One Seven Two Alpha Victor, runway three six,+0.04",
+        "pts": [
+         [
+          -470,
+          1180
+         ],
+         [
+          -470,
+          1050
+         ]
+        ],
+        "d": 0.6
+       },
+       {
+        "t": "@d2",
+        "pts": [
+         [
+          -470,
+          950
+         ],
+         [
+          -470,
+          640
+         ],
+         [
+          -120,
+          640
+         ],
+         [
+          -120,
+          8
+         ],
+         [
+          -52,
+          8
+         ]
+        ],
+        "d": 3.2,
+        "dash": true
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@g2>Cessna One Seven Two Alpha Victor,+0.04",
+         "@end"
+        ],
+        "x": 0,
+        "y": 32,
+        "r": 62
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@g2>Cessna One Seven Two Alpha Victor, runway three six, taxi via Charlie, Alpha,+0.04",
+         "@end"
+        ],
+        "x": -470,
+        "y": 1046
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 430
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "1  Charlie",
+      "xy": [
+       1370,
+       570
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d2>Charlie first,+0.04",
+       "@end"
+      ],
+      "text": "2  Alpha",
+      "xy": [
+       1370,
+       700
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d2>Charlie first, then Alpha: the order is the route.+0.04",
+       "@end"
+      ],
+      "text": "Runway 27 is in the way",
+      "xy": [
+       1370,
+       850
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway three six,",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Charlie, Alpha,",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, runway three six,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, runway three six, taxi via Charlie, Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Another one. Now you are at the hangars. Follow the words.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, runway three six, taxi via Charlie, Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "d2",
+     "text": "Charlie first, then Alpha: the order is the route. And look: the runway is right in the way. So say all of it back.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: trace it",
+   "about": "The diagram with your airplane at Alpha Three; after a pause the route is drawn: Alpha, Charlie, and a red bar before runway 27",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -250,
+       "y": 880,
+       "w": 680
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -112,
+         "y": 640,
+         "hdg": 270
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@e2",
+        "pts": [
+         [
+          -112,
+          640
+         ],
+         [
+          -120,
+          640
+         ],
+         [
+          -470,
+          640
+         ],
+         [
+          -470,
+          940
+         ]
+        ],
+        "d": 2.6
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@e2>A little way on Alpha, left on Charlie,+0.04",
+         "@end"
+        ],
+        "x": -470,
+        "y": 955
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@e1>Your turn. You just landed,+0.04",
+         "@g3"
+        ],
+        "x": -112,
+        "y": 640,
+        "r": 78
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 430
+     },
+     {
+      "type": "turn",
+      "box": [
+       1030,
+       560,
+       680
+      ],
+      "t": [
+       "@g3$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g3$+0.1",
+      "b": "@e2-0.1",
+      "text": "Trace the route"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "1  A little way on Alpha",
+      "xy": [
+       1370,
+       560
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e2>A little way on Alpha,+0.04",
+       "@end"
+      ],
+      "text": "2  Left on Charlie",
+      "xy": [
+       1370,
+       690
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e2>A little way on Alpha, left on Charlie,+0.04",
+       "@end"
+      ],
+      "text": "3  Stop before 27",
+      "xy": [
+       1370,
+       820
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@e2>A little way on Alpha, left on Charlie, and stop before the runway.+0.04",
+       "@end"
+      ],
+      "text": "Not sure? Ask.",
+      "xy": [
+       1370,
+       950
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ],
+    "talk": [
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, taxi to the T-hangars via Alpha, Charlie, hold short of runway two seven."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You just landed, and you are on Alpha, at Alpha Three. Trace it with your finger.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, taxi to the T-hangars via Alpha, Charlie, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground",
+     "wait": 5.0
+    },
+    {
+     "id": "e2",
+     "text": "A little way on Alpha, left on Charlie, and stop before the runway. Not sure? Then do not move. Ask.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

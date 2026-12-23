@@ -83,11 +83,11 @@ def SIGN(x, y, text, loc):
 
 
 def v3():
-    v = RX(F + '/v3', 5, 3, 'The rule that saves lives', 'Hold short', music=2, poster=20.0); S, E = v.S, v.E
+    v = RX(F + '/v3', 5, 3, 'The rule that saves lives', 'Hold short', music=2, poster=21); S, E = v.S, v.E
     a1 = v.n('a1', 'Hold short. These may be the two most important words on the radio. They mean: stop before the runway, and do not touch it.', 'aim-4-3-18', 'aim-2-3-5')
     a2 = v.n('a2', 'Look at the ground. Four yellow lines: two solid, then two dashed. Behind them is the runway. Without a yes from the controller, no part of your airplane goes over them.', 'aim-2-3-5')
     v.sh('SCENE', 'Stop at the four lines', '3D: your Cessna stops at the hold line of runway 27; another airplane rolls past on the runway',
-         scene(cam((-138, 936, 5), (-108, 978, .6), 66), {'you': go((0, (-120, 938, 0), 0), (3.5, (-120, 952, 0), 0), k=1.1), 'p2': go((8, (330, 1000, 5), 270), (15.5, (-330, 1000, 0), 270), k=1.5)}, marks=[mk('ring', [S('a2', 'Four yellow'), S('a2', 'Without')], p=[-114, 962, 0], r=330, ry=74)], words=[NAMEB([S('a1', 'stop before'), S('a2')], 'Hold short = stop before it'), NAMEB([S('a2', 'Without'), '@end'], 'No part of you over the line')]), [a1, a2], sfx=TAXI)
+         scene(cam((-138, 936, 5), (-108, 978, .6), 66), {'you': go((0, (-120, 938, 0), 0), (3.5, (-120, 952, 0), 0), k=1.1), 'p2': go((8, (330, 1000, 5), 270), (15.5, (-330, 1000, 0), 270), k=1.5)}, marks=[mk('ring', [S('a2', 'Four yellow'), S('a2', 'Without')], p={'xy': [902, 640]}, r=236, ry=52)], words=[NAMEB([S('a1', 'stop before'), S('a2')], 'Hold short = stop before it'), NAMEB([S('a2', 'Without'), '@end'], 'No part of you over the line')]), [a1, a2], sfx=TAXI)
     b1 = v.n('b1', 'To cross, you need a clear yes, with the name of the runway in it. So you tell them where you are.', 'aim-4-3-18', gap=.3)
     y1 = v.call('y1', 'you', [('x', 'Aviationary Ground, ' + ME + ', holding short of runway two seven at Alpha.')], 'aim-4-3-18')
     g1 = v.call('g1', 'gnd', [('n', ME + ','), ('c', 'cross runway two seven at Alpha.')], 'aim-4-3-18', hl=['c:hg'])
@@ -114,7 +114,7 @@ def v3():
 
 
 def v4():
-    v = RX(F + '/v4', 5, 4, 'Watch it done', 'Ready for takeoff', music=3, poster=60.0); S, E = v.S, v.E
+    v = RX(F + '/v4', 5, 4, 'Watch it done', 'Ready for takeoff', music=3, poster=61.5); S, E = v.S, v.E
     a1 = v.n('a1', 'You are at the end of the taxiway. Your checks are done. Now you leave Ground, and you call Tower.', 'aim-4-3-14', gap=.3)
     y1 = v.call('y1', 'you', [('x', 'Aviationary Tower, ' + ME + ','), ('p', 'holding short of runway one eight at Alpha Five,'), ('w', 'ready for takeoff.')], 'aim-4-3-10', 'aim-4-3-14', hl=['p:hb', 'w:hv'])
     a2 = v.n('a2', 'Say which runway, and where you are. Then one of three answers comes back.', 'aim-4-3-10')
@@ -145,7 +145,7 @@ def v4():
 
 
 def v5():
-    v = RX(F + '/v5', 5, 5, 'Mistakes to avoid', 'Never move on a guess', music=4, poster=40.0); S, E = v.S, v.E
+    v = RX(F + '/v5', 5, 5, 'Mistakes to avoid', 'Never move on a guess', music=4, poster=65); S, E = v.S, v.E
     a1 = v.n('a1', 'You are waiting at the runway. And you hear this.', gap=.3)
     g1 = v.call('g1', 'gnd', [('n', OTH + ','), ('x', 'cross runway two seven at Charlie.')], 'aim-4-2-4', hl=['n:hl'])
     a2 = v.n('a2', 'It sounds like you. But you are one seven two, and that was one two seven. Two airplanes with almost the same name. This is how accidents start.', 'aim-4-2-4')

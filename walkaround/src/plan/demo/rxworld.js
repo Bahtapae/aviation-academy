@@ -79,7 +79,7 @@ export async function makeWorld(cfg, root) {
     const p = at(i, u).map((v) => v ?? 0); let hdg; if (c.auto && a !== b) { const e = .02, q = at(i, Math.min(1, u + e)), r = at(i, Math.max(0, u - e)); hdg = Math.atan2(q[0] - r[0], q[1] - r[1]) / D2R; } else { const h0 = a.hdg ?? 0, h1 = b.hdg ?? h0; hdg = h0 + (((h1 - h0 + 540) % 360) - 180) * ease(u0); }
     return { p: [p[0], p[1], p[2] || 0], hdg, pitch: lerp(a.pitch || 0, b.pitch ?? a.pitch ?? 0, ease(u0)), bank: lerp(a.bank || 0, b.bank ?? a.bank ?? 0, ease(u0)), k: lerp(a.k ?? c.k ?? 1, b.k ?? c.k ?? 1, u0) };
   }
-  const M1 = new THREE.Matrix4(), SH = new THREE.Matrix4(), phase = (t) => Math.round(t * 9 / (Math.PI / 10)) % 20;   // the turning propeller: 20 pictures a turn, so that an airplane standing still is drawn 20 times, not in every frame
+  const M1 = new THREE.Matrix4(), SH = new THREE.Matrix4(), phase = (t) => Math.round(Math.floor(t * 15 + .01) / 15 * 9 / (Math.PI / 10)) % 20;   // the turning propeller: 20 pictures a turn, a new one 15 times a second, so that an airplane standing still is drawn 20 times, not in every frame
   function placePlanes(t) {
     const L = sun.position; SH.set(1, -L.x / L.y, 0, 0, 0, 0, 0, .05, 0, -L.z / L.y, 1, 0, 0, 0, 0, 1);
     for (const id in planes) { const q = planes[id], s = q.c.t || [-1, null]; q.vis = t >= s[0] && (s[1] == null || t < s[1]); q.out.visible = q.vis; if (q.sh) q.sh.visible = q.vis && LIGHT[tod].night < .9; q.p = poseAt(q.c, t); if (!q.vis) continue;

@@ -1,0 +1,879 @@
+{
+ "id": "ap-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Watch it done",
+ "title": "Call Ground",
+ "music": 0,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "Where the ramp ends and the controlled part begins is different at every airport: ask your instructor to show you the line at yours."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where Ground begins",
+   "about": "3D: the ramp from above with your Cessna; the taxiway beyond it lights up in green: ask Ground first",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      15,
+      150,
+      150
+     ],
+     "t": [
+      -190,
+      400,
+      0
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         255,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@a1>Your engine is running. On the ramp, you may move on your own, slowly.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -120,
+        200,
+        0
+       ],
+       [
+        -120,
+        800,
+        0
+       ]
+      ],
+      "straight": true,
+      "color": "green",
+      "w": 22,
+      "dur": 1.0
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Your engine is running.+0.04",
+       "@end"
+      ],
+      "text": "Ramp: on your own",
+      "p": [
+       -215,
+       330,
+       0
+      ],
+      "dy": -190,
+      "dx": -140,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@a1>Your engine is running. On the ramp, you may move on your own, slowly. But the taxiways+0.04",
+       "@end"
+      ],
+      "text": "Taxiway: ask Ground",
+      "p": [
+       -120,
+       560,
+       0
+      ],
+      "dy": -130,
+      "dx": 90,
+      "kind": "big",
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Your engine is running. On the ramp, you may move on your own, slowly. But the taxiways belong to Ground. So you call before you roll onto one.",
+     "cite": [
+      "aim-4-3-18",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three things ready",
+   "about": "A big letter K, then a pencil, then the airport diagram with your airplane on the ramp; the three are listed at the right",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Before the call, get three things ready.+0.04",
+       "@b1>Before the call, get three things ready. The letter from the recording.+0.04"
+      ],
+      "svg": "<rect x=\"230\" y=\"250\" width=\"420\" height=\"420\" rx=\"40\" fill=\"#fff\" stroke=\"#0B6B78\" stroke-width=\"12\"/><text x=\"440\" y=\"560\" text-anchor=\"middle\" style=\"font:850 330px Archivo;fill:#0B6B78\">K</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Before the call, get three things ready. The letter from the recording.+0.04",
+       "@b1>Before the call, get three things ready. The letter from the recording. A pencil.+0.34"
+      ],
+      "svg": "<g transform=\"translate(440 460) rotate(-42)\"><path d=\"M-250 -46H150L270 0L150 46H-250Z\" fill=\"#FFC72C\" stroke=\"#14181B\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M150 -46L270 0L150 46Z\" fill=\"#F1D6AE\" stroke=\"#14181B\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M226 -17L270 0L226 17Z\" fill=\"#14181B\"/><rect x=\"-250\" y=\"-46\" width=\"66\" height=\"92\" fill=\"#E58A8A\" stroke=\"#14181B\" stroke-width=\"12\"/><path d=\"M-184 0H150\" stroke=\"#C98F00\" stroke-width=\"9\"/></g><path d=\"M250 730C330 690 380 770 470 728S600 712 640 742\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"12\" stroke-linecap=\"round\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": "@b1>Before the call, get three things ready. The letter from the recording. A pencil.+0.04",
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -80,
+       "y": 772,
+       "w": 1300
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -203,
+         "y": 315,
+         "hdg": 90
+        }
+       ]
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Before the call, get three things ready.-0.06"
+      ],
+      "text": "Get three things ready",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b1>Before the call, get three things ready.+0.04",
+       "@end"
+      ],
+      "text": "1  The letter: Kilo",
+      "xy": [
+       1370,
+       300
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Before the call, get three things ready. The letter from the recording.+0.04",
+       "@end"
+      ],
+      "text": "2  A pencil",
+      "xy": [
+       1370,
+       450
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Before the call, get three things ready. The letter from the recording. A pencil. And a map of the airport. It is called an+0.04",
+       "@end"
+      ],
+      "text": "3  Airport diagram",
+      "xy": [
+       1370,
+       600
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Before the call, get three things ready. The letter from the recording. A pencil. And a map of the airport. It is called an airport diagram. Find yourself on it before you talk.",
+     "cite": [
+      "aim-4-1-13",
+      "aim-4-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The call",
+   "about": "The call as five colored rows, each lit as it is said: who, who you are, where, what you want, and the letter",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "build",
+      "box": [
+       110,
+       120,
+       1700
+      ],
+      "t": "@y1-0.5",
+      "fs": 56,
+      "rows": [
+       {
+        "n": 1,
+        "label": "Who you are calling",
+        "k": "to",
+        "tone": "green"
+       },
+       {
+        "n": 2,
+        "label": "Who you are",
+        "k": "you",
+        "tone": "hot"
+       },
+       {
+        "n": 3,
+        "label": "Where you are",
+        "k": "pos",
+        "tone": "blue"
+       },
+       {
+        "n": 4,
+        "label": "What you want",
+        "k": "want",
+        "tone": "violet"
+       },
+       {
+        "n": "+",
+        "label": "The letter",
+        "k": "let",
+        "tone": "teal"
+       }
+      ],
+      "id": "y1"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>Now the call.-0.06"
+      ],
+      "text": "Now the call",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@c1>Now the call.+0.04",
+       "@y1-0.5"
+      ],
+      "text": "Four parts",
+      "xy": [
+       960,
+       430
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@c1>Now the call. The same four parts,+0.04",
+       "@y1-0.5"
+      ],
+      "text": "+ the letter",
+      "xy": [
+       960,
+       610
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "to",
+        "s": "Aviationary Ground,"
+       },
+       {
+        "k": "you",
+        "s": "Cessna One Seven Two Alpha Victor, student pilot,",
+        "t": "@y1>Aviationary Ground,"
+       },
+       {
+        "k": "pos",
+        "s": "at the main ramp,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot,"
+       },
+       {
+        "k": "want",
+        "s": "ready to taxi,",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the main ramp,"
+       },
+       {
+        "k": "let",
+        "s": "with information Kilo.",
+        "t": "@y1>Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the main ramp, ready to taxi,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the call. The same four parts, and then the letter.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the main ramp, ready to taxi, with information Kilo.",
+     "cite": [
+      "aim-4-2-3",
+      "aim-4-2-4",
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The answer, and you go",
+   "about": "3D: your Cessna on the ramp; Ground answers, you read it back, and then the airplane starts to roll",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@d2>Now, and only now,+0.04",
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@end",
+        "p": [
+         -198,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       90,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 860
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway one eight,"
+       },
+       {
+        "k": "v",
+        "s": "taxi via Alpha,",
+        "t": "@y2>Runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven,",
+        "t": "@y2>Runway one eight, taxi via Alpha,"
+       },
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Runway one eight, taxi via Alpha, hold short of runway two seven,"
+       }
+      ],
+      "hl": [
+       "r:hl",
+       "v:hb",
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And Ground answers. Pencil ready.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, runway one eight, taxi via Alpha, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y2",
+     "text": "Runway one eight, taxi via Alpha, hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Now, and only now, you may move. Slowly, with your eyes outside.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Stand by is not a yes",
+   "about": "3D: your Cessna waits on the ramp; the words stand by light up",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -338,
+      452,
+      30
+     ],
+     "t": [
+      -190,
+      300,
+      1
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     },
+     "oth": {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         195,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 14,
+        "p": [
+         -120,
+         300,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "Wait",
+      "p": "you",
+      "dy": -130,
+      "kind": "big hot"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       },
+       {
+        "k": "s",
+        "s": "stand by.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, Aviationary Ground,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What if Ground says this?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Ground, stand by.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "e2",
+     "text": "That is not a yes. You stay where you are, and you wait until they call you. Do not call again right away. They have not forgotten you.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna at the fuel island; three facts, a ring that runs down, then the whole call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -120,
+      505,
+      9
+     ],
+     "t": [
+      -182,
+      556,
+      4
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -166,
+         536,
+         0
+        ],
+        "hdg": 120
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       1010,
+       110,
+       850
+      ],
+      "t": "@f1>Your turn.-0.16",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@f1>Your turn.+0.04",
+        "head": "At the fuel island"
+       },
+       {
+        "t": "@f1>Your turn. You are at the fuel island, and+0.04",
+        "head": "Information Lima"
+       },
+       {
+        "t": "@f1>Your turn. You are at the fuel island, and you have information Lima.+0.04",
+        "head": "Ready to taxi"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1010,
+       560,
+       850
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@y3-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@y3-0.1",
+      "text": "Your turn: call Ground"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the fuel island, ready to taxi, with information Lima."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are at the fuel island, and you have information Lima. You are ready to taxi. Say the whole call.",
+     "cite": [],
+     "wait": 8.5
+    },
+    {
+     "id": "y3",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, student pilot, at the fuel island, ready to taxi, with information Lima.",
+     "cite": [
+      "aim-4-2-3",
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

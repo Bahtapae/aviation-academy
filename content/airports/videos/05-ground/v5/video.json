@@ -1,0 +1,854 @@
+{
+ "id": "ap-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Mistakes to avoid",
+ "title": "Never move on a guess",
+ "music": 4,
+ "poster": 65.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Almost your name",
+   "about": "3D: two Cessnas wait at the same runway, one on Alpha and one on Charlie, with their names above them",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -295,
+      612,
+      126
+     ],
+     "t": [
+      -295,
+      985,
+      0
+     ],
+     "hfov": 68
+    },
+    "planes": {
+     "you": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         930,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "oth": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -470,
+         930,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a2>It sounds like you.+0.04",
+       "@end"
+      ],
+      "text": "172AV: you",
+      "p": "you",
+      "dy": -120,
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a2>It sounds like you. But you are one seven two,+0.04",
+       "@end"
+      ],
+      "text": "127AV",
+      "p": "oth",
+      "dy": -120,
+      "kind": "big"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Two Seven Alpha Victor,"
+       },
+       {
+        "k": "x",
+        "s": "cross runway two seven at Charlie.",
+        "t": "@g1>Cessna One Two Seven Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "n:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are waiting at the runway. And you hear this.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Two Seven Alpha Victor, cross runway two seven at Charlie.",
+     "cite": [
+      "aim-4-2-4"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "a2",
+     "text": "It sounds like you. But you are one seven two, and that was one two seven. Two airplanes with almost the same name. This is how accidents start.",
+     "cite": [
+      "aim-4-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ask: was that for me?",
+   "about": "3D: your Cessna at the hold line of runway 27; you ask, and the controller says no, keep waiting",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       110,
+       880
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 620
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, verify clearance for Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "no",
+        "s": "negative.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "Continue holding short of runway two seven.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, negative."
+       }
+      ],
+      "hl": [
+       "no:hl",
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "If you have any doubt, ask.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, verify clearance for Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, negative. Continue holding short of runway two seven.",
+     "cite": [
+      "aim-4-2-4",
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Half a message is no message",
+   "about": "3D: the same place; a cut-off call, and you ask for it again",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       110,
+       880
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 620
+     }
+    ],
+    "talk": [
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "...Alpha Victor, cross runway two seven..."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, say again for Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And what if you only hear half of it?",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "g3",
+     "text": "...Alpha Victor, cross runway two seven...",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "c2",
+     "text": "Whose Alpha Victor? Half a message is no message.",
+     "cite": [
+      "aim-4-2-4"
+     ],
+     "gap": 0.25
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Ground, say again for Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Lost? One step at a time",
+   "about": "The diagram: your airplane stops on Charlie; the controller leads it step by step, and the route is drawn as it is said",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -290,
+       "y": 650,
+       "w": 660
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -470,
+         "y": 900,
+         "hdg": 180
+        },
+        {
+         "t": "@d1>Big airports are confusing, even for airline pilots. If you are lost,+0.04",
+         "x": -470,
+         "y": 850,
+         "hdg": 180
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@g4>Cessna One Seven Two Alpha Victor, no problem.+0.04",
+        "pts": [
+         [
+          -470,
+          850
+         ],
+         [
+          -470,
+          640
+         ]
+        ],
+        "d": 1.0
+       },
+       {
+        "t": "@g4>Cessna One Seven Two Alpha Victor, no problem. Continue on Charlie,+0.04",
+        "pts": [
+         [
+          -470,
+          640
+         ],
+         [
+          -120,
+          640
+         ]
+        ],
+        "d": 1.0
+       },
+       {
+        "t": "@g4>Cessna One Seven Two Alpha Victor, no problem. Continue on Charlie, follow it left,+0.04",
+        "pts": [
+         [
+          -120,
+          640
+         ],
+         [
+          -120,
+          380
+         ]
+        ],
+        "d": 1.0
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         "@d1>Big airports are confusing, even for airline pilots.+0.04",
+         "@g4"
+        ],
+        "x": -470,
+        "y": 850,
+        "text": "?",
+        "dx": 90,
+        "dy": -40,
+        "tone": "no",
+        "fs": 60
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 960
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Big airports are confusing, even for airline pilots. If you are lost,+0.04",
+       "@y3-0.3"
+      ],
+      "text": "1  Stop",
+      "xy": [
+       1370,
+       330
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Big airports are confusing, even for airline pilots. If you are lost, stop,+0.04",
+       "@y3-0.3"
+      ],
+      "text": "2  Say so",
+      "xy": [
+       1370,
+       480
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Big airports are confusing, even for airline pilots. If you are lost, stop, and say so. Then ask for a+0.04",
+       "@y3-0.3"
+      ],
+      "text": "3  Progressive taxi",
+      "xy": [
+       1370,
+       630
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Big airports are confusing, even for airline pilots. If you are lost, stop, and say so. Then ask for a progressive taxi. That means:+0.04",
+       "@y3-0.3"
+      ],
+      "text": "= one step at a time",
+      "xy": [
+       1370,
+       780
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "blue"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, on Charlie, I am not sure where I am, request progressive taxi."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g4",
+      "who": "gnd",
+      "t0": "@g4+0.08",
+      "t1": "@g4$-0.15",
+      "env": "@env:g4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, no problem. Continue on Charlie, follow it left, then turn right on Alpha."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Big airports are confusing, even for airline pilots. If you are lost, stop, and say so. Then ask for a progressive taxi. That means: one step at a time.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y3",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, on Charlie, I am not sure where I am, request progressive taxi.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-4-2-1"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g4",
+     "text": "Cessna One Seven Two Alpha Victor, no problem. Continue on Charlie, follow it left, then turn right on Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roger is not a yes",
+   "about": "3D: your Cessna at the hold line of runway 27; you ask to cross, Ground says roger, and you wait for the word cross",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       60,
+       880
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 660
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@r2>Is that a yes? No.+0.04",
+       "@end"
+      ],
+      "text": "Roger = I heard you",
+      "xy": [
+       1440,
+       790
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r2>Is that a yes? No. Roger only means: I heard you.+0.04",
+       "@end"
+      ],
+      "text": "Wait for: cross",
+      "xy": [
+       1440,
+       915
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ],
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, holding short of runway two seven at Alpha, request to cross."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g5",
+      "who": "gnd",
+      "t0": "@g5+0.08",
+      "t1": "@g5$-0.15",
+      "env": "@env:g5",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "roger.",
+        "t": "@g5>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "r:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "r1",
+     "text": "One more trap. You ask to cross.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, holding short of runway two seven at Alpha, request to cross.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g5",
+     "text": "Cessna One Seven Two Alpha Victor, roger.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "r2",
+     "text": "Is that a yes? No. Roger only means: I heard you. Wait for the word cross.",
+     "cite": [
+      "pcg",
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "A board: no yes, no move; stop before every runway; your own name; not sure, ask",
+   "demo": "wboard",
+   "cfg": {
+    "title": "On the ground",
+    "items": [
+     {
+      "t": "@e1>So, on the ground:+0.04",
+      "head": "No yes, no move",
+      "big": "1"
+     },
+     {
+      "t": "@e1>So, on the ground: do not move without a yes.+0.04",
+      "head": "Stop before every runway",
+      "big": "2"
+     },
+     {
+      "t": "@e1>So, on the ground: do not move without a yes. Stop before every runway.+0.04",
+      "head": "Your own name",
+      "big": "3"
+     },
+     {
+      "t": "@e1>So, on the ground: do not move without a yes. Stop before every runway. Hear your own name.+0.04",
+      "head": "Not sure? Ask",
+      "big": "4"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So, on the ground: do not move without a yes. Stop before every runway. Hear your own name. And when you are not sure, ask. A question is always better than a guess.",
+     "cite": [
+      "aim-4-3-18",
+      "cfr-91-123"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

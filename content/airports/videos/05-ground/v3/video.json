@@ -1,0 +1,823 @@
+{
+ "id": "ap-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "The rule that saves lives",
+ "title": "Hold short",
+ "music": 2,
+ "poster": 21.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Stop at the four lines",
+   "about": "3D: your Cessna stops at the hold line of runway 27; another airplane rolls past on the runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -138,
+      936,
+      5
+     ],
+     "t": [
+      -108,
+      978,
+      0.6
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         938,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 3.5,
+        "p": [
+         -120,
+         952,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "p2": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 8,
+        "p": [
+         330,
+         1000,
+         5
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 15.5,
+        "p": [
+         -330,
+         1000,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@a2>Look at the ground.+0.04",
+       "@a2>Look at the ground. Four yellow lines: two solid, then two dashed. Behind them is the runway.+0.04"
+      ],
+      "p": {
+       "xy": [
+        902,
+        640
+       ]
+      },
+      "r": 236,
+      "ry": 52
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Hold short. These may be the two most important words on the radio. They mean:+0.04",
+       "@a2"
+      ],
+      "text": "Hold short = stop before it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a2>Look at the ground. Four yellow lines: two solid, then two dashed. Behind them is the runway.+0.04",
+       "@end"
+      ],
+      "text": "No part of you over the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Hold short. These may be the two most important words on the radio. They mean: stop before the runway, and do not touch it.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-2-3-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Look at the ground. Four yellow lines: two solid, then two dashed. Behind them is the runway. Without a yes from the controller, no part of your airplane goes over them.",
+     "cite": [
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Cross only when you hear cross",
+   "about": "3D: your Cessna at the hold line; you report, Ground says cross runway 27 at Alpha, you say it back, and the airplane rolls across",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -152,
+      912,
+      8
+     ],
+     "t": [
+      -66,
+      985,
+      1.5
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b2>Look left. Look right.+0.04",
+        "p": [
+         -120,
+         948,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b2$+1.5",
+        "p": [
+         -120,
+         966,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       70,
+       880
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 800
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Ground, Cessna One Seven Two Alpha Victor, holding short of runway two seven at Alpha."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "cross runway two seven at Alpha.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Cross runway two seven at Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Cross runway two seven at Alpha,"
+       }
+      ],
+      "hl": [
+       "c:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "To cross, you need a clear yes, with the name of the runway in it. So you tell them where you are.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Ground, Cessna One Seven Two Alpha Victor, holding short of runway two seven at Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, cross runway two seven at Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y2",
+     "text": "Cross runway two seven at Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "Look left. Look right. Then cross without stopping.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One yes, one runway",
+   "about": "The diagram: Charlie and Alpha both cross runway 27; a red bar at each crossing",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -235,
+       "y": 1075,
+       "w": 830
+      },
+      "route": [
+       {
+        "t": 0.4,
+        "pts": [
+         [
+          -470,
+          1180
+         ],
+         [
+          -470,
+          640
+         ],
+         [
+          -120,
+          640
+         ],
+         [
+          -120,
+          1510
+         ]
+        ],
+        "d": 2.4
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@c1>One yes is for one runway.+0.04",
+         "@end"
+        ],
+        "x": -470,
+        "y": 1046
+       },
+       {
+        "t": [
+         "@c1>One yes is for one runway.+0.54",
+         "@end"
+        ],
+        "x": -120,
+        "y": 955
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "One yes = one runway",
+      "xy": [
+       1370,
+       400
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>One yes is for one runway.+0.04",
+       "@end"
+      ],
+      "text": "Two crossings here",
+      "xy": [
+       1370,
+       560
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>One yes is for one runway. If there are two on your way,+0.04",
+       "@end"
+      ],
+      "text": "So you need two",
+      "xy": [
+       1370,
+       720
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "One yes is for one runway. If there are two on your way, each one needs its own. And the number that you hear must be the number on the red sign.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Say hold short back",
+   "about": "3D: your Cessna on the ramp; a readback without hold short, the controller asks for it, and you say it",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -158,
+      296,
+      5
+     ],
+     "t": [
+      -222,
+      338,
+      5
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 1.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -203,
+         315,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       830,
+       130,
+       1010
+      ],
+      "t": 0.2,
+      "fs": 48,
+      "h": 760
+     }
+    ],
+    "talk": [
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Runway one eight, taxi via Alpha, Cessna One Seven Two Alpha Victor."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "q",
+        "s": "read back hold short instructions.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "q:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "h",
+        "s": "Hold short of runway two seven,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y4>Hold short of runway two seven,"
+       }
+      ],
+      "hl": [
+       "h:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And always say hold short back, with the number of the runway. If you forget, they will ask.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y3",
+     "text": "Runway one eight, taxi via Alpha, Cessna One Seven Two Alpha Victor.",
+     "cite": [],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, read back hold short instructions.",
+     "cite": [
+      "aim-4-3-18",
+      "pcg"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y4",
+     "text": "Hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The diagram: from the hangars the route crosses runway 27, with a question mark there; after a pause a red bar: no, stop and ask",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "dgm",
+      "box": [
+       60,
+       40,
+       760
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 760,
+      "h": 1000,
+      "view": {
+       "x": -235,
+       "y": 1075,
+       "w": 830
+      },
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -470,
+         "y": 1180,
+         "hdg": 180
+        }
+       ]
+      },
+      "route": [
+       {
+        "t": "@g3>Cessna One Seven Two Alpha Victor, runway one eight,+0.04",
+        "pts": [
+         [
+          -470,
+          1180
+         ],
+         [
+          -470,
+          640
+         ],
+         [
+          -120,
+          640
+         ],
+         [
+          -120,
+          1510
+         ]
+        ],
+        "d": 2.4,
+        "dash": true
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@e2",
+         "@e3"
+        ],
+        "x": -470,
+        "y": 1000,
+        "r": 80
+       }
+      ],
+      "holds": [
+       {
+        "t": [
+         "@e3",
+         "@end"
+        ],
+        "x": -470,
+        "y": 1046
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       880,
+       60,
+       980
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 430
+     },
+     {
+      "type": "turn",
+      "box": [
+       1030,
+       560,
+       680
+      ],
+      "t": [
+       "@e2$+0.1",
+       "@e3-0.1"
+      ],
+      "fs": 32,
+      "a": "@e2$+0.1",
+      "b": "@e3-0.1",
+      "text": "May you cross?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e3",
+       "@end"
+      ],
+      "text": "No: stop, and ask",
+      "xy": [
+       1370,
+       640
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "talk": [
+     {
+      "id": "g3",
+      "who": "gnd",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Charlie, Alpha."
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now a hard one. You are at the hangars.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Charlie, Alpha.",
+     "cite": [],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "e2",
+     "text": "The runway is in the way. But nobody said cross, and nobody said hold short. May you cross?",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "wait": 2.8
+    },
+    {
+     "id": "e3",
+     "text": "No. You stop at the line, and you ask.",
+     "cite": [
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

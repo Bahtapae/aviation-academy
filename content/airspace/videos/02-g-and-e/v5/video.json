@@ -1,0 +1,798 @@
+{
+ "id": "as-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Recap",
+ "title": "G and E on one page",
+ "music": 0,
+ "poster": 34,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "From the ground to the top",
+   "about": "The sky from the side (heights not to scale): an airplane climbs from the ground through G, then E, past 10,000 feet, up to 18,000 feet where A begins",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only, heights not to scale",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 940V900C260 868 460 906 760 884S1240 866 1480 896S1800 872 1920 890V940Z\" fill=\"#9CC98A\"/><rect y=\"940\" width=\"1920\" height=\"140\" fill=\"#6FA657\"/><rect y=\"940\" width=\"1920\" height=\"12\" fill=\"#A5D17B\"/><rect x=\"180\" y=\"936\" width=\"330\" height=\"15\" rx=\"5\" fill=\"#39424A\"/><g transform=\"translate(60 942) scale(1.1)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(110 942) scale(0.8)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(610 942) scale(0.9)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(980 942) scale(1)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1030 942) scale(0.7)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1500 942) scale(1.1)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1850 942) scale(0.9)\"><rect x=\"-5\" y=\"-18\" width=\"10\" height=\"20\" fill=\"#7A5A3A\"/><circle cy=\"-38\" r=\"26\" fill=\"#3F7F3A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Up to {1,200|one thousand two hundred} feet above it:-0.16",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"800.0\" width=\"1920\" height=\"140.0\" fill=\"#35B777\" fill-opacity=\"0.62\"/><rect x=\"53\" y=\"831\" width=\"74\" height=\"74\" rx=\"15\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"90\" y=\"889\" text-anchor=\"middle\" style=\"font:850 61px Archivo;fill:#fff\">G</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a3>Above that:-0.16",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"150.0\" width=\"1920\" height=\"650.0\" fill=\"#F9B9DA\" fill-opacity=\"0.62\"/><rect x=\"40\" y=\"590\" width=\"100\" height=\"100\" rx=\"20\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"90\" y=\"669\" text-anchor=\"middle\" style=\"font:850 82px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>Up to+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 800.0H1920\" stroke=\"#fff\" stroke-width=\"13\"/><path d=\"M0 800.0H1920\" stroke=\"#A0468C\" stroke-width=\"7\" stroke-dasharray=\"30 20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a3>Above that: E, for a long, long way. At+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 440.0H1920\" stroke=\"#fff\" stroke-width=\"13\"/><path d=\"M0 440.0H1920\" stroke=\"#C62A1F\" stroke-width=\"7\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a4>And at+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 150.0H1920\" stroke=\"#fff\" stroke-width=\"13\"/><path d=\"M0 150.0H1920\" stroke=\"#14181B\" stroke-width=\"7\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a4>And at {18,000|eighteen thousand}, E ends,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"20.0\" width=\"1920\" height=\"130.0\" fill=\"#4A5C6A\" fill-opacity=\"0.5\"/><rect x=\"44\" y=\"30\" width=\"92\" height=\"92\" rx=\"18\" fill=\"#4A5C6A\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"90\" y=\"103\" text-anchor=\"middle\" style=\"font:850 75px Archivo;fill:#fff\">A</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.62)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 240,
+        "y": 895,
+        "rot": 0
+       },
+       {
+        "t": "@a1>Class G and Class E are most of the sky you will ever fly in.+0.04",
+        "x": 260,
+        "y": 895,
+        "rot": 0
+       },
+       {
+        "t": "@a2",
+        "x": 430,
+        "y": 880,
+        "rot": -8
+       },
+       {
+        "t": "@a2>Up to {1,200|one thousand two hundred} feet above it: G. Near many airports, only up to {700|seven hundred}. And+0.04",
+        "x": 560,
+        "y": 812,
+        "rot": -8
+       },
+       {
+        "t": "@a3",
+        "x": 640,
+        "y": 760,
+        "rot": -8
+       },
+       {
+        "t": "@a3>Above that: E, for a long, long way. At+0.04",
+        "x": 980,
+        "y": 480,
+        "rot": -8
+       },
+       {
+        "t": "@a3>Above that: E, for a long, long way. At {10,000|ten thousand} feet above the sea, the rules get stricter, because airplanes there may fly much faster. You need more distance from clouds,+0.04",
+        "x": 1080,
+        "y": 400,
+        "rot": -8
+       },
+       {
+        "t": "@a4",
+        "x": 1230,
+        "y": 270,
+        "rot": -8
+       },
+       {
+        "t": "@a4>And at {18,000|eighteen thousand}, E ends,+0.04",
+        "x": 1420,
+        "y": 118,
+        "rot": -8
+       },
+       {
+        "t": "@end",
+        "x": 1470,
+        "y": 90,
+        "rot": -8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@a2"
+      ],
+      "text": "G and E: one climb",
+      "xy": [
+       960,
+       300
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a2>Up to+0.04",
+       "@a2>Up to {1,200|one thousand two hundred} feet above it: G. Near many airports,+0.04"
+      ],
+      "text": "1,200 ft above the ground",
+      "xy": [
+       1390,
+       800
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a2>Up to {1,200|one thousand two hundred} feet above it: G. Near many airports,+0.04",
+       "@a2>Up to {1,200|one thousand two hundred} feet above it: G. Near many airports, only up to {700|seven hundred}. And+0.04"
+      ],
+      "text": "or only 700 ft",
+      "xy": [
+       1390,
+       862
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a2>Up to {1,200|one thousand two hundred} feet above it: G. Near many airports, only up to {700|seven hundred}. And+0.04",
+       "@a3"
+      ],
+      "text": "or no G at all",
+      "xy": [
+       1390,
+       862
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a3>Above that: E, for a long, long way. At+0.04",
+       "@end"
+      ],
+      "text": "10,000 ft: stricter",
+      "xy": [
+       440,
+       440
+      ],
+      "kind": "big",
+      "fs": 54,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a3>Above that: E, for a long, long way. At {10,000|ten thousand} feet above the sea, the rules get stricter, because airplanes there may fly much faster. You need+0.04",
+       "@a4"
+      ],
+      "text": "Farther from clouds",
+      "xy": [
+       1500,
+       560
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a3>Above that: E, for a long, long way. At {10,000|ten thousand} feet above the sea, the rules get stricter, because airplanes there may fly much faster. You need more distance from clouds, and almost always+0.04",
+       "@a4"
+      ],
+      "text": "Transponder",
+      "xy": [
+       1500,
+       670
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a4>And at+0.04",
+       "@end"
+      ],
+      "text": "18,000 ft: E ends",
+      "xy": [
+       440,
+       150
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Class G and Class E are most of the sky you will ever fly in. Let us climb through them once, from the ground to the top.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "Up to {1,200|one thousand two hundred} feet above it: G. Near many airports, only up to {700|seven hundred}. And at a few, there is no G at all.",
+     "cite": [
+      "aim-3-2-6",
+      "cfr-71-71"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "Above that: E, for a long, long way. At {10,000|ten thousand} feet above the sea, the rules get stricter, because airplanes there may fly much faster. You need more distance from clouds, and almost always a transponder.",
+     "cite": [
+      "cfr-91-155",
+      "cfr-91-117",
+      "cfr-91-215"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "And at {18,000|eighteen thousand}, E ends, and A begins.",
+     "cite": [
+      "aim-3-2-6",
+      "aim-3-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where G is much thicker",
+   "about": "3D: mountains cut open, with a very thick green layer that reaches up to 14,500 feet; the words lonely places in the west and a blue fade",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -18,
+      -40,
+      9800
+     ],
+     "t": [
+      -18,
+      4,
+      7600
+     ],
+     "hfov": 60
+    },
+    "air": [
+     {
+      "k": "G",
+      "shape": {
+       "type": "poly",
+       "pts": [
+        [
+         -60,
+         2.8
+        ],
+        [
+         24,
+         2.8
+        ],
+        [
+         24,
+         11.8
+        ],
+        [
+         -60,
+         11.8
+        ]
+       ]
+      },
+      "lo": "sfc",
+      "hi": 14500,
+      "t": "@b1>In a few lonely places, mostly in the west,+0.04",
+      "grow": 1.4
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 3.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -26,
+         3.4,
+         7600
+        ],
+        "hdg": 90
+       },
+       {
+        "t": 26,
+        "p": [
+         -19,
+         3.4,
+         7600
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": 2.8,
+    "cutBase": 0,
+    "words": [
+     {
+      "t": [
+       "@b1>In a few lonely places, mostly in the west, the quiet layer is much thicker. There, Class E may start only at+0.04",
+       "@end"
+      ],
+      "text": "E starts at 14,500 ft",
+      "p": [
+       -18,
+       2.8,
+       14500
+      ],
+      "dy": -60,
+      "line": false,
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>In a few lonely places, mostly in the west, the quiet layer is much thicker. There, Class E may start only at {14,500|fourteen thousand five hundred} feet. The chart shows you where:+0.04",
+       "@end"
+      ],
+      "text": "On the chart: a blue fade",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "In a few lonely places, mostly in the west, the quiet layer is much thicker. There, Class E may start only at {14,500|fourteen thousand five hundred} feet. The chart shows you where: a blue fade. If you never see a blue fade on your chart, forget it for now.",
+     "cite": [
+      "aim-3-2-6",
+      "cfr-71-71",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Quick quiz",
+   "about": "Four quick questions: three pieces of chart one after another, no mark, a magenta fade and a dashed magenta circle, each with its answer after a pause",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "svg": "<rect x=\"420\" y=\"330\" width=\"440\" height=\"420\" rx=\"24\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "svg": "<rect x=\"420\" y=\"330\" width=\"440\" height=\"420\" rx=\"24\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><circle cx=\"640\" cy=\"540\" r=\"160\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.75\"/><circle cx=\"640\" cy=\"540\" r=\"155\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.63\"/><circle cx=\"640\" cy=\"540\" r=\"150\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.51\"/><circle cx=\"640\" cy=\"540\" r=\"145\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.39\"/><circle cx=\"640\" cy=\"540\" r=\"140\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.27\"/><circle cx=\"640\" cy=\"540\" r=\"135\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"6\" opacity=\"0.15\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "svg": "<rect x=\"420\" y=\"330\" width=\"440\" height=\"420\" rx=\"24\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><circle cx=\"640\" cy=\"540\" r=\"150\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"11\" stroke-dasharray=\"36 22\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@end"
+      ],
+      "svg": "<rect x=\"440\" y=\"440\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"540\" y=\"598\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">E</text><rect x=\"690\" y=\"440\" width=\"200\" height=\"200\" rx=\"40\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"790\" y=\"598\" text-anchor=\"middle\" style=\"font:850 164px Archivo;fill:#fff\">G</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q1"
+      ],
+      "text": "4 quick ones",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@q1",
+       "@q4"
+      ],
+      "text": "Where does E begin?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@q4",
+       "@end"
+      ],
+      "text": "Do you need a clearance?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "1,200 ft AGL",
+      "xy": [
+       1300,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "text": "700 ft AGL",
+      "xy": [
+       1300,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "text": "The ground",
+      "xy": [
+       1300,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@r4",
+       "@end"
+      ],
+      "text": "No",
+      "xy": [
+       1300,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 110
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       950,
+       450,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       950,
+       450,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       950,
+       450,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       950,
+       450,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Yes or no?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q",
+     "text": "Four quick ones.",
+     "cite": [],
+     "gap": 0.2
+    },
+    {
+     "id": "q1",
+     "text": "No mark on the chart. Where does E begin?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r1",
+     "text": "{1,200|one thousand two hundred} feet above the ground.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "Inside the magenta fade?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "r2",
+     "text": "{700|seven hundred} feet above the ground.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Inside a dashed magenta circle?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "r3",
+     "text": "At the ground.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "And do you need a clearance in any of them?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "r4",
+     "text": "No. Not in E, and not in G.",
+     "cite": [
+      "aim-3-2-6",
+      "aim-3-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next: Class D",
+   "about": "3D: your Cessna in E, and ahead the block of Class D around Aviationary Field",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -13,
+      -11.5,
+      4700
+     ],
+     "t": [
+      -1.5,
+      0,
+      2300
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": "@g>In G and in E, you may fly without a word to anybody. That was the easy part, and it changes now. Next comes+0.04",
+      "grow": 1.2
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10.4,
+         -6.0,
+         3000
+        ],
+        "hdg": 62
+       },
+       {
+        "t": 18,
+        "p": [
+         -7.8,
+         -4.6,
+         3000
+        ],
+        "hdg": 62
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@g>In G and in E, you may fly without a word to anybody. That was the easy part, and it changes now. Next comes the first room where you must call:+0.04",
+       "@end"
+      ],
+      "text": "Next: Class D",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g",
+     "text": "In G and in E, you may fly without a word to anybody. That was the easy part, and it changes now. Next comes the first room where you must call: Class D.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

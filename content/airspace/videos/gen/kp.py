@@ -1,5 +1,5 @@
 """Writes KEY-POINTS.md for each part of the Section 8 airspace videos: python3 kp.py [01-start ...]. The words live here, so
-that the eleven pages keep one form; the list of videos comes from the video.json files."""
+that the thirteen pages keep one form; the list of videos comes from the video.json files."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 HEAD = '''# Section 8 videos, part {n} key points: {title}
@@ -121,6 +121,47 @@ P['09-airport-weather'] = dict(title='Weather at airports', more=', 14 CFR 61.89
     'It ends at the edge of the surface area. AIM 4-4-6.',
     'Clouds in a report are counted from the ground; the altimeter counts from the sea. Aviation Weather Handbook 24.4.3.9.',
     'Legal is not the same as safe, and a student alone needs 3 miles by day anyway. 14 CFR 61.89(a)(6).'])
+
+P['10-special'] = dict(title='Special use airspace', more=', 14 CFR 91.133, the PHAK ch. 15 and the Aeronautical Chart Users\' Guide', covers='Places with something extra on top: the two kinds with a fence (prohibited, restricted), the three with only a warning sign (MOA, alert, warning), and four questions for any of them.', terms=[
+    ('Prohibited area (P)', 'You never fly in it', 'AIM 3-4-2, 14 CFR 91.133'),
+    ('Restricted area (R)', 'Dangerous things you often cannot see: permission when it is active', 'AIM 3-4-3, 14 CFR 91.133'),
+    ('MOA', 'Military operations area: fighter jets practice there', 'AIM 3-4-5'),
+    ('Alert area (A)', 'Much training, or unusual flying: everybody looks out', 'AIM 3-4-6'),
+    ('Warning area (W)', 'Over the sea, from 3 miles off the coast', 'AIM 3-4-4'),
+    ('Military training route (VR, IR)', 'A road for fast jets. Four digits: at or below 1,500 feet above the ground', 'AIM 3-5-2')], must=[
+    'P: never. R: not while it is active, unless the using or controlling agency says yes. 14 CFR 91.133.',
+    'MOA, alert and warning areas: a VFR pilot needs no permission, but uses extreme caution and looks out. AIM 3-4-4, 3-4-5, 3-4-6.',
+    'Is the MOA active? Any Flight Service station within 100 miles can say. AIM 3-4-5.',
+    'Four questions: what, how high, when, who. The answers are in the table at the edge of the chart. AIM 3-4-1, Chart Users\' Guide.',
+    'For the normal hours there is no NOTAM; a NOTAM can add hours. AIM 3-4-3, Chart Users\' Guide.'])
+P['11-notams'] = dict(title='NOTAMs and TFRs', more=' ch. 5, 14 CFR 91.103, 91.137, 91.141, 91.143 and 91.145, and the PHAK ch. 15', covers='The news of the day: what a NOTAM is, how to read one piece by piece, the TFR that is never printed on the chart, and a whole morning check that changes the plan.', terms=[
+    ('NOTAM', 'News for pilots that is not on the chart yet, or only for some time', 'Notice to Airmen. AIM 5-1-3'),
+    ('TFR', 'Temporary flight restriction: a piece of sky closed for some time', 'AIM 3-5-3, 14 CFR 91.137'),
+    ('UTC', 'One time for all pilots, not the local time', 'AIM 4-2-12'),
+    ('RWY, TWY, CLSD, U/S, OBST, LGT', 'Runway, taxiway, closed, out of service, obstacle, light', 'AIM 5-1-3')], must=[
+    'Before every flight the pilot in command must know all available information about it. 14 CFR 91.103. The FAA counts NOTAMs in. AIM 5-1-3.',
+    'Newer wins: if the chart and a current NOTAM differ, follow the NOTAM. AIM 5-1-3.',
+    'Times in a NOTAM: year, month, day, hour, minute, two digits each, in UTC. AIM 5-1-3, 4-2-12.',
+    'A TFR is not on the printed chart. Look when you plan, and again right before you go. AIM 3-5-3, 5-1-3.',
+    'Over a fire TFR or around it, never through it. 14 CFR 91.137.'])
+P['12-rules'] = dict(title='Rules of the air', more=' 3-1-5 and 4-4-15, 14 CFR 91.113, 91.119, 91.159 and 91.179', covers='How high, how low, and who goes first: the cruising altitudes, choosing one, the lowest heights, and the right of way.', terms=[
+    ('VFR cruising altitude', 'Your lane in the sky: high and low instead of left and right', '14 CFR 91.159'),
+    ('Magnetic course', 'The line you fly over the ground, measured with a magnetic compass; not where the nose points', 'AIM 3-1-5'),
+    ('Congested area', 'A city, a town, a settlement', '14 CFR 91.119(b)'),
+    ('Right of way', 'Who goes first', '14 CFR 91.113')], must=[
+    'Level, more than 3,000 feet above the ground: course 0 to 179 odd thousands plus 500; 180 to 359 even thousands plus 500. 14 CFR 91.159.',
+    'Anywhere: high enough to glide to a safe place if the engine stops. 14 CFR 91.119(a).',
+    'Over a town or a crowd: 1,000 feet above the highest obstacle within 2,000 feet to the side. Elsewhere 500 feet above the ground. Over open water or almost empty land: 500 feet away from people, boats, cars and buildings. 14 CFR 91.119(b), (c).',
+    'Crossing: the one on the right goes first. Head-on: both turn right. Overtaking: the one in front goes first; pass on its right, well clear. Landing: the lower one, but it may not cut in. 14 CFR 91.113.',
+    'Balloon, glider, airship, then airplane; an aircraft in distress before everybody. 14 CFR 91.113.',
+    'To see and avoid others is always every pilot\'s job, whoever goes first. 14 CFR 91.113(b).'])
+P['13-flights'] = dict(title='Whole flights: go, ask, or stay out', more=', 14 CFR 91.103, 91.119, 91.129, 91.130, 91.131, 91.133, 91.137, 91.155 and 91.159', covers='Everything together: three answers for every line, six real situations, two whole flights over the course\'s region, a recap and the last quiz.', terms=[
+    ('Go', 'No permission, only the weather rules and your eyes: G, E, MOA, alert, warning', 'AIM 3-3-1, 3-2-6, 3-4-4 to 3-4-6'),
+    ('Ask', 'Talk first (C, D), or hear a clearance (B), or permission (active R)', '14 CFR 91.129, 91.130, 91.131, 91.133'),
+    ('Stay out', 'A for a VFR pilot, P, and a TFR that does not let you in', '14 CFR 91.135, 91.133, 91.137')], must=[
+    'At every line, one of three answers: go, ask, stay out. Not sure? Stay outside and ask.',
+    'Before the flight: chart, NOTAMs, weather, altitude. 14 CFR 91.103, 91.155, 91.159.',
+    'Talk early, so the answer comes before the line. AIM 3-2-1.'])
 
 if __name__ == '__main__':
     for m in sys.argv[1:] or P:

@@ -1,0 +1,893 @@
+{
+ "id": "as-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "Key idea",
+ "title": "Class E: everywhere else",
+ "music": 2,
+ "poster": 50,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "You climb into E",
+   "about": "3D: the land cut open, G in green on the ground and E in pink above; your Cessna climbs from the green into the pink",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -27,
+      -13,
+      3300
+     ],
+     "t": [
+      -27,
+      4,
+      2900
+     ],
+     "hfov": 62
+    },
+    "air": [
+     {
+      "k": "G",
+      "shape": {
+       "type": "poly",
+       "pts": [
+        [
+         -42,
+         2.8
+        ],
+        [
+         -10,
+         2.8
+        ],
+        [
+         -10,
+         9.8
+        ],
+        [
+         -42,
+         9.8
+        ]
+       ]
+      },
+      "lo": "sfc",
+      "hi": {
+       "agl": 1200
+      },
+      "t": -1
+     },
+     {
+      "k": "E",
+      "shape": {
+       "type": "poly",
+       "pts": [
+        [
+         -42,
+         2.8
+        ],
+        [
+         -10,
+         2.8
+        ],
+        [
+         -10,
+         9.8
+        ],
+        [
+         -42,
+         9.8
+        ]
+       ]
+      },
+      "lo": {
+       "agl": 1200
+      },
+      "hi": 6000,
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -35,
+         3.3,
+         1700
+        ],
+        "hdg": 90,
+        "pitch": 5
+       },
+       {
+        "t": "@a1>You keep climbing out of the quiet layer. And then,+0.44",
+        "p": [
+         -28.4,
+         3.3,
+         2680
+        ],
+        "hdg": 90,
+        "pitch": 5
+       },
+       {
+        "t": "@a1$+1.0",
+        "p": [
+         -23.5,
+         3.3,
+         3600
+        ],
+        "hdg": 90,
+        "pitch": 5
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": 2.8,
+    "cutBase": -900,
+    "words": [
+     {
+      "t": [
+       "@a1>You keep climbing out of the quiet layer. And then,+0.04",
+       "@end"
+      ],
+      "text": "1,200 ft above the ground",
+      "p": [
+       -34,
+       2.8,
+       2680
+      ],
+      "dy": -70,
+      "line": false
+     },
+     {
+      "t": [
+       "@a1>You keep climbing out of the quiet layer. And then, at {1,200|one thousand two hundred} feet above the ground, something happens. You did not feel it. Nobody told you. But you are now in another room:+0.04",
+       "@end"
+      ],
+      "text": "Class E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@a1>You keep climbing out of the quiet layer. And then,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -41.5,
+        2.8,
+        2680
+       ],
+       [
+        -15,
+        2.8,
+        2680
+       ]
+      ],
+      "straight": true,
+      "color": "#A0468C",
+      "w": 7,
+      "dash": 1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You keep climbing out of the quiet layer. And then, at {1,200|one thousand two hundred} feet above the ground, something happens. You did not feel it. Nobody told you. But you are now in another room: Class E.",
+     "cite": [
+      "aim-3-2-6",
+      "cfr-71-71"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The biggest room",
+   "about": "The six classes from the side; E lights up between the ground layer and Class A",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930V880C200 850 380 890 620 872S1000 850 1200 880S1700 846 1920 876V930Z\" fill=\"#9CC98A\" opacity=\".8\"/><rect x=\"250\" y=\"870\" width=\"30\" height=\"60\" fill=\"#B8C4CC\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"284\" y=\"838\" width=\"26\" height=\"92\" fill=\"#A5B4BF\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"314\" y=\"882\" width=\"34\" height=\"48\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"468\" y=\"856\" width=\"28\" height=\"74\" fill=\"#B0BEC8\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"500\" y=\"880\" width=\"34\" height=\"50\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"900\" y=\"888\" width=\"24\" height=\"42\" fill=\"#C4CED4\" stroke=\"#fff\" stroke-width=\"2\"/><rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#6FA657\"/><rect y=\"930\" width=\"1920\" height=\"11\" fill=\"#A5D17B\"/><rect x=\"300.0\" y=\"926\" width=\"200\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"910.0\" y=\"926\" width=\"150\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1270.0\" y=\"926\" width=\"130\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><rect x=\"1630.0\" y=\"926\" width=\"120\" height=\"13\" rx=\"4\" fill=\"#39424A\"/><g transform=\"translate(400 930) scale(0.95)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(985 930) scale(0.85)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1335 930) scale(0.75)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g><g transform=\"translate(1756 930)\"><rect x=\"-26\" y=\"-26\" width=\"52\" height=\"28\" fill=\"#E7E2D6\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M-32 -26L0 -46L32 -26Z\" fill=\"#B4553C\" stroke=\"#14181B\" stroke-width=\"3\"/></g><g transform=\"translate(60 932) scale(1)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(92 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(745 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(820 932) scale(0.7)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1175 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1490 932) scale(0.8)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g><g transform=\"translate(1880 932) scale(0.9)\"><rect x=\"-4\" y=\"-16\" width=\"8\" height=\"18\" fill=\"#7A5A3A\"/><circle cy=\"-32\" r=\"22\" fill=\"#3F7F3A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846V930H0Z M295 846H505V930H295ZM897 846H1073V930H897ZM1251 846H1419V930H1251Z\" fill-rule=\"evenodd\" fill=\"#35B777\" fill-opacity=\"0.46\"/><rect x=\"670\" y=\"862\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"700\" y=\"909\" text-anchor=\"middle\" style=\"font:850 49px Archivo;fill:#fff\">G</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.55\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"6\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><rect x=\"716\" y=\"256\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"326\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Class E is+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 150H1920V846L1920 846L1850 846L1850 888L1530 888L1530 846L0 846Z M505 846L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 846ZM1073 846L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 846ZM1419 846L1419 700L1251 700L1251 846Z\" fill-rule=\"evenodd\" fill=\"#F9B9DA\" fill-opacity=\"0.85\"/><path d=\"M0 846L1530 846L1530 888L1850 888L1850 846L1920 846\" fill=\"none\" stroke=\"#A0468C\" stroke-width=\"10\" stroke-dasharray=\"4 13\" stroke-linecap=\"round\"/><rect x=\"704\" y=\"244\" width=\"112\" height=\"112\" rx=\"22\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"760\" y=\"332\" text-anchor=\"middle\" style=\"font:850 92px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M1419 930L1419 700L1251 700L1251 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-dasharray=\"22 14\"/><rect x=\"1291\" y=\"762\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1335\" y=\"832\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M1073 930L1073 780L1161 780L1161 590L809 590L809 780L897 780L897 930Z\" fill=\"#C01C78\" fill-opacity=\"0.26\" stroke=\"#C01C78\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"941\" y=\"640\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"985\" y=\"710\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">C</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M505 930L505 735L605 735L605 590L705 590L705 330L95 330L95 590L195 590L195 735L295 735L295 930Z\" fill=\"#1257C4\" fill-opacity=\"0.26\" stroke=\"#1257C4\" stroke-width=\"7\" stroke-linejoin=\"round\" /><rect x=\"356\" y=\"408\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"400\" y=\"478\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">B</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"-10\" width=\"1920\" height=\"160\" fill=\"#4A5C6A\" fill-opacity=\"0.26\"/><path d=\"M0 150H1920\" stroke=\"#4A5C6A\" stroke-width=\"7\"/><rect x=\"916\" y=\"40\" width=\"88\" height=\"88\" rx=\"18\" fill=\"#4A5C6A\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"960\" y=\"110\" text-anchor=\"middle\" style=\"font:850 72px Archivo;fill:#fff\">A</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.55)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1180,
+        "y": 880,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Class E is the biggest room of all.+0.04",
+        "x": 1210,
+        "y": 835,
+        "rot": -8
+       },
+       {
+        "t": "@b1>Class E is the biggest room of all. From here it goes up and up,+0.04",
+        "x": 1420,
+        "y": 420,
+        "rot": -10
+       },
+       {
+        "t": "@end",
+        "x": 1640,
+        "y": 240,
+        "rot": -4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Class E is the biggest room of all. From here it goes up and up, until just below-0.16",
+       "@end"
+      ],
+      "text": "up to just below 18,000 ft",
+      "xy": [
+       1170,
+       225
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@b1>Class E is the biggest room of all.+0.04",
+       "@b1>Class E is the biggest room of all. From here it goes up and up,+0.04"
+      ],
+      "text": "From here",
+      "xy": [
+       1660,
+       790
+      ],
+      "kind": "big",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Class E is the biggest room of all. From here it goes up and up, until just below {18,000|eighteen thousand} feet, where Class A begins. On a long trip, you spend most of your time in it.",
+     "cite": [
+      "aim-3-2-6",
+      "cfr-71-71"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What changes for you",
+   "about": "Clouds over farmland: your Cessna passes a cloud with space; a list: no clearance, no call, but keep farther from clouds",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      14.5
+     ],
+     "at": [
+      0,
+      3.95,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": -2.9,
+      "y": 3.1,
+      "z": -0.9,
+      "w": 6.4,
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": -3.3,
+      "y": 3.15,
+      "z": 1.4,
+      "w": 4.4
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.4,
+         2.35,
+         0.8
+        ]
+       },
+       {
+        "t": "@c3$+1.0",
+        "p": [
+         0.6,
+         2.35,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "k": 2.2,
+      "keys": [
+       {
+        "t": "@c2>But it is controlled. That means controllers work here with other airplanes, the ones that fly by instruments, inside clouds.-0.36",
+        "p": [
+         -2.7,
+         3.75,
+         -0.9
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@c3$+1.0",
+        "p": [
+         -5.6,
+         3.85,
+         -0.7
+        ],
+        "yaw": 180
+       }
+      ],
+      "t": [
+       "@c2>But it is controlled. That means controllers work here with other airplanes, the ones that fly by instruments, inside clouds.-0.36",
+       99
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1080,
+       180,
+       780
+      ],
+      "t": "@c1>So what changes for you? On the radio: nothing. In Class E, a VFR pilot-0.26",
+      "fs": 48,
+      "items": [
+       {
+        "t": "@c1>So what changes for you? On the radio: nothing. In Class E, a VFR pilot+0.04",
+        "name": "No clearance needed",
+        "ok": true,
+        "vt": "@c1>So what changes for you? On the radio: nothing. In Class E, a VFR pilot+0.04"
+       },
+       {
+        "t": "@c1>So what changes for you? On the radio: nothing. In Class E, a VFR pilot does not need a clearance, and+0.04",
+        "name": "No radio call required",
+        "ok": true,
+        "vt": "@c1>So what changes for you? On the radio: nothing. In Class E, a VFR pilot does not need a clearance, and+0.04"
+       },
+       {
+        "t": "@c3>So in Class E+0.04",
+        "name": "Farther away from clouds",
+        "ok": true,
+        "vt": "@c3>So in Class E+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So what changes for you? On the radio: nothing. In Class E, a VFR pilot does not need a clearance, and does not have to call anybody.",
+     "cite": [
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "But it is controlled. That means controllers work here with other airplanes, the ones that fly by instruments, inside clouds. They can come out of a cloud near you.",
+     "cite": [
+      "aim-3-2-1",
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "So in Class E you keep farther away from clouds. That is the big difference.",
+     "cite": [
+      "cfr-91-155",
+      "aim-3-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No mark means 1,200 feet",
+   "about": "The chart: an empty area between the airports; a ring around it and the words: no mark, 1,200 feet above the ground",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       9,
+       -38,
+       34,
+       -23.9
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@d1>And where is this floor on the chart? In most places, nowhere.+0.04",
+         "@end"
+        ],
+        "x": 20.6,
+        "y": -34,
+        "r": 220
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And where is this floor on the chart? In most places, nowhere. Look at this empty area.+0.04",
+       "@d1>And where is this floor on the chart? In most places, nowhere. Look at this empty area. No circle, no color. Then remember: Class E starts+0.04"
+      ],
+      "text": "No mark",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>And where is this floor on the chart? In most places, nowhere. Look at this empty area. No circle, no color. Then remember: Class E starts+0.04",
+       "@d1>And where is this floor on the chart? In most places, nowhere. Look at this empty area. No circle, no color. Then remember: Class E starts {1,200|one thousand two hundred} feet above the ground.+0.04"
+      ],
+      "text": "No mark: E from 1,200 ft above the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>And where is this floor on the chart? In most places, nowhere. Look at this empty area. No circle, no color. Then remember: Class E starts {1,200|one thousand two hundred} feet above the ground.+0.04",
+       "@end"
+      ],
+      "text": "+ the height of the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And where is this floor on the chart? In most places, nowhere. Look at this empty area. No circle, no color. Then remember: Class E starts {1,200|one thousand two hundred} feet above the ground. And the ground is not at zero, so you add its height.",
+     "cite": [
+      "aim-3-2-6",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: the land cut open; the ground is at 1,500 feet, your Cessna flies at 2,500; after a pause: 1,500 plus 1,200 is 2,700, so you are still in the green layer, G",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -27,
+      -13,
+      3300
+     ],
+     "t": [
+      -27,
+      4,
+      2900
+     ],
+     "hfov": 62
+    },
+    "air": [
+     {
+      "k": "G",
+      "shape": {
+       "type": "poly",
+       "pts": [
+        [
+         -42,
+         2.8
+        ],
+        [
+         -10,
+         2.8
+        ],
+        [
+         -10,
+         9.8
+        ],
+        [
+         -42,
+         9.8
+        ]
+       ]
+      },
+      "lo": "sfc",
+      "hi": {
+       "agl": 1200
+      },
+      "t": -1
+     },
+     {
+      "k": "E",
+      "shape": {
+       "type": "poly",
+       "pts": [
+        [
+         -42,
+         2.8
+        ],
+        [
+         -10,
+         2.8
+        ],
+        [
+         -10,
+         9.8
+        ],
+        [
+         -42,
+         9.8
+        ]
+       ]
+      },
+      "lo": {
+       "agl": 1200
+      },
+      "hi": 6000,
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -29.5,
+         3.3,
+         2500
+        ],
+        "hdg": 90
+       },
+       {
+        "t": 30,
+        "p": [
+         -24.5,
+         3.3,
+         2500
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cut": 2.8,
+    "cutBase": -900,
+    "words": [
+     {
+      "t": [
+       "@e1>Your turn. The ground here is at+0.04",
+       "@end"
+      ],
+      "text": "Ground: 1,500 ft",
+      "p": [
+       -35,
+       2.8,
+       1480
+      ],
+      "dy": 62,
+      "line": false,
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>Your turn. The ground here is at {1,500|one thousand five hundred} feet, and there is no mark on the chart. Your altimeter shows+0.04",
+       "@end"
+      ],
+      "text": "2,500 ft",
+      "p": "you",
+      "dy": 95,
+      "line": false,
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e2>Do the math.+0.04",
+       "@e2>Do the math. {1,500|one thousand five hundred},+0.14"
+      ],
+      "text": "1,500",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e2>Do the math. {1,500|one thousand five hundred},+0.14",
+       "@e2>Do the math. {1,500|one thousand five hundred}, plus {1,200|one thousand two hundred}, is+0.04"
+      ],
+      "text": "1,500 + 1,200",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e2>Do the math. {1,500|one thousand five hundred}, plus {1,200|one thousand two hundred}, is+0.04",
+       "@e2>Do the math. {1,500|one thousand five hundred}, plus {1,200|one thousand two hundred}, is {2,700|two thousand seven hundred}.+0.04"
+      ],
+      "text": "1,500 + 1,200 = 2,700",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e2>Do the math. {1,500|one thousand five hundred}, plus {1,200|one thousand two hundred}, is {2,700|two thousand seven hundred}. You are lower than that.+0.04",
+       "@end"
+      ],
+      "text": "Still Class G",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "green"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "G or E?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. The ground here is at {1,500|one thousand five hundred} feet, and there is no mark on the chart. Your altimeter shows {2,500|two thousand five hundred}. Are you in G, or in E?",
+     "cite": [],
+     "wait": 4.2
+    },
+    {
+     "id": "e2",
+     "text": "Do the math. {1,500|one thousand five hundred}, plus {1,200|one thousand two hundred}, is {2,700|two thousand seven hundred}. You are lower than that. So you are still in G.",
+     "cite": [
+      "aim-3-2-6",
+      "phak-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

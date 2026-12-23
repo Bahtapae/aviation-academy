@@ -145,7 +145,7 @@ CLC2, CLB2 = cake([(200, 880), (390, 720)], '#B0247A', 'Class C', 400, 680), cak
 
 
 def v4():
-    v = RX(F + '/v4', 7, 4, 'The rule that keeps you legal', 'Class C and Class B: which words let you in?', music=3, poster=60.0, verify=['Mesa City is a fictional busy airport.', 'Solo in Class B: the endorsement of 14 CFR 61.95 must name that airspace and be at most 90 days old. The airports closed to student pilots are listed in 14 CFR part 91, appendix D, section 4.']); S, E = v.S, v.E
+    v = RX(F + '/v4', 7, 4, 'The rule that keeps you legal', 'Class C and Class B: which words let you in?', music=3, poster=75, verify=['Mesa City is a fictional busy airport.', 'Solo in Class B: the endorsement of 14 CFR 61.95 must name that airspace and be at most 90 days old. The airports closed to student pilots are listed in 14 CFR part 91, appendix D, section 4.']); S, E = v.S, v.E
     a1 = v.n('a1', 'Around the busiest airports, a radar controller runs a big block of air. It has steps, like a cake that is upside down. On your chart it is Class C, or Class B. And each one has its own magic words.', 'aim-3-2-3', 'aim-3-2-4')
     v.sh('SCENE', 'Blocks of air with steps', 'Drawn from the side: the airspace of a busy airport with one step, Class C; then the bigger one with two steps, Class B',
          flat('sky', marks=[html([.05, S('a1', 'or Class B', .35)], CLC), html([S('a1', 'or Class B'), '@end'], CLB)]), [a1], sfx=CRUISE)
@@ -178,7 +178,7 @@ def sectors():
 
 
 def v5():
-    v = RX(F + '/v5', 7, 5, 'Put it together', 'Passed on, and how to say goodbye', music=4, poster=30.0, verify=[NOTE, 'Prairie Center is fictional. The real one for your area is printed on the chart and in the Chart Supplement.']); S, E = v.S, v.E
+    v = RX(F + '/v5', 7, 5, 'Put it together', 'Passed on, and how to say goodbye', music=4, poster=22, verify=[NOTE, 'Prairie Center is fictional. The real one for your area is printed on the chart and in the Chart Supplement.']); S, E = v.S, v.E
     a1 = v.n('a1', 'You fly on. And at some point, you leave the area of this controller. So you are passed on to the next one, like a ball.', 'pcg', gap=.3)
     g1 = v.call('g1', 'app', [('n', ME + ','), ('c', 'contact Prairie Center, one two eight point five.')], 'aim-4-2-3', hl=['c:hl'])
     y1 = v.call('y1', 'you', [('c', 'Prairie Center, one two eight point five,'), ('n', ME + '.')], 'aim-4-2-3', hl=['c:hl'])

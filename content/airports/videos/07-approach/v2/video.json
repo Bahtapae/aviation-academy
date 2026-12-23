@@ -1,0 +1,904 @@
+{
+ "id": "ap-7-v2",
+ "module": 7,
+ "n": 2,
+ "type": "Watch it done",
+ "title": "Flight following: someone watches with you",
+ "music": 1,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The code 4211 and the frequencies of Approach and Center are made up for these videos."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Someone watches with you",
+   "about": "3D: your Cessna over farmland, far from any airport; the words flight following appear",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 18,
+        "p": [
+         -287,
+         -2569,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a2>You can ask for that.+0.04",
+       "@end"
+      ],
+      "text": "Flight following",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are flying to another town, far away from any tower. Would it not be nice if someone watched you on radar, and warned you about other airplanes?",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "You can ask for that. Pilots call it flight following.",
+     "cite": [
+      "pcg",
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "First, a short call",
+   "about": "3D: your Cessna in the air; a short call to Approach, and the answer: go ahead",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       960,
+       80,
+       900
+      ],
+      "t": 0.2,
+      "fs": 48,
+      "h": 560
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "VFR = I look outside",
+      "xy": [
+       1410,
+       760
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "VFR request.",
+        "t": "@y1>Aviationary Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "r:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Aviationary Approach,"
+       },
+       {
+        "k": "g",
+        "s": "go ahead.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, Aviationary Approach,"
+       }
+      ],
+      "hl": [
+       "g:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The controller is busy, and does not expect you. So the first call is short: who you are, and that you want something.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, {VFR|V F R} request.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Approach, go ahead.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "b2",
+     "text": "{VFR|V F R} means that you fly by looking outside.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Then the details",
+   "about": "Five colored rows fill in as the call is heard: your airplane, where you are, how high, where you go, what you want",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "build",
+      "box": [
+       110,
+       120,
+       1700
+      ],
+      "t": "@y2-0.6",
+      "fs": 60,
+      "rows": [
+       {
+        "n": 1,
+        "label": "Your airplane",
+        "k": "type",
+        "tone": "hot"
+       },
+       {
+        "n": 2,
+        "label": "Where you are",
+        "k": "pos",
+        "tone": "blue"
+       },
+       {
+        "n": 3,
+        "label": "How high",
+        "k": "alt",
+        "tone": "teal"
+       },
+       {
+        "n": 4,
+        "label": "Where you go",
+        "k": "to",
+        "tone": "green"
+       },
+       {
+        "n": 5,
+        "label": "What you want",
+        "k": "want",
+        "tone": "violet"
+       }
+      ],
+      "id": "y2"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@y2-0.6"
+      ],
+      "text": "The details",
+      "xy": [
+       960,
+       520
+      ],
+      "kind": "big",
+      "fs": 110
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "type",
+        "s": "Cessna one seventy-two,",
+        "t": "@y2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "pos",
+        "s": "five miles north of Aviationary,",
+        "t": "@y2>Cessna One Seven Two Alpha Victor, Cessna one seventy-two,"
+       },
+       {
+        "k": "alt",
+        "s": "three thousand five hundred,",
+        "t": "@y2>Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary,"
+       },
+       {
+        "k": "to",
+        "s": "to Cedar Flats,",
+        "t": "@y2>Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary, three thousand five hundred,"
+       },
+       {
+        "k": "want",
+        "s": "request flight following.",
+        "t": "@y2>Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary, three thousand five hundred, to Cedar Flats,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the details.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y2",
+     "text": "Cessna One Seven Two Alpha Victor, Cessna one seventy-two, five miles north of Aviationary, three thousand five hundred, to Cedar Flats, request flight following.",
+     "cite": [
+      "aim-4-1-18",
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Radar contact",
+   "about": "The radar screen: your dot gets its name; beside it the words of the controller, and radar contact lights up green",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": [
+         {
+          "t": "@g3>Cessna One Seven Two Alpha Victor,+0.04",
+          "l1": "172AV",
+          "l2": "3,500"
+         }
+        ],
+        "ident": [
+         [
+          "@g3>Cessna One Seven Two Alpha Victor,+0.04",
+          "@d2>Radar contact means: I see you, and I know that it is you.+0.04"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       60,
+       860
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 720
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "Radar contact = I see you",
+      "xy": [
+       1430,
+       880
+      ],
+      "kind": "big",
+      "fs": 52,
+      "color": "ok"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "app",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "squawk four two one one.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y3",
+      "who": "you",
+      "t0": "@y3+0.08",
+      "t1": "@y3$-0.15",
+      "env": "@env:y3",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Four two one one,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y3>Four two one one,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "g3",
+      "who": "app",
+      "t0": "@g3+0.08",
+      "t1": "@g3$-0.15",
+      "env": "@env:g3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "radar contact.",
+        "t": "@g3>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "r:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then you get your code.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, squawk four two one one.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y3",
+     "text": "Four two one one, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g3",
+     "text": "Cessna One Seven Two Alpha Victor, radar contact.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "d2",
+     "text": "Radar contact means: I see you, and I know that it is you. From now on, stay on this frequency, and listen.",
+     "cite": [
+      "pcg",
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you get, and what you do not",
+   "about": "3D: your Cessna in the air; a list with checks and a cross: warnings, someone who knows where you are, not a promise, you still look outside",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 26,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       990,
+       90,
+       870
+      ],
+      "t": "@e1>What do you get?-0.26",
+      "fs": 52,
+      "items": [
+       {
+        "t": "@e1>What do you get?+0.04",
+        "name": "Warnings, if there is time",
+        "ok": true,
+        "vt": "@e1>What do you get?+0.04"
+       },
+       {
+        "t": "@e1>What do you get? Warnings about other airplanes, when the controller has time.+0.04",
+        "name": "Someone knows where you are",
+        "ok": true,
+        "vt": "@e1>What do you get? Warnings about other airplanes, when the controller has time.+0.04"
+       },
+       {
+        "t": "@e2>What do you not get?+0.04",
+        "name": "A promise",
+        "ok": false,
+        "vt": "@e2>What do you not get?+0.04"
+       },
+       {
+        "t": "@e2>What do you not get? A promise. They may be too busy, and say no.+0.04",
+        "name": "You still look outside",
+        "ok": true,
+        "vt": "@e2>What do you not get? A promise. They may be too busy, and say no.+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What do you get? Warnings about other airplanes, when the controller has time. And someone who already knows where you are, if you ever need help.",
+     "cite": [
+      "aim-4-1-15",
+      "aim-4-1-18"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "What do you not get? A promise. They may be too busy, and say no. You still look outside, and you still fly the airplane.",
+     "cite": [
+      "aim-4-1-15",
+      "aim-4-1-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in the air; a ring runs down, then the short call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -330,
+      -2600,
+      440
+     ],
+     "t": [
+      -170,
+      -2380,
+      425
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.9,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -317,
+         -2546.5,
+         434
+        ],
+        "hdg": 116
+       },
+       {
+        "t": 20,
+        "p": [
+         -309,
+         -2552.5,
+         435
+        ],
+        "hdg": 116
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       990,
+       170,
+       870
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@y4-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@y4-0.1",
+      "text": "Your turn: the first call"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y4",
+      "who": "you",
+      "t0": "@y4+0.08",
+      "t1": "@y4$-0.15",
+      "env": "@env:y4",
+      "parts": [
+       {
+        "k": "x",
+        "s": "Aviationary Approach, Cessna One Seven Two Alpha Victor, VFR request."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You want flight following from Aviationary Approach. Say only the first, short call.",
+     "cite": [],
+     "wait": 5.0
+    },
+    {
+     "id": "y4",
+     "text": "Aviationary Approach, Cessna One Seven Two Alpha Victor, {VFR|V F R} request.",
+     "cite": [
+      "aim-4-2-3"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

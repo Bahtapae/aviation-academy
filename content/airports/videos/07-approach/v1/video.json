@@ -1,0 +1,1103 @@
+{
+ "id": "ap-7-v1",
+ "module": 7,
+ "n": 1,
+ "type": "Key idea",
+ "title": "Which dot is you? The transponder",
+ "music": 0,
+ "poster": 60.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts.",
+  "The code 4211 and the frequencies of Approach and Center are made up for these videos.",
+  "Every transponder looks a little different. Buttons here follow a common type: check your airplane's manual."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Which dot is you?",
+   "about": "A radar screen with five dots, none of them named; a question mark beside each",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": []
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>This is what a radar controller looks at.+0.04",
+       "@end"
+      ],
+      "text": "1 dot = 1 airplane",
+      "xy": [
+       1430,
+       420
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>This is what a radar controller looks at. Every dot is an airplane.+0.04",
+       "@end"
+      ],
+      "text": "Which one is you?",
+      "xy": [
+       1430,
+       580
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is what a radar controller looks at. Every dot is an airplane. But which one is you?",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The box that answers",
+   "about": "Drawn: a radar antenna on the ground sends a question up to your Cessna, and the transponder sends a number back",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"880\" width=\"1920\" height=\"200\" fill=\"#6FA657\"/><rect y=\"880\" width=\"1920\" height=\"12\" fill=\"#A5D17B\"/><path d=\"M0 880V820C300 750 560 790 800 820S1500 730 1920 810V880Z\" fill=\"#8FC08A\"/><g stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M260 880L304 690H356L400 880Z\" fill=\"#F4F1EA\"/><path d=\"M278 802H382M290 750H370\" fill=\"none\"/><path d=\"M180 550C270 710 390 710 480 550C390 610 270 610 180 550Z\" fill=\"#2E5E86\"/><rect x=\"316\" y=\"648\" width=\"28\" height=\"46\" fill=\"#39434A\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1380
+       },
+       {
+        "t": 24,
+        "x": 1420
+       }
+      ],
+      "along": [
+       [
+        1200,
+        330
+       ],
+       [
+        1700,
+        330
+       ]
+      ],
+      "side": 430,
+      "up": 0
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@b1>Your airplane carries a small box for this. It is called a transponder.+0.04",
+       "@b1>Your airplane carries a small box for this. It is called a transponder. The radar asks: who is there?+0.04"
+      ],
+      "a": {
+       "xy": [
+        480,
+        640
+       ]
+      },
+      "b": {
+       "xy": [
+        1150,
+        390
+       ]
+      },
+      "w": 20,
+      "color": "blue"
+     },
+     {
+      "type": "arrow",
+      "t": [
+       "@b1>Your airplane carries a small box for this. It is called a transponder. The radar asks: who is there?+0.04",
+       "@end"
+      ],
+      "a": {
+       "xy": [
+        1150,
+        440
+       ]
+      },
+      "b": {
+       "xy": [
+        500,
+        690
+       ]
+      },
+      "w": 20
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Your airplane carries a small box for this.+0.04",
+       "@end"
+      ],
+      "text": "Transponder",
+      "xy": [
+       1400,
+       620
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Your airplane carries a small box for this. It is called a transponder.+0.04",
+       "@b1>Your airplane carries a small box for this. It is called a transponder. The radar asks: who is there?+0.04"
+      ],
+      "text": "Who is there?",
+      "xy": [
+       640,
+       420
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>Your airplane carries a small box for this. It is called a transponder. The radar asks: who is there? And the box answers by itself, with a number.+0.04",
+       "@end"
+      ],
+      "text": "Your code",
+      "xy": [
+       900,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Your airplane carries a small box for this. It is called a transponder. The radar asks: who is there? And the box answers by itself, with a number. That number is your code. You only set it. The rest happens alone.",
+     "cite": [
+      "pcg",
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On your own: 1200",
+   "about": "The front of a transponder, large: 1, 2, 0, 0 is entered, then the button ALT lights up",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "xpdr",
+      "box": [
+       330,
+       90,
+       1260
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "",
+       "mode": "STBY"
+      },
+      "keys": [
+       {
+        "t": "@c1>Nobody gave you a code? Then set+0.04",
+        "code": "1200",
+        "dt": 0.42
+       },
+       {
+        "t": "@c1>Nobody gave you a code? Then set one two zero zero. That is the code for every pilot who flies by looking outside, on their own. And turn it to+0.04",
+        "mode": "ALT"
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@c1>Nobody gave you a code? Then set+0.04",
+         "@c1>Nobody gave you a code? Then set one two zero zero. That is the code for every pilot who flies by looking outside, on their own.+0.04"
+        ],
+        "k": "code"
+       },
+       {
+        "t": [
+         "@c1>Nobody gave you a code? Then set one two zero zero. That is the code for every pilot who flies by looking outside, on their own.+0.04",
+         "@end"
+        ],
+        "k": "mode"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Nobody gave you a code? Then set one two zero zero.+0.04",
+       "@end"
+      ],
+      "text": "1200 = on my own",
+      "xy": [
+       960,
+       690
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Nobody gave you a code? Then set one two zero zero. That is the code for every pilot who flies by looking outside, on their own. And turn it to {ALT|altitude}.+0.04",
+       "@end"
+      ],
+      "text": "ALT = it sends your height",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Nobody gave you a code? Then set one two zero zero. That is the code for every pilot who flies by looking outside, on their own. And turn it to {ALT|altitude}. Now it also sends how high you are.",
+     "cite": [
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Squawk 4211",
+   "about": "The radar screen beside the transponder: the code 4211 is entered, and one dot gets the name 172AV and its height",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": [
+         {
+          "t": "@d2>Squawk means: set this code. Say it back, and set it, one number after the other.+0.04",
+          "l1": "172AV",
+          "l2": "3,500"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "xpdr",
+      "box": [
+       1000,
+       60,
+       860
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@y1$-0.6",
+        "code": "4211",
+        "dt": 0.4
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@y1$-0.8",
+         "@d2>Squawk means: set this code. Say it back, and set it, one number after the other.+0.04"
+        ],
+        "k": "code"
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       390,
+       860
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 620
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "squawk four two one one.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Squawk four two one one,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Squawk four two one one,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But when a controller works with you, you get your own code.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, squawk four two one one.",
+     "cite": [
+      "pcg",
+      "aim-4-1-20"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "y1",
+     "text": "Squawk four two one one, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-4-7"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "d2",
+     "text": "Squawk means: set this code. Say it back, and set it, one number after the other. Now the controller's screen knows your dot, and writes your name on it.",
+     "cite": [
+      "pcg",
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ident",
+   "about": "The same screen: the IDENT button is pressed once, and your dot flashes yellow",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o4",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.8,
+          "y": 0.74
+         },
+         {
+          "t": "@end",
+          "x": 0.74,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.52,
+          "y": 0.4
+         },
+         {
+          "t": "@end",
+          "x": 0.55,
+          "y": 0.34
+         }
+        ],
+        "tag": [
+         {
+          "t": 0,
+          "l1": "172AV",
+          "l2": "3,500"
+         }
+        ],
+        "ident": [
+         [
+          "@e2+0.8",
+          "@end"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "xpdr",
+      "box": [
+       1000,
+       60,
+       860
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "4211",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@e2+0.5",
+        "ident": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e2",
+         "@e2>Press this button, once. Your dot lights up on the screen.+0.04"
+        ],
+        "k": "ident"
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       390,
+       860
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 300
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2>Press this button, once. Your dot lights up on the screen.+0.04",
+       "@end"
+      ],
+      "text": "Only when they ask",
+      "xy": [
+       1430,
+       800
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "app",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "i",
+        "s": "ident.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "i:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Sometimes there is one more word.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, ident.",
+     "cite": [
+      "pcg",
+      "aim-4-1-20"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "e2",
+     "text": "Press this button, once. Your dot lights up on the screen. Only do it when they ask.",
+     "cite": [
+      "aim-4-1-20",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three alarm codes",
+   "about": "A list: 7500 hijack, 7600 radio broken, 7700 emergency",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@f1>Three codes set off an alarm on the ground.-0.31"
+      ],
+      "text": "Three alarm codes",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ],
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       260,
+       130,
+       1400
+      ],
+      "t": "@f1>Three codes set off an alarm on the ground.-0.26",
+      "fs": 84,
+      "items": [
+       {
+        "t": "@f1>Three codes set off an alarm on the ground.+0.04",
+        "b": "7500",
+        "s": "Hijack",
+        "tone": "no",
+        "st": "@f1>Three codes set off an alarm on the ground. Seven five zero zero:+0.04"
+       },
+       {
+        "t": "@f1>Three codes set off an alarm on the ground. Seven five zero zero: hijack.+0.04",
+        "b": "7600",
+        "s": "My radio is broken",
+        "tone": "no",
+        "st": "@f1>Three codes set off an alarm on the ground. Seven five zero zero: hijack. Seven six zero zero:+0.04"
+       },
+       {
+        "t": "@f1>Three codes set off an alarm on the ground. Seven five zero zero: hijack. Seven six zero zero: my radio is broken.+0.04",
+        "b": "7700",
+        "s": "Emergency",
+        "tone": "no",
+        "st": "@f1>Three codes set off an alarm on the ground. Seven five zero zero: hijack. Seven six zero zero: my radio is broken. Seven seven zero zero:+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Three codes set off an alarm on the ground. Seven five zero zero: hijack. Seven six zero zero: my radio is broken. Seven seven zero zero: emergency. Never set one by accident.",
+     "cite": [
+      "aim-4-1-20",
+      "aim-6-4-2",
+      "aim-6-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The transponder; after a pause 0342 is entered and IDENT is pressed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "xpdr",
+      "box": [
+       330,
+       90,
+       1260
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@h2>Set+0.04",
+        "code": "0342",
+        "dt": 0.4
+       },
+       {
+        "t": "@h2>Set zero three four two. Then+0.44",
+        "ident": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@h2",
+         "@h2>Set zero three four two.+0.04"
+        ],
+        "k": "code"
+       },
+       {
+        "t": [
+         "@h2>Set zero three four two.+0.04",
+         "@end"
+        ],
+        "k": "ident"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       660,
+       800
+      ],
+      "t": [
+       "@h1$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@h1$+0.1",
+      "b": "@h2-0.1",
+      "text": "Which two things?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "1  The code",
+      "xy": [
+       700,
+       780
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@h2>Set zero three four two.+0.04",
+       "@end"
+      ],
+      "text": "2  Ident",
+      "xy": [
+       1240,
+       780
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Your turn. Approach says: squawk zero three four two, and ident. Which two things do you do?",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "h2",
+     "text": "Set zero three four two. Then press ident, once.",
+     "cite": [
+      "pcg",
+      "aim-4-1-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@h1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

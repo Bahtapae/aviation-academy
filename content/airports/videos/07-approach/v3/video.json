@@ -1,0 +1,793 @@
+{
+ "id": "ap-7-v3",
+ "module": 7,
+ "n": 3,
+ "type": "How it works",
+ "title": "Traffic, two o'clock: where to look",
+ "music": 2,
+ "poster": 40.0,
+ "verify": [
+  "Aviationary Field (KXYZ), Cedar Flats (KXYW), their frequencies and every aircraft call sign in these videos are fictional. Never use these frequencies for a real flight: look them up in the Chart Supplement.",
+  "The calls follow the examples in the Aeronautical Information Manual. Controllers and pilots word things in slightly different ways: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where do you look?",
+   "about": "3D: from your seat, looking out over the farmland; the controller warns you about another airplane",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -319,
+      -2545,
+      434,
+      116
+     ],
+     "yaw": 38,
+     "pitch": 1,
+     "hfov": 76,
+     "eye": [
+      0.28,
+      0,
+      0.02
+     ]
+    },
+    "planes": {},
+    "cabin": 4.5,
+    "talk": [
+     {
+      "id": "g1",
+      "who": "app",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "traffic, two o'clock,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "d",
+        "s": "three miles,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, traffic, two o'clock,"
+       },
+       {
+        "k": "w",
+        "s": "westbound,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, traffic, two o'clock, three miles,"
+       },
+       {
+        "k": "t",
+        "s": "a Skylane, four thousand five hundred.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, traffic, two o'clock, three miles, westbound,"
+       }
+      ],
+      "hl": [
+       "c:hl",
+       "d:hb",
+       "w:hg",
+       "t:hv"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are flying, and you hear this. Where do you look?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, traffic, two o'clock, three miles, westbound, a Skylane, four thousand five hundred.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You sit in a clock",
+   "about": "Your airplane from above in the middle of a clock; 12, 3, 6 and 9 light up, then an airplane appears at 2 o'clock, flying west; the parts of the message are listed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "clock",
+      "box": [
+       90,
+       60,
+       960
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "tr": [
+       {
+        "t": [
+         "@b2>So+0.04",
+         "@end"
+        ],
+        "oc": 2,
+        "r": 0.72,
+        "dir": 270
+       }
+      ],
+      "nums": [
+       {
+        "t": "@b1>Imagine that you sit in the middle of a clock.+0.04",
+        "h": 12,
+        "d": 1.6
+       },
+       {
+        "t": "@b1>Imagine that you sit in the middle of a clock. Twelve is your nose.+0.04",
+        "h": 3,
+        "d": 1.6
+       },
+       {
+        "t": "@b1>Imagine that you sit in the middle of a clock. Twelve is your nose. Three is your right wing.+0.04",
+        "h": 6,
+        "d": 1.5
+       },
+       {
+        "t": "@b1>Imagine that you sit in the middle of a clock. Twelve is your nose. Three is your right wing. Six is your tail.+0.04",
+        "h": 9,
+        "d": 1.6
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>So+0.04",
+       "@end"
+      ],
+      "text": "1  Where: 2 o'clock",
+      "xy": [
+       1480,
+       230
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b2>So two o'clock is in front of you, to the right.+0.04",
+       "@end"
+      ],
+      "text": "2  How far: 3 miles",
+      "xy": [
+       1480,
+       380
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b2>So two o'clock is in front of you, to the right. Then comes how far.+0.04",
+       "@end"
+      ],
+      "text": "3  Which way: west",
+      "xy": [
+       1480,
+       530
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b2>So two o'clock is in front of you, to the right. Then comes how far. Then which way it flies.+0.04",
+       "@end"
+      ],
+      "text": "4  What, how high",
+      "xy": [
+       1480,
+       680
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Imagine that you sit in the middle of a clock. Twelve is your nose. Three is your right wing. Six is your tail. Nine is your left wing. And the clock turns with you: twelve is always your nose.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "So two o'clock is in front of you, to the right. Then comes how far. Then which way it flies. And then what it is, and how high.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "In sight, or negative contact",
+   "about": "3D: from your seat, another airplane ahead to the right with a ring around it; you answer: traffic in sight; then: negative contact",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      -319,
+      -2545,
+      434,
+      116
+     ],
+     "yaw": 38,
+     "pitch": 1,
+     "hfov": 76,
+     "eye": [
+      0.28,
+      0,
+      0.02
+     ]
+    },
+    "planes": {
+     "p2": {
+      "k": 5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -296,
+         -2925,
+         470
+        ],
+        "hdg": 270
+       },
+       {
+        "t": 30,
+        "p": [
+         -330,
+         -2925,
+         470
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "cabin": 4.5,
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@c1>You look,+0.04",
+       "@c2"
+      ],
+      "p": "p2",
+      "r": 95,
+      "ry": 62
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@y1",
+       "@c2"
+      ],
+      "text": "See it: in sight",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "ok"
+     },
+     {
+      "t": [
+       "@y2",
+       "@c3"
+      ],
+      "text": "Not: negative contact",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c3>Then you can also+0.04",
+       "@end"
+      ],
+      "text": "Ask for a way around it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Traffic in sight,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Traffic in sight,"
+       }
+      ],
+      "hl": [
+       "s:hg"
+      ]
+     },
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "s",
+        "s": "Negative contact,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y2>Negative contact,"
+       }
+      ],
+      "hl": [
+       "s:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You look, and you see it? Say so.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y1",
+     "text": "Traffic in sight, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c2",
+     "text": "You do not see it? Say this, and keep looking.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "y2",
+     "text": "Negative contact, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "c3",
+     "text": "Then you can also ask for a direction to fly, around it.",
+     "cite": [
+      "aim-4-1-15",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Look to both sides of it",
+   "about": "The clock again: an airplane at 2 o'clock, then the numbers 1 and 3 light up as well",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "clock",
+      "box": [
+       90,
+       60,
+       960
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "tr": [
+       {
+        "t": [
+         0.2,
+         "@end"
+        ],
+        "oc": 2,
+        "r": 0.72,
+        "dir": 270
+       }
+      ],
+      "nums": [
+       {
+        "t": "@d1>One catch. The radar sees which way you move, not where your nose points. In a side wind, that is not the same. So always look a little+0.04",
+        "h": 1,
+        "d": 20
+       },
+       {
+        "t": "@d1>One catch. The radar sees which way you move, not where your nose points. In a side wind, that is not the same. So always look a little to the left+0.04",
+        "h": 3,
+        "d": 20
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>One catch. The radar sees which way you move, not where your nose points. In a side wind, that is not the same.+0.04",
+       "@end"
+      ],
+      "text": "2 o'clock?",
+      "xy": [
+       1480,
+       420
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>One catch. The radar sees which way you move, not where your nose points. In a side wind, that is not the same. So always look+0.04",
+       "@end"
+      ],
+      "text": "Look around it, too",
+      "xy": [
+       1480,
+       580
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "One catch. The radar sees which way you move, not where your nose points. In a side wind, that is not the same. So always look a little to the left and to the right of that number, too.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Traffic alert: act first",
+   "about": "3D: your Cessna turns away to the left while another airplane comes closer",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -352,
+      -2582,
+      440
+     ],
+     "t": [
+      -240,
+      -2500,
+      432
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -319,
+         -2545,
+         434
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@e2>That is a safety alert. Do not talk.+0.04",
+        "p": [
+         -309,
+         -2545,
+         434
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@end",
+        "p": [
+         -292,
+         -2532,
+         436
+        ],
+        "hdg": 40,
+        "bank": -28
+       }
+      ]
+     },
+     "p2": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -130,
+         -2500,
+         440
+        ],
+        "hdg": 250
+       },
+       {
+        "t": "@end",
+        "p": [
+         -200,
+         -2545,
+         440
+        ],
+        "hdg": 250
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e2>That is a safety alert. Do not talk.+0.04",
+       "@end"
+      ],
+      "text": "Act first. Talk later.",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "no"
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "app",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "a",
+        "s": "traffic alert, one o'clock, one mile,",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "t",
+        "s": "advise you turn left immediately.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor, traffic alert, one o'clock, one mile,"
+       }
+      ],
+      "hl": [
+       "a:hl",
+       "t:hl"
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if it gets dangerous, you hear other words.",
+     "cite": [],
+     "gap": 0.25
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, traffic alert, one o'clock, one mile, advise you turn left immediately.",
+     "cite": [
+      "aim-4-1-16"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "e2",
+     "text": "That is a safety alert. Do not talk. Look, and act. You decide what to do, but do it now. Answer later.",
+     "cite": [
+      "aim-4-1-16",
+      "fly-first"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The empty clock; after a pause an airplane appears at 10 o'clock",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "cards": [
+     {
+      "type": "clock",
+      "box": [
+       90,
+       60,
+       960
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "tr": [
+       {
+        "t": [
+         "@f2",
+         "@end"
+        ],
+        "oc": 10,
+        "r": 0.72,
+        "dir": 120
+       }
+      ],
+      "nums": []
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       420,
+       660
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "Point at it"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2",
+       "@end"
+      ],
+      "text": "Ahead, to the left",
+      "xy": [
+       1480,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Traffic, ten o'clock, two miles. Where is it? Point your finger.",
+     "cite": [],
+     "wait": 3.2
+    },
+    {
+     "id": "f2",
+     "text": "In front of you, to the left. And if you see it? You say: traffic in sight.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from Section 7's own 3D airports and Cessna (no AI footage). Rings show who is transmitting; the speaker badges show who hears it. Airplanes are drawn larger than life where a shot says so. The voices are computer voices (Kokoro), and the radio sound is made by content/flight-planning/videos/tools/sfxlib.py."
+}

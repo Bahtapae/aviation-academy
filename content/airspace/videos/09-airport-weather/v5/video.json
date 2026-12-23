@@ -1,0 +1,866 @@
+{
+ "id": "as-9-v5",
+ "module": 9,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Mistakes, and a short quiz",
+ "music": 0,
+ "poster": 34,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake one: only one number",
+   "about": "A very clear view over an airport under a very low layer of clouds",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.1,
+      11.5
+     ],
+     "at": [
+      0,
+      0.75,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 0.75,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 0.75,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Three mistakes that many students make.+0.04"
+      ],
+      "text": "3 mistakes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make.+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great,+0.04"
+      ],
+      "text": "1  Only one number",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great,+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great, {10|ten} miles!+0.04"
+      ],
+      "text": "10 miles!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great, {10|ten} miles! But the clouds are at+0.04",
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great, {10|ten} miles! But the clouds are at {700|seven hundred} feet.+0.04"
+      ],
+      "text": "But: 700 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@a1>Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great, {10|ten} miles! But the clouds are at {700|seven hundred} feet.+0.04",
+       "@end"
+      ],
+      "text": "You need both",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Three mistakes that many students make. Mistake one: you look at only one number. The visibility is great, {10|ten} miles! But the clouds are at {700|seven hundred} feet. You need both.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake two: sea or ground",
+   "about": "Drawn: a field 1,450 feet above the sea, clouds 1,500 feet above the field; both added: 2,950 feet on the altimeter",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#3F93CE\"/><path d=\"M420 1080V930C500 860 560 760 700 760H1920V1080Z\" fill=\"#6FA657\"/><path d=\"M420 930C500 860 560 760 700 760H1920\" fill=\"none\" stroke=\"#A5D17B\" stroke-width=\"12\"/><rect x=\"900\" y=\"752\" width=\"560\" height=\"18\" rx=\"5\" fill=\"#39424A\"/><g transform=\"translate(820 430) scale(1.3)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(1240 420) scale(1.5)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(1660 432) scale(1.3)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea. Aviationary lies at+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M620 924L620 790\" stroke=\"#1257C4\" stroke-width=\"10\"/><path d=\"M632 811L620 790L608 811\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M608 903L620 924L632 903\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"195\" y=\"776\" width=\"350\" height=\"92\" rx=\"18\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"5\"/><text x=\"370\" y=\"845\" text-anchor=\"middle\" style=\"font:800 64px Archivo;fill:#1257C4\">1,450 ft</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea. Aviationary lies at {1,450|one thousand four hundred fifty} feet.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M780 750L780 530\" stroke=\"#FF5E1A\" stroke-width=\"10\"/><path d=\"M792 551L780 530L768 551\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M768 729L780 750L792 729\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"865\" y=\"586\" width=\"350\" height=\"92\" rx=\"18\" fill=\"#fff\" stroke=\"#BF3E00\" stroke-width=\"5\"/><text x=\"1040\" y=\"655\" text-anchor=\"middle\" style=\"font:800 64px Archivo;fill:#BF3E00\">1,500 ft</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea. Aviationary lies at {1,450|one thousand four hundred fifty} feet. So clouds at {1,500|one thousand five hundred} above the ground are at+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M110 924L110 520\" stroke=\"#14181B\" stroke-width=\"10\"/><path d=\"M122 541L110 520L98 541\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M98 903L110 924L122 903\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"156\" y=\"581\" width=\"378\" height=\"101\" rx=\"20\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"345\" y=\"657\" text-anchor=\"middle\" style=\"font:800 70px Archivo;fill:#14181B\">2,950 ft</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@b1>Mistake two: you mix up sea and ground.+0.04"
+      ],
+      "text": "2  Sea or ground?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report,+0.04",
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground.+0.04"
+      ],
+      "text": "Report: above the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground.+0.04",
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea.+0.04"
+      ],
+      "text": "Altimeter: above the sea",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea. Aviationary lies at {1,450|one thousand four hundred fifty} feet. So clouds at {1,500|one thousand five hundred} above the ground are at+0.04",
+       "@end"
+      ],
+      "text": "On your altimeter: 2,950 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake two: you mix up sea and ground. In a weather report, the clouds are counted from the ground. But your altimeter counts from the sea. Aviationary lies at {1,450|one thousand four hundred fifty} feet. So clouds at {1,500|one thousand five hundred} above the ground are at {2,950|two thousand nine hundred fifty} on your altimeter.",
+     "cite": [
+      "awh-24-15",
+      "phak-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mistake three: waiting for an offer",
+   "about": "3D: your Cessna in front of the can of Class D; the words: you must ask",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -10.5,
+      -10,
+      4400
+     ],
+     "t": [
+      0,
+      0.2,
+      2300
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.8,
+         -5.2,
+         2500
+        ],
+        "hdg": 55
+       },
+       {
+        "t": 18,
+        "p": [
+         -5.0,
+         -4.2,
+         2500
+        ],
+        "hdg": 55
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1",
+       "@c1>Mistake three: you wait until the controller offers you special VFR.+0.04"
+      ],
+      "text": "3  Waiting for an offer",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Mistake three: you wait until the controller offers you special VFR. That will not happen.+0.04",
+       "@c1>Mistake three: you wait until the controller offers you special VFR. That will not happen. You are the one who asks.+0.04"
+      ],
+      "text": "You are the one who asks",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>Mistake three: you wait until the controller offers you special VFR. That will not happen. You are the one who asks.+0.04",
+       "@end"
+      ],
+      "text": "Only if it is a good idea",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake three: you wait until the controller offers you special VFR. That will not happen. You are the one who asks. And you ask only if it is really a good idea.",
+     "cite": [
+      "aim-4-4-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Quick quiz",
+   "about": "Five questions with drawings; after each pause the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1010 300) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(600 880) scale(1.1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1420 900) scale(0.8)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "svg": "<g transform=\"translate(700 560) scale(1.2)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(1230 560) scale(1.5)\"><path d=\"M-78 0C-40 -56 40 -56 78 0C40 56 -40 56 -78 0Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"8\"/><circle r=\"28\" fill=\"#1D5FA8\" stroke=\"#14181B\" stroke-width=\"6\"/><circle r=\"11\" fill=\"#14181B\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "svg": "<g transform=\"translate(960 560) scale(2.4)\"><path d=\"M-78 0C-40 -56 40 -56 78 0C40 56 -40 56 -78 0Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"8\"/><circle r=\"28\" fill=\"#1D5FA8\" stroke=\"#14181B\" stroke-width=\"6\"/><circle r=\"11\" fill=\"#14181B\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "svg": "<g transform=\"translate(520 540) scale(.62)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(960 580) scale(.62)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(1400 530) scale(.62)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "svg": "<g transform=\"translate(840 540) scale(1.2)\"><g fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M-150 60C-214 60 -226 -18 -160 -30C-164 -98 -78 -122 -44 -76C-20 -140 84 -132 92 -62C156 -76 196 0 152 38C142 58 124 60 104 60Z\"/></g></g><g transform=\"translate(1300 560)\"><g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@q5",
+       "@z"
+      ],
+      "svg": "<g transform=\"translate(620 560)\"><g transform=\"scale(1.2)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g><g transform=\"translate(1300 700) scale(2.6)\"><path d=\"M-15 0L-11 -84H11L15 0Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-30 -84H30L23 -120H-23Z\" fill=\"#2E5E86\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q1"
+      ],
+      "text": "5 questions",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "text": "Which two numbers?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "text": "1,000 ft and 3 miles",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "text": "2 miles, scattered 2,000 ft: VFR?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "text": "No: you need 3 miles",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "text": "Few at 700 ft: a ceiling?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "text": "No: broken or overcast",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "text": "Special VFR: how far?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r4",
+       "@q5"
+      ],
+      "text": "1 mile, clear of clouds",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@q5",
+       "@z"
+      ],
+      "text": "Special VFR: who asks?",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@r5",
+       "@z"
+      ],
+      "text": "You ask",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@z+0.1",
+       "@end"
+      ],
+      "text": "Next: special places in the sky",
+      "xy": [
+       960,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       610,
+       770,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       770,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       770,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       770,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       770,
+       700
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Say it"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q0",
+     "text": "And now five short questions.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "q1",
+     "text": "Which two numbers count at the airport?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r1",
+     "text": "{1,000|one thousand} feet, and {3|three} miles.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "The report says {2|two} miles, and scattered at {2,000|two thousand} feet. A normal VFR takeoff?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r2",
+     "text": "No. You need {3|three} miles.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "Is few at {700|seven hundred} feet a ceiling?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r3",
+     "text": "No. Only broken or overcast.",
+     "cite": [
+      "pcg"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "With special VFR, how far must you see?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r4",
+     "text": "{1|one} mile. And you stay clear of clouds.",
+     "cite": [
+      "cfr-91-157"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "Who starts it: you, or the controller?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "r5",
+     "text": "You. You must ask.",
+     "cite": [
+      "aim-4-4-6"
+     ]
+    },
+    {
+     "id": "z",
+     "text": "Next, we look at places in the sky where you may not fly, or where you should be extra careful.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

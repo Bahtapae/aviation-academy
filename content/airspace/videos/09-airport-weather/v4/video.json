@@ -1,0 +1,1166 @@
+{
+ "id": "as-9-v4",
+ "module": 9,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Read the report: may I take off?",
+ "music": 4,
+ "poster": 30,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "The weather reports are examples written for this video."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two things in the report",
+   "about": "An airport under a layer of clouds, with a weather report along the bottom; the visibility and the cloud group light up",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.5,
+      11.5
+     ],
+     "at": [
+      0,
+      0.95,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 1.5,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 1.5,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "haze": 0.012,
+    "words": [
+     {
+      "t": [
+       "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling?+0.04",
+       "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling? Then you compare them with+0.04"
+      ],
+      "text": "Compare",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling? Then you compare them with+0.04",
+       "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling? Then you compare them with {3|three}, and with+0.04"
+      ],
+      "text": "Compare: 3 miles",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling? Then you compare them with {3|three}, and with+0.04",
+       "@end"
+      ],
+      "text": "Compare: 3 miles, 1,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "201553Z"
+       ],
+       [
+        "wind",
+        "32008KT"
+       ],
+       [
+        "vis",
+        "4SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC015"
+       ],
+       [
+        "temp",
+        "12/10"
+       ],
+       [
+        "alt",
+        "A2998"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1>Now with real words. You read the weather report of the airport, and you look for only two things.+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "How far?"
+       },
+       {
+        "t": "@a1>Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see?+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "How high is the ceiling?"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now with real words. You read the weather report of the airport, and you look for only two things. How far can I see? And how high is the ceiling? Then you compare them with {3|three}, and with {1,000|one thousand}.",
+     "cite": [
+      "cfr-91-155",
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Report one: 4 miles, overcast 1,500",
+   "about": "The airport under an overcast at 1,500 feet; the report below it; your Cessna flies 500 feet under the clouds",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.5,
+      11.5
+     ],
+     "at": [
+      0,
+      0.95,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 1.5,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 1.5,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "haze": 0.012,
+    "planes": [
+     {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": "@b2",
+        "p": [
+         -3.6,
+         0.7,
+         0.6
+        ]
+       },
+       {
+        "t": "@b2$+1.0",
+        "p": [
+         0.4,
+         0.95,
+         0.6
+        ]
+       }
+      ],
+      "t": [
+       "@b2",
+       99
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@b2>But how high can you fly? {1,500|one thousand five hundred},+0.04",
+       "@end"
+      ],
+      "a": [
+       2.2,
+       1.0,
+       0.6
+      ],
+      "b": [
+       2.2,
+       1.5,
+       0.6
+      ],
+      "color": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles",
+       "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good.+0.04"
+      ],
+      "text": "4 miles: good",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good. O V C zero one five: overcast at {1,500|one thousand five hundred} feet.+0.04",
+       "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good. O V C zero one five: overcast at {1,500|one thousand five hundred} feet. That is a ceiling, and it is higher than {1,000|one thousand}. Good.+0.04"
+      ],
+      "text": "1,500 ft: good",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good. O V C zero one five: overcast at {1,500|one thousand five hundred} feet. That is a ceiling, and it is higher than {1,000|one thousand}. Good.+0.04",
+       "@b2"
+      ],
+      "text": "VFR: allowed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b2>But how high can you fly? {1,500|one thousand five hundred}, minus {500|five hundred}.+0.04",
+       "@end"
+      ],
+      "text": "You: 1,000 ft above the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "201553Z"
+       ],
+       [
+        "wind",
+        "32008KT"
+       ],
+       [
+        "vis",
+        "4SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC015"
+       ],
+       [
+        "temp",
+        "12/10"
+       ],
+       [
+        "alt",
+        "A2998"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@b1>Report one, for Aviationary.+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "4 miles"
+       },
+       {
+        "t": "@b1>Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast",
+        "body": "at 1,500 feet above the ground"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Report one, for Aviationary. {4|four} S M: {4|four} miles. That is {3|three} or more. Good. O V C zero one five: overcast at {1,500|one thousand five hundred} feet. That is a ceiling, and it is higher than {1,000|one thousand}. Good. So yes: VFR is allowed.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "But how high can you fly? {1,500|one thousand five hundred}, minus {500|five hundred}. Only {1,000|one thousand} feet above the ground. You can do the pattern, but not much more.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Report two: 5 miles, overcast 800",
+   "about": "The airport under a very low overcast at 800 feet; the report below it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.2,
+      11.5
+     ],
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 0.85,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 0.85,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "haze": 0.012,
+    "mood": "dull",
+    "words": [
+     {
+      "t": [
+       "@c1>Report two.+0.04",
+       "@c1>Report two. {5|five} miles: good.+0.04"
+      ],
+      "text": "5 miles: good",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c1>Report two. {5|five} miles: good.+0.64",
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low.+0.04"
+      ],
+      "text": "800 ft: too low",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low.+0.04",
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low. One number is bad, so the answer is no.+0.04"
+      ],
+      "text": "One is bad: no VFR",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low. One number is bad, so the answer is no. And think about it: {500|five hundred} feet under these clouds is+0.04",
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low. One number is bad, so the answer is no. And think about it: {500|five hundred} feet under these clouds is only {300|three hundred} feet above the ground.+0.04"
+      ],
+      "text": "Only 300 ft above the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low. One number is bad, so the answer is no. And think about it: {500|five hundred} feet under these clouds is only {300|three hundred} feet above the ground.+0.04",
+       "@end"
+      ],
+      "text": "Only special VFR: ask",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYZ"
+       ],
+       [
+        "time",
+        "201553Z"
+       ],
+       [
+        "wind",
+        "32006KT"
+       ],
+       [
+        "vis",
+        "5SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "OVC008"
+       ],
+       [
+        "temp",
+        "11/10"
+       ],
+       [
+        "alt",
+        "A2998"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@c1>Report two.+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "5 miles"
+       },
+       {
+        "t": "@c1>Report two. {5|five} miles: good.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Overcast",
+        "body": "at 800 feet"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Report two. {5|five} miles: good. Overcast at {800|eight hundred} feet: too low. One number is bad, so the answer is no. And think about it: {500|five hundred} feet under these clouds is only {300|three hundred} feet above the ground. Only special VFR would work, and you have to ask for it.",
+     "cite": [
+      "cfr-91-155",
+      "cfr-91-157"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Report three: scattered, 1½ miles",
+   "about": "An airport in thick haze with a few clouds; the report below it",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -2.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.75,
+        -10.6
+       ],
+       "k": 1.35
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -4.3,
+        -26.4
+       ],
+       "k": 3.1
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.4,
+        -37
+       ],
+       "k": 3.1
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0.0,
+      0.34,
+      1.95
+     ],
+     "at": [
+      0,
+      0.74,
+      -10
+     ],
+     "fov": 38
+    },
+    "haze": 0.15,
+    "words": [
+     {
+      "t": [
+       "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}.+0.04",
+       "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem.+0.04"
+      ],
+      "text": "Scattered: no ceiling",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem. But the visibility:+0.04",
+       "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem. But the visibility: {1|one} and a half miles. Too little.+0.04"
+      ],
+      "text": "1½ miles: too little",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem. But the visibility: {1|one} and a half miles. Too little. Northfork has no tower, but its Class E goes down to the ground.+0.04",
+       "@end"
+      ],
+      "text": "No VFR takeoff",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYN"
+       ],
+       [
+        "time",
+        "201556Z"
+       ],
+       [
+        "auto",
+        "AUTO"
+       ],
+       [
+        "wind",
+        "00000KT"
+       ],
+       [
+        "vis",
+        "1 1/2SM"
+       ],
+       [
+        "wx",
+        "BR"
+       ],
+       [
+        "sky1",
+        "SCT012"
+       ],
+       [
+        "temp",
+        "09/09"
+       ],
+       [
+        "alt",
+        "A3000"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@d1>Report three, for Northfork.+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Scattered",
+        "body": "at 1,200 feet"
+       },
+       {
+        "t": "@d1>Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem. But the visibility:+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "1½ miles"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Report three, for Northfork. Scattered clouds at {1,200|one thousand two hundred}. Scattered is not a ceiling, so that is no problem. But the visibility: {1|one} and a half miles. Too little. Northfork has no tower, but its Class E goes down to the ground. So the rule counts there, too: no VFR takeoff.",
+     "cite": [
+      "cfr-91-155",
+      "aim-3-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: broken at 900",
+   "about": "A clear view under a low broken layer; the report below; after a pause: no",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      1.2,
+      11.5
+     ],
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "deck2",
+      "x": -2.7,
+      "y": 0.92,
+      "w": 7.4,
+      "rows": [
+       0,
+       -2.4
+      ],
+      "sh": true
+     },
+     {
+      "id": "deck3",
+      "x": 4.9,
+      "y": 0.92,
+      "w": 5,
+      "rows": [
+       0.3,
+       -2.8
+      ],
+      "sh": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2",
+       "@f2>No. Broken is a ceiling,+0.04"
+      ],
+      "text": "No: broken is a ceiling",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f2>No. Broken is a ceiling,+0.04",
+       "@end"
+      ],
+      "text": "900 is lower than 1,000",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "metar",
+      "t": 0.1,
+      "box": [
+       30,
+       802,
+       1860
+      ],
+      "fs": 46,
+      "rep": [
+       [
+        "type",
+        "METAR"
+       ],
+       [
+        "stn",
+        "KXYH"
+       ],
+       [
+        "time",
+        "201553Z"
+       ],
+       [
+        "wind",
+        "18010KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky1",
+        "BKN009"
+       ],
+       [
+        "temp",
+        "13/11"
+       ],
+       [
+        "alt",
+        "A2994"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@f1>Your turn. Harlow says:+0.04",
+        "k": [
+         "vis"
+        ],
+        "head": "10 miles"
+       },
+       {
+        "t": "@f1>Your turn. Harlow says: {10|ten} miles,+0.04",
+        "k": [
+         "sky1"
+        ],
+        "head": "Broken",
+        "body": "at 900 feet"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "May you land?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Harlow says: {10|ten} miles, broken at {900|nine hundred} feet. May you land there under VFR?",
+     "cite": [],
+     "wait": 2.8
+    },
+    {
+     "id": "f2",
+     "text": "No. Broken is a ceiling, and {900|nine hundred} is lower than {1,000|one thousand}.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

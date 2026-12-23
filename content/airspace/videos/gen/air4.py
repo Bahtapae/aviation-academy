@@ -23,7 +23,7 @@ def RADAR(x=620, y=560, r=430, tag=False, tag2=False):
 
 
 def v1():
-    v = AIR(F + '/v1', 4, 1, 'Key idea', 'Class C: a can with a wide shelf', music=2, poster=36); S, E = v.S, v.E
+    v = AIR(F + '/v1', 4, 1, 'Key idea', 'Class C: a can with a wide shelf', music=2, poster=64); S, E = v.S, v.E
     a1 = v.n('a1', 'Some airports are too busy for one tower. Airliners and small airplanes come in together, and they come from far away. Somebody has to put them in line long before they reach the airport.', 'aim-3-2-4')
     a2 = v.n('a2', 'So these airports have a second controller, who sits in front of a radar screen. That controller is called Approach.', 'aim-3-2-4', 'pcg')
     v.sh('SCENE', 'Too busy for one tower', '3D: the city of Harlow with airplanes coming toward its airport from three sides; then the word Approach', reg(cam((-3, -44, 8200), (6.4, -26, 1900), 54), [], {'you': pl((0, (.4, -36.4, 3000), 40), (24, (2.6, -33.4, 2900), 40), k=1.3), 'oth': jet((0, (16, -30.6, 4300), 300), (24, (9.4, -27.4, 2300), 300), k=2.6, drop=True), 'p1': jet((0, (1.6, -13, 4600), 160), (24, (4.6, -21, 3000), 160), k=2.6, drop=True, tint='#C9503F')}, words=[lab([S('a1', 'Somebody'), S('a2')], 'Who puts them in line?', fs=72), lab([S('a2', 'radar'), S('a2', 'That controller')], 'A controller with radar', fs=72), lab([S('a2', 'That controller'), '@end'], 'Approach', kind='big hot', fs=84)]), [a1, a2], sfx=CRUISE)
@@ -42,7 +42,7 @@ def v1():
 
 
 def v2():
-    v = AIR(F + '/v2', 4, 2, 'How it works', 'Getting into Class C', music=3, poster=30); S, E = v.S, v.E
+    v = AIR(F + '/v2', 4, 2, 'How it works', 'Getting into Class C', music=3, poster=36); S, E = v.S, v.E
     a1 = v.n('a1', 'To fly into Class C you need two things. One you already know: you call, and they must say your call sign, before you cross the first line. And the first line is the edge of the shelf, 10 miles out.', 'aim-3-2-4', 'cfr-91-130')
     v.sh('SCENE', 'The first line is 10 miles out', '3D: from behind your Cessna: the shelf and the core of Harlow ahead; the edge of the shelf lights up', reg(CN, classC(-1), {'you': pl((0, (2.2, -9.2, 3700), 165), (24, (2.9, -12.4, 3600), 165), k=1.2)}, words=[lab([S('a1', 'they must say'), S('a1', 'And the first')], 'They say your call sign', color='blue', fs=72), word([S('a1', '10 miles'), '@end'], '10 miles', (6, -16, 2400), dy=60, line=False, kind='big hot', fs=66)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'But you do not call the tower. You call Approach, because they see the whole crowd on radar. The chart gives you their frequency.', 'aim-3-2-4', 'cug')

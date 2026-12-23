@@ -1,0 +1,952 @@
+{
+ "id": "as-4-v3",
+ "module": 4,
+ "n": 3,
+ "type": "How it works",
+ "title": "Under it, over it, and the ring you cannot see",
+ "music": 4,
+ "poster": 34,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two solid magenta circles",
+   "about": "The chart around Harlow: the inner solid magenta circle lights up, then the outer one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -9,
+       -36,
+       21,
+       -16
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines.+0.04",
+         "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines. The inner circle is the core,+0.04"
+        ],
+        "id": "c-core"
+       },
+       {
+        "t": [
+         "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines. The inner circle is the core,+0.04",
+         "@end"
+        ],
+        "id": "c-shelf"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with+0.04",
+       "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines.+0.04"
+      ],
+      "text": "Solid magenta",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines.+0.04",
+       "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines. The inner circle is the core,+0.04"
+      ],
+      "text": "The core",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines. The inner circle is the core,+0.04",
+       "@end"
+      ],
+      "text": "The shelf",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You do not want to land at Harlow. You just want to get past. First, read the chart. Class C is drawn with solid magenta lines. The inner circle is the core, the outer circle is the shelf.",
+     "cite": [
+      "aim-3-2-4",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two numbers: ceiling over floor",
+   "about": "Two number pairs as printed on the chart: 52 over 24 for the shelf, and 52 over SFC for the core; each number is explained",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"250\" y=\"230\" width=\"420\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"460\" y=\"470\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#C01C78\">52</text><path d=\"M310 510H610\" stroke=\"#C01C78\" stroke-width=\"14\"/><text x=\"460\" y=\"710\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#C01C78\">24</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to {5,200|five thousand two hundred}.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1230\" y=\"230\" width=\"420\" height=\"560\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"1440\" y=\"470\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"190\" text-anchor=\"middle\" fill=\"#C01C78\">52</text><path d=\"M1290 510H1590\" stroke=\"#C01C78\" stroke-width=\"14\"/><text x=\"1440\" y=\"710\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"150\" text-anchor=\"middle\" fill=\"#C01C78\">SFC</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Each ring has two numbers, one over the other.+0.04"
+      ],
+      "text": "One over the other",
+      "xy": [
+       1330,
+       480
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>Each ring has two numbers, one over the other.+0.04",
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to {5,200|five thousand two hundred}.+0.04"
+      ],
+      "text": "← ceiling",
+      "xy": [
+       880,
+       400
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling,+0.04",
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to {5,200|five thousand two hundred}.+0.04"
+      ],
+      "text": "← floor",
+      "xy": [
+       850,
+       640
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from+0.04",
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to+0.04"
+      ],
+      "text": "2,400 ft",
+      "xy": [
+       460,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to+0.04",
+       "@end"
+      ],
+      "text": "2,400 to 5,200 ft",
+      "xy": [
+       460,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to {5,200|five thousand two hundred}. And S F C is the surface:+0.04",
+       "@end"
+      ],
+      "text": "Ground to 5,200 ft",
+      "xy": [
+       1440,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Each ring has two numbers, one over the other. The top one is the ceiling, the bottom one is the floor. In hundreds of feet. So {52|fifty-two} over {24|twenty-four} means: from {2,400|two thousand four hundred} up to {5,200|five thousand two hundred}. And S F C is the surface: down to the ground.",
+     "cite": [
+      "cug",
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Under the shelf",
+   "about": "3D from the side: your Cessna flies under the shelf while an airliner passes above it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      2,
+      -48,
+      2700
+     ],
+     "t": [
+      2.6,
+      -26,
+      2900
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.2,
+         -30.5,
+         1950
+        ],
+        "hdg": 85
+       },
+       {
+        "t": 26,
+        "p": [
+         -0.6,
+         -30.1,
+         1950
+        ],
+        "hdg": 85
+       }
+      ],
+      "drop": false
+     },
+     "oth": {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9,
+         -26.6,
+         4700
+        ],
+        "hdg": 92,
+        "pitch": -2
+       },
+       {
+        "t": 26,
+        "p": [
+         2.6,
+         -26.1,
+         2700
+        ],
+        "hdg": 92,
+        "pitch": -3
+       }
+      ],
+      "drop": false,
+      "jet": true,
+      "tint": "#1D5FA8"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>So you can go under the shelf, below {2,400|two thousand four hundred} feet, and+0.04",
+       "@c1>So you can go under the shelf, below {2,400|two thousand four hundred} feet, and you do not have to call anybody.+0.04"
+      ],
+      "text": "Under it: no call",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c1>So you can go under the shelf, below {2,400|two thousand four hundred} feet, and you do not have to call anybody.+0.04",
+       "@c1>So you can go under the shelf, below {2,400|two thousand four hundred} feet, and you do not have to call anybody. But look up: airliners come down right above you.+0.04"
+      ],
+      "text": "Airliners right above you",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>So you can go under the shelf, below {2,400|two thousand four hundred} feet, and you do not have to call anybody. But look up: airliners come down right above you.+0.04",
+       "@end"
+      ],
+      "text": "Stay well below, watch the ground",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So you can go under the shelf, below {2,400|two thousand four hundred} feet, and you do not have to call anybody. But look up: airliners come down right above you. Stay well below the shelf, and watch for hills and towers.",
+     "cite": [
+      "aim-3-2-4",
+      "cfr-91-119"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Over the top: still a transponder",
+   "about": "3D from the side: your Cessna flies over the top of Class C; the air above it lights up in orange, up to 10,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      4,
+      -60,
+      7200
+     ],
+     "t": [
+      6,
+      -26,
+      5600
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     },
+     {
+      "k": "X",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 5200,
+      "hi": 10000,
+      "t": "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise.+0.04",
+      "grow": 1.0
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.4,
+         -29,
+         6500
+        ],
+        "hdg": 85
+       },
+       {
+        "t": 30,
+        "p": [
+         6.2,
+         -28.4,
+         6500
+        ],
+        "hdg": 85
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again,+0.04",
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call.+0.04"
+      ],
+      "text": "Over it: no call",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise. Above Class C, up to {10,000|ten thousand} feet, you still need the+0.04",
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise. Above Class C, up to {10,000|ten thousand} feet, you still need the transponder and A D S B Out.+0.04"
+      ],
+      "text": "But: transponder + ADS-B Out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise. Above Class C, up to {10,000|ten thousand} feet, you still need the transponder and A D S B Out.+0.04",
+       "@end"
+      ],
+      "text": "No talking, but they see you",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise. Above Class C, up to+0.04",
+       "@end"
+      ],
+      "text": "to 10,000 ft",
+      "p": [
+       16,
+       -26,
+       10000
+      ],
+      "dx": 175,
+      "dy": 20,
+      "line": false,
+      "kind": "big",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Or you go over the top, above {5,200|five thousand two hundred}. Again, no call. But here comes a surprise. Above Class C, up to {10,000|ten thousand} feet, you still need the transponder and A D S B Out. No talking, but they must see you.",
+     "cite": [
+      "aim-4-1-20",
+      "cfr-91-215",
+      "cfr-91-225"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The outer area",
+   "about": "The chart around Harlow: a dashed circle 20 miles around it appears; your airplane is inside it; the words: your choice",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -26,
+       -50,
+       38,
+       -3
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@e1>One last ring, and it is not on any chart:+0.04",
+         "@end"
+        ],
+        "x": 6,
+        "y": -26,
+        "nm": 20
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -8.0,
+         "y": -9.4,
+         "hdg": 150
+        },
+        {
+         "t": "@end",
+         "x": -4.6,
+         "y": -15.2,
+         "hdg": 150
+        }
+       ],
+       "s": 1.1
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>One last ring, and it is+0.04",
+       "@e1>One last ring, and it is not on any chart: the outer area, about+0.04"
+      ],
+      "text": "Not on the chart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>One last ring, and it is not on any chart: the outer area, about+0.04",
+       "@e1>One last ring, and it is not on any chart: the outer area, about {20|twenty} miles around the airport. There, talking to Approach+0.04"
+      ],
+      "text": "Outer area: about 20 miles",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>One last ring, and it is not on any chart: the outer area, about {20|twenty} miles around the airport. There, talking to Approach+0.04",
+       "@end"
+      ],
+      "text": "Talking is your choice: say yes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One last ring, and it is not on any chart: the outer area, about {20|twenty} miles around the airport. There, talking to Approach is your choice. Say yes when you can. They tell you about other airplanes, and that is worth a lot.",
+     "cite": [
+      "aim-3-2-4",
+      "aim-4-1-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D from the side: your Cessna over the top of Class C; after a pause: transponder and ADS-B Out; then it is low in the core: call first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      3,
+      -54,
+      5200
+     ],
+     "t": [
+      4.6,
+      -26,
+      4000
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.4,
+         -29,
+         6500
+        ],
+        "hdg": 85
+       },
+       {
+        "t": "@f3",
+        "p": [
+         0.4,
+         -28.8,
+         6500
+        ],
+        "hdg": 85
+       },
+       {
+        "t": "@f3+0.1",
+        "p": [
+         1.2,
+         -30.0,
+         2000
+        ],
+        "hdg": 85
+       },
+       {
+        "t": 70,
+        "p": [
+         6.4,
+         -29.6,
+         2000
+        ],
+        "hdg": 85
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>Your turn. You want to fly straight over Harlow, at+0.04",
+       "@f3"
+      ],
+      "text": "6,500 ft",
+      "p": "you",
+      "dy": 100,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f3>And at+0.04",
+       "@end"
+      ],
+      "text": "2,000 ft",
+      "p": "you",
+      "dy": 100,
+      "line": false,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@f2",
+       "@f3"
+      ],
+      "text": "Transponder + ADS-B Out",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f4",
+       "@f4>That is in the core. It goes down to the ground,+0.04"
+      ],
+      "text": "In the core",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f4>That is in the core. It goes down to the ground,+0.04",
+       "@end"
+      ],
+      "text": "Call first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       560,
+       90,
+       800
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "What do you need?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       90,
+       800
+      ],
+      "t": [
+       "@f3$+0.1",
+       "@f4-0.1"
+      ],
+      "fs": 32,
+      "a": "@f3$+0.1",
+      "b": "@f4-0.1",
+      "text": "What do you need?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You want to fly straight over Harlow, at {6,500|six thousand five hundred} feet. What does your airplane need?",
+     "cite": [],
+     "wait": 3.0
+    },
+    {
+     "id": "f2",
+     "text": "A transponder, and A D S B Out. But nobody has to answer you.",
+     "cite": [
+      "aim-4-1-20",
+      "cfr-91-215"
+     ]
+    },
+    {
+     "id": "f3",
+     "text": "And at {2,000|two thousand} feet, {3|three} miles from the airport?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f4",
+     "text": "That is in the core. It goes down to the ground, so there you must call first.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@f3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

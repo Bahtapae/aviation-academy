@@ -1,0 +1,984 @@
+{
+ "id": "as-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "How it works",
+ "title": "What Approach does for you, and what stays your job",
+ "music": 1,
+ "poster": 22,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "They point out traffic",
+   "about": "3D: your Cessna inside the shelf; Approach tells about an airplane straight ahead; a ring marks it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -1.6,
+      -13.4,
+      4700
+     ],
+     "t": [
+      4.2,
+      -24.5,
+      3250
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.4,
+         -17.0,
+         3500
+        ],
+        "hdg": 155
+       },
+       {
+        "t": 34,
+        "p": [
+         1.6,
+         -19.6,
+         3500
+        ],
+        "hdg": 155
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         4.9,
+         -27.6,
+         4000
+        ],
+        "hdg": 335
+       },
+       {
+        "t": 34,
+        "p": [
+         3.3,
+         -23.8,
+         4000
+        ],
+        "hdg": 335
+       }
+      ],
+      "drop": true,
+      "tint": "#C48A1C"
+     }
+    },
+    "places": {
+     "app": [
+      6.1,
+      -25.9,
+      1330
+     ],
+     "twr": [
+      6.1,
+      -25.9,
+      1330
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       200,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 460
+     }
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@a3>Twelve o'clock is straight ahead.+0.04",
+       "@end"
+      ],
+      "p": "oth",
+      "r": 62
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are talking to Approach. They see you on radar. What do you get for it?+0.04",
+       "@a2"
+      ],
+      "text": "Three things",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a2",
+       "@a3"
+      ],
+      "text": "1  They warn you",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a3",
+       "@end"
+      ],
+      "text": "12 o'clock = straight ahead",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "app",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "t",
+        "s": "traffic, twelve o'clock, three miles, opposite direction, four thousand.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "t:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are talking to Approach. They see you on radar. What do you get for it? Three things.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "One: they tell you about other airplanes.",
+     "cite": [
+      "aim-3-2-4",
+      "aim-4-1-15"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, traffic, twelve o'clock, three miles, opposite direction, four thousand.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "a3",
+     "text": "Twelve o'clock is straight ahead. So you look there, and you find it.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The clock around you",
+   "about": "Drawn from above: your airplane in the middle of a clock face; 12, 3, 6 and 9 come one after another; then two o'clock, to the right and a little ahead",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"600\" r=\"390\" fill=\"#fff\" fill-opacity=\".35\" stroke=\"#fff\" stroke-width=\"10\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(2.6)\"><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 -46 C5 -46 7 -38 7 -28 L7 -16 L58 -11 L58 3 L7 7 L4 34 L20 41 L20 49 L-20 49 L-20 41 L-4 34 L-7 7 L-58 3 L-58 -11 L-7 -16 L-7 -28 C-7 -38 -5 -46 0 -46Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 960,
+        "y": 600,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k1>That is how they point.+0.04",
+       "@end"
+      ],
+      "svg": "<g><circle cx=\"960\" cy=\"210\" r=\"56\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"960\" y=\"231\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"60\" text-anchor=\"middle\" fill=\"#14181B\">12</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock.+0.04",
+       "@end"
+      ],
+      "svg": "<g><circle cx=\"1350\" cy=\"600\" r=\"56\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1350\" y=\"621\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"60\" text-anchor=\"middle\" fill=\"#14181B\">3</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock.+0.04",
+       "@end"
+      ],
+      "svg": "<g><circle cx=\"960\" cy=\"990\" r=\"56\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"960\" y=\"1011\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"60\" text-anchor=\"middle\" fill=\"#14181B\">6</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock. Behind you is six,+0.04",
+       "@end"
+      ],
+      "svg": "<g><circle cx=\"570\" cy=\"600\" r=\"56\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"570\" y=\"621\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"60\" text-anchor=\"middle\" fill=\"#14181B\">9</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k2>Your turn.+0.04",
+       "@end"
+      ],
+      "svg": "<g><circle cx=\"1298\" cy=\"405\" r=\"56\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1298\" y=\"426\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"60\" text-anchor=\"middle\" fill=\"#14181B\">2</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@k3",
+       "@end"
+      ],
+      "svg": "<path d=\"M1107 515L1246 435\" stroke=\"#FF5E1A\" stroke-width=\"16\" stroke-linecap=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@k1>That is how they point.+0.04",
+       "@k1>That is how they point. Your nose is twelve o'clock.+0.04"
+      ],
+      "text": "Ahead",
+      "xy": [
+       1540,
+       330
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock.+0.04",
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock.+0.04"
+      ],
+      "text": "Right",
+      "xy": [
+       1540,
+       330
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock.+0.04",
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock. Behind you is six,+0.04"
+      ],
+      "text": "Behind",
+      "xy": [
+       1540,
+       330
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@k1>That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock. Behind you is six,+0.04",
+       "@k2"
+      ],
+      "text": "Left",
+      "xy": [
+       1540,
+       330
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@k2>Your turn.+0.04",
+       "@k3"
+      ],
+      "text": "“Traffic, 2 o'clock”",
+      "xy": [
+       1560,
+       205
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@k3",
+       "@end"
+      ],
+      "text": "Right, a little ahead",
+      "xy": [
+       1560,
+       205
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1310,
+       480,
+       520
+      ],
+      "t": [
+       "@k2$+0.1",
+       "@k3-0.1"
+      ],
+      "fs": 32,
+      "a": "@k2$+0.1",
+      "b": "@k3-0.1",
+      "text": "Where?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "That is how they point. Your nose is twelve o'clock. Your right wing is three o'clock. Behind you is six, and your left wing is nine.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    },
+    {
+     "id": "k2",
+     "text": "Your turn. Traffic, two o'clock. Where do you look?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "k3",
+     "text": "To the right, and a little ahead.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@k2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "They line you up, and keep you apart",
+   "about": "3D: three airplanes in one line toward the runway of Harlow, numbered 1, 2 and 3; you are number 3",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.8,
+      -38.2,
+      6600
+     ],
+     "t": [
+      4.0,
+      -28.4,
+      1950
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "oth": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         3.6,
+         -29.0,
+         2000
+        ],
+        "hdg": 45
+       },
+       {
+        "t": 30,
+        "p": [
+         5.6,
+         -26.6,
+         1350
+        ],
+        "hdg": 45
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#1D5FA8"
+     },
+     "p1": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.8,
+         -31.6,
+         2600
+        ],
+        "hdg": 45
+       },
+       {
+        "t": 30,
+        "p": [
+         2.8,
+         -29.6,
+         2000
+        ],
+        "hdg": 45
+       }
+      ],
+      "drop": true,
+      "tint": "#C48A1C"
+     },
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.8,
+         -34.2,
+         3100
+        ],
+        "hdg": 45
+       },
+       {
+        "t": 30,
+        "p": [
+         0.2,
+         -32.2,
+         2500
+        ],
+        "hdg": 45
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Two:+0.04",
+       "@end"
+      ],
+      "text": "1",
+      "p": "oth",
+      "dx": 150,
+      "dy": -30,
+      "line": false,
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Two:+0.34",
+       "@end"
+      ],
+      "text": "2",
+      "p": "p1",
+      "dx": 170,
+      "dy": -30,
+      "line": false,
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Two:+0.64",
+       "@end"
+      ],
+      "text": "3: you",
+      "p": "you",
+      "dx": 290,
+      "dy": -30,
+      "line": false,
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Two:+0.04",
+       "@b2"
+      ],
+      "text": "2  They line you up",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b2",
+       "@end"
+      ],
+      "text": "3  They keep IFR airplanes apart from you",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Two: they put you in line. Everybody wants the same runway, so they tell you who is before you, and where to fly. Like the line at a bakery.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Three: they keep you apart from the airplanes that fly by instruments. That is what makes Class C better than D for a crowded place.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your job: look, stay clear, decide",
+   "about": "A cloud over farmland right in front of your Cessna; the pilot says unable due to clouds, and turns away",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      3.4,
+      14.5
+     ],
+     "at": [
+      0,
+      3.75,
+      0
+     ],
+     "fov": 27
+    },
+    "clouds": [
+     {
+      "id": "cu4",
+      "x": 3.3,
+      "y": 2.75,
+      "z": -0.6,
+      "w": 6.0,
+      "sh": true
+     },
+     {
+      "id": "cu2",
+      "x": 4.6,
+      "y": 2.7,
+      "z": 0.8,
+      "w": 4.2
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.4,
+         3.5,
+         0.5
+        ]
+       },
+       {
+        "t": "@y1$+2.0",
+        "p": [
+         -0.6,
+         3.5,
+         0.5
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But some things stay your job, always.+0.04",
+       "@c1>But some things stay your job, always. You still look outside.+0.04"
+      ],
+      "text": "You look",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>But some things stay your job, always. You still look outside.+0.04",
+       "@c1>But some things stay your job, always. You still look outside. You still stay away from clouds.+0.04"
+      ],
+      "text": "You stay away from clouds",
+      "xy": [
+       620,
+       150
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>But some things stay your job, always. You still look outside. You still stay away from clouds.+0.04",
+       "@c2"
+      ],
+      "text": "You decide",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c2>An example.+0.04",
+       "@c2>An example. Approach tells you to keep flying straight ahead. But straight ahead is a cloud. They do not see it the way you do.+0.04"
+      ],
+      "text": "“Fly straight ahead.”",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c2>An example. Approach tells you to keep flying straight ahead. But straight ahead is a cloud. They do not see it the way you do.+0.04",
+       "@y1"
+      ],
+      "text": "What do you say?",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@y1",
+       "@end"
+      ],
+      "text": "“Unable, due to clouds.”",
+      "xy": [
+       620,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But some things stay your job, always. You still look outside. You still stay away from clouds. And you still decide. You are the pilot in command.",
+     "cite": [
+      "aim-3-2-4",
+      "cfr-91-3",
+      "cfr-91-155"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "An example. Approach tells you to keep flying straight ahead. But straight ahead is a cloud. They do not see it the way you do. What do you say?",
+     "cite": [
+      "aim-3-2-4"
+     ],
+     "wait": 1.6
+    },
+    {
+     "id": "y1",
+     "text": "Unable, due to clouds, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "pcg",
+      "aim-3-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Unable",
+   "about": "The word unable, with its meaning, then: they help you, they do not fly for you",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       310,
+       210,
+       1300
+      ],
+      "t": 0.3,
+      "fs": 64,
+      "items": [
+       {
+        "t": "@d1",
+        "head": "Unable",
+        "body": "I cannot do that"
+       },
+       {
+        "t": "@d1>Unable is a good word. It means: I cannot do that.+0.04",
+        "head": "Say why",
+        "body": "and they find another way"
+       },
+       {
+        "t": "@d1>Unable is a good word. It means: I cannot do that. Then you say why, and they find another way. Nobody is angry with you.+0.04",
+        "head": "They help",
+        "body": "but you fly"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Unable is a good word. It means: I cannot do that. Then you say why, and they find another way. Nobody is angry with you. A controller helps you fly. A controller does not fly for you.",
+     "cite": [
+      "pcg",
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

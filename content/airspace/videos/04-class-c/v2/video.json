@@ -1,0 +1,859 @@
+{
+ "id": "as-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "How it works",
+ "title": "Getting into Class C",
+ "music": 3,
+ "poster": 36.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The first line is 10 miles out",
+   "about": "3D: from behind your Cessna: the shelf and the core of Harlow ahead; the edge of the shelf lights up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      0.8,
+      -1.4,
+      6900
+     ],
+     "t": [
+      5.6,
+      -23.4,
+      2250
+     ],
+     "hfov": 58
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         2.2,
+         -9.2,
+         3700
+        ],
+        "hdg": 165
+       },
+       {
+        "t": 24,
+        "p": [
+         2.9,
+         -12.4,
+         3600
+        ],
+        "hdg": 165
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>To fly into Class C you need two things. One you already know: you call, and+0.04",
+       "@a1>To fly into Class C you need two things. One you already know: you call, and they must say your call sign, before you cross the first line.+0.04"
+      ],
+      "text": "They say your call sign",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a1>To fly into Class C you need two things. One you already know: you call, and they must say your call sign, before you cross the first line. And the first line is the edge of the shelf,+0.04",
+       "@end"
+      ],
+      "text": "10 miles",
+      "p": [
+       6,
+       -16,
+       2400
+      ],
+      "dy": 60,
+      "line": false,
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "To fly into Class C you need two things. One you already know: you call, and they must say your call sign, before you cross the first line. And the first line is the edge of the shelf, {10|ten} miles out.",
+     "cite": [
+      "aim-3-2-4",
+      "cfr-91-130"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Call Approach",
+   "about": "3D: your Cessna north of the shelf calls Harlow Approach; Approach answers with the call sign and a number for the transponder",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      0.8,
+      -1.4,
+      6900
+     ],
+     "t": [
+      5.6,
+      -23.4,
+      2250
+     ],
+     "hfov": 58
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         1.6,
+         -9.0,
+         3600
+        ],
+        "hdg": 165
+       },
+       {
+        "t": 50,
+        "p": [
+         2.5,
+         -13.2,
+         3600
+        ],
+        "hdg": 165
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "app": [
+      6.1,
+      -25.9,
+      1330
+     ],
+     "twr": [
+      6.1,
+      -25.9,
+      1330
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1190,
+       180,
+       690
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 640
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>But you do not call the tower.+0.04",
+       "@y1"
+      ],
+      "text": "Not Tower: Approach",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b2>Your call sign.+0.04",
+       "@b2>Your call sign. So you may go in.+0.04"
+      ],
+      "text": "You may go in",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@b2>Your call sign. So you may go in.+0.04",
+       "@end"
+      ],
+      "text": "Squawk = this number",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Harlow Approach, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "two zero miles north, three thousand five hundred, landing Harlow, with information Bravo.",
+        "t": "@y1>Harlow Approach, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "app",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Harlow Approach,"
+       },
+       {
+        "k": "s",
+        "s": "squawk four two one five.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Harlow Approach,"
+       }
+      ],
+      "hl": [
+       "n:hg",
+       "s:hb"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "But you do not call the tower. You call Approach, because they see the whole crowd on radar. The chart gives you their frequency.",
+     "cite": [
+      "aim-3-2-4",
+      "cug"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Harlow Approach, Cessna One Seven Two Alpha Victor, two zero miles north, three thousand five hundred, landing Harlow, with information Bravo.",
+     "cite": [
+      "aim-3-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Harlow Approach, squawk four two one five.",
+     "cite": [
+      "aim-3-2-4",
+      "aim-4-1-20"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    },
+    {
+     "id": "b2",
+     "text": "Your call sign. So you may go in. Squawk means: put this number into your transponder.",
+     "cite": [
+      "aim-3-2-4",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A transponder and ADS-B Out",
+   "about": "Drawn: a round radar screen with dots; one dot gets a name, then a height; a list: transponder with altitude, and ADS-B Out",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot. With a transponder,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g><path d=\"M574 586L640 530\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"646\" y=\"520\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#fff\">172AV</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot. With a transponder, the dot gets a name+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"560\" r=\"456\" fill=\"#2B3338\"/><circle cx=\"620\" cy=\"560\" r=\"430\" fill=\"#12463A\"/><circle cx=\"620\" cy=\"560\" r=\"142\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><circle cx=\"620\" cy=\"560\" r=\"284\" fill=\"none\" stroke=\"#8FD3B0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M190 560H1050M620 130V990\" stroke=\"#8FD3B0\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M620 560L835 188A430 430 0 0 1 949 284Z\" fill=\"#8FD3B0\" opacity=\".35\"/><rect x=\"421\" y=\"391\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"761\" y=\"321\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"851\" y=\"671\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><rect x=\"531\" y=\"771\" width=\"18\" height=\"18\" fill=\"#D8F5E5\"/><g><rect x=\"546\" y=\"586\" width=\"28\" height=\"28\" fill=\"#FF8A4C\" stroke=\"#fff\" stroke-width=\"4\"/></g><path d=\"M574 586L640 530\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"646\" y=\"520\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#fff\">172AV</text><text x=\"646\" y=\"574\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"50\" fill=\"#FFD0B5\">035</text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1160,
+       330,
+       680
+      ],
+      "t": "@c1>And that is the second thing: equipment. On the radar, you are only a dot.-0.26",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@c1>And that is the second thing: equipment. On the radar, you are only a dot.+0.04",
+        "name": "Transponder with altitude",
+        "ok": true,
+        "vt": "@c1>And that is the second thing: equipment. On the radar, you are only a dot.+0.04"
+       },
+       {
+        "t": "@c2",
+        "name": "ADS-B Out",
+        "ok": true,
+        "vt": "@c2"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And that is the second thing:+0.04",
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot.+0.04"
+      ],
+      "text": "What your airplane needs",
+      "xy": [
+       1450,
+       200
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot. With a transponder, the dot gets a name and a height.+0.04",
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot. With a transponder, the dot gets a name and a height. {0|zero} {3|three} {5|five}+0.04"
+      ],
+      "text": "035",
+      "xy": [
+       1450,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>And that is the second thing: equipment. On the radar, you are only a dot. With a transponder, the dot gets a name and a height. {0|zero} {3|three} {5|five}+0.04",
+       "@c2"
+      ],
+      "text": "035 = 3,500 ft",
+      "xy": [
+       1450,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c2>And A D S B Out sends your position from GPS, about once a second. For Class C+0.04",
+       "@end"
+      ],
+      "text": "Class C: you need both",
+      "xy": [
+       1450,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And that is the second thing: equipment. On the radar, you are only a dot. With a transponder, the dot gets a name and a height. {0|zero} {3|three} {5|five} means {3,500|three thousand five hundred} feet.",
+     "cite": [
+      "aim-4-1-20",
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "And A D S B Out sends your position from GPS, about once a second. For Class C you need both, and both must work. Without them you stay outside, unless the controllers agree first.",
+     "cite": [
+      "aim-4-1-20",
+      "cfr-91-215",
+      "cfr-91-225"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No special certificate",
+   "about": "3D: your Cessna flies through the shelf toward the core; the words: students too",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -5.8,
+      -9.6,
+      6400
+     ],
+     "t": [
+      4.4,
+      -23.4,
+      2450
+     ],
+     "hfov": 56
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.6,
+         -16.2,
+         3600
+        ],
+        "hdg": 140
+       },
+       {
+        "t": 18,
+        "p": [
+         0.6,
+         -19.0,
+         3500
+        ],
+        "hdg": 140
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 2.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         15,
+         -27,
+         4300
+        ],
+        "hdg": 275
+       },
+       {
+        "t": 18,
+        "p": [
+         8.6,
+         -26.4,
+         2100
+        ],
+        "hdg": 275
+       }
+      ],
+      "drop": true,
+      "jet": true,
+      "tint": "#1D5FA8"
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>And you, the pilot? The rule asks for+0.04",
+       "@d1>And you, the pilot? The rule asks for no special certificate.+0.04"
+      ],
+      "text": "No special certificate",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>And you, the pilot? The rule asks for no special certificate.+0.04",
+       "@end"
+      ],
+      "text": "Students fly here too",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And you, the pilot? The rule asks for no special certificate. Students fly here too, with their instructor, and later alone.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna in front of the shelf; Approach said the call sign and stand by; after a pause: yes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -5.8,
+      -9.6,
+      6400
+     ],
+     "t": [
+      4.4,
+      -23.4,
+      2450
+     ],
+     "hfov": 56
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.9,
+         -14.4,
+         3600
+        ],
+        "hdg": 140
+       },
+       {
+        "t": "@e2",
+        "p": [
+         -1.9,
+         -15.7,
+         3600
+        ],
+        "hdg": 140
+       },
+       {
+        "t": 50,
+        "p": [
+         2.0,
+         -20.4,
+         3500
+        ],
+        "hdg": 140
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Your turn. You call, and you hear:+0.04",
+       "@e1>Your turn. You call, and you hear: Cessna One Seven Two Alpha Victor, stand by.+0.04"
+      ],
+      "text": "“172AV, stand by.”",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e2",
+       "@e2>Yes, if your transponder and A D S B work. They said your call sign.+0.04"
+      ],
+      "text": "Yes",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 90,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@e2>Yes, if your transponder and A D S B work. They said your call sign.+0.04",
+       "@end"
+      ],
+      "text": "C and D: the same radio rule",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "blue"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       580,
+       90,
+       760
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "May you go in?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You call, and you hear: Cessna One Seven Two Alpha Victor, stand by. May you fly into the shelf?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "e2",
+     "text": "Yes, if your transponder and A D S B work. They said your call sign. Class C and Class D have the same radio rule.",
+     "cite": [
+      "aim-3-2-4",
+      "cfr-91-130"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

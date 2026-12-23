@@ -1,0 +1,879 @@
+{
+ "id": "as-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Watch it done",
+ "title": "A flight into Class C, and a recap",
+ "music": 0,
+ "poster": 40,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The plan",
+   "about": "The chart: a line from Aviationary Field south to Harlow; it leaves the dashed blue circle and crosses two solid magenta circles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.1,
+      "view": [
+       -17,
+       -31,
+       29,
+       4
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         "@a1>Let us fly it once. From Aviationary Field, in Class D,+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          6,
+          -26
+         ]
+        ],
+        "d": 1.6,
+        "w": 10,
+        "tone": "#FF5E1A"
+       }
+      ],
+      "dots": [
+       {
+        "t": [
+         "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles.+0.04",
+         null
+        ],
+        "x": 0.9,
+        "y": -3.9,
+        "n": "1"
+       },
+       {
+        "t": [
+         "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles.+0.54",
+         null
+        ],
+        "x": 3.75,
+        "y": -16.25,
+        "n": "2"
+       },
+       {
+        "t": [
+         "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles.+1.04",
+         null
+        ],
+        "x": 4.87,
+        "y": -21.1,
+        "n": "3"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C.+0.04",
+       "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles.+0.04"
+      ],
+      "text": "26 miles",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles.+0.04",
+       "@end"
+      ],
+      "text": "3 lines",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let us fly it once. From Aviationary Field, in Class D, south to Harlow, in Class C. {26|twenty-six} miles. Look at the lines you will cross.",
+     "cite": [
+      "aim-3-2-4",
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Out of D, then call",
+   "about": "The chart: your airplane leaves the blue circle and flies south; at 20 miles from Harlow the call to Approach, and the answer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.1,
+      "view": [
+       -17,
+       -31,
+       29,
+       4
+      ],
+      "still": true,
+      "bare": true,
+      "lines": [
+       {
+        "t": [
+         -1,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          6,
+          -26
+         ]
+        ],
+        "d": 0.1,
+        "w": 8,
+        "tone": "#FF5E1A",
+        "dash": true
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 0.1,
+         "y": -0.4,
+         "hdg": 167
+        },
+        {
+         "t": "@b1>You take off, and you talk to the tower at Aviationary.+0.04",
+         "x": 0.8,
+         "y": -3.4,
+         "hdg": 167
+        },
+        {
+         "t": "@b2",
+         "x": 1.2,
+         "y": -5.2,
+         "hdg": 167
+        },
+        {
+         "t": "@y1",
+         "x": 1.5,
+         "y": -6.5,
+         "hdg": 167
+        },
+        {
+         "t": "@t1$+1.5",
+         "x": 2.9,
+         "y": -12.6,
+         "hdg": 167
+        }
+       ],
+       "s": 1.05
+      }
+     },
+     {
+      "type": "chat",
+      "box": [
+       60,
+       240,
+       640
+      ],
+      "t": 0.2,
+      "fs": 40,
+      "h": 700
+     }
+    ],
+    "places": {
+     "app": [
+      6.1,
+      -25.9,
+      1330
+     ],
+     "twr": [
+      6.1,
+      -25.9,
+      1330
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>You take off, and you talk to the tower at Aviationary. At {4|four} miles you leave Class D.+0.04",
+       "@b2"
+      ],
+      "text": "1  Out of Class D",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b2>Now you are in Class E. You could be silent. But you are about+0.04",
+       "@y1"
+      ],
+      "text": "20 miles: call",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Harlow Approach, Cessna One Seven Two Alpha Victor, two zero miles north, three thousand five hundred, landing, with Bravo."
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "app",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor, Harlow Approach,"
+       },
+       {
+        "k": "r",
+        "s": "radar contact.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, Harlow Approach,"
+       }
+      ],
+      "hl": [
+       "n:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You take off, and you talk to the tower at Aviationary. At {4|four} miles you leave Class D. Line one.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Now you are in Class E. You could be silent. But you are about {20|twenty} miles from Harlow, so you listen to their recorded information, and then you call Approach.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Harlow Approach, Cessna One Seven Two Alpha Victor, two zero miles north, three thousand five hundred, landing, with Bravo.",
+     "cite": [
+      "aim-3-2-4"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Harlow Approach, radar contact.",
+     "cite": [
+      "aim-3-2-4",
+      "pcg"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Through the shelf into the core",
+   "about": "3D: from behind your Cessna: it flies through the wall of the shelf, then into the core, and down toward the runway of Harlow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      2.4,
+      -9.4,
+      6900
+     ],
+     "t": [
+      5.8,
+      -26,
+      1700
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 5
+      },
+      "lo": "sfc",
+      "hi": 2400,
+      "t": -1,
+      "lid": false
+     },
+     {
+      "k": "C",
+      "shape": {
+       "type": "circle",
+       "cx": 6,
+       "cy": -26,
+       "r": 10
+      },
+      "lo": 2400,
+      "hi": 5200,
+      "t": -1,
+      "r0": 5
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         3.2,
+         -13.8,
+         3500
+        ],
+        "hdg": 167
+       },
+       {
+        "t": "@c1>They said your call sign. So line two, the shelf, is open.+0.04",
+        "p": [
+         3.8,
+         -16.6,
+         3500
+        ],
+        "hdg": 167
+       },
+       {
+        "t": "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet.+0.64",
+        "p": [
+         4.9,
+         -21.2,
+         3200
+        ],
+        "hdg": 167,
+        "pitch": -3
+       },
+       {
+        "t": "@c1$+1.5",
+        "p": [
+         5.8,
+         -24.8,
+         1800
+        ],
+        "hdg": 167,
+        "pitch": -3
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>They said your call sign.+0.04",
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet.+0.04"
+      ],
+      "text": "2  Into the shelf",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet.+0.04",
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet. Line three, the core. Approach gives you to the tower,+0.04"
+      ],
+      "text": "3  Into the core",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet. Line three, the core. Approach gives you to the tower,+0.04",
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet. Line three, the core. Approach gives you to the tower, and the tower clears you to land.+0.04"
+      ],
+      "text": "Cleared to land",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@c1>They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet. Line three, the core. Approach gives you to the tower, and the tower clears you to land.+0.04",
+       "@end"
+      ],
+      "text": "Talk before the line",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "They said your call sign. So line two, the shelf, is open. You fly in, at {3,500|three thousand five hundred} feet. Line three, the core. Approach gives you to the tower, and the tower clears you to land. Two different controllers, but one rule: talk before the line.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "C or D?",
+   "about": "Two big letters, C and D; four questions one after another; after each pause the right letter is framed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r1",
+       "@q2"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text><rect x=\"510\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r2",
+       "@q3"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text><rect x=\"510\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r3",
+       "@q4"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text><rect x=\"510\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/><rect x=\"1110\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r4",
+       "@q5"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text><rect x=\"1110\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@r5",
+       "@end"
+      ],
+      "svg": "<rect x=\"540\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"660\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">C</text><rect x=\"1140\" y=\"350\" width=\"240\" height=\"240\" rx=\"48\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1260\" y=\"540\" text-anchor=\"middle\" style=\"font:850 197px Archivo;fill:#fff\">D</text><rect x=\"510\" y=\"320\" width=\"300\" height=\"300\" rx=\"50\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"18\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@q1"
+      ],
+      "text": "C or D?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@q1",
+       "@q2"
+      ],
+      "text": "Two layers?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@q2",
+       "@q3"
+      ],
+      "text": "Transponder and ADS-B Out?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@q3",
+       "@q4"
+      ],
+      "text": "Your call sign first?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@q4",
+       "@q5"
+      ],
+      "text": "Dashed blue?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@q5",
+       "@end"
+      ],
+      "text": "Transponder above it?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       610,
+       740,
+       700
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "C, D or both?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       740,
+       700
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "C, D or both?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       740,
+       700
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "C, D or both?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       740,
+       700
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "C, D or both?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       610,
+       740,
+       700
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "C, D or both?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q",
+     "text": "Now C against D. Say the answer before I do.",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "q1",
+     "text": "Which one has two layers?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "r1",
+     "text": "C.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "q2",
+     "text": "Which one needs a transponder and A D S B Out?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "r2",
+     "text": "C.",
+     "cite": [
+      "aim-3-2-4"
+     ]
+    },
+    {
+     "id": "q3",
+     "text": "In which one must they say your call sign before you go in?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "r3",
+     "text": "Both.",
+     "cite": [
+      "aim-3-2-4",
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "q4",
+     "text": "Which one is a dashed blue line?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "r4",
+     "text": "D. And C is solid magenta.",
+     "cite": [
+      "cug"
+     ]
+    },
+    {
+     "id": "q5",
+     "text": "And over which one do you still need a transponder, up to {10,000|ten thousand} feet?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "r5",
+     "text": "C.",
+     "cite": [
+      "aim-4-1-20",
+      "cfr-91-215"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

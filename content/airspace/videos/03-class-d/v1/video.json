@@ -1,0 +1,690 @@
+{
+ "id": "as-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Key idea",
+ "title": "Class D: the tower's airspace",
+ "music": 1,
+ "poster": 30,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Somebody must decide",
+   "about": "3D: the control tower of Aviationary Field with airplanes on the ground and one in the air",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -215,
+      330,
+      17
+     ],
+     "t": [
+      -362,
+      492,
+      21
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -262,
+         372,
+         0
+        ],
+        "hdg": 60
+       },
+       {
+        "t": 18,
+        "p": [
+         -240,
+         385,
+         0
+        ],
+        "hdg": 60
+       }
+      ]
+     },
+     "oth": {
+      "k": 1.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -520,
+         640,
+         62
+        ],
+        "hdg": 65
+       },
+       {
+        "t": 18,
+        "p": [
+         -330,
+         730,
+         54
+        ],
+        "hdg": 65
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>At a quiet airport, pilots can work it out among themselves. But when more and more airplanes come, somebody has to decide+0.04",
+       "@a1>At a quiet airport, pilots can work it out among themselves. But when more and more airplanes come, somebody has to decide who lands first.+0.04"
+      ],
+      "text": "Who lands first?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>At a quiet airport, pilots can work it out among themselves. But when more and more airplanes come, somebody has to decide who lands first. That somebody sits up here,+0.04",
+       "@end"
+      ],
+      "text": "The control tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "At a quiet airport, pilots can work it out among themselves. But when more and more airplanes come, somebody has to decide who lands first. That somebody sits up here, in the control tower.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A can of air around the airport",
+   "about": "3D: farmland with Aviationary Field; a blue see-through can with a dashed edge grows out of the ground around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -9.4,
+      -13.2,
+      5600
+     ],
+     "t": [
+      0.3,
+      0,
+      2350
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": "@b1>The tower needs room to work. So around the airport+0.04",
+      "grow": 1.6
+     }
+    ],
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@b1>The tower needs room to work. So around the airport stands a can of air.+0.04",
+       "@b1>The tower needs room to work. So around the airport stands a can of air. That is Class D. Think D, for dialogue: in here, you talk with the tower.+0.04"
+      ],
+      "text": "Class D",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>The tower needs room to work. So around the airport stands a can of air. That is Class D. Think D, for dialogue: in here, you talk with the tower.+0.04",
+       "@end"
+      ],
+      "text": "Starts at the ground",
+      "p": [
+       0,
+       -4,
+       1450
+      ],
+      "dy": 70,
+      "line": false,
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>The tower needs room to work. So around the airport stands a can of air. That is Class D. Think D, for dialogue: in here, you talk with the tower. It starts at the ground, and it usually ends about+0.04",
+       "@end"
+      ],
+      "text": "Ends about 2,500 ft above it",
+      "p": [
+       0,
+       0,
+       4000
+      ],
+      "dy": -120,
+      "line": false,
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The tower needs room to work. So around the airport stands a can of air. That is Class D. Think D, for dialogue: in here, you talk with the tower. It starts at the ground, and it usually ends about {2,500|two thousand five hundred} feet above the airport.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The ceiling in feet above the sea",
+   "about": "3D: the can from the side; arrows show the airport at 1,450 feet and the ceiling at 4,000 feet above the sea",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -1,
+      -14.5,
+      2700
+     ],
+     "t": [
+      0,
+      0,
+      2750
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": "@c1>Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea. Plus {2,500|two thousand five hundred}, that is just under {4,000|four thousand}. So the ceiling here is {4,000|four thousand} feet. That is a height above the sea,-0.36",
+        "p": [
+         -3.3,
+         -2.4,
+         3950
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@c1$+1.0",
+        "p": [
+         -1.6,
+         -2.4,
+         3950
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false,
+      "t": [
+       "@c1>Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea. Plus {2,500|two thousand five hundred}, that is just under {4,000|four thousand}. So the ceiling here is {4,000|four thousand} feet. That is a height above the sea,-0.36",
+       null
+      ]
+     }
+    },
+    "marks": [
+     {
+      "type": "dim",
+      "t": [
+       "@c1>Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea.+0.04",
+       "@end"
+      ],
+      "a": [
+       4.7,
+       0,
+       1450
+      ],
+      "b": [
+       4.7,
+       0,
+       4000
+      ],
+      "color": "#1257C4"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Let us do the math for this airport. It lies at+0.04",
+       "@end"
+      ],
+      "text": "1,450 ft",
+      "p": [
+       0,
+       -4,
+       1450
+      ],
+      "dy": 70,
+      "line": false,
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea.+0.04",
+       "@end"
+      ],
+      "text": "+ 2,500",
+      "p": [
+       4.7,
+       0,
+       2700
+      ],
+      "dx": 170,
+      "dy": 0,
+      "line": false,
+      "kind": "big",
+      "color": "blue",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea. Plus {2,500|two thousand five hundred}, that is just under {4,000|four thousand}.+0.04",
+       "@end"
+      ],
+      "text": "Ceiling: 4,000 ft MSL",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Let us do the math for this airport. It lies at {1,450|one thousand four hundred fifty} feet above the sea. Plus {2,500|two thousand five hundred}, that is just under {4,000|four thousand}. So the ceiling here is {4,000|four thousand} feet. That is a height above the sea, so it is the number you see on your altimeter.",
+     "cite": [
+      "aim-3-2-5",
+      "phak-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "On the chart: dashed blue, and a box",
+   "about": "The chart around Aviationary Field: the dashed blue circle lights up, then a ring around the box with the number 40",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3.2,
+      "view": [
+       -9,
+       -5.6,
+       9,
+       5.6
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         "@d1>And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart.+0.04",
+         "@end"
+        ],
+        "id": "d-xyz"
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@d1>And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart. Here is the line: blue, and dashed.+0.04",
+         "@end"
+        ],
+        "x": -1.84,
+        "y": 1.6,
+        "r": 95
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart.+0.04",
+       "@d1>And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart. Here is the line: blue, and dashed.+0.04"
+      ],
+      "text": "Dashed blue",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d1>And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart. Here is the line: blue, and dashed. And in the little box, {40|forty}.+0.04",
+       "@end"
+      ],
+      "text": "40 = 4,000 ft",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And how wide is it? There is no one size. Every Class D is made to fit its airport. Some are wide, some are narrow, and some have a strange shape. So you look at the chart. Here is the line: blue, and dashed. And in the little box, {40|forty}. Add two zeros: {4,000|four thousand} feet, the ceiling.",
+     "cite": [
+      "aim-3-2-5",
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D: your Cessna over the can at 4,500 feet; after a pause: not inside; then it is inside at 3,000 feet: Class D",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.4,
+      -10.4,
+      4700
+     ],
+     "t": [
+      0.4,
+      0,
+      2900
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.2,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.2,
+         -0.6,
+         4560
+        ],
+        "hdg": 80
+       },
+       {
+        "t": "@e3",
+        "p": [
+         -0.6,
+         -0.2,
+         4560
+        ],
+        "hdg": 80
+       },
+       {
+        "t": "@e3+2.4",
+        "p": [
+         -0.3,
+         -1.6,
+         3000
+        ],
+        "hdg": 80
+       },
+       {
+        "t": 60,
+        "p": [
+         3.0,
+         -1.0,
+         3000
+        ],
+        "hdg": 80
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Your turn. You fly right over this airport, at+0.04",
+       "@e2"
+      ],
+      "text": "4,500 ft",
+      "p": "you",
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e2",
+       "@e3"
+      ],
+      "text": "No: above it, in E",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e3>And at+0.04",
+       "@e4"
+      ],
+      "text": "3,000 ft",
+      "p": "you",
+      "dy": -120,
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@e4",
+       "@e4>Yes. Now you are inside.+0.04"
+      ],
+      "text": "Yes: in Class D",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e4>Yes. Now you are inside. And inside, there is a rule, and+0.04",
+       "@end"
+      ],
+      "text": "The rule starts before the line",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "In Class D?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       90,
+       720
+      ],
+      "t": [
+       "@e3$+0.1",
+       "@e4-0.1"
+      ],
+      "fs": 32,
+      "a": "@e3$+0.1",
+      "b": "@e4-0.1",
+      "text": "In Class D?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. You fly right over this airport, at {4,500|four thousand five hundred} feet. Are you in Class D?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "e2",
+     "text": "No. You are above the ceiling, in Class E.",
+     "cite": [
+      "aim-3-2-5",
+      "aim-3-2-6"
+     ]
+    },
+    {
+     "id": "e3",
+     "text": "And at {3,000|three thousand} feet, {2|two} miles from the airport?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "e4",
+     "text": "Yes. Now you are inside. And inside, there is a rule, and it starts before you get there. That is the next video.",
+     "cite": [
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

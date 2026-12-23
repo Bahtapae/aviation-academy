@@ -4,7 +4,7 @@
   chart(...)  the same chart Study uses, as large as the picture (ascards.js)
   Six         the whole sky from the side, drawn (six classes in one picture)
 Words, cards, radio calls: rx.py (Section 7). S('a1', 'words') is the moment the voice starts to say those words, E(...) the moment it has said them."""
-import os, sys
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'content/airports/videos/gen'))
 import rx  # noqa: E402
@@ -77,7 +77,25 @@ def cp(*keys, s=1.0, **kw): return {'keys': [{'t': q[0], 'x': q[1], 'y': q[2], '
 V_ALL, V_XYZ, V_XYW, V_XYH, V_XYR, V_XYN, V_XYO, V_XYP, V_SW = (-42, -38, 64, 32), (-13, -7, 13, 8), (-40, -5, -13, 10), (-12, -38, 24, -15), (12, -30, 68, 18), (-14, 12, 8, 30), (10, -10, 36, 6), (-32, -17, -10, -3), (-42, -36, 8, -8)
 
 
-def flat(color='sky', **kw): return rx.flat(color, **{**({} if any(c.get('type') == 'sect' for c in kw.get('cards', [])) else {'train': 'Training only'}), **kw})
+CLOUDY = True       # False in the module about clouds: a cloud in the background would look like part of the drawing
+def countryside():
+    """the picture behind a drawing or a question that has none of its own: clouds, hills and trees, never a plain screen"""
+    cloud = lambda x, y, k: f'<g transform="translate({x} {y}) scale({k})" opacity=".85"><ellipse rx="120" ry="34" fill="#fff"/><circle cx="-46" cy="-24" r="42" fill="#fff"/><circle cx="16" cy="-42" r="56" fill="#fff"/><circle cx="68" cy="-18" r="36" fill="#fff"/></g>'
+    tree = lambda x, y, k: f'<g transform="translate({x} {y}) scale({k})"><rect x="-7" y="-30" width="14" height="34" fill="#7A5A3A"/><circle cy="-70" r="48" fill="#3F7F3A"/><circle cx="-26" cy="-48" r="30" fill="#4A9043"/></g>'
+    return (''.join(cloud(*c) for c in ((260, 330, .9), (1640, 360, 1), (140, 720, .7), (1790, 690, .6)) if CLOUDY) + '<path d="M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z" fill="#A9D395"/><path d="M0 985Q480 930 980 980T1920 965V1080H0Z" fill="#7DB267"/>'
+            + ''.join(tree(*q) for q in ((110, 985, .8), (190, 992, .55), (520, 975, .5), (1450, 985, .55), (1720, 985, .9), (1830, 990, .6))))
+
+
+def quiz(**kw):
+    """a full-screen question: over the countryside, with a small airplane that crosses the sky while you think"""
+    return flat('sky', **{**kw, 'marks': [sprite([mv(0, (-120, 74), 0), mv('@end', (1500, 74), 0)], sideplane(.4), lin=True), *kw.get('marks', [])]})
+
+
+def flat(color='sky', **kw):
+    chart_ = any(c.get('type') == 'sect' for c in kw.get('cards', []))
+    own = any(re.search(r'width="1920"|H1920|M-?\d+ \d+[HQC][^"]*1920', m.get('svg') or '') for m in kw.get('marks', []) if m.get('type', 'html') == 'html' or 'svg' in m)
+    if color == 'sky' and not chart_ and not own: kw['marks'] = [html([0, '@end'], countryside()), *kw.get('marks', [])]
+    return rx.flat(color, **{**({} if chart_ else {'train': 'Training only'}), **kw})
 
 
 # ---------------------------------------------------------------- everyday pictures

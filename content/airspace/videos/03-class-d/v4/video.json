@@ -1,0 +1,663 @@
+{
+ "id": "as-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "How it works",
+ "title": "When the tower goes home",
+ "music": 4,
+ "poster": 34.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts.",
+  "When this fictional tower is closed its airspace becomes a Class E surface area. At a real airport it can also become Class G: only the Chart Supplement tells you."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The tower closes",
+   "about": "3D in evening light: the blue can around Aviationary Field; when the tower closes, it disappears",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -7.4,
+      -9.4,
+      4500
+     ],
+     "t": [
+      1.0,
+      0.6,
+      2350
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": [
+       -1,
+       "@a2>Class D needs a working tower. No tower,+0.04"
+      ]
+     }
+    ],
+    "planes": {},
+    "tod": "dusk",
+    "words": [
+     {
+      "t": [
+       "@a1>It is+0.04",
+       "@a1>It is {10|ten} in the evening. The last controller at Aviationary Field turns off the light, and goes home. Many towers do this.+0.04"
+      ],
+      "text": "10 PM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>It is {10|ten} in the evening. The last controller at Aviationary Field turns off the light, and goes home. Many towers do this.+0.04",
+       "@a2"
+      ],
+      "text": "What happens to the can?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a2>Class D needs a working tower. No tower,+0.04",
+       "@end"
+      ],
+      "text": "No tower, no Class D",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is {10|ten} in the evening. The last controller at Aviationary Field turns off the light, and goes home. Many towers do this. So what happens to the can?",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Class D needs a working tower. No tower, no Class D. It changes into something else.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It becomes E or G",
+   "about": "Drawn from the side: two airports at night; on the left a pink can of Class E down to the ground, on the right a green layer of Class G with E above it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"80\" y=\"250\" width=\"840\" height=\"640\" rx=\"26\" fill=\"#C7D7EE\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M80 790H920V864a26 26 0 0 1 -26 26H106a26 26 0 0 1 -26 -26Z\" fill=\"#6FA657\"/><rect x=\"370\" y=\"784\" width=\"260\" height=\"14\" rx=\"5\" fill=\"#39424A\"/><path d=\"M660 790L664 690H692L696 790Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M642 690H714L706 648H650Z\" fill=\"#39424A\" stroke=\"#14181B\" stroke-width=\"4\"/><rect x=\"1000\" y=\"250\" width=\"840\" height=\"640\" rx=\"26\" fill=\"#C7D7EE\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M1000 790H1840V864a26 26 0 0 1 -26 26H1026a26 26 0 0 1 -26 -26Z\" fill=\"#6FA657\"/><rect x=\"1290\" y=\"784\" width=\"260\" height=\"14\" rx=\"5\" fill=\"#39424A\"/><path d=\"M1580 790L1584 690H1612L1616 790Z\" fill=\"#F4F1EA\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1562 690H1634L1626 648H1570Z\" fill=\"#39424A\" stroke=\"#14181B\" stroke-width=\"4\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two possibilities. At some airports+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"240\" y=\"400\" width=\"520\" height=\"390\" fill=\"#F9B9DA\" fill-opacity=\".8\" stroke=\"#C01C78\" stroke-width=\"9\" stroke-dasharray=\"30 18\"/><rect x=\"435\" y=\"475\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"500\" y=\"578\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>There are two possibilities. At some airports it becomes Class E, down to the ground, with its weather rules.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1005\" y=\"255\" width=\"830\" height=\"425\" fill=\"#F9B9DA\" fill-opacity=\".75\"/><rect x=\"1005\" y=\"680\" width=\"830\" height=\"110\" fill=\"#35B777\" fill-opacity=\".6\"/><path d=\"M1005 680H1835\" stroke=\"#A0468C\" stroke-width=\"7\" stroke-dasharray=\"4 14\" stroke-linecap=\"round\"/><rect x=\"1355\" y=\"395\" width=\"130\" height=\"130\" rx=\"26\" fill=\"#A0468C\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1420\" y=\"498\" text-anchor=\"middle\" style=\"font:850 107px Archivo;fill:#fff\">E</text><rect x=\"1248\" y=\"694\" width=\"84\" height=\"84\" rx=\"17\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"1290\" y=\"760\" text-anchor=\"middle\" style=\"font:850 69px Archivo;fill:#fff\">G</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>There are two possibilities. At some airports+0.04"
+      ],
+      "text": "Two possibilities",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>There are two possibilities. At some airports+0.04",
+       "@end"
+      ],
+      "text": "Class E to the ground",
+      "xy": [
+       500,
+       170
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>There are two possibilities. At some airports it becomes Class E, down to the ground, with its weather rules.+0.04",
+       "@end"
+      ],
+      "text": "Class G below, E on top",
+      "xy": [
+       1420,
+       170
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "There are two possibilities. At some airports it becomes Class E, down to the ground, with its weather rules. At others it becomes Class G below, with Class E on top.",
+     "cite": [
+      "aim-3-2-5",
+      "aim-3-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The star on the chart",
+   "about": "The chart very close: the words next to Aviationary Field, with a ring around the star after the tower frequency",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       -850,
+       -440,
+       3072
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 3072,
+      "h": 1728,
+      "s": 5.12,
+      "view": [
+       -9,
+       -5.6,
+       9,
+       5.6
+      ],
+      "still": true,
+      "bare": true,
+      "rings": [
+       {
+        "t": [
+         "@c1>You do not guess. First, the chart gives you a hint.+0.04",
+         "@end"
+        ],
+        "x": 2.16,
+        "y": -0.4,
+        "r": 62
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You do not guess. First, the chart gives you a hint. See the little star next to the tower frequency? It means:+0.04",
+       "@end"
+      ],
+      "text": "Star: not open all day",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You do not guess. First, the chart gives you a hint. See the little star next to the tower frequency? It means: this tower does not work all day.",
+     "cite": [
+      "cug"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The Chart Supplement has the answer",
+   "about": "A page of the Chart Supplement for Aviationary Field: the tower hours, and the line airspace: Class D 6 AM to 10 PM, other times Class E",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g><rect x=\"230\" y=\"60\" width=\"1460\" height=\"960\" rx=\"10\" fill=\"#fff\" stroke=\"#14181B\" stroke-opacity=\".15\" stroke-width=\"4\"/><text x=\"310\" y=\"160\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"64\" fill=\"#14181B\">AVIATIONARY FIELD (XYZ)</text><text x=\"310\" y=\"228\" font-family=\"Archivo\" font-weight=\"500\" font-size=\"40\" fill=\"#56616A\">Chart Supplement: this page is made up for training</text><path d=\"M310 262H1610\" stroke=\"#14181B\" stroke-width=\"4\"/><text x=\"310\" y=\"340\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"48\" fill=\"#14181B\">Elevation 1,450 ft. Runway 18/36.</text><text x=\"310\" y=\"440\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"48\" fill=\"#14181B\">TOWER 118.3</text><text x=\"310\" y=\"502\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"48\" fill=\"#14181B\">Open 6 AM to 10 PM, local time</text><text x=\"310\" y=\"616\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"54\" fill=\"#1257C4\">AIRSPACE: CLASS D 6 AM to 10 PM</text><text x=\"310\" y=\"686\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"54\" fill=\"#A0468C\">other times CLASS E</text><text x=\"310\" y=\"800\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"48\" fill=\"#14181B\">When the tower is closed: pilots talk on 118.3 (CTAF)</text><text x=\"310\" y=\"900\" font-family=\"Archivo\" font-weight=\"600\" font-size=\"48\" fill=\"#14181B\">Recorded airport information (ATIS): 125.65</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Then you open the Chart Supplement, the FAA book with a page for every airport. There you read the hours, and+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"286\" y=\"556\" width=\"1160\" height=\"156\" rx=\"16\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"10\"/>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Then you open the Chart Supplement, the FAA book with a page for every airport. There you read the hours, and what the airspace turns into. For Aviationary Field: Class D from {6|six} in the morning until {10|ten} in the evening. Other times, Class E.",
+     "cite": [
+      "cs",
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What you do then",
+   "about": "3D in evening light: the can is back in magenta, as Class E; your Cessna comes in and a list says: no tower to call, say where you are on the same frequency, good weather needed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -7.4,
+      -9.4,
+      4500
+     ],
+     "t": [
+      1.8,
+      0.6,
+      2350
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "k": "ESFC",
+      "shape": {
+       "type": "circle",
+       "cx": 0,
+       "cy": 0,
+       "r": 4
+      },
+      "lo": "sfc",
+      "hi": 4000,
+      "t": 0.4,
+      "grow": 1.0
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.4,
+         -6.2,
+         3000
+        ],
+        "hdg": 38
+       },
+       {
+        "t": 30,
+        "p": [
+         -1.4,
+         -2.4,
+         2600
+        ],
+        "hdg": 38
+       }
+      ],
+      "drop": true
+     }
+    },
+    "tod": "dusk",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1080,
+       190,
+       790
+      ],
+      "t": "@d1>And you?-0.26",
+      "fs": 50,
+      "items": [
+       {
+        "t": "@d1>And you?+0.04",
+        "name": "No tower to ask",
+        "ok": true,
+        "vt": "@d1>And you?+0.04"
+       },
+       {
+        "t": "@d1>And you? Nobody answers on the tower frequency now. But pilots still {use|yooz} it,+0.04",
+        "name": "Say where you are",
+        "ok": true,
+        "vt": "@d1>And you? Nobody answers on the tower frequency now. But pilots still {use|yooz} it,+0.04"
+       },
+       {
+        "t": "@d1>And you? Nobody answers on the tower frequency now. But pilots still {use|yooz} it, to tell each other where they are, just like at an airport without a tower. And because it is Class E to the ground,+0.04",
+        "name": "Good weather: it is Class E",
+        "ok": true,
+        "vt": "@d1>And you? Nobody answers on the tower frequency now. But pilots still {use|yooz} it, to tell each other where they are, just like at an airport without a tower. And because it is Class E to the ground,+0.04"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And you? Nobody answers on the tower frequency now. But pilots still {use|yooz} it, to tell each other where they are, just like at an airport without a tower. And because it is Class E to the ground, you still need good weather to come in.",
+     "cite": [
+      "aim-4-1-9",
+      "aim-3-2-6",
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D in evening light: your Cessna outside the magenta can; after a pause: no, it is Class E now",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -7.4,
+      -9.4,
+      4500
+     ],
+     "t": [
+      1.0,
+      0.6,
+      2350
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "k": "ESFC",
+      "shape": {
+       "type": "circle",
+       "cx": 0,
+       "cy": 0,
+       "r": 4
+      },
+      "lo": "sfc",
+      "hi": 4000,
+      "t": [
+       -1,
+       "@e4"
+      ]
+     },
+     {
+      "id": "d-xyz",
+      "t": "@e4+0.1",
+      "grow": 1.2
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.0,
+         -6.2,
+         3000
+        ],
+        "hdg": 38
+       },
+       {
+        "t": 38,
+        "p": [
+         -3.4,
+         -4.2,
+         2900
+        ],
+        "hdg": 38
+       }
+      ],
+      "drop": true
+     }
+    },
+    "tod": "dusk",
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@e2>No. There is nobody. It is Class E now.+0.04"
+      ],
+      "text": "No: it is Class E now",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e2>No. There is nobody. It is Class E now.+0.04",
+       "@e3"
+      ],
+      "text": "Say where you are, and look",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e4",
+       "@end"
+      ],
+      "text": "Open: Class D, call first",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "blue"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       560,
+       90,
+       800
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "Need an answer?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       560,
+       90,
+       800
+      ],
+      "t": [
+       "@e3$+0.1",
+       "@e4-0.1"
+      ],
+      "fs": 32,
+      "a": "@e3$+0.1",
+      "b": "@e4-0.1",
+      "text": "At 7 AM?"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Your turn. It is {11|eleven} at night, and you want to land here. Do you need an answer from the tower first?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "e2",
+     "text": "No. There is nobody. It is Class E now. You say where you are, and you look.",
+     "cite": [
+      "aim-3-2-5",
+      "aim-4-1-9"
+     ]
+    },
+    {
+     "id": "e3",
+     "text": "And at {7|seven} in the morning?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "e4",
+     "text": "The tower is open again. It is Class D, so you call, and you wait for your call sign.",
+     "cite": [
+      "aim-3-2-5",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@e3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

@@ -62,7 +62,7 @@ def v1():
     g1 = v.n('g1', 'Here is what happens if you do not look. You fly all the way to Northfork. You see the runway. And at each end of it, there is a yellow X. Closed. Now you have to find another airport, with less fuel.', 'aim-2-3-6', 'aim-5-1-3')
     v.sh('TEACH', 'If you do not look', '3D: your Cessna arrives at Northfork; two yellow X marks appear on the runway; the words: closed', reg(cam((-5.4, 17.4, 3300), (-2.8, 21.5, 1640), 42), [], {'you': pl((0, (-4.6, 18.5, 2500), 32), (S('g1', 'Closed'), (-3.8, 19.8, 2350), 32), (E('g1', '$', 1), (-3.3, 20.6, 2400), 32), k=.55)}, words=[lab([S('g1', 'You fly'), S('g1', 'You see')], 'All the way to Northfork', fs=72), lab([S('g1', 'Closed'), S('g1', 'Now you')], 'Closed', color='no', fs=92), lab([S('g1', 'Now you'), '@end'], 'Find another airport, with less fuel', kind='big hot', fs=66)], closed=[{'t': 0, 'id': 'KXYN'}]), [g1], sfx=CRUISE)
     f1 = v.n('f1', 'Your turn. The chart says one thing, and today\'s NOTAM says another. Which one do you follow?', wait=2.4); r1 = v.n('r1', 'The NOTAM. It is newer.', 'aim-5-1-3')
-    v.sh('LIST', 'Your turn: chart or NOTAM?', 'Drawn: a chart at the left, the NOTAM newspaper at the right; after a pause the newspaper gets a frame', flat('warm', marks=[html([.05, '@end'], MAP + NEWS(1400, 590, .84)), html([S('r1'), '@end'], '<rect x="1030" y="330" width="740" height="520" rx="36" fill="none" stroke="#FF5E1A" stroke-width="16"/>')], words=[lab([S('r1'), '@end'], 'The NOTAM: it is newer', kind='big hot', fs=78)], cards=[turn([580, 90, 760], E('f1', '$', .1), S('r1', None, -.1), text='Which one?')]), [f1, r1], sfx=[*QUIET, beep(E('f1', '$', .1))])
+    v.sh('LIST', 'Your turn: chart or NOTAM?', 'Drawn: a chart at the left, the NOTAM newspaper at the right; after a pause the newspaper gets a frame', quiz(marks=[html([.05, '@end'], MAP + NEWS(1400, 590, .84)), html([S('r1'), '@end'], '<rect x="1030" y="330" width="740" height="520" rx="36" fill="none" stroke="#FF5E1A" stroke-width="16"/>')], words=[lab([S('r1'), '@end'], 'The NOTAM: it is newer', kind='big hot', fs=78)], cards=[turn([580, 90, 760], E('f1', '$', .1), S('r1', None, -.1), text='Which one?')]), [f1, r1], sfx=[*QUIET, beep(E('f1', '$', .1))])
     v.save()
 
 
@@ -87,7 +87,7 @@ def v2():
     v.sh('TEACH', 'Four short words', 'A list: CLSD closed, U/S out of service, OBST obstacle, LGT light', flat('sky', marks=[html([.05, S('e1', 'C L S D', -.2)], CLOUDS_())], words=[lab([.1, S('e1', 'C L S D', -.2)], 'Short words', y=500, fs=96)], cards=[terms([420, 100, 1080], [term(S('e1', 'C L S D'), 'CLSD', 'closed'), term(S('e1', 'U S'), 'U/S', 'out of service'), term(S('e1', 'O B S T'), 'OBST', 'obstacle'), term(S('e1', 'L G T'), 'LGT', 'light')], S('e1', 'C L S D', -.2), fs=54)]), [e1], sfx=QUIET)
     T2 = ['!XYN', 'XYN', 'TWY', 'A', 'EDGE', 'LGT', 'U/S', '2612230100-2612301500']; S2 = LINE(T2, y=520, size=60, x0=66)[0]
     f1 = v.n('f1', 'Your turn. T W Y is taxiway. What does this one say?', wait=4.6); r1 = v.n('r1', 'At Northfork, the lights along taxiway Alpha do not work.', 'aim-5-1-3')
-    v.sh('LIST', 'Your turn: read this one', 'A new line on the white strip; after a pause it is read in plain words', flat('warm', marks=[html([.05, '@end'], S2)], words=[lab([S('f1', 'T W Y'), E('f1', '$')], 'TWY = taxiway', y=300, fs=70), lab([S('r1'), '@end'], 'Northfork: lights of taxiway A are out', y=760, kind='big hot', fs=66)], cards=[turn([580, 680, 760], E('f1', '$', .1), S('r1', None, -.1), text='What does it say?')]), [f1, r1], sfx=[*QUIET, beep(E('f1', '$', .1))])
+    v.sh('LIST', 'Your turn: read this one', 'A new line on the white strip; after a pause it is read in plain words', quiz(marks=[html([.05, '@end'], S2)], words=[lab([S('f1', 'T W Y'), E('f1', '$')], 'TWY = taxiway', y=300, fs=70), lab([S('r1'), '@end'], 'Northfork: lights of taxiway A are out', y=760, kind='big hot', fs=66)], cards=[turn([580, 680, 760], E('f1', '$', .1), S('r1', None, -.1), text='What does it say?')]), [f1, r1], sfx=[*QUIET, beep(E('f1', '$', .1))])
     v.save()
 
 
@@ -155,7 +155,7 @@ def v5():
         ln += [v.n(f'q{i}', q, wait=1.9), v.n(f'r{i}', r, *ct)]; end = S(f'q{i + 1}') if i < len(Q) else S('z')
         Mk.append(html([S(f'q{i}'), end], PIC[i - 1])); Wd += [lab([S(f'q{i}'), end], t, y=220, fs=72), lab([S(f'r{i}'), end], a, y=860, kind='big hot', fs=84)]; Cd.append(turn([610, 780, 700], E(f'q{i}', '$', .1), S(f'r{i}', None, -.1), text='Say it'))
     Mk.append(html([S('r2'), S('q3')], X2(960, 540, 1200, .86)))
-    v.sh('LIST', 'Quick quiz', 'Six questions with drawings; after each pause the answer', flat('warm', marks=Mk, words=[lab([.1, S('q1')], '6 questions', y=560, fs=96), *Wd, lab([S('z', None, .1), '@end'], 'Next: the rules of the air', y=560, kind='big hot', fs=84)], cards=Cd), [*ln, z], sfx=[*QUIET, *[beep(E(f'q{i}', '$', .1)) for i in range(1, 7)]])
+    v.sh('LIST', 'Quick quiz', 'Six questions with drawings; after each pause the answer', quiz(marks=Mk, words=[lab([.1, S('q1')], '6 questions', y=560, fs=96), *Wd, lab([S('z', None, .1), '@end'], 'Next: the rules of the air', y=560, kind='big hot', fs=84)], cards=Cd), [*ln, z], sfx=[*QUIET, *[beep(E(f'q{i}', '$', .1)) for i in range(1, 7)]])
     v.save()
 
 

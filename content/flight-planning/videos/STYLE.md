@@ -124,6 +124,7 @@ a station). Rules:
 | Language | `en-us` |
 | Processing | Each line made on its own, trimmed to the speech at −45 dBFS, placed by `tools/mix.py` |
 | Pauses | About 0.6 s between sentences and about 1 s after a key term is introduced |
+| Cues | Each word's time is read from the voice model (`tools/cuetimes.py`, `kokoro-dur.onnx` made from the model above); a label comes 0.2 s before its word |
 | Tool | `tools/narrate.py` (applies the pronunciation list and the `{shown|said}` markup) |
 
 Numbers are spoken the FAA way where the AIM sets one (AIM, effective July 9 2026 with Change 3, paragraphs 4-2-8 to

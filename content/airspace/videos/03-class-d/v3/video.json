@@ -1,0 +1,1087 @@
+{
+ "id": "as-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "Watch it done",
+ "title": "Wait outside, call early, and leave the right way",
+ "music": 3,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Remain outside",
+   "about": "3D: Tower tells you to remain outside the Class Delta airspace; your Cessna turns and flies a wide circle in front of the can",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -5.4,
+      -15.4,
+      6200
+     ],
+     "t": [
+      -0.2,
+      -2.4,
+      2100
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.05,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.9,
+         -12.2,
+         3300
+        ],
+        "hdg": 22
+       },
+       {
+        "t": "@t1",
+        "p": [
+         -2.3,
+         -9.6,
+         3300
+        ],
+        "hdg": 22
+       },
+       {
+        "t": "@a2>They said your call sign.+0.24",
+        "p": [
+         -1.7999999999999998,
+         -8.0,
+         3300
+        ],
+        "hdg": 0,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+2.54",
+        "p": [
+         -2.4396353454734303,
+         -6.771271933566513,
+         3300
+        ],
+        "hdg": -55,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+4.84",
+        "p": [
+         -3.813030214988503,
+         -6.590461068821138,
+         3300
+        ],
+        "hdg": -110,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+7.14",
+        "p": [
+         -4.748888739433602,
+         -7.6117714323462184,
+         3300
+        ],
+        "hdg": -165,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+9.44",
+        "p": [
+         -4.449066664678467,
+         -8.96418141452981,
+         3300
+        ],
+        "hdg": -220,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+11.74",
+        "p": [
+         -3.169266385878513,
+         -9.494292047137618,
+         3300
+        ],
+        "hdg": -275,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+14.04",
+        "p": [
+         -2.0009618943233423,
+         -8.75,
+         3300
+        ],
+        "hdg": -330,
+        "bank": -20
+       },
+       {
+        "t": "@a2>They said your call sign.+16.34",
+        "p": [
+         -1.940538319445025,
+         -7.366072607388951,
+         3300
+        ],
+        "hdg": -385,
+        "bank": -20
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 0.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.0,
+         2.4,
+         2450
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 12,
+        "p": [
+         -1.0,
+         -1.2,
+         2450
+        ],
+        "hdg": 180
+       },
+       {
+        "t": 15,
+        "p": [
+         -0.6,
+         -1.9,
+         2350
+        ],
+        "hdg": 90
+       },
+       {
+        "t": 19,
+        "p": [
+         0.3,
+         -1.9,
+         2100
+        ],
+        "hdg": 60
+       },
+       {
+        "t": 24,
+        "p": [
+         0.5,
+         -0.2,
+         1600
+        ],
+        "hdg": 0
+       }
+      ],
+      "drop": true,
+      "tint": "#2F8C9C"
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       330,
+       700
+      ],
+      "t": 0.2,
+      "fs": 44,
+      "h": 400
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>They said your call sign.+0.04",
+       "@a2>They said your call sign. But they also gave you an instruction: remain outside.+0.04"
+      ],
+      "text": "Remain outside: an order",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a2>They said your call sign. But they also gave you an instruction: remain outside.+0.04",
+       "@a2>They said your call sign. But they also gave you an instruction: remain outside. So you stay out, until they say more.+0.04"
+      ],
+      "text": "Stay out until they say more",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a2>They said your call sign. But they also gave you an instruction: remain outside. So you stay out, until they say more.+0.04",
+       "@end"
+      ],
+      "text": "Circle outside, keep listening",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ],
+    "talk": [
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "remain outside the Class Delta airspace,",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "and stand by.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor, remain outside the Class Delta airspace,"
+       }
+      ],
+      "hl": [
+       "r:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Four airplanes are already in the pattern. You call the tower, and this comes back.",
+     "cite": []
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, remain outside the Class Delta airspace, and stand by.",
+     "cite": [
+      "aim-3-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "a2",
+     "text": "They said your call sign. But they also gave you an instruction: remain outside. So you stay out, until they say more. Fly a wide circle, away from the line, and keep listening.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Call about 15 miles out",
+   "about": "The chart: a line from 15 miles south of Aviationary Field to the airport; an airplane moves along it, and the first call is at the start",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.3,
+      "view": [
+       -15,
+       -17.5,
+       15,
+       1.2
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         0.1,
+         "@end"
+        ],
+        "id": "d-xyz"
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -1.5,
+          -15.0
+         ],
+         [
+          0,
+          0
+         ]
+        ],
+        "d": 1.6,
+        "w": 9,
+        "tone": "#FF5E1A"
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -1.75,
+         "y": -17.2,
+         "hdg": 6
+        },
+        {
+         "t": "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer.+0.04",
+         "x": -1.5,
+         "y": -15.0,
+         "hdg": 6
+        },
+        {
+         "t": "@end",
+         "x": -0.95,
+         "y": -9.5,
+         "hdg": 6
+        }
+       ],
+       "s": 1.15
+      },
+      "tags": [
+       {
+        "t": [
+         "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer. So make the first call about+0.04",
+         null
+        ],
+        "x": -1.5,
+        "y": -14.6,
+        "text": "First call: 15 miles",
+        "dx": 400,
+        "dy": 0,
+        "tone": "hot",
+        "fs": 56
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>This is why you call early. A small airplane flies about+0.04",
+       "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute.+0.04"
+      ],
+      "text": "2 miles every minute",
+      "xy": [
+       1450,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute.+0.04",
+       "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer.+0.04"
+      ],
+      "text": "At the line it is too late",
+      "xy": [
+       1450,
+       430
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@b1>This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer. So make the first call about {15|fifteen} miles from the airport. That gives you+0.04",
+       "@end"
+      ],
+      "text": "More than 5 minutes",
+      "xy": [
+       1450,
+       430
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "This is why you call early. A small airplane flies about {2|two} miles in one minute. If you call at the line, you are inside before they can answer. So make the first call about {15|fifteen} miles from the airport. That gives you more than {5|five} minutes.",
+     "cite": [
+      "aim-4-3-2",
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Leaving: stay with the tower",
+   "about": "3D: your Cessna climbs away from the runway and flies out through the wall of the can; until there the words stay with Tower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.6,
+      -8.4,
+      4300
+     ],
+     "t": [
+      1.2,
+      1.2,
+      2300
+     ],
+     "hfov": 54
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         0.3,
+         1480
+        ],
+        "hdg": 45,
+        "pitch": 5
+       },
+       {
+        "t": "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff.+0.04",
+        "p": [
+         1.0,
+         1.3,
+         2200
+        ],
+        "hdg": 45,
+        "pitch": 5
+       },
+       {
+        "t": "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground. Stay on their frequency until you are+0.04",
+        "p": [
+         3.2,
+         3.5,
+         3300
+        ],
+        "hdg": 45,
+        "pitch": 3
+       },
+       {
+        "t": "@c1$+1.5",
+        "p": [
+         4.7,
+         5.0,
+         3500
+        ],
+        "hdg": 45
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff.+0.04",
+       "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground.+0.04"
+      ],
+      "text": "Do not switch yet",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground.+0.04",
+       "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground. Stay on their frequency until you are+0.04"
+      ],
+      "text": "Stay with the tower",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground. Stay on their frequency until you are+0.04",
+       "@end"
+      ],
+      "text": "Outside: now you may change",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 68,
+      "color": "green"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And on the way out? You already talk to the tower, because they cleared you for takeoff. Do not switch the radio when you leave the ground. Stay on their frequency until you are outside the can, or until they tell you to change.",
+     "cite": [
+      "aim-3-2-5",
+      "aim-4-3-2",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Only flying through? Call too",
+   "about": "The chart: a straight line through the dashed blue circle; your airplane follows it; the words: call first",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.6,
+      "view": [
+       -13,
+       -8,
+       13,
+       8
+      ],
+      "still": true,
+      "bare": true,
+      "hl": [
+       {
+        "t": [
+         0.1,
+         "@end"
+        ],
+        "id": "d-xyz"
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         "@d1>One more. You do not want to land at all.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -11,
+          -3.8
+         ],
+         [
+          11,
+          4.2
+         ]
+        ],
+        "d": 1.6,
+        "w": 9,
+        "tone": "#FF5E1A",
+        "dash": true
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -11.4,
+         "y": -3.95,
+         "hdg": 70
+        },
+        {
+         "t": "@end",
+         "x": -4.6,
+         "y": -1.45,
+         "hdg": 70
+        }
+       ],
+       "s": 1.15
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>One more. You do not want to land at all. You just want to fly through the can to the other side.+0.04",
+       "@d1>One more. You do not want to land at all. You just want to fly through the can to the other side. Do you have to call?+0.04"
+      ],
+      "text": "Do you have to call?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>One more. You do not want to land at all. You just want to fly through the can to the other side. Do you have to call?+0.04",
+       "@d1>One more. You do not want to land at all. You just want to fly through the can to the other side. Do you have to call? Yes. The rule is the same for everybody who comes in. So you call, and you say what you want:+0.04"
+      ],
+      "text": "Yes: the same rule",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>One more. You do not want to land at all. You just want to fly through the can to the other side. Do you have to call? Yes. The rule is the same for everybody who comes in. So you call, and you say what you want:+0.04",
+       "@end"
+      ],
+      "text": "Ask for a transition",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "One more. You do not want to land at all. You just want to fly through the can to the other side. Do you have to call? Yes. The rule is the same for everybody who comes in. So you call, and you say what you want: transition.",
+     "cite": [
+      "aim-3-2-5",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No answer yet? Do not cross",
+   "about": "3D: your Cessna close to the edge; it turns away before it reaches the can",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      6800
+     ],
+     "t": [
+      0.5,
+      -1.2,
+      1900
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.4,
+         -7.8,
+         3300
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@e1>And if two pilots talk at the same time, and you cannot get a word in?+0.04",
+        "p": [
+         -2.8,
+         -6.8,
+         3300
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@e1>And if two pilots talk at the same time, and you cannot get a word in?+3.44",
+        "p": [
+         -4.1,
+         -6.8,
+         3300
+        ],
+        "hdg": -110,
+        "bank": -24
+       },
+       {
+        "t": "@e1$+1.5",
+        "p": [
+         -5.2,
+         -7.5,
+         3300
+        ],
+        "hdg": -120
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And if two pilots talk at the same time, and you cannot get a word in?+0.04",
+       "@e1>And if two pilots talk at the same time, and you cannot get a word in? The line does not move for you.+0.04"
+      ],
+      "text": "The line does not wait",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>And if two pilots talk at the same time, and you cannot get a word in? The line does not move for you.+0.04",
+       "@end"
+      ],
+      "text": "Slow down, or turn away",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if two pilots talk at the same time, and you cannot get a word in? The line does not move for you. Slow down, or turn away, until you have called and they have answered.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn: make the call",
+   "about": "3D: your Cessna far south of the can; four things to say; a ring runs down, then the call is heard",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.6,
+      -23.5,
+      5600
+     ],
+     "t": [
+      1.8,
+      0,
+      1700
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.8,
+         -15.6,
+         3500
+        ],
+        "hdg": 8
+       },
+       {
+        "t": 40,
+        "p": [
+         -1.0,
+         -10.6,
+         3450
+        ],
+        "hdg": 8
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1180,
+       190,
+       660
+      ],
+      "t": [
+       "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say?-0.16",
+       "@y2"
+      ],
+      "fs": 50,
+      "items": [
+       {
+        "t": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say+0.04",
+        "name": "Who you are",
+        "ok": true,
+        "vt": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say+0.04"
+       },
+       {
+        "t": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are,+0.04",
+        "name": "Where you are",
+        "ok": true,
+        "vt": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are,+0.04"
+       },
+       {
+        "t": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are, where,+0.04",
+        "name": "How high",
+        "ok": true,
+        "vt": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are, where,+0.04"
+       },
+       {
+        "t": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are, where, how high, and+0.04",
+        "name": "What you want",
+        "ok": true,
+        "vt": "@f1>Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are, where, how high, and+0.04"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1180,
+       640,
+       660
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@y2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@y2-0.1",
+      "text": "Say it"
+     },
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       190,
+       700
+      ],
+      "t": "@y2-0.1",
+      "fs": 46,
+      "h": 620
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "one five miles south,",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "three thousand five hundred,",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor, one five miles south,"
+       },
+       {
+        "k": "w",
+        "s": "landing.",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor, one five miles south, three thousand five hundred,"
+       }
+      ],
+      "hl": [
+       "a:hb",
+       "p:hg",
+       "h:hv",
+       "w:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. You are {15|fifteen} miles south, and you want to land. What do you say? Say who you are, where, how high, and what you want.",
+     "cite": [],
+     "wait": 5.0
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, one five miles south, three thousand five hundred, landing.",
+     "cite": [
+      "aim-4-3-2",
+      "aim-3-2-5"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@f1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

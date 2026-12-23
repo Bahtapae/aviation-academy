@@ -23,7 +23,7 @@ import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.dirname(HERE); REPO = os.path.abspath(os.path.join(VID, '..', '..', '..'))
 sys.path.insert(0, HERE)
-import narrate, sfxlib, bed  # noqa: E402
+import narrate, sfxlib, bed, cuetimes  # noqa: E402
 
 XF = 0.5; END = 2.25; FPS = 30
 TARGET = (116.5, 123.5)   # inside 1:55-2:05 with room for rounding
@@ -35,7 +35,8 @@ CUE = re.compile(r'^@(?P<id>[\w-]+|end)(?P<end>\$)?(?:>(?P<pre>[^+]*?))?(?P<off>
 H = lambda *a: hashlib.sha1(json.dumps(a, sort_keys=True).encode()).hexdigest()[:16]
 
 # ------------------------------------------------------------------ voice (cached by the spoken text)
-_kokoro = None
+_kokoro = _timed = None
+EARLY = 0.2   # a cue is this much before its word: what it brings needs a moment to appear
 def voice(text, marks, cache, name='af_heart', speed=0.8, radio=None):
     """One line. name and speed: another speaker than the narrator; radio: 'atc', 'air', 'me' or 'rec', heard over the radio
     (sfxlib.radio), with its loudness twenty times a second ('env') for the picture"""
@@ -44,21 +45,27 @@ def voice(text, marks, cache, name='af_heart', speed=0.8, radio=None):
     wav, meta = os.path.join(cache, key + '.wav'), os.path.join(cache, key + '.json')
     if os.path.exists(meta) and os.path.exists(wav): return wav, json.load(open(meta))
     def create(t):
-        global _kokoro
+        global _kokoro, _timed
         if _kokoro is None:
             from kokoro_onnx import Kokoro
             m = os.environ.get('KOKORO_DIR', os.path.join(HERE, 'models'))
             _kokoro = Kokoro(os.path.join(m, 'kokoro-v1.0.onnx'), os.path.join(m, 'voices-v1.0.bin'))
+            if os.path.exists(cuetimes.path()): _timed = cuetimes.Timed(_kokoro)
+        if _timed: _timed.made = []
         a, sr = _kokoro.create(t, voice=name, speed=speed, lang='en-us'); return narrate.trim(a, sr), sr
     # the line itself and each cue's words are kept apart, so moving one cue does not voice the whole line again
     one = os.path.join(cache, 'l-' + H(say, name, speed) + '.wav')
-    if not os.path.exists(one): a, sr = create(say); sf.write(one, a, sr, subtype='FLOAT')
+    ends = None   # when each sound of the line ends, asked from the model right after it was voiced
+    if not os.path.exists(one):
+        a, sr = create(say); sf.write(one, a, sr, subtype='FLOAT'); ends = _timed and _timed.ends(say, a, sr)
     a, sr = sf.read(one); lead = 0
     if radio: a, lead, env = sfxlib.radio(a, sr, radio); sf.write(wav, a, sr, subtype='FLOAT')
     else: shutil.copyfile(one, wav)
     rec = {'caption': narrate.shown(text), 'spoken': say, 'sec': round(len(a) / sr, 3), 'marks': {}, **({'env': env, 'lead': lead} if radio else {})}
     for pre in marks:
-        t = narrate.spoken(pre, terms); f = os.path.join(cache, 'c-' + H(t, name, speed) + '.json')
+        t = narrate.spoken(pre, terms); at = _timed.at(ends, t) if ends else None
+        if at is not None: rec['marks'][pre] = round(max(0, at - EARLY) + lead, 3); continue
+        f = os.path.join(cache, 'c-' + H(t, name, speed) + '.json')
         if not os.path.exists(f): b, _ = create(t); json.dump(round(len(b) / sr - 0.04, 3), open(f, 'w'))
         rec['marks'][pre] = round(json.load(open(f)) + lead, 3)
     json.dump(rec, open(meta, 'w')); return wav, rec

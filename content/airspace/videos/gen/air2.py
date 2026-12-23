@@ -85,7 +85,7 @@ def v3():
 
 V_N = (-17, 12, 12, 30)
 def v4():
-    v = AIR(F + '/v4', 2, 4, 'How it works', 'E all the way down to the ground', music=4, poster=40); S, E = v.S, v.E
+    v = AIR(F + '/v4', 2, 4, 'How it works', 'E all the way down to the ground', music=4, poster=78); S, E = v.S, v.E
     a1 = v.n('a1', 'One more step down. At Northfork, there is no tower. But look: a dashed magenta circle. Here, Class E goes all the way to the ground. There is no G at all.', 'aim-3-2-6', 'cug')
     v.sh('SCENE', 'A dashed magenta circle', 'The chart around Northfork: a dashed magenta circle inside the magenta fade; then the same circle in 3D stands on the ground', flat('sky', cards=[chart(V_N, s=2.4, hl=[hl([S('a1', 'a dashed'), '@end'], 'e-sfc-xyn')])], words=[lab([S('a1', 'Class E goes'), '@end'], 'E from the ground up', fs=66)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Why? Because at some airports, instrument pilots need protection all the way to the runway, not just down to 700 feet. Such an airport must have weather reports, and a radio that reaches controllers from the ground.', 'aim-3-2-6')

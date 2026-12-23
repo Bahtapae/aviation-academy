@@ -1,0 +1,894 @@
+{
+ "id": "as-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "How it works",
+ "title": "Getting in: they must say your name",
+ "music": 2,
+ "poster": 66.0,
+ "verify": [
+  "The region, its airports, frequencies, floors, ceilings and hours in these videos are fictional (Section 8's own chart). Never use them for a real flight: use the current FAA chart, Chart Supplement and NOTAMs.",
+  "Rules are from the AIM and 14 CFR as read on Dec 23, 2026. They can change: a flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Before the line",
+   "about": "3D: from behind your Cessna: the can of Class D ahead, and the edge named: before this line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.0,
+      -16.2,
+      7000
+     ],
+     "t": [
+      1.0,
+      -0.8,
+      1950
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.6,
+         -8.7,
+         3300
+        ],
+        "hdg": 12
+       },
+       {
+        "t": 22,
+        "p": [
+         -1.2,
+         -7.2,
+         3300
+        ],
+        "hdg": 12
+       }
+      ],
+      "drop": true
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>You want to land at Aviationary Field. In front of you is+0.04",
+       "@a1>You want to land at Aviationary Field. In front of you is the edge of Class D. You cannot see it, but you know it is there.+0.04"
+      ],
+      "text": "The edge",
+      "p": [
+       1.6,
+       -3.7,
+       1500
+      ],
+      "dy": 40,
+      "line": false,
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>You want to land at Aviationary Field. In front of you is the edge of Class D. You cannot see it, but you know it is there. And here is the rule:+0.04",
+       "@end"
+      ],
+      "text": "First talk, then cross",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You want to land at Aviationary Field. In front of you is the edge of Class D. You cannot see it, but you know it is there. And here is the rule: before you cross that line, you and the tower must have talked to each other.",
+     "cite": [
+      "aim-3-2-5",
+      "cfr-91-129"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "They answer, and say your call sign",
+   "about": "3D: your Cessna far south of the can; it calls, rings go out; Tower answers with the call sign, which lights up in green",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -3.6,
+      -23.5,
+      5600
+     ],
+     "t": [
+      1.8,
+      0,
+      1700
+     ],
+     "hfov": 52
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.8,
+         -15.6,
+         3500
+        ],
+        "hdg": 8
+       },
+       {
+        "t": 50,
+        "p": [
+         -0.8,
+         -9.2,
+         3400
+        ],
+        "hdg": 8
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       200,
+       700
+      ],
+      "t": 0.2,
+      "fs": 42,
+      "h": 640
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The rule book calls this two way radio communication. Two way means:+0.04",
+       "@b1>The rule book calls this two way radio communication. Two way means: you called, and they answered you.+0.04"
+      ],
+      "text": "You called. They answered you.",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>The rule book calls this two way radio communication. Two way means: you called, and they answered you. Not somebody. You. And how do you know that they mean you?+0.04",
+       "@y1"
+      ],
+      "text": "They say your call sign",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b2>There it is: your call sign.+0.04",
+       "@end"
+      ],
+      "text": "Now you may enter",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big",
+      "fs": 76,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "a",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "one five miles south, three thousand five hundred, landing, with information Kilo.",
+        "t": "@y1>Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     },
+     {
+      "id": "t1",
+      "who": "twr",
+      "t0": "@t1+0.08",
+      "t1": "@t1$-0.15",
+      "env": "@env:t1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "m",
+        "s": "Aviationary Tower, enter left downwind, runway one eight.",
+        "t": "@t1>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "n:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The rule book calls this two way radio communication. Two way means: you called, and they answered you. Not somebody. You. And how do you know that they mean you? They say your call sign.",
+     "cite": [
+      "cfr-91-129",
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, one five miles south, three thousand five hundred, landing, with information Kilo.",
+     "cite": [
+      "aim-4-3-2"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "t1",
+     "text": "Cessna One Seven Two Alpha Victor, Aviationary Tower, enter left downwind, runway one eight.",
+     "cite": [
+      "aim-3-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "b2",
+     "text": "There it is: your call sign. Now you may fly in.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your call sign and stand by: yes",
+   "about": "3D: closer to the can; Tower says the call sign and stand by; the call sign lights up green; the answer: you may enter, and the airplane flies in",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      6800
+     ],
+     "t": [
+      0.5,
+      -1.2,
+      1900
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.1,
+         -7.3,
+         3300
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@c2>It sounds like no. But it is a yes. They said your call sign, so you have talked to each other.+0.04",
+        "p": [
+         -2.7,
+         -6.6,
+         3200
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@c2$+1.5",
+        "p": [
+         -0.6,
+         -3.0,
+         3000
+        ],
+        "hdg": 30
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       330,
+       700
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 330
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c2>It sounds like no. But it is a yes.+0.04",
+       "@c2>It sounds like no. But it is a yes. They said your call sign, so you have talked to each other.+0.04"
+      ],
+      "text": "They said your call sign",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c2>It sounds like no. But it is a yes. They said your call sign, so you have talked to each other.+0.04",
+       "@end"
+      ],
+      "text": "You may enter",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "green"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t2",
+      "who": "twr",
+      "t0": "@t2+0.08",
+      "t1": "@t2$-0.15",
+      "env": "@env:t2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "stand by.",
+        "t": "@t2>Cessna One Seven Two Alpha Victor,"
+       }
+      ],
+      "hl": [
+       "n:hg"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Sometimes the tower is busy, and you hear only this.",
+     "cite": []
+    },
+    {
+     "id": "t2",
+     "text": "Cessna One Seven Two Alpha Victor, stand by.",
+     "cite": [
+      "aim-3-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "c2",
+     "text": "It sounds like no. But it is a yes. They said your call sign, so you have talked to each other. You may enter.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Aircraft calling, stand by: no",
+   "about": "3D: Tower says aircraft calling, stand by; no call sign; the airplane turns away in front of the edge",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -6.2,
+      -12.6,
+      6800
+     ],
+     "t": [
+      0.5,
+      -1.2,
+      1900
+     ],
+     "hfov": 50
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": -1
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.3,
+         -7.6,
+         3300
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@d2>No call sign. They do not know who you are yet. This does not count,+0.04",
+        "p": [
+         -2.8,
+         -6.8,
+         3300
+        ],
+        "hdg": 30
+       },
+       {
+        "t": "@d2>No call sign. They do not know who you are yet. This does not count,+3.64",
+        "p": [
+         -4.1,
+         -6.8,
+         3300
+        ],
+        "hdg": -120,
+        "bank": -24
+       },
+       {
+        "t": "@d2$+1.5",
+        "p": [
+         -5.0,
+         -7.4,
+         3300
+        ],
+        "hdg": -130
+       }
+      ],
+      "drop": true
+     }
+    },
+    "places": {
+     "twr": [
+      0.12,
+      0.15,
+      1580
+     ]
+    },
+    "cards": [
+     {
+      "type": "chat",
+      "box": [
+       1180,
+       330,
+       700
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 330
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@d2>No call sign. They do not know who you are yet.+0.04"
+      ],
+      "text": "No call sign",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d2>No call sign. They do not know who you are yet.+0.04",
+       "@d2>No call sign. They do not know who you are yet. This does not count, and you must stay outside.+0.04"
+      ],
+      "text": "Stay outside",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80,
+      "color": "no"
+     },
+     {
+      "t": [
+       "@d2>No call sign. They do not know who you are yet. This does not count, and you must stay outside.+0.04",
+       "@end"
+      ],
+      "text": "Turn away, call again",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "talk": [
+     {
+      "id": "t3",
+      "who": "twr",
+      "t0": "@t3+0.08",
+      "t1": "@t3$-0.15",
+      "env": "@env:t3",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Aircraft calling Aviationary Tower,"
+       },
+       {
+        "k": "s",
+        "s": "stand by.",
+        "t": "@t3>Aircraft calling Aviationary Tower,"
+       }
+      ],
+      "hl": [
+       "n:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now listen closely. This one is different.",
+     "cite": [],
+     "gap": 0.4
+    },
+    {
+     "id": "t3",
+     "text": "Aircraft calling Aviationary Tower, stand by.",
+     "cite": [
+      "aim-3-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "d2",
+     "text": "No call sign. They do not know who you are yet. This does not count, and you must stay outside. Turn away, wait a moment, and call again.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "One thing to listen for",
+   "about": "Two lines: call sign, go in; no call sign, stay out; then Tower says only the last three of the call sign and stand by; after a pause: you may enter",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "said",
+      "box": [
+       360,
+       230,
+       1200
+      ],
+      "t": [
+       "@e1>So there is one thing to listen for.-0.26",
+       "@e2"
+      ],
+      "fs": 84,
+      "items": [
+       {
+        "t": "@e1>So there is one thing to listen for.+0.04",
+        "b": "172AV",
+        "s": "Go in",
+        "tone": "ok"
+       },
+       {
+        "t": "@e1>So there is one thing to listen for. Your call sign? You may go in.+0.04",
+        "b": "?",
+        "s": "Stay out",
+        "tone": "no"
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       330,
+       250,
+       800
+      ],
+      "t": "@e2+0.2",
+      "fs": 60,
+      "h": 400
+     },
+     {
+      "type": "turn",
+      "box": [
+       1190,
+       330,
+       480
+      ],
+      "t": [
+       "@t4$+0.1",
+       "@e3-0.1"
+      ],
+      "fs": 32,
+      "a": "@t4$+0.1",
+      "b": "@e3-0.1",
+      "text": "In or out?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e2"
+      ],
+      "text": "Listen for your call sign",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e2",
+       "@e3"
+      ],
+      "text": "What about this?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e3",
+       "@end"
+      ],
+      "text": "You may enter",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84,
+      "color": "green"
+     },
+     {
+      "t": [
+       "@e3>You may enter. After the first call, a controller may {use|yooz}+0.04",
+       "@end"
+      ],
+      "text": "The last three are still your call sign",
+      "xy": [
+       960,
+       720
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ],
+    "talk": [
+     {
+      "id": "t4",
+      "who": "twr",
+      "t0": "@t4+0.08",
+      "t1": "@t4$-0.15",
+      "env": "@env:t4",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "stand by.",
+        "t": "@t4>Two Alpha Victor,"
+       }
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So there is one thing to listen for. Your call sign? You may go in. No call sign? You stay out.",
+     "cite": [
+      "aim-3-2-5"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Last one. What about this?",
+     "cite": [],
+     "gap": 0.3
+    },
+    {
+     "id": "t4",
+     "text": "Two Alpha Victor, stand by.",
+     "cite": [
+      "aim-4-2-4",
+      "aim-3-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower",
+     "wait": 2.6
+    },
+    {
+     "id": "e3",
+     "text": "You may enter. After the first call, a controller may {use|yooz} only the last three. It is still your call sign.",
+     "cite": [
+      "aim-4-2-4",
+      "aim-3-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@t4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace and the Rules of the Air",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D region, chart and Cessna (no AI footage). Heights are stretched 8 times and airplanes are drawn much larger than life, or neither could be seen. The colors are the chart's own: blue and magenta. The voices are computer voices (Kokoro)."
+}

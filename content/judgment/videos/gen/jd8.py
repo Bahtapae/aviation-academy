@@ -11,11 +11,11 @@ def pair(S, i, t0, t1, box=(850, 190, 980), fs=50):
 
 
 def v1():
-    v = JD(F + '/v1', 8, 1, 'Start here', 'Five thoughts that every pilot knows', poster=70); S, E = v.S, v.E
+    v = JD(F + '/v1', 8, 1, 'Start here', 'Five thoughts that every pilot knows', poster=73); S, E = v.S, v.E
     a1 = v.n('a1', 'You checked the airplane, the weather, and the pressure from outside. One thing is left, and it sits very close to you: your own thoughts. Because sometimes, the danger does not come from the sky. It comes out of your own head.', 'phak-2-4', 'rmh-3-2')
     v.sh('LIST', 'Your own head', 'Maya points to her head and smiles', studio([who('maya', (0, 0), 172, 'talk', 'smile', look='cam', keys=[K(S('a1', 'your own thoughts'), pose='chin', mood='think')])], (), STUDL, 'sky', cards=[letters([850, 170, 960], [L('✓', 'The airplane', S('a1', 'the airplane', -.1), tone='#2F9E4F'), L('✓', 'The weather', S('a1', 'the weather', -.1), tone='#2F9E4F'), L('✓', 'The pressure from outside', S('a1', 'the pressure', -.1), tone='#2F9E4F')], fs=50)], words=[hot([S('a1', 'your own thoughts', -.1), '@end'], 'Your own thoughts', x=1330, y=760, fs=84)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'The FAA found 5 thoughts, that lead pilots into bad decisions again and again. They are called hazardous attitudes. Hazardous means dangerous. And an attitude is the way you think, before you even start to think.', 'phak-2-5', 'rmh-3-2')
-    v.sh('LIST', 'Hazardous attitudes', 'Lee explains; the words hazardous attitudes', studio([who('lee', (0, 0), 172, 'talk', 'firm', look='cam')], (), STUDL, 'mint', words=[hot([S('b1', 'hazardous attitudes', -.1), '@end'], 'Hazardous attitudes', x=1340, y=330, fs=80), big([S('b1', 'Hazardous means', -.1), '@end'], 'Dangerous ways to think', x=1340, y=500, fs=64)]), [b1], sfx=QUIET)
+    v.sh('LIST', 'Hazardous attitudes', 'Lee explains; the words hazardous attitudes', studio([who('lee', (0, 0), 172, 'talk', 'firm', look='cam')], (), STUDL, 'mint', words=[big([S('b1', '5 thoughts', -.1), S('b1', 'They are called', .4)], '5 dangerous thoughts', x=1340, y=330, fs=80), hot([S('b1', 'hazardous attitudes', -.1), '@end'], 'Hazardous attitudes', x=1340, y=330, fs=80), big([S('b1', 'Hazardous means', -.1), '@end'], 'Dangerous ways to think', x=1340, y=500, fs=64)]), [b1], sfx=QUIET)
     c1 = v.n('c1', 'Here they are, as you hear them in your head. 1: don’t tell me! 2: do it quickly! 3: it won’t happen to me. 4: I can do it! And 5: what’s the use? Did you hear yourself? I am sure you did, at least once. In a car, at school, or at work.', 'phak-2-5', 'rmh-3-2')
     v.sh('TEACH', 'The five sentences', 'Five sentences appear one under the other', flat('sky', cards=[letters([330, 170, 1260], [L('1', FIVE[0][1], S('c1', 'don’t tell', -.1)), L('2', FIVE[1][1], S('c1', 'do it quickly', -.1)), L('3', FIVE[2][1], S('c1', 'it won’t', -.1)), L('4', FIVE[3][1], S('c1', 'I can do it', -.1)), L('5', FIVE[4][1], S('c1', 'what’s the', -.1))], fs=66, tone='hot')]), [c1], sfx=QUIET)
     d1 = v.n('d1', 'Are these the thoughts of bad people? No. Everybody has them: young pilots, old pilots, men, women, and your instructor too. You cannot forbid a thought. But you can notice it. And that is a trick you can learn, like a landing.', 'phak-2-5', 'phak-2-3')
@@ -27,7 +27,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 8, 2, 'Watch out', '“Don’t tell me!” and “Do it quickly!”', poster=14); S, E = v.S, v.E
+    v = JD(F + '/v2', 8, 2, 'Watch out', '“Don’t tell me!” and “Do it quickly!”', poster=75); S, E = v.S, v.E
     a1 = v.n('a1', 'Thought number 1. Rosa says to Max: please do not taxi so fast. And Max thinks:', 'phak-2-5')
     a2 = v.say('a2', 'max', 'Don’t tell me what to do! These rules are for beginners.', 'phak-2-5', 'rmh-3-2')
     v.sh('SCENE', '“Don’t tell me!”', 'Rosa talks to Max on the ramp; Max crosses the arms', ramp([who('rosa', (-3.5, 1.9), 225, 'talk', 'firm', look='max', say=[[S('a1', 'please do'), S('a1', 'And Max')]]), who('max', (-2.1, 1.5), 245, 'cross', 'angry', look='rosa', say=v.mouth('a2'), keys=[K(S('a2', None, .1), pose='open', mood='angry', look='cam')])], cam_=R1, words=[big([S('a1', 'please do', -.1), S('a2', None, -.1)], '“Please do not taxi so fast”', y=130, fs=64), hot([S('a2', None, .1), '@end'], '“Don’t tell me!”', y=130, fs=80)]), [a1, a2], sfx=RAMPS)

@@ -1,0 +1,824 @@
+{
+ "id": "jd-7-v5",
+ "module": 7,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Everybody is waiting. What do you say?",
+ "music": 2,
+ "poster": 44.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The clouds are too low",
+   "about": "Maya and Sam at the airplane under a grey sky; Maya looks up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.6,
+       1.8,
+       0
+      ],
+      "face": 215,
+      "pose": "hips",
+      "mood": "think",
+      "look": [
+       -20,
+       20,
+       14
+      ],
+      "keys": [
+       {
+        "t": "@a1>Now a real test. It is {12|twelve} o’clock. Maya and Sam stand at the airplane. The clouds are lower than Maya’s line, and in {2|two} hours it should be better. So Maya has decided: we wait. Sam is fine with that.+0.04",
+        "pose": "phone",
+        "mood": "calm",
+        "look": "sam",
+        "hold": {
+         "R": {
+          "kind": "phone"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.2,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@a1>Now a real test. It is-0.06",
+       "@a1>Now a real test. It is {12|twelve} o’clock. Maya and Sam stand at the airplane. The clouds are+0.04"
+      ],
+      "text": "12:00",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Now a real test. It is {12|twelve} o’clock. Maya and Sam stand at the airplane. The clouds are-0.06",
+       "@end"
+      ],
+      "text": "The clouds are too low",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now a real test. It is {12|twelve} o’clock. Maya and Sam stand at the airplane. The clouds are lower than Maya’s line, and in {2|two} hours it should be better. So Maya has decided: we wait. Sam is fine with that. Then the phone rings.",
+     "cite": [
+      "rmh-2-5",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "“When do you come?”",
+   "about": "Ana on the phone, with a table and a cake behind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "phone",
+      "mood": "happy",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      },
+      "say": [
+       [
+        "@b1",
+        "@b1$-0.05"
+       ]
+      ]
+     },
+     {
+      "id": "kid",
+      "at": [
+       1.5,
+       0.3,
+       0
+      ],
+      "face": 190,
+      "pose": "wave",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       0.55,
+       0.5,
+       0
+      ],
+      "face": 0,
+      "r": 0.5
+     },
+     {
+      "kind": "cake",
+      "at": [
+       0.55,
+       0.5,
+       0.735
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Maya? We are all here! The food is on the table. Grandma asks for you every {5|five} minutes. We are all so hungry!-0.06",
+       "@end"
+      ],
+      "text": "“When do you come?”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Maya? We are all here! The food is on the table. Grandma asks for you every {5|five} minutes. We are all so hungry! When do you come?",
+     "cite": [
+      "rmh-3-8"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.94,
+     "who": "Ana"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Do you feel it?",
+   "about": "Maya with the phone, she looks at us",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "phone",
+      "mood": "worry",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>Do you feel it? In your stomach? That is the pressure. Grandma did nothing wrong. But now it is hard to say no.+0.04",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@c1>Do you feel it? In your stomach? That is-0.06",
+       "@end"
+      ],
+      "text": "That is the pressure",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Do you feel it? In your stomach? That is the pressure. Grandma did nothing wrong. But now it is hard to say no. Good pilots do not wait until it is easy.-0.06",
+       "@end"
+      ],
+      "text": "Have the sentence ready",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Do you feel it? In your stomach? That is the pressure. Grandma did nothing wrong. But now it is hard to say no. Good pilots do not wait until it is easy. They have the sentence ready, before the phone rings. Listen to Maya’s sentence.",
+     "cite": [
+      "phak-2-10",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The sentence",
+   "about": "Maya says it on the phone, calm and friendly; Sam listens",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.5,
+       1.9,
+       0
+      ],
+      "face": 222,
+      "pose": "phone",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      },
+      "say": [
+       [
+        "@d1",
+        "@d1$-0.05"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.1,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@d1>The clouds are-0.26",
+       "@d1>The clouds are too low for me right now. We do not start before {2|two}, and perhaps we come by car.+0.04"
+      ],
+      "text": "“Too low for me right now”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>The clouds are too low for me right now. We do not start before {2|two}, and perhaps we come by car.-0.06",
+       "@end"
+      ],
+      "text": "“Please eat without us”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The clouds are too low for me right now. We do not start before {2|two}, and perhaps we come by car. Please eat without us. I call you when I know more. And give Grandma a kiss from me.",
+     "cite": [
+      "phak-2-17",
+      "phak-2-10"
+     ],
+     "voice": "af_nova",
+     "speed": 0.92,
+     "who": "Maya"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What is in it",
+   "about": "Four lines: the reason, no promise, another way, nobody waits",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>Look what is in there. The reason, in one short sentence. No long story. No promise. Another way: the car. And the most important thing: please eat without us. With that,+0.04",
+        "pose": "thumbs",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The reason, short",
+        "t": "@e1>Look what is in there.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "No promise",
+        "t": "@e1>Look what is in there. The reason, in one short sentence. No long story.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Another way",
+        "t": "@e1>Look what is in there. The reason, in one short sentence. No long story. No promise.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Nobody waits",
+        "t": "@e1>Look what is in there. The reason, in one short sentence. No long story. No promise. Another way: the car. And the most important thing:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Look what is in there. The reason, in one short sentence. No long story. No promise. Another way: the car. And the most important thing: please eat without us. With that, nobody waits anymore. And when nobody waits, there is no pressure. Now Maya can look at the clouds with clear eyes.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Four o’clock",
+   "about": "Maya, Sam and Ana together at the table with the cake",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.95,
+       0.1,
+       0
+      ],
+      "face": 165,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "ana"
+     },
+     {
+      "id": "ana",
+      "at": [
+       -0.1,
+       0.15,
+       0
+      ],
+      "face": 190,
+      "pose": "open",
+      "mood": "happy",
+      "look": "maya"
+     },
+     {
+      "id": "sam",
+      "at": [
+       1.45,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "thumbs",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       0.65,
+       0.5,
+       0
+      ],
+      "face": 0,
+      "r": 0.5
+     },
+     {
+      "kind": "cake",
+      "at": [
+       0.65,
+       0.5,
+       0.735
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And Grandma? At-0.06",
+       "@end"
+      ],
+      "text": "4:00. All is good",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And Grandma? At {4|four} o’clock, she hugs Maya and Sam. The soup is cold, and Grandma makes it hot again. The clouds went away, just as in the forecast. A week later, nobody remembers it. But everybody is there, and that is the point.",
+     "cite": [
+      "phak-2-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: “We hurry, wait for us!”; “Please start without us”. The answer: “Please start without us”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "“We hurry, wait for us!”"
+       },
+       {
+        "t": "@g1>Your turn. Which sentence-0.06",
+        "text": "“Please start without us”"
+       }
+      ],
+      "q": "You are late",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Which sentence takes the pressure off?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Please start without us.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

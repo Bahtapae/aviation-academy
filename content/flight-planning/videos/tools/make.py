@@ -331,7 +331,7 @@ def main():
     mix = json.loads(r.stdout.strip().splitlines()[-1]); print(json.dumps(mix))
     # 5. picture
     vid = V['id'] + '.mp4'
-    edit = {'out': os.path.join(D, vid), 'fps': FPS, 'xfade': XF, 'audio': os.path.join(au, 'mix.wav'), 'burn_captions': False, 'crf': A.crf if A.crf is not None else V.get('crf', 27), 'preset': 'slow',
+    edit = {'out': os.path.join(D, vid), 'fps': FPS, 'xfade': XF, 'audio': os.path.join(au, 'mix.wav'), 'burn_captions': False, 'crf': A.crf if A.crf is not None else V.get('crf', 27), 'preset': os.environ.get('FP_PRESET', 'slow'),
             'shots': [{'kind': s['kind'], 'file': s['file'], 'len': s['len']} for s in V['shots']] + [{'kind': 'END', 'file': endf, 'len': END}]}
     json.dump(edit, open(os.path.join(B, 'edit.json'), 'w'), indent=1)
     subprocess.run([sys.executable, os.path.join(HERE, 'assemble.py'), os.path.join(B, 'edit.json')], check=True)

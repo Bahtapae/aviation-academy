@@ -1,0 +1,711 @@
+{
+ "id": "jd-7-v3",
+ "module": 7,
+ "n": 3,
+ "type": "Key steps",
+ "title": "Take the pressure off, before you fly",
+ "music": 0,
+ "poster": 12.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "At home it is easy",
+   "about": "Maya at home in an armchair with a phone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0.25,
+       0
+      ],
+      "face": 170,
+      "pose": "sit+phone",
+      "mood": "smile",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "armchair",
+      "at": [
+       -0.9,
+       0.3,
+       0
+      ],
+      "face": 170
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.0,
+       1.1,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "table",
+      "at": [
+       0.4,
+       0.3,
+       0
+      ],
+      "face": 0,
+      "r": 0.38
+     },
+     {
+      "kind": "mug",
+      "at": [
+       0.4,
+       0.3,
+       0.735
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>In the air, it is hard to fight against pressure. On the ground, at home, it is easy.-0.06",
+       "@end"
+      ],
+      "text": "Take it off, like a backpack",
+      "xy": [
+       1340,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In the air, it is hard to fight against pressure. On the ground, at home, it is easy. You can take it off, like a heavy backpack. It takes {5|five} minutes, and you need no airplane for it. You only need a phone, and a few honest sentences. There are {4|four} things that you can do.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Never promise a time",
+   "about": "Messages on a phone: “I call you when we are on the ground”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "phone",
+      "mood": "smile",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "plant",
+      "at": [
+       2.4,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       1140,
+       130,
+       660
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "who": "Family",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@b1>Number {1|one}: never promise a time. Do not say:-0.06",
+        "text": "When do you land?"
+       },
+       {
+        "t": "@b1>Number {1|one}: never promise a time. Do not say: we land at {1|one}. Say: we want to come for lunch, and-0.06",
+        "text": "I call you when we are on the ground",
+        "me": 1
+       },
+       {
+        "t": "@b1>Number {1|one}: never promise a time. Do not say: we land at {1|one}. Say: we want to come for lunch, and I call you when we are on the ground. If you come at {3|three},-0.06",
+        "text": "Good! No hurry"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number {1|one}: never promise a time. Do not say: we land at {1|one}. Say: we want to come for lunch, and I call you when we are on the ground. If you come at {3|three}, nobody is afraid, nobody is angry, and nobody looks at the clock.",
+     "cite": [
+      "phak-2-17",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Another way",
+   "about": "Jordan with a suitcase between a car and the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -4.2,
+      -11,
+      2.6
+     ],
+     "t": [
+      1.5,
+      1.5,
+      1.2
+     ],
+     "hfov": 58
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -3.3,
+       -3.4,
+       0
+      ],
+      "face": 165,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "keys",
+        "s": 1.6
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "car",
+      "at": [
+       -6.2,
+       -1.2,
+       0
+      ],
+      "face": 210,
+      "c": "#2f7d8c"
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       -2.6,
+       -3.5,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Number {2|two}: have another way. If it is really important, for example a wedding,-0.06",
+       "@end"
+      ],
+      "text": "There is always the car",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Number {2|two}: have another way. If it is really important, for example a wedding, leave so early that you could still go by car. Then the airplane is only the nice way to get there, not the only way. The same with a ticket for an airline: when there is a second way, the first one cannot push you.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "A small bag",
+   "about": "Maya with a bag; a toothbrush, medicine, a shirt, a charger",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "bag",
+      "at": [
+       0.42,
+       1.1,
+       0
+      ],
+      "face": 185,
+      "s": 1.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1030,
+       200,
+       800
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "Toothbrush",
+        "t": "@d1>Number {3|three}: pack a small bag, on every flight, even for one afternoon.-0.06"
+       },
+       {
+        "k": "✓",
+        "name": "Medicine",
+        "t": "@d1>Number {3|three}: pack a small bag, on every flight, even for one afternoon. A toothbrush.-0.06"
+       },
+       {
+        "k": "✓",
+        "name": "Shirt, charger",
+        "t": "@d1>Number {3|three}: pack a small bag, on every flight, even for one afternoon. A toothbrush. Your medicine.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Number {3|three}: pack a small bag, on every flight, even for one afternoon. A toothbrush. Your medicine. A shirt, and a charger. So if the weather closes the way home, you do not have to go home.-0.06",
+       "@end"
+      ],
+      "text": "You can stay the night",
+      "xy": [
+       1420,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number {3|three}: pack a small bag, on every flight, even for one afternoon. A toothbrush. Your medicine. A shirt, and a charger. So if the weather closes the way home, you do not have to go home. You sleep there, and you smile. The bag stays in the airplane, like the first-aid kit.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Tell your passengers",
+   "about": "Maya talks to Sam and Ana in front of the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "sam",
+      "say": [
+       [
+        "@e1>And number {4|four}: tell your passengers the truth, before you start.+0.04",
+        "@e1>And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good. Perhaps we turn around. Perhaps we land somewhere else, and take a taxi.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.3,
+       1.3,
+       0
+      ],
+      "face": 262,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e1>And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good. Perhaps we turn around. Perhaps we land somewhere else, and take a taxi.+0.04",
+        "pose": "thumbs",
+        "mood": "happy"
+       }
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       -1.6,
+       2.4,
+       0
+      ],
+      "face": 250,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good.-0.06",
+       "@e1>And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good. Perhaps we turn around.+0.04"
+      ],
+      "text": "“Perhaps we turn around”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good. Perhaps we turn around.-0.06",
+       "@end"
+      ],
+      "text": "“Perhaps we land somewhere else”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And number {4|four}: tell your passengers the truth, before you start. We go if the weather is good. Perhaps we turn around. Perhaps we land somewhere else, and take a taxi. Then nobody is surprised, and you do not need courage to say it later.",
+     "cite": [
+      "phak-2-10",
+      "phak-2-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: “At 1:15, exactly”; “I call you from the ground”. The answer: “I call you from the ground”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Your sister writes:-0.06",
+        "text": "“At 1:15, exactly”"
+       },
+       {
+        "t": "@g1>Your turn. Your sister writes: tell me exactly when you land, I pick you up.-0.06",
+        "text": "“I call you from the ground”"
+       }
+      ],
+      "q": "“When exactly do you land?”",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Your sister writes: tell me exactly when you land, I pick you up. What do you answer?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "I call you when I am on the ground.",
+     "cite": [
+      "phak-2-17",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

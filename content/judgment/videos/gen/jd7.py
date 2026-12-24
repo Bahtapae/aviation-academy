@@ -20,7 +20,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 7, 2, 'Watch out', 'Three traps with funny names', poster=62); S, E = v.S, v.E
+    v = JD(F + '/v2', 7, 2, 'Watch out', 'Three traps with funny names', poster=30); S, E = v.S, v.E
     a1 = v.n('a1', 'Pilots have fallen into the same holes for 100 years. That is why the holes have names. When you know the name, you see the hole before you step in. Even very good pilots with thousands of hours have fallen in. Here are the 3 big ones.', 'phak-2-21' if False else 'phak-2-22')
     v.sh('LIST', '3 traps', 'Lee, the instructor, counts to 3', studio([who('lee', (0, 0), 172, 'pointup', 'smile', look='cam')], (), STUDL, 'sky', words=[big([S('a1', 'the same holes', -.1), S('a1', 'When you know', -.1)], 'The same old holes', x=1340, y=420, fs=70), big([S('a1', 'When you know', -.1), S('a1', 'the 3 big', -.1)], 'Know the name, see the hole', x=1340, y=420, fs=58), hot([S('a1', 'the 3 big', -.1), '@end'], '3 traps', x=1340, y=420, fs=110)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Trap 1: get-there-itis. It sounds like an illness, and it is one, in your head. You see only the destination. You want to get there, no matter what. Other airports, other days, other roads: you do not even see them anymore. Your eyes are open, but only for one point.', 'phak-2-22')
@@ -36,7 +36,7 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 7, 3, 'Key steps', 'Take the pressure off, before you fly', poster=22); S, E = v.S, v.E
+    v = JD(F + '/v3', 7, 3, 'Key steps', 'Take the pressure off, before you fly', poster=12); S, E = v.S, v.E
     a1 = v.n('a1', 'In the air, it is hard to fight against pressure. On the ground, at home, it is easy. You can take it off, like a heavy backpack. It takes 5 minutes, and you need no airplane for it. You only need a phone, and a few honest sentences. There are 4 things that you can do.', 'phak-2-10')
     v.sh('SCENE', 'At home it is easy', 'Maya at home in an armchair with a phone', room('home', [who('maya', (-.9, .25), 170, 'sit+phone', 'smile', hold={'R': {'kind': 'phone'}})], [thing('armchair', (-.9, .3), 170), thing('plant', (2.0, 1.1)), thing('table', (.4, .3), 0, r=.38), thing('mug', (.4, .3, .735))], words=[hot([S('a1', 'You can take', -.1), '@end'], 'Take it off, like a backpack', x=1340, y=170, fs=60)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Number 1: never promise a time. Do not say: we land at 1. Say: we want to come for lunch, and I call you when we are on the ground. If you come at 3, nobody is afraid, nobody is angry, and nobody looks at the clock.', 'phak-2-17', 'phak-2-10')
@@ -52,7 +52,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 7, 4, 'Key steps', 'A plan with a way out', poster=40); S, E = v.S, v.E
+    v = JD(F + '/v4', 7, 4, 'Key steps', 'A plan with a way out', poster=74); S, E = v.S, v.E
     a1 = v.n('a1', 'A bad plan is a line. From here to there, and nothing else. When something happens on this line, the pilot has no idea what to do. So the pilot goes on, because the plan says so. Not because it is a good idea. Because there is no other idea.', 'phak-2-22', 'phak-2-17')
     v.sh('TEACH', 'A bad plan is a line', 'A line from home to the destination, in the middle a dark cloud', flat('sky', cards=[flightline([(.1, .06, 'Home'), (.1, .94, 'There')], keys=[(.1, .13), (S('a1', 'When something', -.3), .13), (S('a1', 'So the pilot', 1.5), .42)], box=(140, 520, 1640))], marks=[html([S('a1', 'When something', -.1), '@end'], f'<g transform="translate(1010 480)"><path d="M-150 0C-190 0 -190 -66 -140 -70C-140 -130 -60 -150 -34 -106C-6 -170 92 -160 96 -98C156 -108 196 -6 146 0Z" fill="#7F93A3" stroke="#4A5B68" stroke-width="8"/></g>')], words=[big([.1, '@end'], 'A bad plan: only a line', y=170, fs=76)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'A good plan has doors. First door: other airports along the way. The FAA has an idea for that: look for one every 25 to 30 miles. Then, wherever you are, there is always a runway that is not far. You do not plan to land there. But you know the name, the direction, and how long the runway is.', 'phak-2-17')
@@ -68,7 +68,7 @@ def v4():
 
 
 def v5():
-    v = JD(F + '/v5', 7, 5, 'Your turn', 'Everybody is waiting. What do you say?', poster=46); S, E = v.S, v.E
+    v = JD(F + '/v5', 7, 5, 'Your turn', 'Everybody is waiting. What do you say?', poster=44); S, E = v.S, v.E
     a1 = v.n('a1', 'Now a real test. It is 12 o’clock. Maya and Sam stand at the airplane. The clouds are lower than Maya’s line, and in 2 hours it should be better. So Maya has decided: we wait. Sam is fine with that. Then the phone rings.', 'rmh-2-5', 'rmh-3-8')
     v.sh('SCENE', 'The clouds are too low', 'Maya and Sam at the airplane under a grey sky; Maya looks up', ramp([who('maya', (-3.6, 1.8), 215, 'hips', 'think', look=[-20, 20, 14], keys=[K(S('a1', 'Then the phone'), pose='phone', mood='calm', look='sam', hold={'R': {'kind': 'phone'}})]), who('sam', (-2.2, 1.4), 255, 'stand', 'calm', look='maya')], cam_=R1, mood='grey', words=[big([S('a1', '12 o', -.1), S('a1', 'lower than')], '12:00', y=130, fs=84), hot([S('a1', 'lower than', -.1), '@end'], 'The clouds are too low', y=130, fs=72)]), [a1], sfx=RAMPS)
     b1 = v.say('b1', 'ana', 'Maya? We are all here! The food is on the table. Grandma asks for you every 5 minutes. We are all so hungry! When do you come?', 'rmh-3-8')

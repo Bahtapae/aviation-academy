@@ -1,0 +1,717 @@
+{
+ "id": "jd-7-v1",
+ "module": 7,
+ "n": 1,
+ "type": "Start here",
+ "title": "The passenger that nobody can see",
+ "music": 3,
+ "poster": 12.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A third passenger",
+   "about": "Maya and Sam in the airplane on the ramp; an invisible voice says: we must be there at 1",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "throttle",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.285,
+       -1.966,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@a1>Maya sits in the airplane with Sam. {2|two} people.+0.04",
+        "mood": "worry",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.687,
+       -1.393,
+       1.7
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Maya sits in the airplane with Sam. {2|two} people. But there is-0.06",
+       "@a1>Maya sits in the airplane with Sam. {2|two} people. But there is a third passenger in this cockpit. You cannot see it, and it says only one sentence, again and again, right into your ear:+0.04"
+      ],
+      "text": "A third passenger?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Maya sits in the airplane with Sam. {2|two} people. But there is a third passenger in this cockpit. You cannot see it, and it says only one sentence, again and again, right into your ear:-0.06",
+       "@end"
+      ],
+      "text": "“We must be there at 1!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Maya sits in the airplane with Sam. {2|two} people. But there is a third passenger in this cockpit. You cannot see it, and it says only one sentence, again and again, right into your ear: we must be there at {1|one}!",
+     "cite": [
+      "phak-2-9",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "External pressures",
+   "about": "Maya; four examples appear: a family waits, a hotel is paid, a meeting",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine.+0.04",
+        "pose": "shrug",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       330,
+       980
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "A family waits",
+        "t": "@b1>That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine. It is everything outside of the flight that pushes you to go.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The hotel is paid",
+        "t": "@b1>That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine. It is everything outside of the flight that pushes you to go. A family that waits.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "A meeting at work",
+        "t": "@b1>That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine. It is everything outside of the flight that pushes you to go. A family that waits. A hotel that is already paid.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>That is the E of PAVE:-0.06",
+       "@end"
+      ],
+      "text": "External pressures",
+      "xy": [
+       1340,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine. It is everything outside of the flight that pushes you to go. A family that waits. A hotel that is already paid. A boss with a meeting.",
+     "cite": [
+      "phak-2-9",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It hides the others",
+   "about": "The four letters P, A, V, E; E grows and turns red, the others get a grey “never mind”",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       180,
+       300,
+       760
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "P",
+        "name": "You are tired",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others.-0.06"
+       },
+       {
+        "k": "V",
+        "name": "The clouds are low",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired? Never mind.-0.06"
+       },
+       {
+        "k": "A",
+        "name": "The fuel is short",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired? Never mind. The clouds are low? It will be okay.-0.06"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       1000,
+       300,
+       760
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "E",
+        "name": "“Never mind”",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired?-0.06"
+       },
+       {
+        "k": "E",
+        "name": "“It will be okay”",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired? Never mind. The clouds are low?-0.06"
+       },
+       {
+        "k": "E",
+        "name": "“We hurry”",
+        "t": "@c1>And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired? Never mind. The clouds are low? It will be okay. The fuel is short?-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And now the most important sentence of this part. This pressure is-0.06",
+       "@end"
+      ],
+      "text": "It makes you ignore all the others",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now the most important sentence of this part. This pressure is the one thing that makes a pilot ignore all the others. You are tired? Never mind. The clouds are low? It will be okay. The fuel is short? We hurry. One letter, and it can switch off the other {3|three}.",
+     "cite": [
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "With love",
+   "about": "Messages on a phone: we wait for you, the cake is ready",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       -1.2,
+       0.2,
+       0
+      ],
+      "face": 170,
+      "pose": "phone",
+      "mood": "happy",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      }
+     },
+     {
+      "id": "kid",
+      "at": [
+       -0.35,
+       0.1,
+       0
+      ],
+      "face": 185,
+      "pose": "wave",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       0.55,
+       0.5,
+       0
+      ],
+      "face": 0,
+      "r": 0.5
+     },
+     {
+      "kind": "cake",
+      "at": [
+       0.55,
+       0.5,
+       0.735
+      ],
+      "face": 180
+     }
+    ],
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       1240,
+       160,
+       580
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "who": "Family",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@d1>The strange thing is: nobody is a bad person here. The family says it with love:-0.06",
+        "text": "We wait for you!"
+       },
+       {
+        "t": "@d1>The strange thing is: nobody is a bad person here. The family says it with love: we wait for you! Sam says it with joy:-0.06",
+        "text": "The cake is ready"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The strange thing is: nobody is a bad person here. The family says it with love: we wait for you! Sam says it with joy: I am so happy. And often, nobody says a word. You put the pressure-0.36",
+       "@end"
+      ],
+      "text": "You push yourself",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The strange thing is: nobody is a bad person here. The family says it with love: we wait for you! Sam says it with joy: I am so happy. And often, nobody says a word. You put the pressure on yourself, because you do not want to be the one who spoils the day.",
+     "cite": [
+      "rmh-3-8",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "One question",
+   "about": "Maya asks herself: if nobody was waiting, would I go?",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "pointup",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>So how do you catch a passenger that you cannot see? Ask yourself {1|one} question: if nobody was waiting, would I go?+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>So how do you catch a passenger that you cannot see? Ask yourself {1|one} question:-0.06",
+       "@end"
+      ],
+      "text": "If nobody was waiting …",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>So how do you catch a passenger that you cannot see? Ask yourself {1|one} question: if nobody was waiting,-0.06",
+       "@end"
+      ],
+      "text": "… would I go?",
+      "xy": [
+       1340,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So how do you catch a passenger that you cannot see? Ask yourself {1|one} question: if nobody was waiting, would I go? If the answer is no, then it is not the airplane that flies today. It is the pressure.",
+     "cite": [
+      "phak-2-10",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: P: the pilot; V: the environment; E: the pressure. The answer: E: the pressure",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "P: the pilot"
+       },
+       {
+        "t": "@g1>Your turn. You have a cold,-0.06",
+        "text": "V: the environment"
+       },
+       {
+        "t": "@g1>Your turn. You have a cold, and it rains. You think:-0.06",
+        "text": "E: the pressure"
+       }
+      ],
+      "q": "“The tickets were so expensive”",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You have a cold, and it rains. You think: but the concert tickets were so expensive. Which letter of PAVE is speaking?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "E, the external pressure. And it wants you to forget P and V.",
+     "cite": [
+      "phak-2-9",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

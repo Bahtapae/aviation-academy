@@ -32,7 +32,7 @@ def rwlights(k=1.0):
 
 
 def v1():
-    v = JD(F + '/v1', 16, 1, 'Start here', 'Your eyes need half an hour', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 16, 1, 'Start here', 'Your eyes need half an hour', poster=33); S, E = v.S, v.E
     a1 = v.n('a1', 'By day, this valley is full of colors. Now, it is 10 in the evening. The same valley, the same airplane. What do you still see? Lamps. No hills, no clouds, and no field to land in. A flight at night can be wonderful. But it needs a new plan, and it begins with your eyes.', 'phak-17-22', 'afh-11')
     v.sh('SCENE', 'The same valley at night', 'The valley by day; it gets dark, and then only lamps are left', nav(WIDE, {}, marks=[html([S('a1', 'Now, it is'), '@end'], '<rect width="1920" height="1080" fill="#0C1830" opacity=".80"/>'), dark(GND + dl(LAMPS), t=(S('a1', 'Lamps. ', -.3), '@end'))], words=[big([S('a1', '10 in the evening', -.1), S('a1', 'Lamps. ')], '10 in the evening', y=130, fs=72), hot([S('a1', 'Lamps. ', -.1), S('a1', 'A flight at night')], 'Only lamps', y=130, fs=88), big([S('a1', 'A flight at night', -.1), '@end'], 'It begins with your eyes', y=130, fs=70)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'At the back of your eye sit two teams. The day team sits in the middle. It sees colors, and small things. The night team sits around it. It sees no colors, only grey, but it can see in the dark. And it wakes up slowly. Until it sees as well as it can, 30 minutes go by.', 'phak-17-20', 'phak-17-23', 'afh-11')
@@ -77,7 +77,7 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 16, 3, 'Watch out', 'The cloud that you cannot see', poster=40); S, E = v.S, v.E
+    v = JD(F + '/v3', 16, 3, 'Watch out', 'The cloud that you cannot see', poster=26); S, E = v.S, v.E
     a1 = v.n('a1', 'By day, you see a cloud from far away. At night, you are often inside before you notice it. But there is a sign. Look at the lamps on the ground in front of you. One goes out. Then the next. Then a whole village. There is a cloud between you and them.', 'afh-11')
     left = [L_ for L_ in LAMPS if L_[0] < 700]; mid = [L_ for L_ in LAMPS if 700 <= L_[0] < 1180]; right = [L_ for L_ in LAMPS if L_[0] >= 1180]
     v.sh('TEACH', 'The lamps go out', 'Lamps of a valley at night; from the right to the middle, they go out one after the other', flat('sky', marks=[dark(GND + dl(left)), html([.02, S('a1', 'Then the next')], dl(mid)), html([.02, S('a1', 'One goes out')], dl(right[: len(right) // 2])), html([.02, S('a1', 'One goes out', .8)], dl(right[len(right) // 2:])), html([S('a1', 'There is a cloud', -.1), '@end'], '<path d="M760 760C700 560 900 420 1040 470C1100 330 1360 320 1430 460C1600 400 1820 520 1780 680C1900 760 1820 900 1660 880H920C800 890 740 840 760 760Z" fill="#2B3A60" stroke="#8FA3D4" stroke-width="7" stroke-dasharray="22 16"/>')],
@@ -99,7 +99,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 16, 4, 'Key steps', 'What the law wants at night, and what you want', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v4', 16, 4, 'Key steps', 'What the law wants at night, and what you want', poster=40.2); S, E = v.S, v.E
     a1 = v.n('a1', 'You want to show Sam the lamps of the town. A nice idea! But first, count. If you take somebody with you at night, the law wants 3 takeoffs and 3 landings, each one to a full stop, at night, and in the last 90 days. Only 2? Then you must go alone first, and land once more.', 'cfr-61-57')
     v.sh('LIST', 'Three landings in 90 days', 'Jordan counts; three landings appear', studio([who('jordan', (0, 0), 172, 'chin', 'think', look='cam', keys=[K(S('a1', 'Only 2'), pose='talk', mood='calm')])], (), STUDL, 'dusk', words=[hot([S('a1', 'But first, count', -.1), S('a1', '3 takeoffs', -.2)], 'First, count', x=1340, y=330, fs=84), big([S('a1', '3 takeoffs', -.1), '@end'], '3 takeoffs, 3 landings', x=1340, y=260, fs=62), big([S('a1', 'each one', -.1), '@end'], 'To a full stop, at night', x=1340, y=390, fs=56), hot([S('a1', '90 days', -.1), '@end'], 'In the last 90 days', x=1340, y=520, fs=62), big([S('a1', 'Only 2', -.1), '@end'], 'Only 2? Alone first', x=1340, y=670, fs=56)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'And when is night? That is a bit funny, because it depends on the rule. Your position lights must be on from sunset to sunrise. But for the 3 landings, night begins later: 1 hour after sunset, and it ends 1 hour before sunrise.', 'cfr-91-209', 'cfr-61-57')
@@ -119,7 +119,7 @@ def v4():
 
 
 def v5():
-    v = JD(F + '/v5', 16, 5, 'Practice', 'It gets later and later: Jordan’s evening', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v5', 16, 5, 'Practice', 'It gets later and later: Jordan’s evening', poster=63); S, E = v.S, v.E
     a1 = v.n('a1', 'Jordan is on a visit to friends. The flight home takes 1 hour. The sun goes down at 8. The plan was to leave at 6. But the food was so good, and the stories, too. Now it is 7:30. If Jordan leaves now: when is the landing?', 'phak-2-14', wait=1.6)
     a2 = v.n('a2', 'At 8:30. After sunset.', 'phak-2-14')
     v.sh('TEACH', 'When is the landing?', 'A line of the evening: 6 the plan, 7:30 now, 8 sunset, 8:30 landing', flat('sky', cards=[flightline([(S('a1', 'The plan was', -.1), .08, '6:00 The plan'), (S('a1', 'Now it is', -.1), .42, '7:30 Now'), (S('a1', 'The sun goes', -.1), .66, '8:00 Sunset'), (S('a2', None, -.1), .90, '8:30 Landing')], box=(140, 480, 1640))], words=[big([S('a1', 'The flight home', -.1), S('a1', 'when is')], 'The flight: 1 hour', y=180, fs=72), hot([S('a1', 'when is', -.1), '@end'], 'When is the landing?', y=180, fs=76)]), [a1, a2], sfx=QUIET)

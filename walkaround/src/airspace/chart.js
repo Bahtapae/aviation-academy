@@ -518,7 +518,7 @@ export function createChart(host, opts = {}) {
     // the VOR (FAA Chart Users' Guide p.25): on an airport it is an open circle; its compass rose is oriented to magnetic
     // north (an arrow at 0), ticks every 5°, numbers every 30° in tens of degrees; the NAVAID box has the type on top,
     // the name, the frequency, the identifier and its Morse code
-    for (const n of NAVAIDS) {
+    for (const n of opts.vor === false ? [] : NAVAIDS) {
       const R = 5.4, lean = meridianLean(n.x, n.y), gOf = (m) => (m - VAR_W + lean) * Math.PI / 180, at = (m, r) => [n.x + Math.sin(gOf(m)) * r, n.y + Math.cos(gOf(m)) * r];
       const rose = el('g', { class: 'vor-rose' }, LV), tk = [];
       for (let m = 0; m < 360; m += 5) { const L0_ = m % 30 === 0 ? 0.62 : m % 10 === 0 ? 0.42 : 0.24, [x0, y0] = at(m, R), [x1, y1] = at(m, R - L0_); tk.push(`M${f(x0)},${f(-y0)}L${f(x1)},${f(-y1)}`); }
@@ -530,6 +530,7 @@ export function createChart(host, opts = {}) {
       const dot = sym(LV, n.x, n.y, 0, 'sym vor-sym'); el('circle', { r: 3.2, fill: PAPER, stroke: BLUE, 'stroke-width': 1.6 }, dot.g); el('circle', { r: 0.9, fill: BLUE }, dot.g);
       featTag(dot.g, 'nav:' + n.id);
       const mo = (n.morse || morseCode(n.id));
+      if (opts.vorBox === false) continue;
       const bx = label('navbox', n.x, n.y, (g) => {
         const t0 = T(g, 0, -13, n.type, { size: 8.5, weight: 700, fill: BLUE }), t1 = T(g, 0, -1.5, n.name, { size: 10, weight: 700, fill: BLUE, ls: '.3px' }), t2 = T(g, 0, 11, `${n.freq} ${n.id}`, { size: 10, weight: 700, fill: BLUE, anchor: 'start' });
         let w2 = 0; try { w2 = t2.getComputedTextLength(); } catch { /* not drawn */ } if (!w2) w2 = (n.freq.length + n.id.length + 1) * 6.2;
@@ -542,7 +543,8 @@ export function createChart(host, opts = {}) {
         g.insertBefore(el('rect', { x: -9, y: -17, width: 18, height: 7, fill: PAPER }), t0);
       }, { feat: 'nav:' + n.id });
       // the box: up and to the right of the station by default, else the other corners
-      bx.cands = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => ({ x: n.x, y: n.y, fx: (b) => [sx > 0 ? 30 : -b.w - 30, sy < 0 ? -b.y - b.h - 30 : -b.y + 30] }));
+      if (opts.film) bx.cands = [{ x: n.x + 1.5, y: n.y - R - 0.2, fx: (b) => [-b.w / 2, -b.y + 5] }];   // in a video: below the rose, clear of the airport
+      else bx.cands = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => ({ x: n.x, y: n.y, fx: (b) => [sx > 0 ? 30 : -b.w - 30, sy < 0 ? -b.y - b.h - 30 : -b.y + 30] }));
     }
   }
 

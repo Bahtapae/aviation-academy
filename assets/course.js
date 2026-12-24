@@ -812,7 +812,7 @@ window.AACourse = (() => {
         </div>
       </section>
       <section class="bvids" id="as-videos" aria-labelledby="asv-h">
-        <div class="bv-hd"><h2 id="asv-h">Videos: airspace, from zero</h2><span class="small bv-count">55 short videos, about 2 minutes each</span><span class="small">Eleven parts of five, in order. Start with the first one if you have never heard the word airspace. Same region, chart and airports as Study. Pending CFI review.</span></div>
+        <div class="bv-hd"><h2 id="asv-h">Videos: airspace, from zero</h2><span class="small bv-count">65 short videos, about 2 minutes each</span><span class="small">Thirteen parts of five, in order. Start with the first one if you have never heard the word airspace. Same region, chart and airports as Study. Pending CFI review.</span></div>
         <div class="bv-body"><p class="small">Loading the video list…</p></div>
       </section>
       <section class="ck-sources" aria-labelledby="as-src-h">
@@ -851,6 +851,10 @@ window.AACourse = (() => {
           <p class="ck-count" id="nv-status">${best != null ? `Your best Test: ${best} of ${NAV_QS}. ` : ''}${d ? `You have done ${d} of ${NAV_PARTS} Study parts. ` : ''}Progress and your nav log are saved in this browser.</p>
         </div>
       </section>
+      <section class="bvids" id="nv-videos" aria-labelledby="nvv-h">
+        <div class="bv-hd"><h2 id="nvv-h">Videos: charts and navigation, from zero</h2><span class="small bv-count">75 short videos, about 2 minutes each</span><span class="small">Fifteen parts of five, in order. Start with the first one if you have never held a chart. Same region, chart and trip as Study. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="nv-src-h">
         <h2 id="nv-src-h">What’s real and what’s made up</h2>
         <ul>
@@ -863,6 +867,7 @@ window.AACourse = (() => {
       </section>
       ${sectionNav('navigation')}
     </div>`;
+    if (window.AANavigationVideos) window.AANavigationVideos.mount($main.querySelector('#nv-videos'));
   }
   // ---------- SECTION 11: Plan a complete flight, one practice cross-country in ten steps, then four capstones (planning/) ----------
   // The store: { v: 1, scenarios: { 'practice-tqe-sux': { steps: { '1'..'10': { done } } } }, caps: { 'cap-1'..: { best } },

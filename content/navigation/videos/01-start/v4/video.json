@@ -1,0 +1,808 @@
+{
+ "id": "nv-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "From the land to the chart",
+ "music": 3,
+ "poster": 8.0,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The land becomes a chart",
+   "about": "The land in 3D from the southeast; lake, town, highway and mountains are named; then the chart fades in on top of the land, line on line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      14.5,
+      -9.5,
+      11500
+     ],
+     "t": [
+      -3.5,
+      0.4,
+      1400
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "trees": false,
+    "chart": [
+     {
+      "t": "@a2+0.3",
+      "k": 0
+     },
+     {
+      "t": "@a2>We put a drawing of the same land on top of it.+0.04",
+      "k": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>This is the land around Aviationary, from high up.+0.04",
+       "@a2"
+      ],
+      "text": "Lake",
+      "p": [
+       6.2,
+       -1.8,
+       1450
+      ],
+      "dy": -120,
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a1>This is the land around Aviationary, from high up. A lake.+0.04",
+       "@a2"
+      ],
+      "text": "Town",
+      "p": [
+       -2.1,
+       -2.2,
+       1450
+      ],
+      "dy": 140,
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a1>This is the land around Aviationary, from high up. A lake. A town.+0.04",
+       "@a2"
+      ],
+      "text": "Highway",
+      "p": [
+       3.2,
+       -4.17,
+       1450
+      ],
+      "dy": 130,
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a1>This is the land around Aviationary, from high up. A lake. A town. A highway.+0.04",
+       "@a2"
+      ],
+      "text": "Mountains",
+      "p": [
+       -14,
+       3,
+       5200
+      ],
+      "dy": -80,
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a2>We put a drawing of the same land on top of it. Every line lies exactly where the real thing is.+0.04",
+       "@end"
+      ],
+      "text": "The chart",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is the land around Aviationary, from high up. A lake. A town. A highway. And the mountains to the west. Now watch closely.",
+     "cite": []
+    },
+    {
+     "id": "a2",
+     "text": "We put a drawing of the same land on top of it. Every line lies exactly where the real thing is. This drawing is your chart, the most important picture you take with you.",
+     "cite": [
+      "phak-16-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The sectional",
+   "about": "The whole practice chart; the name sectional; a small bar shows one inch on paper and about seven nautical miles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -42,
+       -38,
+       64,
+       32
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "mef": true,
+      "vorBox": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Pilots who fly by looking outside mostly {use|yooz} one kind: the sectional chart. For short: a sectional. The scale is always the same. One inch on the paper is+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"653\" y=\"880\" width=\"614\" height=\"86\" rx=\"17\" fill=\"#fff\" stroke=\"#FF5E1A\" stroke-width=\"5\"/><text x=\"960\" y=\"944\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#FF5E1A\">1 inch = 6.86 NM</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Pilots who fly by looking outside mostly {use|yooz} one kind:+0.04",
+       "@end"
+      ],
+      "text": "Sectional chart",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Pilots who fly by looking outside mostly {use|yooz} one kind: the sectional chart. For short: a sectional. The scale is always the same. One inch on the paper is {6.86|six point eight six} nautical miles on the ground. Almost {7|seven}.",
+     "cite": [
+      "phak-16-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Colors with a meaning",
+   "about": "The chart near Aviationary: the town, the lake, a road, the hills and the airport symbol are ringed one after another",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -17,
+       -7.3,
+       9,
+       7.3
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@c1>Nothing on it is there to look pretty.+0.04",
+         "@c1>Nothing on it is there to look pretty. Yellow is a town.+0.04"
+        ],
+        "x": -2.0,
+        "y": -2.2,
+        "r": 110
+       },
+       {
+        "t": [
+         "@c1>Nothing on it is there to look pretty. Yellow is a town.+0.04",
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water.+0.04"
+        ],
+        "x": 6.2,
+        "y": -1.8,
+        "r": 190
+       },
+       {
+        "t": [
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water.+0.04",
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road.+0.04"
+        ],
+        "x": -7.2,
+        "y": 0.75,
+        "r": 80
+       },
+       {
+        "t": [
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road.+0.04",
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills.+0.04"
+        ],
+        "x": -13.6,
+        "y": -2.6,
+        "r": 170
+       },
+       {
+        "t": [
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills.+0.04",
+         "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills. The round symbols are airports.+0.04"
+        ],
+        "x": 0,
+        "y": 0,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Nothing on it is there to look pretty.+0.04",
+       "@c1>Nothing on it is there to look pretty. Yellow is a town.+0.04"
+      ],
+      "text": "Yellow: a town",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Nothing on it is there to look pretty. Yellow is a town.+0.04",
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water.+0.04"
+      ],
+      "text": "Blue: water",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water.+0.04",
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road.+0.04"
+      ],
+      "text": "Black line: a road",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road.+0.04",
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills.+0.04"
+      ],
+      "text": "Brown lines: hills",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills.+0.04",
+       "@end"
+      ],
+      "text": "Round symbols: airports",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Nothing on it is there to look pretty. Yellow is a town. Blue is water. A black line is a road. Brown lines are hills. The round symbols are airports. We will learn them all, one by one.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Turn the chart",
+   "about": "The chart lies on the land, north at the top; then the picture turns until west is at the top, the way the airplane flies",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -7.0,
+      -3.2,
+      38000
+     ],
+     "t": [
+      -7.0,
+      1.4,
+      1500
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 1.1,
+      "drop": false,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.5,
+         0.67,
+         6000
+        ],
+        "hdg": 276
+       }
+      ]
+     }
+    },
+    "trees": false,
+    "houses": false,
+    "chart": [
+     {
+      "t": -1,
+      "k": 1
+     }
+    ],
+    "cams": [
+     {
+      "t0": "@k1>One trick. On paper, north is always at the top. But you may be flying west.+0.04",
+      "t1": "@k1>One trick. On paper, north is always at the top. But you may be flying west. Then turn the chart, until the way you fly is at the top. Now-0.3",
+      "p": [
+       -2.4,
+       0.9,
+       38000
+      ],
+      "t": [
+       -7.0,
+       1.4,
+       1500
+      ],
+      "hfov": 50
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@k1>One trick. On paper,+0.04",
+       "@k1>One trick. On paper, north is always at the top. But you may be flying west.+0.04"
+      ],
+      "text": "North at the top",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@k1>One trick. On paper, north is always at the top. But you may be flying west.+0.04",
+       "@end"
+      ],
+      "text": "Your way at the top",
+      "xy": [
+       880,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@k1>One trick. On paper, north is always at the top. But you may be flying west. Then turn the chart, until the way you fly is at the top.+0.04",
+       "@end"
+      ],
+      "text": "Left",
+      "xy": [
+       260,
+       560
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@k1>One trick. On paper, north is always at the top. But you may be flying west. Then turn the chart, until the way you fly is at the top. Now left on the chart is left out of the window.+0.04",
+       "@end"
+      ],
+      "text": "Right",
+      "xy": [
+       1660,
+       560
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "One trick. On paper, north is always at the top. But you may be flying west. Then turn the chart, until the way you fly is at the top. Now left on the chart is left out of the window. And right is right.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Find the place on the chart",
+   "about": "The view from the air: town, highway and lake, with labels",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.4,
+      -4.4,
+      3500
+     ],
+     "t": [
+      2.0,
+      -1.5,
+      1450
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "trees": true,
+    "treesR": 2.4,
+    "words": [
+     {
+      "t": [
+       "@d1>Try it. Here is the view from the window.+0.04",
+       "@end"
+      ],
+      "text": "Town",
+      "p": [
+       -1.8,
+       -2.2,
+       1450
+      ],
+      "dy": -130,
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Try it. Here is the view from the window. A town,+0.04",
+       "@end"
+      ],
+      "text": "Highway",
+      "p": [
+       -2.93,
+       -4.1,
+       1450
+      ],
+      "dx": 40,
+      "dy": 140,
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Try it. Here is the view from the window. A town, with a highway next to it, and+0.04",
+       "@end"
+      ],
+      "text": "Lake",
+      "p": [
+       6.4,
+       -1.5,
+       1450
+      ],
+      "dy": -110,
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Try it. Here is the view from the window. A town, with a highway next to it, and a lake behind. Now look at the chart. Can you find that place?",
+     "cite": [],
+     "wait": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@d1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "There it is",
+   "about": "The chart: the town, the highway and the lake light up",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -13,
+       -7.6,
+       11,
+       5.9
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@d2>There.+0.04",
+         null
+        ],
+        "x": -2.0,
+        "y": -2.2,
+        "r": 105
+       },
+       {
+        "t": [
+         "@d2>There. The yellow town,+0.04",
+         null
+        ],
+        "x": -3.0,
+        "y": 2.4,
+        "r": 70,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d2>There. The yellow town, the double line of the highway,+0.04",
+         null
+        ],
+        "x": 6.2,
+        "y": -1.8,
+        "r": 205,
+        "tone": "green"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "There!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "There. The yellow town, the double line of the highway, the blue lake. Pilots do exactly this, all the time.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "A real chart for a real flight",
+   "about": "The practice chart with a large note: practice only; then: real flights need a current chart, new ones every 56 days",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>One thing to remember. Our chart is invented, for-0.56",
+       "@e1>One thing to remember. Our chart is invented, for practice only.+0.04"
+      ],
+      "text": "Practice only",
+      "xy": [
+       960,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>One thing to remember. Our chart is invented, for practice only. For a real flight, you need the real one, and+0.04",
+       "@end"
+      ],
+      "text": "Real flight: a current chart",
+      "xy": [
+       960,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>One thing to remember. Our chart is invented, for practice only. For a real flight, you need the real one, and it must be current. Towers, roads and airspace change all the time. So+0.04",
+       "@end"
+      ],
+      "text": "A new one every 56 days",
+      "xy": [
+       960,
+       580
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One thing to remember. Our chart is invented, for practice only. For a real flight, you need the real one, and it must be current. Towers, roads and airspace change all the time. So new charts come out every {56|fifty-six} days.",
+     "cite": [
+      "cug-43"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

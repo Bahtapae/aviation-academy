@@ -20,7 +20,7 @@ const TINT = { oth: '#2F8C9C', p1: '#2F8C9C', p2: '#E0B23A', p3: '#C9503F', p4: 
 
 // a lighter copy of a mesh for an airplane that is small on the screen: corners closer together than g metres become one
 const LIGHTER = new Map();
-function lighter(geo, g, M) {
+export function lighter(geo, g, M) {
   const key = geo.uuid + g.toFixed(4); if (LIGHTER.has(key)) return LIGHTER.get(key);
   const P = geo.attributes.position, n = P.count, id = new Int32Array(n), seen = new Map(), v = new THREE.Vector3(), I = geo.index, out = [], tri = new Set();
   for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); if (M) v.applyMatrix4(M); const k = Math.round(v.x / g) * 73856093 ^ Math.round(v.y / g) * 19349663 ^ Math.round(v.z / g) * 83492791; const q = seen.get(k); if (q === undefined) { seen.set(k, i); id[i] = i; } else id[i] = q; }

@@ -5,8 +5,9 @@
 //   Section 4, Aircraft Systems and Manuals: 25 videos (content/systems/videos/), #/course/systems, AASystemsVideos.
 //   Section 5, Weight, Balance and Performance: 25 videos (content/performance/videos/), #/course/performance, AAPerformanceVideos.
 //   Section 7, Airports and radio communication: 55 videos about the radio (content/airports/videos/), #/course/airports, AAAirportsVideos.
-//   Section 8, Airspace and the rules of the air: 55 videos (content/airspace/videos/), #/course/airspace, AAAirspaceVideos.
-//     The video files of Sections 4 to 8 are on Bunny Stream (the Pages site is near its 1 GB limit): index.json gives each one a `url`;
+//   Section 8, Airspace and the rules of the air: 65 videos (content/airspace/videos/), #/course/airspace, AAAirspaceVideos.
+//   Section 9, Charts and navigation: 75 videos (content/navigation/videos/), #/course/navigation, AANavigationVideos.
+//     The video files of Sections 4 to 9 are on Bunny Stream (the Pages site is near its 1 GB limit): index.json gives each one a `url`;
 //     captions, posters and transcripts are still served from the repo.
 // The list (index.json) is fetched once, the posters load lazily, and a video file is only requested when the student
 // presses play.
@@ -132,4 +133,5 @@
   window.AAPerformanceVideos = player({ base: 'content/performance/videos/', key: 'aviation-academy-performance-videos-v1', name: 'The performance section', tryHref: 'performance/#study', tryText: 'Try it in Study' });
   window.AAAirportsVideos = player({ base: 'content/airports/videos/', key: 'aviation-academy-airports-videos-v1', name: 'The airports and radio section', tryHref: 'airports/#study', tryText: 'Try it in Study' });
   window.AAAirspaceVideos = player({ base: 'content/airspace/videos/', key: 'aviation-academy-airspace-videos-v1', name: 'The airspace section', tryHref: 'airspace/#study', tryText: 'Try it in Study' });
+  window.AANavigationVideos = player({ base: 'content/navigation/videos/', key: 'aviation-academy-navigation-videos-v1', name: 'The charts and navigation section', tryHref: 'navigation/#study', tryText: 'Try it in Study' });
 })();

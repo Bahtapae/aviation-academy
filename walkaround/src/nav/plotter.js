@@ -55,11 +55,11 @@ export function createPlotter(chart, { tools = null } = {}) {
   const nm = el('g', { class: 'nm' }, body), sm = el('g', { class: 'sm' }, body);
   for (let i = 0; i <= LEN; i++) { const x = -LEN / 2 + i, L5 = i % 5 === 0, L10 = i % 10 === 0; el('path', { class: 'tk' + (L5 ? ' b' : ''), d: `M${f(x)},0V${L10 ? 0.9 : L5 ? 0.65 : 0.38}` }, nm);
     if (L5 && i < LEN) { const t = el('text', { x: f(x), y: 1.55, 'font-size': 0.62, 'text-anchor': 'middle' }, nm); t.textContent = String(i); } }
-  { const t = el('text', { x: -LEN / 2 + 0.4, y: 2.35, 'font-size': 0.5, class: 'lbl' }, nm); t.textContent = 'NAUTICAL MILES · this chart’s scale'; }
+  for (const k of [1.5, 5.5]) { const t = el('text', { x: -LEN / 2 + 5 * k, y: 1.5, 'font-size': 0.44, 'text-anchor': 'middle', class: 'lbl' }, nm); t.textContent = 'NAUTICAL MILES'; }
   const SMN = Math.floor(LEN / NM_PER_SM);
   for (let i = 0; i <= SMN; i++) { const x = -LEN / 2 + i * NM_PER_SM, L5 = i % 5 === 0, L10 = i % 10 === 0; el('path', { class: 'tk' + (L5 ? ' b' : ''), d: `M${f(x)},${H}V${f(H - (L10 ? 0.9 : L5 ? 0.65 : 0.38))}` }, sm);
     if (L5 && i < SMN) { const t = el('text', { x: f(x), y: f(H - 1.05), 'font-size': 0.58, 'text-anchor': 'middle' }, sm); t.textContent = String(i); } }
-  { const t = el('text', { x: LEN / 2 - 0.4, y: f(H - 1.75), 'font-size': 0.5, 'text-anchor': 'end', class: 'lbl' }, sm); t.textContent = 'STATUTE MILES'; }
+  for (const k of [1.5, 5.5, 9.5]) { const t = el('text', { x: -LEN / 2 + 5 * k * NM_PER_SM, y: f(H - 1.1), 'font-size': 0.42, 'text-anchor': 'middle', class: 'lbl' }, sm); t.textContent = 'STATUTE MILES'; }
   // the protractor: a tick every degree, longer every 5 and 10; two rows of numbers. Outer row: the true course when you
   // fly toward the right-hand end (its arrow points there); inner row: toward the left-hand end.
   const pro = el('g', { class: 'pro' }, body);

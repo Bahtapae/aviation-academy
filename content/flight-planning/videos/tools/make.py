@@ -195,7 +195,9 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             # Section 6's shots, second version: land, clouds (content/weather/videos/art), airplane, report cards
             'wxf': ['wxf.js', 'wxland.js', 'wx2d.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../plane2.js', '../../home/stage.js'],
             # Section 7's radio shots: its own airports, tower and Cessnas, the radio, the frequencies, who is talking
-            'rxf': ['rxf.js', 'rxworld.js', 'rxcards.js', 'rxart.js', 'rxf.css.js', 'rxenv.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../ap/scene.js', '../../ap/land.js', '../../ap/diagram.js', '../../ap/airports.json', '../../plane2.js', '../../home/stage.js']}
+            'rxf': ['rxf.js', 'rxworld.js', 'rxcards.js', 'rxart.js', 'rxf.css.js', 'rxenv.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../ap/scene.js', '../../ap/land.js', '../../ap/diagram.js', '../../ap/airports.json', '../../plane2.js', '../../home/stage.js',
+                    # Section 9's land, instruments and chart card
+                    'nvworld.js', 'nvcards.js', 'ascards.js']}
 def demo_build_hash(demo=None):
     # a shot is recorded again only when its own demo's code, the demo page's styles or its settings change
     files = ([] if demo in ('aero', 'wx', 'sys', 'wbf', 'wboard', 'wend', 'wxf', 'rxf') else [os.path.join(REPO, 'walkaround', 'plan-demo.html')]) + [os.path.join(SRC, f) for f in DEMO_SRC.get(demo, [])]

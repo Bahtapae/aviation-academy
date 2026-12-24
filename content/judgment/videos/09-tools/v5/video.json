@@ -1,0 +1,700 @@
+{
+ "id": "jd-9-v5",
+ "module": 9,
+ "n": 5,
+ "type": "Your turn",
+ "title": "You are not alone up there",
+ "music": 4,
+ "poster": 30.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Resources",
+   "about": "Maya looks around; the word resources",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>All these tools have one mistake in common. They look as if you had to do-0.06",
+       "@a1>All these tools have one mistake in common. They look as if you had to do everything alone. But that is not true. Even when you sit alone in the airplane,+0.04"
+      ],
+      "text": "“I do it all alone”",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>All these tools have one mistake in common. They look as if you had to do everything alone. But that is not true. Even when you sit alone in the airplane,-0.06",
+       "@a1>All these tools have one mistake in common. They look as if you had to do everything alone. But that is not true. Even when you sit alone in the airplane, there is a lot of help, inside and outside of the airplane. The FAA calls it+0.04"
+      ],
+      "text": "There is help!",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>All these tools have one mistake in common. They look as if you had to do everything alone. But that is not true. Even when you sit alone in the airplane, there is a lot of help, inside and outside of the airplane. The FAA calls it-0.06",
+       "@end"
+      ],
+      "text": "Resources: your help",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "All these tools have one mistake in common. They look as if you had to do everything alone. But that is not true. Even when you sit alone in the airplane, there is a lot of help, inside and outside of the airplane. The FAA calls it resources.",
+     "cite": [
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your passenger",
+   "about": "Sam reads from a clipboard, Maya listens",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam",
+      "keys": [
+       {
+        "t": "@b1>Help number {1|one} sits next to you. Your passenger cannot fly, but has {2|two} eyes, and a voice. Sam, please look for other airplanes. Sam, please read the checklist to me.+0.04",
+        "look": [
+         -2.748,
+         1.24,
+         1.7
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride+clip",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>Help number {1|one} sits next to you. Your passenger cannot fly, but has {2|two} eyes, and a voice. Sam,+0.04",
+        "pose": "ride",
+        "look": [
+         -1.348,
+         3.665,
+         1.8
+        ],
+        "hold": {},
+        "mood": "calm"
+       },
+       {
+        "t": "@b1>Help number {1|one} sits next to you. Your passenger cannot fly, but has {2|two} eyes, and a voice. Sam, please look for other airplanes. Sam,+0.04",
+        "pose": "ride+clip",
+        "look": null,
+        "hold": {
+         "L": {
+          "kind": "clipboard"
+         }
+        },
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Help number {1|one} sits next to you. Your passenger cannot fly, but has-0.06",
+       "@end"
+      ],
+      "text": "1: your passenger",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Help number {1|one} sits next to you. Your passenger cannot fly, but has {2|two} eyes, and a voice. Sam, please look for other airplanes. Sam, please read the checklist to me. Then Sam is not bored, and you have {2|two} more eyes. Most passengers love to have a job.",
+     "cite": [
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The checklist",
+   "about": "Jordan reads a checklist in the airplane on the ramp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "ride+clip",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "say": [
+       [
+        "@c1>Help number {2|two} is made of paper. The checklist. It never forgets, and it is never tired.+0.04",
+        "@c1>Help number {2|two} is made of paper. The checklist. It never forgets, and it is never tired. Say each line out loud, and touch the thing that you check.+0.04"
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Help number {2|two} is made of paper.-0.06",
+       "@c1>Help number {2|two} is made of paper. The checklist. It never forgets, and it is never tired.+0.04"
+      ],
+      "text": "2: the checklist",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>Help number {2|two} is made of paper. The checklist. It never forgets, and it is never tired.-0.06",
+       "@end"
+      ],
+      "text": "Say it, and touch it",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Help number {2|two} is made of paper. The checklist. It never forgets, and it is never tired. Say each line out loud, and touch the thing that you check. Then your eyes, your mouth and your hand must all agree. If somebody interrupts you, begin again at the top.",
+     "cite": [
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The radio",
+   "about": "Maya talks on the radio",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "say": [
+       [
+        "@d1>Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close. And Flight Service can tell you the newest weather. Nobody will laugh at you.+0.04",
+        "@d1>Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close. And Flight Service can tell you the newest weather. Nobody will laugh at you. You only have to press the button,+0.64"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.298,
+       2.02,
+       1.6
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       90,
+       590
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "rows": [
+       {
+        "k": "3",
+        "name": "Controllers",
+        "t": "@d1>Help number {3|three} is on the radio.-0.06",
+        "q": "Airplanes, weather, airports",
+        "tq": "@d1>Help number {3|three} is on the radio. The controllers see more than you do:-0.06"
+       },
+       {
+        "k": "+",
+        "name": "Flight Service",
+        "t": "@d1>Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close.-0.06",
+        "q": "The newest weather",
+        "tq": "@d1>Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close. And Flight Service can tell you-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close. And Flight Service can tell you the newest weather. Nobody will laugh at you. You only have to press the button,-0.26",
+       "@end"
+      ],
+      "text": "Press the button, and ask",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Help number {3|three} is on the radio. The controllers see more than you do: other airplanes, and the weather behind the hills. They know which airport is close. And Flight Service can tell you the newest weather. Nobody will laugh at you. You only have to press the button, and ask.",
+     "cite": [
+      "phak-2-23",
+      "aim-7-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your toolbox",
+   "about": "Four tools beside Lee",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "At a stop: the 5 Ps",
+        "t": "@e1>Now your toolbox is full. For the stops:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Every minute: the 3 Ps",
+        "t": "@e1>Now your toolbox is full. For the stops: the {5|five} Ps. For every minute:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "A problem: DECIDE",
+        "t": "@e1>Now your toolbox is full. For the stops: the {5|five} Ps. For every minute: see it, think, do it. For a problem:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Always: ask for help",
+        "t": "@e1>Now your toolbox is full. For the stops: the {5|five} Ps. For every minute: see it, think, do it. For a problem: DECIDE. And always:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now your toolbox is full. For the stops: the {5|five} Ps. For every minute: see it, think, do it. For a problem: DECIDE. And always: the people who can help you. You do not need all of them every day. But you know where they are, before you need them.",
+     "cite": [
+      "phak-2-13",
+      "phak-2-15",
+      "phak-2-18",
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: “Please do nothing”; “Please look for airplanes”. The answer: “Please look for airplanes”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You are in the traffic pattern, and-0.06",
+        "text": "“Please do nothing”"
+       },
+       {
+        "t": "@g1>Your turn. You are in the traffic pattern, and you have a lot to do.-0.06",
+        "text": "“Please look for airplanes”"
+       }
+      ],
+      "q": "Sam wants to help",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You are in the traffic pattern, and you have a lot to do. Sam wants to help. What do you say?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Please look for other airplanes, and tell me when you see one.",
+     "cite": [
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

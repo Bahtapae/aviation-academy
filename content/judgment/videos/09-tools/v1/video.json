@@ -1,0 +1,787 @@
+{
+ "id": "jd-9-v1",
+ "module": 9,
+ "n": 1,
+ "type": "Start here",
+ "title": "Decide five times, not once",
+ "music": 0,
+ "poster": 57.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Decided once?",
+   "about": "Maya and Sam get ready at the airplane; the light changes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "hips",
+      "mood": "smile",
+      "look": "sam",
+      "keys": [
+       {
+        "t": "@a1>Many people think, a pilot decides once: go, or no-go. Then the decision is over, and the flight simply runs. But the world does not stand still.+0.04",
+        "mood": "think",
+        "look": [
+         -20,
+         20,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.2,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Many people think, a pilot decides once:-0.06",
+       "@a1>Many people think, a pilot decides once: go, or no-go. Then the decision is over, and the flight simply runs.+0.04"
+      ],
+      "text": "Go, or no-go? Once?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Many people think, a pilot decides once: go, or no-go. Then the decision is over, and the flight simply runs.-0.06",
+       "@end"
+      ],
+      "text": "The world does not stand still",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Many people think, a pilot decides once: go, or no-go. Then the decision is over, and the flight simply runs. But the world does not stand still. The wind turns. The clouds come. And you get tired. What was a good idea at {9|nine} can be a bad idea at {11|eleven}.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Decision points",
+   "about": "Lee; the words decision points, 5 stops",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@b1>So pilots do it another way. They put-0.06",
+       "@b1>So pilots do it another way. They put small stops into the flight, where they ask again: is it still a good idea? These stops are called-0.06"
+      ],
+      "text": "Small stops",
+      "xy": [
+       1340,
+       340
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>So pilots do it another way. They put small stops into the flight, where they ask again:-0.06",
+       "@b1>So pilots do it another way. They put small stops into the flight, where they ask again: is it still a good idea? These stops are called decision points.-0.06"
+      ],
+      "text": "“Still a good idea?”",
+      "xy": [
+       1340,
+       510
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>So pilots do it another way. They put small stops into the flight, where they ask again: is it still a good idea? These stops are called-0.06",
+       "@end"
+      ],
+      "text": "Decision points",
+      "xy": [
+       1340,
+       340
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>So pilots do it another way. They put small stops into the flight, where they ask again: is it still a good idea? These stops are called decision points.-0.06",
+       "@end"
+      ],
+      "text": "5 stops in every flight",
+      "xy": [
+       1340,
+       510
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So pilots do it another way. They put small stops into the flight, where they ask again: is it still a good idea? These stops are called decision points. There are {5|five} of them, and you know before the flight where they are. Like the stops of a bus.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Five stops",
+   "about": "A flight as a line with five stops; the airplane moves from stop to stop",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "line",
+      "box": [
+       140,
+       470,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1640,
+      "pts": [
+       {
+        "t": "@c1>Stop {1|one}:-0.06",
+        "x": 0.05,
+        "text": ""
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}:-0.06",
+        "x": 0.27,
+        "text": ""
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}:-0.06",
+        "x": 0.5,
+        "text": ""
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}:-0.06",
+        "x": 0.73,
+        "text": ""
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}: before you go down. And stop {5|five}:-0.06",
+        "x": 0.95,
+        "text": ""
+       }
+      ],
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 0.05
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}:-0.86",
+        "x": 0.27
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}:-0.86",
+        "x": 0.5
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}:-0.86",
+        "x": 0.73
+       },
+       {
+        "t": "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}: before you go down. And stop {5|five}:-0.86",
+        "x": 0.95
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Stop {1|one}:-0.06",
+       "@end"
+      ],
+      "text": "At home",
+      "xy": [
+       270,
+       735
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "Before takeoff",
+      "xy": [
+       580,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}:-0.06",
+       "@end"
+      ],
+      "text": "Halfway",
+      "xy": [
+       960,
+       735
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}:-0.06",
+       "@end"
+      ],
+      "text": "Before descent",
+      "xy": [
+       1330,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}: before you go down. And stop {5|five}:-0.06",
+       "@end"
+      ],
+      "text": "Before the pattern",
+      "xy": [
+       1640,
+       735
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Stop, and ask again",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Stop {1|one}: at home, before you go out of the door. Stop {2|two}: at the runway, before the takeoff. Stop {3|three}: in the middle of the way, or every hour. Stop {4|four}: before you go down. And stop {5|five}: just before you join the traffic at the airport.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The easiest no",
+   "about": "Maya at home with a cup of coffee, she looks at a tablet and shakes her head",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0.25,
+       0
+      ],
+      "face": 170,
+      "pose": "sit+mug",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "armchair",
+      "at": [
+       -0.9,
+       0.3,
+       0
+      ],
+      "face": 170
+     },
+     {
+      "kind": "table",
+      "at": [
+       0.4,
+       0.3,
+       0
+      ],
+      "face": 0,
+      "r": 0.38
+     },
+     {
+      "kind": "tablet",
+      "at": [
+       0.4,
+       0.3,
+       0.74
+      ],
+      "face": 200
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.0,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "morning",
+    "words": [
+     {
+      "t": [
+       "@d1>Which one is the best? The first one. At home,-0.06",
+       "@end"
+      ],
+      "text": "Here, “no” is easy",
+      "xy": [
+       1340,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Which one is the best? The first one. At home, it is easy to say no. You are warm, nobody sits in the airplane, and the coffee is still hot. The FAA says: the easiest place to cancel a flight is before you walk out of the door. After that, it gets harder with every step.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The hardest no",
+   "about": "Evening: Maya looks tired in the cockpit",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "tired",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@e1>And which one is the hardest? The last ones. You are tired from the long way. The runway is so close. And you take everything as it comes: strong wind, a short runway. The FAA calls that acceptance mode.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "sleepy",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.348,
+       1.933,
+       1.5
+      ]
+     }
+    ],
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@e1>And which one is the hardest? The last ones. You are tired from the long way.-0.06",
+       "@e1>And which one is the hardest? The last ones. You are tired from the long way. The runway is so close. And you take everything as it comes: strong wind, a short runway. The FAA calls that+0.04"
+      ],
+      "text": "“So close …”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>And which one is the hardest? The last ones. You are tired from the long way. The runway is so close. And you take everything as it comes: strong wind, a short runway. The FAA calls that-0.06",
+       "@end"
+      ],
+      "text": "Tired: you accept everything",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And which one is the hardest? The last ones. You are tired from the long way. The runway is so close. And you take everything as it comes: strong wind, a short runway. The FAA calls that acceptance mode. So right there, wake up, and ask again.",
+     "cite": [
+      "phak-2-13",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: At the runway; At home. The answer: At home",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Where is it the easiest-0.06",
+        "text": "At the runway"
+       },
+       {
+        "t": "@g1>Your turn. Where is it the easiest to say:-0.06",
+        "text": "At home"
+       }
+      ],
+      "q": "“Today I do not fly”",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Where is it the easiest to say: today I do not fly?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "At home, before you walk out of the door.",
+     "cite": [
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

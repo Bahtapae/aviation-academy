@@ -1,0 +1,812 @@
+{
+ "id": "nv-12-v5",
+ "module": 12,
+ "n": 5,
+ "type": "Practice and recap",
+ "title": "How far? And a surprise",
+ "music": 1,
+ "poster": 66,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The dots",
+   "about": "The needle moves out step by step: 2, 4, 6 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       90,
+       150,
+       820
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 780,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 287
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 0,
+        "flag": "FROM"
+       },
+       {
+        "t": "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees.+0.54",
+        "dev": 2,
+        "flag": "FROM",
+        "d": 0.6
+       },
+       {
+        "t": "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}.+0.34",
+        "dev": 4,
+        "flag": "FROM",
+        "d": 0.6
+       },
+       {
+        "t": "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}. The first dot: {4|four}.+0.34",
+        "dev": 6,
+        "flag": "FROM",
+        "d": 0.6
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@a1>The needle tells you more than left and right. It tells you how much. Do you see-0.06",
+         "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees.+0.04"
+        ],
+        "k": "dots"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The needle tells you more than left and right. It tells you-0.06",
+       "@end"
+      ],
+      "text": "How far off?",
+      "xy": [
+       1400,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is-0.06",
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees.+0.04"
+      ],
+      "text": "Each step: 2°",
+      "xy": [
+       1400,
+       390
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees.+0.54",
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}.+0.34"
+      ],
+      "text": "2°",
+      "xy": [
+       1400,
+       460
+      ],
+      "kind": "big",
+      "fs": 130
+     },
+     {
+      "t": [
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}.+0.34",
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}. The first dot: {4|four}.+0.34"
+      ],
+      "text": "4°",
+      "xy": [
+       1400,
+       460
+      ],
+      "kind": "big",
+      "fs": 130
+     },
+     {
+      "t": [
+       "@a1>The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}. The first dot: {4|four}.+0.34",
+       "@end"
+      ],
+      "text": "6°",
+      "xy": [
+       1400,
+       460
+      ],
+      "kind": "big",
+      "fs": 130
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The needle tells you more than left and right. It tells you how much. Do you see the small dots? Each step is {2|two} degrees. The edge of the circle: {2|two}. The first dot: {4|four}. The next one: {6|six}.",
+     "cite": [
+      "ifh-9",
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "At the stop",
+   "about": "The needle runs to its stop at the right side",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       90,
+       150,
+       820
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 780,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 287
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 6,
+        "flag": "FROM"
+       },
+       {
+        "t": 0.6,
+        "dev": 12,
+        "flag": "FROM",
+        "d": 2.0
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@b1>At the end, the needle stops. That means:-0.06",
+         null
+        ],
+        "k": "needle"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>At the end, the needle stops. That means:-0.06",
+       "@end"
+      ],
+      "text": "12° or more",
+      "xy": [
+       1400,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>At the end, the needle stops. That means: {12|twelve} degrees, or more. It can be {12|twelve}, and it can be {80|eighty}. You only know:-0.06",
+       "@end"
+      ],
+      "text": "Far away from the line",
+      "xy": [
+       1400,
+       470
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "At the end, the needle stops. That means: {12|twelve} degrees, or more. It can be {12|twelve}, and it can be {80|eighty}. You only know: far away from my line. So first turn the knob until the needle comes back.",
+     "cite": [
+      "ifh-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Narrow and wide",
+   "about": "Two lines spread from the station: at 30 miles half a mile apart, at 60 miles one mile",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 560L1740 390V730Z\" fill=\"#1D5FA8\" opacity=\".25\"/><path d=\"M260 560L1740 390M260 560L1740 730\" stroke=\"#1D5FA8\" stroke-width=\"9\"/><g transform=\"translate(250 575) scale(0.7)\"><ellipse cx=\"0\" cy=\"30\" rx=\"130\" ry=\"26\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-34\" width=\"68\" height=\"62\" fill=\"#F4F5F3\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-20\" width=\"68\" height=\"14\" fill=\"#E2572C\"/><ellipse cx=\"0\" cy=\"-36\" rx=\"86\" ry=\"15\" fill=\"#C6CCD0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M-17 -40L0 -120L17 -40Z\" fill=\"#FBFBF8\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And how many miles is that? You know it already: {1|one} in {60|sixty}.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1700 395V725\" stroke=\"#14181B\" stroke-width=\"9\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And how many miles is that? You know it already: {1|one} in {60|sixty}. {60|sixty} miles from the station, {1|one} degree is {1|one} mile. At-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M980 478V642\" stroke=\"#14181B\" stroke-width=\"9\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And how many miles is that? You know it already: {1|one} in {60|sixty}.-0.06",
+       "@end"
+      ],
+      "text": "60 miles: 1 mile",
+      "xy": [
+       1600,
+       820
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>And how many miles is that? You know it already: {1|one} in {60|sixty}. {60|sixty} miles from the station, {1|one} degree is {1|one} mile. At-0.06",
+       "@end"
+      ],
+      "text": "30 miles: half a mile",
+      "xy": [
+       980,
+       730
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>And how many miles is that? You know it already:-0.06",
+       "@end"
+      ],
+      "text": "1 degree, 1 in 60",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>And how many miles is that? You know it already: {1|one} in {60|sixty}. {60|sixty} miles from the station, {1|one} degree is {1|one} mile. At {30|thirty} miles, it is half a mile. So close to the station, the lines are very narrow, and the needle becomes-0.06",
+       "@end"
+      ],
+      "text": "Close: nervous",
+      "xy": [
+       380,
+       820
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And how many miles is that? You know it already: {1|one} in {60|sixty}. {60|sixty} miles from the station, {1|one} degree is {1|one} mile. At {30|thirty} miles, it is half a mile. So close to the station, the lines are very narrow, and the needle becomes nervous.",
+     "cite": [
+      "phak-16-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It does not know your nose",
+   "about": "An airplane turns once around on the spot; the instrument beside it does not move",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       90,
+       180,
+       760
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 720,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 287
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 4,
+        "flag": "FROM"
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@d2",
+         null
+        ],
+        "k": "needle"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1040 300)\"><rect width=\"720\" height=\"520\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(2.4)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1400,
+        "y": 560,
+        "rot": 0
+       },
+       {
+        "t": "@d1>Now the big surprise. Stay at the same place,+0.04",
+        "x": 1400,
+        "y": 560,
+        "rot": 0
+       },
+       {
+        "t": "@d1>Now the big surprise. Stay at the same place,+1.54",
+        "x": 1400,
+        "y": 560,
+        "rot": 120
+       },
+       {
+        "t": "@d1>Now the big surprise. Stay at the same place,+3.04",
+        "x": 1400,
+        "y": 560,
+        "rot": 240
+       },
+       {
+        "t": "@d1>Now the big surprise. Stay at the same place,+4.54",
+        "x": 1400,
+        "y": 560,
+        "rot": 360
+       },
+       {
+        "t": "@end",
+        "x": 1400,
+        "y": 560,
+        "rot": 360
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now the big surprise. Stay at the same place, and turn the airplane once around.+0.04",
+       "@d2"
+      ],
+      "text": "What does the needle do?",
+      "xy": [
+       1400,
+       190
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "Nothing!",
+      "xy": [
+       1400,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@d2>Nothing! It does not know where your nose points.+0.04",
+       "@end"
+      ],
+      "text": "It knows only your place",
+      "xy": [
+       1400,
+       910
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the big surprise. Stay at the same place, and turn the airplane once around. What does the needle do?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "d2",
+     "text": "Nothing! It does not know where your nose points. It only knows where you are. Many beginners get this wrong. So remember: the needle shows a place, not a direction.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "North or south?",
+   "about": "The instrument: 090, FROM, needle right; a small map: the line goes east, the airplane is north of it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       90,
+       180,
+       760
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 720,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 90
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 7,
+        "flag": "FROM"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1080,
+       330,
+       640
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "North or south?"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1000 340)\"><rect width=\"800\" height=\"500\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"120\" cy=\"330\" r=\"34\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"10\"/><path d=\"M154 330H760\" stroke=\"#FF5E1A\" stroke-width=\"13\"/><text x=\"730\" y=\"70\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#14181B\">N</text><path d=\"M730 150V90M712 112L730 88L748 112\" stroke=\"#14181B\" stroke-width=\"8\" fill=\"none\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2>North. Here is the trick:+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1440 530) rotate(90)\"><g transform=\"scale(1.7)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2>North. Here is the trick: imagine that you fly to the number at the top. To the east. The line is+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1440.0 600.0L1440.0 636.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M1440.0 664.0L1418.4 629.2L1461.6 629.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1440.0 600.0L1440.0 636.2\" stroke=\"#1257C4\" stroke-width=\"12\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "North of the line",
+      "xy": [
+       1400,
+       230
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e2>North. Here is the trick:-0.06",
+       "@end"
+      ],
+      "text": "Imagine you fly to the number",
+      "xy": [
+       1400,
+       920
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now you. At the top: {090|zero niner zero}. The flag: FROM. The needle: to the right. Are you north of the line, or south of it?",
+     "cite": [],
+     "wait": 3.2
+    },
+    {
+     "id": "e2",
+     "text": "North. Here is the trick: imagine that you fly to the number at the top. To the east. The line is on your right. Right of east is south. So the line is south of you, and you are north of it.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Next: fly with it",
+   "about": "The Cessna flies over the VOR station",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      0.35,
+      -1.5,
+      1800
+     ],
+     "t": [
+      0.9,
+      -0.62,
+      1520
+     ],
+     "hfov": 48
+    },
+    "planes": {
+     "you": {
+      "k": 0.06,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         1.35,
+         -0.55,
+         1880
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 12,
+        "p": [
+         0.55,
+         -0.45,
+         1880
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mk": 6,
+    "words": [
+     {
+      "t": [
+       "@f1>That is how you read a VOR. First-0.06",
+       "@f1>That is how you read a VOR. First the number at the top. Then the flag. Then the needle. In the next module,-0.06"
+      ],
+      "text": "Number, flag, needle",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@f1>That is how you read a VOR. First the number at the top. Then the flag. Then the needle. In the next module,-0.06",
+       "@end"
+      ],
+      "text": "Next: fly with it",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "That is how you read a VOR. First the number at the top. Then the flag. Then the needle. In the next module, you fly with it.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

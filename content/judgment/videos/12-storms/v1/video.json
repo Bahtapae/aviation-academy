@@ -1,0 +1,739 @@
+{
+ "id": "jd-12-v1",
+ "module": 12,
+ "n": 1,
+ "type": "Start here",
+ "title": "Read a thunderstorm from far away",
+ "music": 3,
+ "poster": 40.6,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Beautiful, and dangerous",
+   "about": "A huge thunderstorm over the land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -2,
+      -13,
+      6800
+     ],
+     "t": [
+      -26,
+      0,
+      9200
+     ],
+     "hfov": 56
+    },
+    "planes": {},
+    "mood": "grey",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -29,
+        1,
+        3300
+       ],
+       "w": 17,
+       "u": [
+        [
+         0,
+         1.7
+        ],
+        [
+         "@end",
+         2.0
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28.5,
+        1,
+        5200
+       ],
+       "w": 8,
+       "o": 0.8
+      }
+     ],
+     "bolts": [
+      {
+       "t": "@a1>From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains. It looks slow and quiet. But inside, the wind goes up and down at the same time. There is hail, ice+0.14",
+       "p": [
+        -28,
+        0
+       ]
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains.-0.06",
+       "@a1>From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains. It looks slow and quiet.+0.04"
+      ],
+      "text": "It looks slow and quiet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains. It looks slow and quiet.-0.06",
+       "@end"
+      ],
+      "text": "Inside: hail, ice, lightning",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains. It looks slow and quiet. But inside, the wind goes up and down at the same time. There is hail, ice and lightning. No airplane like yours should ever be in there.",
+     "cite": [
+      "aim-7-1-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "From top to bottom",
+   "about": "The same storm with four labels: anvil, tower, base, rain",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -2,
+      -13,
+      6800
+     ],
+     "t": [
+      -26,
+      0,
+      9200
+     ],
+     "hfov": 56
+    },
+    "planes": {},
+    "mood": "grey",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -29,
+        1,
+        3300
+       ],
+       "w": 17,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28.5,
+        1,
+        5200
+       ],
+       "w": 8,
+       "o": 0.8
+      }
+     ]
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1420.0 130.0L1361.7 143.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1330.0 150.0L1364.2 116.6L1375.1 165.8Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1420.0 130.0L1361.7 143.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1420.0 330.0L1112.5 330.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1080.0 330.0L1120.6 304.8L1120.6 355.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1420.0 330.0L1112.5 330.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle, the tower. Below,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1380.0 570.0L1111.8 623.6\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1080.0 630.0L1114.9 597.4L1124.7 646.7Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1380.0 570.0L1111.8 623.6\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle, the tower. Below, the base: dark and flat. And under the base hang grey curtains. That is-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1450.0 760.0L1101.9 695.9\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1070.0 690.0L1114.5 672.6L1105.4 722.1Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1450.0 760.0L1101.9 695.9\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side:-0.06",
+       "@end"
+      ],
+      "text": "1 Anvil",
+      "xy": [
+       1560,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle,-0.06",
+       "@end"
+      ],
+      "text": "2 Tower",
+      "xy": [
+       1560,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle, the tower. Below,-0.06",
+       "@end"
+      ],
+      "text": "3 Dark base",
+      "xy": [
+       1560,
+       570
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle, the tower. Below, the base: dark and flat. And under the base hang grey curtains. That is-0.06",
+       "@end"
+      ],
+      "text": "4 Rain",
+      "xy": [
+       1560,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So learn to read it, from the top to the bottom. At the top, there is often a flat hat that reaches far to one side: the anvil. In the middle, the tower. Below, the base: dark and flat. And under the base hang grey curtains. That is the rain.",
+     "cite": [
+      "aim-7-1-26",
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "You cannot see it",
+   "about": "Lee lifts a hand; the words: pretty does not mean harmless",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>How rough is it inside? Now comes the important part: you cannot see that. The FAA says, the look of a thunderstorm tells you nothing about the wind and the hail in it. A pretty one can be terrible.+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@c1-0.1",
+       "@c1>How rough is it inside? Now comes the important part: you cannot see that. The FAA says, the look of a thunderstorm tells you nothing about the wind and the hail in it.+0.04"
+      ],
+      "text": "How rough is it inside?",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>How rough is it inside? Now comes the important part:-0.06",
+       "@c1>How rough is it inside? Now comes the important part: you cannot see that. The FAA says, the look of a thunderstorm tells you nothing about the wind and the hail in it.+0.04"
+      ],
+      "text": "You cannot see it",
+      "xy": [
+       1340,
+       480
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>How rough is it inside? Now comes the important part: you cannot see that. The FAA says, the look of a thunderstorm tells you nothing about the wind and the hail in it.-0.06",
+       "@end"
+      ],
+      "text": "Pretty does not mean harmless",
+      "xy": [
+       1340,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "How rough is it inside? Now comes the important part: you cannot see that. The FAA says, the look of a thunderstorm tells you nothing about the wind and the hail in it. A pretty one can be terrible. So there is no nice little storm that you may fly through.",
+     "cite": [
+      "aim-7-1-26",
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Two signs",
+   "about": "A dark storm flashes again and again",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      4,
+      -13,
+      6500
+     ],
+     "t": [
+      -24,
+      1,
+      7900
+     ],
+     "hfov": 58
+    },
+    "planes": {},
+    "mood": "storm",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -29,
+        3,
+        3300
+       ],
+       "w": 16,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28.5,
+        3,
+        5200
+       ],
+       "w": 8,
+       "o": 0.8
+      }
+     ],
+     "bolts": [
+      {
+       "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}:+0.14",
+       "p": [
+        -28,
+        2
+       ]
+      },
+      {
+       "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}: lightning,+0.14",
+       "p": [
+        -28.5,
+        4
+       ]
+      },
+      {
+       "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}: lightning, again+0.54",
+       "p": [
+        -28,
+        2.6
+       ]
+      },
+      {
+       "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}: lightning, again and again. Then it is+0.34",
+       "p": [
+        -28.3,
+        3.4
+       ]
+      }
+     ]
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       790,
+       960
+      ],
+      "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}:-0.16",
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Lightning, again and again",
+        "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Top: 35,000 feet or more",
+        "t": "@d1>But {2|two} signs do tell you something. Sign {1|one}: lightning, again and again. Then it is probably a severe storm. Sign {2|two}: a top at-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But {2|two} signs do tell you something. Sign {1|one}: lightning, again and again. Then it is probably a severe storm. Sign {2|two}: a top at {35,000|thirty-five thousand} feet or higher. The FAA calls that extremely hazardous. If you see one of the {2|two}, stay away even further.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Bigger than its cloud",
+   "about": "A storm from above, around it a wide red circle: 20 miles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And the storm is bigger than its cloud.-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"560\" r=\"440\" fill=\"#E8452C\" opacity=\"0.24\"/><circle cx=\"960\" cy=\"560\" r=\"440\" fill=\"none\" stroke=\"#D8352A\" stroke-width=\"9\" stroke-dasharray=\"30 18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<circle cx=\"895\" cy=\"547\" r=\"81\" fill=\"#5A6772\"/><circle cx=\"1025\" cy=\"540\" r=\"78\" fill=\"#5A6772\"/><circle cx=\"960\" cy=\"495\" r=\"81\" fill=\"#5A6772\"/><circle cx=\"960\" cy=\"612\" r=\"86\" fill=\"#5A6772\"/><circle cx=\"914\" cy=\"618\" r=\"65\" fill=\"#5A6772\"/><circle cx=\"1018\" cy=\"615\" r=\"65\" fill=\"#5A6772\"/><path d=\"M976 495L924 576H960L942 638L999 547H963Z\" fill=\"#FFD21F\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And the storm is bigger than its cloud. The wild wind reaches far out, where the sky is still blue.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1080.0 560.0L1359.5 560.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1392.0 560.0L1351.4 585.2L1351.4 534.8Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1080.0 560.0L1359.5 560.0\" stroke=\"#14181B\" stroke-width=\"14\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And the storm is bigger than its cloud. The wild wind reaches far out, where the sky is still blue.-0.06",
+       "@end"
+      ],
+      "text": "20 miles",
+      "xy": [
+       1240,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1>And the storm is bigger than its cloud. The wild wind reaches far out, where the sky is still blue. Up to {20|twenty} miles around a severe storm, says the FAA. And lightning can hit an airplane in clear air, too. That is why only-0.06",
+       "@end"
+      ],
+      "text": "What protects you: distance",
+      "xy": [
+       960,
+       90
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And the storm is bigger than its cloud. The wild wind reaches far out, where the sky is still blue. Up to {20|twenty} miles around a severe storm, says the FAA. And lightning can hit an airplane in clear air, too. That is why only one thing protects you: distance.",
+     "cite": [
+      "aim-7-1-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, it is small; No, never. The answer: No, never",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The storm in front of you is-0.06",
+        "text": "Yes, it is small"
+       },
+       {
+        "t": "@g1>Your turn. The storm in front of you is small, white, and-0.06",
+        "text": "No, never"
+       }
+      ],
+      "q": "A friendly storm?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The storm in front of you is small, white, and almost friendly. May you fly through it?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Never. The outside does not show the inside.",
+     "cite": [
+      "aim-7-1-26",
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,718 @@
+{
+ "id": "jd-12-v2",
+ "module": 12,
+ "n": 2,
+ "type": "Key steps",
+ "title": "Never under it, and 20 miles away",
+ "music": 4,
+ "poster": 34,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "At least 20 miles",
+   "about": "The Cessna flies along, a storm far away at the side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         3.2,
+         -12.6,
+         6300
+        ],
+        "hdg": 296
+       },
+       {
+        "t": "@end",
+        "p": [
+         2.0,
+         -12.0,
+         6300
+        ],
+        "hdg": 296
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -28,
+        1,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         1.9
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -27.5,
+        1,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>How far away is far enough? The FAA gives you a number:-0.06",
+       "@a1>How far away is far enough? The FAA gives you a number: at least {20|twenty} miles, from every storm that is severe. In a Cessna, that is about {10|ten} minutes of flying.+0.04"
+      ],
+      "text": "At least 20 miles",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>How far away is far enough? The FAA gives you a number: at least {20|twenty} miles, from every storm that is severe. In a Cessna, that is about {10|ten} minutes of flying. So when you think: oh,-0.06",
+       "@end"
+      ],
+      "text": "“Now it is close!” Too late",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How far away is far enough? The FAA gives you a number: at least {20|twenty} miles, from every storm that is severe. In a Cessna, that is about {10|ten} minutes of flying. So when you think: oh, now it is close! Then you have been too close for a long time.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Never under it",
+   "about": "A storm cloud from the side; red arrows point down below it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<path d=\"M430 470C330 470 330 350 440 350C440 240 610 190 700 260C780 150 1040 150 1100 260C1240 210 1400 290 1370 380C1490 390 1480 480 1390 480Z\" fill=\"#5A6772\"/><rect x=\"430\" y=\"450\" width=\"960\" height=\"34\" fill=\"#3E4952\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Rule {1|one}: never under it. Sometimes you see the sun on the other side, and it looks so easy. Quickly through, below the cloud! But there,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M640.0 520.0L614.6 748.5\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M610.0 790.0L583.6 734.5L647.9 741.7Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M640.0 520.0L614.6 748.5\" stroke=\"#D8352A\" stroke-width=\"18\" /><path d=\"M800.0 520.0L791.5 748.3\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M790.0 790.0L759.6 736.6L824.3 739.0Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M800.0 520.0L791.5 748.3\" stroke=\"#D8352A\" stroke-width=\"18\" /><path d=\"M960.0 520.0L960.0 748.2\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M960.0 790.0L927.6 737.8L992.4 737.8Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 520.0L960.0 748.2\" stroke=\"#D8352A\" stroke-width=\"18\" /><path d=\"M1120.0 520.0L1128.5 748.3\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M1130.0 790.0L1095.7 739.0L1160.4 736.6Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1120.0 520.0L1128.5 748.3\" stroke=\"#D8352A\" stroke-width=\"18\" /><path d=\"M1280.0 520.0L1305.4 748.5\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M1310.0 790.0L1272.1 741.7L1336.4 734.5Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1280.0 520.0L1305.4 748.5\" stroke=\"#D8352A\" stroke-width=\"18\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.9)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 170,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Rule {1|one}: never under it. Sometimes you see the sun on the other side, and it looks so easy.+0.04",
+        "x": 300,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Rule {1|one}: never under it. Sometimes you see the sun on the other side, and it looks so easy. Quickly through, below the cloud! But there, the wind comes down like a waterfall,+0.04",
+        "x": 760,
+        "y": 650,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Rule {1|one}: never under it. Sometimes you see the sun on the other side, and it looks so easy. Quickly through, below the cloud! But there, the wind comes down like a waterfall, and pushes everything to the ground",
+        "x": 930,
+        "y": 860,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 930,
+        "y": 860,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Rule {1|one}:-0.06",
+       "@end"
+      ],
+      "text": "1 Never under it",
+      "xy": [
+       960,
+       100
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Rule {1|one}: never under it. Sometimes you see the sun on the other side, and it looks so easy. Quickly through, below the cloud! But there, the wind comes down like a waterfall, and pushes everything to the ground. And so low, you have no height that you could lose.",
+     "cite": [
+      "aim-7-1-27",
+      "aim-7-1-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The hat, and the gap",
+   "about": "Two storms with a gap between them",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      6,
+      -4,
+      7600
+     ],
+     "t": [
+      -24,
+      1,
+      8800
+     ],
+     "hfov": 60
+    },
+    "planes": {},
+    "mood": "storm",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -29,
+        -11,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      },
+      {
+       "p": [
+        -28,
+        11,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         1.9
+        ]
+       ],
+       "flip": true
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28.5,
+        -11,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      },
+      {
+       "p": [
+        -27.5,
+        11,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Rule {2|two}:-0.06",
+       "@c1>Rule {2|two}: not under the hat either. The anvil reaches far out, and below it, the air looks empty and clear. But the bumps there can be so hard, that they break an airplane. So the hat is a part of the storm.+0.04"
+      ],
+      "text": "2 Not under the hat",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Rule {2|two}: not under the hat either. The anvil reaches far out, and below it, the air looks empty and clear. But the bumps there can be so hard, that they break an airplane. So the hat is a part of the storm.-0.06",
+       "@end"
+      ],
+      "text": "3 Not through the gap",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Rule {2|two}: not under the hat either. The anvil reaches far out, and below it, the air looks empty and clear. But the bumps there can be so hard, that they break an airplane. So the hat is a part of the storm. And rule {3|three}: no gap between {2|two} storms. If it is {20|twenty} to {30|thirty} miles wide or less, no way through it is safe.",
+     "cite": [
+      "aim-7-1-27",
+      "aim-7-1-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The gust front",
+   "about": "On the ramp under a dark sky, wind; Maya looks at the sky",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.6,
+       1.9,
+       0
+      ],
+      "face": 160,
+      "pose": "hips",
+      "mood": "worry",
+      "look": [
+       -30,
+       -20,
+       14
+      ],
+      "keys": [
+       {
+        "t": "@d1>Rule {4|four} is for the ground. The storm is just in front of the airport, and you want to take off quickly, or land quickly, before it is here.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "sock",
+      "at": [
+       17,
+       16.4,
+       0
+      ],
+      "face": 200,
+      "k": 1.0
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "storm",
+    "words": [
+     {
+      "t": [
+       "@d1>Rule {4|four} is for the ground. The storm is just in front of the airport, and you want to take off quickly, or land quickly, before it is here.-0.06",
+       "@d1>Rule {4|four} is for the ground. The storm is just in front of the airport, and you want to take off quickly, or land quickly, before it is here. Do not. In front of the storm runs a wall of wind:+0.04"
+      ],
+      "text": "4 Do not race it",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Rule {4|four} is for the ground. The storm is just in front of the airport, and you want to take off quickly, or land quickly, before it is here. Do not. In front of the storm runs a wall of wind:-0.06",
+       "@end"
+      ],
+      "text": "The gust front: a wall of wind",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Rule {4|four} is for the ground. The storm is just in front of the airport, and you want to take off quickly, or land quickly, before it is here. Do not. In front of the storm runs a wall of wind: the gust front. It can take the airplane out of your hands.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -14,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ask for the way around",
+   "about": "Maya asks on the radio",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "say": [
+       [
+        "@e1>And if you do not know on which side you should go around: ask. Flight Service and the controllers have the whole storm on their screens.+0.04",
+        "@end"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.948,
+       2.626,
+       1.7
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And if you do not know on which side you should go around:-0.06",
+       "@end"
+      ],
+      "text": "“Which way around?”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you do not know on which side you should go around: ask. Flight Service and the controllers have the whole storm on their screens. One short call is enough.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Quickly through; Stay 20 miles away. The answer: Stay 20 miles away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Below the storm, you can see-0.06",
+        "text": "Quickly through"
+       },
+       {
+        "t": "@g1>Your turn. Below the storm, you can see blue sky on the other side.-0.06",
+        "text": "Stay 20 miles away"
+       }
+      ],
+      "q": "Only 3 miles?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Below the storm, you can see blue sky on the other side. It is only {3|three} miles. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Stay out, far away. Or land, and wait.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

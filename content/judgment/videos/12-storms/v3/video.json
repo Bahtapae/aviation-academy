@@ -1,0 +1,745 @@
+{
+ "id": "jd-12-v3",
+ "module": 12,
+ "n": 3,
+ "type": "Watch out",
+ "title": "The storm on your tablet is old",
+ "music": 0,
+ "poster": 52,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A road through the red?",
+   "about": "Jordan looks at the rain on a tablet in the cockpit",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      2.75,
+      0.25,
+      1.95
+     ],
+     "t": [
+      2.3,
+      -0.35,
+      1.38
+     ],
+     "hfov": 74,
+     "near": 0.05
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "ride+tablet",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "radar"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>Jordan has the weather on the tablet. Green is rain, red is heavy rain. And a little arrow, that is Jordan. Between {2|two} red spots, there is a nice gap. It looks like a road that somebody left open.+0.04",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Jordan has the weather on the tablet. Green is rain, red is heavy rain. And a little arrow, that is Jordan. Between {2|two} red spots, there is-0.06",
+       "@a1>Jordan has the weather on the tablet. Green is rain, red is heavy rain. And a little arrow, that is Jordan. Between {2|two} red spots, there is a nice gap. It looks like a road that somebody left open. So, straight through?+0.04"
+      ],
+      "text": "“A nice gap!”",
+      "xy": [
+       1300,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Jordan has the weather on the tablet. Green is rain, red is heavy rain. And a little arrow, that is Jordan. Between {2|two} red spots, there is a nice gap. It looks like a road that somebody left open. So, straight through?-0.06",
+       "@end"
+      ],
+      "text": "What is wrong?",
+      "xy": [
+       1300,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Jordan has the weather on the tablet. Green is rain, red is heavy rain. And a little arrow, that is Jordan. Between {2|two} red spots, there is a nice gap. It looks like a road that somebody left open. So, straight through? What is wrong with this plan?",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A photo, not a window",
+   "about": "A drawn tablet with two red spots and a gap; next to it the time",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 250)\"><rect width=\"720\" height=\"520\" rx=\"34\" fill=\"#20262c\"/><rect x=\"26\" y=\"26\" width=\"668\" height=\"468\" rx=\"10\" fill=\"#E4EDE2\"/><ellipse cx=\"170\" cy=\"200\" rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse cx=\"170\" cy=\"200\" rx=\"88\" ry=\"70\" fill=\"#FFD21F\"/><ellipse cx=\"170\" cy=\"200\" rx=\"52\" ry=\"42\" fill=\"#E0392B\"/><ellipse cx=\"560\" cy=\"190\" rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse cx=\"560\" cy=\"190\" rx=\"88\" ry=\"70\" fill=\"#FFD21F\"/><ellipse cx=\"560\" cy=\"190\" rx=\"52\" ry=\"42\" fill=\"#E0392B\"/><g transform=\"translate(360 430) scale(.6)\"><path d=\"M0 -40L30 34L0 16L-30 34Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The tablet is not a window. It is-0.06",
+       "@b1>The tablet is not a window. It is an old photo, put together from many small pictures. So the FAA warns you: the weather on the screen can be+0.04"
+      ],
+      "text": "An old photo",
+      "xy": [
+       1400,
+       420
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The tablet is not a window. It is an old photo, put together from many small pictures. So the FAA warns you: the weather on the screen can be-0.06",
+       "@end"
+      ],
+      "text": "15 to 20 minutes older",
+      "xy": [
+       1400,
+       380
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>The tablet is not a window. It is an old photo, put together from many small pictures. So the FAA warns you: the weather on the screen can be {15|fifteen} to {20|twenty} minutes older than the time that stands beside it.-0.06",
+       "@end"
+      ],
+      "text": "Where the storm was",
+      "xy": [
+       1400,
+       530
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The tablet is not a window. It is an old photo, put together from many small pictures. So the FAA warns you: the weather on the screen can be {15|fifteen} to {20|twenty} minutes older than the time that stands beside it. It shows where the storm was. Not where it is.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ten miles further",
+   "about": "The tablet at the left, outside at the right: the same two storms, and then the real ones move, one of them into the gap",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 250)\"><rect width=\"720\" height=\"520\" rx=\"34\" fill=\"#20262c\"/><rect x=\"26\" y=\"26\" width=\"668\" height=\"468\" rx=\"10\" fill=\"#E4EDE2\"/><ellipse cx=\"170\" cy=\"200\" rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse cx=\"170\" cy=\"200\" rx=\"88\" ry=\"70\" fill=\"#FFD21F\"/><ellipse cx=\"170\" cy=\"200\" rx=\"52\" ry=\"42\" fill=\"#E0392B\"/><ellipse cx=\"560\" cy=\"190\" rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse cx=\"560\" cy=\"190\" rx=\"88\" ry=\"70\" fill=\"#FFD21F\"/><ellipse cx=\"560\" cy=\"190\" rx=\"52\" ry=\"42\" fill=\"#E0392B\"/><g transform=\"translate(360 430) scale(.6)\"><path d=\"M0 -40L30 34L0 16L-30 34Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g></g><text x=\"510\" y=\"860\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#14181B\">On the tablet</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1050 250)\"><rect width=\"720\" height=\"520\" rx=\"34\" fill=\"#20262c\"/><rect x=\"26\" y=\"26\" width=\"668\" height=\"468\" rx=\"10\" fill=\"#E4EDE2\"/><g transform=\"translate(360 430) scale(.6)\"><path d=\"M0 -40L30 34L0 16L-30 34Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots.+0.44",
+       "@end"
+      ],
+      "svg": "<ellipse cx=\"1220\" cy=\"450\" rx=\"130\" ry=\"104\" fill=\"none\" stroke=\"#56616A\" stroke-width=\"6\" stroke-dasharray=\"20 14\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate.-0.06",
+       "@end"
+      ],
+      "svg": "<ellipse rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse rx=\"88\" ry=\"71\" fill=\"#FFD21F\"/><ellipse rx=\"52\" ry=\"42\" fill=\"#E0392B\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1220,
+        "y": 450,
+        "rot": 0
+       },
+       {
+        "t": "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots.+0.04",
+        "x": 1220,
+        "y": 450,
+        "rot": 0
+       },
+       {
+        "t": "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes+0.64",
+        "x": 1415,
+        "y": 465,
+        "rot": 0,
+        "s": 1.04
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate.-0.06",
+       "@end"
+      ],
+      "svg": "<ellipse rx=\"130\" ry=\"104\" fill=\"#6CC04A\"/><ellipse rx=\"88\" ry=\"71\" fill=\"#FFD21F\"/><ellipse rx=\"52\" ry=\"42\" fill=\"#E0392B\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1610,
+        "y": 440,
+        "rot": 0
+       },
+       {
+        "t": "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots.+0.04",
+        "x": 1610,
+        "y": 440,
+        "rot": 0
+       },
+       {
+        "t": "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes+0.64",
+        "x": 1662,
+        "y": 400,
+        "rot": 0,
+        "s": 0.43
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate.-0.06",
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here.+0.24"
+      ],
+      "svg": "<text x=\"1410\" y=\"860\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#14181B\">Outside</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here.-0.06",
+       "@end"
+      ],
+      "svg": "<text x=\"1410\" y=\"860\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#14181B\">Outside, right now</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet,-0.06",
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here.+0.04"
+      ],
+      "svg": "<ellipse cx=\"320\" cy=\"450\" rx=\"152\" ry=\"126\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here.-0.06",
+       "@end"
+      ],
+      "svg": "<ellipse cx=\"1415\" cy=\"465\" rx=\"152\" ry=\"126\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with-0.06",
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles.+0.04"
+      ],
+      "text": "30 knots",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in-0.06",
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles.+0.04"
+      ],
+      "text": "20 minutes",
+      "xy": [
+       1080,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes-0.06",
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles.+0.04"
+      ],
+      "text": "10 miles",
+      "xy": [
+       1470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here. But the real storm is there now.-0.06",
+       "@end"
+      ],
+      "text": "The gap is closed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And a storm does not wait. Let us calculate. It moves with {30|thirty} knots. Then in {20|twenty} minutes, it goes {10|ten} miles. So on the tablet, the red spot is here. But the real storm is there now. In the middle of the nice gap.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What it is good for",
+   "about": "Jordan with a tablet; two lines: yes for the big plan, no for the gap",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "tablet",
+      "mood": "smile",
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "radar"
+       }
+      },
+      "keys": [
+       {
+        "t": "@d1>Is the tablet useless? No! It is great for the big plan, from far away. Do I go around on the left, or on the right? Do I land before it? For that, take it.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       240,
+       960
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "The big plan, from far",
+        "t": "@d1>Is the tablet useless? No! It is great for-0.06",
+        "q": "Left? Right? Land before it?",
+        "tq": "@d1>Is the tablet useless? No! It is great for the big plan, from far away. Do I go around-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✕",
+        "name": "A way between storms",
+        "t": "@d1>Is the tablet useless? No! It is great for the big plan, from far away. Do I go around on the left, or on the right? Do I land before it? For that, take it. But never {use|yooz} it alone-0.06",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Is the tablet useless? No! It is great for the big plan, from far away. Do I go around on the left, or on the right? Do I land before it? For that, take it. But never {use|yooz} it alone to find a way between storms.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Eyes, and radio",
+   "about": "Jordan looks out and talks on the radio",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@e1>For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why.+0.04",
+        "mood": "calm"
+       }
+      ],
+      "say": [
+       [
+        "@e1>For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why.+0.34",
+        "@e1>For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why. And call.+0.04"
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>For the last miles, there is something better:-0.06",
+       "@e1>For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why. And call. But do not wait for the controller to offer it.+0.04"
+      ],
+      "text": "Eyes, and radio",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why. And call. But do not wait for the controller to offer it.-0.06",
+       "@end"
+      ],
+      "text": "You have to ask",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "For the last miles, there is something better: your eyes, and the radio. Listen to the pilots in front of you. If somebody asks for a way around, ask yourself why. And call. But do not wait for the controller to offer it. You have to ask.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: I still have 25 miles; It can be closer. The answer: It can be closer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The tablet says:-0.06",
+        "text": "I still have 25 miles"
+       },
+       {
+        "t": "@g1>Your turn. The tablet says: the storm is {25|twenty-five} miles away.-0.06",
+        "text": "It can be closer"
+       }
+      ],
+      "q": "25 miles?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The tablet says: the storm is {25|twenty-five} miles away. The picture is {10|ten} minutes old, says the clock. What do you think?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "It can be much closer by now.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

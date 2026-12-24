@@ -1,0 +1,894 @@
+{
+ "id": "jd-12-v4",
+ "module": 12,
+ "n": 4,
+ "type": "The key idea",
+ "title": "Count the minutes, not the miles",
+ "music": 1,
+ "poster": 64,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "40 miles ahead",
+   "about": "A wall of storms far ahead of the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         6,
+         -3,
+         6300
+        ],
+        "hdg": 280
+       },
+       {
+        "t": "@end",
+        "p": [
+         4.8,
+         -2.8,
+         6300
+        ],
+        "hdg": 280
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -28,
+        -17.0,
+        3300
+       ],
+       "w": 13,
+       "u": [
+        [
+         0,
+         1.7
+        ]
+       ],
+       "flip": false
+      },
+      {
+       "p": [
+        -29,
+        -10.5,
+        3300
+       ],
+       "w": 14,
+       "u": [
+        [
+         0,
+         1.83
+        ]
+       ],
+       "flip": true
+      },
+      {
+       "p": [
+        -28,
+        -4.0,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         1.96
+        ]
+       ],
+       "flip": false
+      },
+      {
+       "p": [
+        -29,
+        2.5,
+        3300
+       ],
+       "w": 13,
+       "u": [
+        [
+         0,
+         2.09
+        ]
+       ],
+       "flip": true
+      },
+      {
+       "p": [
+        -28,
+        9.0,
+        3300
+       ],
+       "w": 14,
+       "u": [
+        [
+         0,
+         1.7
+        ]
+       ],
+       "flip": false
+      },
+      {
+       "p": [
+        -29,
+        15.5,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         1.83
+        ]
+       ],
+       "flip": true
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28,
+        -4,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      },
+      {
+       "p": [
+        -28,
+        14,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>There is a wall of storms,-0.06",
+       "@a1>There is a wall of storms, {40|forty} miles ahead. Oh, that is far, thinks Maya.+0.04"
+      ],
+      "text": "40 miles. “That is far!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>There is a wall of storms, {40|forty} miles ahead. Oh, that is far, thinks Maya.-0.06",
+       "@end"
+      ],
+      "text": "How many minutes?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "There is a wall of storms, {40|forty} miles ahead. Oh, that is far, thinks Maya. But miles do not tell you how much time you have. For that, you need one small calculation. You can do it in your head, and it takes {10|ten} seconds. Come on, we do it together.",
+     "cite": [
+      "aim-7-1-27",
+      "phak-2-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Closing speed",
+   "about": "Airplane and storm move toward each other; 100 and 20 is 120 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 640H1560\" stroke=\"#fff\" stroke-width=\"14\"/><path d=\"M260 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M585 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M910 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M1235 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M1560 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><circle cx=\"1595\" cy=\"545\" r=\"93\" fill=\"#5A6772\"/><circle cx=\"1745\" cy=\"538\" r=\"90\" fill=\"#5A6772\"/><circle cx=\"1670\" cy=\"485\" r=\"93\" fill=\"#5A6772\"/><circle cx=\"1670\" cy=\"620\" r=\"99\" fill=\"#5A6772\"/><circle cx=\"1618\" cy=\"628\" r=\"75\" fill=\"#5A6772\"/><circle cx=\"1738\" cy=\"623\" r=\"75\" fill=\"#5A6772\"/><path d=\"M1688 485L1628 578H1670L1649 650L1715 545H1673Z\" fill=\"#FFD21F\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Maya flies toward the storm,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M360.0 520.0L633.6 520.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M680.0 520.0L622.0 556.0L622.0 484.0Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M360.0 520.0L633.6 520.0\" stroke=\"#1C5FA8\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Maya flies toward the storm, at {100|one hundred} knots. And the storm comes toward her,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1470.0 520.0L1416.4 520.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M1370.0 520.0L1428.0 484.0L1428.0 556.0Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1470.0 520.0L1416.4 520.0\" stroke=\"#D8352A\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(90) scale(1.4)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 260,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 260,
+        "y": 640,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Maya flies toward the storm,-0.06",
+       "@end"
+      ],
+      "text": "100 knots",
+      "xy": [
+       520,
+       430
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Maya flies toward the storm, at {100|one hundred} knots. And the storm comes toward her,-0.06",
+       "@end"
+      ],
+      "text": "20 knots",
+      "xy": [
+       1380,
+       430
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>Maya flies toward the storm, at {100|one hundred} knots. And the storm comes toward her, at {20|twenty} knots. Like {2|two} cars on the same road. So both speeds count together. {100|one hundred} and {20|twenty} is-0.06",
+       "@end"
+      ],
+      "text": "Closing speed: 120 knots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Maya flies toward the storm, at {100|one hundred} knots. And the storm comes toward her, at {20|twenty} knots. Like {2|two} cars on the same road. So both speeds count together. {100|one hundred} and {20|twenty} is {120|one hundred twenty} knots. That is called the closing speed. And {120|one hundred twenty} knots are-0.06",
+       "@end"
+      ],
+      "text": "2 miles every minute",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Maya flies toward the storm, at {100|one hundred} knots. And the storm comes toward her, at {20|twenty} knots. Like {2|two} cars on the same road. So both speeds count together. {100|one hundred} and {20|twenty} is {120|one hundred twenty} knots. That is called the closing speed. And {120|one hundred twenty} knots are exactly {2|two} miles every minute.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Only 10 minutes",
+   "about": "The last 20 miles are red; the airplane has 10 minutes to the red line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 640H1560\" stroke=\"#fff\" stroke-width=\"14\"/><path d=\"M260 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M585 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M910 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M1235 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/><path d=\"M1560 616V664\" stroke=\"#56616A\" stroke-width=\"6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the {40|forty} miles. But not all of them belong to Maya.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"910\" y=\"420\" width=\"650\" height=\"330\" fill=\"#E8452C\" opacity=\".32\"/><path d=\"M910 400V770\" stroke=\"#D8352A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<circle cx=\"1595\" cy=\"545\" r=\"93\" fill=\"#5A6772\"/><circle cx=\"1745\" cy=\"538\" r=\"90\" fill=\"#5A6772\"/><circle cx=\"1670\" cy=\"485\" r=\"93\" fill=\"#5A6772\"/><circle cx=\"1670\" cy=\"620\" r=\"99\" fill=\"#5A6772\"/><circle cx=\"1618\" cy=\"628\" r=\"75\" fill=\"#5A6772\"/><circle cx=\"1738\" cy=\"623\" r=\"75\" fill=\"#5A6772\"/><path d=\"M1688 485L1628 578H1670L1649 650L1715 545H1673Z\" fill=\"#FFD21F\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(90) scale(1.4)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 260,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@c1>Now the {40|forty} miles. But not all of them belong to Maya. The last {20|twenty} are closed. There, she never wants to be. So only {20|twenty} miles are left.+0.04",
+        "x": 260,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@c1>Now the {40|forty} miles. But not all of them belong to Maya. The last {20|twenty} are closed. There, she never wants to be. So only {20|twenty} miles are left. With {2|two} miles in every minute, that makes {10|ten} minutes. Not half an hour. In {10|ten} minutes, she is at the edge",
+        "x": 836.0,
+        "y": 640,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 836.0,
+        "y": 640,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now the-0.06",
+       "@c1>Now the {40|forty} miles.+0.04"
+      ],
+      "text": "40 miles",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Now the {40|forty} miles. But not all of them belong to Maya.-0.06",
+       "@end"
+      ],
+      "text": "20 miles: closed",
+      "xy": [
+       1240,
+       350
+      ],
+      "kind": "big hot",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@c1>Now the {40|forty} miles. But not all of them belong to Maya. The last {20|twenty} are closed. There, she never wants to be.-0.06",
+       "@end"
+      ],
+      "text": "20 miles left",
+      "xy": [
+       570,
+       440
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>Now the {40|forty} miles. But not all of them belong to Maya. The last {20|twenty} are closed. There, she never wants to be. So only {20|twenty} miles are left. With {2|two} miles in every minute, that makes-0.06",
+       "@end"
+      ],
+      "text": "10 minutes",
+      "xy": [
+       570,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the {40|forty} miles. But not all of them belong to Maya. The last {20|twenty} are closed. There, she never wants to be. So only {20|twenty} miles are left. With {2|two} miles in every minute, that makes {10|ten} minutes. Not half an hour. In {10|ten} minutes, she is at the edge.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Decide now",
+   "about": "Maya nods and decides; Sam looks at the map",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@d1>And in these {10|ten} minutes, there is a lot to do: find an airport, look at the map, call, turn. So Maya does not decide at the edge.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And in these {10|ten} minutes,-0.06",
+       "@d1>And in these {10|ten} minutes, there is a lot to do: find an airport, look at the map, call, turn. So Maya does not decide at the edge.+0.04"
+      ],
+      "text": "Airport, map, call, turn",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>And in these {10|ten} minutes, there is a lot to do: find an airport, look at the map, call, turn. So Maya does not decide at the edge.-0.06",
+       "@end"
+      ],
+      "text": "Not at the edge. Now",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And in these {10|ten} minutes, there is a lot to do: find an airport, look at the map, call, turn. So Maya does not decide at the edge. She decides now. The earlier the turn, the smaller the way around. And the more airports there are to choose from.",
+     "cite": [
+      "phak-2-24",
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Just rain?",
+   "about": "Maya listens to the radio and shakes her head",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@e2",
+        "mood": "wow"
+       },
+       {
+        "t": "@e3>That sounds so easy.+0.04",
+        "mood": "firm"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2-0.1",
+       "@e3>That sounds so easy. But he does not know your numbers.+0.04"
+      ],
+      "text": "“I’m going under. It’s just rain.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e3>That sounds so easy. But he does not know your numbers.-0.06",
+       "@end"
+      ],
+      "text": "Rule 1: never under it",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Then another pilot is on the radio:",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "I am going under. It is just rain.",
+     "cite": [
+      "aim-7-1-27"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    },
+    {
+     "id": "e3",
+     "text": "That sounds so easy. But he does not know your numbers. And you know rule {1|one}. What others do is never a reason.",
+     "cite": [
+      "aim-7-1-27",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: 60 knots; 90 knots; 120 knots. The answer: 120 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "60 knots"
+       },
+       {
+        "t": "@g1>Your turn. You fly {90|ninety} knots, and-0.06",
+        "text": "90 knots"
+       },
+       {
+        "t": "@g1>Your turn. You fly {90|ninety} knots, and the storm comes toward you with {30|thirty}.-0.06",
+        "text": "120 knots"
+       }
+      ],
+      "q": "90 and 30",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You fly {90|ninety} knots, and the storm comes toward you with {30|thirty}. How fast does the distance get smaller?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{120|one hundred twenty} knots. {2|two} miles every minute.",
+     "cite": [
+      "aim-7-1-27"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

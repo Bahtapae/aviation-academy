@@ -16,7 +16,7 @@ def blob(x, y, r, col='#5A6772', bolt=True):
 
 
 def v1():
-    v = JD(F + '/v1', 12, 1, 'Start here', 'Read a thunderstorm from far away', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 12, 1, 'Start here', 'Read a thunderstorm from far away', poster=40.6.5); S, E = v.S, v.E
     a1 = v.n('a1', 'From far away, a thunderstorm can look beautiful. A white tower, higher than the mountains. It looks slow and quiet. But inside, the wind goes up and down at the same time. There is hail, ice and lightning. No airplane like yours should ever be in there.', 'aim-7-1-26')
     cel = [dict(p=[-29, 1, 3300], w=17, u=[[0, 1.7], ['@end', 2.0]])]; rn = [dict(p=[-28.5, 1, 5200], w=8, o=.8)]
     v.sh('SCENE', 'Beautiful, and dangerous', 'A huge thunderstorm over the land', nav(cam((-2, -13, 6800), (-26, 0, 9200), 56), {}, mood='grey', wx=dict(cells=cel, rain=rn, bolts=[dict(t=S('a1', 'and lightning', .1), p=[-28, 0])]), words=[big([S('a1', 'It looks slow', -.1), S('a1', 'But inside')], 'It looks slow and quiet', y=960, fs=68), hot([S('a1', 'But inside', -.1), '@end'], 'Inside: hail, ice, lightning', y=960, fs=72)]), [a1], sfx=WIND)

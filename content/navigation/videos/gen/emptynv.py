@@ -1,14 +1,19 @@
 """Finds moments with nothing to look at on the drawn (flat) shots: usage python3 emptynv.py CFGS.json ... (from make.py --plan --cfgs).
-Prints every stretch longer than 1.2 s in which no word, picture, card line or call is on screen yet."""
+Prints every stretch longer than 1.2 s in which only the background is on the screen: no word, picture, card line or call yet."""
 import json, sys
+
+
+def background(m):
+    """the hills and clouds of countryside(), the green fields of ground() and the little airplane of quiz() do not count"""
+    s = m.get('svg', ''); return s.startswith('<g transform="translate(260 330) scale(0.9)" opacity=".85">') or m.get('type') == 'sprite' and m.get('keys', [{}])[0].get('y', 999) < 90
 
 
 def leaves(c):
     """(from, to) of everything that can be seen"""
-    end = c['duration']; iv = lambda t: (t, end) if isinstance(t, (int, float)) else (t[0], t[1] if len(t) > 1 else end)
+    end = c['duration']; iv = lambda t: (t, end) if isinstance(t, (int, float)) else (t[0], t[1] if len(t) > 1 and t[1] is not None else end)
     for k in ('words', 'marks'):
         for x in c.get(k, []):
-            if 't' in x: yield iv(x['t'])
+            if 't' in x and not (k == 'marks' and background(x)): yield iv(x['t'])
     for t in c.get('talk', []): yield (t['t0'], end)
     for x in c.get('cards', []):
         if x['type'] == 'chat': continue

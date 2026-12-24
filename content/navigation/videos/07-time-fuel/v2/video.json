@@ -1,0 +1,887 @@
+{
+ "id": "nv-7-v2",
+ "module": 7,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Four kinds of speed",
+ "music": 3,
+ "poster": 99,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "How fast are you?",
+   "about": "The Cessna from behind over the farmland; the question: how fast?",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.0075,
+      -0.021,
+      60
+     ],
+     "t": [
+      0,
+      0.004,
+      -10
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 12,
+        "p": [
+         -6.4,
+         0.67,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a1>How fast are you? In an airplane, this question has+0.04"
+      ],
+      "text": "How fast are you?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a1>How fast are you? In an airplane, this question has-0.16",
+       "@end"
+      ],
+      "text": "Four answers",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How fast are you? In an airplane, this question has four answers. That sounds silly. But it gets easy, when you know what each one is good for.",
+     "cite": [
+      "phak-8-8",
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1 Indicated airspeed",
+   "about": "A large airspeed indicator; the needle stands at 100 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 560) rotate(0)\"><circle r=\"400\" fill=\"#1B2126\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M152.0 -263.3L171.8 -250.8L190.5 -236.9L208.2 -221.5L224.6 -204.9L239.7 -187.0L253.3 -168.1L265.5 -148.1L276.1 -127.3L285.0 -105.7L292.3 -83.5L297.9 -60.8L301.7 -37.7L303.7 -14.4L303.9 9.0L302.3 32.3L298.9 55.4L293.8 78.2L286.9 100.5L278.3 122.3L268.1 143.3L256.3 163.5L243.0 182.7L228.2 200.8L212.1 217.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20.0\"/><path d=\"M252.8 -221.3L280.9 -184.3L303.7 -143.8L320.6 -100.5L331.4 -55.3L335.9 -9.1L333.9 37.4L325.6 83.1L311.0 127.2L290.5 168.9L264.4 207.4L233.2 241.9L197.6 271.7L158.2 296.4L115.8 315.4L71.2 328.4L25.2 335.1L-21.3 335.3L-67.3 329.2L-112.1 316.7L-154.8 298.2L-194.4 274.0L-230.4 244.6L-261.9 210.5L-288.5 172.3\" fill=\"none\" stroke=\"#3FA95A\" stroke-width=\"24.0\"/><path d=\"M-288.5 172.3L-298.0 155.3L-306.5 137.7L-314.0 119.7L-320.4 101.2L-325.7 82.4L-330.0 63.4L-333.1 44.1L-335.1 24.7L-336.0 5.2L-335.7 -14.3L-334.3 -33.8L-331.8 -53.1L-328.1 -72.3L-323.4 -91.3L-317.5 -109.9L-310.6 -128.1L-302.6 -146.0L-293.7 -163.3L-283.7 -180.1L-272.7 -196.2L-260.9 -211.7L-248.2 -226.5L-234.6 -240.6L-220.2 -253.8\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"24.0\"/><path d=\"M-194.0 -223.6L-241.2 -277.9\" stroke=\"#E0342B\" stroke-width=\"12\"/><path d=\"M188.0 -325.6L160.0 -277.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"120.0\" y=\"-185.8\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">40</text><path d=\"M302.3 -223.7L279.7 -207.0\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M366.4 -84.6L311.8 -72.0\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"233.8\" y=\"-32.0\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">60</text><path d=\"M369.7 68.5L342.2 63.4\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M311.7 210.3L265.3 178.9\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"199.0\" y=\"156.2\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">80</text><path d=\"M202.0 317.1L187.0 293.5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M58.8 371.4L50.1 316.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"37.5\" y=\"259.0\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">100</text><path d=\"M-94.1 364.0L-87.1 336.9\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-231.5 296.3L-197.0 252.2\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-147.8\" y=\"211.1\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">120</text><path d=\"M-330.4 179.4L-305.8 166.1\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-374.6 32.8L-318.8 27.9\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-239.1\" y=\"42.9\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">140</text><path d=\"M-356.6 -119.3L-330.0 -110.4\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-279.4 -251.6L-237.8 -214.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-178.4\" y=\"-138.6\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#fff\">160</text><text x=\"0\" y=\"136.0\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#C8D2D9\">KNOTS</text><path d=\"M-12.5 -79.0L51.3 324.0\" stroke=\"#FF5E1A\" stroke-width=\"20.0\" stroke-linecap=\"round\"/><circle r=\"40.0\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>One:+0.04",
+       "@end"
+      ],
+      "text": "1  Indicated airspeed",
+      "xy": [
+       1400,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>One: indicated airspeed. That is simply+0.04",
+       "@end"
+      ],
+      "text": "What the needle shows",
+      "xy": [
+       1400,
+       430
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>One: indicated airspeed. That is simply what the needle shows. Here:-0.16",
+       "@end"
+      ],
+      "text": "100 knots",
+      "xy": [
+       1400,
+       620
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: indicated airspeed. That is simply what the needle shows. Here: {100|one hundred} knots. You look at it when you take off, when you land, and to stay away from a stall.",
+     "cite": [
+      "phak-8-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2 Calibrated airspeed",
+   "about": "The indicator small at the left; an arrow leads through a small table to the corrected number",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(380 540) rotate(0)\"><circle r=\"260\" fill=\"#1B2126\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M98.8 -171.1L111.7 -163.0L123.9 -154.0L135.3 -144.0L146.0 -133.2L155.8 -121.6L164.7 -109.2L172.6 -96.3L179.4 -82.7L185.3 -68.7L190.0 -54.3L193.6 -39.5L196.1 -24.5L197.4 -9.4L197.5 5.8L196.5 21.0L194.3 36.0L191.0 50.8L186.5 65.4L180.9 79.5L174.3 93.1L166.6 106.3L157.9 118.7L148.4 130.5L137.9 141.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13.0\"/><path d=\"M164.3 -143.9L182.6 -119.8L197.4 -93.5L208.4 -65.3L215.4 -36.0L218.3 -5.9L217.0 24.3L211.6 54.0L202.1 82.7L188.8 109.8L171.8 134.8L151.6 157.2L128.4 176.6L102.8 192.7L75.3 205.0L46.3 213.4L16.4 217.8L-13.8 218.0L-43.8 214.0L-72.9 205.9L-100.6 193.9L-126.4 178.1L-149.7 159.0L-170.3 136.8L-187.5 112.0\" fill=\"none\" stroke=\"#3FA95A\" stroke-width=\"15.6\"/><path d=\"M-187.5 112.0L-193.7 100.9L-199.2 89.5L-204.1 77.8L-208.3 65.8L-211.7 53.6L-214.5 41.2L-216.5 28.7L-217.8 16.1L-218.4 3.4L-218.2 -9.3L-217.3 -22.0L-215.7 -34.5L-213.3 -47.0L-210.2 -59.3L-206.4 -71.4L-201.9 -83.3L-196.7 -94.9L-190.9 -106.1L-184.4 -117.0L-177.3 -127.5L-169.6 -137.6L-161.3 -147.2L-152.5 -156.4L-143.1 -165.0\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"15.6\"/><path d=\"M-126.1 -145.3L-156.8 -180.7\" stroke=\"#E0342B\" stroke-width=\"12\"/><path d=\"M122.2 -211.7L104.0 -180.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"78.0\" y=\"-120.8\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">40</text><path d=\"M196.5 -145.4L181.8 -134.5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M238.1 -55.0L202.7 -46.8\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"152.0\" y=\"-20.8\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">60</text><path d=\"M240.3 44.5L222.4 41.2\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M202.6 136.7L172.4 116.3\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"129.3\" y=\"101.5\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">80</text><path d=\"M131.3 206.1L121.5 190.8\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M38.2 241.4L32.5 205.4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"24.4\" y=\"168.4\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">100</text><path d=\"M-61.2 236.6L-56.6 219.0\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-150.5 192.6L-128.1 163.9\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-96.0\" y=\"137.20000000000002\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">120</text><path d=\"M-214.8 116.6L-198.8 107.9\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-243.5 21.3L-207.2 18.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-155.4\" y=\"27.9\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">140</text><path d=\"M-231.8 -77.5L-214.5 -71.8\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-181.6 -163.5L-154.6 -139.2\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-115.9\" y=\"-90.10000000000001\" text-anchor=\"middle\"  style=\"font:800 40px Archivo;fill:#fff\">160</text><text x=\"0\" y=\"88.4\" text-anchor=\"middle\"  style=\"font:800 26px Archivo;fill:#C8D2D9\">KNOTS</text><path d=\"M-8.1 -51.4L33.4 210.6\" stroke=\"#FF5E1A\" stroke-width=\"13.0\" stroke-linecap=\"round\"/><circle r=\"26.0\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Two: calibrated airspeed. No instrument is perfect.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(760 330)\"><rect width=\"420\" height=\"400\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 80H420\" stroke=\"#C9D3DA\" stroke-width=\"4\"/><path d=\"M0 160H420\" stroke=\"#C9D3DA\" stroke-width=\"4\"/><path d=\"M0 240H420\" stroke=\"#C9D3DA\" stroke-width=\"4\"/><path d=\"M0 320H420\" stroke=\"#C9D3DA\" stroke-width=\"4\"/><path d=\"M210 0V400\" stroke=\"#C9D3DA\" stroke-width=\"4\"/><text x=\"105\" y=\"56\" text-anchor=\"middle\"  style=\"font:800 42px Archivo;fill:#14181B\">IAS</text><text x=\"315\" y=\"56\" text-anchor=\"middle\"  style=\"font:800 42px Archivo;fill:#14181B\">CAS</text><path d=\"M60 120h90M270 120h90\" stroke=\"#8C979F\" stroke-width=\"14\"/><path d=\"M60 200h90M270 200h90\" stroke=\"#8C979F\" stroke-width=\"14\"/><path d=\"M60 280h90M270 280h90\" stroke=\"#8C979F\" stroke-width=\"14\"/><path d=\"M60 360h90M270 360h90\" stroke=\"#8C979F\" stroke-width=\"14\"/></g><path d=\"M1240.0 540.0L1388.2 540.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M1430.0 540.0L1377.8 572.4L1377.8 507.6Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1240.0 540.0L1388.2 540.0\" stroke=\"#FF5E1A\" stroke-width=\"18\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Two:+0.04",
+       "@end"
+      ],
+      "text": "2  Calibrated airspeed",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Two: calibrated airspeed. No instrument is perfect. A table in the handbook of the airplane+0.34",
+       "@end"
+      ],
+      "text": "Small error gone",
+      "xy": [
+       1610,
+       540
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@c1>Two: calibrated airspeed. No instrument is perfect. A table in the handbook of the airplane takes the small error away.+0.04",
+       "@end"
+      ],
+      "text": "In cruise: almost the same",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Two: calibrated airspeed. No instrument is perfect. A table in the handbook of the airplane takes the small error away. In cruise, the two are almost the same.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "3 True airspeed",
+   "about": "Two boxes of air: thick air low down with many dots, thin air high up with few dots; then 100 plus 13 percent is 113",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(170 290)\"><rect width=\"640\" height=\"500\" rx=\"26\" fill=\"#EAF6FD\" stroke=\"#fff\" stroke-width=\"8\"/></g><circle cx=\"200\" cy=\"330\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"337\" cy=\"419\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"474\" cy=\"508\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"611\" cy=\"597\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"748\" cy=\"686\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"305\" cy=\"355\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"442\" cy=\"444\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"579\" cy=\"533\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"716\" cy=\"622\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"273\" cy=\"711\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"410\" cy=\"380\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"547\" cy=\"469\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"684\" cy=\"558\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"241\" cy=\"647\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"378\" cy=\"736\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"515\" cy=\"405\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"652\" cy=\"494\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"209\" cy=\"583\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"346\" cy=\"672\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"483\" cy=\"341\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"620\" cy=\"430\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"757\" cy=\"519\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"314\" cy=\"608\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"451\" cy=\"697\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"588\" cy=\"366\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"725\" cy=\"455\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"282\" cy=\"544\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"419\" cy=\"633\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"556\" cy=\"722\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"693\" cy=\"391\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"250\" cy=\"480\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"387\" cy=\"569\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"524\" cy=\"658\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"661\" cy=\"747\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"218\" cy=\"416\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"355\" cy=\"505\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"492\" cy=\"594\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"629\" cy=\"683\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"766\" cy=\"352\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"323\" cy=\"441\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"460\" cy=\"530\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"597\" cy=\"619\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"734\" cy=\"708\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"291\" cy=\"377\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"428\" cy=\"466\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"565\" cy=\"555\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"702\" cy=\"644\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"259\" cy=\"733\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"396\" cy=\"402\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"533\" cy=\"491\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"670\" cy=\"580\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"227\" cy=\"669\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"364\" cy=\"338\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"501\" cy=\"427\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"638\" cy=\"516\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"775\" cy=\"605\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"332\" cy=\"694\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"469\" cy=\"363\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"606\" cy=\"452\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"743\" cy=\"541\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"300\" cy=\"630\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"437\" cy=\"719\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"574\" cy=\"388\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"711\" cy=\"477\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"268\" cy=\"566\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"405\" cy=\"655\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"542\" cy=\"744\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"679\" cy=\"413\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"236\" cy=\"502\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"373\" cy=\"591\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Three: true airspeed. This is how fast you really move through the air.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1110 290)\"><rect width=\"640\" height=\"500\" rx=\"26\" fill=\"#EAF6FD\" stroke=\"#fff\" stroke-width=\"8\"/></g><circle cx=\"1140\" cy=\"330\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1277\" cy=\"419\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1414\" cy=\"508\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1551\" cy=\"597\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1688\" cy=\"686\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1245\" cy=\"355\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1382\" cy=\"444\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1519\" cy=\"533\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1656\" cy=\"622\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1213\" cy=\"711\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1350\" cy=\"380\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1487\" cy=\"469\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1624\" cy=\"558\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1181\" cy=\"647\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1318\" cy=\"736\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1455\" cy=\"405\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1592\" cy=\"494\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1149\" cy=\"583\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1286\" cy=\"672\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1423\" cy=\"341\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1560\" cy=\"430\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/><circle cx=\"1697\" cy=\"519\" r=\"9\" fill=\"#1257C4\" opacity=\".6\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Three:+0.04",
+       "@end"
+      ],
+      "text": "3  True airspeed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "text": "Low: thick air",
+      "xy": [
+       490,
+       850
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Three: true airspeed. This is how fast you really move through the air.+0.04",
+       "@end"
+      ],
+      "text": "High: thin air",
+      "xy": [
+       1430,
+       850
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head:-0.06",
+       "@d1>Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head: add {2|two} percent for every {1,000|one thousand} feet. At {6,500|six thousand five hundred} feet, that is {13|thirteen} percent.+0.04"
+      ],
+      "text": "+ 2% for every 1,000 feet",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head: add {2|two} percent for every {1,000|one thousand} feet. At {6,500|six thousand five hundred} feet, that is {13|thirteen} percent.+0.04",
+       "@d1>Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head: add {2|two} percent for every {1,000|one thousand} feet. At {6,500|six thousand five hundred} feet, that is {13|thirteen} percent. The needle says {100|one hundred}.+0.04"
+      ],
+      "text": "Needle: 100",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head: add {2|two} percent for every {1,000|one thousand} feet. At {6,500|six thousand five hundred} feet, that is {13|thirteen} percent. The needle says {100|one hundred}.+0.04",
+       "@end"
+      ],
+      "text": "In truth: 113",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three: true airspeed. This is how fast you really move through the air. High up, the air is thin. So the needle feels less air, and shows too little. A rule for the head: add {2|two} percent for every {1,000|one thousand} feet. At {6,500|six thousand five hundred} feet, that is {13|thirteen} percent. The needle says {100|one hundred}. In truth, you do {113|one hundred thirteen}.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "4 Groundspeed",
+   "about": "From above: one airplane with wind from ahead moves slowly, another one with wind from behind moves fast",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And four: groundspeed. Take the true airspeed, and then the wind.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1650.0 250.0L1496.4 250.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M1450.0 250.0L1508.0 214.0L1508.0 286.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1650.0 250.0L1496.4 250.0\" stroke=\"#1257C4\" stroke-width=\"20\" /><path d=\"M1650.0 380.0L1496.4 380.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M1450.0 380.0L1508.0 344.0L1508.0 416.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1650.0 380.0L1496.4 380.0\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it smaller.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M140.0 720.0L293.6 720.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M340.0 720.0L282.0 756.0L282.0 684.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M140.0 720.0L293.6 720.0\" stroke=\"#1257C4\" stroke-width=\"20\" /><path d=\"M140.0 850.0L293.6 850.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M340.0 850.0L282.0 886.0L282.0 814.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M140.0 850.0L293.6 850.0\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.9)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 380,
+        "y": 320,
+        "rot": 90
+       },
+       {
+        "t": "@e1>And four: groundspeed. Take the true airspeed, and then the wind.+0.04",
+        "x": 500,
+        "y": 320,
+        "rot": 90
+       },
+       {
+        "t": "@end",
+        "x": 980,
+        "y": 320,
+        "rot": 90
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@e1>And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it smaller.-0.36",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.9)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 420,
+        "y": 790,
+        "rot": 90
+       },
+       {
+        "t": "@e1>And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it smaller.+0.04",
+        "x": 420,
+        "y": 790,
+        "rot": 90
+       },
+       {
+        "t": "@end",
+        "x": 1640,
+        "y": 790,
+        "rot": 90
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And four:+0.04",
+       "@end"
+      ],
+      "text": "4  Groundspeed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it-0.16",
+       "@end"
+      ],
+      "text": "Slower",
+      "xy": [
+       960,
+       500
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it smaller. Wind from behind makes it-0.16",
+       "@end"
+      ],
+      "text": "Faster",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And four: groundspeed. Take the true airspeed, and then the wind. Wind from ahead makes it smaller. Wind from behind makes it bigger. This is the one that brings you home.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "All at the same moment",
+   "about": "Three bars: indicated 100, true 113, over the ground 88",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>All of them at the same moment:+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"200\" y=\"260\" width=\"1000\" height=\"130\" rx=\"16\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"7\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>All of them at the same moment: the needle says {100|one hundred}. You are high up, so+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"200\" y=\"460\" width=\"1130\" height=\"130\" rx=\"16\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"7\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>All of them at the same moment: the needle says {100|one hundred}. You are high up, so the true airspeed is {113|one hundred thirteen}. And {25|twenty-five} knots of wind blow against you.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"200\" y=\"660\" width=\"880\" height=\"130\" rx=\"16\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M1340.0 725.0L1147.1 725.0\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M1110.0 725.0L1156.4 696.2L1156.4 753.8Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1340.0 725.0L1147.1 725.0\" stroke=\"#1257C4\" stroke-width=\"16\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@x1>All of them at the same moment: the needle says-0.16",
+       "@end"
+      ],
+      "text": "Needle: 100",
+      "xy": [
+       480,
+       325
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@x1>All of them at the same moment: the needle says {100|one hundred}. You are high up, so the true airspeed is-0.16",
+       "@end"
+      ],
+      "text": "True: 113",
+      "xy": [
+       450,
+       525
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@x1>All of them at the same moment: the needle says {100|one hundred}. You are high up, so the true airspeed is {113|one hundred thirteen}. And {25|twenty-five} knots of wind blow against you. So over the ground, you do-0.16",
+       "@end"
+      ],
+      "text": "Over the ground: 88",
+      "xy": [
+       600,
+       725
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "All at the same moment",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@x1>All of them at the same moment: the needle says {100|one hundred}. You are high up, so the true airspeed is {113|one hundred thirteen}. And-0.06",
+       "@end"
+      ],
+      "text": "Wind 25",
+      "xy": [
+       1510,
+       725
+      ],
+      "kind": "big",
+      "fs": 52,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "x1",
+     "text": "All of them at the same moment: the needle says {100|one hundred}. You are high up, so the true airspeed is {113|one hundred thirteen}. And {25|twenty-five} knots of wind blow against you. So over the ground, you do {88|eighty-eight}. One airplane, one moment, and three different numbers. Now you know why.",
+     "cite": [
+      "phak-8-9",
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A runway and a clock with a question; then the airspeed indicator",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<g transform=\"translate(960 370) rotate(0)\"><circle r=\"220\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><path d=\"M0 0L0.0 -180.4L8.5 -180.2L17.0 -179.6L25.4 -178.6L33.8 -177.2L42.1 -175.4L50.3 -173.2L58.4 -170.7L66.4 -167.7L74.2 -164.4L81.9 -160.7L89.4 -156.7L96.7 -152.3L103.7 -147.6L110.6 -142.5L117.2 -137.2L123.5 -131.5L129.5 -125.5L135.3 -119.3L140.8 -112.8L145.9 -106.0L150.8 -99.0L155.3 -91.8L159.4 -84.4L163.2 -76.8L166.7 -69.0L169.7 -61.1L172.4 -53.0L174.7 -44.9L176.7 -36.6L178.2 -28.2L179.3 -19.8L180.0 -11.3L180.4 -2.8L180.3 5.7L179.8 14.2L179.0 22.6L177.7 31.0L176.1 39.4L174.0 47.6L171.6 55.7Z\" fill=\"#FF5E1A\" opacity=\".85\"/><path d=\"M0.0 -184.8L0.0 -209.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M92.4 -160.0L104.5 -181.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M160.0 -92.4L181.0 -104.5\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M184.8 -0.0L209.0 -0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M160.0 92.4L181.0 104.5\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M92.4 160.0L104.5 181.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M0.0 184.8L0.0 209.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-92.4 160.0L-104.5 181.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-160.0 92.4L-181.0 104.5\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-184.8 0.0L-209.0 0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-160.0 -92.4L-181.0 -104.5\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-92.4 -160.0L-104.5 -181.0\" stroke=\"#14181B\" stroke-width=\"8\"/><text x=\"0.0\" y=\"-125.4\" text-anchor=\"middle\"  style=\"font:800 44px Archivo;fill:#14181B\">60</text><text x=\"140.8\" y=\"15.400000000000002\" text-anchor=\"middle\"  style=\"font:800 44px Archivo;fill:#14181B\">15</text><text x=\"0.0\" y=\"156.20000000000002\" text-anchor=\"middle\"  style=\"font:800 44px Archivo;fill:#14181B\">30</text><text x=\"-140.8\" y=\"15.400000000000002\" text-anchor=\"middle\"  style=\"font:800 44px Archivo;fill:#14181B\">45</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@h2"
+      ],
+      "svg": "<g transform=\"translate(560 170)\"><rect width=\"800\" height=\"400\" rx=\"26\" fill=\"#A9CF8C\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M280 400L360 90H440L520 400Z\" fill=\"#5B656D\"/><path d=\"M400 380V320M400 280V230M400 200V165M400 145V120\" stroke=\"#fff\" stroke-width=\"14\"/><path d=\"M0 90H800\" stroke=\"#7FAE62\" stroke-width=\"10\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 370) rotate(0)\"><circle r=\"230\" fill=\"#1B2126\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M87.4 -151.4L98.8 -144.2L109.6 -136.2L119.7 -127.4L129.1 -117.8L137.8 -107.5L145.7 -96.6L152.7 -85.2L158.7 -73.2L163.9 -60.8L168.1 -48.0L171.3 -34.9L173.5 -21.7L174.6 -8.3L174.7 5.1L173.8 18.6L171.9 31.9L168.9 45.0L165.0 57.8L160.0 70.3L154.2 82.4L147.4 94.0L139.7 105.0L131.2 115.5L122.0 125.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"11.5\"/><path d=\"M145.4 -127.3L161.5 -106.0L174.6 -82.7L184.4 -57.8L190.6 -31.8L193.1 -5.2L192.0 21.5L187.2 47.8L178.8 73.2L167.0 97.1L152.0 119.2L134.1 139.1L113.6 156.3L91.0 170.4L66.6 181.4L40.9 188.8L14.5 192.7L-12.2 192.8L-38.7 189.3L-64.5 182.1L-89.0 171.5L-111.8 157.6L-132.5 140.6L-150.6 121.0L-165.9 99.1\" fill=\"none\" stroke=\"#3FA95A\" stroke-width=\"13.799999999999999\"/><path d=\"M-165.9 99.1L-171.3 89.3L-176.2 79.2L-180.5 68.8L-184.2 58.2L-187.3 47.4L-189.7 36.5L-191.5 25.4L-192.7 14.2L-193.2 3.0L-193.0 -8.2L-192.2 -19.4L-190.8 -30.6L-188.7 -41.6L-185.9 -52.5L-182.6 -63.2L-178.6 -73.7L-174.0 -83.9L-168.9 -93.9L-163.1 -103.5L-156.8 -112.8L-150.0 -121.7L-142.7 -130.3L-134.9 -138.3L-126.6 -145.9\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"13.799999999999999\"/><path d=\"M-111.5 -128.5L-138.7 -159.8\" stroke=\"#E0342B\" stroke-width=\"12\"/><path d=\"M108.1 -187.2L92.0 -159.3\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"69.0\" y=\"-106.85\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">40</text><path d=\"M173.8 -128.6L160.9 -119.0\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M210.7 -48.6L179.3 -41.4\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"134.5\" y=\"-18.35\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">60</text><path d=\"M212.6 39.4L196.7 36.5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M179.2 120.9L152.5 102.9\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"114.4\" y=\"89.85000000000001\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">80</text><path d=\"M116.2 182.3L107.5 168.8\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M33.8 213.5L28.8 181.7\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"21.6\" y=\"148.95000000000002\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">100</text><path d=\"M-54.1 209.3L-50.1 193.7\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-133.1 170.4L-113.3 145.0\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-85.0\" y=\"121.35000000000001\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">120</text><path d=\"M-190.0 103.2L-175.9 95.5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-215.4 18.8L-183.3 16.0\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-137.5\" y=\"24.65\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">140</text><path d=\"M-205.0 -68.6L-189.8 -63.5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M-160.7 -144.7L-136.7 -123.1\" stroke=\"#fff\" stroke-width=\"7\"/><text x=\"-102.6\" y=\"-79.64999999999999\" text-anchor=\"middle\"  style=\"font:800 36px Archivo;fill:#fff\">160</text><text x=\"0\" y=\"78.2\" text-anchor=\"middle\"  style=\"font:800 23px Archivo;fill:#C8D2D9\">KNOTS</text><path d=\"M-45.5 6.6L186.6 -27.2\" stroke=\"#FF5E1A\" stroke-width=\"11.5\" stroke-linecap=\"round\"/><circle r=\"23.0\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Which speed?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "Which speed?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "Groundspeed",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "Indicated airspeed",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. When do you arrive? Which speed do you need?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "h1",
+     "text": "Groundspeed.",
+     "cite": [
+      "phak-16-10"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And which one do you watch when you land?",
+     "cite": [],
+     "wait": 1.9
+    },
+    {
+     "id": "h2",
+     "text": "The needle: indicated airspeed.",
+     "cite": [
+      "phak-8-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

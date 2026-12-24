@@ -1,0 +1,841 @@
+{
+ "id": "nv-7-v1",
+ "module": 7,
+ "n": 1,
+ "type": "The key idea",
+ "title": "Fuel is time",
+ "music": 2,
+ "poster": 84,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two questions",
+   "about": "The Cessna over the fields; two questions appear, then the answer: groundspeed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.02,
+      0.004,
+      22
+     ],
+     "t": [
+      0,
+      0.001,
+      0
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.0,
+         0.52,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 14,
+        "p": [
+         -5.45,
+         0.57,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Two questions, and every pilot must be able to answer them at any moment.+0.04"
+      ],
+      "text": "Two questions",
+      "xy": [
+       500,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Two questions, and every pilot must be able to answer them at any moment.+0.04",
+       "@end"
+      ],
+      "text": "When will I arrive?",
+      "xy": [
+       500,
+       150
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Two questions, and every pilot must be able to answer them at any moment. When will I arrive?+0.04",
+       "@end"
+      ],
+      "text": "Will my fuel last?",
+      "xy": [
+       500,
+       270
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Two questions, and every pilot must be able to answer them at any moment. When will I arrive? And will my fuel last? Both answers begin with the same number:+0.04",
+       "@end"
+      ],
+      "text": "Groundspeed",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Two questions, and every pilot must be able to answer them at any moment. When will I arrive? And will my fuel last? Both answers begin with the same number: your speed over the ground.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Start with a car",
+   "about": "A car drives along a road to a town 60 miles away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 760H1920\" stroke=\"#7D8890\" stroke-width=\"70\"/><path d=\"M0 760H1920\" stroke=\"#fff\" stroke-width=\"6\" stroke-dasharray=\"50 40\"/><g transform=\"translate(1640 560) scale(0.9)\"><rect x=\"-200\" y=\"-150\" width=\"400\" height=\"300\" rx=\"34\" fill=\"#D9CDB0\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#8B9298\" stroke-width=\"20\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"12 10\"/><rect x=\"-151.0\" y=\"-90.0\" width=\"62\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"40\" fill=\"#B9553A\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-61.0\" y=\"-96.0\" width=\"50\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"44\" fill=\"#8C5A44\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"29.0\" y=\"-92.0\" width=\"70\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"40\" fill=\"#6F7F8A\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"133.0\" y=\"-93.0\" width=\"46\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"46\" fill=\"#A8483A\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-147.0\" y=\"44.0\" width=\"54\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"44\" fill=\"#7A6A5C\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-69.0\" y=\"52.0\" width=\"58\" height=\"36\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"36\" fill=\"#B9553A\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"18.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"43.0\" y=\"45.0\" width=\"50\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"46\" fill=\"#5E7486\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"118.0\" y=\"51.0\" width=\"64\" height=\"38\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"38\" fill=\"#9A5B3F\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"19.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-103.0\" y=\"113.0\" width=\"50\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"34\" fill=\"#B9553A\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"57.0\" y=\"115.0\" width=\"66\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"34\" fill=\"#6F7F8A\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><circle cx=\"-178\" cy=\"-20\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"-181\" cy=\"-23\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-90\" cy=\"-28\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-93\" cy=\"-31\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"90\" cy=\"24\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"87\" cy=\"21\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"176\" cy=\"22\" r=\"14\" fill=\"#4A8A3E\"/><circle cx=\"173\" cy=\"19\" r=\"8.4\" fill=\"#63A552\"/><circle cx=\"-28\" cy=\"118\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-31\" cy=\"115\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"150\" cy=\"112\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"147\" cy=\"109\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-176\" cy=\"122\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-179\" cy=\"119\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"12\" cy=\"-128\" r=\"11\" fill=\"#4A8A3E\"/><circle cx=\"9\" cy=\"-131\" r=\"6.6\" fill=\"#63A552\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(0 0) scale(1.7 1.7)\"><path d=\"M-64 0V-24C-64 -34 -54 -36 -42 -38L-22 -62C-18 -66 -12 -68 -4 -68H22C30 -68 36 -64 40 -58L54 -38C68 -36 74 -30 74 -20V0Z\" fill=\"#C62A1F\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M-28 -40L-14 -57H4V-40ZM12 -40V-57H24L38 -40Z\" fill=\"#DFF1FA\" stroke=\"#14181B\" stroke-width=\"3\"/><circle cx=\"-34\" cy=\"0\" r=\"16\" fill=\"#14181B\"/><circle cx=\"-34\" cy=\"0\" r=\"7\" fill=\"#C8D2D9\"/><circle cx=\"42\" cy=\"0\" r=\"16\" fill=\"#14181B\"/><circle cx=\"42\" cy=\"0\" r=\"7\" fill=\"#C8D2D9\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 240,
+        "y": 740,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1330,
+        "y": 740,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Start with a car. The next town is-0.16",
+       "@end"
+      ],
+      "text": "60 miles",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Start with a car. The next town is {60|sixty} miles away. You drive-0.16",
+       "@end"
+      ],
+      "text": "60 miles per hour",
+      "xy": [
+       960,
+       300
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Start with a car. The next town is {60|sixty} miles away. You drive {60|sixty} miles per hour. How long does it take?-0.06",
+       "@end"
+      ],
+      "text": "1 hour",
+      "xy": [
+       960,
+       440
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Start with a car. The next town is {60|sixty} miles away. You drive {60|sixty} miles per hour. How long does it take? One hour. You did that in your head. Flying is not more difficult.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Only the groundspeed counts",
+   "about": "The chart with the course line and an airplane on its way; 114 knots and 14 minutes is crossed out, 90 knots and 18 minutes stays",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": 0,
+         "y": 0,
+         "hdg": 287
+        },
+        {
+         "t": "@end",
+         "x": -14,
+         "y": 1.45,
+         "hdg": 287
+        }
+       ],
+       "s": 1.3
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now your trip:-0.16",
+       "@end"
+      ],
+      "text": "27 miles",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Now your trip: {27|twenty-seven} nautical miles. Through the air, you do {114|one hundred fourteen} knots. That would be-0.56",
+       "@c1>Now your trip: {27|twenty-seven} nautical miles. Through the air, you do {114|one hundred fourteen} knots. That would be {14|fourteen} minutes.+0.04"
+      ],
+      "text": "114 knots: 14 minutes",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Now your trip: {27|twenty-seven} nautical miles. Through the air, you do {114|one hundred fourteen} knots. That would be {14|fourteen} minutes. But the wind is against you. Over the ground, you only do {90|ninety}. That is-0.56",
+       "@end"
+      ],
+      "text": "90 knots: 18 minutes",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now your trip: {27|twenty-seven} nautical miles. Through the air, you do {114|one hundred fourteen} knots. That would be {14|fourteen} minutes. But the wind is against you. Over the ground, you only do {90|ninety}. That is {18|eighteen} minutes. And {18|eighteen} is right. The airport stands on the ground, so only the groundspeed counts.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The engine counts time",
+   "about": "A clock with one full hour, and beside it nine red fuel cans",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@d1>And the fuel? The engine does not count miles.+0.04"
+      ],
+      "svg": "<g transform=\"translate(560 540) rotate(0)\"><circle r=\"280\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><path d=\"M0 0L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6L0.0 -229.6Z\" fill=\"#FF5E1A\" opacity=\".85\"/><path d=\"M0.0 -235.2L0.0 -266.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M117.6 -203.7L133.0 -230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M203.7 -117.6L230.4 -133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M235.2 -0.0L266.0 -0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M203.7 117.6L230.4 133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M117.6 203.7L133.0 230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M0.0 235.2L0.0 266.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-117.6 203.7L-133.0 230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-203.7 117.6L-230.4 133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-235.2 0.0L-266.0 0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-203.7 -117.6L-230.4 -133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-117.6 -203.7L-133.0 -230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><text x=\"0.0\" y=\"-159.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">60</text><text x=\"179.2\" y=\"19.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">15</text><text x=\"0.0\" y=\"198.79999999999998\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">30</text><text x=\"-179.2\" y=\"19.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">45</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And the fuel? The engine does not count miles.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 540) rotate(0)\"><circle r=\"280\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><circle r=\"229.6\" fill=\"#FF5E1A\" opacity=\".85\"/><path d=\"M0.0 -235.2L0.0 -266.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M117.6 -203.7L133.0 -230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M203.7 -117.6L230.4 -133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M235.2 -0.0L266.0 -0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M203.7 117.6L230.4 133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M117.6 203.7L133.0 230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M0.0 235.2L0.0 266.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-117.6 203.7L-133.0 230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-203.7 117.6L-230.4 133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-235.2 0.0L-266.0 0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-203.7 -117.6L-230.4 -133.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-117.6 -203.7L-133.0 -230.4\" stroke=\"#14181B\" stroke-width=\"8\"/><text x=\"0.0\" y=\"-159.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">60</text><text x=\"179.2\" y=\"19.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">15</text><text x=\"0.0\" y=\"198.79999999999998\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">30</text><text x=\"-179.2\" y=\"19.6\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">45</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And the fuel? The engine does not count miles. It counts time. In every hour, it burns about-0.26",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1180.0 330.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1342.5 330.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1505.0 330.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1180.0 567.5) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1342.5 567.5) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1505.0 567.5) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1180.0 805.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1342.5 805.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1505.0 805.0) scale(1.25)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the fuel? The engine does not count miles.+0.24",
+       "@end"
+      ],
+      "text": "1 hour",
+      "xy": [
+       560,
+       930
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>And the fuel? The engine does not count miles. It counts time. In every hour, it burns about-0.06",
+       "@end"
+      ],
+      "text": "about 9 gallons",
+      "xy": [
+       1340,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       0.2,
+       "@d1>And the fuel? The engine does not count miles.+0.04"
+      ],
+      "text": "Miles? No.",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>And the fuel? The engine does not count miles.+0.04",
+       "@end"
+      ],
+      "text": "The engine counts time",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the fuel? The engine does not count miles. It counts time. In every hour, it burns about {9|nine} gallons. It does not matter how far you get in that hour.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind costs fuel",
+   "about": "Two rows: without wind 14 minutes and two cans; with wind from ahead 18 minutes and almost three cans",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>That is why wind from ahead is expensive.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 230)\"><rect width=\"1620\" height=\"270\" rx=\"26\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/></g><g transform=\"translate(330 365) rotate(0)\"><circle r=\"105\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><path d=\"M0 0L0.0 -86.1L3.2 -86.0L6.3 -85.9L9.4 -85.6L12.6 -85.2L15.7 -84.7L18.8 -84.0L21.8 -83.3L24.9 -82.4L27.9 -81.5L30.9 -80.4L33.8 -79.2L36.7 -77.9L39.5 -76.5L42.3 -75.0L45.0 -73.4L47.6 -71.7L50.2 -69.9L52.8 -68.0L55.2 -66.1L57.6 -64.0L59.9 -61.8L62.1 -59.6L64.3 -57.3L66.3 -54.9L68.3 -52.4L70.2 -49.9L72.0 -47.3L73.6 -44.6L75.2 -41.9L76.7 -39.1L78.1 -36.3L79.4 -33.4L80.5 -30.4L81.6 -27.5L82.6 -24.5L83.4 -21.4L84.1 -18.3L84.7 -15.2L85.2 -12.1L85.6 -9.0Z\" fill=\"#1E7A46\" opacity=\".85\"/><path d=\"M0.0 -88.2L0.0 -99.8\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M44.1 -76.4L49.9 -86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M76.4 -44.1L86.4 -49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M88.2 -0.0L99.8 -0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M76.4 44.1L86.4 49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M44.1 76.4L49.9 86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M0.0 88.2L0.0 99.8\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-44.1 76.4L-49.9 86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-76.4 44.1L-86.4 49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-88.2 0.0L-99.8 0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-76.4 -44.1L-86.4 -49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-44.1 -76.4L-49.9 -86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><text x=\"0.0\" y=\"-59.85\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">60</text><text x=\"67.2\" y=\"7.3500000000000005\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">15</text><text x=\"0.0\" y=\"74.55\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">30</text><text x=\"-67.2\" y=\"7.3500000000000005\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">45</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1150.0 372.0) scale(1.15)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1299.5 372.0) scale(1.15)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and about {2|two} gallons.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(150 560)\"><rect width=\"1620\" height=\"270\" rx=\"26\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/></g><g transform=\"translate(330 695) rotate(0)\"><circle r=\"105\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><path d=\"M0 0L0.0 -86.1L4.1 -86.0L8.1 -85.7L12.1 -85.2L16.1 -84.6L20.1 -83.7L24.0 -82.7L27.9 -81.5L31.7 -80.1L35.4 -78.5L39.1 -76.7L42.7 -74.8L46.1 -72.7L49.5 -70.4L52.8 -68.0L55.9 -65.5L58.9 -62.8L61.8 -59.9L64.6 -56.9L67.2 -53.8L69.7 -50.6L72.0 -47.3L74.1 -43.8L76.1 -40.3L77.9 -36.7L79.5 -32.9L81.0 -29.2L82.3 -25.3L83.4 -21.4L84.3 -17.5L85.0 -13.5L85.6 -9.4L85.9 -5.4L86.1 -1.4L86.1 2.7L85.8 6.8L85.4 10.8L84.8 14.8L84.0 18.8L83.0 22.7L81.9 26.6Z\" fill=\"#FF5E1A\" opacity=\".85\"/><path d=\"M0.0 -88.2L0.0 -99.8\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M44.1 -76.4L49.9 -86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M76.4 -44.1L86.4 -49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M88.2 -0.0L99.8 -0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M76.4 44.1L86.4 49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M44.1 76.4L49.9 86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M0.0 88.2L0.0 99.8\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-44.1 76.4L-49.9 86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-76.4 44.1L-86.4 49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-88.2 0.0L-99.8 0.0\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-76.4 -44.1L-86.4 -49.9\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M-44.1 -76.4L-49.9 -86.4\" stroke=\"#14181B\" stroke-width=\"8\"/><text x=\"0.0\" y=\"-59.85\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">60</text><text x=\"67.2\" y=\"7.3500000000000005\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">15</text><text x=\"0.0\" y=\"74.55\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">30</text><text x=\"-67.2\" y=\"7.3500000000000005\" text-anchor=\"middle\"  style=\"font:800 21px Archivo;fill:#14181B\">45</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and about {2|two} gallons. With this wind: {18|eighteen} minutes, and+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1150.0 702.0) scale(1.15)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1299.5 702.0) scale(1.15)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1449.0 702.0) scale(1.15)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes-0.06",
+       "@end"
+      ],
+      "text": "14 minutes",
+      "xy": [
+       740,
+       365
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and about {2|two} gallons. With this wind:-0.06",
+       "@end"
+      ],
+      "text": "18 minutes",
+      "xy": [
+       740,
+       695
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "Wind from ahead costs fuel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@x1>That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and about {2|two} gallons. With this wind: {18|eighteen} minutes, and almost {3|three} gallons. The same airplane, the same distance, but more time.+0.04",
+       "@end"
+      ],
+      "text": "More time, more fuel",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "x1",
+     "text": "That is why wind from ahead is expensive. Without wind, your trip takes {14|fourteen} minutes, and about {2|two} gallons. With this wind: {18|eighteen} minutes, and almost {3|three} gallons. The same airplane, the same distance, but more time. And more time means more fuel.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fuel in hours",
+   "about": "A tank with four parts of one hour each; below, a short way with wind from ahead and a long way with wind from behind",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"360\" y=\"250\" width=\"284\" height=\"230\" rx=\"18\" fill=\"#E0342B\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(420.0 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(501.6 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(583.2 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><rect x=\"660\" y=\"250\" width=\"284\" height=\"230\" rx=\"18\" fill=\"#E0342B\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(720.0 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(801.6 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(883.2 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><rect x=\"960\" y=\"250\" width=\"284\" height=\"230\" rx=\"18\" fill=\"#E0342B\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(1020.0 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1101.6 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1183.2 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><rect x=\"1260\" y=\"250\" width=\"284\" height=\"230\" rx=\"18\" fill=\"#E0342B\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(1320.0 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1401.6 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g><g transform=\"translate(1483.2 370.0) scale(0.85)\"><path d=\"M-34 -44H18L36 -26V52H-34Z\" fill=\"#E0342B\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-20 -44V-62H4V-44\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M-20 34L20 -14M-20 -14L20 34\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".8\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks? That is {4|four} hours. If the wind blows against you, you still have {4|four} hours. But+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M330.0 700.0L959.0 700.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1010.0 700.0L946.2 739.6L946.2 660.4Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M330.0 700.0L959.0 700.0\" stroke=\"#1257C4\" stroke-width=\"22\" /><path d=\"M330.0 860.0L1509.0 860.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1560.0 860.0L1496.2 899.6L1496.2 820.4Z\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M330.0 860.0L1509.0 860.0\" stroke=\"#1E7A46\" stroke-width=\"22\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>So pilots think of fuel in hours.-0.16",
+       "@e1>So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks?+0.04"
+      ],
+      "text": "36 gallons",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks?-0.06",
+       "@end"
+      ],
+      "text": "36 gallons = 4 hours",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks? That is {4|four} hours. If the wind blows against you, you still have {4|four} hours. But+0.04",
+       "@end"
+      ],
+      "text": "Wind against you",
+      "xy": [
+       1270,
+       700
+      ],
+      "kind": "big",
+      "fs": 52,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e1>So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks? That is {4|four} hours. If the wind blows against you, you still have {4|four} hours. But+0.44",
+       "@end"
+      ],
+      "text": "Wind behind you",
+      "xy": [
+       1000,
+       950
+      ],
+      "kind": "big",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So pilots think of fuel in hours. {36|thirty-six} gallons in the tanks? That is {4|four} hours. If the wind blows against you, you still have {4|four} hours. But you will not get as far.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Always in this order",
+   "about": "The Cessna on the way to the Ridge; four lines: groundspeed, time, fuel, extra fuel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -3.4,
+      -3.0,
+      6800
+     ],
+     "t": [
+      -8.2,
+      1.0,
+      4600
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.55,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.2,
+         0.54,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 14,
+        "p": [
+         -8.0,
+         0.83,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@f1>The order is always the same.-0.06",
+       "@end"
+      ],
+      "text": "1  Groundspeed",
+      "xy": [
+       420,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>The order is always the same. First the groundspeed.-0.06",
+       "@end"
+      ],
+      "text": "2  Time",
+      "xy": [
+       420,
+       270
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>The order is always the same. First the groundspeed. Then the time.-0.06",
+       "@end"
+      ],
+      "text": "3  Fuel",
+      "xy": [
+       420,
+       390
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>The order is always the same. First the groundspeed. Then the time. Then the fuel. And on top,-0.06",
+       "@end"
+      ],
+      "text": "4  Extra fuel",
+      "xy": [
+       420,
+       510
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "The order is always the same. First the groundspeed. Then the time. Then the fuel. And on top, some extra fuel for surprises. In this module, you learn every step.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

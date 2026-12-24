@@ -1,0 +1,862 @@
+{
+ "id": "nv-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "How it works",
+ "title": "How flat paper shows a mountain",
+ "music": 3,
+ "poster": 44,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The Ridge",
+   "about": "The Ridge from the southeast; its top is marked: 5,800 feet; the Cessna flies past",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -7.4,
+      -1.2,
+      7800
+     ],
+     "t": [
+      -14.4,
+      4.4,
+      3700
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10.4,
+         0.2,
+         5200
+        ],
+        "hdg": 318
+       },
+       {
+        "t": 14,
+        "p": [
+         -11.6,
+         1.55,
+         5200
+        ],
+        "hdg": 318
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>This is the Ridge. It stands right in your way, and its top is+0.04",
+       "@end"
+      ],
+      "text": "5,800 ft",
+      "p": [
+       -13.73,
+       5.17,
+       5805
+      ],
+      "dy": -120,
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>This is the Ridge. It stands right in your way, and its top is {5,800|five thousand eight hundred} feet high. But a chart is flat paper. So how can paper show you a mountain?+0.04",
+       "@end"
+      ],
+      "text": "Four tricks",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is the Ridge. It stands right in your way, and its top is {5,800|five thousand eight hundred} feet high. But a chart is flat paper. So how can paper show you a mountain? With four tricks.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trick one: color",
+   "about": "The chart around the Ridge with a color bar: green is low, brown is high",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -23.4,
+       -5.67,
+       4.6,
+       10.07
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Trick one: color.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1560\" y=\"250\" width=\"110\" height=\"640\" rx=\"12\" fill=\"url(#hyp)\" stroke=\"#14181B\" stroke-width=\"6\"/><defs><linearGradient id=\"hyp\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#CFE3B4\"/><stop offset=\".3\" stop-color=\"#EDE9B6\"/><stop offset=\".55\" stop-color=\"#F2D9A0\"/><stop offset=\".8\" stop-color=\"#E0B277\"/><stop offset=\"1\" stop-color=\"#B98350\"/></linearGradient></defs>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Trick one:+0.04",
+       "@end"
+      ],
+      "text": "1  Color",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Trick one: color.+0.04",
+       "@end"
+      ],
+      "text": "low",
+      "xy": [
+       1770,
+       850
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>Trick one: color. Light green is low ground. The higher the ground, the more yellow,+0.04",
+       "@end"
+      ],
+      "text": "high",
+      "xy": [
+       1770,
+       300
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Trick one: color. Light green is low ground. The higher the ground, the more yellow, then brown. So one look tells you: green is low, brown is high.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trick two: contour lines",
+   "about": "Drawn: the mountain from the side stands in water that rises step by step; above it, the same mountain from above gets one line for each step",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"184\" y=\"66\" width=\"952\" height=\"540\" rx=\"10\" fill=\"#E4EBCB\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M190 1010L190 978L196 978L203 978L209 978L215 978L222 978L228 977L234 976L240 975L247 974L253 973L259 972L266 971L272 970L278 970L285 969L291 968L297 968L304 968L310 968L316 967L322 967L329 967L335 967L341 967L348 967L354 967L360 967L367 965L373 962L379 958L386 953L392 949L398 946L404 947L411 947L417 946L423 947L430 947L436 944L442 939L449 933L455 926L461 916L468 908L474 906L480 912L487 919L493 924L499 927L505 928L512 927L518 927L524 926L531 924L537 920L543 913L550 907L556 906L562 904L569 896L575 888L581 880L587 872L594 861L600 850L606 840L613 820L619 791L625 759L632 726L638 693L644 671L651 684L657 721L663 761L669 795L676 823L682 850L688 870L695 888L701 901L707 911L714 919L720 925L726 930L733 929L739 930L745 922L751 917L758 921L764 928L770 934L777 930L783 922L789 916L796 912L802 914L808 919L815 926L821 933L827 941L833 948L840 955L846 958L852 961L859 965L865 967L871 970L878 971L884 971L890 970L897 968L903 968L909 969L916 971L922 973L928 975L934 977L941 978L947 980L953 981L960 982L966 983L972 984L979 984L985 985L991 985L998 986L1004 987L1010 987L1016 988L1023 988L1029 988L1035 989L1042 989L1048 990L1054 990L1061 990L1067 990L1073 990L1080 990L1086 990L1092 991L1098 992L1105 992L1111 992L1117 992L1124 992L1130 992L1130 1010Z\" fill=\"#8F8B7C\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"970\" width=\"980\" height=\"40\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 970h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M281 600L273 519L259 493L259 482L282 445L284 426L293 396L293 373L287 359L242 302L234 269L232 243L242 227L264 222L275 208L290 200L292 174L278 147L243 139L231 130L228 119L242 100L251 95L275 74L687 74L688 81L694 88L705 91L718 106L729 100L741 99L767 102L782 108L799 94L806 94L818 106L828 130L828 139L820 149L821 157L848 185L876 188L878 193L850 211L814 224L810 227L828 244L828 249L809 262L798 265L792 274L796 279L810 280L834 291L839 298L839 324L864 345L881 348L900 335L906 337L906 346L892 365L879 368L853 365L840 373L835 379L837 398L843 406L854 409L862 417L882 418L903 440L928 448L933 454L933 473L936 476L948 473L975 453L981 456L981 461L970 476L975 500L972 508L951 509L934 525L934 545L948 555L951 561L944 581L934 592L922 600Z\" fill=\"rgba(214,160,96,0.10)\"/><path d=\"M281 600L273 519L259 493L259 482L282 445L284 426L293 396L293 373L287 359L242 302L234 269L232 243L242 227L264 222L275 208L290 200L292 174L278 147L243 139L231 130L228 119L242 100L251 95L275 74M687 74L688 81L694 88L705 91L718 106L729 100L741 99L767 102L782 108L799 94L806 94L818 106L828 130L828 139L820 149L821 157L848 185L876 188L878 193L850 211L814 224L810 227L828 244L828 249L809 262L798 265L792 274L796 279L810 280L834 291L839 298L839 324L864 345L881 348L900 335L906 337L906 346L892 365L879 368L853 365L840 373L835 379L837 398L843 406L854 409L862 417L882 418L903 440L928 448L933 454L933 473L936 476L948 473L975 453L981 456L981 461L970 476L975 500L972 508L951 509L934 525L934 545L948 555L951 561L944 581L934 592L922 600\" fill=\"none\" stroke=\"#6B3F16\" stroke-width=\"8\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"930\" width=\"980\" height=\"80\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 930h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M851 595L831 592L818 600L561 600L574 587L571 578L561 570L547 573L525 591L502 591L497 587L506 561L502 539L510 526L510 509L524 495L546 497L552 492L549 475L533 456L532 450L535 446L558 443L569 437L561 414L563 398L550 387L536 388L511 374L464 392L455 392L441 378L439 373L450 354L450 337L444 324L428 320L428 312L439 296L466 276L459 258L459 240L470 218L463 216L433 224L420 232L412 230L403 221L402 211L411 202L409 188L416 177L416 161L408 155L392 150L375 133L372 103L375 99L384 97L402 103L419 103L433 89L438 89L459 103L480 83L500 74L657 74L662 91L669 103L668 119L684 138L712 142L741 124L756 125L770 135L778 150L799 177L803 188L798 193L784 196L757 193L748 199L741 211L730 218L730 224L752 246L754 254L737 273L745 294L729 310L727 340L730 343L751 340L768 346L787 327L793 324L799 326L814 348L814 357L798 381L782 393L778 406L804 429L804 459L832 486L853 481L872 465L879 467L872 492L890 511L890 548L886 558L867 572Z\" fill=\"rgba(214,160,96,0.13)\"/><path d=\"M851 595L831 592L818 600M561 600L574 587L571 578L561 570L547 573L525 591L502 591L497 587L506 561L502 539L510 526L510 509L524 495L546 497L552 492L549 475L533 456L532 450L535 446L558 443L569 437L561 414L563 398L550 387L536 388L511 374L464 392L455 392L441 378L439 373L450 354L450 337L444 324L428 320L428 312L439 296L466 276L459 258L459 240L470 218L463 216L433 224L420 232L412 230L403 221L402 211L411 202L409 188L416 177L416 161L408 155L392 150L375 133L372 103L375 99L384 97L402 103L419 103L433 89L438 89L459 103L480 83L500 74M657 74L662 91L669 103L668 119L684 138L712 142L741 124L756 125L770 135L778 150L799 177L803 188L798 193L784 196L757 193L748 199L741 211L730 218L730 224L752 246L754 254L737 273L745 294L729 310L727 340L730 343L751 340L768 346L787 327L793 324L799 326L814 348L814 357L798 381L782 393L778 406L804 429L804 459L832 486L853 481L872 465L879 467L872 492L890 511L890 548L886 558L867 572L851 595\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"890\" width=\"980\" height=\"120\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 890h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M787 600L774 600L760 586L752 583L741 584L735 600L618 600L621 583L616 578L594 578L585 572L572 551L552 548L546 544L547 526L553 520L569 514L575 506L574 486L564 464L568 461L588 464L596 461L599 439L580 412L580 406L590 393L566 368L572 338L569 332L558 324L549 291L516 260L492 258L480 249L480 241L497 227L538 226L541 216L516 200L505 186L488 186L448 196L445 193L447 169L444 158L412 128L431 119L444 119L464 127L475 125L478 121L478 105L485 97L497 91L522 89L532 80L530 74L607 74L616 86L635 88L643 92L643 127L660 138L660 160L665 164L696 157L721 157L737 144L745 144L746 169L724 188L698 226L699 233L723 254L715 269L715 284L698 294L690 304L705 329L694 345L694 351L720 368L752 370L756 373L752 396L756 418L763 428L778 429L784 434L782 462L793 479L793 498L810 514L828 514L840 522L859 522L868 531L867 540L854 547L839 567L829 569L812 583L798 587Z\" fill=\"rgba(214,160,96,0.16)\"/><path d=\"M774 600L760 586L752 583L741 584L735 600M618 600L621 583L616 578L594 578L585 572L572 551L552 548L546 544L547 526L553 520L569 514L575 506L574 486L564 464L568 461L588 464L596 461L599 439L580 412L580 406L590 393L566 368L572 338L569 332L558 324L549 291L516 260L492 258L480 249L480 241L497 227L538 226L541 216L516 200L505 186L488 186L448 196L445 193L447 169L444 158L412 128L431 119L444 119L464 127L475 125L478 121L478 105L485 97L497 91L522 89L532 80L530 74M607 74L616 86L635 88L643 92L643 127L660 138L660 160L665 164L696 157L721 157L737 144L745 144L746 169L724 188L698 226L699 233L723 254L715 269L715 284L698 294L690 304L705 329L694 345L694 351L720 368L752 370L756 373L752 396L756 418L763 428L778 429L784 434L782 462L793 479L793 498L810 514L828 514L840 522L859 522L868 531L867 540L854 547L839 567L829 569L812 583L798 587L787 600\" fill=\"none\" stroke=\"#6B3F16\" stroke-width=\"8\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"850\" width=\"980\" height=\"160\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 850h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M804 570L776 577L765 567L737 569L721 580L718 592L709 600L643 600L644 583L652 567L647 559L622 559L616 556L596 559L575 536L575 530L593 512L596 497L605 497L621 503L629 500L636 490L640 473L638 464L619 462L611 454L618 426L618 415L611 407L613 387L591 373L585 363L597 343L593 329L594 309L586 302L574 299L571 285L557 262L558 257L574 249L583 237L579 229L564 219L563 208L555 199L532 191L530 185L535 175L532 168L521 164L506 171L478 174L470 171L453 142L459 139L481 147L499 139L508 128L500 111L505 106L533 97L547 83L549 74L596 74L597 83L611 97L629 105L627 128L630 135L646 147L647 160L644 172L649 179L669 179L693 172L704 172L712 177L707 191L668 229L673 238L688 246L694 258L694 268L676 296L676 312L687 326L679 349L712 381L734 392L738 417L746 426L751 440L767 448L767 461L776 478L773 501L798 525L818 531L826 537L826 544Z\" fill=\"rgba(214,160,96,0.19)\"/><path d=\"M804 570L776 577L765 567L737 569L721 580L718 592L709 600M643 600L644 583L652 567L647 559L622 559L616 556L596 559L575 536L575 530L593 512L596 497L605 497L621 503L629 500L636 490L640 473L638 464L619 462L611 454L618 426L618 415L611 407L613 387L591 373L585 363L597 343L593 329L594 309L586 302L574 299L571 285L557 262L558 257L574 249L583 237L579 229L564 219L563 208L555 199L532 191L530 185L535 175L532 168L521 164L506 171L478 174L470 171L453 142L459 139L481 147L499 139L508 128L500 111L505 106L533 97L547 83L549 74M596 74L597 83L611 97L629 105L627 128L630 135L646 147L647 160L644 172L649 179L669 179L693 172L704 172L712 177L707 191L668 229L673 238L688 246L694 258L694 268L676 296L676 312L687 326L679 349L712 381L734 392L738 417L746 426L751 440L767 448L767 461L776 478L773 501L798 525L818 531L826 537L826 544L804 570\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again,+0.54",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"810\" width=\"980\" height=\"200\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 810h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M687 600L660 600L662 581L669 566L669 553L666 548L657 544L627 545L597 534L599 530L611 520L632 514L654 486L668 492L673 490L674 478L673 461L668 454L655 446L635 450L627 445L632 423L632 412L626 398L627 387L607 363L611 349L607 326L610 309L607 301L582 273L582 262L596 246L596 232L561 188L561 179L571 161L563 157L539 158L514 150L528 128L532 113L555 91L564 74L585 74L586 85L593 94L615 111L616 133L636 157L630 174L633 191L638 196L654 191L669 191L676 194L674 204L657 222L652 244L654 252L669 265L666 285L666 316L673 327L669 352L716 398L723 417L738 432L740 453L759 472L762 487L748 500L749 508L760 517L781 525L803 542L801 550L795 556L784 556L770 548L745 556L726 556L712 570L702 586Z\" fill=\"rgba(214,160,96,0.22)\"/><path d=\"M660 600L662 581L669 566L669 553L666 548L657 544L627 545L597 534L599 530L611 520L632 514L654 486L668 492L673 490L674 478L673 461L668 454L655 446L635 450L627 445L632 423L632 412L626 398L627 387L607 363L611 349L607 326L610 309L607 301L582 273L582 262L596 246L596 232L561 188L561 179L571 161L563 157L539 158L514 150L528 128L532 113L555 91L564 74M585 74L586 85L593 94L615 111L616 133L636 157L630 174L633 191L638 196L654 191L669 191L676 194L674 204L657 222L652 244L654 252L669 265L666 285L666 316L673 327L669 352L716 398L723 417L738 432L740 453L759 472L762 487L748 500L749 508L760 517L781 525L803 542L801 550L795 556L784 556L770 548L745 556L726 556L712 570L702 586L687 600\" fill=\"none\" stroke=\"#6B3F16\" stroke-width=\"8\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again, and again,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"770\" width=\"980\" height=\"240\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 770h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M685 584L679 583L680 540L671 531L652 526L651 517L662 508L680 519L687 519L693 514L694 508L688 481L691 454L682 445L668 440L658 429L644 425L635 381L621 363L618 329L621 304L604 277L604 262L608 249L605 232L590 204L575 188L575 182L586 169L586 158L572 142L555 147L539 147L536 144L546 121L571 89L600 117L607 136L624 158L618 182L626 208L644 218L641 252L658 288L663 357L702 396L710 417L727 434L729 454L745 475L745 481L734 498L735 508L763 533L759 540L749 545L720 545L701 570Z\" fill=\"rgba(214,160,96,0.25)\"/><path d=\"M685 584L679 583L680 540L671 531L652 526L651 517L662 508L680 519L687 519L693 514L694 508L688 481L691 454L682 445L668 440L658 429L644 425L635 381L621 363L618 329L621 304L604 277L604 262L608 249L605 232L590 204L575 188L575 182L586 169L586 158L572 142L555 147L539 147L536 144L546 121L571 89L600 117L607 136L624 158L618 182L626 208L644 218L641 252L658 288L663 357L702 396L710 417L727 434L729 454L745 475L745 481L734 498L735 508L763 533L759 540L749 545L720 545L701 570L685 584\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again, and again,+0.44",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"730\" width=\"980\" height=\"280\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 730h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M699 548L699 536L710 517L710 503L702 478L704 454L694 439L668 414L658 414L652 409L646 385L630 362L627 340L630 302L616 279L618 241L613 224L594 190L599 175L599 160L593 139L602 147L608 158L608 194L615 211L629 229L632 255L651 290L655 356L662 367L693 399L701 420L715 437L718 457L727 476L724 508L727 515L743 531L720 531Z\" fill=\"rgba(214,160,96,0.28)\"/><path d=\"M699 548L699 536L710 517L710 503L702 478L704 454L694 439L668 414L658 414L652 409L646 385L630 362L627 340L630 302L616 279L618 241L613 224L594 190L599 175L599 160L593 139L602 147L608 158L608 194L615 211L629 229L632 255L651 290L655 356L662 367L693 399L701 420L715 437L718 457L727 476L724 508L727 515L743 531L720 531L699 548\" fill=\"none\" stroke=\"#6B3F16\" stroke-width=\"8\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again, and again,+0.84",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"690\" width=\"980\" height=\"320\" fill=\"#3E8FD0\" opacity=\".16\"/><path d=\"M170 690h980\" stroke=\"#1257C4\" stroke-width=\"5\"/><path d=\"M651 368L643 363L638 351L636 321L640 315Z\" fill=\"rgba(214,160,96,0.31)\"/><path d=\"M651 368L643 363L638 351L636 321L640 315L651 368\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Trick two:+0.04",
+       "@end"
+      ],
+      "text": "2  Contour lines",
+      "xy": [
+       1560,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in+0.04",
+       "@end"
+      ],
+      "text": "Every 500 ft",
+      "xy": [
+       1560,
+       480
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Trick two: contour lines.+0.04",
+       "@end"
+      ],
+      "text": "From the side",
+      "xy": [
+       1560,
+       900
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again, and again, up to the top.+0.04",
+       "@end"
+      ],
+      "text": "From above",
+      "xy": [
+       1560,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Trick two: contour lines. Imagine the mountain in a bathtub. Let in {500|five hundred} feet of water, and draw a line where the water touches the rock. {500|five hundred} feet more, another line. And again, and again, up to the top. Now look from above: those lines are on your chart.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Close or far apart",
+   "about": "The chart of the Ridge very close; a ring where the lines are close together: steep; a ring where they are far apart: gentle",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3.2,
+      "view": [
+       -18.1,
+       1.51,
+       -7.1,
+       7.69
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "tags": [
+       {
+        "t": [
+         "@d1>And here comes the useful part. Look at how far the lines are from each other. Lines close together:+0.04",
+         null
+        ],
+        "x": -14.6,
+        "y": 6.4,
+        "text": "Close: steep",
+        "dx": -250,
+        "dy": -120,
+        "tone": "hot",
+        "fs": 60
+       },
+       {
+        "t": [
+         "@d1>And here comes the useful part. Look at how far the lines are from each other. Lines close together: a steep wall. Lines far apart:+0.04",
+         null
+        ],
+        "x": -9.7,
+        "y": 3.7,
+        "text": "Far apart: gentle",
+        "dx": 130,
+        "dy": 230,
+        "tone": "blue",
+        "fs": 60
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@d1>And here comes the useful part. Look at how far the lines are from each other.+0.04",
+         null
+        ],
+        "x": -14.6,
+        "y": 6.4,
+        "r": 120
+       },
+       {
+        "t": [
+         "@d1>And here comes the useful part. Look at how far the lines are from each other. Lines close together: a steep wall.+0.04",
+         null
+        ],
+        "x": -9.7,
+        "y": 3.7,
+        "r": 170,
+        "tone": "blue"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And here comes the useful part. Look at how far the lines are from each other. Lines close together: a steep wall. Lines far apart: a gentle slope.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Tricks three and four",
+   "about": "The chart close to the summit: the shaded side, then the dot with 5,800 gets a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.8,
+      "view": [
+       -21.1,
+       0.18,
+       -6.1,
+       8.62
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@e1>Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round. And trick four:+0.04",
+         null
+        ],
+        "x": -13.73,
+        "y": 5.25,
+        "r": 84
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>Trick three: shadows. The mountain is painted as if+0.04",
+       "@e1>Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round.+0.04"
+      ],
+      "svg": "<path d=\"M150.0 330.0L303.8 483.8\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M330.0 510.0L276.8 497.5L317.5 456.8Z\" fill=\"#E9A800\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M150.0 330.0L303.8 483.8\" stroke=\"#E9A800\" stroke-width=\"16\" /><path d=\"M280.0 240.0L433.8 393.8\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M460.0 420.0L406.8 407.5L447.5 366.8Z\" fill=\"#E9A800\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M280.0 240.0L433.8 393.8\" stroke=\"#E9A800\" stroke-width=\"16\" /><path d=\"M410.0 150.0L563.8 303.8\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M590.0 330.0L536.8 317.5L577.5 276.8Z\" fill=\"#E9A800\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M410.0 150.0L563.8 303.8\" stroke=\"#E9A800\" stroke-width=\"16\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Trick three:+0.04",
+       "@e1>Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round.+0.04"
+      ],
+      "text": "3  Shadows",
+      "xy": [
+       1300,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round. And trick four:+0.04",
+       "@end"
+      ],
+      "text": "4  Spot height",
+      "xy": [
+       1300,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round. And trick four: a black dot with a number. That is an exact height. Here:+0.04",
+       "@end"
+      ],
+      "text": "5,800 ft MSL",
+      "xy": [
+       1300,
+       290
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Trick three: shadows. The mountain is painted as if light came from the northwest. That makes it look round. And trick four: a black dot with a number. That is an exact height. Here: {5,800|five thousand eight hundred} feet above sea level.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A mountain pass",
+   "about": "The chart at Ridge Pass: the sign with two curves and 4,100; beside it the pass in 3D",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -8.6,
+      0.4,
+      6700
+     ],
+     "t": [
+      -14.2,
+      1.75,
+      3900
+     ],
+     "hfov": 44
+    },
+    "planes": {
+     "you": {
+      "k": 0.24,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10.3,
+         0.9,
+         5600
+        ],
+        "hdg": 281
+       },
+       {
+        "t": 14,
+        "p": [
+         -11.5,
+         1.14,
+         5600
+        ],
+        "hdg": 281
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       560,
+       700
+      ],
+      "t": "@f1>One more sign: two small curves,-0.16",
+      "fs": 32,
+      "w": 700,
+      "h": 440,
+      "s": 3.6,
+      "view": [
+       -15.5,
+       0.14,
+       -10.5,
+       2.96
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@f1>One more sign: two small curves,+0.04",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.62,
+        "r": 110
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>One more sign: two small curves, like this.+0.04",
+       "@end"
+      ],
+      "text": "A pass",
+      "p": [
+       -14.0,
+       1.6,
+       4150
+      ],
+      "dy": -190,
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>One more sign: two small curves, like this. A pass, a low place between two mountains. Here,+0.04",
+       "@end"
+      ],
+      "text": "4,100 ft",
+      "xy": [
+       410,
+       490
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>One more sign: two small curves, like this. A pass, a low place between two mountains. Here, {4,100|four thousand one hundred} feet. It only shows you the place.+0.04",
+       "@end"
+      ],
+      "text": "Not a recommendation",
+      "xy": [
+       1300,
+       950
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One more sign: two small curves, like this. A pass, a low place between two mountains. Here, {4,100|four thousand one hundred} feet. It only shows you the place. It does not say that it is a good way, or a safe height.",
+     "cite": [
+      "cug-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Lines close together on a card; the answer: steep",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"260\" width=\"800\" height=\"400\" rx=\"40\" fill=\"#EADFB4\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M600 330C800 290 1000 390 1320 320\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 364C800 324 1000 424 1320 354\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 398C800 358 1000 458 1320 388\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 432C800 392 1000 492 1320 422\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 466C800 426 1000 526 1320 456\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 500C800 460 1000 560 1320 490\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 534C800 494 1000 594 1320 524\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 568C800 528 1000 628 1320 558\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M600 602C800 562 1000 662 1320 592\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       720,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "What kind?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "Steep",
+      "xy": [
+       960,
+       810
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The brown lines are very close together. What kind of ground is that?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "Steep.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

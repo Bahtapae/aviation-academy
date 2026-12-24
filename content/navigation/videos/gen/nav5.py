@@ -59,7 +59,7 @@ def v2():
 
 def v3():
     v = NAV(F + '/v3', 5, 3, 'How it works', 'The wind triangle', music=4, poster=50); S, E = v.S, v.E
-    a1 = v.n('a1', 'How much must you turn into the wind? 5 degrees? 20? You do not have to guess. You can draw it, with three arrows. Pilots have done it like this for 100 years.', 'phak-16-13')
+    a1 = v.n('a1', 'How much must you turn into the wind? 5 degrees? 20? You do not have to guess. You can draw it, with three arrows. This is how every pilot learns it.', 'phak-16-13')
     v.sh('SCENE', 'How much?', 'The Cessna from above and behind, its nose turned into the wind, blue wind arrows around it', nav(cam((-7.2, -4.0, 7600), (-9.4, .8, 4900), 46), {'you': fly((0, (-7.4, .77, 5200), 287), (14, (-11.0, 1.14, 5200), 287), k=.75, drop=False)}, trees=False, marks=[W3([.4 + .2 * i, '@end'], x, y, 5200, 1.9) for i, (x, y) in enumerate(((-12.4, 3.6), (-10.2, 3.6), (-8.0, 3.6)))], words=[lab([S('a1', 'How much'), S('a1', 'You can draw')], 'How much?', kind='big hot', fs=84), lab([S('a1', 'three arrows'), '@end'], 'Three arrows', kind='big hot', fs=84)]), [a1], sfx=[snd('engine', -22)])
     A, H, B = tri(1540, 830)
     a_ = lambda P, Q, col, w=20: arr(*P, *Q, col, w)

@@ -1,0 +1,810 @@
+{
+ "id": "nv-2-v4",
+ "module": 2,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "The big blue number",
+ "music": 4,
+ "poster": 18,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Big blue numbers",
+   "about": "The chart; the big blue number 61 gets a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -36,
+       -9,
+       12,
+       18
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "mef": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@a1>On every sectional, you see big blue numbers.+0.04",
+         null
+        ],
+        "x": -27.8,
+        "y": 12.45,
+        "r": 95
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>On every sectional, you see+0.04",
+       "@end"
+      ],
+      "text": "Big blue numbers",
+      "xy": [
+       1300,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "On every sectional, you see big blue numbers. Here: a large {6|six}, with a small {1|one}. It is not a road number. It is one of the most useful numbers on the chart. It keeps you out of the rocks.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One number for each box",
+   "about": "The chart: one box gets an orange frame, with the number inside; then the number is read as 6,100 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -36,
+       -9,
+       12,
+       18
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "mef": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         "@b1>The lines of latitude and longitude cut the chart into boxes.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -35.0,
+          -10.9
+         ],
+         [
+          -13.95,
+          -10.95
+         ],
+         [
+          -13.45,
+          19.05
+         ],
+         [
+          -34.65,
+          19.1
+         ],
+         [
+          -35.0,
+          -10.9
+         ]
+        ],
+        "d": 1.6,
+        "w": 12
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@b2",
+         null
+        ],
+        "x": -27.8,
+        "y": 12.45,
+        "r": 95
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The lines of latitude and longitude cut the chart into boxes. Each box has one big number. It tells you+0.04",
+       "@b2"
+      ],
+      "text": "The highest thing in the box",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b2>And the last two+0.04",
+       "@b2>And the last two zeros are missing. So {6|six} and {1|one} means+0.04"
+      ],
+      "text": "6₁  + two zeros",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b2>And the last two zeros are missing. So {6|six} and {1|one} means+0.04",
+       "@end"
+      ],
+      "text": "6,100 ft MSL",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The lines of latitude and longitude cut the chart into boxes. Each box has one big number. It tells you the highest thing inside that box. A mountain, a tower, or a tree.",
+     "cite": [
+      "cug-12"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "And the last two zeros are missing. So {6|six} and {1|one} means {6,100|six thousand one hundred} feet above sea level.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why more than the mountain?",
+   "about": "Drawn: the mountain with its top at 5,800 feet; 100 feet are added for errors, 200 feet for trees and small towers; the line at 6,100 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M-20 1100V905C200 890 330 860 470 770S640 560 720 470S800 380 850 372S930 440 1010 560S1200 800 1390 868S1720 905 1940 905V1100Z\" fill=\"#9A8F77\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M720 470C760 420 800 380 850 372S930 440 975 508C930 500 900 470 860 480S780 520 720 470Z\" fill=\"#C9C1AC\"/><path d=\"M-20 1100V965H1940V1100Z\" fill=\"#8DBB6C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"640\" y=\"334\" width=\"420\" height=\"36\" fill=\"#E9A800\" stroke=\"#fff\" stroke-width=\"4\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A adds {100|one hundred} feet, because maps can be a little wrong.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"640\" y=\"262\" width=\"420\" height=\"72\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"4\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A adds {100|one hundred} feet, because maps can be a little wrong. And {200|two hundred} feet, for trees and small towers that are not on the chart.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M60 262H1860\" stroke=\"#fff\" stroke-width=\"18\"/><path d=\"M60 262H1860\" stroke=\"#FF5E1A\" stroke-width=\"10\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Its name is the+0.04",
+       "@c2"
+      ],
+      "text": "Maximum elevation figure: MEF",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c2>Wait a moment. The Ridge is only+0.04",
+       "@end"
+      ],
+      "text": "The Ridge: 5,800 ft",
+      "xy": [
+       400,
+       440
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A+0.04",
+       "@end"
+      ],
+      "text": "+ 100 ft: errors",
+      "xy": [
+       1370,
+       430
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A adds {100|one hundred} feet, because maps can be a little wrong.+0.04",
+       "@end"
+      ],
+      "text": "+ 200 ft: trees, small towers",
+      "xy": [
+       1470,
+       540
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c2>Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A adds {100|one hundred} feet, because maps can be a little wrong. And {200|two hundred} feet, for trees and small towers that are not on the chart.+0.04",
+       "@end"
+      ],
+      "text": "MEF: 6,100 ft",
+      "xy": [
+       1450,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Its name is the maximum elevation figure. Pilots say: the M E F.",
+     "cite": [
+      "cug-12"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Wait a moment. The Ridge is only {5,800|five thousand eight hundred} feet high. Why does the chart say {6,100|six thousand one hundred}? The F A A adds {100|one hundred} feet, because maps can be a little wrong. And {200|two hundred} feet, for trees and small towers that are not on the chart. Together: {6,100|six thousand one hundred}.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Not a height to fly",
+   "about": "The Ridge from the side in 3D: an airplane just above the summit with a red cross; a second one far higher with a green check",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -13.0,
+      -6.4,
+      6600
+     ],
+     "t": [
+      -13.9,
+      5.2,
+      5300
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 0.34,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -16.6,
+         5.0,
+         8000
+        ],
+        "hdg": 84
+       },
+       {
+        "t": 16,
+        "p": [
+         -12.6,
+         5.35,
+         8000
+        ],
+        "hdg": 84
+       }
+      ],
+      "drop": true
+     },
+     "oth": {
+      "k": 0.34,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -17.2,
+         5.1,
+         6100
+        ],
+        "hdg": 84
+       },
+       {
+        "t": "@d1>So, is {6,100|six thousand one hundred} feet a safe height to fly? No! It says: nothing in this box should be higher. At exactly that height, you could be just above the rocks.+0.04",
+        "p": [
+         -14.2,
+         5.25,
+         6100
+        ],
+        "hdg": 84
+       },
+       {
+        "t": 16,
+        "p": [
+         -13.4,
+         5.3,
+         6100
+        ],
+        "hdg": 84
+       }
+      ],
+      "drop": false,
+      "tint": "#8C979F"
+     }
+    },
+    "trees": false,
+    "marks": [
+     {
+      "type": "badge",
+      "t": [
+       "@d1>So, is {6,100|six thousand one hundred} feet a safe height to fly?+0.04",
+       "@end"
+      ],
+      "p": "oth",
+      "ok": false,
+      "dx": 130,
+      "dy": -10,
+      "r": 44
+     },
+     {
+      "type": "badge",
+      "t": [
+       "@d1>So, is {6,100|six thousand one hundred} feet a safe height to fly? No! It says: nothing in this box should be higher. At exactly that height, you could be just above the rocks. You want to be+0.04",
+       "@end"
+      ],
+      "p": "you",
+      "ok": true,
+      "dx": 130,
+      "dy": -10,
+      "r": 44
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So,+0.04",
+       "@d1>So, is {6,100|six thousand one hundred} feet a safe height to fly? No! It says: nothing in this box should be higher. At exactly that height, you could be just above the rocks.+0.04"
+      ],
+      "text": "MEF = a height to fly?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>So, is {6,100|six thousand one hundred} feet a safe height to fly? No! It says: nothing in this box should be higher. At exactly that height, you could be just above the rocks. You want to be+0.04",
+       "@end"
+      ],
+      "text": "Stay well above the MEF",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So, is {6,100|six thousand one hundred} feet a safe height to fly? No! It says: nothing in this box should be higher. At exactly that height, you could be just above the rocks. You want to be clearly higher. The higher, the better over mountains.",
+     "cite": [
+      "cug-12",
+      "aim-7-6-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your trip",
+   "about": "The chart with the course line; it goes through two boxes; both numbers get a ring, then the higher one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -33,
+       -5,
+       9,
+       18.6
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "mef": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         "@e1>Now your trip.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@e1>Now your trip. The line crosses two boxes.+0.04",
+         null
+        ],
+        "x": -27.8,
+        "y": 12.45,
+        "r": 95
+       },
+       {
+        "t": [
+         "@e1>Now your trip. The line crosses two boxes. {61|sixty-one} on the left,+0.04",
+         "@e1>Now your trip. The line crosses two boxes. {61|sixty-one} on the left, {60|sixty} on the right.+0.04"
+        ],
+        "x": -3.45,
+        "y": 8.4,
+        "r": 95,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now your trip. The line crosses two boxes. {61|sixty-one} on the left, {60|sixty} on the right.+0.04",
+       "@end"
+      ],
+      "text": "The higher one counts",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now your trip. The line crosses two boxes. {61|sixty-one} on the left, {60|sixty} on the right. The higher one counts: {6,100|six thousand one hundred} feet.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A big blue 43 on a piece of chart; the answers: 4,300 feet, and no",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"660\" y=\"180\" width=\"600\" height=\"380\" rx=\"40\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"940\" y=\"470\" text-anchor=\"middle\" style=\"font:700 300px Archivo;fill:#1257C4\">4<tspan font-size=\"205\">3</tspan></text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "How high?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "Yes or no?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "4,300 ft MSL",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "No: go clearly higher",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A big {4|four} with a small {3|three}. How high is the highest thing in that box?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "h1",
+     "text": "At most {4,300|four thousand three hundred} feet above sea level.",
+     "cite": [
+      "cug-12"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "So may you plan to cross it at {4,300|four thousand three hundred}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h2",
+     "text": "No. Go clearly higher.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

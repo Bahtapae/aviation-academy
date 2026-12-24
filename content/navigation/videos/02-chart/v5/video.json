@@ -1,0 +1,963 @@
+{
+ "id": "nv-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Towers: two numbers, and wires you cannot see",
+ "music": 0,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A radio tower",
+   "about": "The radio tower close up with its wires, fields behind it; the Cessna passes at a safe distance",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -7.06,
+      -3.62,
+      1660
+     ],
+     "t": [
+      -7.4,
+      -3.16,
+      1735
+     ],
+     "hfov": 46
+    },
+    "planes": {
+     "you": {
+      "k": 0.07,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.72,
+         -2.72,
+         2050
+        ],
+        "hdg": 86
+       },
+       {
+        "t": 13,
+        "p": [
+         -7.22,
+         -2.66,
+         2050
+        ],
+        "hdg": 86
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.6,
+    "words": [
+     {
+      "t": [
+       "@a1>Mountains are easy to see. This is not.+0.04",
+       "@end"
+      ],
+      "text": "A radio tower",
+      "xy": [
+       520,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Mountains are easy to see. This is not. A radio tower: thin steel, as high as a tall building. It stands south of your line, and from a mile away you may not notice it.",
+     "cite": [
+      "phak-16-12",
+      "aim-7-6-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two numbers",
+   "about": "The chart very close: the tower sign with 1812 and (305); then a drawing from the side: sea level, ground and tower",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       90,
+       800
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 800,
+      "h": 900,
+      "s": 4.4,
+      "view": [
+       -9.6,
+       -4.66,
+       -4.4,
+       -1.74
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@b1>On the chart, it is+0.04",
+         "@b1>On the chart, it is this small sign, like a tent with a dot.+0.04"
+        ],
+        "x": -7.4,
+        "y": -3.2,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers.-0.36",
+       "@end"
+      ],
+      "svg": "<rect x=\"920\" y=\"90\" width=\"940\" height=\"900\" rx=\"26\" fill=\"#CFE6F5\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M924 760H1856V964Q1856 986 1834 986H946Q924 986 924 964Z\" fill=\"#8DBB6C\"/><path d=\"M924 900H1856V964Q1856 986 1834 986H946Q924 986 924 964Z\" fill=\"#5AA5E3\"/><path d=\"M1290 760V300M1330 760V300M1290 760L1330 660L1290 560L1330 460L1290 360L1330 300M1330 760L1290 660L1330 560L1290 460L1330 360L1290 300\" stroke=\"#C62A1F\" stroke-width=\"7\" fill=\"none\"/><path d=\"M1310 300V240\" stroke=\"#C62A1F\" stroke-width=\"8\"/><path d=\"M1310 330L1010 760M1310 330L1610 760\" stroke=\"#5E6B74\" stroke-width=\"3\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1080.0 900.0L1080.0 276.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1080.0 244.0L1105.2 284.6L1054.8 284.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1080.0 900.0L1080.0 276.5\" stroke=\"#1257C4\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower, above the sea. The one in brackets: {305|three hundred five} feet. That is+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540.0 760.0L1540.0 276.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1540.0 244.0L1565.2 284.6L1514.8 284.6Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 760.0L1540.0 276.5\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one:+0.04",
+       "@end"
+      ],
+      "text": "1,812 ft MSL",
+      "xy": [
+       1110,
+       170
+      ],
+      "kind": "big",
+      "fs": 52,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower, above the sea. The one in brackets:+0.04",
+       "@end"
+      ],
+      "text": "305 ft AGL",
+      "xy": [
+       1620,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower,+0.04",
+       "@end"
+      ],
+      "text": "sea level",
+      "xy": [
+       1700,
+       940
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@b1>On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower, above the sea. The one in brackets: {305|three hundred five} feet. That is how tall it stands,+0.04",
+       "@end"
+      ],
+      "text": "ground",
+      "xy": [
+       1700,
+       800
+      ],
+      "kind": "big",
+      "fs": 44
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: {1,812|one thousand eight hundred twelve} feet. That is the top of the tower, above the sea. The one in brackets: {305|three hundred five} feet. That is how tall it stands, above the ground.",
+     "cite": [
+      "cug-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Compare with your altimeter",
+   "about": "Drawn: an altimeter; beside it the two numbers; the upper one gets a check",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 560) scale(1.25)\"><circle r=\"250\" fill=\"#14181B\" stroke=\"#8C979F\" stroke-width=\"16\"/><path d=\"M0.0 -224.0L0.0 -196.0\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M28.1 -222.2L26.1 -206.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M55.7 -217.0L51.7 -201.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M82.5 -208.3L76.6 -193.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M107.9 -196.3L100.2 -182.3\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M131.7 -181.2L115.2 -158.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M153.3 -163.3L142.4 -151.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M172.6 -142.8L160.3 -132.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M189.1 -120.0L175.6 -111.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M202.7 -95.4L188.2 -88.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M213.0 -69.2L186.4 -60.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M220.0 -42.0L204.3 -39.0\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M223.6 -14.1L207.6 -13.1\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M223.6 14.1L207.6 13.1\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M220.0 42.0L204.3 39.0\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M213.0 69.2L186.4 60.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M202.7 95.4L188.2 88.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M189.1 120.0L175.6 111.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M172.6 142.8L160.3 132.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M153.3 163.3L142.4 151.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M131.7 181.2L115.2 158.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M107.9 196.3L100.2 182.3\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M82.5 208.3L76.6 193.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M55.7 217.0L51.7 201.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M28.1 222.2L26.1 206.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M0.0 224.0L0.0 196.0\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-28.1 222.2L-26.1 206.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-55.7 217.0L-51.7 201.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-82.5 208.3L-76.6 193.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-107.9 196.3L-100.2 182.3\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-131.7 181.2L-115.2 158.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-153.3 163.3L-142.4 151.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-172.6 142.8L-160.3 132.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-189.1 120.0L-175.6 111.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-202.7 95.4L-188.2 88.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-213.0 69.2L-186.4 60.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-220.0 42.0L-204.3 39.0\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-223.6 14.1L-207.6 13.1\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-223.6 -14.1L-207.6 -13.1\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-220.0 -42.0L-204.3 -39.0\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-213.0 -69.2L-186.4 -60.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-202.7 -95.4L-188.2 -88.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-189.1 -120.0L-175.6 -111.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-172.6 -142.8L-160.3 -132.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-153.3 -163.3L-142.4 -151.6\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-131.7 -181.2L-115.2 -158.6\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-107.9 -196.3L-100.2 -182.3\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-82.5 -208.3L-76.6 -193.4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-55.7 -217.0L-51.7 -201.5\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M-28.1 -222.2L-26.1 -206.4\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"0.0\" y=\"-143.0\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">0</text><text x=\"94.0\" y=\"-112.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">1</text><text x=\"152.2\" y=\"-32.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">2</text><text x=\"152.2\" y=\"66.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">3</text><text x=\"94.0\" y=\"146.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">4</text><text x=\"0.0\" y=\"177.0\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">5</text><text x=\"-94.0\" y=\"146.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">6</text><text x=\"-152.2\" y=\"66.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">7</text><text x=\"-152.2\" y=\"-32.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">8</text><text x=\"-94.0\" y=\"-112.4\" text-anchor=\"middle\"  style=\"font:800 48px Archivo;fill:#fff\">9</text><path d=\"M0 0L0.0 190.0\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M0 0L120.0 -0.0\" stroke=\"#fff\" stroke-width=\"20\" stroke-linecap=\"round\"/><circle r=\"18\" fill=\"#fff\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "svg": "<rect x=\"1080\" y=\"300\" width=\"560\" height=\"480\" rx=\"34\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"1360\" y=\"510\" text-anchor=\"middle\"  style=\"font:750 170px Archivo;fill:#1257C4\">1812</text><text x=\"1360\" y=\"700\" text-anchor=\"middle\"  style=\"font:600 130px Archivo;fill:#1257C4\">(305)</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Which one do you compare with your altimeter?+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"1120\" y=\"356\" width=\"480\" height=\"190\" rx=\"24\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"13\"/><g transform=\"translate(1690 450)\"><circle r=\"50\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-20 1L-6 17L22 -16\" stroke=\"#fff\" stroke-width=\"11\" fill=\"none\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Which one do you compare with your altimeter? The upper one. Because your altimeter shows your height+0.04",
+       "@end"
+      ],
+      "text": "Both: above the sea (MSL)",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Which one do you compare with your altimeter? The upper one. Because your altimeter shows your height above the sea, too.",
+     "cite": [
+      "phak-8-8",
+      "cug-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More tower signs",
+   "about": "Five signs on pieces of chart: small tent, tall mast, two tents, rays on top, UC",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>More signs you will meet.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(110 330)\"><rect width=\"316\" height=\"330\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(158 175) scale(1)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(456 330)\"><rect width=\"316\" height=\"330\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(158 175)\"><path d=\"M0 -120V70M-54 70L0 -40L54 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(802 330)\"><rect width=\"316\" height=\"330\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(118 175) scale(1)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g><g transform=\"translate(200 175) scale(1)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together: a group of towers.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1148 330)\"><rect width=\"316\" height=\"330\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(158 200) scale(1)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g><path d=\"M126.1 96.4L88.5 82.7\" stroke=\"#1257C4\" stroke-width=\"11\"/><path d=\"M138.5 80.1L115.6 47.4\" stroke=\"#1257C4\" stroke-width=\"11\"/><path d=\"M158.0 74.0L158.0 34.0\" stroke=\"#1257C4\" stroke-width=\"11\"/><path d=\"M177.5 80.1L200.4 47.4\" stroke=\"#1257C4\" stroke-width=\"11\"/><path d=\"M189.9 96.4L227.5 82.7\" stroke=\"#1257C4\" stroke-width=\"11\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together: a group of towers. Little rays on top: strong flashing lights.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1494 330)\"><rect width=\"316\" height=\"330\" rx=\"26\" fill=\"#EEF3DF\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(100 175) scale(1)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g><text x=\"222\" y=\"200\" text-anchor=\"middle\"  style=\"font:800 74px Archivo;fill:#1257C4\">UC</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "More tower signs",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>More signs you will meet. The small tent:+0.04",
+       "@end"
+      ],
+      "text": "under 1,000 ft",
+      "xy": [
+       268,
+       740
+      ],
+      "kind": "big",
+      "fs": 40
+     },
+     {
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast:+0.04",
+       "@end"
+      ],
+      "text": "1,000 ft or more",
+      "xy": [
+       614,
+       740
+      ],
+      "kind": "big",
+      "fs": 38
+     },
+     {
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together:+0.04",
+       "@end"
+      ],
+      "text": "a group",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big",
+      "fs": 46
+     },
+     {
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together: a group of towers. Little rays on top:+0.04",
+       "@end"
+      ],
+      "text": "flashing lights",
+      "xy": [
+       1306,
+       740
+      ],
+      "kind": "big",
+      "fs": 42
+     },
+     {
+      "t": [
+       "@d1>More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together: a group of towers. Little rays on top: strong flashing lights. And U C:+0.04",
+       "@end"
+      ],
+      "text": "being built",
+      "xy": [
+       1652,
+       740
+      ],
+      "kind": "big",
+      "fs": 44
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "More signs you will meet. The small tent: under {1,000|one thousand} feet tall. The tall mast: {1,000|one thousand} feet or more. Two tents together: a group of towers. Little rays on top: strong flashing lights. And U C: still under construction.",
+     "cite": [
+      "cug-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two warnings",
+   "about": "The tower from farther away; its wires reach far out; a wide ring marks 2,000 feet around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.55,
+      -4.25,
+      2750
+     ],
+     "t": [
+      -7.38,
+      -3.22,
+      1500
+     ],
+     "hfov": 46
+    },
+    "planes": {
+     "you": {
+      "k": 0.05,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.75,
+         -2.55,
+         2350
+        ],
+        "hdg": 100
+       },
+       {
+        "t": 17,
+        "p": [
+         -6.75,
+         -2.75,
+         2350
+        ],
+        "hdg": 100
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.8,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@e1>Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all. Second: tall towers are held up by long steel wires, far out to the sides. You cannot see them.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -7.071000000000001,
+        -3.2,
+        1530
+       ],
+       [
+        -7.0759982492589835,
+        -3.14286974954758,
+        1530
+       ],
+       [
+        -7.090841127761436,
+        -3.087475372845855,
+        1530
+       ],
+       [
+        -7.11507764215492,
+        -3.0355000000000003,
+        1530
+       ],
+       [
+        -7.147971378213857,
+        -2.988522876413129,
+        1530
+       ],
+       [
+        -7.188522876413129,
+        -2.9479713782138566,
+        1530
+       ],
+       [
+        -7.2355,
+        -2.91507764215492,
+        1530
+       ],
+       [
+        -7.287475372845855,
+        -2.890841127761436,
+        1530
+       ],
+       [
+        -7.34286974954758,
+        -2.8759982492589837,
+        1530
+       ],
+       [
+        -7.4,
+        -2.871,
+        1530
+       ],
+       [
+        -7.457130250452421,
+        -2.8759982492589837,
+        1530
+       ],
+       [
+        -7.5125246271541455,
+        -2.890841127761436,
+        1530
+       ],
+       [
+        -7.564500000000001,
+        -2.9150776421549196,
+        1530
+       ],
+       [
+        -7.611477123586872,
+        -2.9479713782138566,
+        1530
+       ],
+       [
+        -7.652028621786144,
+        -2.988522876413129,
+        1530
+       ],
+       [
+        -7.684922357845081,
+        -3.0355,
+        1530
+       ],
+       [
+        -7.709158872238564,
+        -3.087475372845855,
+        1530
+       ],
+       [
+        -7.724001750741017,
+        -3.14286974954758,
+        1530
+       ],
+       [
+        -7.729,
+        -3.2,
+        1530
+       ],
+       [
+        -7.724001750741017,
+        -3.25713025045242,
+        1530
+       ],
+       [
+        -7.709158872238564,
+        -3.3125246271541453,
+        1530
+       ],
+       [
+        -7.684922357845081,
+        -3.3645,
+        1530
+       ],
+       [
+        -7.652028621786144,
+        -3.4114771235868715,
+        1530
+       ],
+       [
+        -7.611477123586872,
+        -3.452028621786144,
+        1530
+       ],
+       [
+        -7.564500000000001,
+        -3.4849223578450803,
+        1530
+       ],
+       [
+        -7.5125246271541455,
+        -3.5091588722385643,
+        1530
+       ],
+       [
+        -7.457130250452421,
+        -3.5240017507410166,
+        1530
+       ],
+       [
+        -7.4,
+        -3.5290000000000004,
+        1530
+       ],
+       [
+        -7.342869749547581,
+        -3.5240017507410166,
+        1530
+       ],
+       [
+        -7.287475372845855,
+        -3.5091588722385643,
+        1530
+       ],
+       [
+        -7.235500000000001,
+        -3.4849223578450808,
+        1530
+       ],
+       [
+        -7.188522876413129,
+        -3.452028621786144,
+        1530
+       ],
+       [
+        -7.147971378213857,
+        -3.411477123586872,
+        1530
+       ],
+       [
+        -7.11507764215492,
+        -3.3645,
+        1530
+       ],
+       [
+        -7.090841127761436,
+        -3.3125246271541453,
+        1530
+       ],
+       [
+        -7.0759982492589835,
+        -3.25713025045242,
+        1530
+       ],
+       [
+        -7.071000000000001,
+        -3.2,
+        1530
+       ]
+      ],
+      "dur": 1.4,
+      "head": false
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Two warnings. First: things lower than+0.04",
+       "@e1>Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all.+0.04"
+      ],
+      "text": "Under 200 ft: usually not charted",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all. Second: tall towers are held up by+0.04",
+       "@e1>Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all. Second: tall towers are held up by long steel wires, far out to the sides. You cannot see them.+0.04"
+      ],
+      "text": "Wires you cannot see",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all. Second: tall towers are held up by long steel wires, far out to the sides. You cannot see them. So stay+0.04",
+       "@end"
+      ],
+      "text": "Stay 2,000 ft away",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Two warnings. First: things lower than {200|two hundred} feet are usually not on the chart at all. Second: tall towers are held up by long steel wires, far out to the sides. You cannot see them. So stay {2,000|two thousand} feet away, or fly well over the top.",
+     "cite": [
+      "cug-11",
+      "aim-7-6-4",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Quick check",
+   "about": "Two pieces of chart: 2049 over (420), and a big blue 24, with the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<rect x=\"660\" y=\"180\" width=\"600\" height=\"380\" rx=\"40\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><g transform=\"translate(790 375) scale(1.4)\"><path d=\"M-44 70L0 -70L44 70\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"15\" stroke-linejoin=\"round\"/><circle cy=\"70\" r=\"13\" fill=\"#1257C4\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g1>Quick check.+0.14",
+       "@g2"
+      ],
+      "svg": "<text x=\"1050\" y=\"370\" text-anchor=\"middle\"  style=\"font:750 120px Archivo;fill:#1257C4\">2049</text><text x=\"1050\" y=\"480\" text-anchor=\"middle\"  style=\"font:600 92px Archivo;fill:#1257C4\">(420)</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@end"
+      ],
+      "svg": "<rect x=\"660\" y=\"180\" width=\"600\" height=\"380\" rx=\"40\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"940\" y=\"470\" text-anchor=\"middle\" style=\"font:700 300px Archivo;fill:#1257C4\">2<tspan font-size=\"205\">4</tspan></text>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "How tall?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "What does it mean?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "420 ft AGL",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "Highest thing: 2,400 ft",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Quick check. {2,049|two thousand forty-nine}, and {420|four hundred twenty} in brackets. How tall is the tower itself?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{420|four hundred twenty} feet.",
+     "cite": [
+      "cug-11"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And a big blue {2|two} with a small {4|four}?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h2",
+     "text": "The highest thing in that box: {2,400|two thousand four hundred} feet.",
+     "cite": [
+      "cug-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

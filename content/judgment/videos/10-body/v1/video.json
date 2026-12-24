@@ -1,0 +1,709 @@
+{
+ "id": "jd-10-v1",
+ "module": 10,
+ "n": 1,
+ "type": "Start here",
+ "title": "Your ear can lie to you",
+ "music": 1,
+ "poster": 36,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "The office chair",
+   "about": "Sam sits on a chair with closed eyes and turns slowly",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.25
+     ],
+     "t": [
+      0.78,
+      0,
+      0.85
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "sit",
+      "mood": "closed",
+      "keys": [
+       {
+        "t": 1.0,
+        "face": 530,
+        "d": 9.0
+       },
+       {
+        "t": "@a1>Close your eyes. Sit on an office chair, and let somebody turn you slowly. After a moment, you think: the chair stands still. Then somebody stops the chair,+0.04",
+        "mood": "wow",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "chair",
+      "at": [
+       0,
+       0.05,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@a1>Close your eyes. Sit on an office chair, and let somebody turn you slowly.-0.06"
+      ],
+      "text": "Close your eyes",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Close your eyes. Sit on an office chair, and let somebody turn you slowly. After a moment, you think:-0.06",
+       "@a1>Close your eyes. Sit on an office chair, and let somebody turn you slowly. After a moment, you think: the chair stands still.+0.04"
+      ],
+      "text": "“The chair stands still”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Close your eyes. Sit on an office chair, and let somebody turn you slowly. After a moment, you think: the chair stands still. Then somebody stops the chair, and you feel a turn in the other direction. That was-0.06",
+       "@end"
+      ],
+      "text": "The inner ear",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Close your eyes. Sit on an office chair, and let somebody turn you slowly. After a moment, you think: the chair stands still. Then somebody stops the chair, and you feel a turn in the other direction. That was your inner ear. It is not made for turning in the air.",
+     "cite": [
+      "phak-17-6",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Everything is white",
+   "about": "Maya in the cockpit; outside, clear land, then only white",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@b1>On the ground, that does not matter, because your eyes help. And in the air, on a clear day, you see the horizon. But now you fly into a cloud. Everything is white.+0.04",
+        "mood": "fear"
+       }
+      ]
+     }
+    ],
+    "mood": "cloud",
+    "words": [
+     {
+      "t": [
+       "@b1>On the ground, that does not matter, because your eyes help. And in the air, on a clear day, you see the horizon. But now you fly into a cloud.-0.06",
+       "@end"
+      ],
+      "text": "No up, and no down",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "On the ground, that does not matter, because your eyes help. And in the air, on a clear day, you see the horizon. But now you fly into a cloud. Everything is white. There is no up and no down. Now only the ear speaks. And the ear is wrong.",
+     "cite": [
+      "phak-17-6",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The leans",
+   "about": "Two pictures: what the instrument shows, and what the ear says",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again.+0.04",
+        "mood": "worry",
+        "pose": "head"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>Pilots call it the leans.-0.06",
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument,+0.04"
+      ],
+      "svg": "<defs><clipPath id=\"att1340520230-2000\"><circle cx=\"0\" cy=\"0\" r=\"230\"/></clipPath></defs><g transform=\"translate(1340 520)\"><circle r=\"264\" fill=\"#22282D\"/><g clip-path=\"url(#att1340520230-2000)\"><g transform=\"rotate(20) translate(0 0)\"><rect x=\"-460\" y=\"-690\" width=\"920\" height=\"690\" fill=\"#2C8FE0\"/><rect x=\"-460\" y=\"0\" width=\"920\" height=\"690\" fill=\"#A8713A\"/><path d=\"M-460 0H460\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-48 -70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 -140H74\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-48 70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 140H74\" stroke=\"#fff\" stroke-width=\"5\"/></g></g><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#FFB200\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle r=\"10\" fill=\"#FFB200\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument,+0.04",
+       "@end"
+      ],
+      "svg": "<defs><clipPath id=\"att134052023000\"><circle cx=\"0\" cy=\"0\" r=\"230\"/></clipPath></defs><g transform=\"translate(1340 520)\"><circle r=\"264\" fill=\"#22282D\"/><g clip-path=\"url(#att134052023000)\"><g transform=\"rotate(0) translate(0 0)\"><rect x=\"-460\" y=\"-690\" width=\"920\" height=\"690\" fill=\"#2C8FE0\"/><rect x=\"-460\" y=\"0\" width=\"920\" height=\"690\" fill=\"#A8713A\"/><path d=\"M-460 0H460\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-48 -70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 -140H74\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-48 70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 140H74\" stroke=\"#fff\" stroke-width=\"5\"/></g></g><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#FFB200\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle r=\"10\" fill=\"#FFB200\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Pilots call it-0.06",
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again.+0.04"
+      ],
+      "text": "The leans",
+      "xy": [
+       1340,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again.-0.06",
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again. And now your ear shouts: you are tipping to the right!+0.04"
+      ],
+      "text": "“You are tipping right!”",
+      "xy": [
+       1340,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again. And now your ear shouts: you are tipping to the right!-0.06",
+       "@end"
+      ],
+      "text": "It is straight",
+      "xy": [
+       1340,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Pilots call it the leans. The airplane tips to the left, so slowly that you feel nothing. You see it on the instrument, and make it straight again. And now your ear shouts: you are tipping to the right! But you fly perfectly straight.",
+     "cite": [
+      "phak-17-7",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A spiral",
+   "about": "The Cessna goes down in a tighter and tighter turn",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -3.1,
+      -12.4,
+      7600
+     ],
+     "t": [
+      -3.4,
+      -8.6,
+      4600
+     ],
+     "hfov": 42
+    },
+    "planes": {
+     "you": {
+      "k": 0.34,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.9,
+         -9.2,
+         6400
+        ],
+        "hdg": 40,
+        "bank": 18
+       },
+       {
+        "t": "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore.+0.04",
+        "p": [
+         -2.9,
+         -8.2,
+         5700
+        ],
+        "hdg": 130,
+        "bank": 28,
+        "pitch": -5
+       },
+       {
+        "t": "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see: we are losing height!+0.04",
+        "p": [
+         -2.8,
+         -9.2,
+         4900
+        ],
+        "hdg": 215,
+        "bank": 38,
+        "pitch": -8
+       },
+       {
+        "t": "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see: we are losing height! So you pull. But in a turn, pulling only makes the turn tighter,+0.04",
+        "p": [
+         -3.6,
+         -9.3,
+         3900
+        ],
+        "hdg": 310,
+        "bank": 48,
+        "pitch": -12
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.6,
+         -8.6,
+         2700
+        ],
+        "hdg": 50,
+        "bank": 55,
+        "pitch": -16
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see:-0.06",
+       "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see: we are losing height!+0.04"
+      ],
+      "text": "“We are losing height!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see: we are losing height! So you pull. But in a turn, pulling only makes the turn tighter, and the airplane falls faster. It has an ugly name:-0.26",
+       "@end"
+      ],
+      "text": "The graveyard spiral",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And there is a bad one. The airplane turns, but you do not feel the turn anymore. You only see: we are losing height! So you pull. But in a turn, pulling only makes the turn tighter, and the airplane falls faster. It has an ugly name: the graveyard spiral.",
+     "cite": [
+      "phak-17-7",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Believe the instruments",
+   "about": "Lee beside a straight attitude indicator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<defs><clipPath id=\"att134052023000\"><circle cx=\"0\" cy=\"0\" r=\"230\"/></clipPath></defs><g transform=\"translate(1340 520)\"><circle r=\"264\" fill=\"#22282D\"/><g clip-path=\"url(#att134052023000)\"><g transform=\"rotate(0) translate(0 0)\"><rect x=\"-460\" y=\"-690\" width=\"920\" height=\"690\" fill=\"#2C8FE0\"/><rect x=\"-460\" y=\"0\" width=\"920\" height=\"690\" fill=\"#A8713A\"/><path d=\"M-460 0H460\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M-48 -70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 -140H74\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-48 70H48\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-74 140H74\" stroke=\"#fff\" stroke-width=\"5\"/></g></g><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-150 0H-52L-26 26M150 0H52L26 26\" fill=\"none\" stroke=\"#FFB200\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle r=\"10\" fill=\"#FFB200\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>So what helps? Only one thing.-0.06",
+       "@end"
+      ],
+      "text": "Believe the instruments",
+      "xy": [
+       1340,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So what helps? Only one thing. Believe the instruments, not your stomach. And even better: do not fly into a cloud, if you are not trained for it. Nobody can train the ear. It lies to every human being, also to pilots with {20,000|twenty thousand} hours.",
+     "cite": [
+      "phak-17-7",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: My body; The instrument. The answer: The instrument",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You are in a cloud.-0.06",
+        "text": "My body"
+       },
+       {
+        "t": "@g1>Your turn. You are in a cloud. Your body says: we are turning.-0.06",
+        "text": "The instrument"
+       }
+      ],
+      "q": "Body, or instrument?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You are in a cloud. Your body says: we are turning. The instrument says: straight. Whom do you believe?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The instrument.",
+     "cite": [
+      "phak-17-7",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

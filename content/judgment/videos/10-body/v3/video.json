@@ -1,0 +1,713 @@
+{
+ "id": "jd-10-v3",
+ "module": 10,
+ "n": 3,
+ "type": "Watch out",
+ "title": "Too much air, and bad air",
+ "music": 3,
+ "poster": 14,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Faster and faster",
+   "about": "Sam in the right seat, afraid",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.398,
+       1.846,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>Sam is afraid. The airplane shakes a little in the wind. And without noticing it, Sam breathes faster and faster, deeper and deeper.+0.04",
+        "mood": "fear",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Sam is afraid. The airplane shakes a little in the wind. And without noticing it, Sam-0.06",
+       "@a1>Sam is afraid. The airplane shakes a little in the wind. And without noticing it, Sam breathes faster and faster, deeper and deeper. Then the fingers tingle, the head turns, and Sam thinks:+0.04"
+      ],
+      "text": "Faster, and deeper",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Sam is afraid. The airplane shakes a little in the wind. And without noticing it, Sam breathes faster and faster, deeper and deeper. Then the fingers tingle, the head turns, and Sam thinks:-0.06",
+       "@end"
+      ],
+      "text": "“I cannot breathe!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sam is afraid. The airplane shakes a little in the wind. And without noticing it, Sam breathes faster and faster, deeper and deeper. Then the fingers tingle, the head turns, and Sam thinks: I cannot breathe! So Sam breathes even faster.",
+     "cite": [
+      "phak-17-5",
+      "aim-8-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Slowly, and talk",
+   "about": "Maya talks to Sam, Sam sings",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam",
+      "say": [
+       [
+        "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy:+0.04",
+        "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy: breathe slowly.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy: breathe slowly. And the best trick is to talk.+0.04",
+        "look": [
+         -2.748,
+         1.24,
+         1.7
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "fear",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy:+0.04",
+        "mood": "worry"
+       },
+       {
+        "t": "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy: breathe slowly. And the best trick is to talk. Read the checklist out loud,+0.04",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ],
+      "say": [
+       [
+        "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy: breathe slowly. And the best trick is to talk. Read the checklist out loud,+0.04",
+        "@end"
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>That is-0.06",
+       "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy:+0.04"
+      ],
+      "text": "Hyperventilation: too much air",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy:-0.06",
+       "@end"
+      ],
+      "text": "Breathe slowly, and talk",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "That is hyperventilation. It sounds like too little air, but it is too much. The medicine is easy: breathe slowly. And the best trick is to talk. Read the checklist out loud, or sing a song. Whoever talks, cannot breathe too fast.",
+     "cite": [
+      "phak-17-5",
+      "aim-8-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it comes from",
+   "about": "A drawing: hot exhaust pipe, fresh air flows around it into the cabin; through a crack a grey gas gets in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"0\" width=\"1920\" height=\"1080\" fill=\"#E9F1F6\"/><rect x=\"250\" y=\"330\" width=\"900\" height=\"330\" rx=\"40\" fill=\"#D5DEE4\" stroke=\"#56616A\" stroke-width=\"9\"/><rect x=\"250\" y=\"440\" width=\"1000\" height=\"110\" fill=\"#E0762F\" stroke=\"#7A3A12\" stroke-width=\"7\"/><path d=\"M1150 400H1420V300\" fill=\"none\" stroke=\"#56616A\" stroke-width=\"60\"/><path d=\"M1150 400H1420V300\" fill=\"none\" stroke=\"#D5DEE4\" stroke-width=\"44\"/><path d=\"M1300 150H1640V310H1300Z\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"8\"/><path d=\"M90.0 390.0L297.5 390.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M330.0 390.0L289.4 415.2L289.4 364.8Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M90.0 390.0L297.5 390.0\" stroke=\"#1C5FA8\" stroke-width=\"14\" /><path d=\"M480.0 390.0L867.5 390.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M900.0 390.0L859.4 415.2L859.4 364.8Z\" fill=\"#E8500F\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M480.0 390.0L867.5 390.0\" stroke=\"#E8500F\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And now the bad air. It is winter. The heater in a small airplane takes its warmth from the hot exhaust of the engine. If there is-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M700 440L720 470L706 500L730 540\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"12\"/><circle cx=\"725\" cy=\"415\" r=\"13\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"790\" cy=\"385\" r=\"15\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"870\" cy=\"405\" r=\"12\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"960\" cy=\"382\" r=\"15\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1060\" cy=\"402\" r=\"13\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1170\" cy=\"394\" r=\"14\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1290\" cy=\"402\" r=\"13\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1405\" cy=\"385\" r=\"14\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1425\" cy=\"320\" r=\"13\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1400\" cy=\"250\" r=\"16\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1500\" cy=\"215\" r=\"14\" fill=\"#56616A\" opacity=\".75\"/><circle cx=\"1575\" cy=\"260\" r=\"15\" fill=\"#56616A\" opacity=\".75\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And now the bad air. It is winter. The heater in a small airplane takes its warmth from-0.06",
+       "@end"
+      ],
+      "text": "Hot exhaust",
+      "xy": [
+       520,
+       498
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@c1>And now the bad air. It is winter.-0.06",
+       "@end"
+      ],
+      "text": "Cabin",
+      "xy": [
+       1470,
+       100
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@c1>And now the bad air. It is winter.-0.06",
+       "@end"
+      ],
+      "text": "Fresh air",
+      "xy": [
+       140,
+       300
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@c1>And now the bad air. It is winter. The heater in a small airplane takes its warmth from the hot exhaust of the engine. If there is a small crack, exhaust gas comes into the cabin. In it is-0.06",
+       "@end"
+      ],
+      "text": "Carbon monoxide",
+      "xy": [
+       760,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>And now the bad air. It is winter. The heater in a small airplane takes its warmth from the hot exhaust of the engine. If there is a small crack, exhaust gas comes into the cabin. In it is carbon monoxide.-0.06",
+       "@end"
+      ],
+      "text": "You cannot see it, or smell it",
+      "xy": [
+       760,
+       910
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now the bad air. It is winter. The heater in a small airplane takes its warmth from the hot exhaust of the engine. If there is a small crack, exhaust gas comes into the cabin. In it is carbon monoxide. You cannot see it. You cannot smell it.",
+     "cite": [
+      "aim-8-1-4",
+      "phak-17-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The signs",
+   "about": "Jordan holds the head; three signs",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "head",
+      "mood": "tired",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to {48|forty-eight} hours. The signs: a headache, sleepiness, a dizzy head. If you smell exhaust, or feel like that,+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       330,
+       980
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Headache",
+        "t": "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to {48|forty-eight} hours. The signs:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Sleepy",
+        "t": "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to {48|forty-eight} hours. The signs: a headache,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Dizzy",
+        "t": "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to {48|forty-eight} hours. The signs: a headache, sleepiness,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on-0.06",
+       "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better.+0.04"
+      ],
+      "text": "It holds on 200 times better",
+      "xy": [
+       1340,
+       190
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to-0.36",
+       "@end"
+      ],
+      "text": "It stays up to 48 hours",
+      "xy": [
+       1340,
+       190
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "It is so dangerous, because it takes the place of the oxygen in your blood. It holds on {200|two hundred} times better. And it stays: up to {48|forty-eight} hours. The signs: a headache, sleepiness, a dizzy head. If you smell exhaust, or feel like that, do not wait.",
+     "cite": [
+      "phak-17-12",
+      "aim-8-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three things",
+   "about": "Three steps: heater off, fresh air, land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       980
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Heater off",
+        "t": "@e1>You do {3|three} things.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Fresh air on",
+        "t": "@e1>You do {3|three} things. Heater off.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Land",
+        "t": "@e1>You do {3|three} things. Heater off. Fresh air on, all of it, open the window if you can.-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "You do {3|three} things. Heater off. Fresh air on, all of it, open the window if you can. And land. In many airplanes, there is a small detector on the panel. When its spot turns dark, you know it before your head does.",
+     "cite": [
+      "phak-17-12",
+      "aim-8-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: I need a coffee; Carbon monoxide. The answer: Carbon monoxide",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is winter,-0.06",
+        "text": "I need a coffee"
+       },
+       {
+        "t": "@g1>Your turn. It is winter, the heater is on, and you get a headache and feel sleepy.-0.06",
+        "text": "Carbon monoxide"
+       }
+      ],
+      "q": "Heater on, and a headache",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is winter, the heater is on, and you get a headache and feel sleepy. What do you think of first?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Carbon monoxide. Heater off, fresh air on, and land.",
+     "cite": [
+      "aim-8-1-4",
+      "phak-17-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

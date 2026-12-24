@@ -1,0 +1,641 @@
+{
+ "id": "jd-10-v2",
+ "module": 10,
+ "n": 2,
+ "type": "Watch out",
+ "title": "High up, you feel great. That is the problem",
+ "music": 2,
+ "poster": 16,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "You feel wonderful",
+   "about": "Max high above the land, he smiles very happily",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@a1>The higher you fly, the thinner the air. Your lungs still fill up, but with every breath, less oxygen comes into your blood. That is called hypoxia: too little oxygen. And its first sign is strange.+0.04",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The higher you fly, the thinner the air. Your lungs still fill up, but with every breath, less oxygen comes into your blood. That is called-0.06",
+       "@a1>The higher you fly, the thinner the air. Your lungs still fill up, but with every breath, less oxygen comes into your blood. That is called hypoxia: too little oxygen. And its first sign is strange.+0.04"
+      ],
+      "text": "Hypoxia: too little oxygen",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>The higher you fly, the thinner the air. Your lungs still fill up, but with every breath, less oxygen comes into your blood. That is called hypoxia: too little oxygen. And its first sign is strange.-0.06",
+       "@end"
+      ],
+      "text": "“I feel wonderful!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The higher you fly, the thinner the air. Your lungs still fill up, but with every breath, less oxygen comes into your blood. That is called hypoxia: too little oxygen. And its first sign is strange. You feel wonderful.",
+     "cite": [
+      "phak-17-3",
+      "phak-17-4",
+      "aim-8-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The signs",
+   "about": "Max looks sleepy; four signs appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>You are happy, and you do not care about anything. A wrong height? Who cares.+0.04",
+        "pose": "stand",
+        "mood": "tired"
+       },
+       {
+        "t": "@b1>You are happy, and you do not care about anything. A wrong height? Who cares. Then come a headache, blue fingernails, tired eyes, and slow thoughts.+0.04",
+        "pose": "stand",
+        "mood": "sleepy"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       180,
+       980
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Happy, careless",
+        "t": "@b1-0.1"
+       },
+       {
+        "k": "2",
+        "name": "Headache",
+        "t": "@b1>You are happy, and you do not care about anything. A wrong height? Who cares. Then come-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Blue fingernails",
+        "t": "@b1>You are happy, and you do not care about anything. A wrong height? Who cares. Then come a headache,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Slow thoughts",
+        "t": "@b1>You are happy, and you do not care about anything. A wrong height? Who cares. Then come a headache, blue fingernails, tired eyes, and-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You are happy, and you do not care about anything. A wrong height? Who cares. Then come a headache, blue fingernails, tired eyes, and slow thoughts. The dangerous thing is: the brain that should notice it, is the brain that is missing the oxygen.",
+     "cite": [
+      "phak-17-4",
+      "aim-8-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What the FAA recommends",
+   "about": "A scale of heights: 10,000 feet by day, 5,000 feet at night",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"300\" y=\"130\" width=\"26\" height=\"800\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"4\"/><path d=\"M300 930H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 880H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 830H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 780H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 730H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 680H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 630H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 580H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 530H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 480H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 430H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 380H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 330H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 280H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 230H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 180H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 130H344\" stroke=\"#56616A\" stroke-width=\"5\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>So do not wait for a feeling. {Use|yooz} numbers. The FAA recommends: by day, take extra oxygen-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"326\" y=\"130\" width=\"1300\" height=\"300\" fill=\"#FFD9C7\" opacity=\".8\"/><path d=\"M300 430H1626\" stroke=\"#D8352A\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>So do not wait for a feeling. {Use|yooz} numbers. The FAA recommends: by day, take extra oxygen above {10,000|ten thousand} feet. At night, already-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M300 680H1626\" stroke=\"#1D3160\" stroke-width=\"8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So do not wait for a feeling. {Use|yooz} numbers. The FAA recommends: by day, take extra oxygen-0.06",
+       "@end"
+      ],
+      "text": "By day: 10,000 ft",
+      "xy": [
+       1230,
+       370
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>So do not wait for a feeling. {Use|yooz} numbers. The FAA recommends: by day, take extra oxygen above {10,000|ten thousand} feet. At night, already-0.06",
+       "@end"
+      ],
+      "text": "At night: 5,000 ft",
+      "xy": [
+       1230,
+       620
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So do not wait for a feeling. {Use|yooz} numbers. The FAA recommends: by day, take extra oxygen above {10,000|ten thousand} feet. At night, already above {5,000|five thousand}. Because the eyes need the most oxygen, and at night, they notice it first.",
+     "cite": [
+      "aim-8-1-2",
+      "phak-17-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What the law says",
+   "about": "The same scale: 12,500, 14,000 and 15,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"300\" y=\"104\" width=\"26\" height=\"896\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"4\"/><path d=\"M300 1000H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 944H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 888H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 832H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 776H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 720H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 664H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 608H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 552H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 496H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 440H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 384H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 328H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 272H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 216H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 160H344\" stroke=\"#56616A\" stroke-width=\"5\"/><path d=\"M300 104H344\" stroke=\"#56616A\" stroke-width=\"5\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And this is the law.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M300 300H1626\" stroke=\"#D8352A\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And this is the law. Above {12,500|twelve thousand five hundred} feet, the pilot may stay for {30|thirty} minutes without oxygen, not longer.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M300 216H1626\" stroke=\"#D8352A\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And this is the law. Above {12,500|twelve thousand five hundred} feet, the pilot may stay for {30|thirty} minutes without oxygen, not longer. Above {14,000|fourteen thousand}, the pilot must take it all the time. And-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M300 160H1626\" stroke=\"#D8352A\" stroke-width=\"8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And this is the law.-0.06",
+       "@end"
+      ],
+      "text": "12,500: the pilot, after 30 minutes",
+      "xy": [
+       980,
+       350
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@d1>And this is the law. Above {12,500|twelve thousand five hundred} feet, the pilot may stay for {30|thirty} minutes without oxygen, not longer.-0.06",
+       "@end"
+      ],
+      "text": "14,000: the pilot, always",
+      "xy": [
+       960,
+       255
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@d1>And this is the law. Above {12,500|twelve thousand five hundred} feet, the pilot may stay for {30|thirty} minutes without oxygen, not longer. Above {14,000|fourteen thousand}, the pilot must take it all the time. And-0.06",
+       "@end"
+      ],
+      "text": "15,000: everybody has some",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And this is the law. Above {12,500|twelve thousand five hundred} feet, the pilot may stay for {30|thirty} minutes without oxygen, not longer. Above {14,000|fourteen thousand}, the pilot must take it all the time. And above {15,000|fifteen thousand}, everybody in the airplane must have some.",
+     "cite": [
+      "cfr-91-211"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Go lower",
+   "about": "The Cessna goes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2,
+         -9,
+         9600
+        ],
+        "hdg": 300,
+        "pitch": -3
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.4,
+         -8.2,
+         7400
+        ],
+        "hdg": 300,
+        "pitch": -5
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And if you notice something? You are high up, you laugh about nothing, and your nails are blue. Then do not think for long.-0.06",
+       "@end"
+      ],
+      "text": "Oxygen, or go lower. Now",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you notice something? You are high up, you laugh about nothing, and your nails are blue. Then do not think for long. Take oxygen, or go lower, at once. A few thousand feet lower, the air is thicker, and the head gets clear again.",
+     "cite": [
+      "phak-17-4",
+      "aim-8-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: As long as I feel good; 30 minutes. The answer: 30 minutes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You fly at {13,000|thirteen thousand} feet.-0.06",
+        "text": "As long as I feel good"
+       },
+       {
+        "t": "@g1>Your turn. You fly at {13,000|thirteen thousand} feet. How long may you stay up there-0.06",
+        "text": "30 minutes"
+       }
+      ],
+      "q": "13,000 feet",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You fly at {13,000|thirteen thousand} feet. How long may you stay up there without oxygen?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{30|thirty} minutes. After that, the pilot must take oxygen, or go lower.",
+     "cite": [
+      "cfr-91-211"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

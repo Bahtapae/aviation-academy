@@ -1,0 +1,785 @@
+{
+ "id": "nv-13-v5",
+ "module": 13,
+ "n": 5,
+ "type": "Practice and recap",
+ "title": "Over the station, and a game",
+ "music": 1,
+ "poster": 58,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Close to the station",
+   "about": "The Cessna flies toward the white VOR station",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      0.05,
+      -1.45,
+      1760
+     ],
+     "t": [
+      0.85,
+      -0.68,
+      1520
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.06,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.4,
+         -0.63,
+         1890
+        ],
+        "hdg": 97
+       },
+       {
+        "t": 15,
+        "p": [
+         0.86,
+         -0.69,
+         1890
+        ],
+        "hdg": 97
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mk": 6,
+    "words": [
+     {
+      "t": [
+       "@a1>You fly to the station, and you come closer and closer. The lines are very narrow here, so the needle becomes-0.06",
+       "@a1>You fly to the station, and you come closer and closer. The lines are very narrow here, so the needle becomes nervous. It jumps left, it jumps right. Do not follow it!+0.04"
+      ],
+      "text": "The needle gets nervous",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>You fly to the station, and you come closer and closer. The lines are very narrow here, so the needle becomes nervous. It jumps left, it jumps right. Do not follow it!-0.06",
+       "@end"
+      ],
+      "text": "Hold your heading",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You fly to the station, and you come closer and closer. The lines are very narrow here, so the needle becomes nervous. It jumps left, it jumps right. Do not follow it! Just hold your heading.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The flag turns",
+   "about": "The needle shakes, then the flag changes from TO to FROM and the needle calms down",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       90,
+       150,
+       820
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 780,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 107
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 2,
+        "flag": "TO"
+       },
+       {
+        "t": 0.6,
+        "dev": -4,
+        "flag": "TO",
+        "d": 0.5
+       },
+       {
+        "t": 1.2,
+        "dev": 5,
+        "flag": "TO",
+        "d": 0.5
+       },
+       {
+        "t": "@b1>Then the flag turns around:+0.24",
+        "dev": 6,
+        "flag": "FROM",
+        "d": 0.3
+       },
+       {
+        "t": "@b1>Then the flag turns around:+0.94",
+        "dev": -2,
+        "flag": "FROM",
+        "d": 0.8
+       },
+       {
+        "t": "@b1>Then the flag turns around: TO becomes FROM.+0.44",
+        "dev": 0,
+        "flag": "FROM",
+        "d": 1.2
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@b1>Then-0.06",
+         "@b1>Then the flag turns around: TO becomes FROM. In this moment, you fly over the station.+0.04"
+        ],
+        "k": "flag"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Then the flag turns around:-0.06",
+       "@end"
+      ],
+      "text": "TO, then FROM",
+      "xy": [
+       1400,
+       260
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Then the flag turns around: TO becomes FROM. In this moment, you fly-0.06",
+       "@end"
+      ],
+      "text": "You are over the station",
+      "xy": [
+       1400,
+       420
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>Then the flag turns around: TO becomes FROM. In this moment, you fly over the station. What a perfect checkpoint! Look at the clock, and-0.06",
+       "@end"
+      ],
+      "text": "Write down the time",
+      "xy": [
+       1400,
+       550
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Then the flag turns around: TO becomes FROM. In this moment, you fly over the station. What a perfect checkpoint! Look at the clock, and write down the time. And if you pass beside the station? Then the needle runs to that side where the station is.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Straight on",
+   "about": "The chart: the airplane flies over the station and on; the number stays 107, the flag says FROM",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1180
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1180,
+      "h": 1080,
+      "s": 2.1,
+      "view": [
+       -5.6,
+       -6.65,
+       7.4,
+       5.25
+      ],
+      "nav": true,
+      "vorBox": false,
+      "you": {
+       "keys": [
+        {
+         "t": 0,
+         "x": -4.26,
+         "y": -0.07,
+         "hdg": 97
+        },
+        {
+         "t": "@c1>And then? If you fly straight on, do not touch the knob.-0.26",
+         "x": 0.55,
+         "y": -0.66,
+         "hdg": 97
+        },
+        {
+         "t": "@end",
+         "x": 5.47,
+         "y": -1.26,
+         "hdg": 97
+        }
+       ],
+       "s": 1.15
+      },
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          -8.03,
+          0.4
+         ],
+         [
+          9.83,
+          -1.8
+         ]
+        ],
+        "tone": "hot",
+        "d": 0.1
+       }
+      ]
+     },
+     {
+      "type": "cdi",
+      "box": [
+       1220,
+       330,
+       660
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 620,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 107
+       }
+      ],
+      "at": [
+       {
+        "t": 0,
+        "x": -4.26,
+        "y": -0.07
+       },
+       {
+        "t": "@c1>And then? If you fly straight on, do not touch the knob.-0.26",
+        "x": 0.55,
+        "y": -0.66
+       },
+       {
+        "t": "@end",
+        "x": 5.47,
+        "y": -1.26
+       }
+      ],
+      "hl": [
+       {
+        "t": [
+         "@c1>And then? If you fly straight on, do not touch the knob. The line goes on, on the other side, with the same number.-0.06",
+         null
+        ],
+        "k": "flag"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And then? If you fly straight on,-0.06",
+       "@end"
+      ],
+      "text": "Leave the knob alone",
+      "xy": [
+       1550,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>And then? If you fly straight on, do not touch the knob. The line goes on, on the other side, with-0.06",
+       "@end"
+      ],
+      "text": "Same number: 107",
+      "xy": [
+       1550,
+       235
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And then? If you fly straight on, do not touch the knob. The line goes on, on the other side, with the same number. Only the flag is different.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Which airplane?",
+   "about": "The station in the middle, airplane A north of it, B south, C east; the instrument shows 360, TO, needle in the middle; the answer: B",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(90 150)\"><rect width=\"900\" height=\"780\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M520 40V740\" stroke=\"#1D5FA8\" stroke-width=\"7\" stroke-dasharray=\"22 16\" opacity=\".7\"/><g transform=\"translate(520 430) rotate(0)\"><circle r=\"58\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><g transform=\"translate(0 14) scale(0.4)\"><ellipse cx=\"0\" cy=\"30\" rx=\"130\" ry=\"26\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-34\" width=\"68\" height=\"62\" fill=\"#F4F5F3\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-20\" width=\"68\" height=\"14\" fill=\"#E2572C\"/><ellipse cx=\"0\" cy=\"-36\" rx=\"86\" ry=\"15\" fill=\"#C6CCD0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M-17 -40L0 -120L17 -40Z\" fill=\"#FBFBF8\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g></g><text x=\"566\" y=\"84\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">N</text><g transform=\"translate(520 170) rotate(60)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"582\" y=\"136\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"615\" y=\"188\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">A</text><g transform=\"translate(520 690) rotate(300)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"582\" y=\"656\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"615\" y=\"708\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">B</text><g transform=\"translate(760 420) rotate(20)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"822\" y=\"386\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"855\" y=\"438\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">C</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "svg": "<circle cx=\"610\" cy=\"840\" r=\"104\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"13\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       1060,
+       330,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 600,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 360
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": 0,
+        "flag": "TO"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1080,
+       100,
+       600
+      ],
+      "t": [
+       "@d1$+0.1",
+       "@d2-0.1"
+      ],
+      "fs": 32,
+      "a": "@d1$+0.1",
+      "b": "@d2-0.1",
+      "text": "A, B or C?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2",
+       "@end"
+      ],
+      "text": "B: south of it",
+      "xy": [
+       1380,
+       180
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now a game. {3|three} airplanes, but only {1|one} instrument. At the top, {360|three six zero}. The flag, TO. The needle, in the middle. Which airplane is it?",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "d2",
+     "text": "B! The way to the station is {360|three six zero}, to the north. So you must be south of it.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@d1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One more",
+   "about": "A northwest, B northeast, C southeast of the station; the instrument: 360, FROM, needle left; the answer: B",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(90 150)\"><rect width=\"900\" height=\"780\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M520 40V740\" stroke=\"#1D5FA8\" stroke-width=\"7\" stroke-dasharray=\"22 16\" opacity=\".7\"/><g transform=\"translate(520 430) rotate(0)\"><circle r=\"58\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><g transform=\"translate(0 14) scale(0.4)\"><ellipse cx=\"0\" cy=\"30\" rx=\"130\" ry=\"26\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-34\" width=\"68\" height=\"62\" fill=\"#F4F5F3\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-20\" width=\"68\" height=\"14\" fill=\"#E2572C\"/><ellipse cx=\"0\" cy=\"-36\" rx=\"86\" ry=\"15\" fill=\"#C6CCD0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M-17 -40L0 -120L17 -40Z\" fill=\"#FBFBF8\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g></g><text x=\"566\" y=\"84\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">N</text><g transform=\"translate(270 210) rotate(120)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"332\" y=\"176\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"365\" y=\"228\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">A</text><g transform=\"translate(720 210) rotate(250)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"782\" y=\"176\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"815\" y=\"228\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">B</text><g transform=\"translate(720 660) rotate(330)\"><g transform=\"scale(1.15)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"782\" y=\"626\" width=\"66\" height=\"66\" rx=\"14\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/><text x=\"815\" y=\"678\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#1257C4\">C</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "svg": "<circle cx=\"810\" cy=\"360\" r=\"104\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"13\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "cdi",
+      "box": [
+       1060,
+       330,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 600,
+      "obs": [
+       {
+        "t": 0,
+        "obs": 360
+       }
+      ],
+      "dev": [
+       {
+        "t": 0,
+        "dev": -9,
+        "flag": "FROM"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1080,
+       100,
+       600
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@e2-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@e2-0.1",
+      "text": "A, B or C?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2",
+       "@end"
+      ],
+      "text": "B: northeast",
+      "xy": [
+       1380,
+       180
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And now: {360|three six zero}, FROM, and the needle on the left. Which one?",
+     "cite": [],
+     "wait": 3.4
+    },
+    {
+     "id": "e2",
+     "text": "B again. FROM: north of the station. And if you flew to the north, the line would be on your left. So you are on its east side. And do you see? The noses point in all directions. For the instrument, that does not matter.",
+     "cite": [
+      "phak-16-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Recap",
+   "about": "The Cessna over the farmland; the four habits as a list",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.5,
+      -6.5,
+      13500
+     ],
+     "t": [
+      -14,
+      3,
+      3200
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -8.4,
+         0.87,
+         5600
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 13,
+        "p": [
+         -12.2,
+         1.26,
+         5600
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@f1>So:-0.06",
+       "@end"
+      ],
+      "text": "1  Tune, listen, look",
+      "xy": [
+       440,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So: tune, listen, look.-0.06",
+       "@end"
+      ],
+      "text": "2  Number = heading",
+      "xy": [
+       440,
+       242
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So: tune, listen, look. Number and heading fit.-0.06",
+       "@end"
+      ],
+      "text": "3  Turn to the needle",
+      "xy": [
+       440,
+       354
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So: tune, listen, look. Number and heading fit. Turn to the needle,-0.06",
+       "@end"
+      ],
+      "text": "4  Back only half",
+      "xy": [
+       440,
+       466
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So: tune, listen, look. Number and heading fit. Turn to the needle, and then turn back only half. Now you can fly with a VOR. Next comes the box that knows it all: GPS.",
+     "cite": [
+      "phak-16-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

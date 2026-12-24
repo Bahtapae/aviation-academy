@@ -1,0 +1,909 @@
+{
+ "id": "nv-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "The key idea",
+ "title": "Towns, roads, water",
+ "music": 0,
+ "poster": 15,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A town from the air",
+   "about": "The town of Aviationary from a low airplane, the highway beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -3.9,
+      -5.0,
+      3000
+     ],
+     "t": [
+      -2.3,
+      -2.3,
+      1450
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.16,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.35,
+         -4.0,
+         2350
+        ],
+        "hdg": 28
+       },
+       {
+        "t": 13,
+        "p": [
+         -2.95,
+         -3.35,
+         2350
+        ],
+        "hdg": 28
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 2.2,
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@a1>A town from the air: roofs, streets, a highway running past.+0.04"
+      ],
+      "text": "A town from the air",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>A town from the air: roofs, streets, a highway running past. Every pilot sees this out of the window. But a photo is not a chart.+0.04",
+       "@end"
+      ],
+      "text": "Find it on the chart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A town from the air: roofs, streets, a highway running past. Every pilot sees this out of the window. But a photo is not a chart. Now let us find the same town on the chart.",
+     "cite": [
+      "cug-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Yellow: a town",
+   "about": "The chart: the yellow town gets a ring; then the big yellow city in the east; then a small circle drawn for a village",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": [
+       0.05,
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town.+0.04"
+      ],
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3,
+      "view": [
+       -7.2,
+       -4.97,
+       4.8,
+       1.77
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@b1>Here it is.+0.04",
+         null
+        ],
+        "x": -2.1,
+        "y": -2.2,
+        "r": 250
+       }
+      ]
+     },
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town.+0.04",
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       24.0,
+       -17.06,
+       58.0,
+       2.06
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town.+0.34",
+         "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town. A big city is a big patch.+0.04"
+        ],
+        "x": 45.2,
+        "y": -8.6,
+        "r": 400
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Here it is. Yellow means:+0.04",
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town.+0.04"
+      ],
+      "text": "Yellow: people live here",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town.+0.24",
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town. A big city is a big patch.+0.04"
+      ],
+      "text": "A big city",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town. A big city is a big patch. A village can be so small that it only gets a+0.04",
+       "@end"
+      ],
+      "text": "A small village",
+      "xy": [
+       330,
+       760
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town. A big city is a big patch.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(130 330)\"><rect width=\"400\" height=\"360\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"200\" cy=\"170\" r=\"24\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"9\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here it is. Yellow means: people live here. And the yellow patch has the real shape of the town. A big city is a big patch. A village can be so small that it only gets a little circle.",
+     "cite": [
+      "cug-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roads",
+   "about": "The chart: the double line of the interstate, its shield, then the single line of the highway",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.6,
+      "view": [
+       -7.9,
+       -15.11,
+       13.1,
+       -3.29
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@c1>Roads. The interstate is a double line, with+0.04",
+         "@c1>Roads. The interstate is a double line, with its number in a shield.+0.04"
+        ],
+        "x": 0.62,
+        "y": -13.95,
+        "r": 62
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         "@c1>Roads. The interstate is+0.04",
+         null
+        ],
+        "x": -0.75,
+        "y": -10.8,
+        "text": "Interstate",
+        "dx": 330,
+        "dy": 40,
+        "tone": "hot",
+        "fs": 58
+       },
+       {
+        "t": [
+         "@c1>Roads. The interstate is a double line, with its number in a shield. Smaller highways are+0.04",
+         null
+        ],
+        "x": 8.0,
+        "y": -4.75,
+        "text": "Highway",
+        "dx": 120,
+        "dy": 190,
+        "tone": "blue",
+        "fs": 58
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@c1>Roads. The interstate is a double line, with its number in a shield. Smaller highways are one thin line.+0.04"
+      ],
+      "text": "Roads",
+      "xy": [
+       300,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Roads. The interstate is a double line, with its number in a shield. Smaller highways are one thin line.+0.04",
+       "@end"
+      ],
+      "text": "Only roads you can see from the air",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Roads. The interstate is a double line, with its number in a shield. Smaller highways are one thin line. The tiny roads are not there. The chart only shows roads you can really see from the air.",
+     "cite": [
+      "cug-22",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Water",
+   "about": "Mirror Lake from the air; then the same lake on the chart beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      3.2,
+      -6.4,
+      4300
+     ],
+     "t": [
+      6.3,
+      -1.7,
+      1400
+     ],
+     "hfov": 54
+    },
+    "planes": {
+     "you": {
+      "k": 0.3,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         3.6,
+         -4.3,
+         2900
+        ],
+        "hdg": 50
+       },
+       {
+        "t": 15,
+        "p": [
+         5.0,
+         -3.15,
+         2900
+        ],
+        "hdg": 50
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@d1>Blue lines and blue areas: water. A river, a creek, a lake. Water is wonderful for finding your way, because it shines, and you see it from far away. And+0.04"
+      ],
+      "text": "Blue: water",
+      "xy": [
+       430,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Blue lines and blue areas: water. A river, a creek, a lake. Water is wonderful for finding your way, because it shines, and you see it from far away. And+0.04",
+       "@end"
+      ],
+      "text": "Look at the shape",
+      "xy": [
+       430,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ],
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       1060,
+       230,
+       800
+      ],
+      "t": "@d1>Blue lines and blue areas: water.+0.04",
+      "fs": 32,
+      "w": 800,
+      "h": 600,
+      "s": 3,
+      "view": [
+       0.9,
+       -4.89,
+       11.9,
+       1.29
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Blue lines and blue areas: water. A river, a creek, a lake. Water is wonderful for finding your way, because it shines, and you see it from far away. And a lake has its own shape. No other lake looks exactly like this one.",
+     "cite": [
+      "cug-22",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three more signs",
+   "about": "Drawn large on pieces of chart: a railroad, a power line, a landmark square",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Three more.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(140 280)\"><rect width=\"760\" height=\"230\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(0 115)\"><path d=\"M20 0H740\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M60 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M150 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M240 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M330 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M420 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M510 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M600 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M690 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Three more. A line with little teeth: a railroad.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1020 280)\"><rect width=\"760\" height=\"230\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(0 115)\"><path d=\"M20 0H740\" stroke=\"#14181B\" stroke-width=\"5\"/><g transform=\"translate(120 0)\"><path d=\"M-17 38L-7 -36H7L17 38M-26 -20H26M-20 -4H20M-12 10L15 32M12 10L-15 32\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"6\"/></g><g transform=\"translate(330 0)\"><path d=\"M-17 38L-7 -36H7L17 38M-26 -20H26M-20 -4H20M-12 10L15 32M12 10L-15 32\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"6\"/></g><g transform=\"translate(540 0)\"><path d=\"M-17 38L-7 -36H7L17 38M-26 -20H26M-20 -4H20M-12 10L15 32M12 10L-15 32\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"6\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Three more. A line with little teeth: a railroad. A line with small towers: a power line. And+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(580 680)\"><rect width=\"760\" height=\"230\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><rect x=\"90\" y=\"88\" width=\"50\" height=\"50\" fill=\"#14181B\"/><text x=\"180\" y=\"136\" text-anchor=\"start\"  style=\"font:650 72px Archivo;fill:#14181B\">Grain elevator</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Three more signs",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Three more. A line with little teeth:+0.04",
+       "@end"
+      ],
+      "text": "Railroad",
+      "xy": [
+       520,
+       585
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Three more. A line with little teeth: a railroad. A line with small towers:+0.04",
+       "@end"
+      ],
+      "text": "Power line",
+      "xy": [
+       1400,
+       585
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Three more. A line with little teeth: a railroad. A line with small towers: a power line. And a black square with a word beside it:+0.04",
+       "@end"
+      ],
+      "text": "Landmark",
+      "xy": [
+       960,
+       985
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Three more. A line with little teeth: a railroad. A line with small towers: a power line. And a black square with a word beside it: a landmark. This one says: grain elevator.",
+     "cite": [
+      "cug-22",
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The real one",
+   "about": "The grain elevator in 3D beside the highway, with Cedar Flats behind it; the chart piece in the corner",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -23.9,
+      2.35,
+      2300
+     ],
+     "t": [
+      -24.6,
+      3.1,
+      1620
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 0.06,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24.05,
+         2.8,
+         2350
+        ],
+        "hdg": 285
+       },
+       {
+        "t": 13,
+        "p": [
+         -24.6,
+         2.95,
+         2350
+        ],
+        "hdg": 285
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.8,
+    "words": [
+     {
+      "t": [
+       "@f1>And here is the real one:+0.04",
+       "@end"
+      ],
+      "text": "Grain elevator",
+      "p": [
+       -24.6,
+       3.1,
+       1640
+      ],
+      "dx": -300,
+      "dy": -190,
+      "fs": 60
+     }
+    ],
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       1240,
+       560,
+       620
+      ],
+      "t": "@f1>And here is the real one: a tall grey tower full of grain, beside the highway, just before Cedar Flats. You can see it from many miles away. That is why it is-1.16",
+      "fs": 32,
+      "w": 620,
+      "h": 440,
+      "s": 2.0,
+      "view": [
+       -29.1,
+       -0.13,
+       -20.1,
+       4.93
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         0.4,
+         null
+        ],
+        "x": -24.6,
+        "y": 3.1,
+        "r": 70
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And here is the real one: a tall grey tower full of grain, beside the highway, just before Cedar Flats. You can see it from many miles away. That is why it is on the chart.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A yellow patch with a double line; then a line with little teeth; the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<g transform=\"translate(560 190)\"><rect width=\"800\" height=\"400\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M250 90C330 40 520 50 570 130S600 320 480 340S270 340 240 260S190 130 250 90Z\" fill=\"#F5D860\" stroke=\"#8A7A2A\" stroke-width=\"4\"/><path d=\"M4 250C200 240 500 200 796 150\" fill=\"none\" stroke=\"#3E454B\" stroke-width=\"16\"/><path d=\"M4 250C200 240 500 200 796 150\" fill=\"none\" stroke=\"#DCE8C2\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 270)\"><rect width=\"800\" height=\"240\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(20 120)\"><path d=\"M20 0H740\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M60 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M150 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M240 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M330 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M420 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M510 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M600 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M690 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/></g></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "What is that?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "And this?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "A town with an interstate",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "A railroad",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A yellow patch with a double line through it. What is that?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "h1",
+     "text": "A town, with an interstate.",
+     "cite": [
+      "cug-22"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "A line with little teeth?",
+     "cite": [],
+     "wait": 1.6
+    },
+    {
+     "id": "h2",
+     "text": "A railroad.",
+     "cite": [
+      "cug-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

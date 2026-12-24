@@ -1,0 +1,758 @@
+{
+ "id": "nv-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "What an airport sign tells you",
+ "music": 1,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "An airport from the air",
+   "about": "Aviationary Field in 3D with its two runways; then the piece of chart with its sign and text",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -0.75,
+      -1.05,
+      2500
+     ],
+     "t": [
+      0.0,
+      0.42,
+      1450
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.035,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -0.6,
+         -0.35,
+         2050
+        ],
+        "hdg": 30
+       },
+       {
+        "t": 15,
+        "p": [
+         -0.28,
+         0.2,
+         2050
+        ],
+        "hdg": 30
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.4,
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@a1>This is Aviationary Field, with its two runways, its tower and its fuel pumps.+0.04"
+      ],
+      "text": "Aviationary Field",
+      "xy": [
+       430,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ],
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       1000,
+       300,
+       860
+      ],
+      "t": "@a1>This is Aviationary Field, with its two runways, its tower and its fuel pumps.+0.04",
+      "fs": 32,
+      "w": 860,
+      "h": 600,
+      "s": 2.9,
+      "view": [
+       -3.1,
+       0.41,
+       7.9,
+       6.59
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is Aviationary Field, with its two runways, its tower and its fuel pumps. The chart puts all of that into one small sign and three lines of text. You only have to learn to read it.",
+     "cite": [
+      "cug-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The color",
+   "about": "Two airport signs drawn large: blue with a tower drawing, magenta without",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at the color first.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(230 260)\"><rect width=\"620\" height=\"480\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(310 250) scale(1.9)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#1257C4\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(0)\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(90)\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at the color first. Blue: this airport has a control tower.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1070 260)\"><rect width=\"620\" height=\"480\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(310 250) scale(1.9)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#C01C78\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(-30)\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The color",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Look at the color first. Blue: this airport has+0.04",
+       "@end"
+      ],
+      "text": "Control tower",
+      "xy": [
+       540,
+       830
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>Look at the color first. Blue: this airport has a control tower. Magenta:+0.04",
+       "@end"
+      ],
+      "text": "No control tower",
+      "xy": [
+       1380,
+       830
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at the color first. Blue: this airport has a control tower. Magenta: no control tower. One color, and you already know if you talk to a tower, or to the other pilots.",
+     "cite": [
+      "cug-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The shape",
+   "about": "Three airport signs: a filled circle with white runways, the outline of long runways, an empty ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the shape.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(110 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(260 226) scale(1.7)\"><circle r=\"68\" fill=\"#C01C78\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(-30)\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the shape. A filled circle, with the runways inside: hard runways, up to {8,069|eight thousand and sixty-nine} feet. Longer than that? Then there is no circle,+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(700 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(260 226) scale(1.6)\"><rect x=\"-15\" y=\"-88\" width=\"30\" height=\"176\" fill=\"#EEF3DF\" stroke=\"#1257C4\" stroke-width=\"11\" transform=\"translate(0 0) rotate(90)\"/><rect x=\"-15\" y=\"-88\" width=\"30\" height=\"176\" fill=\"#EEF3DF\" stroke=\"#1257C4\" stroke-width=\"11\" transform=\"translate(-30 0) rotate(0)\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the shape. A filled circle, with the runways inside: hard runways, up to {8,069|eight thousand and sixty-nine} feet. Longer than that? Then there is no circle, only the outline of the runways. And+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1290 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(260 226) scale(1.7)\"><circle r=\"60\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"15\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The shape",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Now the shape. A filled circle, with the runways inside:+0.04",
+       "@end"
+      ],
+      "text": "Hard, up to 8,069 ft",
+      "xy": [
+       370,
+       790
+      ],
+      "kind": "big",
+      "fs": 46
+     },
+     {
+      "t": [
+       "@c1>Now the shape. A filled circle, with the runways inside: hard runways, up to {8,069|eight thousand and sixty-nine} feet. Longer than that? Then there is no circle,+0.04",
+       "@end"
+      ],
+      "text": "Longer",
+      "xy": [
+       960,
+       790
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Now the shape. A filled circle, with the runways inside: hard runways, up to {8,069|eight thousand and sixty-nine} feet. Longer than that? Then there is no circle, only the outline of the runways. And an empty circle:+0.04",
+       "@end"
+      ],
+      "text": "Grass or dirt",
+      "xy": [
+       1550,
+       790
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the shape. A filled circle, with the runways inside: hard runways, up to {8,069|eight thousand and sixty-nine} feet. Longer than that? Then there is no circle, only the outline of the runways. And an empty circle: no hard runway. Grass, for example, or dirt.",
+     "cite": [
+      "cug-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ticks and star",
+   "about": "One airport sign drawn very large: ticks appear, then a star",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@d1>Two small extras.+0.04"
+      ],
+      "svg": "<g transform=\"translate(610 210)\"><rect width=\"700\" height=\"700\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(350 390) scale(2.5)\"><circle r=\"68\" fill=\"#1257C4\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(0)\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(90)\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Two small extras.+0.04",
+       "@d1>Two small extras. Four little ticks around the circle: you can buy fuel here. And+0.04"
+      ],
+      "svg": "<g transform=\"translate(610 210)\"><rect width=\"700\" height=\"700\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(350 390) scale(2.5)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#1257C4\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(0)\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(90)\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Two small extras. Four little ticks around the circle: you can buy fuel here. And+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(610 210)\"><rect width=\"700\" height=\"700\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(350 390) scale(2.5)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#1257C4\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(0)\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(90)\"/><path transform=\"translate(0 -118)\" d=\"M0 -30L8.500 -10L29 -9L13 4L18 24L0 12L-18 24L-13 4L-29 -9L-8.500 -10Z\" fill=\"#fff\" stroke=\"#1257C4\" stroke-width=\"7\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Two small extras. Four little ticks around the circle:+0.04",
+       "@end"
+      ],
+      "text": "Ticks: fuel",
+      "xy": [
+       330,
+       600
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Two small extras. Four little ticks around the circle: you can buy fuel here. And a star on top:+0.04",
+       "@end"
+      ],
+      "text": "Star: light at night",
+      "xy": [
+       1615,
+       330
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Two small extras. Four little ticks around the circle: you can buy fuel here. And a star on top: a turning light shows you the airport at night.",
+     "cite": [
+      "cug-14",
+      "cug-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The three lines",
+   "about": "The airport text drawn large; each part gets a frame while it is explained",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"330\" y=\"170\" width=\"1260\" height=\"620\" rx=\"34\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"960\" y=\"310\" text-anchor=\"middle\"  style=\"font:700 90px Archivo;fill:#1257C4\">AVIATIONARY (XYZ)</text><text x=\"960\" y=\"440\" text-anchor=\"middle\" style=\"font:650 96px Archivo;fill:#1257C4\">CT - 118.3 ★</text><text x=\"960\" y=\"570\" text-anchor=\"middle\"  style=\"font:700 96px Archivo;fill:#1257C4\">ATIS 125.65</text><text x=\"960\" y=\"700\" text-anchor=\"middle\" style=\"font:650 96px Archivo;fill:#1257C4\">1450 <tspan>★</tspan>L 50 122.95</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Now the text.+0.04",
+       "@e2"
+      ],
+      "svg": "<rect x=\"640\" y=\"352\" width=\"640\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><rect x=\"640\" y=\"352\" width=\"640\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e2",
+       "@e3"
+      ],
+      "svg": "<rect x=\"660\" y=\"482\" width=\"600\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><rect x=\"660\" y=\"482\" width=\"600\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e3>Last line.+0.04",
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level.+0.04"
+      ],
+      "svg": "<rect x=\"518\" y=\"612\" width=\"252\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><rect x=\"518\" y=\"612\" width=\"252\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level.+0.04",
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L: runway lights. The star beside it says: look up how they work.+0.04"
+      ],
+      "svg": "<rect x=\"770\" y=\"612\" width=\"176\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><rect x=\"770\" y=\"612\" width=\"176\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L: runway lights. The star beside it says: look up how they work.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"938\" y=\"612\" width=\"132\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><rect x=\"938\" y=\"612\" width=\"132\" height=\"118\" rx=\"18\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now the text. C T, {118.3|one hundred eighteen point three}:+0.04",
+       "@e1>Now the text. C T, {118.3|one hundred eighteen point three}: the control tower and its frequency.+0.04"
+      ],
+      "text": "Control tower: 118.3",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>Now the text. C T, {118.3|one hundred eighteen point three}: the control tower and its frequency.+0.04",
+       "@e2"
+      ],
+      "text": "Star: not open all day",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e2>ATIS,+0.04",
+       "@e3"
+      ],
+      "text": "ATIS: weather and news",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e3>Last line. {1450|one thousand four hundred fifty}:+0.04",
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level.+0.04"
+      ],
+      "text": "Height: 1,450 ft MSL",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L:+0.04",
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L: runway lights. The star beside it says: look up how they work.+0.04"
+      ],
+      "text": "Runway lights: look them up",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e3>Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L: runway lights. The star beside it says: look up how they work. {50|fifty}:+0.04",
+       "@end"
+      ],
+      "text": "Longest runway: 5,000 ft",
+      "xy": [
+       960,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the text. C T, {118.3|one hundred eighteen point three}: the control tower and its frequency. The small star says: not open all day.",
+     "cite": [
+      "cug-15"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "ATIS, {125.65|one hundred twenty-five point six five}: the recorded weather and airport news.",
+     "cite": [
+      "cug-15"
+     ]
+    },
+    {
+     "id": "e3",
+     "text": "Last line. {1450|one thousand four hundred fifty}: the height of the airport above sea level. L: runway lights. The star beside it says: look up how they work. {50|fifty}: the longest runway, in hundreds of feet. So: {5,000|five thousand} feet.",
+     "cite": [
+      "cug-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The chart around Cedar Flats with its magenta sign and text; the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3.6,
+      "view": [
+       -29.9,
+       0.31,
+       -18.9,
+       6.49
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@g1>Your turn:+0.04",
+         "@h1"
+        ],
+        "x": -27,
+        "y": 2.8,
+        "r": 120
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1220,
+       700,
+       620
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "A tower?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       1220,
+       700,
+       620
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "What is 34?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1>No. It is+0.04",
+       "@g2"
+      ],
+      "text": "Magenta: no tower",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "Longest runway: 3,400 ft",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn: Cedar Flats. Does it have a control tower?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "No. It is magenta.",
+     "cite": [
+      "cug-15"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And the {34|thirty-four}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h2",
+     "text": "The longest runway: {3,400|three thousand four hundred} feet.",
+     "cite": [
+      "cug-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

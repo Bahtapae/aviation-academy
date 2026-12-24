@@ -321,6 +321,7 @@ def main():
             elif e['name'] == 'rewind': x = sfxlib.rewind()
             elif e['name'] in ('blocked', 'hiss'): x = getattr(sfxlib, e['name'])(dur)
             elif e['name'] == 'beep': x = sfxlib.beep()
+            elif e['name'] == 'morse': x = sfxlib.morse(e['text'])
             elif e['name'] == 'engine': x = sf.read(os.path.join(VID, 'sample', 'audio', 'engine.flac'))[0]
             else: raise SystemExit('unknown sfx ' + e['name'])
             sf.write(f, x, 48000, subtype='FLOAT')

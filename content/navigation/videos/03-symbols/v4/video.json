@@ -1,0 +1,879 @@
+{
+ "id": "nv-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Choose your checkpoints",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "What do you see?",
+   "about": "From behind the Cessna, looking west to the Ridge: highway, town, fields",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.0,
+      -3.4,
+      5600
+     ],
+     "t": [
+      -14.2,
+      2.2,
+      3100
+     ],
+     "hfov": 54
+    },
+    "planes": {
+     "you": {
+      "k": 0.42,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.6,
+         0.1,
+         5000
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 15,
+        "p": [
+         -10.0,
+         0.5,
+         5000
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>You are flying west.+0.04",
+       "@a1>You are flying west. Which of these things tell you exactly where you are? The highway? A farm? That mountain? Some are great. Some are useless.+0.04"
+      ],
+      "text": "Where am I?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>You are flying west. Which of these things tell you exactly where you are? The highway? A farm? That mountain? Some are great. Some are useless. The ones you pick before the flight are called-0.16",
+       "@end"
+      ],
+      "text": "Checkpoints",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are flying west. Which of these things tell you exactly where you are? The highway? A farm? That mountain? Some are great. Some are useless. The ones you pick before the flight are called checkpoints. They are like the stops of a train: you know their order, and you know which one comes next.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three things",
+   "about": "A list grows: easy to see, something beside it, close to your line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@end"
+      ],
+      "text": "A good checkpoint",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>A good checkpoint has three things. One:+0.04",
+       "@end"
+      ],
+      "text": "1  Easy to see",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>A good checkpoint has three things. One: it is big, or easy to see. Two:+0.04",
+       "@end"
+      ],
+      "text": "2  Something beside it proves it",
+      "xy": [
+       960,
+       500
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>A good checkpoint has three things. One: it is big, or easy to see. Two: something beside it proves that it is the right one. A town, plus a river. A pass, with a highway through it. Three:+0.04",
+       "@end"
+      ],
+      "text": "3  Close to your line",
+      "xy": [
+       960,
+       670
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A good checkpoint has three things. One: it is big, or easy to see. Two: something beside it proves that it is the right one. A town, plus a river. A pass, with a highway through it. Three: it is close to your line, so you can see it without leaving your way.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A farm?",
+   "about": "The red barn in 3D, with a red cross",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -9.75,
+      -1.15,
+      2550
+     ],
+     "t": [
+      -10.3,
+      -0.55,
+      1990
+     ],
+     "hfov": 40
+    },
+    "planes": {
+     "you": {
+      "k": 0.06,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.9,
+         -0.15,
+         2750
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 10,
+        "p": [
+         -10.5,
+         -0.09,
+         2750
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.4,
+    "words": [
+     {
+      "t": [
+       "@c1>Let us try it.+0.04",
+       "@end"
+      ],
+      "text": "A farm",
+      "p": [
+       -10.3,
+       -0.6,
+       2050
+      ],
+      "dx": -280,
+      "dy": -150,
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Let us try it. This farm? It looks nice. But there are a hundred farms that look like it. And it is not even on the chart. So it proves nothing.+0.04",
+       "@end"
+      ],
+      "text": "No",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@c1>Let us try it. This farm? It looks nice. But there are+0.04",
+       "@c1>Let us try it. This farm? It looks nice. But there are a hundred farms that look like it.+0.04"
+      ],
+      "text": "Which farm is it?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Let us try it. This farm? It looks nice. But there are a hundred farms that look like it. And it is+0.04",
+       "@c1>Let us try it. This farm? It looks nice. But there are a hundred farms that look like it. And it is not even on the chart. So it proves nothing.+0.04"
+      ],
+      "text": "Not on the chart",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Let us try it. This farm? It looks nice. But there are a hundred farms that look like it. And it is not even on the chart. So it proves nothing. No.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A radio tower?",
+   "about": "The chart: the tower south of the course line, with its distance",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.8,
+      "view": [
+       -15.0,
+       -5.5,
+       1.0,
+       3.5
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.1,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -17.90450928381963,
+          1.856763925729443
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@d1>This radio tower? It is on the chart. But it is thin, and hard to see from the air. And it stands+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -7.4,
+          -3.2
+         ],
+         [
+          -7.05,
+          0.73
+         ]
+        ],
+        "tone": "blue",
+        "d": 0.8
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@d1",
+         null
+        ],
+        "x": -7.4,
+        "y": -3.2,
+        "r": 75
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         "@d1>This radio tower? It is on the chart. But it is thin, and hard to see from the air. And it stands+0.04",
+         null
+        ],
+        "x": -7.2,
+        "y": -1.3,
+        "text": "about 4 NM",
+        "dx": 250,
+        "dy": 20,
+        "tone": "blue",
+        "fs": 52
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>This radio tower? It is on the chart. But it is+0.04",
+       "@end"
+      ],
+      "text": "Thin, and off to the side",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "This radio tower? It is on the chart. But it is thin, and hard to see from the air. And it stands about {4|four} miles from your line. Only a small help.",
+     "cite": [
+      "phak-16-12",
+      "cug-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The pass",
+   "about": "The gap in the Ridge with the highway through it, and the Cessna heading for it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -10.7,
+      0.5,
+      6600
+     ],
+     "t": [
+      -12.75,
+      1.5,
+      3500
+     ],
+     "hfov": 46
+    },
+    "planes": {
+     "you": {
+      "k": 0.1,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -11.6,
+         1.2,
+         5200
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 14,
+        "p": [
+         -12.4,
+         1.28,
+         5200
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@e1>The pass! A deep gap in a long mountain wall,+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -13.222,
+        1.576,
+        3976
+       ],
+       [
+        -13.122,
+        1.57,
+        3669
+       ],
+       [
+        -13.022,
+        1.563,
+        3436
+       ],
+       [
+        -12.921,
+        1.555,
+        3195
+       ],
+       [
+        -12.821,
+        1.547,
+        2977
+       ],
+       [
+        -12.72,
+        1.538,
+        2775
+       ],
+       [
+        -12.62,
+        1.528,
+        2622
+       ],
+       [
+        -12.519,
+        1.518,
+        2588
+       ],
+       [
+        -12.419,
+        1.507,
+        2489
+       ],
+       [
+        -12.319,
+        1.496,
+        2544
+       ],
+       [
+        -12.218,
+        1.484,
+        2438
+       ],
+       [
+        -12.118,
+        1.471,
+        2434
+       ],
+       [
+        -12.017,
+        1.458,
+        2503
+       ],
+       [
+        -11.917,
+        1.445,
+        2463
+       ],
+       [
+        -11.817,
+        1.431,
+        2449
+       ],
+       [
+        -11.717,
+        1.417,
+        2504
+       ],
+       [
+        -11.616,
+        1.402,
+        2521
+       ]
+      ],
+      "head": false,
+      "dur": 1.6,
+      "color": "#FFD43B",
+      "w": 9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The pass! A deep gap in a long mountain wall,+0.04",
+       "@end"
+      ],
+      "text": "The highway",
+      "p": [
+       -12.4,
+       1.51,
+       2560
+      ],
+      "dx": 260,
+      "dy": -60,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1",
+       "@end"
+      ],
+      "text": "The pass",
+      "p": [
+       -13.28,
+       1.58,
+       4150
+      ],
+      "dx": -330,
+      "dy": -90,
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>The pass! A deep gap in a long mountain wall, with a highway in it. The road proves the pass, and the pass proves the road. You cannot mistake it for anything else. And it is right on your line, about halfway.+0.04",
+       "@end"
+      ],
+      "text": "Excellent!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The pass! A deep gap in a long mountain wall, with a highway in it. The road proves the pass, and the pass proves the road. You cannot mistake it for anything else. And it is right on your line, about halfway. Excellent.",
+     "cite": [
+      "phak-16-12",
+      "cug-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your list",
+   "about": "The chart with the course line; the four checkpoints get rings, one after the other",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.95,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.1,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@f1>And+0.04",
+         "@f2"
+        ],
+        "x": -24.6,
+        "y": 3.1,
+        "r": 70
+       },
+       {
+        "t": [
+         "@f2>So this is your list:+0.04",
+         null
+        ],
+        "x": -3.43,
+        "y": 0.36,
+        "r": 52
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff,+0.04",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 52
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff, the pass,+0.04",
+         null
+        ],
+        "x": -19.6,
+        "y": 2.35,
+        "r": 52
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff, the pass, the water tank,+0.04",
+         null
+        ],
+        "x": -24.6,
+        "y": 3.1,
+        "r": 52
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         "@f2>So this is your list:+0.04",
+         null
+        ],
+        "x": -3.43,
+        "y": 0.36,
+        "text": "1  Interstate",
+        "dx": -40,
+        "dy": -210,
+        "tone": "hot",
+        "fs": 50
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff,+0.04",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "text": "2  Pass",
+        "dx": 90,
+        "dy": 230,
+        "tone": "hot",
+        "fs": 50
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff, the pass,+0.04",
+         null
+        ],
+        "x": -19.6,
+        "y": 2.35,
+        "text": "3  Water tank",
+        "dx": 60,
+        "dy": -220,
+        "tone": "hot",
+        "fs": 50
+       },
+       {
+        "t": [
+         "@f2>So this is your list: the interstate right after takeoff, the pass, the water tank,+0.04",
+         null
+        ],
+        "x": -24.6,
+        "y": 3.1,
+        "text": "4  Elevator",
+        "dx": -60,
+        "dy": 250,
+        "tone": "hot",
+        "fs": 50
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And the grain elevator:+0.04",
+       "@f2"
+      ],
+      "text": "Tall, alone, beside the highway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@f2>So this is your list: the interstate right after takeoff, the pass, the water tank, the elevator. Four checkpoints, spread over the whole line. Because+0.04",
+       "@end"
+      ],
+      "text": "Never trust only one",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And the grain elevator: tall, alone, beside the highway, {3|three} miles before Cedar Flats. When you see it, the airport is next.",
+     "cite": [
+      "phak-16-18",
+      "cug-10"
+     ]
+    },
+    {
+     "id": "f2",
+     "text": "So this is your list: the interstate right after takeoff, the pass, the water tank, the elevator. Four checkpoints, spread over the whole line. Because you never trust only one.",
+     "cite": [
+      "phak-16-12",
+      "phak-16-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

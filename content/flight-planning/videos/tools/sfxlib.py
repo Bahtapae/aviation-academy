@@ -104,3 +104,12 @@ def hiss(sec, seed=23):
 def beep(seed=1):
     """'your turn': two soft notes"""
     t = np.arange(int(.42 * SR)) / SR; x = sum(np.sin(2 * np.pi * f * (t - a)) * np.exp(-(t - a) / .11) * (t >= a) for f, a in ((660, 0), (880, .14))); x = _norm(_fades(x, .004, .05), .4); return np.stack([x, x], 1)
+
+MORSE = {'X': '-..-', 'Y': '-.--', 'Z': '--..', 'T': '-', 'E': '.', 'S': '...'}
+def morse(text, unit=.11):
+    """the identification of a radio station: Morse code at 1020 Hz (AIM 1-1-7); a dash is 3 units long, the gap between two letters too"""
+    parts = []
+    for c in text: parts += [y for q in MORSE[c] for y in ((1, 3 if q == "-" else 1), (0, 1))][:-1] + [(0, 3)]
+    out = []
+    for on, k in parts[:-1]: n = int(k * unit * SR); t = np.arange(n) / SR; out.append(_fades(np.sin(2 * np.pi * 1020 * t), .006, .006) if on else np.zeros(n))
+    x = _norm(np.concatenate(out), .4); return np.stack([x, x], 1)

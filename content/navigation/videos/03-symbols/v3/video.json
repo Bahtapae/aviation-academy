@@ -1,0 +1,698 @@
+{
+ "id": "nv-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "The right chart, and a fresh one",
+ "music": 2,
+ "poster": 16,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Something new",
+   "about": "The radio tower in 3D; at first the field is seen alone, then the tower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.9,
+      -3.72,
+      1690
+     ],
+     "t": [
+      -7.4,
+      -3.16,
+      1700
+     ],
+     "hfov": 48
+    },
+    "planes": {
+     "you": {
+      "k": 0.07,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.8,
+         -2.72,
+         2050
+        ],
+        "hdg": 86
+       },
+       {
+        "t": 13,
+        "p": [
+         -7.2,
+         -2.66,
+         2050
+        ],
+        "hdg": 86
+       }
+      ],
+      "drop": false
+     }
+    },
+    "treesR": 1.6,
+    "words": [
+     {
+      "t": [
+       "@a1>Last month this field was empty.+0.04",
+       "@a1>Last month this field was empty. Today a tall steel tower stands on it.+0.04"
+      ],
+      "text": "A new tower",
+      "xy": [
+       440,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Last month this field was empty. Today a tall steel tower stands on it.+0.04",
+       "@end"
+      ],
+      "text": "Is it on your chart?",
+      "xy": [
+       520,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Last month this field was empty. Today a tall steel tower stands on it. Is it on your chart? That depends on one thing: how old your chart is. An old chart shows an old world.",
+     "cite": [
+      "aim-7-6-4",
+      "cug-43"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A new one every 56 days",
+   "about": "Two folded charts: an old one with its date, then the new one; the old one gets a cross, the new one a check",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(400 250)\"><rect width=\"430\" height=\"560\" rx=\"14\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><rect width=\"430\" height=\"150\" rx=\"14\" fill=\"#8C979F\"/><rect y=\"120\" width=\"430\" height=\"30\" fill=\"#8C979F\"/><text x=\"215\" y=\"66\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#fff\">SECTIONAL</text><text x=\"215\" y=\"120\" text-anchor=\"middle\"  style=\"font:600 34px Archivo;fill:#fff\">practice region</text><path d=\"M30 200C120 170 200 230 290 200S380 190 400 210V390H30Z\" fill=\"#DCE8C2\"/><path d=\"M60 300C110 210 170 260 200 330S120 380 60 370Z\" fill=\"#D7B98A\"/><circle cx=\"300\" cy=\"290\" r=\"52\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"9\"/><circle cx=\"300\" cy=\"290\" r=\"13\" fill=\"#C01C78\"/><text x=\"215\" y=\"470\" text-anchor=\"middle\"  style=\"font:600 36px Archivo;fill:#5B6670\">From</text><text x=\"215\" y=\"530\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">Oct 29</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The FAA prints a new edition every {56|fifty-six} days.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1090 250)\"><rect width=\"430\" height=\"560\" rx=\"14\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><rect width=\"430\" height=\"150\" rx=\"14\" fill=\"#1257C4\"/><rect y=\"120\" width=\"430\" height=\"30\" fill=\"#1257C4\"/><text x=\"215\" y=\"66\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#fff\">SECTIONAL</text><text x=\"215\" y=\"120\" text-anchor=\"middle\"  style=\"font:600 34px Archivo;fill:#fff\">practice region</text><path d=\"M30 200C120 170 200 230 290 200S380 190 400 210V390H30Z\" fill=\"#DCE8C2\"/><path d=\"M60 300C110 210 170 260 200 330S120 380 60 370Z\" fill=\"#D7B98A\"/><circle cx=\"300\" cy=\"290\" r=\"52\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"9\"/><circle cx=\"300\" cy=\"290\" r=\"13\" fill=\"#C01C78\"/><text x=\"215\" y=\"470\" text-anchor=\"middle\"  style=\"font:600 36px Archivo;fill:#5B6670\">From</text><text x=\"215\" y=\"530\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">Dec 24</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The FAA prints a new edition every {56|fifty-six} days.+0.04",
+       "@b1>The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks.+0.04"
+      ],
+      "svg": "<path d=\"M850.0 530.0L1027.9 530.0\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M1065.0 530.0L1018.6 558.8L1018.6 501.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M850.0 530.0L1027.9 530.0\" stroke=\"#FF5E1A\" stroke-width=\"16\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks.+0.04",
+       "@b1>The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks. The date stands on the front of the chart. Before every flight, look at it:+0.04"
+      ],
+      "svg": "<rect x=\"430\" y=\"725\" width=\"370\" height=\"90\" rx=\"16\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><rect x=\"1120\" y=\"725\" width=\"370\" height=\"90\" rx=\"16\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks. The date stands on the front of the chart. Before every flight, look at it: has a new one come out?+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(820 260)\"><circle r=\"62\" fill=\"#C62A1F\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M-24 -24L24 24M24 -24L-24 24\" stroke=\"#fff\" stroke-width=\"14\" fill=\"none\"/></g><g transform=\"translate(1510 260)\"><circle r=\"62\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M-26 2L-8 22L28 -20\" stroke=\"#fff\" stroke-width=\"14\" fill=\"none\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The FAA prints a new edition every+0.04",
+       "@end"
+      ],
+      "text": "A new chart every 56 days",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks. The date stands on the front of the chart.+0.04",
+       "@end"
+      ],
+      "text": "Check the date before you fly",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The FAA prints a new edition every {56|fifty-six} days. That is {8|eight} weeks. The date stands on the front of the chart. Before every flight, look at it: has a new one come out? Then the old one stays at home. And if you fly with a tablet: the same rule. The chart in the app has a date, too.",
+     "cite": [
+      "cug-43"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Each chart is one part",
+   "about": "Drawn: a wall of six chart sheets side by side; a flight line crosses from one into the next",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 230)\"><rect width=\"420\" height=\"270\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City A</text></g><g transform=\"translate(750 230)\"><rect width=\"420\" height=\"270\" fill=\"#E9DFB6\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City B</text></g><g transform=\"translate(1170 230)\"><rect width=\"420\" height=\"270\" fill=\"#CFE0A9\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City C</text></g><g transform=\"translate(330 500)\"><rect width=\"420\" height=\"270\" fill=\"#E9DFB6\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City D</text></g><g transform=\"translate(750 500)\"><rect width=\"420\" height=\"270\" fill=\"#CFE0A9\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City E</text></g><g transform=\"translate(1170 500)\"><rect width=\"420\" height=\"270\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"10\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\"  style=\"font:700 46px Archivo;fill:#14181B\">City F</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Which chart do you need? Each sectional covers one part of the country, and+0.04",
+       "@c1>Which chart do you need? Each sectional covers one part of the country, and has the name of a big city in it.+0.04"
+      ],
+      "svg": "<rect x=\"750\" y=\"500\" width=\"420\" height=\"270\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"16\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Which chart do you need? Each sectional covers one part of the country, and has the name of a big city in it.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M900.0 700.0L1383.7 597.7\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M1420.0 590.0L1380.6 627.7L1368.7 571.5Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M900.0 700.0L1383.7 597.7\" stroke=\"#FF5E1A\" stroke-width=\"16\" /><circle cx=\"900\" cy=\"700\" r=\"18\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@c1>Which chart do you need? Each sectional covers one part of the country, and has the name of a big city in it.+0.04"
+      ],
+      "text": "One chart, one part of the country",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Which chart do you need? Each sectional covers one part of the country, and has the name of a big city in it. If your flight goes over the edge,+0.04",
+       "@end"
+      ],
+      "text": "Over the edge: take two charts",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Which chart do you need? Each sectional covers one part of the country, and has the name of a big city in it. If your flight goes over the edge, you take the next chart, too. Our practice chart covers just a small piece of land, so one sheet is enough.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The legend",
+   "about": "A legend card fills line by line: signs with their names",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"520\" y=\"210\" width=\"880\" height=\"700\" rx=\"30\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><text x=\"960\" y=\"290\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">LEGEND</text><g transform=\"translate(650 375)\"><g transform=\"translate(0 0) scale(0.5)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#1257C4\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#1257C4\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(0)\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(90)\"/></g></g><text x=\"780\" y=\"392\" text-anchor=\"start\"  style=\"font:650 50px Archivo;fill:#14181B\">Airport with tower</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+0.49",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(650 487)\"><g transform=\"translate(0 0) scale(0.5)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#C01C78\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(-30)\"/></g></g><text x=\"780\" y=\"504\" text-anchor=\"start\"  style=\"font:650 50px Archivo;fill:#14181B\">Airport, no tower</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+0.94",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(650 599)\"><path d=\"M-26 34L0 -40L26 34\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"9\"/><circle cy=\"34\" r=\"8\" fill=\"#1257C4\"/></g><text x=\"780\" y=\"616\" text-anchor=\"start\"  style=\"font:650 50px Archivo;fill:#14181B\">Tower or mast</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+1.39",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(650 711)\"><g transform=\"translate(-60 0) scale(.6)\"><path d=\"M20 0H180\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M60 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M150 -20V20\" stroke=\"#14181B\" stroke-width=\"8\"/></g></g><text x=\"780\" y=\"728\" text-anchor=\"start\"  style=\"font:650 50px Archivo;fill:#14181B\">Railroad</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+1.84",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(650 823)\"><path d=\"M-40 -14C-20 -40 40 -34 44 0S0 36 -30 26S-54 6 -40 -14Z\" fill=\"#F5D860\" stroke=\"#8A7A2A\" stroke-width=\"3\"/></g><text x=\"780\" y=\"840\" text-anchor=\"start\"  style=\"font:650 50px Archivo;fill:#14181B\">Town</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>You do not have to know every sign by heart. Every sectional has+0.04"
+      ],
+      "text": "Too many signs?",
+      "xy": [
+       960,
+       420
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>You do not have to know every sign by heart. Every sectional has+0.04",
+       "@end"
+      ],
+      "text": "The legend: every sign",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You do not have to know every sign by heart. Every sectional has a legend: a list of all signs, with their meaning. So if you see a strange sign, do not guess. Look it up. Even pilots with thousands of hours do that. It takes ten seconds.",
+     "cite": [
+      "cug-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The Chart Supplement",
+   "about": "A green open book: on the left the airport name with its three chart lines, on the right the list grows: fuel, hours, runways, radio, dangers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(360 210)\"><rect width=\"1200\" height=\"640\" rx=\"18\" fill=\"#2F5D3A\"/><rect x=\"24\" y=\"22\" width=\"566\" height=\"596\" fill=\"#fff\"/><rect x=\"610\" y=\"22\" width=\"566\" height=\"596\" fill=\"#fff\"/><path d=\"M600 22V618\" stroke=\"#B9C2C8\" stroke-width=\"16\"/></g><text x=\"666\" y=\"330\" text-anchor=\"middle\"  style=\"font:800 46px Archivo;fill:#14181B\">CEDAR FLATS (XYW)</text><path d=\"M430 380H900M430 430H880M430 480H905M430 530H860M430 580H900M430 630H800M430 680H890M430 730H840\" stroke=\"#B9C2C8\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport:+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1040\" cy=\"318\" r=\"15\" fill=\"#FF5E1A\"/><text x=\"1080\" y=\"336\" text-anchor=\"start\"  style=\"font:700 54px Archivo;fill:#14181B\">Fuel</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1040\" cy=\"422\" r=\"15\" fill=\"#FF5E1A\"/><text x=\"1080\" y=\"440\" text-anchor=\"start\"  style=\"font:700 54px Archivo;fill:#14181B\">Hours</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel, hours,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1040\" cy=\"526\" r=\"15\" fill=\"#FF5E1A\"/><text x=\"1080\" y=\"544\" text-anchor=\"start\"  style=\"font:700 54px Archivo;fill:#14181B\">Runways</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel, hours, runway details,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1040\" cy=\"630\" r=\"15\" fill=\"#FF5E1A\"/><text x=\"1080\" y=\"648\" text-anchor=\"start\"  style=\"font:700 54px Archivo;fill:#14181B\">Radio</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel, hours, runway details, radio,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1040\" cy=\"734\" r=\"15\" fill=\"#FF5E1A\"/><text x=\"1080\" y=\"752\" text-anchor=\"start\"  style=\"font:700 54px Archivo;fill:#14181B\">Dangers nearby</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And there is a book that goes with the chart:+0.04",
+       "@end"
+      ],
+      "text": "Chart Supplement",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel, hours, runway details, radio, dangers nearby. The chart has room for three lines.+0.04",
+       "@end"
+      ],
+      "text": "Every airport, all the details",
+      "xy": [
+       960,
+       950
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And there is a book that goes with the chart: the Chart Supplement. A page for each airport: fuel, hours, runway details, radio, dangers nearby. The chart has room for three lines. The book has room for everything.",
+     "cite": [
+      "cs",
+      "phak-16-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "An old chart; then the question about fuel hours; the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<g transform=\"translate(800 150) scale(.72)\"><g transform=\"translate(0 0)\"><rect width=\"430\" height=\"560\" rx=\"14\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"5\"/><rect width=\"430\" height=\"150\" rx=\"14\" fill=\"#8C979F\"/><rect y=\"120\" width=\"430\" height=\"30\" fill=\"#8C979F\"/><text x=\"215\" y=\"66\" text-anchor=\"middle\"  style=\"font:800 50px Archivo;fill:#fff\">SECTIONAL</text><text x=\"215\" y=\"120\" text-anchor=\"middle\"  style=\"font:600 34px Archivo;fill:#fff\">practice region</text><path d=\"M30 200C120 170 200 230 290 200S380 190 400 210V390H30Z\" fill=\"#DCE8C2\"/><path d=\"M60 300C110 210 170 260 200 330S120 380 60 370Z\" fill=\"#D7B98A\"/><circle cx=\"300\" cy=\"290\" r=\"52\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"9\"/><circle cx=\"300\" cy=\"290\" r=\"13\" fill=\"#C01C78\"/><text x=\"215\" y=\"470\" text-anchor=\"middle\"  style=\"font:600 36px Archivo;fill:#5B6670\">From</text><text x=\"215\" y=\"530\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">last year</text></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(610 210)\"><rect width=\"700\" height=\"330\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(190 170) scale(1.1)\"><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(0)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(90)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(180)\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"26\" fill=\"#C01C78\" transform=\"rotate(270)\"/><circle r=\"68\" fill=\"#C01C78\"/><rect x=\"-8.5\" y=\"-47.0\" width=\"17\" height=\"94\" fill=\"#fff\" transform=\"translate(0 0) rotate(-30)\"/></g><text x=\"480\" y=\"150\" text-anchor=\"middle\"  style=\"font:800 84px Archivo;fill:#14181B\">Fuel?</text><text x=\"480\" y=\"250\" text-anchor=\"middle\"  style=\"font:800 84px Archivo;fill:#14181B\">Hours?</text></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Fly with it?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       660,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "Where?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "No: get the new one",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "Chart Supplement",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You find a chart in the airplane. It is one year old. Do you fly with it?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Get the new one.",
+     "cite": [
+      "cug-43"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "Where do you find the fuel hours at Cedar Flats?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h2",
+     "text": "In the Chart Supplement.",
+     "cite": [
+      "cs"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,805 @@
+{
+ "id": "nv-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Match the chart to the window",
+ "music": 4,
+ "poster": 18,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Nothing fits",
+   "about": "From the pilot's seat: the window with the land outside; the chart upside down in the corner",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": 6,
+     "pitch": -5,
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.0,
+         0.3,
+         4500
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 13,
+        "p": [
+         -3.35,
+         0.35,
+         4500
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       1230,
+       110,
+       620
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 620,
+      "h": 430,
+      "s": 3,
+      "view": [
+       -17.0,
+       -3.7,
+       -1.0,
+       5.3
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You look out. You look at the chart. You look out again. And+0.04",
+       "@a1>You look out. You look at the chart. You look out again. And nothing fits! Most beginners know this feeling. It does not mean that you are bad at it. It only means that nobody showed you how.+0.04"
+      ],
+      "text": "Nothing fits?",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>You look out. You look at the chart. You look out again. And nothing fits! Most beginners know this feeling. It does not mean that you are bad at it. It only means that nobody showed you how.+0.04",
+       "@end"
+      ],
+      "text": "Three habits",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You look out. You look at the chart. You look out again. And nothing fits! Most beginners know this feeling. It does not mean that you are bad at it. It only means that nobody showed you how. Three small habits make it easy.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Turn the chart",
+   "about": "A chart sheet with the course line to the left; it turns until the line points up; an airplane sign shows the way you look",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"rotate(0)\"><rect x=\"-430\" y=\"-300\" width=\"860\" height=\"600\" rx=\"20\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M-250 -300C-190 -160 -260 0 -200 140S-240 260 -230 300H-80C-90 200 -60 60 -100 -80S-60 -240 -70 -300Z\" fill=\"#D7B98A\"/><path d=\"M-430 60C-200 30 100 80 430 170\" fill=\"none\" stroke=\"#3E454B\" stroke-width=\"8\"/><path d=\"M180 -300C160 -100 220 100 190 300\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"9\"/><path d=\"M330 40C360 10 410 20 414 60S380 110 350 100S310 70 330 40Z\" fill=\"#8CC3EA\"/><path d=\"M300 -20L-340 -84\" stroke=\"#fff\" stroke-width=\"24\"/><path d=\"M300 -20L-340 -84\" stroke=\"#FF5E1A\" stroke-width=\"14\"/><circle cx=\"300\" cy=\"-20\" r=\"17\" fill=\"#FF5E1A\"/><text x=\"0\" y=\"-240\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">N ↑</text></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 960,
+        "y": 600,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Habit one:+0.24",
+        "x": 960,
+        "y": 600,
+        "rot": 0
+       },
+       {
+        "t": "@b1>Habit one:+2.04",
+        "x": 960,
+        "y": 600,
+        "rot": 84.3
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Habit one: turn the chart, so that+0.04",
+       "@b1>Habit one: turn the chart, so that your course points up, away from you.+0.04"
+      ],
+      "svg": "<path d=\"M1500.0 800.0L1500.0 381.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1500.0 330.0L1539.6 393.8L1460.4 393.8Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 800.0L1500.0 381.0\" stroke=\"#1257C4\" stroke-width=\"22\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Habit one: turn the chart, so that+0.04",
+       "@b1>Habit one: turn the chart, so that your course points up, away from you. Now left on the chart is left in the window. And right is right. Yes,+0.04"
+      ],
+      "text": "Course up",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Habit one: turn the chart, so that your course points up, away from you. Now left on the chart is left in the window. And right is right. Yes, the words are on their side now. That does not matter.+0.04",
+       "@end"
+      ],
+      "text": "Now the picture fits",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Habit one: turn the chart, so that your course points up, away from you. Now left on the chart is left in the window. And right is right. Yes, the words are on their side now. That does not matter. The picture fits, and that is what you need.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Chart first",
+   "about": "Chart in the corner with a ring on the pass; then the pass gets a ring in the window",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": 0,
+     "pitch": -2,
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.6,
+         0.8,
+         5000
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 15,
+        "p": [
+         -8.0,
+         0.84,
+         5000
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       90,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 640,
+      "h": 440,
+      "s": 3.4,
+      "view": [
+       -16.0,
+       -1.99,
+       -5.0,
+       4.19
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@c1>Habit two:+0.04",
+         "@end"
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Habit two:+0.04",
+       "@c1>Habit two: first the chart, then the window.+0.04"
+      ],
+      "text": "1  The chart",
+      "xy": [
+       1310,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Habit two: first the chart, then the window. Ask: what should I see next? The pass, straight ahead.+0.04",
+       "@end"
+      ],
+      "text": "2  The window",
+      "xy": [
+       1310,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Habit two: first the chart, then the window. Ask: what should I see next? The pass,+0.04",
+       "@end"
+      ],
+      "text": "The pass",
+      "p": [
+       -13.13,
+       1.6,
+       4200
+      ],
+      "dx": 130,
+      "dy": -150,
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Habit two: first the chart, then the window. Ask: what should I see next? The pass, straight ahead. Then look for it. The other way around is hard: do not pick some road down there, and then search the whole chart for it. There are too many roads.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Check a second thing",
+   "about": "The chart around the town of Aviationary: first the town, then the highway, the creek and the lake get rings",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.8,
+      "view": [
+       -6.9,
+       -6.98,
+       10.1,
+       2.58
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@d1>Habit three: always check a second thing.+0.04",
+         null
+        ],
+        "x": -2.1,
+        "y": -2.2,
+        "r": 170
+       },
+       {
+        "t": [
+         "@d1>Habit three: always check a second thing. You see a town. Is it the right one? Look for+0.04",
+         null
+        ],
+        "x": 0.6,
+        "y": -3.1,
+        "r": 60,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d1>Habit three: always check a second thing. You see a town. Is it the right one? Look for the river,+0.04",
+         null
+        ],
+        "x": -2.75,
+        "y": -5.6,
+        "r": 60,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d1>Habit three: always check a second thing. You see a town. Is it the right one? Look for the river, the highway,+0.04",
+         null
+        ],
+        "x": 6.2,
+        "y": -1.8,
+        "r": 230,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Habit three: always check a second thing. You see a town.+0.04",
+       "@d1>Habit three: always check a second thing. You see a town. Is it the right one? Look for the river, the highway, the lake beside it.+0.04"
+      ],
+      "text": "The right town?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Habit three: always check a second thing. You see a town. Is it the right one? Look for the river, the highway, the lake beside it.+0.04",
+       "@end"
+      ],
+      "text": "Never force it to fit",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Habit three: always check a second thing. You see a town. Is it the right one? Look for the river, the highway, the lake beside it. If they do not fit, it is another town. Never make it fit in your head.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "If you miss one",
+   "about": "The Cessna flies straight on along its line; a grey wandering path shows the mistake",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -9.5,
+      -8.5,
+      10500
+     ],
+     "t": [
+      -14.5,
+      2.0,
+      2600
+     ],
+     "hfov": 46
+    },
+    "planes": {
+     "you": {
+      "k": 0.62,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.5,
+         0.98,
+         5200
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 15,
+        "p": [
+         -16.5,
+         1.71,
+         5200
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@e1>And if you miss one? No panic. Keep your heading, watch the clock, and wait for the next one. The clock tells you when it must come. You learn that in module {10|ten}. The worst thing is to+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -12.0,
+        1.3,
+        5200
+       ],
+       [
+        -13.0,
+        3.0,
+        5200
+       ],
+       [
+        -15.0,
+        3.4,
+        5200
+       ],
+       [
+        -15.6,
+        1.2,
+        5200
+       ],
+       [
+        -14.0,
+        -0.6,
+        5200
+       ],
+       [
+        -12.4,
+        -0.9,
+        5200
+       ],
+       [
+        -11.7,
+        -2.6,
+        5200
+       ]
+      ],
+      "dur": 3.2,
+      "head": true,
+      "color": "#1257C4"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And if you miss one? No panic.+0.04",
+       "@e1>And if you miss one? No panic. Keep your heading, watch the clock, and wait for the next one. The clock tells you when it must come. You learn that in module {10|ten}.+0.04"
+      ],
+      "text": "Keep your heading",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>And if you miss one? No panic. Keep your heading, watch the clock, and wait for the next one. The clock tells you when it must come. You learn that in module {10|ten}.+0.04",
+       "@end"
+      ],
+      "text": "Do not wander around",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you miss one? No panic. Keep your heading, watch the clock, and wait for the next one. The clock tells you when it must come. You learn that in module {10|ten}. The worst thing is to turn left and right, and search. If you turn away from your heading, it is easy to get lost.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A thin tower and a pass with a highway; then the question about holding the chart; the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<g transform=\"translate(400 190)\"><rect width=\"500\" height=\"420\" rx=\"26\" fill=\"#CFE6F5\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M250 370V70M250 130L120 370M250 130L380 370\" stroke=\"#C62A1F\" stroke-width=\"9\" fill=\"none\"/></g><g transform=\"translate(1020 190)\"><rect width=\"500\" height=\"420\" rx=\"26\" fill=\"#CFE6F5\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M4 340L130 90L215 230C240 270 262 270 285 230L370 70L496 340V394Q496 416 474 416H26Q4 416 4 394Z\" fill=\"#8F8B7C\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M200 416C230 350 240 300 250 262C262 300 280 350 320 416Z\" fill=\"#5B6670\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(480 130) scale(.5)\"><g transform=\"translate(960 600) rotate(84.3)\"><rect x=\"-430\" y=\"-300\" width=\"860\" height=\"600\" rx=\"20\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M-250 -300C-190 -160 -260 0 -200 140S-240 260 -230 300H-80C-90 200 -60 60 -100 -80S-60 -240 -70 -300Z\" fill=\"#D7B98A\"/><path d=\"M-430 60C-200 30 100 80 430 170\" fill=\"none\" stroke=\"#3E454B\" stroke-width=\"8\"/><path d=\"M180 -300C160 -100 220 100 190 300\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"9\"/><path d=\"M330 40C360 10 410 20 414 60S380 110 350 100S310 70 330 40Z\" fill=\"#8CC3EA\"/><path d=\"M300 -20L-340 -84\" stroke=\"#fff\" stroke-width=\"24\"/><path d=\"M300 -20L-340 -84\" stroke=\"#FF5E1A\" stroke-width=\"14\"/><circle cx=\"300\" cy=\"-20\" r=\"17\" fill=\"#FF5E1A\"/><text x=\"0\" y=\"-240\" text-anchor=\"middle\"  style=\"font:800 54px Archivo;fill:#14181B\">N ↑</text></g></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       700,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Which one?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       780,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "How?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "The pass",
+      "xy": [
+       960,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "Course up",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A thin tower, or a highway in a mountain pass. Which is the better checkpoint?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The pass with the highway.",
+     "cite": [
+      "phak-16-12"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And how do you hold the chart?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h2",
+     "text": "With your course pointing up.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

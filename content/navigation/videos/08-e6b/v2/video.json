@@ -1,0 +1,1062 @@
+{
+ "id": "nv-8-v2",
+ "module": 8,
+ "n": 2,
+ "type": "Watch it done",
+ "title": "Time and fuel on the wheel",
+ "music": 3,
+ "poster": 38,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "How long?",
+   "about": "The chart with the course line; 27 miles at 90 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>First question:-0.06",
+       "@end"
+      ],
+      "text": "How long?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>First question: how long?-0.06",
+       "@end"
+      ],
+      "text": "27 miles",
+      "xy": [
+       720,
+       890
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>First question: how long? {27|twenty-seven} miles,-0.06",
+       "@end"
+      ],
+      "text": "90 knots",
+      "xy": [
+       1210,
+       890
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "First question: how long? {27|twenty-seven} miles, at {90|ninety} knots. You already know the answer from the last module. Good. So you can see if the wheel is honest.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1 The triangle under the speed",
+   "about": "The inner circle turns until the black triangle stands under 90",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 10
+       },
+       {
+        "t": "@b1>Step one.+0.04",
+        "i": 60,
+        "o": 90,
+        "d": 2.4
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@b1>Step one. Turn the inner circle, until the triangle stands under {90|ninety}.+0.04",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.2,
+        "r": -343.53
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Step one. Turn the inner circle, until the triangle stands under {90|ninety}.+0.04",
+         null
+        ],
+        "o": 90
+       },
+       {
+        "t": [
+         "@b1>Step one. Turn the inner circle, until the triangle stands under {90|ninety}. That is your groundspeed. Read it like a sentence: {90|ninety} miles,-0.16",
+         null
+        ],
+        "i": 60,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Step one.+0.04",
+       "@end"
+      ],
+      "text": "1  Triangle under 90",
+      "xy": [
+       1460,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>Step one. Turn the inner circle, until the triangle stands under {90|ninety}. That is your groundspeed. Read it like a sentence:-0.06",
+       "@end"
+      ],
+      "text": "90 miles",
+      "xy": [
+       1460,
+       520
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>Step one. Turn the inner circle, until the triangle stands under {90|ninety}. That is your groundspeed. Read it like a sentence: {90|ninety} miles,-0.06",
+       "@end"
+      ],
+      "text": "in 60 minutes",
+      "xy": [
+       1460,
+       640
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "blue"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step one. Turn the inner circle, until the triangle stands under {90|ninety}. That is your groundspeed. Read it like a sentence: {90|ninety} miles, in {60|sixty} minutes.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2 Find 27. 3 Read 18",
+   "about": "The picture moves to 27 on the outer circle; under it stands 18",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.2,
+        "r": -343.53
+       },
+       {
+        "t": "@c1>Step two.+0.04",
+        "d": 1.6,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -155.29
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@c1>Step two. Find your distance on the outer circle:-0.06",
+         null
+        ],
+        "o": 27
+       },
+       {
+        "t": [
+         "@c1>Step two. Find your distance on the outer circle: {27|twenty-seven}. Step three. Look directly below it.+0.04",
+         null
+        ],
+        "i": 18,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Step two.+0.04",
+       "@end"
+      ],
+      "text": "2  Outside: 27 miles",
+      "xy": [
+       1460,
+       340
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>Step two. Find your distance on the outer circle: {27|twenty-seven}. Step three.+0.04",
+       "@c1>Step two. Find your distance on the outer circle: {27|twenty-seven}. Step three. Look directly below it. There is the time:-0.06"
+      ],
+      "text": "3  Inside: ?",
+      "xy": [
+       1460,
+       500
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>Step two. Find your distance on the outer circle: {27|twenty-seven}. Step three. Look directly below it. There is the time:-0.06",
+       "@end"
+      ],
+      "text": "3  Inside: 18 minutes",
+      "xy": [
+       1460,
+       500
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step two. Find your distance on the outer circle: {27|twenty-seven}. Step three. Look directly below it. There is the time: {18|eighteen} minutes. The wheel is honest!",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A whole table",
+   "about": "The whole wheel; 45 over 30 is marked, then 60 over 40",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots.+0.04",
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes.+0.04"
+        ],
+        "o": 45
+       },
+       {
+        "t": [
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles?-0.16",
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes.+0.04"
+        ],
+        "i": 30,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes.+0.04",
+         null
+        ],
+        "o": 60
+       },
+       {
+        "t": [
+         "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes. {60|sixty} miles?-0.16",
+         null
+        ],
+        "i": 40,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Still 90 knots",
+      "xy": [
+       1460,
+       180
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots.-0.06",
+       "@end"
+      ],
+      "text": "45 miles",
+      "xy": [
+       1240,
+       320
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles?-0.06",
+       "@end"
+      ],
+      "text": "30 minutes",
+      "xy": [
+       1660,
+       320
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes.-0.06",
+       "@end"
+      ],
+      "text": "60 miles",
+      "xy": [
+       1240,
+       460
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes. {60|sixty} miles?-0.06",
+       "@end"
+      ],
+      "text": "40 minutes",
+      "xy": [
+       1660,
+       460
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d1>And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes. {60|sixty} miles? {40|forty} minutes.+0.04",
+       "@end"
+      ],
+      "text": "A whole table",
+      "xy": [
+       1460,
+       680
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And do not turn it yet. It now shows every distance at {90|ninety} knots. {45|forty-five} miles? {30|thirty} minutes. {60|sixty} miles? {40|forty} minutes. A whole table, and you turned it only once.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The same with fuel",
+   "about": "The triangle moves to 8.9; over the 18 on the inner circle stands 2.7",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       },
+       {
+        "t": "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes.+0.04",
+        "i": 60,
+        "o": 89,
+        "d": 1.2
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@e1>Now the fuel. It is the same game, with gallons instead of miles.+0.04",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -341.78
+       },
+       {
+        "t": "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}.+0.04",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -153.54
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes.+0.64",
+         "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}.+0.04"
+        ],
+        "o": 89,
+        "num": "8.9"
+       },
+       {
+        "t": [
+         "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}. Now find+0.04",
+         null
+        ],
+        "i": 18,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}. Now find your {18|eighteen} minutes, on the inner circle.+0.04",
+         null
+        ],
+        "o": 26.7,
+        "num": "2.7"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now+0.04",
+       "@end"
+      ],
+      "text": "How much fuel?",
+      "xy": [
+       1460,
+       200
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes.+0.04",
+       "@end"
+      ],
+      "text": "1  Triangle under 8.9",
+      "xy": [
+       1460,
+       380
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}.+0.04",
+       "@end"
+      ],
+      "text": "2  Inside: 18 minutes",
+      "xy": [
+       1460,
+       520
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e1>Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}. Now find your {18|eighteen} minutes, on the inner circle. And look above it:-0.06",
+       "@end"
+      ],
+      "text": "3  Outside: 2.7 gallons",
+      "xy": [
+       1460,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the fuel. It is the same game, with gallons instead of miles. The engine burns {8.9|eight point nine} gallons in {60|sixty} minutes. So: triangle under {8.9|eight point nine}. Now find your {18|eighteen} minutes, on the inner circle. And look above it: {2.7|two point seven} gallons. Does that make sense? A small part of an hour, a small part of {9|nine} gallons. Yes.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "In the air: your real groundspeed",
+   "about": "The inner 20 moves under the outer 30; over the triangle stands 90",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 10
+       },
+       {
+        "t": "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes.+0.04",
+        "i": 20,
+        "o": 30,
+        "d": 1.8
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}.+0.04",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.2,
+        "r": -343.53
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes.+1.54",
+         "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}.+0.04"
+        ],
+        "o": 30,
+        "num": "3"
+       },
+       {
+        "t": [
+         "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes.+0.14",
+         "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}.+0.04"
+        ],
+        "i": 20,
+        "tone": "blue",
+        "num": "2"
+       },
+       {
+        "t": [
+         "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}. And what stands over the triangle?-0.16",
+         null
+        ],
+        "o": 90
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>In the air, you turn it around. You flew-0.06",
+       "@end"
+      ],
+      "text": "3 miles",
+      "xy": [
+       1280,
+       300
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>In the air, you turn it around. You flew {3|three} miles,-0.06",
+       "@end"
+      ],
+      "text": "2 minutes",
+      "xy": [
+       1650,
+       300
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}.+0.04",
+       "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}. And what stands over the triangle?-0.16"
+      ],
+      "text": "Over the triangle: ?",
+      "xy": [
+       1460,
+       520
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@f1>In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}. And what stands over the triangle?-0.16",
+       "@end"
+      ],
+      "text": "Groundspeed: 90",
+      "xy": [
+       1460,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "In the air, you turn it around. You flew {3|three} miles, in {2|two} minutes. Put the {2|two} under the {3|three}. And what stands over the triangle? {90|ninety}. That is your real groundspeed.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The wheel with 5 under 10; after a pause the answer 120",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       140,
+       170,
+       760
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 740,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       },
+       {
+        "t": "@g1>Your turn. You flew+0.04",
+        "i": 50,
+        "o": 10,
+        "d": 2.0
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@h1",
+         null
+        ],
+        "o": 12,
+        "num": "120"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1140,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "How fast?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Your turn. You flew-0.06",
+       "@end"
+      ],
+      "text": "10 miles in 5 minutes",
+      "xy": [
+       1460,
+       330
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "120 knots",
+      "xy": [
+       1460,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You flew {10|ten} miles in {5|five} minutes. What stands over the triangle?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "h1",
+     "text": "{120|one hundred twenty} knots.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

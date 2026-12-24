@@ -64,7 +64,7 @@ def v2():
 
 
 def v3():
-    v = NAV(F + '/v3', 8, 3, 'How it works', 'Miles, and true airspeed', music=4, poster=80); S, E = v.S, v.E
+    v = NAV(F + '/v3', 8, 3, 'How it works', 'Miles, and true airspeed', music=4, poster=86); S, E = v.S, v.E
     a1 = v.n('a1', 'The wheel can do more than time and fuel. Every time you multiply, it can help you. Two of these jobs, you will need again and again.', 'phak-16-12')
     v.sh('SCENE', 'Two more jobs', 'The Cessna in flight; two short lines: miles, true airspeed', nav(CHASE9, {'you': fly((0, (-4.0, .42, 5200), 287), (12, (-4.4, .46, 5200), 287), k=REAL, drop=False)}, words=[lab([S('a1', 'Every time'), S('a1', 'Two of')], 'It multiplies', fs=74), lab([S('a1', 'Two of'), '@end'], 'Two more jobs', kind='big hot', fs=80)]), [a1], sfx=[snd('engine', -22)])
     b1 = v.n('b1', 'Job one: from nautical miles to statute miles. One nautical mile is 1.15 statute miles. So turn the 10 under 11.5. And now, inside are the nautical miles, and outside are the statute miles. 27 nautical? 31 statute.', 'phak-16-10')
@@ -94,7 +94,7 @@ def v3():
 
 
 def v4():
-    v = NAV(F + '/v4', 8, 4, 'Watch it done', 'The wind side', music=0, poster=76); S, E = v.S, v.E
+    v = NAV(F + '/v4', 8, 4, 'Watch it done', 'The wind side', music=0, poster=68.6); S, E = v.S, v.E
     G0 = 100
     a1 = v.n('a1', 'Turn the flight computer over. This is the wind side. It is your wind triangle, already drawn. The curved lines are speeds. The straight lines are angles. You only add one dot.', 'phak-16-13', 'phak-16-16')
     v.sh('TEACH', 'The wind side', 'The wind side large: a ring with directions around a window with curved speed lines and straight angle lines', flat('sky', cards=[wside(W8, .05, az=[{'t': -1, 'v': 0}], gr=[{'t': -1, 'v': G0}])], words=[rlab([S('a1', 'the wind side', -.1), '@end'], 'The wind side', 220, kind='big hot', fs=70), rlab([S('a1', 'The curved'), '@end'], 'Curves: speed', 420), rlab([S('a1', 'The straight'), '@end'], 'Straight lines: angle', 540), rlab([S('a1', 'one dot', -.2), '@end'], 'You add one dot', 720)]), [a1], sfx=QUIET)

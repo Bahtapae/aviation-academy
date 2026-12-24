@@ -1,0 +1,1078 @@
+{
+ "id": "nv-8-v3",
+ "module": 8,
+ "n": 3,
+ "type": "How it works",
+ "title": "Miles, and true airspeed",
+ "music": 4,
+ "poster": 86,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two more jobs",
+   "about": "The Cessna in flight; two short lines: miles, true airspeed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.0075,
+      -0.021,
+      60
+     ],
+     "t": [
+      0,
+      0.004,
+      -10
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.0,
+         0.42,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 12,
+        "p": [
+         -4.4,
+         0.46,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The wheel can do more than time and fuel.+0.04",
+       "@a1>The wheel can do more than time and fuel. Every time you multiply, it can help you.+0.04"
+      ],
+      "text": "It multiplies",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>The wheel can do more than time and fuel. Every time you multiply, it can help you.+0.04",
+       "@end"
+      ],
+      "text": "Two more jobs",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The wheel can do more than time and fuel. Every time you multiply, it can help you. Two of these jobs, you will need again and again.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nautical to statute",
+   "about": "The inner 10 moves under 11.5; over 27 stands 31",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 10
+       },
+       {
+        "t": "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles.+0.04",
+        "i": 10,
+        "o": 11.5,
+        "d": 1.6
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@b1>Job one: from nautical miles to statute miles.+0.04",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.2,
+        "r": -14.9
+       },
+       {
+        "t": "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles.-0.26",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -176.89
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles.+1.44",
+         "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}.+0.04"
+        ],
+        "o": 11.5
+       },
+       {
+        "t": [
+         "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles.+0.04",
+         null
+        ],
+        "i": 27,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles. {27|twenty-seven} nautical?-0.06",
+         null
+        ],
+        "o": 31.1,
+        "num": "31"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Job one: from nautical miles to statute miles.+0.04",
+       "@end"
+      ],
+      "text": "1 NM = 1.15 SM",
+      "xy": [
+       1460,
+       220
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now,+0.04",
+       "@end"
+      ],
+      "text": "Inside: nautical",
+      "xy": [
+       1460,
+       400
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and+0.04",
+       "@end"
+      ],
+      "text": "Outside: statute",
+      "xy": [
+       1460,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles.+0.04",
+       "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles. {27|twenty-seven} nautical?-0.16"
+      ],
+      "text": "27 NM = ?",
+      "xy": [
+       1460,
+       720
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles. {27|twenty-seven} nautical?-0.16",
+       "@end"
+      ],
+      "text": "27 NM = 31 SM",
+      "xy": [
+       1460,
+       720
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Job one: from nautical miles to statute miles. One nautical mile is {1.15|one point one five} statute miles. So turn the {10|ten} under {11.5|eleven point five}. And now, inside are the nautical miles, and outside are the statute miles. {27|twenty-seven} nautical? {31|thirty-one} statute.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Knots to miles per hour",
+   "about": "The wheel moves to 20 on the inner circle; over it stands 23",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 11.5
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": 0.6,
+        "d": 1.4,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -130.22
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@c1>It works for speed as well.-0.06",
+         null
+        ],
+        "i": 20,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@c1>It works for speed as well. {20|twenty} knots of wind? That is-0.16",
+         null
+        ],
+        "o": 23
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>It works for speed as well.-0.06",
+       "@end"
+      ],
+      "text": "20 knots",
+      "xy": [
+       1460,
+       340
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>It works for speed as well. {20|twenty} knots of wind? That is-0.16",
+       "@end"
+      ],
+      "text": "23 miles per hour",
+      "xy": [
+       1460,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>It works for speed as well. {20|twenty} knots of wind? That is {23|twenty-three} miles per hour. On many of these wheels,+0.04",
+       "@end"
+      ],
+      "text": "Look for: NAUT, STAT",
+      "xy": [
+       1460,
+       720
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "It works for speed as well. {20|twenty} knots of wind? That is {23|twenty-three} miles per hour. On many of these wheels, two little arrows help you with this.",
+     "cite": [
+      "phak-16-10",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Two things it needs",
+   "about": "The Cessna high over the Ridge; two questions: how high, how cold",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -9.4,
+      -2.6,
+      8200
+     ],
+     "t": [
+      -12.6,
+      1.4,
+      5600
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.55,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10.4,
+         1.08,
+         6500
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 16,
+        "p": [
+         -13.4,
+         1.39,
+         6500
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@d1>Job two: the-0.06",
+       "@d1>Job two: the true airspeed. You remember: high up, the needle shows too little. The wheel knows exactly how much. It only needs two things from you.+0.04"
+      ],
+      "text": "True airspeed",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Job two: the true airspeed. You remember: high up, the needle shows too little. The wheel knows exactly how much. It only needs two things from you.+0.04",
+       "@end"
+      ],
+      "text": "How high?",
+      "xy": [
+       560,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>Job two: the true airspeed. You remember: high up, the needle shows too little. The wheel knows exactly how much. It only needs two things from you. How high are you?+0.04",
+       "@end"
+      ],
+      "text": "How cold?",
+      "xy": [
+       1360,
+       160
+      ],
+      "kind": "big",
+      "fs": 74,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Job two: the true airspeed. You remember: high up, the needle shows too little. The wheel knows exactly how much. It only needs two things from you. How high are you? And how cold is it outside?",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The small window",
+   "about": "The window in the wheel, large: the altitude scale over the temperature scale; 6,500 feet stands over 2 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<clipPath id=\"w8\"><rect x=\"230\" y=\"360\" width=\"1460\" height=\"420\" rx=\"40\"/></clipPath><g clip-path=\"url(#w8)\"><rect x=\"230\" y=\"360\" width=\"1460\" height=\"420\" fill=\"#23292E\"/><path d=\"M410.9 333.3A1350 1350 0 0 0 1509.1 333.3L1570.1 470.3A1500 1500 0 0 1 349.9 470.3Z\" fill=\"#FFFDF4\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M606.0 557.6L616.4 514.9\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"630.8\" y=\"455.6\" text-anchor=\"middle\" transform=\"rotate(13.7 630.8 455.6)\" style=\"font:800 54px Archivo;fill:#14181B\">0</text><path d=\"M659.7 569.6L664.9 544.2\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M713.7 579.6L720.9 536.2\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"731.0\" y=\"476.1\" text-anchor=\"middle\" transform=\"rotate(9.4 731.0 476.1)\" style=\"font:800 54px Archivo;fill:#14181B\">2</text><path d=\"M768.1 587.7L771.4 561.9\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M822.7 593.7L826.8 549.9\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"832.4\" y=\"489.1\" text-anchor=\"middle\" transform=\"rotate(5.2 832.4 489.1)\" style=\"font:800 54px Archivo;fill:#14181B\">4</text><path d=\"M877.6 597.7L879.0 571.8\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M932.5 599.7L933.3 555.8\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"934.4\" y=\"494.8\" text-anchor=\"middle\" transform=\"rotate(1.1 934.4 494.8)\" style=\"font:800 54px Archivo;fill:#14181B\">6</text><path d=\"M987.5 599.7L987.0 573.8\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1042.4 597.7L1040.0 553.8\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1036.7\" y=\"492.9\" text-anchor=\"middle\" transform=\"rotate(-3.2 1036.7 492.9)\" style=\"font:800 54px Archivo;fill:#14181B\">8</text><path d=\"M1097.3 593.7L1094.9 567.8\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1151.9 587.7L1146.3 544.0\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1138.5\" y=\"483.5\" text-anchor=\"middle\" transform=\"rotate(-7.3 1138.5 483.5)\" style=\"font:800 54px Archivo;fill:#14181B\">10</text><path d=\"M1206.3 579.6L1202.0 554.0\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1260.3 569.6L1251.5 526.5\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1239.3\" y=\"466.8\" text-anchor=\"middle\" transform=\"rotate(-11.6 1239.3 466.8)\" style=\"font:800 54px Archivo;fill:#14181B\">12</text><path d=\"M1314.0 557.6L1307.8 532.4\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1367.2 543.7L1355.2 501.3\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1338.7\" y=\"442.6\" text-anchor=\"middle\" transform=\"rotate(-15.8 1338.7 442.6)\" style=\"font:800 54px Archivo;fill:#14181B\">14</text><path d=\"M1419.8 527.8L1411.8 503.0\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1471.8 510.0L1456.8 468.6\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1436.0\" y=\"411.3\" text-anchor=\"middle\" transform=\"rotate(-19.9 1436.0 411.3)\" style=\"font:800 54px Archivo;fill:#14181B\">16</text><path d=\"M348.3 474.0A1504 1504 0 0 0 1571.7 474.0L1635.2 616.5A1660 1660 0 0 1 284.8 616.5Z\" fill=\"#EAF6FD\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1470.4 514.7L1485.4 556.1\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1505.7\" y=\"612.6\" text-anchor=\"middle\" transform=\"rotate(-19.8 1505.7 612.6)\" style=\"font:800 54px Archivo;fill:#1257C4\">-30</text><path d=\"M1393.2 540.3L1400.7 565.2\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1314.7 561.6L1325.1 604.3\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1339.2\" y=\"662.6\" text-anchor=\"middle\" transform=\"rotate(-13.6 1339.2 662.6)\" style=\"font:800 54px Archivo;fill:#1257C4\">-20</text><path d=\"M1235.1 578.6L1239.9 604.2\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M1154.7 591.3L1160.4 635.0\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"1168.2\" y=\"694.5\" text-anchor=\"middle\" transform=\"rotate(-7.4 1168.2 694.5)\" style=\"font:800 54px Archivo;fill:#1257C4\">-10</text><path d=\"M1073.8 599.7L1075.8 625.6\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M992.5 603.6L993.5 647.6\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"994.8\" y=\"707.6\" text-anchor=\"middle\" transform=\"rotate(-1.2 994.8 707.6)\" style=\"font:800 54px Archivo;fill:#1257C4\">0</text><path d=\"M911.2 603.2L910.3 629.2\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M830.0 598.4L826.2 642.2\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"821.0\" y=\"702.0\" text-anchor=\"middle\" transform=\"rotate(5.0 821.0 702.0)\" style=\"font:800 54px Archivo;fill:#1257C4\">10</text><path d=\"M749.1 589.1L745.5 614.9\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M668.9 575.6L660.4 618.7\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"648.8\" y=\"677.6\" text-anchor=\"middle\" transform=\"rotate(11.2 648.8 677.6)\" style=\"font:800 54px Archivo;fill:#1257C4\">20</text><path d=\"M589.5 557.7L583.1 582.9\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M511.2 535.5L498.1 577.5\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"480.2\" y=\"634.8\" text-anchor=\"middle\" transform=\"rotate(17.4 480.2 634.8)\" style=\"font:800 54px Archivo;fill:#1257C4\">30</text><path d=\"M434.3 509.1L425.2 533.5\" stroke=\"#14181B\" stroke-width=\"4\"/></g><rect x=\"230\" y=\"360\" width=\"1460\" height=\"420\" rx=\"40\" fill=\"none\" stroke=\"#fff\" stroke-width=\"14\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>For this, there is a small window in the wheel. In it, you put your altitude over the temperature. Here:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960 470V760\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@e1>For this, there is a small window in the wheel. In it, you put your altitude over the temperature.+0.04"
+      ],
+      "text": "Altitude over temperature",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>For this, there is a small window in the wheel. In it, you put your altitude over the temperature. Here:-0.06",
+       "@end"
+      ],
+      "text": "6,500 feet",
+      "xy": [
+       690,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>For this, there is a small window in the wheel. In it, you put your altitude over the temperature. Here: {6,500|six thousand five hundred} feet, over-0.06",
+       "@end"
+      ],
+      "text": "2 °C",
+      "xy": [
+       1290,
+       200
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "Altitude: thousands of feet",
+      "xy": [
+       620,
+       880
+      ],
+      "kind": "big",
+      "fs": 46
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "Temperature: °C",
+      "xy": [
+       1370,
+       880
+      ],
+      "kind": "big",
+      "fs": 46,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "For this, there is a small window in the wheel. In it, you put your altitude over the temperature. Here: {6,500|six thousand five hundred} feet, over {2|two} degrees Celsius.",
+     "cite": [
+      "phak-8-9",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Read the true airspeed",
+   "about": "The wheel close to 103 on the inner circle; over it stands 114",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10.3,
+        "o": 11.4
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@f1>Now, do not turn it any more.+0.04",
+        "d": 1.4,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.6,
+        "r": -20.49
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f1>Now, do not turn it any more. Find the number of the needle, on the inner circle:-0.16",
+         null
+        ],
+        "i": 10.3,
+        "tone": "blue",
+        "num": "103"
+       },
+       {
+        "t": [
+         "@f1>Now, do not turn it any more. Find the number of the needle, on the inner circle: {103|one hundred three}. Above it stands-0.16",
+         null
+        ],
+        "o": 11.4,
+        "num": "114"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Now, do not turn it any more.+0.04",
+       "@end"
+      ],
+      "text": "Inside: the needle",
+      "xy": [
+       1460,
+       280
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@f1>Now, do not turn it any more. Find the number of the needle, on the inner circle:-0.16",
+       "@end"
+      ],
+      "text": "103 knots",
+      "xy": [
+       1460,
+       400
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@f1>Now, do not turn it any more. Find the number of the needle, on the inner circle: {103|one hundred three}. Above it stands-0.16",
+       "@end"
+      ],
+      "text": "Outside: 114",
+      "xy": [
+       1460,
+       580
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@f1>Now, do not turn it any more. Find the number of the needle, on the inner circle: {103|one hundred three}. Above it stands {114|one hundred fourteen}. That is your-0.06",
+       "@end"
+      ],
+      "text": "True airspeed",
+      "xy": [
+       1460,
+       710
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Now, do not turn it any more. Find the number of the needle, on the inner circle: {103|one hundred three}. Above it stands {114|one hundred fourteen}. That is your true airspeed. And that is where the {114|one hundred fourteen} came from, all the time.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Rule or wheel?",
+   "about": "Two bars: the rule says 116, the wheel says 114",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g1>And our rule for the head,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"260\" y=\"330\" width=\"1160\" height=\"150\" rx=\"18\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"7\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g1>And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says {116|one hundred sixteen}. That is close.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"260\" y=\"560\" width=\"1140\" height=\"150\" rx=\"18\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"7\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@g1>And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says-0.16"
+      ],
+      "text": "The rule: + 2% for 1,000 feet",
+      "xy": [
+       840,
+       405
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@g1>And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says-0.16",
+       "@end"
+      ],
+      "text": "The rule: 116",
+      "xy": [
+       840,
+       405
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@g1>And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says {116|one hundred sixteen}. That is close.+0.04",
+       "@end"
+      ],
+      "text": "The wheel: 114",
+      "xy": [
+       830,
+       635
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "Rule or wheel?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@g1>And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says {116|one hundred sixteen}. That is close. But the wheel+0.04",
+       "@end"
+      ],
+      "text": "It knows the temperature",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "And our rule for the head, {2|two} percent for every {1,000|one thousand} feet? It says {116|one hundred sixteen}. That is close. But the wheel also knows the temperature.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The wheel and the question: inner or outer circle?",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       140,
+       170,
+       760
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 740,
+      "set": [
+       {
+        "t": -1,
+        "i": 95,
+        "o": 105
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@q2",
+         null
+        ],
+        "i": 95,
+        "tone": "blue"
+       }
+      ]
+     },
+     {
+      "type": "turn",
+      "box": [
+       1140,
+       640,
+       640
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@q2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@q2-0.1",
+      "text": "Inner or outer?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@q1>Your turn. You know the altitude, the temperature, and the needle shows-0.16",
+       "@end"
+      ],
+      "text": "The needle: 95",
+      "xy": [
+       1460,
+       330
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@q2",
+       "@end"
+      ],
+      "text": "Inner circle",
+      "xy": [
+       1460,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 90
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q1",
+     "text": "Your turn. You know the altitude, the temperature, and the needle shows {95|ninety-five}. On which circle do you look for the {95|ninety-five}?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "q2",
+     "text": "On the inner circle.",
+     "cite": [
+      "phak-8-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

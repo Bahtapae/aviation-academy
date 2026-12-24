@@ -1,0 +1,962 @@
+{
+ "id": "nv-8-v1",
+ "module": 8,
+ "n": 1,
+ "type": "The key idea",
+ "title": "A wheel that calculates",
+ "music": 2,
+ "poster": 30,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The E6B",
+   "about": "The round flight computer large on the screen; its inner circle turns slowly",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 10
+       },
+       {
+        "t": 1.2,
+        "i": 60,
+        "o": 90,
+        "d": 5.0
+       },
+       {
+        "t": "@a1>Until now, you did the numbers on paper. Now meet the tool that pilots use for this: the flight computer. It is called E6B.+0.04",
+        "i": 10,
+        "o": 10,
+        "d": 6.0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Until now, you did the numbers on paper. Now meet the tool that pilots use for this: the flight computer.+0.04"
+      ],
+      "text": "The flight computer",
+      "xy": [
+       1460,
+       300
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Until now, you did the numbers on paper. Now meet the tool that pilots use for this: the flight computer.+0.04",
+       "@end"
+      ],
+      "text": "E6B",
+      "xy": [
+       1460,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 110
+     },
+     {
+      "t": [
+       "@a1>Until now, you did the numbers on paper. Now meet the tool that pilots use for this: the flight computer. It is called E6B. It has-0.06",
+       "@end"
+      ],
+      "text": "No battery, no screen",
+      "xy": [
+       1460,
+       480
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Until now, you did the numbers on paper. Now meet the tool that pilots use for this: the flight computer. It is called E6B. It has no battery and no screen. And with a little practice, it is much faster than paper.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two sides",
+   "about": "Left the wheel with numbers, right the wind side with its curved grid",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       110,
+       190,
+       780
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 760,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       }
+      ]
+     },
+     {
+      "type": "wside",
+      "box": [
+       1030,
+       190,
+       780
+      ],
+      "t": "@b1>It has two sides. One is a wheel full of numbers. It does time, speed, distance and fuel.+0.04",
+      "fs": 32,
+      "size": 760,
+      "az": [
+       {
+        "t": -1,
+        "v": 276
+       }
+      ],
+      "gr": [
+       {
+        "t": -1,
+        "v": 90
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>It has two sides.+0.04",
+       "@end"
+      ],
+      "text": "Time, speed, distance, fuel",
+      "xy": [
+       500,
+       110
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@b1>It has two sides. One is a wheel full of numbers. It does time, speed, distance and fuel.+0.24",
+       "@end"
+      ],
+      "text": "The wind",
+      "xy": [
+       1420,
+       110
+      ],
+      "kind": "big",
+      "fs": 50
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It has two sides. One is a wheel full of numbers. It does time, speed, distance and fuel. The other side is only for the wind. We begin with the wheel.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The secret",
+   "about": "Two rulers; the lower one slides to the right until its 1 stands under the 2; over 3 stands 6, over 4 stands 8",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"200\" y=\"330\" width=\"1520\" height=\"150\" rx=\"14\" fill=\"#FFFDF4\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M260.0 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"260.0\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">1</text><path d=\"M370.9 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M464.6 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M545.8 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M617.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M681.4 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"681.4\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">2</text><path d=\"M739.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M792.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M841.0 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M886.0 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M928.0 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"928.0\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">3</text><path d=\"M967.2 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1004.1 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1038.8 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1071.7 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1102.9 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1102.9\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">4</text><path d=\"M1132.5 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1160.8 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1187.9 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1213.7 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1238.6 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1238.6\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">5</text><path d=\"M1262.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1285.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1307.5 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1328.8 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1349.4 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1349.4\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">6</text><path d=\"M1369.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1388.7 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1407.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1425.5 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1443.1 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1443.1\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">7</text><path d=\"M1460.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1476.9 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1493.1 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1508.9 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1524.3 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1524.3\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">8</text><path d=\"M1539.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1554.0 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1568.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1582.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1595.9 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1595.9\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">9</text><path d=\"M1609.3 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1622.4 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1635.2 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1647.7 480V458\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1660.0 480V434\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1660.0\" y=\"412\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">10</text>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"200\" y=\"482\" width=\"1520\" height=\"150\" rx=\"14\" fill=\"#EAF6FD\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M260.0 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"260.0\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">1</text><path d=\"M370.9 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M464.6 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M545.8 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M617.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M681.4 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"681.4\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">2</text><path d=\"M739.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M792.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M841.0 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M886.0 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M928.0 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"928.0\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">3</text><path d=\"M967.2 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1004.1 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1038.8 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1071.7 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1102.9 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1102.9\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">4</text><path d=\"M1132.5 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1160.8 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1187.9 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1213.7 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1238.6 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1238.6\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">5</text><path d=\"M1262.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1285.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1307.5 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1328.8 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1349.4 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1349.4\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">6</text><path d=\"M1369.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1388.7 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1407.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1425.5 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1443.1 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1443.1\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">7</text><path d=\"M1460.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1476.9 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1493.1 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1508.9 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1524.3 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1524.3\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">8</text><path d=\"M1539.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1554.0 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1568.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1582.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1595.9 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1595.9\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">9</text><path d=\"M1609.3 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1622.4 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1635.2 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1647.7 482V504\" stroke=\"#14181B\" stroke-width=\"3\"/><path d=\"M1660.0 482V528\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"1660.0\" y=\"594\" text-anchor=\"middle\"  style=\"font:800 58px Archivo;fill:#14181B\">10</text>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "rot": 0
+       },
+       {
+        "t": "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret.+0.04",
+        "x": 0,
+        "y": 0,
+        "rot": 0
+       },
+       {
+        "t": "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}",
+        "x": 421.4,
+        "y": 0,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}+0.1",
+       "@end"
+      ],
+      "svg": "<circle cx=\"681\" cy=\"480\" r=\"62\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"11\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1349\" cy=\"480\" r=\"74\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"13\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}. Now look over the {3|three}: {6|six}.+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1524\" cy=\"480\" r=\"74\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"13\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret.+0.04"
+      ],
+      "text": "Two rulers",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret.+0.04",
+       "@end"
+      ],
+      "text": "1 under 2",
+      "xy": [
+       500,
+       800
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}. Now look over the {3|three}:-0.16",
+       "@end"
+      ],
+      "text": "3 → 6",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}. Now look over the {3|three}: {6|six}. Over the {4|four}:-0.16",
+       "@end"
+      ],
+      "text": "4 → 8",
+      "xy": [
+       1400,
+       800
+      ],
+      "kind": "big",
+      "fs": 78,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}. Now look over the {3|three}: {6|six}. Over the {4|four}: {8|eight}.+0.04",
+       "@end"
+      ],
+      "text": "Times 2, everywhere",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "How can a wheel do sums? Look at two rulers. Their numbers come closer and closer together. That is the whole secret. Push the lower ruler, until its {1|one} stands under the {2|two}. Now look over the {3|three}: {6|six}. Over the {4|four}: {8|eight}. It multiplies by {2|two}, everywhere at once.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two circles",
+   "about": "The wheel; first the outer circle is marked, then the inner one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 10,
+        "o": 10
+       },
+       {
+        "t": "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and-0.16",
+        "i": 10,
+        "o": 20,
+        "d": 2.4
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one.+0.04",
+         null
+        ],
+        "o": 30
+       },
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one.+0.04",
+         null
+        ],
+        "o": 50
+       },
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one.+0.04",
+         null
+        ],
+        "o": 90
+       },
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons.+0.04",
+         null
+        ],
+        "i": 20,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons.+0.04",
+         null
+        ],
+        "i": 30,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons.+0.04",
+         null
+        ],
+        "i": 40,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one.+0.04"
+      ],
+      "text": "Two circles",
+      "xy": [
+       1460,
+       260
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one.+0.04",
+       "@end"
+      ],
+      "text": "Outside:",
+      "xy": [
+       1460,
+       260
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside:-0.06",
+       "@end"
+      ],
+      "text": "miles and gallons",
+      "xy": [
+       1460,
+       380
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons.+0.04",
+       "@end"
+      ],
+      "text": "Inside:",
+      "xy": [
+       1460,
+       580
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons. Inside:-0.06",
+       "@end"
+      ],
+      "text": "minutes",
+      "xy": [
+       1460,
+       700
+      ],
+      "kind": "big",
+      "fs": 66,
+      "color": "blue"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now bend both rulers into circles. That is the wheel. The outer circle stands still, and you turn the inner one. Outside: miles and gallons. Inside: minutes.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The triangle",
+   "about": "The picture moves closer to the black triangle on the inner circle, at 60",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": "@e1>And look for-0.26",
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -343.53
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e1>And look for the black triangle.+0.04",
+         null
+        ],
+        "i": 60
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And look for+0.04",
+       "@end"
+      ],
+      "text": "The triangle: 60",
+      "xy": [
+       1460,
+       320
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>And look for the black triangle. It stands on {60|sixty},+0.04",
+       "@end"
+      ],
+      "text": "60 minutes = 1 hour",
+      "xy": [
+       1460,
+       460
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And look for the black triangle. It stands on {60|sixty}, because an hour has {60|sixty} minutes. Almost everything begins with it.",
+     "cite": [
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The point is yours",
+   "about": "The number 90 on the wheel; beside it 9, 90 and 900",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "wheel",
+      "box": [
+       60,
+       60,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 940,
+      "set": [
+       {
+        "t": -1,
+        "i": 60,
+        "o": 90
+       }
+      ],
+      "view": [
+       {
+        "t": -9,
+        "x": 0.5,
+        "y": 0.5,
+        "k": 1,
+        "r": 0
+       },
+       {
+        "t": -5,
+        "d": 1.3,
+        "x": 0.5,
+        "y": 0.17,
+        "k": 2.4,
+        "r": -343.53
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "o": 90
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>One thing, the wheel leaves to you: the point. {90|ninety} can be-0.06",
+       "@end"
+      ],
+      "text": "9",
+      "xy": [
+       1460,
+       260
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@f1>One thing, the wheel leaves to you: the point. {90|ninety} can be {9|nine},+0.14",
+       "@end"
+      ],
+      "text": "90",
+      "xy": [
+       1460,
+       400
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@f1>One thing, the wheel leaves to you: the point. {90|ninety} can be {9|nine}, or {90|ninety}, or-0.06",
+       "@end"
+      ],
+      "text": "900",
+      "xy": [
+       1460,
+       540
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@f1>One thing, the wheel leaves to you: the point. {90|ninety} can be {9|nine}, or {90|ninety}, or {900|nine hundred}. It looks the same.+0.04",
+       "@end"
+      ],
+      "text": "Guess first!",
+      "xy": [
+       1460,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One thing, the wheel leaves to you: the point. {90|ninety} can be {9|nine}, or {90|ninety}, or {900|nine hundred}. It looks the same. So always make a guess first. Then you know where the point goes.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Three possible answers over the countryside; then the right one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Your turn. The wheel says {27|twenty-seven}. You know that the trip is short, and you burn {9|nine} gallons an hour.+0.14",
+       "@h1"
+      ],
+      "text": "2.7 · 27 · 270",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 100
+     },
+     {
+      "t": [
+       0.2,
+       "@g1>Your turn. The wheel says {27|twenty-seven}. You know that the trip is short, and you burn {9|nine} gallons an hour.+0.14"
+      ],
+      "text": "The wheel says 27",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "2.7 gallons",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 110
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The wheel says {27|twenty-seven}. You know that the trip is short, and you burn {9|nine} gallons an hour. Is it {2.7|two point seven}, {27|twenty-seven}, or {270|two hundred seventy} gallons?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "{2.7|two point seven} gallons.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

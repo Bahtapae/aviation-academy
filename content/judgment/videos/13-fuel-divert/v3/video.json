@@ -1,0 +1,739 @@
+{
+ "id": "jd-13-v3",
+ "module": 13,
+ "n": 3,
+ "type": "Key steps",
+ "title": "Land somewhere else: how to divert",
+ "music": 1,
+ "poster": 76,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A second plan",
+   "about": "Sam feels sick; Maya looks calm",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@a1>To divert means: you land at another airport than you planned. Because of the weather, because of the fuel,+0.04",
+        "look": "sam",
+        "mood": "worry"
+       },
+       {
+        "t": "@a1>To divert means: you land at another airport than you planned. Because of the weather, because of the fuel, or because Sam is very sick. That is not an accident, and not a defeat.+0.04",
+        "look": "cam",
+        "mood": "smile"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.298,
+       2.02,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>To divert means: you land at another airport than you planned. Because of the weather, because of the fuel,+0.04",
+        "mood": "sick",
+        "look": [
+         -0.666,
+         0.846,
+         0.6
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1-0.1",
+       "@a1>To divert means: you land at another airport than you planned. Because of the weather, because of the fuel, or because Sam is very sick. That is not an accident, and not a defeat.+0.04"
+      ],
+      "text": "Divert: land somewhere else",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>To divert means: you land at another airport than you planned. Because of the weather, because of the fuel, or because Sam is very sick. That is not an accident, and not a defeat.-0.06",
+       "@end"
+      ],
+      "text": "Always have a second plan",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "To divert means: you land at another airport than you planned. Because of the weather, because of the fuel, or because Sam is very sick. That is not an accident, and not a defeat. It is a second plan. And good pilots always have one.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Mark them at home",
+   "about": "A line from home to Ridgeview; three airports near it get a green dot",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 760L1660 420\" stroke=\"#fff\" stroke-width=\"16\"/><path d=\"M260 760L1660 420\" stroke=\"#1C5FA8\" stroke-width=\"8\"/><circle cx=\"260\" cy=\"760\" r=\"26\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"1660\" cy=\"420\" r=\"26\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>A good diversion begins at home. Before the flight, look at the map, and-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"620\" cy=\"540\" r=\"26\" fill=\"#2F9E4F\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"980\" cy=\"780\" r=\"26\" fill=\"#2F9E4F\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"1330\" cy=\"330\" r=\"26\" fill=\"#2F9E4F\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Home",
+      "xy": [
+       260,
+       850
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Ridgeview",
+      "xy": [
+       1640,
+       510
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@b1>A good diversion begins at home. Before the flight, look at the map, and+0.34",
+       "@end"
+      ],
+      "text": "Cedar Flats",
+      "xy": [
+       980,
+       870
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@b1>A good diversion begins at home. Before the flight, look at the map, and mark the airports near your way. Then, in the air, when everything gets loud, you never have to ask: is there one? You only ask:-0.06",
+       "@end"
+      ],
+      "text": "Only: which one?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A good diversion begins at home. Before the flight, look at the map, and mark the airports near your way. Then, in the air, when everything gets loud, you never have to ask: is there one? You only ask: which one? And that is a much smaller question.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Four questions",
+   "about": "Jordan; four questions for an airport",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       130,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The weather there?",
+        "t": "@c1>So, which one? The nearest one is not always the best. {4|four} questions help.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The runway long enough?",
+        "t": "@c1>So, which one? The nearest one is not always the best. {4|four} questions help. How is the weather there?-0.06"
+       },
+       {
+        "k": "3",
+        "name": "The wind?",
+        "t": "@c1>So, which one? The nearest one is not always the best. {4|four} questions help. How is the weather there? Is the runway long enough for me?-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Fuel, mechanic, doctor?",
+        "t": "@c1>So, which one? The nearest one is not always the best. {4|four} questions help. How is the weather there? Is the runway long enough for me? How is the wind, can I land against it?-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So, which one?-0.06",
+       "@c1>So, which one? The nearest one is not always the best. {4|four} questions help.-0.36"
+      ],
+      "text": "The nearest: not always the best",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So, which one? The nearest one is not always the best. {4|four} questions help. How is the weather there? Is the runway long enough for me? How is the wind, can I land against it? And is there what I need: fuel, a mechanic, a doctor?",
+     "cite": [
+      "cfr-91-103",
+      "phak-2-14",
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "First turn, then calculate",
+   "about": "The Cessna turns away over the land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6,
+         -6,
+         4600
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@d1>And now the order.+0.04",
+        "p": [
+         -6.8,
+         -5.5,
+         4600
+        ],
+        "hdg": 300,
+        "bank": -2
+       },
+       {
+        "t": "@d1>And now the order.+1.24",
+        "p": [
+         -7.0,
+         -5.5,
+         4600
+        ],
+        "hdg": 290,
+        "bank": -20
+       },
+       {
+        "t": "@d1>And now the order. First turn, about in the right direction. Then look at the clock.+0.04",
+        "p": [
+         -7.6,
+         -6.6,
+         4600
+        ],
+        "hdg": 205,
+        "bank": -20
+       },
+       {
+        "t": "@d1>And now the order. First turn, about in the right direction. Then look at the clock.+2.04",
+        "p": [
+         -7.9,
+         -7.5,
+         4600
+        ],
+        "hdg": 192,
+        "bank": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -8.3,
+         -9.4,
+         4500
+        ],
+        "hdg": 192,
+        "bank": 0
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "day",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       660
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Turn",
+        "t": "@d1>And now the order.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Clock",
+        "t": "@d1>And now the order. First turn, about in the right direction. Then-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Heading, time, fuel",
+        "t": "@d1>And now the order. First turn, about in the right direction. Then look at the clock. Then work out-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now the order. First turn, about in the right direction. Then look at the clock. Then work out the exact heading, the time, and the fuel. The FAA warns: if you calculate everything first, and only turn after that, you can make an emergency even worse.",
+     "cite": [
+      "phak-16-35"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Tell your passenger",
+   "about": "Maya explains, Sam nods and smiles",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam",
+      "say": [
+       [
+        "@e1>And tell your passenger.+0.04",
+        "@e1>And tell your passenger. We land at Cedar Flats, there is a storm on our way, and in an hour we will see.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e1>And tell your passenger. We land at Cedar Flats, there is a storm on our way, and in an hour we will see.+0.04",
+        "mood": "smile"
+       },
+       {
+        "t": "@e1>And tell your passenger. We land at Cedar Flats, there is a storm on our way, and in an hour we will see. A passenger who knows the reason stays calm.+0.04",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And tell your passenger.-0.06",
+       "@end"
+      ],
+      "text": "“We land at Cedar Flats”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And tell your passenger. We land at Cedar Flats, there is a storm on our way, and in an hour we will see. A passenger who knows the reason stays calm. And maybe there is even cake at Cedar Flats.",
+     "cite": [
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: The long runway; My mechanic. The answer: The long runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The engine runs rough.-0.06",
+        "text": "The long runway"
+       },
+       {
+        "t": "@g1>Your turn. The engine runs rough. {5|five} miles away is an airport with a long runway.-0.06",
+        "text": "My mechanic"
+       }
+      ],
+      "q": "A rough engine",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The engine runs rough. {5|five} miles away is an airport with a long runway. {25|twenty-five} miles away is your mechanic. Where do you go?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "To the long runway, {5|five} miles away.",
+     "cite": [
+      "phak-16-34",
+      "afh-18-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

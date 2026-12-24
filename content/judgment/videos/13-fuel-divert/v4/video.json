@@ -1,0 +1,647 @@
+{
+ "id": "jd-13-v4",
+ "module": 13,
+ "n": 4,
+ "type": "The key idea",
+ "title": "Not sure where you are? Say it",
+ "music": 2,
+ "poster": 50,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where am I?",
+   "about": "Jordan looks out, then worried",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -3.098,
+       0.634,
+       1.4
+      ],
+      "keys": [
+       {
+        "t": "@a1>The river should be on the left. But there is only a road. And this town has a lake, that is not on the map.+0.04",
+        "mood": "worry",
+        "look": "cam"
+       },
+       {
+        "t": "@a1>The river should be on the left. But there is only a road. And this town has a lake, that is not on the map. Where am I? This is a cold feeling. It is not dangerous yet.+0.04",
+        "mood": "fear",
+        "look": [
+         -2.748,
+         1.24,
+         1.7
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The river should be on the left. But there is only a road. And this town has a lake, that is not on the map.-0.06",
+       "@a1>The river should be on the left. But there is only a road. And this town has a lake, that is not on the map. Where am I? This is a cold feeling. It is not dangerous yet.+0.04"
+      ],
+      "text": "Where am I?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>The river should be on the left. But there is only a road. And this town has a lake, that is not on the map. Where am I? This is a cold feeling. It is not dangerous yet. It gets dangerous,-0.06",
+       "@end"
+      ],
+      "text": "“Everything is fine …”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The river should be on the left. But there is only a road. And this town has a lake, that is not on the map. Where am I? This is a cold feeling. It is not dangerous yet. It gets dangerous, if you pretend that everything is fine, and just fly on.",
+     "cite": [
+      "phak-16-34",
+      "phak-2-24"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Step 1: climb",
+   "about": "The Cessna climbs, more and more land comes into view",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         8,
+         -10,
+         2600
+        ],
+        "hdg": 300,
+        "pitch": 5
+       },
+       {
+        "t": "@end",
+        "p": [
+         6.4,
+         -9.0,
+         5600
+        ],
+        "hdg": 300,
+        "pitch": 5
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "day",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       700
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Climb",
+        "t": "@b1>Step {1|one}: if the clouds allow it,-0.06",
+        "q": "See more, hear more",
+        "tq": "@b1>Step {1|one}: if the clouds allow it, climb. From up there,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step {1|one}: if the clouds allow it, climb. From up there, you see more. Your radio reaches further. And the radar on the ground can see you better. The height that you win costs you a little time, but it gives you a lot of map.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 2: use what you have",
+   "about": "A water tower with the name of the town in big letters",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Step {2|two}: {use|yooz} what you have. The {GPS|G P S} shows your place, and the nearest airport, too.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1330 0)\"><path d=\"M-90 900L-60 560M90 900L60 560M-75 730H75M-82 820H82M-68 640H68\" stroke=\"#7C8A94\" stroke-width=\"16\"/><path d=\"M0 900V560\" stroke=\"#7C8A94\" stroke-width=\"26\"/><path d=\"M-190 420C-190 300 190 300 190 420V500C190 590 -190 590 -190 500Z\" fill=\"#F4F7F8\" stroke=\"#56616A\" stroke-width=\"8\"/><path d=\"M-190 420C-150 250 150 250 190 420Z\" fill=\"#D8573A\" stroke=\"#56616A\" stroke-width=\"8\" stroke-linejoin=\"round\"/><text x=\"0\" y=\"497\" text-anchor=\"middle\" style=\"font:850 50px Archivo;fill:#14181B\">MILLBROOK</text></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       150,
+       760
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "2",
+        "name": "Use what you have",
+        "t": "@c1>Step {2|two}: {use|yooz}-0.06",
+        "q": "GPS: place, nearest airport",
+        "tq": "@c1>Step {2|two}: {use|yooz} what you have. The {GPS|G P S}-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Step {2|two}: {use|yooz} what you have. The {GPS|G P S} shows your place, and the nearest airport, too. Or fly to a town that you see. Sometimes, its name stands in big letters-0.06",
+       "@end"
+      ],
+      "text": "The name of the town!",
+      "xy": [
+       500,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step {2|two}: {use|yooz} what you have. The {GPS|G P S} shows your place, and the nearest airport, too. Or fly to a town that you see. Sometimes, its name stands in big letters on the water tower. That is no joke. The FAA writes that in its book.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Step 3: call",
+   "about": "Jordan talks on the radio and relaxes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "say": [
+       [
+        "@d1>Step {3|three}: call. On the map, there are frequencies for the area. Say it as it is:+0.04",
+        "@d1>Step {3|three}: call. On the map, there are frequencies for the area. Say it as it is: I am not sure where I am.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@d1>Step {3|three}: call. On the map, there are frequencies for the area. Say it as it is: I am not sure where I am. The controller finds you on the radar, and gives you a heading.+0.04",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Step {3|three}: call. On the map, there are frequencies for the area. Say it as it is:-0.06",
+       "@end"
+      ],
+      "text": "“I am not sure where I am.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       440
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "3",
+        "name": "Call",
+        "t": "@d1>Step {3|three}:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step {3|three}: call. On the map, there are frequencies for the area. Say it as it is: I am not sure where I am. The controller finds you on the radar, and gives you a heading. Nobody laughs, and nobody is angry. For them, that is a normal Tuesday.",
+     "cite": [
+      "phak-16-34",
+      "aim-6-2-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Do not wait",
+   "about": "Lee; two numbers: 121.5 and 7700",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       260,
+       960
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "rows": [
+       {
+        "k": "☎",
+        "name": "121.5",
+        "t": "@e1>And if the fuel gets low, or the weather gets bad, do not wait. The emergency frequency is-0.06",
+        "q": "Emergency frequency",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "▣",
+        "name": "7700",
+        "t": "@e1>And if the fuel gets low, or the weather gets bad, do not wait. The emergency frequency is {121.5|one hundred twenty-one point five}. The code for the transponder is-0.06",
+        "q": "Transponder code",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And if-0.06",
+       "@e1>And if the fuel gets low, or the weather gets bad, do not wait. The emergency frequency is-0.36"
+      ],
+      "text": "Low fuel? Bad weather? Call!",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if the fuel gets low, or the weather gets bad, do not wait. The emergency frequency is {121.5|one hundred twenty-one point five}. The code for the transponder is {7700|seven thousand seven hundred}. They are made for you, too. Call as long as there is still something in the tank.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Fly on, and hope; Climb, look, call. The answer: Climb, look, call",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Fly on, and hope"
+       },
+       {
+        "t": "@g1>Your turn. For {5|five} minutes, you have not known where you are.-0.06",
+        "text": "Climb, look, call"
+       }
+      ],
+      "q": "5 minutes, no idea",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. For {5|five} minutes, you have not known where you are. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Climb if you can, look, and call.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

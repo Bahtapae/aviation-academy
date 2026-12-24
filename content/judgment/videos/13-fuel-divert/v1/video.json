@@ -1,0 +1,713 @@
+{
+ "id": "jd-13-v1",
+ "module": 13,
+ "n": 1,
+ "type": "Start here",
+ "title": "Fuel is time",
+ "music": 4,
+ "poster": 44.8,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "An empty tank",
+   "about": "Max holds a dry dipstick beside the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       -2.6,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "hold",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "dipstick",
+        "wet": 0,
+        "s": 1.4
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>A car with an empty tank rolls to the side of the road.+0.04",
+        "mood": "wow"
+       },
+       {
+        "t": "@a1>A car with an empty tank rolls to the side of the road. An airplane with an empty tank has to land. Now, wherever it is. That sounds so simple.+0.04",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "pump",
+      "at": [
+       -4.6,
+       5.6,
+       0
+      ],
+      "face": 200
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A car with an empty tank rolls to the side of the road. An airplane with an empty tank-0.06",
+       "@a1>A car with an empty tank rolls to the side of the road. An airplane with an empty tank has to land. Now, wherever it is. That sounds so simple.+0.04"
+      ],
+      "text": "It has to land. Now",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>A car with an empty tank rolls to the side of the road. An airplane with an empty tank has to land. Now, wherever it is. That sounds so simple. And still, the FAA says: fuel is-0.06",
+       "@end"
+      ],
+      "text": "A leading cause of accidents",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A car with an empty tank rolls to the side of the road. An airplane with an empty tank has to land. Now, wherever it is. That sounds so simple. And still, the FAA says: fuel is one of the leading causes of accidents in small airplanes. People stretch it, and they do not want to stop.",
+     "cite": [
+      "rmh-3-3",
+      "rmh-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Gallons become hours",
+   "about": "A bar like a tank: 40 gallons become 4 hours",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tankbar",
+      "box": [
+       140,
+       470,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1640,
+      "total": 240,
+      "keys": [
+       {
+        "t": 0,
+        "v": 240
+       },
+       {
+        "t": "@b1>So learn to see fuel in another way. Fuel is time. Say, the tanks hold {40|forty} gallons, and the engine drinks {10|ten} in every hour. Then you do not carry {40|forty} gallons. You carry {4|four} hours. That is a clock.+0.04",
+        "v": 150,
+        "d": 4.6
+       }
+      ],
+      "parts": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So learn to see fuel in another way. Fuel is time. Say, the tanks hold-0.06",
+       "@b1>So learn to see fuel in another way. Fuel is time. Say, the tanks hold {40|forty} gallons, and the engine drinks {10|ten} in every hour. Then you do not carry {40|forty} gallons.+0.04"
+      ],
+      "text": "40 gallons, 10 in every hour",
+      "xy": [
+       960,
+       360
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>So learn to see fuel in another way. Fuel is time. Say, the tanks hold {40|forty} gallons, and the engine drinks {10|ten} in every hour. Then you do not carry {40|forty} gallons. You carry-0.06",
+       "@end"
+      ],
+      "text": "4 hours",
+      "xy": [
+       960,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>So learn to see fuel in another way.-0.06",
+       "@end"
+      ],
+      "text": "Fuel is time",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So learn to see fuel in another way. Fuel is time. Say, the tanks hold {40|forty} gallons, and the engine drinks {10|ten} in every hour. Then you do not carry {40|forty} gallons. You carry {4|four} hours. That is a clock. It starts with the engine, and it only runs down.",
+     "cite": [
+      "rmh-3-6",
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The law",
+   "about": "Lee; two lines: day 30 minutes, night 45 minutes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "☀",
+        "name": "Day: 30 minutes more",
+        "t": "@c1>And how much must be left at the end? The law says: by day, enough to fly to the first landing, and after that,-0.06",
+        "tone": "#E09A14"
+       },
+       {
+        "k": "☾",
+        "name": "Night: 45 minutes more",
+        "t": "@c1>And how much must be left at the end? The law says: by day, enough to fly to the first landing, and after that, {30|thirty} minutes more. At night,-0.06",
+        "tone": "#2B3F78"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1-0.1",
+       "@c1>And how much must be left at the end? The law says: by day, enough to fly to the first landing, and after that,-0.16"
+      ],
+      "text": "What must be left?",
+      "xy": [
+       1330,
+       300
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>And how much must be left at the end? The law says: by day, enough to fly to the first landing, and after that, {30|thirty} minutes more. At night, {45|forty-five} minutes more. And you count-0.06",
+       "@end"
+      ],
+      "text": "Counted with today’s wind",
+      "xy": [
+       1330,
+       640
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And how much must be left at the end? The law says: by day, enough to fly to the first landing, and after that, {30|thirty} minutes more. At night, {45|forty-five} minutes more. And you count with the wind and the weather of today, not with the ones that you wish for.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "My own number: 1 hour",
+   "about": "Maya shows her own number",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.6,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "talk",
+      "mood": "think",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone.+0.04",
+        "pose": "hips",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>But {30|thirty} minutes are not much.-0.06",
+       "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone.+0.04"
+      ],
+      "text": "A storm",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>But {30|thirty} minutes are not much. A way around a storm.-0.06",
+       "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone.+0.04"
+      ],
+      "text": "A closed runway",
+      "xy": [
+       1240,
+       230
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway.-0.06",
+       "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone.+0.04"
+      ],
+      "text": "Everybody waits",
+      "xy": [
+       1240,
+       330
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone. That is why Maya has her own number:-0.06",
+       "@end"
+      ],
+      "text": "Maya: 1 hour",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But {30|thirty} minutes are not much. A way around a storm. A closed runway. An airport where everybody waits. And they are gone. That is why Maya has her own number: {1|one} hour. The law is the floor. You do not have to stand on it.",
+     "cite": [
+      "cfr-91-151",
+      "rmh-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Draw your tank",
+   "about": "The tank as a bar: 2 hours of flight, 1 hour free, 1 hour closed",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tankbar",
+      "box": [
+       140,
+       470,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1640,
+      "total": 240,
+      "keys": [
+       {
+        "t": 0,
+        "v": 240
+       }
+      ],
+      "parts": [
+       {
+        "t": [
+         "@e1>Now draw your tank. {4|four} hours.-0.06",
+         null
+        ],
+        "a": 120,
+        "b": 240,
+        "text": "The flight: 2 hours",
+        "tone": "#1C5FA8"
+       },
+       {
+        "t": [
+         "@e1>Now draw your tank. {4|four} hours. The flight takes {2|two}.-0.06",
+         null
+        ],
+        "a": 0,
+        "b": 60,
+        "text": "1 hour: closed",
+        "tone": "#D8352A"
+       },
+       {
+        "t": [
+         "@e1>Now draw your tank. {4|four} hours. The flight takes {2|two}. The reserve of {1|one} hour is closed, you do not touch it.-0.06",
+         null
+        ],
+        "a": 60,
+        "b": 120,
+        "text": "1 hour: free",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now draw your tank.-0.06",
+       "@end"
+      ],
+      "text": "4 hours",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now draw your tank. {4|four} hours. The flight takes {2|two}. The reserve of {1|one} hour is closed, you do not touch it. So {1|one} hour is free. That is not too much. That is the hour in which you can wait, go around a storm, or turn back.",
+     "cite": [
+      "cfr-91-151",
+      "rmh-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: 2 hours; 2 and a half hours. The answer: 2 and a half hours",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "2 hours"
+       },
+       {
+        "t": "@g1>Your turn. A flight on a sunny day takes {2|two} hours.-0.06",
+        "text": "2 and a half hours"
+       }
+      ],
+      "q": "2 hours, by day",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A flight on a sunny day takes {2|two} hours. How much time must be in the tank, by law?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "At least {2|two} and a half hours.",
+     "cite": [
+      "cfr-91-151"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

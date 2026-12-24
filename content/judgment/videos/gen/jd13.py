@@ -6,7 +6,7 @@ BAR = [140, 470, 1640]
 
 
 def v1():
-    v = JD(F + '/v1', 13, 1, 'Start here', 'Fuel is time', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 13, 1, 'Start here', 'Fuel is time', poster=44.8); S, E = v.S, v.E
     a1 = v.n('a1', 'A car with an empty tank rolls to the side of the road. An airplane with an empty tank has to land. Now, wherever it is. That sounds so simple. And still, the FAA says: fuel is one of the leading causes of accidents in small airplanes. People stretch it, and they do not want to stop.', 'rmh-3-3', 'rmh-3-6')
     v.sh('SCENE', 'An empty tank', 'Max holds a dry dipstick beside the Cessna', ramp([who('max', (-2.6, 1.9), 215, 'hold', 'smile', look='cam', hold={'R': {'kind': 'dipstick', 'wet': 0, 's': 1.4}}, keys=[K(S('a1', 'An airplane'), mood='wow'), K(S('a1', 'And still'), mood='worry')])], [thing('pump', (-4.6, 5.6), 200)], cam_=R1, words=[hot([S('a1', 'has to land', -.1), S('a1', 'And still')], 'It has to land. Now', x=1240, y=130, fs=64), big([S('a1', 'one of the leading', -.1), '@end'], 'A leading cause of accidents', x=1240, y=130, fs=58)]), [a1], sfx=RAMPS)
     b1 = v.n('b1', 'So learn to see fuel in another way. Fuel is time. Say, the tanks hold 40 gallons, and the engine drinks 10 in every hour. Then you do not carry 40 gallons. You carry 4 hours. That is a clock. It starts with the engine, and it only runs down.', 'rmh-3-6', 'afh-2')

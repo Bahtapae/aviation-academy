@@ -1,0 +1,925 @@
+{
+ "id": "nv-6-v2",
+ "module": 6,
+ "n": 2,
+ "type": "Key terms",
+ "title": "East is least, west is best",
+ "music": 3,
+ "poster": 64.2,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "It is on the chart",
+   "about": "The west side of the chart with Cedar Flats and a dashed magenta line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.2,
+      "view": [
+       -41.5,
+       0.41,
+       -14.5,
+       15.59
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Two norths, and an angle between them: the variation.+0.04",
+       "@a1>Two norths, and an angle between them: the variation. How do you find out how big it is? You do not measure it.+0.04"
+      ],
+      "text": "How big is it?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Two norths, and an angle between them: the variation. How do you find out how big it is? You do not measure it.+0.04",
+       "@end"
+      ],
+      "text": "Look on the chart",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Two norths, and an angle between them: the variation. How do you find out how big it is? You do not measure it. Somebody has already printed it on your chart.",
+     "cite": [
+      "phak-16-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The isogonic line",
+   "about": "The chart moves close to the dashed magenta line and its label, 10 degrees west",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 3.2,
+      "view": [
+       -36.1,
+       8.78,
+       -21.1,
+       17.22
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@b1>Look for a dashed line in magenta,+0.04",
+         null
+        ],
+        "x": -32.72,
+        "y": 14.0,
+        "r": 95,
+        "tone": "hot"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look for a dashed line in magenta, with a number and a letter. Here:-0.16",
+       "@end"
+      ],
+      "text": "10° west",
+      "xy": [
+       1390,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Look for a dashed line in magenta, with a number and a letter. Here: {10|ten} degrees, west. Its name is+0.04",
+       "@end"
+      ],
+      "text": "Isogonic line",
+      "xy": [
+       1390,
+       520
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Look for a dashed line in magenta, with a number and a letter. Here: {10|ten} degrees, west. Its name is the isogonic line. Everywhere on it,+0.04",
+       "@end"
+      ],
+      "text": "Same variation everywhere on it",
+      "xy": [
+       1390,
+       650
+      ],
+      "kind": "big",
+      "fs": 44
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look for a dashed line in magenta, with a number and a letter. Here: {10|ten} degrees, west. Its name is the isogonic line. Everywhere on it, the variation is the same. For your flight, take the line that is closest to you.",
+     "cite": [
+      "phak-16-6",
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The agonic line",
+   "about": "A simple map of the United States with a line through the middle; left of it the compass points right of true north, right of it to the left",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M330 330C500 300 760 320 930 330L1010 372L1120 350L1190 420L1330 400L1560 330L1600 400L1500 520L1450 640L1420 760L1470 900L1420 910L1350 800L1180 800L1050 860L900 830L800 920L700 800L560 790L420 700L330 540Z\" fill=\"#CFE0A9\" stroke=\"#fff\" stroke-width=\"10\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1080 330C1100 480 1140 660 1190 840\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><path d=\"M1080 330C1100 480 1140 660 1190 840\" fill=\"none\" stroke=\"#C01C78\" stroke-width=\"11\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And on one line, the variation is zero. There,+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1120 610) rotate(0)\"><circle r=\"88\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M0.0 48.4L0.0 -50.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M0.0 -81.0L23.4 -43.3L-23.4 -43.3Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 48.4L0.0 -50.8\" stroke=\"#FF5E1A\" stroke-width=\"13\" /><path d=\"M0.0 48.4L0.0 -50.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M0.0 -81.0L23.4 -43.3L-23.4 -43.3Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 48.4L0.0 -50.8\" stroke=\"#1257C4\" stroke-width=\"13\" /></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And on one line, the variation is zero. There, both norths are in the same direction. It is called the agonic line. In America, it runs from the Great Lakes down to the south.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1390 560) rotate(0)\"><circle r=\"100\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M0.0 55.0L0.0 -61.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M0.0 -92.0L23.4 -54.3L-23.4 -54.3Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 55.0L0.0 -61.8\" stroke=\"#FF5E1A\" stroke-width=\"13\" /><path d=\"M0.0 55.0L-17.7 -59.5\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M-22.3 -89.3L6.6 -55.6L-39.6 -48.5Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 55.0L-17.7 -59.5\" stroke=\"#1257C4\" stroke-width=\"13\" /></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And on one line, the variation is zero. There, both norths are in the same direction. It is called the agonic line. In America, it runs from the Great Lakes down to the south. East of it, the compass points a little to the west.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(600 560) rotate(0)\"><circle r=\"100\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M0.0 55.0L0.0 -61.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M0.0 -92.0L23.4 -54.3L-23.4 -54.3Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 55.0L0.0 -61.8\" stroke=\"#FF5E1A\" stroke-width=\"13\" /><path d=\"M0.0 55.0L17.7 -59.5\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M22.3 -89.3L39.6 -48.5L-6.6 -55.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 55.0L17.7 -59.5\" stroke=\"#1257C4\" stroke-width=\"13\" /></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And on one line, the variation is-0.16",
+       "@end"
+      ],
+      "text": "Variation zero",
+      "xy": [
+       1120,
+       180
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "mag"
+     },
+     {
+      "t": [
+       "@c1>And on one line, the variation is zero. There, both norths are in the same direction. It is called-0.06",
+       "@end"
+      ],
+      "text": "Agonic line",
+      "xy": [
+       1120,
+       280
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "mag"
+     },
+     {
+      "t": [
+       "@c1>And on one line, the variation is zero. There, both norths are in the same direction. It is called the agonic line. In America, it runs from the Great Lakes down to the south.+0.34",
+       "@end"
+      ],
+      "text": "West variation",
+      "xy": [
+       1500,
+       950
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>And on one line, the variation is zero. There, both norths are in the same direction. It is called the agonic line. In America, it runs from the Great Lakes down to the south. East of it, the compass points a little to the west.+0.34",
+       "@end"
+      ],
+      "text": "East variation",
+      "xy": [
+       600,
+       950
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And on one line, the variation is zero. There, both norths are in the same direction. It is called the agonic line. In America, it runs from the Great Lakes down to the south. East of it, the compass points a little to the west. West of it, a little to the east.",
+     "cite": [
+      "phak-16-8",
+      "phak-8-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The rhyme",
+   "about": "Two tiles: east is least, minus; west is best, plus",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme.+0.04",
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less:+0.04"
+      ],
+      "svg": "<g transform=\"translate(200 270)\"><rect width=\"700\" height=\"520\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"350\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 96px Archivo;fill:#1257C4\">East is least</text><text x=\"350\" y=\"400\" text-anchor=\"middle\"  style=\"font:800 190px Archivo;fill:#1257C4\"></text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least.+0.04",
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less: you take it away. Best means more:+0.04"
+      ],
+      "svg": "<g transform=\"translate(1020 270)\"><rect width=\"700\" height=\"520\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"350\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 96px Archivo;fill:#FF5E1A\">West is best</text><text x=\"350\" y=\"400\" text-anchor=\"middle\"  style=\"font:800 190px Archivo;fill:#FF5E1A\"></text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less:+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(200 270)\"><rect width=\"700\" height=\"520\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"350\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 96px Archivo;fill:#1257C4\">East is least</text><text x=\"350\" y=\"400\" text-anchor=\"middle\"  style=\"font:800 190px Archivo;fill:#1257C4\">−</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less: you take it away. Best means more:+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1020 270)\"><rect width=\"700\" height=\"520\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"350\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 96px Archivo;fill:#FF5E1A\">West is best</text><text x=\"350\" y=\"400\" text-anchor=\"middle\"  style=\"font:800 190px Archivo;fill:#FF5E1A\">+</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme.+0.04"
+      ],
+      "text": "Add it, or take it away?",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with+0.04",
+       "@end"
+      ],
+      "text": "From true to magnetic",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less:+0.04",
+       "@end"
+      ],
+      "text": "Take it away",
+      "xy": [
+       550,
+       880
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less: you take it away. Best means more:+0.04",
+       "@end"
+      ],
+      "text": "Add it",
+      "xy": [
+       1370,
+       880
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now, what do you do with the number? Pilots remember it with a rhyme. East is least. West is best. Least means less: you take it away. Best means more: you add it.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two examples",
+   "about": "Two paper strips: 276 plus 10 is 286; 090 minus 9 is 081",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       90,
+       220,
+       840
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "TC",
+        "name": "True course",
+        "v": "276°",
+        "t": "@e1>Our variation is west. West is best, so we add.-0.16"
+       },
+       {
+        "op": true,
+        "name": "10° west",
+        "v": "+10°",
+        "t": "@e1>Our variation is west. West is best, so we add. {276|two seven six},-0.16"
+       },
+       {
+        "k": "MC",
+        "name": "Magnetic course",
+        "v": "286°",
+        "t": "@e1>Our variation is west. West is best, so we add. {276|two seven six}, plus {10|ten},-0.06",
+        "hot": true
+       }
+      ]
+     },
+     {
+      "type": "lad",
+      "box": [
+       990,
+       220,
+       840
+      ],
+      "t": "@e2-0.2",
+      "fs": 54,
+      "rows": [
+       {
+        "k": "TC",
+        "name": "True course",
+        "v": "090°",
+        "t": "@e2>And an example from the FAA handbook: {9|nine} degrees east. You want to fly east,-0.16"
+       },
+       {
+        "op": true,
+        "name": "9° east",
+        "v": "−9°",
+        "t": "@e2>And an example from the FAA handbook: {9|nine} degrees east. You want to fly east, {090|zero niner zero}.-0.06"
+       },
+       {
+        "k": "MC",
+        "name": "Magnetic course",
+        "v": "081°",
+        "t": "@e2>And an example from the FAA handbook: {9|nine} degrees east. You want to fly east, {090|zero niner zero}. East is least:-0.16",
+        "hot": true
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@e2"
+      ],
+      "text": "West is best: add",
+      "xy": [
+       510,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e2>And an example from the FAA handbook: {9|nine} degrees east. You want to fly east, {090|zero niner zero}.+0.04",
+       "@end"
+      ],
+      "text": "East is least: take away",
+      "xy": [
+       1410,
+       130
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Our variation is west. West is best, so we add. {276|two seven six}, plus {10|ten}, is {286|two eight six}. This number is called the magnetic course.",
+     "cite": [
+      "phak-16-8"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "And an example from the FAA handbook: {9|nine} degrees east. You want to fly east, {090|zero niner zero}. East is least: {081|zero eight one}.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Over the top",
+   "about": "The compass circle: an arrow at 355 moves 10 degrees over north to 005",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       130,
+       150,
+       800
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 770,
+      "keys": [
+       {
+        "t": 0,
+        "hdg": 355
+       },
+       {
+        "t": "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number above {360|three hundred sixty}, take {360|three hundred sixty} away. {355|three five five}-0.06",
+        "hdg": 5,
+        "d": 1.2
+       }
+      ],
+      "rays": [
+       {
+        "t": [
+         "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number above {360|three hundred sixty}, take {360|three hundred sixty} away.-0.16",
+         null
+        ],
+        "brg": 355,
+        "tone": "blue",
+        "text": "355",
+        "da": -24
+       },
+       {
+        "t": [
+         "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number above {360|three hundred sixty}, take {360|three hundred sixty} away. {355|three five five} plus {10|ten}-0.06",
+         null
+        ],
+        "brg": 5,
+        "tone": "hot",
+        "text": "005",
+        "da": 24
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number+0.04"
+      ],
+      "text": "The circle ends at 360",
+      "xy": [
+       1420,
+       360
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number+0.04",
+       "@end"
+      ],
+      "text": "Above 360? Take 360 away",
+      "xy": [
+       1420,
+       360
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@f1>One small trap. The circle ends at {360|three hundred sixty}. If you come to a number above {360|three hundred sixty}, take {360|three hundred sixty} away. {355|three five five} plus {10|ten}-0.06",
+       "@end"
+      ],
+      "text": "355 + 10 = 005",
+      "xy": [
+       1420,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One small trap. The circle ends at {360|three hundred sixty}. If you come to a number above {360|three hundred sixty}, take {360|three hundred sixty} away. {355|three five five} plus {10|ten} is {005|zero zero five}.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Two small sums with a pause; the answers 110 and 095",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(460 180)\"><rect width=\"1000\" height=\"300\" rx=\"26\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Magnetic course?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "Magnetic course?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Your turn. True course-0.16",
+       "@end"
+      ],
+      "text": "True course 100°",
+      "xy": [
+       960,
+       270
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@g1>Your turn. True course {100|one zero zero}. Variation-0.26",
+       "@g2"
+      ],
+      "text": "Variation 10° west",
+      "xy": [
+       960,
+       390
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@g2>And with-0.26",
+       "@end"
+      ],
+      "text": "Variation 5° east",
+      "xy": [
+       960,
+       390
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "110°",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 120
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "095°",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 120
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. True course {100|one zero zero}. Variation {10|ten} degrees west.",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "h1",
+     "text": "{110|one one zero}.",
+     "cite": [
+      "phak-16-8"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And with {5|five} degrees east?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h2",
+     "text": "{095|zero niner five}.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

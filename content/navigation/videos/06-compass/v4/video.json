@@ -1,0 +1,891 @@
+{
+ "id": "nv-6-v4",
+ "module": 6,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "From 276 to 299",
+ "music": 0,
+ "poster": 66,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three steps",
+   "about": "The Cessna flies toward the Ridge, its nose a little to the right of the line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.0075,
+      -0.021,
+      60
+     ],
+     "t": [
+      0,
+      0.004,
+      -10
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 14,
+        "p": [
+         -6.45,
+         0.67,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The chart says-0.16",
+       "@end"
+      ],
+      "text": "Chart: 276°",
+      "xy": [
+       420,
+       180
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>The chart says {276|two seven six}. In a minute, you will hold-0.16",
+       "@end"
+      ],
+      "text": "Compass: 299°",
+      "xy": [
+       1470,
+       180
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>The chart says {276|two seven six}. In a minute, you will hold {299|two niner niner} on your compass, and fly exactly that line. How do you get from one to the other?+0.04",
+       "@end"
+      ],
+      "text": "Three small steps",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The chart says {276|two seven six}. In a minute, you will hold {299|two niner niner} on your compass, and fly exactly that line. How do you get from one to the other? Three small steps, always in the same order.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 1: the wind",
+   "about": "The paper strip begins: true course 276, wind plus 11, true heading 287; beside it an airplane from above turns its nose into the wind",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       80,
+       90,
+       980
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "T",
+        "name": "True course",
+        "v": "276°",
+        "t": 0.1
+       },
+       {
+        "op": true,
+        "name": "1  The wind",
+        "v": "+11°",
+        "t": "@b1>Step one: the wind. You know this one from the wind triangle. The wind comes from the right, so the nose goes-0.16"
+       },
+       {
+        "k": "T",
+        "name": "True heading",
+        "v": "287°",
+        "t": "@b1>Step one: the wind. You know this one from the wind triangle. The wind comes from the right, so the nose goes {11|eleven} degrees to the right. {276|two seven six} plus {11|eleven}-0.06"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1160 120)\"><rect width=\"660\" height=\"640\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/></g><path d=\"M1800 440H1190\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-dasharray=\"30 20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Step one: the wind. You know this one from the wind triangle.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1330.0 170.0L1439.4 295.1\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M1470.0 330.0L1404.7 310.0L1458.9 262.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1330.0 170.0L1439.4 295.1\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(2.1)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1560,
+        "y": 440,
+        "rot": 270
+       },
+       {
+        "t": "@b1>Step one: the wind. You know this one from the wind triangle. The wind comes from the right, so+0.04",
+        "x": 1560,
+        "y": 440,
+        "rot": 270
+       },
+       {
+        "t": "@b1>Step one: the wind. You know this one from the wind triangle. The wind comes from the right, so the nose goes {11|eleven} degrees to the right+0.4",
+        "x": 1560,
+        "y": 440,
+        "rot": 281
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Step one:-0.16",
+       "@end"
+      ],
+      "text": "Step 1: the wind",
+      "xy": [
+       1490,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step one: the wind. You know this one from the wind triangle. The wind comes from the right, so the nose goes {11|eleven} degrees to the right. {276|two seven six} plus {11|eleven} is {287|two eight seven}. That is the true heading.",
+     "cite": [
+      "phak-16-9",
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 2: the Earth",
+   "about": "The strip grows: variation plus 10, magnetic heading 297; beside it a compass with true and magnetic north",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       80,
+       90,
+       980
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "T",
+        "name": "True course",
+        "v": "276°",
+        "t": 0.05
+       },
+       {
+        "op": true,
+        "name": "1  The wind",
+        "v": "+11°",
+        "t": 0.05
+       },
+       {
+        "k": "T",
+        "name": "True heading",
+        "v": "287°",
+        "t": 0.05
+       },
+       {
+        "op": true,
+        "name": "2  The Earth: 10° west",
+        "v": "+10°",
+        "t": "@c1>Step two: the Earth. The compass points to magnetic north. Our variation is {10|ten} degrees west, and west is best:-0.06"
+       },
+       {
+        "k": "M",
+        "name": "Magnetic heading",
+        "v": "297°",
+        "t": "@c1>Step two: the Earth. The compass points to magnetic north. Our variation is {10|ten} degrees west, and west is best: add it. {287|two eight seven} plus {10|ten}-0.06"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1490 430) rotate(0)\"><circle r=\"280\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M0.0 154.0L0.0 -227.4\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M0.0 -257.6L23.4 -219.9L-23.4 -219.9Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 154.0L0.0 -227.4\" stroke=\"#FF5E1A\" stroke-width=\"13\" /><path d=\"M0.0 154.0L-41.4 -223.7\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M-44.7 -253.7L-17.4 -218.8L-63.8 -213.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0.0 154.0L-41.4 -223.7\" stroke=\"#1257C4\" stroke-width=\"13\" /></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Step two:-0.16",
+       "@end"
+      ],
+      "text": "Step 2: the Earth",
+      "xy": [
+       1490,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Step two: the Earth. The compass points to magnetic north. Our variation is {10|ten} degrees west, and+0.04",
+       "@end"
+      ],
+      "text": "West is best: add",
+      "xy": [
+       1490,
+       950
+      ],
+      "kind": "big",
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step two: the Earth. The compass points to magnetic north. Our variation is {10|ten} degrees west, and west is best: add it. {287|two eight seven} plus {10|ten} is {297|two niner seven}. That is the magnetic heading.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 3: the airplane",
+   "about": "The strip is complete: deviation plus 2, compass heading 299; beside it the part of the card with 300 and 302",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       80,
+       90,
+       980
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "T",
+        "name": "True course",
+        "v": "276°",
+        "t": 0.05
+       },
+       {
+        "op": true,
+        "name": "1  The wind",
+        "v": "+11°",
+        "t": 0.05
+       },
+       {
+        "k": "T",
+        "name": "True heading",
+        "v": "287°",
+        "t": 0.05
+       },
+       {
+        "op": true,
+        "name": "2  The Earth: 10° west",
+        "v": "+10°",
+        "t": 0.05
+       },
+       {
+        "k": "M",
+        "name": "Magnetic heading",
+        "v": "297°",
+        "t": 0.05
+       },
+       {
+        "op": true,
+        "name": "3  The airplane: the card",
+        "v": "+2°",
+        "t": "@d1>Step three: the airplane. Look at the card beside the compass. For {300|three hundred}, steer {302|three zero two}.-0.06"
+       },
+       {
+        "k": "C",
+        "name": "Compass heading",
+        "v": "299°",
+        "t": "@d1>Step three: the airplane. Look at the card beside the compass. For {300|three hundred}, steer {302|three zero two}. So, {2|two} more. {297|two niner seven} plus {2|two}-0.06",
+        "hot": true
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Step three: the airplane. Look at+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1230 170)\"><rect width=\"520\" height=\"480\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"130\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#59656E\">For</text><text x=\"340\" y=\"170\" text-anchor=\"middle\"  style=\"font:800 90px Archivo;fill:#14181B\">300</text><path d=\"M0 240H520\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"130\" y=\"370\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#59656E\">Steer</text><text x=\"340\" y=\"370\" text-anchor=\"middle\"  style=\"font:800 90px Archivo;fill:#FF5E1A\">302</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Step three:-0.16",
+       "@end"
+      ],
+      "text": "Step 3: the airplane",
+      "xy": [
+       1490,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step three: the airplane. Look at the card beside the compass. For {300|three hundred}, steer {302|three zero two}. So, {2|two} more. {297|two niner seven} plus {2|two} is {299|two niner niner}. That is the compass heading. And that is the number you hold.",
+     "cite": [
+      "phak-16-8",
+      "phak-8-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The way home",
+   "about": "The same strip for the way back: 096, minus 11, 085, plus 10, 095, plus 1, 096",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       80,
+       90,
+       980
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "T",
+        "name": "True course",
+        "v": "096°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is-0.16"
+       },
+       {
+        "op": true,
+        "name": "1  The wind",
+        "v": "−11°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left:-0.16"
+       },
+       {
+        "k": "T",
+        "name": "True heading",
+        "v": "085°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left,-0.16"
+       },
+       {
+        "op": true,
+        "name": "2  The Earth: 10° west",
+        "v": "+10°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left, {085|zero eight five}. The Earth:-0.16"
+       },
+       {
+        "k": "M",
+        "name": "Magnetic heading",
+        "v": "095°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left, {085|zero eight five}. The Earth: plus {10|ten},-0.16"
+       },
+       {
+        "op": true,
+        "name": "3  The airplane: the card",
+        "v": "+1°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left, {085|zero eight five}. The Earth: plus {10|ten}, {095|zero niner five}. And the card says: for east, steer-0.16"
+       },
+       {
+        "k": "C",
+        "name": "Compass heading",
+        "v": "096°",
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left, {085|zero eight five}. The Earth: plus {10|ten}, {095|zero niner five}. And the card says: for east, steer one more.+0.54",
+        "hot": true
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1160 120)\"><rect width=\"660\" height=\"640\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/></g><path d=\"M1190 440H1800\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-dasharray=\"30 20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1330.0 170.0L1439.4 295.1\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M1470.0 330.0L1404.7 310.0L1458.9 262.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1330.0 170.0L1439.4 295.1\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(2.1)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1420,
+        "y": 440,
+        "rot": 90
+       },
+       {
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left:+0.04",
+        "x": 1420,
+        "y": 440,
+        "rot": 90
+       },
+       {
+        "t": "@e1>Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left+0.5",
+        "x": 1420,
+        "y": 440,
+        "rot": 79
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "The way home",
+      "xy": [
+       1490,
+       850
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the way home, a little faster. Try it with me. The course is {096|zero niner six}. This time the wind comes from the left: {11|eleven} degrees to the left, {085|zero eight five}. The Earth: plus {10|ten}, {095|zero niner five}. And the card says: for east, steer one more. So you hold {096|zero niner six}.",
+     "cite": [
+      "phak-16-8",
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "If you forget a step",
+   "about": "The chart around Cedar Flats: the course line, a path 1 mile south of it and a path almost 5 miles south of it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@k1>And what if you forget a step? Forget the little card, {2|two} degrees, and after {27|twenty-seven} miles-0.36",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27.04,
+          1.89
+         ]
+        ],
+        "tone": "green",
+        "d": 1.4
+       },
+       {
+        "t": [
+         "@k1>And what if you forget a step? Forget the little card, {2|two} degrees, and after {27|twenty-seven} miles you are {1|one} mile beside the airport. Forget the Earth, {10|ten} degrees,-0.36",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27.04,
+          -1.89
+         ]
+        ],
+        "tone": "blue",
+        "d": 1.4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@k1>And what if you forget a step? Forget the little card,-0.16",
+       "@k1>And what if you forget a step? Forget the little card, {2|two} degrees, and after {27|twenty-seven} miles you are {1|one} mile beside the airport.+0.04"
+      ],
+      "text": "No card: 1 mile",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@k1>And what if you forget a step? Forget the little card, {2|two} degrees, and after {27|twenty-seven} miles you are {1|one} mile beside the airport.+0.04",
+       "@end"
+      ],
+      "text": "No variation: almost 5 miles",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "k1",
+     "text": "And what if you forget a step? Forget the little card, {2|two} degrees, and after {27|twenty-seven} miles you are {1|one} mile beside the airport. Forget the Earth, {10|ten} degrees, and you are almost {5|five} miles away.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "One reason for each step",
+   "about": "The Cessna over the fields; three short lines: the wind, the Earth, the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.02,
+      0.004,
+      22
+     ],
+     "t": [
+      0,
+      0.001,
+      0
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 12,
+        "p": [
+         -6.4,
+         0.66,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>So each step has one reason.-0.06",
+       "@end"
+      ],
+      "text": "1  The wind",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So each step has one reason. The wind.-0.06",
+       "@end"
+      ],
+      "text": "2  The Earth: variation",
+      "xy": [
+       560,
+       275
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So each step has one reason. The wind. The Earth.-0.06",
+       "@end"
+      ],
+      "text": "3  The airplane: deviation",
+      "xy": [
+       560,
+       400
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So each step has one reason. The wind. The Earth. The airplane. If you know the reason, you never forget the order.",
+     "cite": [
+      "phak-16-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

@@ -23,7 +23,7 @@ def devcard(hot=()):
 
 
 def v1():
-    v = NAV(F + '/v1', 6, 1, 'The key idea', 'Two norths', music=2, poster=52); S, E = v.S, v.E
+    v = NAV(F + '/v1', 6, 1, 'The key idea', 'Two norths', music=2, poster=45.2); S, E = v.S, v.E
     a1 = v.n('a1', 'You drew your line, and you measured it: ~276. Now you sit in the airplane. You turn, until the compass says ~276. You hold it, and you fly. There is no wind at all. What can go wrong?', 'phak-16-8')
     v.sh('SCENE', 'Fly 276 on the compass', 'From the pilot\'s seat; the magnetic compass turns to 276 and stays there', nav(seat9(4, -4, 78), {'you': fly((0, (-3.0, .3, 4500), 276), (15, (-3.5, .35, 4500), 276), k=REAL, drop=False)}, cards=[wet([520, 60, 880], .05, (0, 250), (S('a1', 'You turn'), 276, 2.2))], words=[lab([S('a1', '~276', -.2), S('a1', 'You turn')], 'On the chart: 276°', y=690, fs=62), lab([S('a1', 'You hold it'), S('a1', 'What can')], 'Hold 276', y=690, fs=62), lab([S('a1', 'What can'), '@end'], 'What can go wrong?', y=690, kind='big hot', fs=74)]), [a1], sfx=[snd('engine', -23)])
     b1 = v.n('b1', 'This. After 27 miles, you are not at Cedar Flats. You are almost 5 miles south of it. You flew straight. You made no mistake with the compass. And still you missed the airport.', 'phak-16-8')
@@ -43,7 +43,7 @@ def v1():
 
 
 def v2():
-    v = NAV(F + '/v2', 6, 2, 'Key terms', 'East is least, west is best', music=3, poster=62); S, E = v.S, v.E
+    v = NAV(F + '/v2', 6, 2, 'Key terms', 'East is least, west is best', music=3, poster=64.2); S, E = v.S, v.E
     a1 = v.n('a1', 'Two norths, and an angle between them: the variation. How do you find out how big it is? You do not measure it. Somebody has already printed it on your chart.', 'phak-16-6')
     V1 = around(-28.0, 8.0, 27)
     v.sh('SCENE', 'It is on the chart', 'The west side of the chart with Cedar Flats and a dashed magenta line', flat('sky', cards=[sec(V1, s=2.2)], words=[lab([S('a1', 'How do you'), S('a1', 'Somebody')], 'How big is it?', y=130, fs=70), lab([S('a1', 'Somebody'), '@end'], 'Look on the chart', y=130, kind='big hot', fs=74)]), [a1], sfx=QUIET)
@@ -66,7 +66,7 @@ def v2():
 
 
 def v3():
-    v = NAV(F + '/v3', 6, 3, 'How it works', 'The compass and its little card', music=4, poster=80); S, E = v.S, v.E
+    v = NAV(F + '/v3', 6, 3, 'How it works', 'The compass and its little card', music=4, poster=39); S, E = v.S, v.E
     BIG = [410, 190, 1100]
     a1 = v.n('a1', 'This is the simplest instrument in your airplane. It needs no engine and no electricity. Small magnets swim in a clear liquid, and around them is a ring with numbers. You read the number behind the line in the middle.', 'phak-8-23')
     v.sh('TEACH', 'The magnetic compass', 'The compass large: the ring with numbers swings a little and comes to rest; the line in the middle is marked', flat('sky', cards=[wet(BIG, .05, (0, 350), (.6, 40, 3.2), (4.6, 30, 1.8))], words=[lab([.2, S('a1', 'You read')], 'The magnetic compass', y=120, fs=70), lab([S('a1', 'You read'), '@end'], 'Read it here', y=120, kind='big hot', fs=74), lab([S('a1', 'no engine'), S('a1', 'You read')], 'No engine, no electricity', y=920, fs=58)]), [a1], sfx=QUIET)
@@ -108,7 +108,7 @@ def v4():
 
 
 def v5():
-    v = NAV(F + '/v5', 6, 5, 'Mistakes and recap', 'When the compass lies', music=1, poster=60); S, E = v.S, v.E
+    v = NAV(F + '/v5', 6, 5, 'Mistakes and recap', 'When the compass lies', music=1, poster=78); S, E = v.S, v.E
     BIG = [410, 190, 1100]
     a1 = v.n('a1', 'Sometimes your compass shows the wrong number, and nothing is broken. It is only right when you fly straight and level, and at one speed. When you turn, or change your speed, it swings away.', 'phak-8-23')
     v.sh('SCENE', 'It swings', 'The compass in the cockpit swings to the left and to the right, then it comes to rest', nav(seat9(4, -4, 78), {'you': fly((0, (-3.0, .3, 4500), 276), (15, (-3.5, .35, 4500), 276), k=REAL, drop=False)}, cards=[wet([520, 60, 880], .05, (0, 297), (S('a1', 'When you turn', -.2), 322, 1.4), (S('a1', 'or change'), 280, 1.8), (S('a1', 'it swings'), 310, 1.2))], words=[lab([S('a1', 'It is only right'), S('a1', 'When you turn')], 'Straight, level, one speed: right', y=690, fs=56), lab([S('a1', 'it swings'), '@end'], 'It swings away', y=690, kind='big hot', fs=74)]), [a1], sfx=[snd('engine', -23)])

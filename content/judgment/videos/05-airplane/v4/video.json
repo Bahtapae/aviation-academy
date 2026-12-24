@@ -1,0 +1,759 @@
+{
+ "id": "jd-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Key steps",
+ "title": "Long enough, light enough, cool enough",
+ "music": 4,
+ "poster": 42.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The right airplane?",
+   "about": "Four people with bags in front of the Cessna on a hot day",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -4.2,
+      -11,
+      2.6
+     ],
+     "t": [
+      1.5,
+      1.5,
+      1.2
+     ],
+     "hfov": 58
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.6,
+       -2.4,
+       0
+      ],
+      "face": 150,
+      "pose": "chin",
+      "mood": "think",
+      "look": [
+       0,
+       0,
+       1.5
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -1.9,
+       -3.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "ana",
+      "at": [
+       -0.9,
+       -3.4,
+       0
+      ],
+      "face": 210,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "max",
+      "at": [
+       0.1,
+       -3.6,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [
+     {
+      "kind": "suitcase",
+      "at": [
+       -1.4,
+       -3.6,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "bag",
+      "at": [
+       -0.4,
+       -3.9,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       0.7,
+       -3.9,
+       0
+      ],
+      "face": 180,
+      "c": "#c65a3b"
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The airplane is healthy. But-0.06",
+       "@end"
+      ],
+      "text": "Can it do that today?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The airplane is healthy. But can it do what you want today? A perfect Cessna can still be the wrong airplane, for a short runway, on a hot day, with four people and their bags inside.",
+     "cite": [
+      "rmh-3-6",
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two numbers",
+   "about": "A runway from above; two bars: the runway you have and the runway you need",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -120,
+      330,
+      420
+     ],
+     "t": [
+      40,
+      420,
+      0
+     ],
+     "hfov": 60
+    },
+    "ground": {
+     "rwy": {
+      "w": 30,
+      "len": 900,
+      "no": "9",
+      "far": "27"
+     },
+     "apt": false,
+     "seed": 5
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>The law wants you to know {2|two} numbers for every flight:-0.06",
+       "@end"
+      ],
+      "text": "How long is it?",
+      "xy": [
+       1400,
+       300
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The law wants you to know {2|two} numbers for every flight: how long is the runway? And-0.06",
+       "@end"
+      ],
+      "text": "How much do I need?",
+      "xy": [
+       1400,
+       450
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The law wants you to know {2|two} numbers for every flight: how long is the runway? And how much runway do I need, for the takeoff, and for the landing?",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hot, high, heavy",
+   "about": "A bar for the takeoff roll grows three times: hot, high, heavy",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"340\" y=\"540\" width=\"1240\" height=\"110\" rx=\"18\" fill=\"#56616A\"/><rect x=\"400\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"530\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"660\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"790\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"920\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"1050\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"1180\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"1310\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/><rect x=\"1440\" y=\"591\" width=\"70\" height=\"8\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@c1>And what you need changes.+0.34"
+      ],
+      "svg": "<rect x=\"360\" y=\"560\" width=\"420\" height=\"70\" rx=\"14\" fill=\"#1C5FA8\"/><g transform=\"translate(780 595) rotate(90) scale(.9)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FFFFFF\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And what you need changes.+0.34",
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker.+0.34"
+      ],
+      "svg": "<rect x=\"360\" y=\"560\" width=\"620\" height=\"70\" rx=\"14\" fill=\"#1C5FA8\"/><g transform=\"translate(980 595) rotate(90) scale(.9)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FFFFFF\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker.+0.34",
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same.+0.34"
+      ],
+      "svg": "<rect x=\"360\" y=\"560\" width=\"820\" height=\"70\" rx=\"14\" fill=\"#1C5FA8\"/><g transform=\"translate(1180 595) rotate(90) scale(.9)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FFFFFF\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same.+0.34",
+       "@end"
+      ],
+      "svg": "<rect x=\"360\" y=\"560\" width=\"1040\" height=\"70\" rx=\"14\" fill=\"#D8352A\"/><g transform=\"translate(1400 595) rotate(90) scale(.9)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FFFFFF\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same. And with more weight, the airplane rolls longer.-0.06"
+      ],
+      "text": "The runway I need",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>And what you need changes.-0.06",
+       "@end"
+      ],
+      "text": "Hot",
+      "xy": [
+       560,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker.-0.06",
+       "@end"
+      ],
+      "text": "High",
+      "xy": [
+       900,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same.-0.06",
+       "@end"
+      ],
+      "text": "Heavy",
+      "xy": [
+       1240,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same. And with more weight, the airplane rolls longer.-0.06",
+       "@end"
+      ],
+      "text": "Hot, high and heavy",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And what you need changes. When it is hot, the air is thin: the wing carries less, and the engine is weaker. High up in the mountains, the same. And with more weight, the airplane rolls longer. Hot, high, and heavy, that is the worst mix.",
+     "cite": [
+      "rmh-3-6",
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Add a margin",
+   "about": "Two bars: the book, 1,500 feet; the plan, 1,800 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes {20|twenty} percent more. The book says-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"420\" y=\"430\" width=\"900\" height=\"80\" rx=\"16\" fill=\"#1C5FA8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes {20|twenty} percent more. The book says {1,500|one thousand five hundred} feet? Then you plan with-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"420\" y=\"620\" width=\"900\" height=\"80\" rx=\"16\" fill=\"#1C5FA8\"/><rect x=\"1300\" y=\"620\" width=\"200\" height=\"80\" rx=\"16\" fill=\"#FF5E1A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by-0.06",
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot.+0.04"
+      ],
+      "text": "A test pilot",
+      "xy": [
+       960,
+       280
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with-0.06",
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot.+0.04"
+      ],
+      "text": "A new airplane",
+      "xy": [
+       960,
+       430
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on-0.06",
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot.+0.04"
+      ],
+      "text": "A perfect day",
+      "xy": [
+       960,
+       580
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot.-0.06",
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes-0.06"
+      ],
+      "text": "Add a margin",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes-0.06",
+       "@end"
+      ],
+      "text": "20 percent more",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes {20|twenty} percent more. The book says-0.06",
+       "@end"
+      ],
+      "text": "The book: 1,500 ft",
+      "xy": [
+       700,
+       375
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes {20|twenty} percent more. The book says {1,500|one thousand five hundred} feet? Then you plan with-0.06",
+       "@end"
+      ],
+      "text": "My plan: 1,800 ft",
+      "xy": [
+       700,
+       770
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And one more thing. The book was written by a test pilot, with a new airplane, on a perfect day. You are not a test pilot. So add a margin. In an example of the FAA, the pilot takes {20|twenty} percent more. The book says {1,500|one thousand five hundred} feet? Then you plan with {1,800|one thousand eight hundred}.",
+     "cite": [
+      "rmh-5-1",
+      "rmh-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Ideas",
+   "about": "Four ideas beside Maya: leave early, less fuel, fewer bags, another airport",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       190,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Leave early",
+        "t": "@e1>And if it is not enough? Then you have ideas:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Less fuel, and a stop",
+        "t": "@e1>And if it is not enough? Then you have ideas: leave early, when it is cool.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Leave a bag at home",
+        "t": "@e1>And if it is not enough? Then you have ideas: leave early, when it is cool. Take less fuel, and stop on the way.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Another airport",
+        "t": "@e1>And if it is not enough? Then you have ideas: leave early, when it is cool. Take less fuel, and stop on the way. Leave a bag at home. Or {use|yooz}-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if it is not enough? Then you have ideas: leave early, when it is cool. Take less fuel, and stop on the way. Leave a bag at home. Or {use|yooz} another airport, with a longer runway. Every idea makes the red box green.",
+     "cite": [
+      "rmh-5-1",
+      "rmh-5-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, it fits; No, there is no margin. The answer: No, there is no margin",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The book says {2,000|two thousand} feet.-0.06",
+        "text": "Yes, it fits"
+       },
+       {
+        "t": "@g1>Your turn. The book says {2,000|two thousand} feet. The runway has {2,100|two thousand one hundred}. It is hot, and you are {4|four} people.-0.06",
+        "text": "No, there is no margin"
+       }
+      ],
+      "q": "Need 2,000. Have 2,100",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The book says {2,000|two thousand} feet. The runway has {2,100|two thousand one hundred}. It is hot, and you are {4|four} people. Is that a good plan?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. {100|one hundred} feet is no margin. With {20|twenty} percent more, you need {2,400|two thousand four hundred}.",
+     "cite": [
+      "rmh-5-1",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

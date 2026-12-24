@@ -1,0 +1,690 @@
+{
+ "id": "jd-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "Watch it",
+ "title": "What is in the little cup? The fuel sample",
+ "music": 3,
+ "poster": 36,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A little fuel",
+   "about": "Maya kneels under the wing with a clear cup",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -2.6,
+      -7.2,
+      1.6
+     ],
+     "t": [
+      0.9,
+      -1.2,
+      1.35
+     ],
+     "hfov": 44
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0.75,
+       -2.75,
+       0
+      ],
+      "face": 205,
+      "pose": "hold",
+      "mood": "think",
+      "hold": {
+       "R": {
+        "kind": "tester",
+        "fuel": 0.7
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Before the flight, Maya takes a small clear cup, and-0.06",
+       "@a1>Before the flight, Maya takes a small clear cup, and drains a little fuel out of the wing, only a few drops. Then she looks at it for a long time. Why? Because an engine burns fuel, but+0.04"
+      ],
+      "text": "A fuel sample",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Before the flight, Maya takes a small clear cup, and drains a little fuel out of the wing, only a few drops. Then she looks at it for a long time. Why? Because an engine burns fuel, but-0.06",
+       "@end"
+      ],
+      "text": "Water does not burn",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before the flight, Maya takes a small clear cup, and drains a little fuel out of the wing, only a few drops. Then she looks at it for a long time. Why? Because an engine burns fuel, but no water. And water loves to hide at the lowest point of the tank.",
+     "cite": [
+      "afh-2",
+      "phak-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Clear, and light blue",
+   "about": "The cup, large: light blue fuel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.7,
+      1.55
+     ],
+     "t": [
+      0.12,
+      0,
+      1.18
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [],
+    "things": [
+     {
+      "kind": "tester",
+      "at": [
+       -0.62,
+       0,
+       0.735
+      ],
+      "face": 200,
+      "s": 5.2,
+      "fuel": 0.72
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.62,
+       0,
+       0
+      ],
+      "face": 180,
+      "r": 0.5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So you hold the cup against the light. Good fuel for this Cessna-0.06",
+       "@end"
+      ],
+      "text": "Clear",
+      "xy": [
+       1360,
+       330
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>So you hold the cup against the light. Good fuel for this Cessna is clear, and-0.06",
+       "@end"
+      ],
+      "text": "Light blue",
+      "xy": [
+       1360,
+       500
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>So you hold the cup against the light. Good fuel for this Cessna is clear, and light blue. It is called-0.06",
+       "@end"
+      ],
+      "text": "100LL",
+      "xy": [
+       1360,
+       670
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So you hold the cup against the light. Good fuel for this Cessna is clear, and light blue. It is called {100|one hundred} low lead, and it is colored blue, so that you can recognize it. And it smells like gasoline.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Water sinks",
+   "about": "The cup, large: at the bottom a layer of water",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.7,
+      1.55
+     ],
+     "t": [
+      0.12,
+      0,
+      1.18
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [],
+    "things": [
+     {
+      "kind": "tester",
+      "at": [
+       -0.62,
+       0,
+       0.735
+      ],
+      "face": 200,
+      "s": 5.2,
+      "fuel": 0.72,
+      "water": 0.22
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.62,
+       0,
+       0
+      ],
+      "face": 180,
+      "r": 0.5
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>And this one? At the bottom, there is a clear bubble.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1180.0 470.0L620.6 768.9\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M596.0 782.0L616.5 746.6L636.9 784.6Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1180.0 470.0L620.6 768.9\" stroke=\"#D8352A\" stroke-width=\"12\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And this one?-0.06",
+       "@end"
+      ],
+      "text": "Look at the bottom",
+      "xy": [
+       1360,
+       300
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>And this one? At the bottom, there is a clear bubble.-0.06",
+       "@end"
+      ],
+      "text": "Water",
+      "xy": [
+       1360,
+       450
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@c1>And this one? At the bottom, there is a clear bubble. That is water. It is heavier than fuel, so it sinks. The engine would cough, or simply stop. So you do not go. You-0.06",
+       "@end"
+      ],
+      "text": "Take a new sample",
+      "xy": [
+       1360,
+       640
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And this one? At the bottom, there is a clear bubble. That is water. It is heavier than fuel, so it sinks. The engine would cough, or simply stop. So you do not go. You take a new sample. Again and again, until there is no more water.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "No blue at all",
+   "about": "The cup, large: full of clear water",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.7,
+      1.55
+     ],
+     "t": [
+      0.12,
+      0,
+      1.18
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [],
+    "things": [
+     {
+      "kind": "tester",
+      "at": [
+       -0.62,
+       0,
+       0.735
+      ],
+      "face": 200,
+      "s": 5.2,
+      "fuel": 0,
+      "water": 0.72
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.62,
+       0,
+       0
+      ],
+      "face": 180,
+      "r": 0.5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And if the cup is full, and has-0.06",
+       "@end"
+      ],
+      "text": "No blue at all?",
+      "xy": [
+       1360,
+       300
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>And if the cup is full, and has no blue at all? Careful. Then perhaps-0.06",
+       "@d1>And if the cup is full, and has no blue at all? Careful. Then perhaps everything in the cup is water.+0.04"
+      ],
+      "text": "All water?",
+      "xy": [
+       1360,
+       470
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@d1>And if the cup is full, and has no blue at all? Careful. Then perhaps everything in the cup is water.-0.06",
+       "@end"
+      ],
+      "text": "The wrong fuel?",
+      "xy": [
+       1360,
+       470
+      ],
+      "kind": "big hot",
+      "fs": 82
+     },
+     {
+      "t": [
+       "@d1>And if the cup is full, and has no blue at all? Careful. Then perhaps everything in the cup is water. Or it is the wrong fuel. The fuel for jets, for example, is not blue, and your engine cannot fly with it. So smell it, and ask.-0.06",
+       "@end"
+      ],
+      "text": "Do not start",
+      "xy": [
+       1360,
+       650
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And if the cup is full, and has no blue at all? Careful. Then perhaps everything in the cup is water. Or it is the wrong fuel. The fuel for jets, for example, is not blue, and your engine cannot fly with it. So smell it, and ask. Do not start.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Where the water comes from",
+   "about": "Rain and night on the ramp, the Cessna stands outside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -3.2,
+      -9.2,
+      2.2
+     ],
+     "t": [
+      1.9,
+      0.4,
+      1.1
+     ],
+     "hfov": 46
+    },
+    "folk": [],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "storm",
+    "rain": 0.6,
+    "words": [
+     {
+      "t": [
+       "@e1>How does water get into the tank?-0.06",
+       "@e1>How does water get into the tank? With rain, through the old seal of a fuel cap.+0.04"
+      ],
+      "text": "Rain, an old seal",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>How does water get into the tank? With rain, through the old seal of a fuel cap.-0.06",
+       "@e1>How does water get into the tank? With rain, through the old seal of a fuel cap. Or overnight, when the air in a tank that is half empty gets cold.+0.04"
+      ],
+      "text": "A cold night, a half empty tank",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>How does water get into the tank? With rain, through the old seal of a fuel cap. Or overnight, when the air in a tank that is half empty gets cold. So many pilots fill the tanks in the evening. And they take a sample-0.06",
+       "@end"
+      ],
+      "text": "Before the first flight, and after fuel",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "How does water get into the tank? With rain, through the old seal of a fuel cap. Or overnight, when the air in a tank that is half empty gets cold. So many pilots fill the tanks in the evening. And they take a sample before the first flight, and after every fuel stop.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Go, it is mostly fuel; Drain it again. The answer: Drain it again",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The sample is blue,-0.06",
+        "text": "Go, it is mostly fuel"
+       },
+       {
+        "t": "@g1>Your turn. The sample is blue, with a clear bubble at the bottom.-0.06",
+        "text": "Drain it again"
+       }
+      ],
+      "q": "Blue, with a bubble",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The sample is blue, with a clear bubble at the bottom. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Drain it again, until only blue fuel comes.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

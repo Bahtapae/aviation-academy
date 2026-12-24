@@ -1,0 +1,737 @@
+{
+ "id": "jd-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Your turn",
+ "title": "“They all do that”: the last check",
+ "music": 0,
+ "poster": 24,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The run-up",
+   "about": "Jordan and Max in the airplane on the ground",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "throttle",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.466,
+       -1.393,
+       0
+      ]
+     },
+     {
+      "id": "max",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.687,
+       -1.393,
+       1.7
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The last check happens at the runway. The brakes are set, the engine runs faster, and you look at the instruments. It is called-0.06",
+       "@end"
+      ],
+      "text": "The run-up",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The last check happens at the runway. The brakes are set, the engine runs faster, and you look at the instruments. It is called the run-up. It is your last chance to find a problem on the ground. Today, with Jordan and Max.",
+     "cite": [
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It shakes a little",
+   "about": "Jordan listens and looks worried",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "throttle",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.466,
+       -1.393,
+       0
+      ],
+      "keys": [
+       {
+        "t": "@b1>Then Jordan hears it. The engine does not run smoothly. It shakes a little, only on one of the two ignition systems. On the other one, everything is fine.+0.04",
+        "look": [
+         1.982,
+         1.876,
+         1.66
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Then Jordan hears it. The engine does-0.06",
+       "@end"
+      ],
+      "text": "The engine runs rough",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Then Jordan hears it. The engine does not run smoothly. It shakes a little, only on one of the two ignition systems. On the other one, everything is fine. Jordan looks at Max.",
+     "cite": [
+      "afh-2",
+      "rmh-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "“They all do that”",
+   "about": "Max waves it away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "R",
+      "pose": "ride+open",
+      "mood": "smug",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       2.171,
+       0.91,
+       1.62
+      ],
+      "say": [
+       [
+        "@c1",
+        "@c1$-0.05"
+       ]
+      ]
+     }
+    ],
+    "words": []
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Ah, they all do that. It goes away in the air. I have seen it a hundred times. Come on, the sun is shining!",
+     "cite": [
+      "phak-2-22",
+      "rmh-6-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Ear and heart",
+   "about": "Jordan thinks; two lines: the ear hears a rough engine, the heart wants to fly",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@d1>Stop here for a moment. What does your ear hear?-0.06",
+       "@end"
+      ],
+      "text": "The ear: a rough engine",
+      "xy": [
+       1340,
+       290
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Stop here for a moment. What does your ear hear? A rough engine. What does your heart want?-0.06",
+       "@end"
+      ],
+      "text": "The heart: I want to fly",
+      "xy": [
+       1340,
+       440
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Stop here for a moment. What does your ear hear? A rough engine. What does your heart want? To fly. And Max gives you a sentence that fits so nicely.-0.06",
+       "@end"
+      ],
+      "text": "Careful with nice sentences",
+      "xy": [
+       1340,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Stop here for a moment. What does your ear hear? A rough engine. What does your heart want? To fly. And Max gives you a sentence that fits so nicely. Be careful with nice sentences, when they come at the right time. You want to believe them.",
+     "cite": [
+      "rmh-6-2",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Back to the mechanic",
+   "about": "Rosa stands at the open nose of the airplane, Jordan beside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "rosa"
+     },
+     {
+      "id": "rosa",
+      "at": [
+       -2.1,
+       1.5,
+       0
+      ],
+      "face": 238,
+      "pose": "hold",
+      "mood": "think",
+      "hold": {
+       "R": {
+        "kind": "flashlight"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Now it is-0.06",
+       "@e1>Now it is still easy. You are on the ground, and the wheels do not move. In {2|two} minutes, this small problem can be {300|three hundred} feet over the trees, together with you.+0.04"
+      ],
+      "text": "On the ground, it is easy",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>Now it is still easy. You are on the ground, and the wheels do not move. In {2|two} minutes, this small problem can be {300|three hundred} feet over the trees, together with you.-0.06",
+       "@end"
+      ],
+      "text": "Back, and ask the mechanic",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now it is still easy. You are on the ground, and the wheels do not move. In {2|two} minutes, this small problem can be {300|three hundred} feet over the trees, together with you. So Jordan taxis back, and calls Rosa.",
+     "cite": [
+      "cfr-91-7",
+      "phak-2-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "20 minutes",
+   "about": "Rosa smiles and holds up a small part",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam",
+      "say": [
+       [
+        "@f1",
+        "@f1$-0.05"
+       ]
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "plug",
+      "at": [
+       0.86,
+       0,
+       1.0
+      ],
+      "face": 172,
+      "s": 6.4,
+      "old": true,
+      "tilt": 0
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>An old spark plug.-0.06",
+       "@f2>{20|twenty} minutes. That was the price for+0.04"
+      ],
+      "text": "20 minutes",
+      "xy": [
+       1340,
+       170
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@f2>{20|twenty} minutes. That was the price for-0.06",
+       "@end"
+      ],
+      "text": "The right decision",
+      "xy": [
+       1340,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "An old spark plug. {20|twenty} minutes, and you can go. It was good that you came back.",
+     "cite": [
+      "rmh-3-6"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "who": "Rosa, the mechanic"
+    },
+    {
+     "id": "f2",
+     "text": "{20|twenty} minutes. That was the price for the right decision. Max is quiet. Then Max buys the coffee.",
+     "cite": [
+      "rmh-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Trust the friend; Taxi back. The answer: Taxi back",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. In the run-up, one number is a little bad.-0.06",
+        "text": "Trust the friend"
+       },
+       {
+        "t": "@g1>Your turn. In the run-up, one number is a little bad. A friend says: that is normal.-0.06",
+        "text": "Taxi back"
+       }
+      ],
+      "q": "A little bad",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. In the run-up, one number is a little bad. A friend says: that is normal. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Taxi back and let a mechanic look. On the ground, it costs only time.",
+     "cite": [
+      "cfr-91-7",
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

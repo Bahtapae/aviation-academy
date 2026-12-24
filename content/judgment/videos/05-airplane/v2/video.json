@@ -1,0 +1,719 @@
+{
+ "id": "jd-5-v2",
+ "module": 5,
+ "n": 2,
+ "type": "Key steps",
+ "title": "Something is broken. May you still fly?",
+ "music": 2,
+ "poster": 56.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A small thing is broken",
+   "about": "Jordan in the cockpit looks at the panel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "throttle",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.466,
+       -1.393,
+       0
+      ],
+      "keys": [
+       {
+        "t": "@a1>Airplanes are like cars: a small thing is often broken. The clock. A radio. A light. Do you have to stay on the ground for every small thing?-0.06",
+        "pose": "yoke",
+        "mood": "smile",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Airplanes are like cars:-0.06",
+       "@a1>Airplanes are like cars: a small thing is often broken. The clock. A radio. A light. Do you have to stay on the ground for every small thing? No. But you may not simply shrug, and go. You must ask+0.04"
+      ],
+      "text": "A small thing is broken",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>Airplanes are like cars: a small thing is often broken. The clock. A radio. A light. Do you have to stay on the ground for every small thing? No. But you may not simply shrug, and go. You must ask-0.06",
+       "@end"
+      ],
+      "text": "4 questions",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Airplanes are like cars: a small thing is often broken. The clock. A radio. A light. Do you have to stay on the ground for every small thing? No. But you may not simply shrug, and go. You must ask {4|four} questions.",
+     "cite": [
+      "cfr-91-213",
+      "rmh-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Question 1: the law",
+   "about": "A list: altimeter, compass, fuel gauges, seat belts; at night: position lights",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       200,
+       250,
+       720
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "Altimeter",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example-0.06"
+       },
+       {
+        "k": "✓",
+        "name": "Compass",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter,-0.06"
+       },
+       {
+        "k": "✓",
+        "name": "Fuel gauges",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass,-0.06"
+       },
+       {
+        "k": "✓",
+        "name": "Seat belts",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges,-0.06"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       250,
+       720
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "☾",
+        "name": "Position lights",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges, the seat belts. At night,-0.06"
+       },
+       {
+        "k": "☾",
+        "name": "And more",
+        "t": "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges, the seat belts. At night, also position lights, and-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Question {1|one}: does the law want this part for my kind of flight?+0.04"
+      ],
+      "text": "1: does the law want it?",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight-0.06",
+       "@end"
+      ],
+      "text": "By day",
+      "xy": [
+       560,
+       170
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b1>Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges, the seat belts.-0.06",
+       "@end"
+      ],
+      "text": "At night, also",
+      "xy": [
+       1370,
+       170
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Question {1|one}: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges, the seat belts. At night, also position lights, and a few more things. If a part of this list is broken, you stay on the ground.",
+     "cite": [
+      "cfr-91-205",
+      "cfr-91-213"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Questions 2 and 3",
+   "about": "Three questions one under the other",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "clip",
+      "mood": "think",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>Question {2|two}: is it on the list in the airplane’s handbook, as a required part? Question {3|three}: does an A D want it, one of those letters from the FAA? If one answer is yes,+0.04",
+        "pose": "stop",
+        "mood": "firm",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       820,
+       190,
+       1020
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Does the law want it?",
+        "t": 0.05
+       },
+       {
+        "k": "2",
+        "name": "Does the handbook?",
+        "t": "@c1>Question {2|two}:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Does an AD want it?",
+        "t": "@c1>Question {2|two}: is it on the list in the airplane’s handbook, as a required part? Question {3|three}:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Question {2|two}: is it on the list in the airplane’s handbook, as a required part? Question {3|three}: does an A D want it, one of those letters from the FAA?-0.06",
+       "@end"
+      ],
+      "text": "One yes: repair it first",
+      "xy": [
+       1330,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Question {2|two}: is it on the list in the airplane’s handbook, as a required part? Question {3|three}: does an A D want it, one of those letters from the FAA? If one answer is yes, the airplane stays here, until it is repaired.",
+     "cite": [
+      "cfr-91-213"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Off, and a sign on it",
+   "about": "A sign with the word inoperative beside Rosa",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>Three times no? Then the part must be switched off, or taken out.+0.04",
+        "pose": "pointl",
+        "mood": "smile",
+        "look": [
+         0.9,
+         0,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "tag",
+      "at": [
+       0.86,
+       0.1,
+       1.42
+      ],
+      "face": 172,
+      "s": 5.4,
+      "t": [
+       "@d1>Three times no? Then the part must be switched off, or taken out.-0.06",
+       999
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Three times no? Then the part must be-0.06",
+       "@end"
+      ],
+      "text": "Off, or out",
+      "xy": [
+       1500,
+       170
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>Three times no? Then the part must be switched off, or taken out. And a small sign goes on it: inoperative. So that-0.06",
+       "@end"
+      ],
+      "text": "Nobody trusts it by mistake",
+      "xy": [
+       1340,
+       900
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three times no? Then the part must be switched off, or taken out. And a small sign goes on it: inoperative. So that nobody trusts it by mistake, not even the next pilot tomorrow.",
+     "cite": [
+      "cfr-91-213"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Question 4: today?",
+   "about": "Evening: the runway lies in the dark, only its lights are seen",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -420,
+      38
+     ],
+     "t": [
+      0,
+      300,
+      0
+     ],
+     "hfov": 46
+    },
+    "ground": {
+     "rwy": {
+      "w": 30,
+      "len": 1200,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "lights": 1,
+     "town": 1,
+     "seed": 4
+    },
+    "mood": "night",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       900
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "4",
+        "name": "A danger today?",
+        "t": "@e1>And question {4|four}, the most important one:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And question {4|four}, the most important one: is it a danger today? A pilot or a mechanic must decide that it is not. The landing light is broken. For a flight-0.06",
+       "@e1>And question {4|four}, the most important one: is it a danger today? A pilot or a mechanic must decide that it is not. The landing light is broken. For a flight at noon, no problem.+0.04"
+      ],
+      "text": "At noon: no problem",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And question {4|four}, the most important one: is it a danger today? A pilot or a mechanic must decide that it is not. The landing light is broken. For a flight at noon, no problem. For a landing at-0.06",
+       "@end"
+      ],
+      "text": "At 9 in the evening: a big one",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And question {4|four}, the most important one: is it a danger today? A pilot or a mechanic must decide that it is not. The landing light is broken. For a flight at noon, no problem. For a landing at {9|nine} in the evening, a big one. The same light, but another flight.",
+     "cite": [
+      "cfr-91-213",
+      "rmh-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Yes, I have GPS; No. The answer: No",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. A flight at noon,-0.06",
+        "text": "Yes, I have GPS"
+       },
+       {
+        "t": "@g1>Your turn. A flight at noon, and the compass is broken. All else is fine.-0.06",
+        "text": "No"
+       }
+      ],
+      "q": "Noon, no compass",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A flight at noon, and the compass is broken. All else is fine. May you go?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. The compass is on the list of the law, also by day.",
+     "cite": [
+      "cfr-91-205",
+      "cfr-91-213"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,873 @@
+{
+ "id": "nv-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "The key idea",
+ "title": "One line, two answers",
+ "music": 1,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Which way, how far?",
+   "about": "The whole way from Aviationary to Cedar Flats in 3D, the Cessna setting off",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      8,
+      -16,
+      17500
+     ],
+     "t": [
+      -12.6,
+      1.6,
+      1500
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.0,
+         0.1,
+         4500
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 16,
+        "p": [
+         -5.5,
+         0.57,
+         4500
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>You want to fly from Aviationary to Cedar Flats.+0.04",
+       "@a1>You want to fly from Aviationary to Cedar Flats. Which way is it? And how far?+0.04"
+      ],
+      "text": "Which way? How far?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       0.4,
+       "@a1>You want to fly from Aviationary to Cedar Flats. Which way is it? And how far?+0.04"
+      ],
+      "text": "Aviationary",
+      "p": [
+       0,
+       0,
+       1450
+      ],
+      "dx": 30,
+      "dy": 110,
+      "fs": 50
+     },
+     {
+      "t": [
+       0.8,
+       "@a1>You want to fly from Aviationary to Cedar Flats. Which way is it? And how far?+0.04"
+      ],
+      "text": "Cedar Flats",
+      "p": [
+       -27,
+       2.8,
+       1480
+      ],
+      "dx": 60,
+      "dy": -120,
+      "fs": 50
+     },
+     {
+      "t": [
+       "@a1>You want to fly from Aviationary to Cedar Flats. Which way is it? And how far? You could guess. But a small mistake now is a big mistake after {30|thirty} miles.+0.04",
+       "@end"
+      ],
+      "text": "We measure",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You want to fly from Aviationary to Cedar Flats. Which way is it? And how far? You could guess. But a small mistake now is a big mistake after {30|thirty} miles. So we measure.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A small mistake",
+   "about": "The chart: the right line and a second one turned by 10 degrees; at the end they are almost 5 miles apart",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@a2>What does a small mistake cost?+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27.08,
+          -1.96
+         ]
+        ],
+        "tone": "blue",
+        "d": 2.0
+       },
+       {
+        "t": [
+         "@a2>What does a small mistake cost? Turn the line only {10|ten} degrees too far. After {27|twenty-seven} miles, you are+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -27.0,
+          2.3
+         ],
+         [
+          -27.06,
+          -1.6
+         ]
+        ],
+        "tone": "blue",
+        "w": 8,
+        "d": 0.8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>What does a small mistake cost? Turn the line only+0.04",
+       "@a2>What does a small mistake cost? Turn the line only {10|ten} degrees too far.+0.04"
+      ],
+      "text": "10° wrong",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@a2>What does a small mistake cost? Turn the line only {10|ten} degrees too far. After {27|twenty-seven} miles, you are+0.04",
+       "@end"
+      ],
+      "text": "Almost 5 miles off",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "What does a small mistake cost? Turn the line only {10|ten} degrees too far. After {27|twenty-seven} miles, you are almost {5|five} miles beside the airport. On a hazy day, you would never see it.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Draw one line",
+   "about": "The chart: a straight line grows from KXYZ to KXYW; both airports get rings",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         "@b1>Take a pencil and a ruler.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ],
+        "d": 3.2
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of-0.46",
+         "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of the second.+0.04"
+        ],
+        "x": 0,
+        "y": 0,
+        "r": 70
+       },
+       {
+        "t": [
+         "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of-0.26",
+         "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of the second.+0.04"
+        ],
+        "x": -27,
+        "y": 2.8,
+        "r": 70
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Take a pencil and a ruler. Draw one straight line, from+0.04",
+       "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of the second.+0.04"
+      ],
+      "text": "Middle to middle",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of the second. Pilots call this-0.16",
+       "@end"
+      ],
+      "text": "The course line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Take a pencil and a ruler. Draw one straight line, from the middle of the first airport to the middle of the second. Pilots call this the course line. Every answer comes out of this one line.",
+     "cite": [
+      "phak-16-5",
+      "phak-16-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How long?",
+   "about": "The chart with the line; the ruler lies along it; the end shows 27 nautical miles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.8,
+      "view": [
+       -30.2,
+       -9.36,
+       3.8,
+       9.76
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "plot": {
+       "t": [
+        "@c1>Answer one: how long is it? You measure that+0.04",
+        null
+       ],
+       "keys": [
+        {
+         "t": 0,
+         "hole": [
+          0.851,
+          -0.088
+         ],
+         "brg": 95.92
+        }
+       ]
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Answer one:+0.04",
+       "@c1>Answer one: how long is it? You measure that with a ruler that is made for this chart.+0.04"
+      ],
+      "text": "1  How long?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Answer one: how long is it? You measure that with a ruler that is made for this chart. It already knows the scale.+0.04",
+       "@end"
+      ],
+      "text": "Nautical miles",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Answer one: how long is it? You measure that with a ruler that is made for this chart. It already knows the scale. So you read nautical miles, not inches.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Which way?",
+   "about": "The chart: at the meridian 103 degrees west a north arrow, then the angle grows clockwise from north to the line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -25.2,
+       -4.55,
+       -1.2,
+       8.95
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@d2>And where is north on the chart?+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -13.9,
+          -8.0
+         ],
+         [
+          -13.55,
+          12.5
+         ]
+        ],
+        "tone": "blue",
+        "w": 12,
+        "d": 1.2
+       }
+      ],
+      "angs": [
+       {
+        "t": [
+         "@d1>Answer two: which way? A direction is an angle.+0.04",
+         "@d2"
+        ],
+        "x": -13.74,
+        "y": 1.425,
+        "a": 0,
+        "b": 276,
+        "r": 230
+       },
+       {
+        "t": [
+         "@d2>And where is north on the chart? Look for the thin lines that go up and down: the meridians. Every meridian points to true north.+0.04",
+         null
+        ],
+        "x": -13.74,
+        "y": 1.425,
+        "a": 0,
+        "b": 276,
+        "r": 230
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Answer two:+0.04",
+       "@d1>Answer two: which way? A direction is an angle.+0.04"
+      ],
+      "text": "2  Which way?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Answer two: which way? A direction is an angle.+0.04",
+       "@d2"
+      ],
+      "text": "From north, to the right",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d2>And where is north on the chart? Look for the thin lines that go up and down:+0.04",
+       "@d2>And where is north on the chart? Look for the thin lines that go up and down: the meridians.+0.04"
+      ],
+      "text": "A meridian",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@d2>And where is north on the chart? Look for the thin lines that go up and down: the meridians. Every meridian points to+0.04",
+       "@end"
+      ],
+      "text": "It points to true north",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Answer two: which way? A direction is an angle. It starts at north, and turns to the right, until it meets your line.",
+     "cite": [
+      "phak-16-5"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "And where is north on the chart? Look for the thin lines that go up and down: the meridians. Every meridian points to true north. So we measure at a meridian.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The one in the middle",
+   "about": "Drawn: a globe with meridians that meet at the pole; a long course line; the meridian in the middle is orange",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<circle cx=\"520\" cy=\"560\" r=\"390\" fill=\"#8CC3EA\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M520 170C20 330 20 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M520 170C190 330 190 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M520 170C360 330 360 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M520 170C520 330 520 790 520 950\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><path d=\"M520 170C680 330 680 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M520 170C850 330 850 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M520 170C1020 330 1020 790 520 950\" fill=\"none\" stroke=\"#1257C4\" stroke-width=\"8\"/><path d=\"M310 420Q520 372 730 420\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><path d=\"M310 420Q520 372 730 420\" fill=\"none\" stroke=\"#C62A1F\" stroke-width=\"13\"/><circle cx=\"520\" cy=\"397\" r=\"24\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Which meridian?+0.04",
+       "@end"
+      ],
+      "text": "Near the middle",
+      "xy": [
+       1370,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Which meridian? One near the middle of your line. The earth is round, so the meridians+0.04",
+       "@end"
+      ],
+      "text": "They meet at the pole",
+      "xy": [
+       1370,
+       500
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Which meridian? One near the middle of your line. The earth is round, so the meridians come closer together toward the pole. The one in the middle gives you the best average.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The true course",
+   "about": "Large words: true course; then: measured from true north; the chart with the angle beside it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       60,
+       120,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1080,
+      "h": 840,
+      "s": 2.2,
+      "view": [
+       -26.2,
+       -5.71,
+       -0.2,
+       8.91
+      ],
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "angs": [
+       {
+        "t": [
+         0.2,
+         null
+        ],
+        "x": -13.74,
+        "y": 1.425,
+        "a": 0,
+        "b": 276,
+        "r": 150
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>The direction you measure like this has a name:+0.04",
+       "@end"
+      ],
+      "text": "True course",
+      "xy": [
+       1530,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@f1>The direction you measure like this has a name: the true course. True, because+0.04",
+       "@end"
+      ],
+      "text": "From true north",
+      "xy": [
+       1530,
+       620
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "The direction you measure like this has a name: the true course. True, because it starts at true north. Later we add the wind, and we add the compass. But everything starts here, with this one number.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

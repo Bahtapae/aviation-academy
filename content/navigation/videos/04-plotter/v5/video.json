@@ -1,0 +1,802 @@
+{
+ "id": "nv-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Four plotter mistakes",
+ "music": 0,
+ "poster": 16,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The wrong way",
+   "about": "The Cessna flies away to the east while Cedar Flats lies behind it in the west",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      3.2,
+      -8.8,
+      8200
+     ],
+     "t": [
+      0.6,
+      0.6,
+      1500
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.62,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.2,
+         0.15,
+         4300
+        ],
+        "hdg": 96
+       },
+       {
+        "t": 26,
+        "p": [
+         3.4,
+         -0.35,
+         4300
+        ],
+        "hdg": 96
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>This pilot wants to go to Cedar Flats, in the west. Look where the airplane goes:+0.04",
+       "@a1>This pilot wants to go to Cedar Flats, in the west. Look where the airplane goes: straight east! After a few minutes there are no mountains.+0.04"
+      ],
+      "text": "The wrong way!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>This pilot wants to go to Cedar Flats, in the west. Look where the airplane goes: straight east! After a few minutes there are no mountains. There is only a lake that should not be there. The plotter was perfect. The pilot only read the wrong row.+0.04",
+       "@end"
+      ],
+      "text": "096 is not 276",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "text": "Cedar Flats: that way",
+      "p": [
+       -5.6,
+       2.2,
+       1500
+      ],
+      "dx": -60,
+      "dy": -130,
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This pilot wants to go to Cedar Flats, in the west. Look where the airplane goes: straight east! After a few minutes there are no mountains. There is only a lake that should not be there. The plotter was perfect. The pilot only read the wrong row. {096|zero niner six} instead of {276|two seven six}.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1: the opposite",
+   "about": "The compass circle: 276 and 096 on opposite sides; the guess, west, gets a color",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       140,
+       170,
+       780
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 750,
+      "keys": [
+       {
+        "t": 0,
+        "hdg": 0
+       }
+      ],
+      "rays": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "brg": 276,
+        "tone": "hot",
+        "text": "276"
+       },
+       {
+        "t": [
+         "@b1>So mistake number one: the+0.04",
+         null
+        ],
+        "brg": 96,
+        "tone": "blue",
+        "text": "096"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So+0.04",
+       "@end"
+      ],
+      "text": "1  The opposite",
+      "xy": [
+       1420,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@b1>So mistake number one: the opposite direction. It happens to good pilots, too, because both numbers sit right next to each other.+0.04",
+       "@end"
+      ],
+      "text": "Guess first",
+      "xy": [
+       1420,
+       560
+      ],
+      "kind": "big",
+      "fs": 74
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So mistake number one: the opposite direction. It happens to good pilots, too, because both numbers sit right next to each other. The cure is the guess before you measure. West is about {270|two seven zero}. If you read {096|zero niner six}, something is wrong.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2: the wrong edge",
+   "about": "The plotter turned so that its statute mile edge lies on the line: about 31; the word statute miles gets a frame",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -9.7,
+       -3.06,
+       3.3,
+       4.26
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "plot": {
+       "t": [
+        0.05,
+        null
+       ],
+       "keys": [
+        {
+         "t": 0,
+         "hole": [
+          1.201675140828389,
+          3.293867375519772
+         ],
+         "brg": 95.92
+        }
+       ]
+      },
+      "rings": [
+       {
+        "t": [
+         "@c1>Mistake two: the wrong edge. This pilot+0.04",
+         "@end"
+        ],
+        "x": 0,
+        "y": 0,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Mistake two:+0.04",
+       "@c1>Mistake two: the wrong edge. This pilot+0.04"
+      ],
+      "text": "2  The wrong edge",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>Mistake two: the wrong edge. This pilot+0.04",
+       "@c1>Mistake two: the wrong edge. This pilot reads {31|thirty-one} miles, not {27|twenty-seven}. That is {4|four} miles too much. The number is right,+0.04"
+      ],
+      "text": "31, not 27",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>Mistake two: the wrong edge. This pilot reads {31|thirty-one} miles, not {27|twenty-seven}. That is {4|four} miles too much. The number is right, but these are+0.04",
+       "@end"
+      ],
+      "text": "31 statute miles = 27 NM",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake two: the wrong edge. This pilot reads {31|thirty-one} miles, not {27|twenty-seven}. That is {4|four} miles too much. The number is right, but these are statute miles. Always read the word on the edge first, then the number.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "3: the wrong line",
+   "about": "Drawn: a grid of chart lines; the up and down line gets a check, the left and right line a cross",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(420 230)\"><rect width=\"1080\" height=\"640\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M540 10V630\" stroke=\"#1257C4\" stroke-width=\"14\"/><path d=\"M10 330H1070\" stroke=\"#8C979F\" stroke-width=\"14\"/><path d=\"M60 470L1020 130\" stroke=\"#FF5E1A\" stroke-width=\"12\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Mistake three: the wrong north. The hole must sit on a meridian:+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 320)\"><circle r=\"48\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M-20 2L-6 16L21 -15\" stroke=\"#fff\" stroke-width=\"11\" fill=\"none\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Mistake three: the wrong north. The hole must sit on a meridian: a line that goes up and down.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1350 562)\"><circle r=\"48\" fill=\"#C62A1F\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M-18 -18L18 18M18 -18L-18 18\" stroke=\"#fff\" stroke-width=\"11\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Mistake three:+0.04",
+       "@end"
+      ],
+      "text": "3  The wrong line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>Mistake three: the wrong north. The hole must sit on a meridian: a line that goes up and down. If you put it on a line that goes left and right, you are+0.04",
+       "@end"
+      ],
+      "text": "90° off",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Mistake three: the wrong north. The hole must sit on a meridian: a line that goes up and down. If you put it on a line that goes left and right, you are {90|ninety} degrees off.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "4: town or airport",
+   "about": "The chart at Cedar Flats: a grey line ends in the town with a cross, the orange line ends at the airport with a check",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -30.6,
+       -0.21,
+       -20.6,
+       5.41
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see.+0.04"
+        ],
+        "pts": [
+         [
+          -18,
+          1.5
+         ],
+         [
+          -28.2,
+          2.3
+         ]
+        ],
+        "tone": "blue",
+        "d": 0.6
+       },
+       {
+        "t": [
+         "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -18,
+          1.87
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ],
+        "d": 0.8
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@e1>Mistake four: from the town, not from the airport.+0.04",
+         "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see.+0.04"
+        ],
+        "x": -28.2,
+        "y": 2.3,
+        "r": 130,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see. But you want to land on the runway, not in the town.+0.04",
+         "@end"
+        ],
+        "x": -27,
+        "y": 2.8,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Mistake four:+0.04",
+       "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see. But you want to land on the runway, not in the town.+0.04"
+      ],
+      "text": "4  Town or airport?",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>Mistake four: from the town, not from the airport. The yellow patch is easier to see. But you want to land on the runway, not in the town.+0.04",
+       "@end"
+      ],
+      "text": "Airport to airport",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Mistake four: from the town, not from the airport. The yellow patch is easier to see. But you want to land on the runway, not in the town. Always middle of the airport to middle of the airport.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A line that goes up; 185 and 005; then the question about the hole; the answers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@g2"
+      ],
+      "svg": "<g transform=\"translate(700 150)\"><rect width=\"520\" height=\"460\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M250 10V450\" stroke=\"#1257C4\" stroke-width=\"9\"/><path d=\"M240.0 420.0L271.5 87.0\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M275.0 50.0L299.3 98.9L242.0 93.5Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M240.0 420.0L271.5 87.0\" stroke=\"#FF5E1A\" stroke-width=\"16\" /></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@g2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 190)\"><rect width=\"800\" height=\"400\" rx=\"26\" fill=\"#DCE8C2\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M400 10V390\" stroke=\"#1257C4\" stroke-width=\"12\"/><path d=\"M60 300L740 110\" stroke=\"#FF5E1A\" stroke-width=\"12\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"395\" r=\"52\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><circle cx=\"960\" cy=\"395\" r=\"52\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       700,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Which one?"
+     },
+     {
+      "type": "turn",
+      "box": [
+       640,
+       700,
+       640
+      ],
+      "t": [
+       "@g2$+0.1",
+       "@h2-0.1"
+      ],
+      "fs": 32,
+      "a": "@g2$+0.1",
+      "b": "@h2-0.1",
+      "text": "Where?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Your turn. You fly north. The plotter shows+0.04",
+       "@h1"
+      ],
+      "text": "185",
+      "xy": [
+       420,
+       400
+      ],
+      "kind": "big",
+      "fs": 90
+     },
+     {
+      "t": [
+       "@g1>Your turn. You fly north. The plotter shows {185|one eight five} and+0.04",
+       "@h1"
+      ],
+      "text": "005",
+      "xy": [
+       1500,
+       400
+      ],
+      "kind": "big",
+      "fs": 90
+     },
+     {
+      "t": [
+       "@h1",
+       "@g2"
+      ],
+      "text": "005: almost north",
+      "xy": [
+       960,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@h2",
+       "@end"
+      ],
+      "text": "On the meridian",
+      "xy": [
+       960,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You fly north. The plotter shows {185|one eight five} and {005|zero zero five}. Which one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{005|zero zero five}.",
+     "cite": [
+      "phak-16-5"
+     ]
+    },
+    {
+     "id": "g2",
+     "text": "And where does the hole go?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h2",
+     "text": "On the meridian, where your line crosses it.",
+     "cite": [
+      "phak-16-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    },
+    {
+     "name": "beep",
+     "at": "@g2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

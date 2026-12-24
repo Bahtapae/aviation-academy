@@ -1,0 +1,832 @@
+{
+ "id": "jd-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Sunday evening: one flight, two endings",
+ "music": 0,
+ "poster": 30,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Sunday evening",
+   "about": "Evening on the ramp: Ana walks up to the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7,
+      -9,
+      1.7
+     ],
+     "t": [
+      0.4,
+      0,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       -2.7,
+       -3.0,
+       0
+      ],
+      "face": 190,
+      "pose": "hold",
+      "mood": "calm",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "keys"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "bag",
+      "at": [
+       -3.4,
+       -2.6,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@a1>It is-0.06",
+       "@a1>It is Sunday evening. Ana was at a birthday party, {2|two} hours of flying away from home.+0.04"
+      ],
+      "text": "Sunday evening",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>It is Sunday evening. Ana was at a birthday party, {2|two} hours of flying away from home.-0.06",
+       "@end"
+      ],
+      "text": "Tomorrow at 8: work",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is Sunday evening. Ana was at a birthday party, {2|two} hours of flying away from home. Tomorrow at {8|eight}, work begins. The airplane waits on the ramp, and it has enough fuel. Watch how a chain grows, and look for the links.",
+     "cite": [
+      "phak-2-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It will be fine",
+   "about": "Ana reads the weather on a tablet and yawns",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "fbo"
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 178,
+      "pose": "tablet",
+      "mood": "tired",
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "wx"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>The party was long, and Ana is tired. The clouds are lower than this morning. And at home, there will be a little rain.+0.04",
+        "pose": "shrug",
+        "mood": "calm",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "counter",
+      "at": [
+       1.4,
+       1.3,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@b1>The party was long, and Ana is-0.16",
+       "@end"
+      ],
+      "text": "1  Tired",
+      "xy": [
+       1400,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The party was long, and Ana is tired.-0.06",
+       "@end"
+      ],
+      "text": "2  Lower clouds",
+      "xy": [
+       1400,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The party was long, and Ana is tired. The clouds are lower than this morning. And at home, there will be-0.06",
+       "@end"
+      ],
+      "text": "3  Rain at home",
+      "xy": [
+       1400,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The party was long, and Ana is tired. The clouds are lower than this morning. And at home, there will be a little rain. Ana thinks: I know this way,-0.06",
+       "@end"
+      ],
+      "text": "“It will be fine”",
+      "xy": [
+       1400,
+       600
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The party was long, and Ana is tired. The clouds are lower than this morning. And at home, there will be a little rain. Ana thinks: I know this way, it will be fine.",
+     "cite": [
+      "phak-2-12",
+      "phak-2-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Probably okay: stop",
+   "about": "Large words: probably okay; Lee holds up a hand",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>Probably fine, probably okay. When you hear yourself say that,-0.16",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@c1>Probably fine,-0.16",
+       "@end"
+      ],
+      "text": "“Probably okay ...”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>Probably fine, probably okay. When you hear yourself say that,-0.06",
+       "@end"
+      ],
+      "text": "Stop. Look again!",
+      "xy": [
+       1340,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Probably fine, probably okay. When you hear yourself say that, stop. The FAA says, that is the moment to look at the facts again.",
+     "cite": [
+      "phak-2-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ending 1: Ana goes",
+   "about": "Night: the Cessna flies under low clouds, rain ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4,
+         -9,
+         3600
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@end",
+        "p": [
+         -5.1,
+         -8.8,
+         2900
+        ],
+        "hdg": 282
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "night",
+    "wx": {
+     "ceil": {
+      "ft": [
+       4100,
+       3500
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -14,
+        -8
+       ]
+      ],
+      "dk": 0.5,
+      "o": 0.9
+     },
+     "rain": [
+      {
+       "p": [
+        -9.5,
+        -7.6,
+        4200
+       ],
+       "w": 5,
+       "o": 0.7
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@d1>Ending {1|one}. Ana flies.+0.04"
+      ],
+      "text": "Ending 1: Ana flies",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Ending {1|one}. Ana flies. After {1|one} hour it is-0.16",
+       "@end"
+      ],
+      "text": "4  Dark",
+      "xy": [
+       330,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Ending {1|one}. Ana flies. After {1|one} hour it is dark, and rain runs over the windshield. The lights below disappear, one by one.-0.06",
+       "@end"
+      ],
+      "text": "5  Lower and lower",
+      "xy": [
+       330,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Ending {1|one}. Ana flies. After {1|one} hour it is dark, and rain runs over the windshield. The lights below disappear, one by one. Ana goes lower, and lower. Now {5|five} links hold together.",
+     "cite": [
+      "phak-2-12",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ending 2: Ana stays",
+   "about": "Ana stands by the counter and writes a message",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "fbo"
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       -1.35,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "tired",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana+0.04",
+        "pose": "pointup",
+        "mood": "think"
+       },
+       {
+        "t": "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}.+0.04",
+        "pose": "look",
+        "mood": "smile",
+        "look": null,
+        "hold": {
+         "R": {
+          "kind": "phone"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}.+0.04"
+      ],
+      "text": "Ending 2",
+      "xy": [
+       1320,
+       150
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links:-0.06",
+       "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}.+0.04"
+      ],
+      "text": "1, 2, 3 links",
+      "xy": [
+       1320,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       1010,
+       130,
+       620
+      ],
+      "t": "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}.+0.24",
+      "fs": 46,
+      "who": "The boss",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@e1>Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}. And takes out the phone. A room for the night, and a message to the boss:-0.06",
+        "text": "I will be there at 11.",
+        "me": 1
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Ending {2|two}. The same evening, the same Ana, the same clouds. But now Ana counts the links: {1|one}, {2|two}, {3|three}. And takes out the phone. A room for the night, and a message to the boss: I will be there at {11|eleven}. It feels strange for {5|five} minutes. Then it feels good.",
+     "cite": [
+      "phak-2-14",
+      "phak-2-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The next morning",
+   "about": "A bright morning: Ana stands beside the Cessna, rested",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      3.2,
+      -10,
+      1.6
+     ],
+     "t": [
+      1.4,
+      0,
+      1.3
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       1.2,
+       -3.2,
+       0
+      ],
+      "face": 195,
+      "pose": "thumbs",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "morning",
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "The next morning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Which ending do you remember in {1|one} year? Not the boss, and not the late morning. The next day, the sky was blue, and Ana flew home. It was a good flight, and nobody ever told a story about it.",
+     "cite": [
+      "phak-2-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: “The clouds are at 3,000 feet”; “It will be fine”. The answer: “It will be fine”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Which thought is the warning sign:-0.06",
+        "text": "“The clouds are at 3,000 feet”"
+       },
+       {
+        "t": "@g1>Your turn. Which thought is the warning sign: “the clouds are at {3,000|three thousand} feet”,-0.06",
+        "text": "“It will be fine”"
+       }
+      ],
+      "q": "Which one is the warning?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Which thought is the warning sign: “the clouds are at {3,000|three thousand} feet”, or “it will be fine”?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "“It will be fine.” That is a hope, not a fact.",
+     "cite": [
+      "phak-2-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

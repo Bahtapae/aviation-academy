@@ -1,0 +1,866 @@
+{
+ "id": "jd-1-v1",
+ "module": 1,
+ "n": 1,
+ "type": "Start here",
+ "title": "The most important part is you",
+ "music": 2,
+ "poster": 24,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "What causes accidents?",
+   "about": "The Cessna on the ramp, Maya stands beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.4,
+      -8.2,
+      1.9
+     ],
+     "t": [
+      0.3,
+      0.2,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.6,
+       -3.0,
+       0
+      ],
+      "face": 195,
+      "pose": "hips",
+      "mood": "calm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue.+0.04",
+        "pose": "shrug",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue.+0.04",
+      "p": [
+       -7.0,
+       -9.2,
+       1.7
+      ],
+      "t": [
+       0.3,
+       0,
+       1.15
+      ],
+      "hfov": 44
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue.-0.06",
+       "@end"
+      ],
+      "text": "What causes most accidents?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue. So what causes most accidents?-0.06",
+       "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue. So what causes most accidents? Not the engine.+0.04"
+      ],
+      "text": "Not the engine",
+      "xy": [
+       960,
+       280
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue. So what causes most accidents? Not the engine.+0.04",
+       "@end"
+      ],
+      "text": "Not the wings",
+      "xy": [
+       960,
+       280
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at this Cessna. A strong engine. Good wings. A mechanic looks after it, and today the sky is blue. So what causes most accidents? Not the engine. And not the wings.",
+     "cite": [
+      "phak-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "8 out of 10",
+   "about": "Ten small airplanes in a row, eight of them are orange",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@b1>It is people. The FAA says, about {80|eighty} percent of all accidents have to do with people. That is-0.06"
+      ],
+      "svg": "<g transform=\"translate(330 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(470 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(610 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(750 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(890 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1030 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1170 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1310 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1450 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1590 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>It is people. The FAA says, about {80|eighty} percent of all accidents have to do with people. That is-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(470 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(610 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(750 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(890 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1030 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1170 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1310 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1450 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(1590 560) scale(1.05)\"><g transform=\"scale(1.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#9FB0BA\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>It is people. The FAA says, about-0.06"
+      ],
+      "text": "It is people",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b1>It is people. The FAA says, about-0.06",
+       "@end"
+      ],
+      "text": "80 percent: people",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b1>It is people. The FAA says, about {80|eighty} percent of all accidents have to do with people. That is-0.06",
+       "@end"
+      ],
+      "text": "8 out of 10",
+      "xy": [
+       960,
+       790
+      ],
+      "kind": "big",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It is people. The FAA says, about {80|eighty} percent of all accidents have to do with people. That is {8|eight} out of {10|ten}! With something that somebody did not see, did not know, or decided wrong.",
+     "cite": [
+      "phak-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It can be learned",
+   "about": "In the flight school: Lee, the instructor, explains something to Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "fbo"
+    },
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -1.35,
+       0.1,
+       0
+      ],
+      "face": 205,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya",
+      "say": [
+       [
+        "@c1>That sounds bad. But really, it is good news. Because+0.04",
+        "@c1>That sounds bad. But really, it is good news. Because you can learn to decide better.+0.04"
+       ],
+       [
+        "@c1>That sounds bad. But really, it is good news. Because you can learn to decide better. For a long time, pilots thought that good judgment only comes with many years.+0.04",
+        "@end"
+       ]
+      ]
+     },
+     {
+      "id": "maya",
+      "at": [
+       0.15,
+       0,
+       0
+      ],
+      "face": 150,
+      "pose": "stand",
+      "mood": "worry",
+      "look": "lee",
+      "keys": [
+       {
+        "t": "@c1>That sounds bad. But really, it is+0.04",
+        "mood": "smile"
+       },
+       {
+        "t": "@c1>That sounds bad. But really, it is good news. Because you can learn to decide better. For a long time, pilots thought that good judgment only comes with many years. Today we know that+0.04",
+        "pose": "thumbs",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       2.0,
+       1.3,
+       0
+      ],
+      "face": 180,
+      "w": 1.4
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.3,
+       0.4,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>That sounds bad. But really, it is-0.06",
+       "@c1>That sounds bad. But really, it is good news. Because you can learn to decide better.+0.04"
+      ],
+      "text": "Good news!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@c1>That sounds bad. But really, it is good news. Because you can learn to decide better. For a long time, pilots thought that good judgment only comes with many years. Today we know that-0.06",
+       "@end"
+      ],
+      "text": "Judgment can be learned",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "That sounds bad. But really, it is good news. Because you can learn to decide better. For a long time, pilots thought that good judgment only comes with many years. Today we know that it can be taught, like landing. And pilots who learned it made fewer mistakes in the air.",
+     "cite": [
+      "phak-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three questions",
+   "about": "Three questions appear beside Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 168,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>That is what this section is for.+0.04",
+        "pose": "chin",
+        "mood": "think"
+       },
+       {
+        "t": "@d1>That is what this section is for. How do you see a danger early? How do you decide?+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       230,
+       980
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "See the danger early",
+        "t": "@d1>That is what this section is for.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Decide",
+        "t": "@d1>That is what this section is for. How do you see a danger early?-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Say no",
+        "t": "@d1>That is what this section is for. How do you see a danger early? How do you decide? And-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "That is what this section is for. How do you see a danger early? How do you decide? And how do you say no, when everybody wants to hear yes?",
+     "cite": [
+      "phak-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "You have the last word",
+   "about": "In the air: Maya flies, Sam sits beside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@e1>Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No.-0.06",
+        "look": "cam",
+        "mood": "firm"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@e1>Let us begin with one question. Who decides, in the airplane? The tower?-0.16",
+        "pose": "shrug",
+        "mood": "wow"
+       },
+       {
+        "t": "@e1>Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No.+0.34",
+        "pose": "ride",
+        "mood": "smile",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Let us begin with one question.-0.06",
+       "@e1>Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No.-0.06"
+      ],
+      "text": "Who decides?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No.-0.06",
+       "@end"
+      ],
+      "text": "You: the pilot in command",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No. You. The law says it clearly: the pilot in command is responsible, and has-0.06",
+       "@end"
+      ],
+      "text": "The last word",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Let us begin with one question. Who decides, in the airplane? The tower? Your passenger? No. You. The law says it clearly: the pilot in command is responsible, and has the last word. In an emergency, you may even break a rule, as far as you need to.",
+     "cite": [
+      "cfr-91-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Help, but not the decision",
+   "about": "Rosa, Maya and Lee side by side: two of them help, Maya decides",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -4.6,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.12
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -1.0,
+       0.1,
+       0
+      ],
+      "face": 165,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "maya",
+      "at": [
+       0,
+       -0.2,
+       0
+      ],
+      "face": 180,
+      "pose": "cross",
+      "mood": "firm",
+      "look": "cam"
+     },
+     {
+      "id": "lee",
+      "at": [
+       1.0,
+       0.1,
+       0
+      ],
+      "face": 195,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@f1>Others can-0.06",
+       "@end"
+      ],
+      "text": "Can help",
+      "xy": [
+       420,
+       170
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@f1>Others can-0.06",
+       "@end"
+      ],
+      "text": "Can help",
+      "xy": [
+       1500,
+       170
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@f1>Others can help you. The controller, the mechanic, your friends. But-0.06",
+       "@end"
+      ],
+      "text": "Decides",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Others can help you. The controller, the mechanic, your friends. But nobody may decide about the risk for you.",
+     "cite": [
+      "phak-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: The tower; You. The answer: You",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The tower gives you a runway with too much wind for you. Who decides if you land there:-0.06",
+        "text": "The tower"
+       },
+       {
+        "t": "@g1>Your turn. The tower gives you a runway with too much wind for you. Who decides if you land there: the tower-0.06",
+        "text": "You"
+       }
+      ],
+      "q": "Too much wind. Who decides?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The tower gives you a runway with too much wind for you. Who decides if you land there: the tower, or you?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You. Say “unable”, and ask for another runway.",
+     "cite": [
+      "cfr-91-3",
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

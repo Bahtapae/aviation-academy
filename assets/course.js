@@ -490,6 +490,10 @@ window.AACourse = (() => {
           <a class="btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a></div>
         </div>
       </section>
+      <section class="bvids" id="jd-videos" aria-labelledby="jdv-h">
+        <div class="bv-hd"><h2 id="jdv-h">Videos: judgment and risk, from zero</h2><span class="small bv-count">85 short videos, about 2 minutes each</span><span class="small">Seventeen parts of five, in order. Watch them first, then Study: same words, same airplane, same flight to lunch. Pending CFI review.</span></div>
+        <div class="bv-body"><p class="small">Loading the video list…</p></div>
+      </section>
       <section class="ck-sources" aria-labelledby="ck-src-h">
         <h2 id="ck-src-h">Where the questions come from</h2>
         <p id="ck-bank">Every question is labelled with its source.</p>
@@ -506,6 +510,7 @@ window.AACourse = (() => {
       const el = document.getElementById('ck-bank'); if (!b || !el) return;
       el.textContent = `The bank has ${b.total} questions: ${b.official} official FAA samples, ${b.published} study-book questions and ${b.original} original practice questions, covering ${b.objectives} objectives from the Private Pilot ACS. ${b.storm} of them show the storm.`;
     }).catch(() => {});
+    if (window.AAJudgmentVideos) window.AAJudgmentVideos.mount($main.querySelector('#jd-videos'));
     document.getElementById('enter-cockpit').addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || reduced()) return;
       e.preventDefault();

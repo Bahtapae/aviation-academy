@@ -20,7 +20,7 @@ ENG = [snd('engine', -22)]
 
 
 def v1():
-    v = NAV(F + '/v1', 10, 1, 'The key idea', 'Fly, look, compare, correct', music=2, poster=60); S, E = v.S, v.E
+    v = NAV(F + '/v1', 10, 1, 'The key idea', 'Fly, look, compare, correct', music=2, poster=69); S, E = v.S, v.E
     a1 = v.n('a1', 'It is 10:00. You take off at Aviationary. Look at the clock, and write the time into your log. From this minute on, your plan is running. Without this one number, the clock cannot help you later.', 'phak-16-21', 'phak-16-13')
     v.sh('SCENE', 'Takeoff at 10:00', 'The Cessna climbs away from the field, seen from behind; the time 10:00 is written down', nav({'follow': 'you', 'p': [-.016, .025, 17], 't': [.002, -.006, 3], 'hfov': 50, 'turn': True}, {'you': fly((0, (-.46, .03, 1600), 272, {'pitch': 7}), (15, (-.72, .04, 1760), 272, {'pitch': 7}), k=REAL, drop=False)}, words=[lab([S('a1', '10:00', -.1), '@end'], '10:00  Takeoff', y=140, kind='big hot', fs=72), lab([S('a1', 'write the'), '@end'], 'Write it into your log', y=960, fs=58)]), [a1], sfx=ENG)
     b1 = v.n('b1', 'Climb, and turn to your heading. Then look far ahead. What do you see on your line? The pass in the mountains. Now you have something to fly to. And the nose points a little to the right of it. You know why: the wind.', 'phak-16-9', 'phak-16-12')
@@ -39,7 +39,7 @@ def v1():
 
 
 def v2():
-    v = NAV(F + '/v2', 10, 2, 'Key terms', 'Five words for the way', music=3, poster=20); S, E = v.S, v.E
+    v = NAV(F + '/v2', 10, 2, 'Key terms', 'Five words for the way', music=3, poster=27); S, E = v.S, v.E
     a1 = v.n('a1', 'When pilots talk about the way, they need only a few words. You will hear them from your instructor and on the radio, and you need them for your log. Here are the five most important ones.')
     v.sh('SCENE', 'A few words', 'The Cessna from the side over the river', nav(SIDE9, {'you': fly((0, (-9.0, -.4, 5200), 287), (12, (-9.4, -.36, 5200), 287), k=REAL, drop=False)}, words=[lab([.2, S('a1', 'the five', -.1)], 'Only a few words', y=140, fs=66), lab([S('a1', 'the five', -.1), '@end'], '5 words for the way', y=140, kind='big hot', fs=74)]), [a1], sfx=ENG)
     b1 = v.n('b1', 'One: abeam. The grain elevator is not in front of you, and not behind you. It is exactly beside you, at your wing. Now it is abeam. It can be near, or far away. That is the moment when you look at the clock.', 'pcg', 'phak-16-12')
@@ -59,7 +59,7 @@ def v2():
 
 
 def v3():
-    v = NAV(F + '/v3', 10, 3, 'How it works', 'What the clock tells you', music=4, poster=46); S, E = v.S, v.E
+    v = NAV(F + '/v3', 10, 3, 'How it works', 'What the clock tells you', music=4, poster=57); S, E = v.S, v.E
     a1 = v.n('a1', 'The pass is abeam at 10:10. Then the grain elevator should be abeam at 10:18. But when you are there, the clock says 10:19. 1 minute late. That sounds like nothing. But the clock is telling you something.', 'phak-16-21')
     v.sh('SCENE', 'One minute late', 'The grain elevator from the air as the Cessna passes; plan 10:18, real 10:19', nav(ELEV, {'you': fly((0, (-23.98, 2.78, 1960), 281), (16, (-24.62, 2.9, 1960), 281), k=.04, drop=False)}, words=[lab([S('a1', '10:18', -.1), '@end'], 'Plan: 10:18', x=400, y=150, fs=66), lab([S('a1', '10:19', -.1), '@end'], 'Real: 10:19', x=400, y=280, kind='big hot', fs=66)]), [a1], sfx=ENG)
     b1 = v.n('b1', 'It tells you how fast you really are. From the pass to the elevator: 11.6 miles. You needed 9 minutes. So your real groundspeed is not even 80 knots. Your plan said 90. The wind is stronger than the forecast.', 'phak-16-10', 'phak-16-13')
@@ -86,7 +86,7 @@ def wedge(n, d=1):
 
 
 def v4():
-    v = NAV(F + '/v4', 10, 4, 'Watch it done', 'Back to your line', music=0, poster=50); S, E = v.S, v.E
+    v = NAV(F + '/v4', 10, 4, 'Watch it done', 'Back to your line', music=0, poster=51); S, E = v.S, v.E
     a1 = v.n('a1', 'You are abeam the pass. But it should be below you. It is 2 miles to the right. The strong wind has pushed you to the left. No panic. In 1 minute, you know what to do.', 'phak-16-9', 'phak-16-12')
     v.sh('SCENE', 'The pass is over there', 'From above the Ridge: the Cessna flies 2 miles south of the pass; a line shows the distance', nav(cam((-9.6, -4.2, 9800), (-13.4, .6, 4300), 48), {'you': fly((0, (-12.4, -.62, 6500), 287), (15, (-13.8, -.62, 6500), 287), k=.42, drop=True)}, trees=False, marks=[mk('path', [S('a1', '2 miles', -.2), '@end'], path=[[-13.35, -.45, 5500], [-13.15, 1.45, 5100]], dur=.7, straight=True, head=True, color=HOT, w=12)], words=[word([S('a1', 'it should'), '@end'], 'The pass', p=(-13.13, 1.7, 4150), dx=150, dy=-130, fs=56), lab([S('a1', '2 miles', -.1), '@end'], '2 miles to the right', y=140, kind='big hot', fs=70)]), [a1], sfx=ENG)
     b1 = v.n('b1', 'For this, there is an old and simple rule. If you fly 60 miles, and at the end you are 1 mile beside your line, then your track was wrong by 1 degree. 2 miles: 2 degrees. 3 miles: 3 degrees. Pilots call it 1 in 60.', 'phak-16-27')
@@ -109,7 +109,7 @@ def v4():
 
 
 def v5():
-    v = NAV(F + '/v5', 10, 5, 'The whole flight', 'From Aviationary to Cedar Flats', music=1, poster=52); S, E = v.S, v.E
+    v = NAV(F + '/v5', 10, 5, 'The whole flight', 'From Aviationary to Cedar Flats', music=1, poster=20.5); S, E = v.S, v.E
     T_ = lambda t, s, end='@end', **kw: lab([t, end], s, x=440, y=130, **{'kind': 'big hot', 'fs': 76, **kw})
     a1 = v.n('a1', 'Now fly the whole leg, from the beginning to the end. 10:00, takeoff. You write the time down. You climb, and you turn to the west, until the compass shows ~299. Far ahead, you already see the Ridge.', 'phak-16-21')
     v.sh('SCENE', '10:00', 'The Cessna climbs over the highway toward the Ridge', nav(cam((-1.4, -3.2, 4300), (-3.0, .4, 2600), 50), {'you': fly((0, (-1.7, .18, 2600), 287, {'pitch': 6}), (12, (-3.3, .34, 3000), 287, {'pitch': 6}), k=.3, drop=True)}, words=[T_(S('a1', '10:00', -.1), '10:00  Takeoff'), lab([S('a1', '~299', -.1), '@end'], 'Compass 299', x=440, y=260, fs=60)]), [a1], sfx=ENG)

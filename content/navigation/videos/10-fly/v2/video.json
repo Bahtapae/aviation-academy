@@ -1,0 +1,828 @@
+{
+ "id": "nv-10-v2",
+ "module": 10,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Five words for the way",
+ "music": 3,
+ "poster": 27,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A few words",
+   "about": "The Cessna from the side over the river",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.02,
+      0.004,
+      22
+     ],
+     "t": [
+      0,
+      0.001,
+      0
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.0,
+         -0.4,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 12,
+        "p": [
+         -9.4,
+         -0.36,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>When pilots talk about the way, they need only a few words. You will hear them from your instructor and on the radio, and you need them for your log. Here are-0.06"
+      ],
+      "text": "Only a few words",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>When pilots talk about the way, they need only a few words. You will hear them from your instructor and on the radio, and you need them for your log. Here are-0.06",
+       "@end"
+      ],
+      "text": "5 words for the way",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "When pilots talk about the way, they need only a few words. You will hear them from your instructor and on the radio, and you need them for your log. Here are the five most important ones.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Abeam",
+   "about": "From straight above: the Cessna passes the grain elevator; when it is beside the wing, a line connects the two",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><path d=\"M0 540H1920\" stroke=\"#fff\" stroke-width=\"30\"/><path d=\"M0 540H1920\" stroke=\"#7D8890\" stroke-width=\"20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1330 560) rotate(0)\"><rect x=\"-62\" y=\"-44\" width=\"124\" height=\"88\" rx=\"10\" fill=\"#E8E2D2\" stroke=\"#14181B\" stroke-width=\"7\"/><circle cx=\"-38\" cy=\"-20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/><circle cx=\"-38\" cy=\"20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"-20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"20\" r=\"17\" fill=\"#CFC7B2\" stroke=\"#14181B\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(2.0)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 760,
+        "y": 1050,
+        "rot": 0
+       },
+       {
+        "t": "@b1>One: abeam. The grain elevator is not in front of you, and not behind you. It is-0.16",
+        "x": 760,
+        "y": 560,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 760,
+        "y": 520,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>One: abeam. The grain elevator is not in front of you, and not behind you. It is+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M900 558H1250\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M900 558H1250\" stroke=\"#FF5E1A\" stroke-width=\"11\" stroke-dasharray=\"26 16\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>One:-0.16",
+       "@end"
+      ],
+      "text": "1  Abeam",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>One: abeam. The grain elevator is not in front of you, and not behind you. It is+0.04",
+       "@end"
+      ],
+      "text": "Exactly beside you",
+      "xy": [
+       1330,
+       720
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>One: abeam. The grain elevator is not in front of you, and not behind you. It is exactly beside you, at your wing. Now it is abeam. It can be near, or far away. That is the moment when you+0.04",
+       "@end"
+      ],
+      "text": "Look at the clock",
+      "xy": [
+       1330,
+       850
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: abeam. The grain elevator is not in front of you, and not behind you. It is exactly beside you, at your wing. Now it is abeam. It can be near, or far away. That is the moment when you look at the clock.",
+     "cite": [
+      "pcg",
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "ETA and the actual time",
+   "about": "Two clocks: the planned time 10:18 and the real time 10:19",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Two:-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"560\" cy=\"520\" r=\"250\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"15\"/><path d=\"M560.0 305.0L560.0 282.5\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M667.5 333.8L678.8 314.3\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M746.2 412.5L765.7 401.2\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M775.0 520.0L797.5 520.0\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M746.2 627.5L765.7 638.8\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M667.5 706.2L678.8 725.7\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M560.0 735.0L560.0 757.5\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M452.5 706.2L441.2 725.7\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M373.8 627.5L354.3 638.8\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M345.0 520.0L322.5 520.0\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M373.8 412.5L354.3 401.2\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M452.5 333.8L441.2 314.3\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M560 520L462.9 441.3\" stroke=\"#14181B\" stroke-width=\"19\" stroke-linecap=\"round\"/><path d=\"M560 520L740.7 578.7\" stroke=\"#FF5E1A\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"560\" cy=\"520\" r=\"18\" fill=\"#14181B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Two: ETA. That is short for estimated time of arrival. The time when you think that you will be there. It stands in your log, in the column: plan. Three:-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1360\" cy=\"520\" r=\"250\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"15\"/><path d=\"M1360.0 305.0L1360.0 282.5\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M1467.5 333.8L1478.8 314.3\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1546.2 412.5L1565.7 401.2\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1575.0 520.0L1597.5 520.0\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M1546.2 627.5L1565.7 638.8\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1467.5 706.2L1478.8 725.7\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1360.0 735.0L1360.0 757.5\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M1252.5 706.2L1241.2 725.7\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1173.8 627.5L1154.3 638.8\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1145.0 520.0L1122.5 520.0\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M1173.8 412.5L1154.3 401.2\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1252.5 333.8L1241.2 314.3\" stroke=\"#14181B\" stroke-width=\"7\"/><path d=\"M1360 520L1263.5 440.5\" stroke=\"#14181B\" stroke-width=\"19\" stroke-linecap=\"round\"/><path d=\"M1360 520L1533.6 597.3\" stroke=\"#FF5E1A\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"1360\" cy=\"520\" r=\"18\" fill=\"#14181B\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "2  ETA",
+      "xy": [
+       560,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Two: ETA. That is short for estimated time of arrival. The time+0.04",
+       "@end"
+      ],
+      "text": "You think so",
+      "xy": [
+       560,
+       860
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Two: ETA. That is short for estimated time of arrival. The time when you think that you will be there. It stands in your log, in the column: plan. Three:-0.06",
+       "@end"
+      ],
+      "text": "3  Actual time",
+      "xy": [
+       1360,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Two: ETA. That is short for estimated time of arrival. The time when you think that you will be there. It stands in your log, in the column: plan. Three: the actual time. That is the time when you are-0.06",
+       "@end"
+      ],
+      "text": "It is so",
+      "xy": [
+       1360,
+       860
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Two: ETA. That is short for estimated time of arrival. The time when you think that you will be there. It stands in your log, in the column: plan. Three: the actual time. That is the time when you are really there.",
+     "cite": [
+      "pcg",
+      "phak-16-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Off course",
+   "about": "The chart: the course line, the airplane 2 miles to the left of it, an arrow between them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -17.7,
+       -2.76,
+       -4.7,
+       4.56
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@d1>Four: off course. The line on your chart is the course. If the airplane is not above this line, it is off course. You always say how far, and to which side. So here, you say:-0.16",
+         null
+        ],
+        "pts": [
+         [
+          -13.37,
+          -0.62
+         ],
+         [
+          -13.17,
+          1.37
+         ]
+        ],
+        "tone": "blue",
+        "d": 0.5
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": 0.05,
+         "x": -8.8,
+         "y": -0.46,
+         "hdg": 276
+        },
+        {
+         "t": "@d1>Four: off course. The line on your chart is the course. If the airplane is not above this line, it is off course.+0.04",
+         "x": -13.37,
+         "y": -0.62,
+         "hdg": 276
+        },
+        {
+         "t": "@end",
+         "x": -13.37,
+         "y": -0.62,
+         "hdg": 276
+        }
+       ],
+       "s": 1.5
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Four:-0.06",
+       "@end"
+      ],
+      "text": "4  Off course",
+      "xy": [
+       1500,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Four: off course.+0.04",
+       "@d1>Four: off course. The line on your chart is the course.+0.04"
+      ],
+      "text": "The line: your course",
+      "xy": [
+       1500,
+       310
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Four: off course. The line on your chart is the course. If the airplane is not above this line, it is off course. You always say how far, and to which side. So here, you say:-0.06",
+       "@end"
+      ],
+      "text": "2 miles left",
+      "xy": [
+       1500,
+       310
+      ],
+      "kind": "big",
+      "fs": 64,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Four: off course. The line on your chart is the course. If the airplane is not above this line, it is off course. You always say how far, and to which side. So here, you say: {2|two} miles left.",
+     "cite": [
+      "phak-16-12",
+      "acs-nav"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A bracket",
+   "about": "From above: the course line in the middle, a river at the left, a highway at the right; the airplane drifts to the river and turns back",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><path d=\"M960 1080V0\" stroke=\"#fff\" stroke-width=\"18\"/><path d=\"M960 1080V0\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-dasharray=\"34 20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Five: a bracket. That is something long, on the left or on the right of your line.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1500 1080C1480 800 1530 420 1500 0\" stroke=\"#fff\" stroke-width=\"58\" fill=\"none\"/><path d=\"M1500 1080C1480 800 1530 420 1500 0\" stroke=\"#5B656D\" stroke-width=\"44\" fill=\"none\"/><path d=\"M1500 1080C1480 800 1530 420 1500 0\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"30 26\" fill=\"none\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M420 1080C520 860 330 640 440 420S380 160 430 0\" stroke=\"#5FA8E0\" stroke-width=\"66\" fill=\"none\" stroke-linecap=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.7)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 960,
+        "y": 1000,
+        "rot": 0
+       },
+       {
+        "t": "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad.-0.06",
+        "x": 900,
+        "y": 800,
+        "rot": -14
+       },
+       {
+        "t": "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad. It is like a fence for you. If you come to the fence, you know at once:-0.16",
+        "x": 585,
+        "y": 500,
+        "rot": -26
+       },
+       {
+        "t": "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad. It is like a fence for you. If you come to the fence, you know at once: too far! Do not cross it.+0.44",
+        "x": 580,
+        "y": 440,
+        "rot": 40
+       },
+       {
+        "t": "@end",
+        "x": 800,
+        "y": 180,
+        "rot": 40
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Five:-0.06",
+       "@end"
+      ],
+      "text": "5  Bracket",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad. It is-0.06",
+       "@end"
+      ],
+      "text": "Like a fence",
+      "xy": [
+       1500,
+       560
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad. It is like a fence for you. If you come to the fence, you know at once:-0.06",
+       "@end"
+      ],
+      "text": "Too far!",
+      "xy": [
+       225,
+       560
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Five: a bracket. That is something long, on the left or on the right of your line. A road, a river, a railroad. It is like a fence for you. If you come to the fence, you know at once: too far! Do not cross it. Turn back to your line.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Time and place",
+   "about": "Two questions at each checkpoint: when, and where",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       430,
+       330,
+       1060
+      ],
+      "t": "@f1>Do you see how it works together? When a checkpoint is abeam,-0.36",
+      "fs": 62,
+      "items": [
+       {
+        "t": "@f1>Do you see how it works together? When a checkpoint is abeam,+0.04",
+        "name": "Time: actual and ETA",
+        "ok": true,
+        "vt": "@f1>Do you see how it works together? When a checkpoint is abeam,+0.04"
+       },
+       {
+        "t": "@f1>Do you see how it works together? When a checkpoint is abeam, you compare the actual time with your ETA. And you look+0.04",
+        "name": "Place: how far off?",
+        "ok": true,
+        "vt": "@f1>Do you see how it works together? When a checkpoint is abeam, you compare the actual time with your ETA. And you look+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "At every checkpoint",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Do you see how it works together? When a checkpoint is abeam, you compare the actual time with your ETA. And you look how far off course you are. Time, and place. You do this at every checkpoint, until you land.",
+     "cite": [
+      "phak-16-13",
+      "acs-nav"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "From above: the Cessna with a lake at its left wing; the answer: abeam",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 160)\"><rect width=\"800\" height=\"440\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M60 230C70 130 170 120 240 150S330 230 290 290S130 330 90 310S50 290 60 230Z\" fill=\"#7CC0EA\" stroke=\"#1D5FA8\" stroke-width=\"6\"/></g><g transform=\"translate(1090 390) rotate(0)\"><g transform=\"scale(1.9)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       690,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Which word?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "Abeam",
+      "xy": [
+       960,
+       770
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A lake is exactly at your left wing. What is it?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "It is abeam.",
+     "cite": [
+      "pcg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

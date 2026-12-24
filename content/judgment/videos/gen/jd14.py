@@ -14,7 +14,7 @@ def papi(x, y, reds, r=54, t=(.1, '@end')):
 
 
 def v1():
-    v = JD(F + '/v1', 14, 1, 'Start here', 'A good landing begins far away', poster=34); S, E = v.S, v.E
+    v = JD(F + '/v1', 14, 1, 'Start here', 'A good landing begins far away', poster=39); S, E = v.S, v.E
     a1 = v.n('a1', 'A good landing does not begin on the runway. It begins miles before. If everything is calm on the final approach, the landing is calm, too. If everything wobbles up there, you bring the wobble down with you. Pilots call the calm one: a stabilized approach.', 'afh-9-6')
     v.sh('SCENE', 'Calm up there, calm down here', 'The Cessna on a straight, calm final approach', final(BEHINDF, glide(2300, 1300), HOME, words=[hot([S('a1', 'a stabilized', -.1), '@end'], 'A stabilized approach', y=960, fs=76)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'How do you know that it is stable? Look at 4 things. The path: always the same angle down, about 3 degrees. The line: you are above the middle of the runway. The speed: not more than 10 knots too fast, and not more than 5 too slow. And the flaps are set, and you only make small corrections.', 'afh-9-6')
@@ -31,7 +31,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 14, 2, 'The key idea', 'Go around: the best move that nobody wants', poster=44); S, E = v.S, v.E
+    v = JD(F + '/v2', 14, 2, 'The key idea', 'Go around: the best move that nobody wants', poster=6); S, E = v.S, v.E
     a1 = v.n('a1', 'To go around means: you break off the landing, climb away, and come back for a new try. The FAA says: that is a normal maneuver. As normal as a curve. And still, many pilots do not want to do it. Why? It has nothing to do with the airplane. It is in the head.', 'afh-9-10')
     UP = [(0, 0, 60, 14, {'pitch': 1}), ]
     v.sh('SCENE', 'A normal maneuver', 'The Cessna breaks off the landing and climbs away', final(CHASE, way((0, 0, -260, 30, {'pitch': 1}), (S('a1', 'climb away'), 0, 20, 14, {'pitch': 1}), (S('a1', 'climb away', 2.5), 0, 130, 16, {'pitch': 7}), ('@end', 0, 820, 92, {'pitch': 7})), HOME, words=[hot([S('a1', 'To go around', -.1), S('a1', 'And still')], 'Go around: a normal maneuver', y=960, fs=66), big([S('a1', 'It is in the head', -.1), '@end'], 'The problem is in the head', y=960, fs=66)]), [a1], sfx=CRUISE)
@@ -64,7 +64,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 14, 4, 'Watch out', 'The wind on the last mile', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v4', 14, 4, 'Watch out', 'The wind on the last mile', poster=28); S, E = v.S, v.E
     a1 = v.n('a1', 'On the last mile, the wind is a player in the game. The first question is easy: which runway? The one where the wind comes from the front. Wind from the front makes you slow over the ground, and you need less runway. Wind from behind does the opposite.', 'aim-4-3-6', 'afh-18-3')
     SC = '<rect x="760" y="250" width="180" height="640" rx="8" fill="#5D666D"/><path d="M850 300V840" stroke="#fff" stroke-width="10" stroke-dasharray="46 34"/><text x="850" y="868" text-anchor="middle" style="font:850 60px Archivo;fill:#fff">9</text><text x="850" y="300" text-anchor="middle" transform="rotate(180 850 280)" style="font:850 60px Archivo;fill:#fff">27</text>'
     v.sh('TEACH', 'Wind from the front', 'A runway from above; the wind arrow comes from the front of the landing airplane', flat('sky', marks=[html([.02, '@end'], SC), html([S('a1', 'where the wind', -.1), '@end'], ''.join(arr(x, 90, x, 230, '#1C5FA8', 20) for x in (780, 850, 920))), sprite([mv(0, (850, 1000), 0), mv(S('a1', 'Wind from the front'), (850, 940), 0), mv(E('a1', 'less runway'), (850, 640), 0), mv('@end', (850, 610), 0)], top(1.3), t=(S('a1', 'where the wind', -.1), '@end'))], words=[big([S('a1', 'which runway', -.1), '@end'], 'Which runway?', x=1400, y=300, fs=70), hot([S('a1', 'from the front. ', -.1), '@end'], 'Wind from the front', x=1400, y=450, fs=62), big([S('a1', 'less runway', -.1), '@end'], 'Less runway needed', x=1400, y=590, fs=56)]), [a1], sfx=QUIET)

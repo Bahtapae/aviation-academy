@@ -1,0 +1,803 @@
+{
+ "id": "jd-14-v5",
+ "module": 14,
+ "n": 5,
+ "type": "Practice",
+ "title": "Land, or go around?",
+ "music": 4,
+ "poster": 20,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Picture 1: a truck",
+   "about": "The runway ahead, a car rolls onto it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      -17,
+      4.6
+     ],
+     "t": [
+      0,
+      30,
+      -4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -900
+       ],
+       "up": 63,
+       "pitch": 1
+      },
+      {
+       "t": "@a2",
+       "at": [
+        0,
+        -240
+       ],
+       "up": 29,
+       "pitch": 1
+      },
+      {
+       "t": "@a2+2.4",
+       "at": [
+        0,
+        -110
+       ],
+       "up": 30,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        160
+       ],
+       "up": 58,
+       "pitch": 7
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "things": [
+     {
+      "kind": "car",
+      "at": [
+       -60,
+       90,
+       0
+      ],
+      "face": 90,
+      "s": 2.2,
+      "c": "#F0B51E",
+      "keys": [
+       {
+        "t": "@a1>You see the runway, and you say it out loud: land, or go around. Picture {1|one}. You are {200|two hundred} feet up, everything fits.+0.04",
+        "at": [
+         -60,
+         90,
+         0
+        ]
+       },
+       {
+        "t": "@a1>You see the runway, and you say it out loud: land, or go around. Picture {1|one}. You are {200|two hundred} feet up, everything fits.+4.04",
+        "at": [
+         4,
+         90,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You see the runway, and you say it out loud: land, or go around. Picture {1|one}. You are {200|two hundred} feet up, everything fits.-0.06",
+       "@a2-0.1"
+      ],
+      "text": "Land, or go around?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a2-0.1",
+       "@end"
+      ],
+      "text": "Go around",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You see the runway, and you say it out loud: land, or go around. Picture {1|one}. You are {200|two hundred} feet up, everything fits. And then a truck rolls onto the runway.",
+     "cite": [
+      "afh-9-10"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Go around. At once. The truck driver may see you, or not. You do not wait for that.",
+     "cite": [
+      "afh-9-10"
+     ],
+     "gap": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Picture 2: past the line",
+   "about": "From above: the airplane turns too late and is past the line of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"905\" y=\"120\" width=\"110\" height=\"330\" rx=\"6\" fill=\"#5D666D\"/><path d=\"M960 150V420\" stroke=\"#fff\" stroke-width=\"8\" stroke-dasharray=\"34 24\"/><path d=\"M960 470V960\" stroke=\"#fff\" stroke-width=\"6\" stroke-dasharray=\"20 18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Picture {2|two}. You turn to the final approach,-0.06",
+       "@b2-0.1"
+      ],
+      "svg": "<path d=\"M420.0 420.0L589.0 420.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M640.0 420.0L576.2 459.6L576.2 380.4Z\" fill=\"#1C5FA8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M420.0 420.0L589.0 420.0\" stroke=\"#1C5FA8\" stroke-width=\"22\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.3)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 420,
+        "y": 860,
+        "rot": 90
+       },
+       {
+        "t": "@b1>Picture {2|two}. You turn to the final approach,+0.04",
+        "x": 860,
+        "y": 860,
+        "rot": 90
+       },
+       {
+        "t": "@b1>Picture {2|two}. You turn to the final approach, but the wind has pushed you.+0.84",
+        "x": 1160,
+        "y": 790,
+        "rot": 40
+       },
+       {
+        "t": "@b2",
+        "x": 1190,
+        "y": 700,
+        "rot": 10
+       },
+       {
+        "t": "@end",
+        "x": 1180,
+        "y": 330,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Picture {2|two}. You turn to the final approach, but the wind has pushed you. You are already past the runway line.-0.06",
+       "@b2-0.1"
+      ],
+      "text": "Bank much steeper?",
+      "xy": [
+       480,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@b2>No. Low, slow and steep, that is how airplanes fall out of the sky.-0.06",
+       "@end"
+      ],
+      "text": "Wings level, climb, again",
+      "xy": [
+       480,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Picture {2|two}. You turn to the final approach, but the wind has pushed you. You are already past the runway line. Should you bank much steeper, and pull harder?",
+     "cite": [
+      "afh-9-10",
+      "afh-9-6"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "No. Low, slow and steep, that is how airplanes fall out of the sky. Wings level, climb, and come around again.",
+     "cite": [
+      "afh-9-10",
+      "afh-9-6"
+     ],
+     "gap": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Picture 3: the jump",
+   "about": "The Cessna touches down, jumps up, and climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -19,
+      -5,
+      2.4
+     ],
+     "t": [
+      2,
+      3,
+      0
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        200
+       ],
+       "up": 11,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>Picture {3|three}.+0.54",
+       "at": [
+        0,
+        262
+       ],
+       "up": 0.2,
+       "pitch": 1
+      },
+      {
+       "t": "@c1>Picture {3|three}. You touch the ground too hard, and the airplane+0.94",
+       "at": [
+        0,
+        300
+       ],
+       "up": 3.2,
+       "pitch": 8
+      },
+      {
+       "t": "@c2>Never. Then the nose wheel hits first.+0.04",
+       "at": [
+        0,
+        360
+       ],
+       "up": 3.0,
+       "pitch": 5
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        640
+       ],
+       "up": 46,
+       "pitch": 8
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Picture {3|three}. You touch the ground too hard, and the airplane-0.06",
+       "@c1>Picture {3|three}. You touch the ground too hard, and the airplane jumps up again, {10|ten} feet high. It gets slow, and the nose is up.+0.04"
+      ],
+      "text": "A jump of 10 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Picture {3|three}. You touch the ground too hard, and the airplane jumps up again, {10|ten} feet high. It gets slow, and the nose is up.-0.06",
+       "@c2"
+      ],
+      "text": "Push it down?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c2>Never. Then the nose wheel hits first. After a big jump, there is only one answer:-0.06",
+       "@end"
+      ],
+      "text": "Full power, go around",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Picture {3|three}. You touch the ground too hard, and the airplane jumps up again, {10|ten} feet high. It gets slow, and the nose is up. Push it down?",
+     "cite": [
+      "afh-9-33"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Never. Then the nose wheel hits first. After a big jump, there is only one answer: full power, and go around.",
+     "cite": [
+      "afh-9-33"
+     ],
+     "gap": 1.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Picture 4: land and stop short",
+   "about": "Maya answers the tower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@d1>Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is.+0.04",
+        "mood": "firm"
+       }
+      ],
+      "say": [
+       [
+        "@d1>Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is. Then the answer is simple. You are allowed to say:+0.04",
+        "@d1>Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is. Then the answer is simple. You are allowed to say:+0.84"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Picture {4|four}. The tower asks: can you land,-0.06",
+       "@d1>Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is. Then the answer is simple.+0.04"
+      ],
+      "text": "Stop before the crossing runway?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is. Then the answer is simple. You are allowed to say:-0.06",
+       "@end"
+      ],
+      "text": "“Unable.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Picture {4|four}. The tower asks: can you land, and stop before the crossing runway? You do not know how long your part is. Then the answer is simple. You are allowed to say: unable. The runway is yours, only when you know that it is long enough.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The rule behind it",
+   "about": "Lee; one line: you need a reason to land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>Do you see the rule behind it?-0.06",
+       "@end"
+      ],
+      "text": "Go around: no reason needed",
+      "xy": [
+       1340,
+       380
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@e1>Do you see the rule behind it? You do not need a reason to go around.-0.06",
+       "@end"
+      ],
+      "text": "Land: only if all fits",
+      "xy": [
+       1340,
+       530
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Do you see the rule behind it? You do not need a reason to go around. You need a reason to land. If only one thing bothers you: full power, and once more around the airport.",
+     "cite": [
+      "afh-9-10",
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Land; Go around. The answer: Land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. {400|four hundred} feet above the airport.-0.06",
+        "text": "Land"
+       },
+       {
+        "t": "@g1>Your turn. {400|four hundred} feet above the airport. You are on the line, the speed fits,-0.06",
+        "text": "Go around"
+       }
+      ],
+      "q": "400 feet",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. {400|four hundred} feet above the airport. You are on the line, the speed fits, {2|two} white, {2|two} red. Land, or go around?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Land. Today, everything fits.",
+     "cite": [
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

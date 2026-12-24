@@ -1,0 +1,746 @@
+{
+ "id": "jd-14-v3",
+ "module": 14,
+ "n": 3,
+ "type": "Watch out",
+ "title": "Your eyes measure with the wrong ruler",
+ "music": 2,
+ "poster": 40,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The ruler in your head",
+   "about": "The home runway from the seat of the pilot",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.2
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -595
+       ],
+       "up": 47.17,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -315
+       ],
+       "up": 32.49,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>On the final approach, your eyes tell you how high you are. How do they know? They compare.-0.06",
+       "@end"
+      ],
+      "text": "Home: 150 feet wide",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "On the final approach, your eyes tell you how high you are. How do they know? They compare. They know the runway at home, and how it looks from the right height. That is their ruler. And with another runway, the ruler is wrong.",
+     "cite": [
+      "aim-8-1-5",
+      "phak-17-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Only 60 feet wide",
+   "about": "The narrow runway of Cedar Flats from the same height",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.2
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -595
+       ],
+       "up": 47.17,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -315
+       ],
+       "up": 32.49,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": true,
+     "apt": "small",
+     "seed": 8
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has-0.06",
+       "@b1>Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has only {60|sixty}. On the final approach there, the runway looks long and thin. And her head says:+0.04"
+      ],
+      "text": "Cedar Flats: 60 feet wide",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has only {60|sixty}. On the final approach there, the runway looks long and thin. And her head says:-0.06",
+       "@b1>Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has only {60|sixty}. On the final approach there, the runway looks long and thin. And her head says: so thin? Then I must be very high!+0.04"
+      ],
+      "text": "“I am too high!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has only {60|sixty}. On the final approach there, the runway looks long and thin. And her head says: so thin? Then I must be very high! But she is not.-0.06",
+       "@end"
+      ],
+      "text": "Wrong: then she gets too low",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Maya's runway at home is {150|one hundred fifty} feet wide. Cedar Flats has only {60|sixty}. On the final approach there, the runway looks long and thin. And her head says: so thin? Then I must be very high! But she is not. If she believes that, she goes down too early, and too low.",
+     "cite": [
+      "aim-8-1-5",
+      "phak-17-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Wide, narrow, uphill",
+   "about": "Jordan; three runways and what the eye says",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "think",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "▮",
+        "name": "Narrow: “I am high”",
+        "t": 0.2,
+        "q": "You get too low",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "▆",
+        "name": "Wide: “I am low”",
+        "t": "@c1>With a very wide runway, it is the other way round. It looks near and big, and-0.06",
+        "q": "You stay too high",
+        "tq": "@c1>With a very wide runway, it is the other way round. It looks near and big, and you think that you are low.-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "↗",
+        "name": "Uphill: “I am high”",
+        "t": "@c1>With a very wide runway, it is the other way round. It looks near and big, and you think that you are low. So you stay too high, and land late or hard. And a runway that goes-0.06",
+        "q": "You get too low",
+        "tq": "@c1>With a very wide runway, it is the other way round. It looks near and big, and you think that you are low. So you stay too high, and land late or hard. And a runway that goes uphill does the same as a narrow one:-0.06",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "With a very wide runway, it is the other way round. It looks near and big, and you think that you are low. So you stay too high, and land late or hard. And a runway that goes uphill does the same as a narrow one: you feel too high.",
+     "cite": [
+      "aim-8-1-5",
+      "phak-17-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four lights that do not guess",
+   "about": "The PAPI lights: two and two, more white, more red",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.2
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -595
+       ],
+       "up": 47.17,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -315
+       ],
+       "up": 32.49,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": true,
+     "apt": "small",
+     "seed": 8
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}.-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right.-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high.-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red: too low.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red: too low.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red:-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right.-0.06"
+      ],
+      "text": "Just right",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white:-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high.-0.06"
+      ],
+      "text": "Too high",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red:-0.06",
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red: too low.-0.06"
+      ],
+      "text": "Too low",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red: too low. And {4|four} red:-0.06",
+       "@end"
+      ],
+      "text": "Much too low: climb",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So you need something that does not guess: the {4|four} lights beside many runways, the {PAPI|pappy}. {2|two} white and {2|two} red: just right. More white: you are too high. More red: too low. And {4|four} red: much too low. Then add power, and climb back up to the path.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "More tricks",
+   "about": "Lee; rain, empty land, haze",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Rain on the windshield",
+        "t": "@e1>And there are more tricks.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Water, snow, dark night",
+        "t": "@e1>And there are more tricks. Rain on the windshield makes you feel higher than you are. Land with nothing on it does the same:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Haze",
+        "t": "@e1>And there are more tricks. Rain on the windshield makes you feel higher than you are. Land with nothing on it does the same: water, snow, or a dark night.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And there are more tricks. Rain on the windshield makes you feel higher than you are. Land with nothing on it does the same: water, snow, or a dark night. In haze, the runway looks farther away. And the trap is always the same:-0.06",
+       "@end"
+      ],
+      "text": "The trap: too low",
+      "xy": [
+       1330,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And there are more tricks. Rain on the windshield makes you feel higher than you are. Land with nothing on it does the same: water, snow, or a dark night. In haze, the runway looks farther away. And the trap is always the same: you come in too low.",
+     "cite": [
+      "aim-8-1-5",
+      "phak-17-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: My eyes; The lights. The answer: The lights",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You land on a runway that is much narrower than at home.-0.06",
+        "text": "My eyes"
+       },
+       {
+        "t": "@g1>Your turn. You land on a runway that is much narrower than at home. Your eyes say: too high.-0.06",
+        "text": "The lights"
+       }
+      ],
+      "q": "Eyes, or lights?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You land on a runway that is much narrower than at home. Your eyes say: too high. And the {PAPI|pappy} shows {2|two} white, {2|two} red. Whom do you believe?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The lights. You are just right.",
+     "cite": [
+      "aim-2-1-2",
+      "aim-8-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

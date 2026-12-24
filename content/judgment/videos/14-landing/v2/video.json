@@ -1,0 +1,749 @@
+{
+ "id": "jd-14-v2",
+ "module": 14,
+ "n": 2,
+ "type": "The key idea",
+ "title": "Go around: the best move that nobody wants",
+ "music": 1,
+ "poster": 6.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A normal maneuver",
+   "about": "The Cessna breaks off the landing and climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      1.5,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -260
+       ],
+       "up": 30,
+       "pitch": 1
+      },
+      {
+       "t": "@a1>To go around means: you break off the landing,+0.04",
+       "at": [
+        0,
+        20
+       ],
+       "up": 14,
+       "pitch": 1
+      },
+      {
+       "t": "@a1>To go around means: you break off the landing,+2.54",
+       "at": [
+        0,
+        130
+       ],
+       "up": 16,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        820
+       ],
+       "up": 92,
+       "pitch": 7
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@a1-0.1",
+       "@a1>To go around means: you break off the landing, climb away, and come back for a new try. The FAA says: that is a normal maneuver. As normal as a curve.+0.04"
+      ],
+      "text": "Go around: a normal maneuver",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>To go around means: you break off the landing, climb away, and come back for a new try. The FAA says: that is a normal maneuver. As normal as a curve. And still, many pilots do not want to do it. Why? It has nothing to do with the airplane.-0.06",
+       "@end"
+      ],
+      "text": "The problem is in the head",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "To go around means: you break off the landing, climb away, and come back for a new try. The FAA says: that is a normal maneuver. As normal as a curve. And still, many pilots do not want to do it. Why? It has nothing to do with the airplane. It is in the head.",
+     "cite": [
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Two wrong thoughts",
+   "about": "Max in the cockpit, first full of hope, then proud",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}:+0.04",
+        "mood": "smug",
+        "look": "cam"
+       },
+       {
+        "t": "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}: if I go around, everybody sees that I cannot do it. That is pride.+0.04",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The FAA names {2|two} thoughts. Thought {1|one}:-0.06",
+       "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore.+0.04"
+      ],
+      "text": "1 “I am almost down!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}:-0.06",
+       "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}: if I go around, everybody sees that I cannot do it.+0.04"
+      ],
+      "text": "2 “What will they think?”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}: if I go around, everybody sees that I cannot do it.-0.06",
+       "@end"
+      ],
+      "text": "Pride",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The FAA names {2|two} thoughts. Thought {1|one}: I am almost down, so it will work. You expect the landing so much, that you do not see the danger anymore. Thought {2|two}: if I go around, everybody sees that I cannot do it. That is pride. And it is wrong.",
+     "cite": [
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A nod, not a laugh",
+   "about": "On the ramp: Lee nods to Jordan with thumbs up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 150,
+      "pose": "thumbs",
+      "mood": "smile",
+      "look": "jordan"
+     },
+     {
+      "id": "jordan",
+      "at": [
+       -2.2,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "lee"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>The FAA says it clearly: it is a mistake to believe that only bad pilots go around. There can be-0.06",
+       "@c1>The FAA says it clearly: it is a mistake to believe that only bad pilots go around. There can be a truck on the runway, a gust, or a slow airplane in front of you.+0.04"
+      ],
+      "text": "A truck, a gust, a slow airplane",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@c1>The FAA says it clearly: it is a mistake to believe that only bad pilots go around. There can be a truck on the runway, a gust, or a slow airplane in front of you. So on every approach, think the other way round:-0.06",
+       "@end"
+      ],
+      "text": "“I go around. Unless it all fits.”",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The FAA says it clearly: it is a mistake to believe that only bad pilots go around. There can be a truck on the runway, a gust, or a slow airplane in front of you. So on every approach, think the other way round: I will go around. Only if everything fits, I land.",
+     "cite": [
+      "afh-9-10"
+     ],
+     "gap": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Power, attitude, flaps",
+   "about": "Three words while the Cessna climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      -2.6,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -200
+       ],
+       "up": 27,
+       "pitch": 1
+      },
+      {
+       "t": "@d1>And how does it work? {3|three} steps, in this order.+0.04",
+       "at": [
+        0,
+        10
+       ],
+       "up": 13,
+       "pitch": 1
+      },
+      {
+       "t": "@d1>And how does it work? {3|three} steps, in this order. Power: all of it, at once.+1.04",
+       "at": [
+        0,
+        130
+       ],
+       "up": 15,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        760
+       ],
+       "up": 86,
+       "pitch": 7
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       560
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Power",
+        "t": "@d1>And how does it work? {3|three} steps, in this order.-0.06",
+        "q": "All of it",
+        "tq": "@d1>And how does it work? {3|three} steps, in this order. Power:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Attitude",
+        "t": "@d1>And how does it work? {3|three} steps, in this order. Power: all of it, at once.-0.06",
+        "q": "Nose up a little",
+        "tq": "@d1>And how does it work? {3|three} steps, in this order. Power: all of it, at once. Attitude:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Flaps",
+        "t": "@d1>And how does it work? {3|three} steps, in this order. Power: all of it, at once. Attitude: the nose up a little, so that you stop sinking. Not too much, or the wing stalls.+0.54",
+        "q": "Step by step",
+        "tq": "@d1>And how does it work? {3|three} steps, in this order. Power: all of it, at once. Attitude: the nose up a little, so that you stop sinking. Not too much, or the wing stalls. And then the flaps, but slowly,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And how does it work? {3|three} steps, in this order. Power: all of it, at once. Attitude: the nose up a little, so that you stop sinking. Not too much, or the wing stalls. And then the flaps, but slowly, step by step. If you pull them all in at once, the airplane sinks.",
+     "cite": [
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Tell your passenger before",
+   "about": "Maya explains, Sam nods",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam",
+      "say": [
+       [
+        "@e1>And tell Sam about it before the landing:+0.04",
+        "@e1>And tell Sam about it before the landing: maybe we will go around, that is normal.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@e1>And tell Sam about it before the landing: maybe we will go around, that is normal. Then nobody is frightened when the engine gets loud.+0.04",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e1>And tell Sam about it before the landing: maybe we will go around, that is normal.+0.04",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And tell Sam about it before the landing:-0.06",
+       "@e1>And tell Sam about it before the landing: maybe we will go around, that is normal. Then nobody is frightened when the engine gets loud.+0.04"
+      ],
+      "text": "“Maybe we go around. That is normal.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@e1>And tell Sam about it before the landing: maybe we will go around, that is normal. Then nobody is frightened when the engine gets loud.-0.06",
+       "@end"
+      ],
+      "text": "Practice it on calm days",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And tell Sam about it before the landing: maybe we will go around, that is normal. Then nobody is frightened when the engine gets loud. And practice it again and again, on calm days. Then it is not a big thing for you, either.",
+     "cite": [
+      "afh-9-10",
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Land behind it; Full power. The answer: Full power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. {100|one hundred} feet above the runway,-0.06",
+        "text": "Land behind it"
+       },
+       {
+        "t": "@g1>Your turn. {100|one hundred} feet above the runway, a deer walks onto it.-0.06",
+        "text": "Full power"
+       }
+      ],
+      "q": "A deer on the runway",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. {100|one hundred} feet above the runway, a deer walks onto it. What is the first thing that you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Full power, and go around.",
+     "cite": [
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

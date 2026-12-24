@@ -1,0 +1,759 @@
+{
+ "id": "jd-14-v1",
+ "module": 14,
+ "n": 1,
+ "type": "Start here",
+ "title": "A good landing begins far away",
+ "music": 0,
+ "poster": 39.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Calm up there, calm down here",
+   "about": "The Cessna on a straight, calm final approach",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      -17,
+      4.6
+     ],
+     "t": [
+      0,
+      30,
+      -4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1995
+       ],
+       "up": 120.54,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -995
+       ],
+       "up": 68.13,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A good landing does not begin on the runway. It begins miles before. If everything is calm on the final approach, the landing is calm, too. If everything wobbles up there, you bring the wobble down with you. Pilots call the calm one:-0.06",
+       "@end"
+      ],
+      "text": "A stabilized approach",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A good landing does not begin on the runway. It begins miles before. If everything is calm on the final approach, the landing is calm, too. If everything wobbles up there, you bring the wobble down with you. Pilots call the calm one: a stabilized approach.",
+     "cite": [
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Four things",
+   "about": "The approach, and four things that fit together",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -2.9,
+      -17,
+      4.6
+     ],
+     "t": [
+      -2.9,
+      30,
+      -4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1595
+       ],
+       "up": 99.57,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -795
+       ],
+       "up": 57.65,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       620
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The path",
+        "t": "@b1>How do you know that it is stable? Look at {4|four} things.-0.06",
+        "q": "3 degrees down",
+        "tq": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The line",
+        "t": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees.-0.06",
+        "q": "The middle of the runway",
+        "tq": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are-0.06"
+       },
+       {
+        "k": "3",
+        "name": "The speed",
+        "t": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are above the middle of the runway.-0.06",
+        "q": "10 too fast, 5 too slow: the limit",
+        "tq": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are above the middle of the runway. The speed: not more than-0.06"
+       },
+       {
+        "k": "4",
+        "name": "The flaps",
+        "t": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are above the middle of the runway. The speed: not more than {10|ten} knots too fast, and not more than {5|five} too slow.-0.06",
+        "q": "Set, small corrections",
+        "tq": "@b1>How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are above the middle of the runway. The speed: not more than {10|ten} knots too fast, and not more than {5|five} too slow. And the flaps-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "How do you know that it is stable? Look at {4|four} things. The path: always the same angle down, about {3|three} degrees. The line: you are above the middle of the runway. The speed: not more than {10|ten} knots too fast, and not more than {5|five} too slow. And the flaps are set, and you only make small corrections.",
+     "cite": [
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The gate at 500 feet",
+   "about": "From the side: the airplane slides down to the runway; a gate stands at 500 feet, a second one at 300",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 300L1560 830\" stroke=\"#fff\" stroke-width=\"16\"/><path d=\"M260 300L1560 830\" stroke=\"#1C5FA8\" stroke-width=\"7\"/><rect x=\"1540\" y=\"836\" width=\"300\" height=\"20\" fill=\"#56616A\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And now comes the most important number of this part:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M905 380V750\" stroke=\"#D8352A\" stroke-width=\"18\" stroke-linecap=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work. And if it falls apart below-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1200 520V840\" stroke=\"#D8352A\" stroke-width=\"18\" stroke-linecap=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.62)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 300,
+        "y": 270,
+        "rot": 22
+       },
+       {
+        "t": "@c1>And now comes the most important number of this part:+0.04",
+        "x": 780,
+        "y": 465,
+        "rot": 22
+       },
+       {
+        "t": "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work.+0.04",
+        "x": 800,
+        "y": 474,
+        "rot": 22
+       },
+       {
+        "t": "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work. And if it falls apart below+0.44",
+        "x": 1090,
+        "y": 592,
+        "rot": 22
+       },
+       {
+        "t": "@end",
+        "x": 1090,
+        "y": 592,
+        "rot": 22
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And now comes the most important number of this part:-0.06",
+       "@end"
+      ],
+      "text": "500 feet",
+      "xy": [
+       905,
+       320
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport.-0.06",
+       "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work.+0.04"
+      ],
+      "text": "Not stable? Go around",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work. And if it falls apart below-0.06",
+       "@end"
+      ],
+      "text": "300 feet: at once",
+      "xy": [
+       1330,
+       460
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now comes the most important number of this part: {500|five hundred} feet above the airport. If it is not stable there, on a clear day, then you do not land. You go around. No discussion, no: maybe it will still work. And if it falls apart below {300|three hundred} feet: go around at once.",
+     "cite": [
+      "afh-9-6",
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Why so strict?",
+   "about": "Lee; three small faults add up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@d1>Why so strict? Because down there, you have no time to repair-0.06",
+       "@d1>Why so strict? Because down there, you have no time to repair {5|five} things at once.-0.36"
+      ],
+      "text": "5 things at once",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Why so strict? Because down there, you have no time to repair {5|five} things at once.-0.06",
+       "@end"
+      ],
+      "text": "Too high",
+      "xy": [
+       1340,
+       260
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Why so strict? Because down there, you have no time to repair {5|five} things at once. Too high,-0.06",
+       "@end"
+      ],
+      "text": "+ too fast",
+      "xy": [
+       1340,
+       380
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Why so strict? Because down there, you have no time to repair {5|five} things at once. Too high, too fast,-0.06",
+       "@end"
+      ],
+      "text": "+ too far left",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Why so strict? Because down there, you have no time to repair {5|five} things at once. Too high, too fast, too far to the left: every single one is small. Together, on the last {500|five hundred} feet,-0.06",
+       "@end"
+      ],
+      "text": "= go around",
+      "xy": [
+       1340,
+       650
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Why so strict? Because down there, you have no time to repair {5|five} things at once. Too high, too fast, too far to the left: every single one is small. Together, on the last {500|five hundred} feet, they are too much. The runway will still be there in {5|five} minutes.",
+     "cite": [
+      "afh-9-6",
+      "phak-2-29"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Do the work early",
+   "about": "Maya in the cockpit, calm; Sam is quiet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@e1>And how do you get it calm? You do the work early. The flaps, early. The checklist, before the approach begins.+0.04",
+        "look": "sam",
+        "mood": "smile"
+       },
+       {
+        "t": "@e1>And how do you get it calm? You do the work early. The flaps, early. The checklist, before the approach begins. And a word to Sam: now we are quiet for a moment.+0.04",
+        "look": [
+         -2.748,
+         1.24,
+         1.6
+        ],
+        "mood": "calm"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And how do you get it calm?-0.06",
+       "@e1>And how do you get it calm? You do the work early. The flaps, early. The checklist, before the approach begins. And a word to Sam: now we are quiet for a moment.+0.04"
+      ],
+      "text": "Flaps, checklist: early",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>And how do you get it calm? You do the work early. The flaps, early. The checklist, before the approach begins. And a word to Sam: now we are quiet for a moment.-0.06",
+       "@end"
+      ],
+      "text": "The last mile: only fly",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And how do you get it calm? You do the work early. The flaps, early. The checklist, before the approach begins. And a word to Sam: now we are quiet for a moment. Then on the last mile, there is only one thing left to do. Fly.",
+     "cite": [
+      "afh-9-6",
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: It will still work; Go around. The answer: Go around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Clear day, {500|five hundred} feet above the airport. You are-0.06",
+        "text": "It will still work"
+       },
+       {
+        "t": "@g1>Your turn. Clear day, {500|five hundred} feet above the airport. You are {20|twenty} knots too fast, and still too high.-0.06",
+        "text": "Go around"
+       }
+      ],
+      "q": "500 feet, too fast, too high",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Clear day, {500|five hundred} feet above the airport. You are {20|twenty} knots too fast, and still too high. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Go around.",
+     "cite": [
+      "afh-9-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,743 @@
+{
+ "id": "jd-11-v3",
+ "module": 11,
+ "n": 3,
+ "type": "Watch out",
+ "title": "You hear what you expect",
+ "music": 4,
+ "poster": 62,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The same as every day?",
+   "about": "Maya in the parked airplane listens to the radio and nods",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.962,
+       -0.56,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha. Today, he says something else.+0.04",
+        "mood": "smile",
+        "look": [
+         -1.966,
+         -0.473,
+         0
+        ]
+       },
+       {
+        "t": "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha. Today, he says something else. But Maya hears: runway {27|twenty-seven}, via Alpha.+0.04",
+        "mood": "think",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing:-0.06",
+       "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha.+0.04"
+      ],
+      "text": "Every day: runway 27, via Alpha",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha.-0.06",
+       "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha. Today, he says something else. But Maya hears: runway {27|twenty-seven}, via Alpha.+0.04"
+      ],
+      "text": "Today: something else",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha. Today, he says something else. But Maya hears: runway {27|twenty-seven}, via Alpha. Her ears are fine.-0.06",
+       "@end"
+      ],
+      "text": "Her head finished the sentence",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Maya wants to roll to the runway. Every day, the controller says the same thing: runway {27|twenty-seven}, taxi via Alpha. Today, he says something else. But Maya hears: runway {27|twenty-seven}, via Alpha. Her ears are fine. Her head finished the sentence, before he did.",
+     "cite": [
+      "afh-2",
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The wrong airport",
+   "about": "Night: a runway with lights ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -900,
+      75
+     ],
+     "t": [
+      0,
+      260,
+      0
+     ],
+     "hfov": 36
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "12",
+      "far": "30"
+     },
+     "papi": true,
+     "apt": "big",
+     "lights": 1,
+     "town": 1
+    },
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@b1>That has a name:-0.06",
+       "@b1>That has a name: expectation bias. You see and hear what you expect. It happens to professionals too.+0.04"
+      ],
+      "text": "Expectation bias",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>That has a name: expectation bias. You see and hear what you expect. It happens to professionals too. In January {2014|two thousand fourteen}, an airliner comes in at night.-0.06",
+       "@b1>That has a name: expectation bias. You see and hear what you expect. It happens to professionals too. In January {2014|two thousand fourteen}, an airliner comes in at night. The crew expects its airport, and there is a runway with lights.+0.04"
+      ],
+      "text": "“There it is!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>That has a name: expectation bias. You see and hear what you expect. It happens to professionals too. In January {2014|two thousand fourteen}, an airliner comes in at night. The crew expects its airport, and there is a runway with lights. They land. A nice landing, but at-0.06",
+       "@end"
+      ],
+      "text": "The wrong airport",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "That has a name: expectation bias. You see and hear what you expect. It happens to professionals too. In January {2014|two thousand fourteen}, an airliner comes in at night. The crew expects its airport, and there is a runway with lights. They land. A nice landing, but at the wrong airport.",
+     "cite": [
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Only what fits",
+   "about": "Max points at the light part of the sky; at the other side, dark clouds",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -3.398,
+       0.114,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits. Look, over there, the sky is light. So it is good weather!+0.04",
+        "look": [
+         -1.948,
+         2.626,
+         1.7
+        ],
+        "mood": "think"
+       },
+       {
+        "t": "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits. Look, over there, the sky is light. So it is good weather! And the dark part?+0.04",
+        "look": [
+         -3.398,
+         0.114,
+         1.7
+        ],
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@c1>And it has a brother:-0.06",
+       "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits.+0.04"
+      ],
+      "text": "Confirmation bias",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits.-0.06",
+       "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits. Look, over there, the sky is light. So it is good weather!+0.04"
+      ],
+      "text": "“See? Good weather!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>And it has a brother: confirmation bias. You have a plan, and now you only collect what fits. Look, over there, the sky is light. So it is good weather! And the dark part?-0.06",
+       "@end"
+      ],
+      "text": "“That is nothing”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And it has a brother: confirmation bias. You have a plan, and now you only collect what fits. Look, over there, the sky is light. So it is good weather! And the dark part? Oh, that is nothing. The head pushes away, what it does not want to see.",
+     "cite": [
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three times the same",
+   "about": "Lee; three numbers that must fit: sign, runway, compass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Write it down",
+        "t": "@d1>What helps?-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Read it back",
+        "t": "@d1>What helps? Write the words down.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Compare",
+        "t": "@d1>What helps? Write the words down. Read them back, one by one.+0.14",
+        "q": "Sign, runway, compass",
+        "tq": "@d1>What helps? Write the words down. Read them back, one by one. And then compare.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>What helps? Write the words down. Read them back, one by one. And then compare. The number on the sign, the number on the runway, the number on the compass.-0.06",
+       "@d1>What helps? Write the words down. Read them back, one by one. And then compare. The number on the sign, the number on the runway, the number on the compass. If you expect runway {27|twenty-seven}, the compass must show about {270|two hundred seventy}.+0.04"
+      ],
+      "text": "Runway 27: compass about 270",
+      "xy": [
+       1330,
+       860
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>What helps? Write the words down. Read them back, one by one. And then compare. The number on the sign, the number on the runway, the number on the compass. If you expect runway {27|twenty-seven}, the compass must show about {270|two hundred seventy}.-0.06",
+       "@end"
+      ],
+      "text": "Does not fit? Stop, ask",
+      "xy": [
+       1330,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "What helps? Write the words down. Read them back, one by one. And then compare. The number on the sign, the number on the runway, the number on the compass. If you expect runway {27|twenty-seven}, the compass must show about {270|two hundred seventy}. If something does not fit, stop, and ask.",
+     "cite": [
+      "aim-4-3-18",
+      "afh-2",
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Am I wrong?",
+   "about": "Maya thinks and looks around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@e1>And ask yourself one question that hurts a little: what would show me, that I am wrong?+0.04",
+        "mood": "firm",
+        "look": [
+         -1.948,
+         2.626,
+         1.7
+        ]
+       },
+       {
+        "t": "@e1>And ask yourself one question that hurts a little: what would show me, that I am wrong? Then look for exactly that. And be extra careful when you are tired. The FAA says:+0.04",
+        "mood": "tired",
+        "look": [
+         -2.748,
+         1.24,
+         1.6
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.348,
+       1.933,
+       1.6
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And ask yourself one question that hurts a little:-0.06",
+       "@e1>And ask yourself one question that hurts a little: what would show me, that I am wrong? Then look for exactly that.+0.04"
+      ],
+      "text": "“What would show me that I am wrong?”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>And ask yourself one question that hurts a little: what would show me, that I am wrong? Then look for exactly that. And be extra careful-0.06",
+       "@end"
+      ],
+      "text": "Tired? Check twice",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And ask yourself one question that hurts a little: what would show me, that I am wrong? Then look for exactly that. And be extra careful when you are tired. The FAA says: a tired pilot skips the check, and believes the head.",
+     "cite": [
+      "rmh-6-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Runway 27, Alpha; Runway 9, Alpha 2. The answer: Runway 9, Alpha 2",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Runway 27, Alpha"
+       },
+       {
+        "t": "@g1>Your turn. You always get runway {27|twenty-seven}. Today you hear:-0.06",
+        "text": "Runway 9, Alpha 2"
+       }
+      ],
+      "q": "What did you hear?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You always get runway {27|twenty-seven}. Today you hear: runway {9|nine}, taxi via Alpha {2|two}. What do you read back?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Runway {9|nine}, taxi via Alpha {2|two}.",
+     "cite": [
+      "aim-4-3-18",
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,786 @@
+{
+ "id": "jd-11-v5",
+ "module": 11,
+ "n": 5,
+ "type": "Practice",
+ "title": "Three loud moments: what comes first?",
+ "music": 1,
+ "poster": 24,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The open door",
+   "about": "The door beside Sam stands open a little; Sam is frightened",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {
+      "door_R": 0
+     },
+     "spin": true,
+     "keys": [
+      {
+       "t": "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and+0.04",
+       "door_R": 0.16
+      }
+     ]
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and+0.04",
+        "mood": "wow",
+        "look": "sam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.298,
+       2.02,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and+0.04",
+        "mood": "fear",
+        "look": [
+         1.966,
+         1.405,
+         1.2
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and-0.06",
+       "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and with a bang, the door beside Sam opens. The wind roars. Papers fly. Sam grabs the seat. And both of you stare at the door.+0.04"
+      ],
+      "text": "1. The door is open!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and with a bang, the door beside Sam opens. The wind roars. Papers fly. Sam grabs the seat. And both of you stare at the door.-0.06",
+       "@end"
+      ],
+      "text": "What comes first?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "{3|three} loud moments, and you decide each time: what comes first? Moment {1|one}. You have just taken off, and with a bang, the door beside Sam opens. The wind roars. Papers fly. Sam grabs the seat. And both of you stare at the door. What now?",
+     "cite": [
+      "afh-18-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Leave the door alone",
+   "about": "The Cessna flies on, calm, with the door open a little",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      -3.4,
+      5.4,
+      2.6
+     ],
+     "t": [
+      3.0,
+      0.2,
+      1.4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {
+      "door_R": 0.16
+     },
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@b1>Fly the airplane. A door that is open a little is loud, but the Cessna keeps flying. Leave the door alone. Fly a normal pattern,+0.04",
+        "mood": "calm"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>Fly the airplane. A door that is open a little is loud, but the Cessna keeps flying.+0.04"
+      ],
+      "text": "Fly the airplane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Fly the airplane. A door that is open a little is loud, but the Cessna keeps flying.-0.06",
+       "@b1>Fly the airplane. A door that is open a little is loud, but the Cessna keeps flying. Leave the door alone. Fly a normal pattern, land, and close it on the ground.+0.04"
+      ],
+      "text": "Normal pattern, land, then close it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Fly the airplane. A door that is open a little is loud, but the Cessna keeps flying. Leave the door alone. Fly a normal pattern, land, and close it on the ground. The FAA writes: the door almost never causes the accident. The pilot does, who stops flying because of it.",
+     "cite": [
+      "afh-18-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A black tablet",
+   "about": "Jordan with a black tablet in the cockpit, then looks out",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      2.75,
+      0.25,
+      1.95
+     ],
+     "t": [
+      2.3,
+      -0.35,
+      1.38
+     ],
+     "hfov": 74,
+     "near": 0.05
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "ride+tablet",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "off"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone.+0.04",
+        "mood": "wow"
+       },
+       {
+        "t": "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone. Who was flying in this minute? Better: put it away,+0.04",
+        "mood": "calm",
+        "look": [
+         -3.098,
+         0.634,
+         1.6
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Moment {2|two}. {20|twenty} miles before the airport,-0.06",
+       "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone.+0.04"
+      ],
+      "text": "2. The tablet is black",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone.-0.06",
+       "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone. Who was flying in this minute?+0.04"
+      ],
+      "text": "Who is flying?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone. Who was flying in this minute? Better: put it away,-0.06",
+       "@end"
+      ],
+      "text": "Look out: river, town, map",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Moment {2|two}. {20|twenty} miles before the airport, the tablet goes black. Jordan taps on it, starts it again, and looks for the cable. One minute is gone. Who was flying in this minute? Better: put it away, and look out. There is the river. There is the town. And the paper map is ready.",
+     "cite": [
+      "faa-fly",
+      "phak-2-24"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "All at once on final",
+   "about": "On final approach with the runway ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      1.5,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -2695
+       ],
+       "up": 157.22,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -1195
+       ],
+       "up": 78.61,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "mood": "day",
+    "words": [
+     {
+      "t": [
+       "@d1>Moment {3|three}. Final approach.-0.06",
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway?+0.04"
+      ],
+      "text": "“Cessna 345 …”",
+      "xy": [
+       420,
+       130
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Moment {3|three}. Final approach. The tower talks fast,-0.06",
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway?+0.04"
+      ],
+      "text": "“… 2 miles west …”",
+      "xy": [
+       1480,
+       130
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks:-0.06",
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway?+0.04"
+      ],
+      "text": "“Is that our runway?”",
+      "xy": [
+       960,
+       270
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway?-0.06",
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway? Too much at once. So lift a hand: quiet. Fly.+0.04"
+      ],
+      "text": "3. Quiet. Fly",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway? Too much at once. So lift a hand: quiet. Fly. And if it still does not get calm,-0.06",
+       "@end"
+      ],
+      "text": "Go around: 5 new minutes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Moment {3|three}. Final approach. The tower talks fast, another pilot calls, and Sam asks: is that our runway? Too much at once. So lift a hand: quiet. Fly. And if it still does not get calm, go around. Full power, up again, and you have {5|five} new minutes.",
+     "cite": [
+      "phak-2-24",
+      "afh-9-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Always the same start",
+   "about": "Lee; three lines in their order",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Fly the airplane",
+        "t": "@e1>Did you see it? {3|three} different problems, but the first answer was always the same:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Think",
+        "t": "@e1>Did you see it? {3|three} different problems, but the first answer was always the same: fly the airplane.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Talk",
+        "t": "@e1>Did you see it? {3|three} different problems, but the first answer was always the same: fly the airplane. Then think.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Did you see it?-0.06",
+       "@e1>Did you see it? {3|three} different problems, but the first answer was always the same:-0.36"
+      ],
+      "text": "3 problems, one answer",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Did you see it? {3|three} different problems, but the first answer was always the same: fly the airplane. Then think. Then talk. And what you can do early, do early.",
+     "cite": [
+      "faa-fly",
+      "phak-2-24"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Max thinks about a question; the choices: Search in the book; Fly the airplane. The answer: Fly the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. A red lamp comes on-0.06",
+        "text": "Search in the book"
+       },
+       {
+        "t": "@g1>Your turn. A red lamp comes on that you have never seen before.-0.06",
+        "text": "Fly the airplane"
+       }
+      ],
+      "q": "A red lamp",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A red lamp comes on that you have never seen before. What is the very first thing you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You fly the airplane. Then you look at the lamp.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

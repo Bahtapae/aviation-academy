@@ -1,0 +1,742 @@
+{
+ "id": "jd-11-v1",
+ "module": 11,
+ "n": 1,
+ "type": "Start here",
+ "title": "Fly first. Everything else waits",
+ "music": 2,
+ "poster": 22.5,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Everybody at once",
+   "about": "Maya in the cockpit; the radio, Sam and a lamp want something from her",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment.+0.04",
+        "mood": "think"
+       },
+       {
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks.+0.04",
+        "mood": "worry",
+        "look": [
+         -1.882,
+         0.74,
+         0
+        ]
+       },
+       {
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment.-0.06",
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well.+0.04"
+      ],
+      "text": "“Cessna 345 …”",
+      "xy": [
+       420,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls.-0.06",
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well.+0.04"
+      ],
+      "text": "“What is that?”",
+      "xy": [
+       1500,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks.-0.06",
+       "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well.+0.04"
+      ],
+      "text": "“Blink, blink!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       660,
+       540
+      ],
+      "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well. So pilots learn an order, from the first lesson on:-0.16",
+      "fs": 46,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Aviate",
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well. So pilots learn an order, from the first lesson on:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Navigate",
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well. So pilots learn an order, from the first lesson on: aviate,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Communicate",
+        "t": "@a1>Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well. So pilots learn an order, from the first lesson on: aviate, navigate,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sometimes, everybody wants something from the pilot at the same moment. The radio calls. The passenger asks. A lamp blinks. But a head can only do one thing really well. So pilots learn an order, from the first lesson on: aviate, navigate, communicate.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Aviate",
+   "about": "The Cessna flies straight and level over the land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -8,
+         -9,
+         4300
+        ],
+        "hdg": 300,
+        "bank": 12
+       },
+       {
+        "t": "@b1>Aviate means: fly the airplane. Where is the nose? How fast am I? How high am I?+0.04",
+        "p": [
+         -8.8,
+         -8.5,
+         4300
+        ],
+        "hdg": 300,
+        "bank": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -9.4,
+         -8.2,
+         4300
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "day",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       720
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Aviate",
+        "t": "@b1-0.1",
+        "q": "Fly the airplane",
+        "tq": "@b1>Aviate means:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Aviate means: fly the airplane.-0.06",
+       "@b1>Aviate means: fly the airplane. Where is the nose? How fast am I? How high am I?+0.04"
+      ],
+      "text": "Nose? Speed? Height?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Aviate means: fly the airplane. Where is the nose? How fast am I? How high am I? That comes first, always.-0.06",
+       "@end"
+      ],
+      "text": "The rest may wait",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Aviate means: fly the airplane. Where is the nose? How fast am I? How high am I? That comes first, always. Everything else may wait. Sam may wait. Even an answer to the tower may wait, until the airplane flies safely.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Navigate, communicate",
+   "about": "Lee explains; three words in their order",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Aviate",
+        "t": 0.1,
+        "q": "Fly the airplane"
+       },
+       {
+        "k": "2",
+        "name": "Navigate",
+        "t": "@c1>Number {2|two} is-0.06",
+        "q": "Where am I? Where to?",
+        "tq": "@c1>Number {2|two} is navigate.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Communicate",
+        "t": "@c1>Number {2|two} is navigate. Where am I, and where do I want to go? And only then comes number {3|three},-0.06",
+        "q": "Talk",
+        "tq": "@c1>Number {2|two} is navigate. Where am I, and where do I want to go? And only then comes number {3|three}, communicate:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Number {2|two} is navigate. Where am I, and where do I want to go? And only then comes number {3|three}, communicate: talk. To the tower, to your passenger, to somebody who can help. Talking is important. But no radio call ever kept an airplane in the air.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One small lamp",
+   "about": "Night; three lamps for the wheels, one stays dark; below, a line that goes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      4,
+      -13,
+      6500
+     ],
+     "t": [
+      -24,
+      1,
+      2600
+     ],
+     "hfov": 58
+    },
+    "planes": {},
+    "mood": "night",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"190\" width=\"800\" height=\"330\" rx=\"40\" fill=\"#22282D\"/><circle cx=\"960\" cy=\"285\" r=\"58\" fill=\"#3a4248\" stroke=\"#0d1114\" stroke-width=\"12\"/><circle cx=\"760\" cy=\"420\" r=\"58\" fill=\"#4FD06B\" stroke=\"#0d1114\" stroke-width=\"12\"/><circle cx=\"1160\" cy=\"420\" r=\"58\" fill=\"#4FD06B\" stroke=\"#0d1114\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami.-0.06",
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are {4|four} professionals in the cockpit, and all of them look at the lamp.+0.04"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"285\" r=\"84\" fill=\"none\" stroke=\"#FF6A1F\" stroke-width=\"14\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are {4|four} professionals in the cockpit, and all of them look at the lamp. Nobody flies.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M300 660C760 664 1160 700 1560 880\" fill=\"none\" stroke=\"#D8352A\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M1600 898l-58 8 24-52z\" fill=\"#D8352A\" stroke=\"#D8352A\" stroke-width=\"10\" stroke-linejoin=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are-0.06",
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are {4|four} professionals in the cockpit, and all of them look at the lamp.+0.04"
+      ],
+      "text": "4 heads look at 1 lamp",
+      "xy": [
+       960,
+       640
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are {4|four} professionals in the cockpit, and all of them look at the lamp.-0.06",
+       "@end"
+      ],
+      "text": "Nobody flies",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "This is a true story. In {1972|one thousand nine hundred seventy-two}, a big airliner is close to Miami. One small lamp for the nose wheel is not working. There are {4|four} professionals in the cockpit, and all of them look at the lamp. Nobody flies. Slowly, the airplane goes down into the swamp. {101|one hundred one} people die.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "I fly first",
+   "about": "Maya breathes out and says it out loud",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.882,
+       0.74,
+       0
+      ],
+      "keys": [
+       {
+        "t": "@e1>The lamp was not the danger. The danger was, that nobody watched the airplane anymore. So if something blinks, beeps or breaks,+0.04",
+        "mood": "firm",
+        "look": [
+         -2.748,
+         1.24,
+         1.7
+        ]
+       },
+       {
+        "t": "@e1>The lamp was not the danger. The danger was, that nobody watched the airplane anymore. So if something blinks, beeps or breaks, take a breath, and say it out loud: I fly first.+0.04",
+        "mood": "think",
+        "look": [
+         -1.882,
+         0.74,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The lamp was not the danger. The danger was, that nobody watched the airplane anymore. So if something blinks, beeps or breaks, take a breath, and say it out loud:-0.06",
+       "@end"
+      ],
+      "text": "“I fly first.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The lamp was not the danger. The danger was, that nobody watched the airplane anymore. So if something blinks, beeps or breaks, take a breath, and say it out loud: I fly first. And then, look at the lamp.",
+     "cite": [
+      "faa-fly",
+      "phak-2-24"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Answer the tower; Fly the airplane. The answer: Fly the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You are on final approach, and-0.06",
+        "text": "Answer the tower"
+       },
+       {
+        "t": "@g1>Your turn. You are on final approach, and the tower asks you something. At the same moment,-0.06",
+        "text": "Fly the airplane"
+       }
+      ],
+      "q": "Tower, or wind?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You are on final approach, and the tower asks you something. At the same moment, the wind pushes you to the side. What comes first?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Fly. The answer can wait.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

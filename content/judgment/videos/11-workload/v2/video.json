@@ -1,0 +1,702 @@
+{
+ "id": "jd-11-v2",
+ "module": 11,
+ "n": 2,
+ "type": "Key steps",
+ "title": "What you tell your passenger",
+ "music": 3,
+ "poster": 40,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The first time",
+   "about": "On the ramp: Sam in the right seat looks around, Maya explains",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "open",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam"
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.022,
+       0.212,
+       0.9
+      ],
+      "keys": [
+       {
+        "t": "@a1>Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is. May I touch this?+0.04",
+        "look": [
+         0.953,
+         0.585,
+         -0.4
+        ]
+       },
+       {
+        "t": "@a1>Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is. May I touch this? Where is my belt?+0.04",
+        "mood": "smile",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is.-0.06",
+       "@a1>Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is. May I touch this? Where is my belt?+0.04"
+      ],
+      "text": "“May I touch this?”",
+      "xy": [
+       560,
+       90
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@a1>Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is. May I touch this? Where is my belt? So before every flight, the pilot explains. For the belt, that is even-0.06",
+       "@end"
+      ],
+      "text": "Belt: explain it before the takeoff",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sam sits in a small airplane for the first time. For Maya, everything here is normal. For Sam, nothing is. May I touch this? Where is my belt? So before every flight, the pilot explains. For the belt, that is even the law: how it closes, and how it opens.",
+     "cite": [
+      "cfr-91-107",
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "S, A, F",
+   "about": "Maya; the first three letters of SAFETY",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       90,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "S",
+        "name": "Seat belts",
+        "t": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY.-0.06",
+        "q": "And the seat is locked",
+        "tq": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts,-0.06"
+       },
+       {
+        "k": "A",
+        "name": "Air",
+        "t": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts, and a seat that is locked in its place.-0.06",
+        "q": "And what if I feel sick?",
+        "tq": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts, and a seat that is locked in its place. A for air: where does it come out,-0.06"
+       },
+       {
+        "k": "F",
+        "name": "Fire extinguisher",
+        "t": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts, and a seat that is locked in its place. A for air: where does it come out, and what do you do if you feel sick?-0.06",
+        "q": "Where? How?",
+        "tq": "@b1>The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts, and a seat that is locked in its place. A for air: where does it come out, and what do you do if you feel sick? F for fire extinguisher:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The FAA has a word for the rest, and you never forget it: SAFETY. S for seat belts, and a seat that is locked in its place. A for air: where does it come out, and what do you do if you feel sick? F for fire extinguisher: where is it, and how does it work?",
+     "cite": [
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "E, T, Y",
+   "about": "Maya; the last three letters of SAFETY",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>E for exits. How does the door open, and where do we go, if we have to get out fast? T for traffic and talking: if you see another airplane, tell me.+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       },
+       {
+        "t": "@c1>E for exits. How does the door open, and where do we go, if we have to get out fast? T for traffic and talking: if you see another airplane, tell me. And if I lift my hand, we are quiet.+0.04",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       90,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "E",
+        "name": "Exits",
+        "t": "@c1-0.1",
+        "q": "How? And where to?",
+        "tq": "@c1>E for exits.-0.06"
+       },
+       {
+        "k": "T",
+        "name": "Traffic, talking",
+        "t": "@c1>E for exits. How does the door open, and where do we go, if we have to get out fast?-0.06",
+        "q": "Tell me. Or be quiet",
+        "tq": "@c1>E for exits. How does the door open, and where do we go, if we have to get out fast? T for traffic and talking: if you see another airplane,-0.06"
+       },
+       {
+        "k": "Y",
+        "name": "Your questions",
+        "t": "@c1>E for exits. How does the door open, and where do we go, if we have to get out fast? T for traffic and talking: if you see another airplane, tell me. And if I lift my hand, we are quiet.+0.14"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "E for exits. How does the door open, and where do we go, if we have to get out fast? T for traffic and talking: if you see another airplane, tell me. And if I lift my hand, we are quiet. And Y for: your questions.",
+     "cite": [
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The quiet minutes",
+   "about": "The Cessna climbs away from the runway; two parts of a flight are marked as quiet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "line",
+      "box": [
+       140,
+       470,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1640,
+      "pts": [
+       {
+        "t": 0.1,
+        "x": 0.04,
+        "text": "Takeoff"
+       },
+       {
+        "t": 0.1,
+        "x": 0.5,
+        "text": "On the way"
+       },
+       {
+        "t": 0.1,
+        "x": 0.96,
+        "text": "Landing"
+       }
+      ],
+      "keys": [
+       {
+        "t": 0.1,
+        "x": 0.13
+       },
+       {
+        "t": "@end",
+        "x": 0.86
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Quiet? Yes.-0.06",
+       "@end"
+      ],
+      "text": "Quiet",
+      "xy": [
+       330,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Quiet? Yes. From the takeoff until you are up,-0.06",
+       "@end"
+      ],
+      "text": "Quiet",
+      "xy": [
+       1590,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Quiet? Yes. From the takeoff until you are up, and again before the landing, nobody talks about the lunch. Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "Sterile cockpit: only what the flight needs",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Quiet? Yes. From the takeoff until you are up, and again before the landing, nobody talks about the lunch. Pilots call this a sterile cockpit. It is not unfriendly. In these minutes, the pilot has the most to do, and the ground is very close.",
+     "cite": [
+      "phak-2-25",
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A second pair of eyes",
+   "about": "In flight: Sam looks out of the window and points",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.898,
+       2.712,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@e1>But do not turn your passenger into a suitcase. Sam has {2|two} good eyes. Sam can look for other airplanes,+0.04",
+        "mood": "happy",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>But do not turn your passenger into a suitcase. Sam has {2|two} good eyes.-0.06",
+       "@e1>But do not turn your passenger into a suitcase. Sam has {2|two} good eyes. Sam can look for other airplanes, and hold the map.+0.04"
+      ],
+      "text": "“Airplane, over there!”",
+      "xy": [
+       560,
+       90
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>But do not turn your passenger into a suitcase. Sam has {2|two} good eyes. Sam can look for other airplanes, and hold the map. Then Maya has one thing less to do. A passenger who knows what is going on,-0.06",
+       "@end"
+      ],
+      "text": "A real help",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "But do not turn your passenger into a suitcase. Sam has {2|two} good eyes. Sam can look for other airplanes, and hold the map. Then Maya has one thing less to do. A passenger who knows what is going on, is a real help up there.",
+     "cite": [
+      "phak-2-25",
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Right now; Later, up high. The answer: Later, up high",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. {300|three hundred} feet above the ground, just after the takeoff. Sam wants-0.06",
+        "text": "Right now"
+       },
+       {
+        "t": "@g1>Your turn. {300|three hundred} feet above the ground, just after the takeoff. Sam wants to tell a joke.-0.06",
+        "text": "Later, up high"
+       }
+      ],
+      "q": "A joke?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. {300|three hundred} feet above the ground, just after the takeoff. Sam wants to tell a joke. When is a good moment for it?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Later, up high, when there is time.",
+     "cite": [
+      "phak-2-25",
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

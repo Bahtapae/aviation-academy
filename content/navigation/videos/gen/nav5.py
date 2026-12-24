@@ -34,7 +34,7 @@ def v1():
 
 
 def v2():
-    v = NAV(F + '/v2', 5, 2, 'Key terms', 'Course, heading, track', music=3, poster=25); S, E = v.S, v.E
+    v = NAV(F + '/v2', 5, 2, 'Key terms', 'Course, heading, track', music=3, poster=9.5); S, E = v.S, v.E
     a1 = v.n('a1', 'Three words. They sound almost the same, and students mix them up all the time. Course. Heading. Track. Here is the difference, once and for all.', 'phak-16-9')
     v.sh('LIST', 'Three words', 'Three large words appear one after the other: course, heading, track; the Cessna flies behind them', nav(SIDE9, {'you': fly((0, (-6.0, 1.0, 5200), 276), (13, (-6.6, 1.06, 5200), 276), k=REAL, drop=False)}, trees=False, words=[lab([S('a1', 'Course', -.1), '@end'], 'Course', x=420, y=170, kind='big hot', fs=92), lab([S('a1', 'Heading', -.1), '@end'], 'Heading', x=960, y=170, kind='big', fs=92), lab([S('a1', 'Track', -.1), '@end'], 'Track', x=1480, y=170, kind='big', fs=92, color='blue')]), [a1], sfx=[snd('engine', -22)])
     G = html([.02, '@end'], ground(road=False)); LN = html([.05, '@end'], '<path d="M1700 540H230" stroke="#fff" stroke-width="26"/><path d="M1700 540H230" stroke="#FF5E1A" stroke-width="14" stroke-dasharray="46 26"/><circle cx="1700" cy="540" r="26" fill="#1257C4" stroke="#fff" stroke-width="7"/><circle cx="230" cy="540" r="26" fill="#C01C78" stroke="#fff" stroke-width="7"/>')

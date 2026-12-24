@@ -40,7 +40,7 @@ def v1():
 
 
 def v2():
-    v = NAV(F + '/v2', 3, 2, 'Key terms', 'What an airport sign tells you', music=1, poster=20); S, E = v.S, v.E
+    v = NAV(F + '/v2', 3, 2, 'Key terms', 'What an airport sign tells you', music=1, poster=27); S, E = v.S, v.E
     a1 = v.n('a1', 'This is Aviationary Field, with its two runways, its tower and its fuel pumps. The chart puts all of that into one small sign and three lines of text. You only have to learn to read it.', 'cug-14')
     v.sh('SCENE', 'An airport from the air', 'Aviationary Field in 3D with its two runways; then the piece of chart with its sign and text', nav(cam((-.75, -1.05, 2500), (.0, .42, 1450), 50), {'you': fly((0, (-.6, -.35, 2050), 30), (15, (-.28, .2, 2050), 30), k=.035, drop=False)}, treesR=1.4, words=[lab([.3, S('a1', 'The chart puts')], 'Aviationary Field', x=430, fs=66)], cards=[sec(around(2.4, 3.5, 11), t=S('a1', 'The chart puts'), box=(1000, 300, 860), h=600, s=2.9)]), [a1], sfx=[snd('wind', -22)])
     b1 = v.n('b1', 'Look at the color first. Blue: this airport has a control tower. Magenta: no control tower. One color, and you already know if you talk to a tower, or to the other pilots.', 'cug-15')
@@ -64,7 +64,7 @@ def v2():
 
 
 def v3():
-    v = NAV(F + '/v3', 3, 3, 'How it works', 'The right chart, and a fresh one', music=2, poster=16); S, E = v.S, v.E
+    v = NAV(F + '/v3', 3, 3, 'How it works', 'The right chart, and a fresh one', music=2, poster=33); S, E = v.S, v.E
     a1 = v.n('a1', 'Last month this field was empty. Today a tall steel tower stands on it. Is it on your chart? That depends on one thing: how old your chart is. An old chart shows an old world.', 'aim-7-6-4', 'cug-43')
     v.sh('SCENE', 'Something new', 'The radio tower in 3D; at first the field is seen alone, then the tower', nav(cam((-6.9, -3.72, 1690), (-7.40, -3.16, 1700), 48), {'you': fly((0, (-7.8, -2.72, 2050), 86), (13, (-7.2, -2.66, 2050), 86), k=.07, drop=False)}, treesR=1.6, words=[lab([S('a1', 'Today a'), S('a1', 'Is it on')], 'A new tower', x=440, fs=72), lab([S('a1', 'Is it on'), '@end'], 'Is it on your chart?', x=520, fs=72, kind='big hot')]), [a1], sfx=[snd('wind', -24)])
     b1 = v.n('b1', 'The FAA prints a new edition every 56 days. That is 8 weeks. The date stands on the front of the chart. Before every flight, look at it: has a new one come out? Then the old one stays at home. And if you fly with a tablet: the same rule. The chart in the app has a date, too.', 'cug-43')
@@ -87,7 +87,7 @@ def v3():
 
 
 def v4():
-    v = NAV(F + '/v4', 3, 4, 'Watch it done', 'Choose your checkpoints', music=3, poster=30); S, E = v.S, v.E
+    v = NAV(F + '/v4', 3, 4, 'Watch it done', 'Choose your checkpoints', music=3, poster=82); S, E = v.S, v.E
     a1 = v.n('a1', 'You are flying west. Which of these things tell you exactly where you are? The highway? A farm? That mountain? Some are great. Some are useless. The ones you pick before the flight are called checkpoints. They are like the stops of a train: you know their order, and you know which one comes next.', 'phak-16-12')
     v.sh('SCENE', 'What do you see?', 'From behind the Cessna, looking west to the Ridge: highway, town, fields', nav(cam((-6.0, -3.4, 5600), (-14.2, 2.2, 3100), 54), {'you': fly((0, (-7.6, .1, 5000), 276), (15, (-10.0, .5, 5000), 276), k=.42, drop=False)}, trees=False, words=[lab([S('a1', 'Which of'), S('a1', 'The ones')], 'Where am I?', fs=80), lab([S('a1', 'checkpoints', -.2), '@end'], 'Checkpoints', fs=84, kind='big hot')]), [a1], sfx=[snd('engine', -22)])
     b1 = v.n('b1', 'A good checkpoint has three things. One: it is big, or easy to see. Two: something beside it proves that it is the right one. A town, plus a river. A pass, with a highway through it. Three: it is close to your line, so you can see it without leaving your way.', 'phak-16-12')

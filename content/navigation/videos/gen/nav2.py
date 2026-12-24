@@ -121,7 +121,7 @@ def v4():
 
 
 def v5():
-    v = NAV(F + '/v5', 2, 5, 'Mistakes and recap', 'Towers: two numbers, and wires you cannot see', music=0, poster=20); S, E = v.S, v.E
+    v = NAV(F + '/v5', 2, 5, 'Mistakes and recap', 'Towers: two numbers, and wires you cannot see', music=0, poster=36.5); S, E = v.S, v.E
     a1 = v.n('a1', 'Mountains are easy to see. This is not. A radio tower: thin steel, as high as a tall building. It stands south of your line, and from a mile away you may not notice it.', 'phak-16-12', 'aim-7-6-4')
     v.sh('SCENE', 'A radio tower', 'The radio tower close up with its wires, fields behind it; the Cessna passes at a safe distance', nav(cam((-7.06, -3.62, 1660), (-7.40, -3.16, 1735), 46), {'you': fly((0, (-7.72, -2.72, 2050), 86), (13, (-7.22, -2.66, 2050), 86), k=.07, drop=False)}, treesR=1.6, words=[lab([S('a1', 'A radio tower'), '@end'], 'A radio tower', x=520, y=150, fs=70, kind='big hot')]), [a1], sfx=[snd('wind', -24)])
     b1 = v.n('b1', 'On the chart, it is this small sign, like a tent with a dot. And beside it, two numbers. The upper one: 1,812 feet. That is the top of the tower, above the sea. The one in brackets: 305 feet. That is how tall it stands, above the ground.', 'cug-11')

@@ -63,7 +63,7 @@ def v2():
 
 CAB15 = [snd('cabin', -22)]
 def v3():
-    v = NAV(F + '/v3', 15, 3, 'Watch it done', 'To Northfork', music=4, poster=48); S, E = v.S, v.E
+    v = NAV(F + '/v3', 15, 3, 'Watch it done', 'To Northfork', music=4, poster=57); S, E = v.S, v.E
     ROW = lambda name, val, t: R9('k', name, val, t)
     a1 = v.n('a1', 'It is 10:07. You turned to the north over Highway 26. The smoke is behind your left wing. Now, on the way, you make the numbers better. One after the other. And between two numbers, you always look outside.', 'phak-16-34')
     v.sh('SCENE', 'On the way to Northfork', 'The Cessna flies north over farmland, the Ridge at its left', nav(cam((-8.35, .35, 4800), (-9.0, 4.4, 3300), 56), {'you': fly((0, (-8.85, 1.25, 4500), 14), (17, (-8.5, 2.7, 4600), 14), k=.17, drop=False)}, words=[lab([S('a1', '10:07', -.1), '@end'], '10:07, Highway 26', y=130, fs=66), lab([S('a1', 'One after', -.1), '@end'], 'Now the numbers', y=270, kind='big hot', fs=70)]), [a1], sfx=ENG12)
@@ -98,7 +98,7 @@ def v4():
 
 
 def v5():
-    v = NAV(F + '/v5', 15, 5, 'Practice and recap', 'Lost, found, and the whole section', music=1, poster=60); S, E = v.S, v.E
+    v = NAV(F + '/v5', 15, 5, 'Practice and recap', 'Lost, found, and the whole section', music=1, poster=55); S, E = v.S, v.E
     a1 = v.n('a1', 'One last practice. You flew over the Ridge a while ago. It is hazy. By now you should see Cedar Flats, but there is only farmland. You hold your heading, and you tune the VOR.', 'phak-16-34')
     v.sh('SCENE', 'Only farmland', 'Out of the window: haze and fields', view(-26.2, 7.2, 3900, 275, haze=.85, words=[lab([S('a1', 'only farmland', -.1), S('a1', 'You hold')], 'Where is Cedar Flats?', y=140, fs=70), lab([S('a1', 'You hold', -.1), '@end'], 'Heading. Then the VOR', y=140, kind='big hot', fs=72)]), [a1], sfx=ENG12)
     b1 = v.n('b1', 'You hear the Morse code, it is the right station. You turn the knob. The needle stands in the middle at ~295, with FROM. So you draw the line ~295 on your chart. You are somewhere on this line. One line, half an answer. You know that already.', 'phak-16-34', 'phak-16-25')

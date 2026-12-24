@@ -1,0 +1,897 @@
+{
+ "id": "nv-14-v3",
+ "module": 14,
+ "n": 3,
+ "type": "How it works",
+ "title": "The straight line does not see mountains",
+ "music": 4,
+ "poster": 36,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Here, and there",
+   "about": "Two points on a blue sky picture and one straight pink line between them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><circle cx=\"330\" cy=\"830\" r=\"34\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"9\"/><circle cx=\"1560\" cy=\"270\" r=\"34\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"9\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a1>You press one button, and the box-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M330 830L1560 270\" stroke=\"#fff\" stroke-width=\"24\"/><path d=\"M330 830L1560 270\" stroke=\"#E8509F\" stroke-width=\"14\"/><circle cx=\"330\" cy=\"830\" r=\"34\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"9\"/><circle cx=\"1560\" cy=\"270\" r=\"34\" fill=\"#C01C78\" stroke=\"#fff\" stroke-width=\"9\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You press one button, and the box draws a line to your airport. Straight, and exact. But that line is not clever. It knows only two places:-0.06",
+       "@end"
+      ],
+      "text": "Here",
+      "xy": [
+       330,
+       940
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>You press one button, and the box draws a line to your airport. Straight, and exact. But that line is not clever. It knows only two places: here, and-0.06",
+       "@end"
+      ],
+      "text": "There",
+      "xy": [
+       1560,
+       160
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>You press one button, and the box draws a line to your airport. Straight, and exact. But that line is not clever. It knows only two places: here, and there.-0.06",
+       "@end"
+      ],
+      "text": "And in between?",
+      "xy": [
+       1120,
+       690
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You press one button, and the box draws a line to your airport. Straight, and exact. But that line is not clever. It knows only two places: here, and there. It does not look at what is in between.",
+     "cite": [
+      "phak-16-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pine Hollow to Northfork",
+   "about": "The chart: a pink straight line from Pine Hollow to Northfork runs over the mountains",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.7,
+      "view": [
+       -43.5,
+       -12.76,
+       22.5,
+       24.36
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@b1>Look at this example. You are in-0.06",
+         null
+        ],
+        "x": -21,
+        "y": -10,
+        "r": 54,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@b1>Look at this example. You are in Pine Hollow, and you want to go to-0.06",
+         null
+        ],
+        "x": -3,
+        "y": 21,
+        "r": 54,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@b1>Look at this example. You are in Pine Hollow, and you want to go to Northfork. Direct to. {36|thirty-six} miles. The line goes right-0.06",
+         null
+        ],
+        "x": -13.2,
+        "y": 3.4,
+        "r": 90
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         "@b1>Look at this example. You are in Pine Hollow, and you want to go to Northfork.-0.06",
+         null
+        ],
+        "pts": [
+         [
+          -21,
+          -10
+         ],
+         [
+          -3,
+          21
+         ]
+        ],
+        "tone": "hot",
+        "d": 1.2
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look at this example. You are in Pine Hollow, and you want to go to Northfork. Direct to.-0.06",
+       "@end"
+      ],
+      "text": "36 miles",
+      "xy": [
+       1500,
+       140
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Look at this example. You are in Pine Hollow, and you want to go to Northfork. Direct to. {36|thirty-six} miles. The line goes right over the Ridge, where the ground reaches-0.06",
+       "@end"
+      ],
+      "text": "Ground: over 5,000 ft",
+      "xy": [
+       1420,
+       280
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at this example. You are in Pine Hollow, and you want to go to Northfork. Direct to. {36|thirty-six} miles. The line goes right over the Ridge, where the ground reaches more than {5,000|five thousand} feet.",
+     "cite": [
+      "cug-12",
+      "phak-16-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Into the rock",
+   "about": "3D: a pink line runs into the wall of the Ridge; the Cessna flies along it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -16.9,
+      -10.2,
+      7200
+     ],
+     "t": [
+      -13.6,
+      1.6,
+      4100
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.95,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -17.6,
+         -4.15,
+         4500
+        ],
+        "hdg": 30
+       },
+       {
+        "t": 17,
+        "p": [
+         -15.4,
+         -0.36,
+         4500
+        ],
+        "hdg": 30
+       }
+      ],
+      "drop": false
+     }
+    },
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "path": [
+       [
+        -21.0,
+        -10.0,
+        4500
+       ],
+       [
+        -20.55,
+        -9.225,
+        4500
+       ],
+       [
+        -20.1,
+        -8.45,
+        4500
+       ],
+       [
+        -19.65,
+        -7.675,
+        4500
+       ],
+       [
+        -19.2,
+        -6.9,
+        4500
+       ],
+       [
+        -18.75,
+        -6.125,
+        4500
+       ],
+       [
+        -18.3,
+        -5.35,
+        4500
+       ],
+       [
+        -17.85,
+        -4.575,
+        4500
+       ],
+       [
+        -17.4,
+        -3.8,
+        4500
+       ],
+       [
+        -16.95,
+        -3.0250000000000004,
+        4500
+       ],
+       [
+        -16.5,
+        -2.25,
+        4500
+       ],
+       [
+        -16.05,
+        -1.4749999999999996,
+        4500
+       ],
+       [
+        -15.6,
+        -0.6999999999999993,
+        4500
+       ],
+       [
+        -15.15,
+        0.07499999999999929,
+        4500
+       ],
+       [
+        -14.7,
+        0.8499999999999996,
+        4500
+       ],
+       [
+        -14.25,
+        1.625,
+        4500
+       ],
+       [
+        -13.8,
+        2.4000000000000004,
+        4500
+       ],
+       [
+        -13.35,
+        3.1750000000000007,
+        4500
+       ],
+       [
+        -12.9,
+        3.9499999999999993,
+        4500
+       ]
+      ],
+      "head": false,
+      "dur": 0.1,
+      "color": "#E8509F",
+      "w": 10
+     }
+    ],
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@c1>And this is how it looks from the air. If you follow the line at {4,500|four thousand five hundred} feet, you fly-0.06",
+       "@end"
+      ],
+      "text": "Into the rock!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>And this is how it looks from the air. If you follow the line at {4,500|four thousand five hundred} feet, you fly into the rock. The box would still say: everything is perfect, you are-0.06",
+       "@end"
+      ],
+      "text": "But: exactly on the line",
+      "xy": [
+       960,
+       950
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And this is how it looks from the air. If you follow the line at {4,500|four thousand five hundred} feet, you fly into the rock. The box would still say: everything is perfect, you are exactly on the line.",
+     "cite": [
+      "phak-16-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "First the chart",
+   "about": "Three questions in a list",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       330,
+       260,
+       1260
+      ],
+      "t": "@d1>So first the chart, then the box. Look along the line.-0.36",
+      "fs": 64,
+      "items": [
+       {
+        "t": "@d1>So first the chart, then the box. Look along the line.-0.06",
+        "name": "How high is the ground?",
+        "ok": true,
+        "vt": "@d1>So first the chart, then the box. Look along the line.-0.06"
+       },
+       {
+        "t": "@d1>So first the chart, then the box. Look along the line. How high is the ground?-0.06",
+        "name": "Which airspace?",
+        "ok": true,
+        "vt": "@d1>So first the chart, then the box. Look along the line. How high is the ground?-0.06"
+       },
+       {
+        "t": "@d1>So first the chart, then the box. Look along the line. How high is the ground? Which airspace is there?-0.06",
+        "name": "Where could I land?",
+        "ok": true,
+        "vt": "@d1>So first the chart, then the box. Look along the line. How high is the ground? Which airspace is there?-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "First the chart, then the box",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So first the chart, then the box. Look along the line. How high is the ground? Which airspace is there? Where could you land? This is your job. The box does not do it for you.",
+     "cite": [
+      "phak-16-32",
+      "phak-16-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One waypoint in between",
+   "about": "The chart: the pink line stays pale; a new way with a corner at the VOR near Aviationary",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.7,
+      "view": [
+       -43.5,
+       -12.76,
+       22.5,
+       24.36
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@e1>Then you choose a better way. Put-0.06",
+         null
+        ],
+        "x": 0.9,
+        "y": -0.7,
+        "r": 62
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         0.05,
+         "@e1>Then you choose a better way. Put one waypoint in between: the VOR at Aviationary.+0.04"
+        ],
+        "pts": [
+         [
+          -21,
+          -10
+         ],
+         [
+          -3,
+          21
+         ]
+        ],
+        "tone": "blue",
+        "d": 0.1
+       },
+       {
+        "t": [
+         "@e1>Then you choose a better way. Put one waypoint in between:-0.06",
+         null
+        ],
+        "pts": [
+         [
+          -21,
+          -10
+         ],
+         [
+          0.9,
+          -0.7
+         ]
+        ],
+        "tone": "hot",
+        "d": 1.2
+       },
+       {
+        "t": [
+         "@e1>Then you choose a better way. Put one waypoint in between:+1.14",
+         null
+        ],
+        "pts": [
+         [
+          0.9,
+          -0.7
+         ],
+         [
+          -3,
+          21
+         ]
+        ],
+        "tone": "hot",
+        "d": 1.2
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Then you choose a better way. Put-0.06",
+       "@e1>Then you choose a better way. Put one waypoint in between: the VOR at Aviationary.+0.04"
+      ],
+      "text": "One waypoint in between",
+      "xy": [
+       1450,
+       930
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>Then you choose a better way. Put one waypoint in between: the VOR at Aviationary. Now it is-0.06",
+       "@end"
+      ],
+      "text": "46 miles: 10 more",
+      "xy": [
+       1450,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>Then you choose a better way. Put one waypoint in between: the VOR at Aviationary. Now it is {46|forty-six} miles, {10|ten} more than before. But the high mountains-0.26",
+       "@end"
+      ],
+      "text": "No high mountains",
+      "xy": [
+       1450,
+       930
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Then you choose a better way. Put one waypoint in between: the VOR at Aviationary. Now it is {46|forty-six} miles, {10|ten} more than before. But the high mountains are gone. That is a few minutes, for a safe and easy flight.",
+     "cite": [
+      "phak-16-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Eyes outside",
+   "about": "From the pilot seat: farmland and the Ridge outside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": 0,
+     "pitch": -6,
+     "hfov": 72
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         4500
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 10,
+        "p": [
+         -6.3,
+         0.65,
+         4500
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>And do this-0.06",
+       "@f1>And do this on the ground, before the flight. Type in the route, check every point on the chart, and learn the buttons.+0.04"
+      ],
+      "text": "Prepare it on the ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@f1>And do this on the ground, before the flight. Type in the route, check every point on the chart, and learn the buttons. In the air,-0.06",
+       "@end"
+      ],
+      "text": "Eyes outside!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And do this on the ground, before the flight. Type in the route, check every point on the chart, and learn the buttons. In the air, your eyes belong outside, not on the screen.",
+     "cite": [
+      "phak-16-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A pink line through an area with a blue edge; the answer: no",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(460 170)\"><rect width=\"1000\" height=\"440\" rx=\"26\" fill=\"#DCE7C4\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M330 70H700L760 370H290Z\" fill=\"#1D5FA8\" opacity=\".16\"/><path d=\"M330 70H700L760 370H290Z\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"12\"/><path d=\"M345 86H686L740 354H310Z\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-dasharray=\"4 12\"/><path d=\"M60 330L940 110\" stroke=\"#E8509F\" stroke-width=\"13\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "svg": "<circle cx=\"970\" cy=\"392\" r=\"74\" fill=\"#C62A1F\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M940 362L1000 422M1000 362L940 422\" stroke=\"#fff\" stroke-width=\"18\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       680,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "May you?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "No!",
+      "xy": [
+       960,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 120
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The line of the GPS goes through a restricted area. Does that mean that you may fly there?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "h1",
+     "text": "No! The box does not ask for permission.",
+     "cite": [
+      "phak-16-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

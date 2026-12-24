@@ -1,0 +1,968 @@
+{
+ "id": "nv-14-v5",
+ "module": 14,
+ "n": 5,
+ "type": "Radar help and recap",
+ "title": "Someone watches with you",
+ "music": 1,
+ "poster": 35,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts.",
+  "The code 4211 is made up for these videos, as in Section 7."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A radar screen",
+   "about": "A radar screen with a few dots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.5,
+          "y": 0.5
+         },
+         {
+          "t": "@end",
+          "x": 0.43,
+          "y": 0.49
+         }
+        ],
+        "tag": []
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>There is one more helper, and this one is a human. A controller sits in front of a radar screen. And if you ask, the controller also watches over you. Pilots call this-0.06"
+      ],
+      "text": "One more helper",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>There is one more helper, and this one is a human. A controller sits in front of a radar screen. And if you ask, the controller also watches over you. Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "Flight following",
+      "xy": [
+       1430,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "There is one more helper, and this one is a human. A controller sits in front of a radar screen. And if you ask, the controller also watches over you. Pilots call this flight following.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ask for it",
+   "about": "The radar screen; your call is written beside it; then one dot gets your name",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.38,
+          "y": 0.48
+         },
+         {
+          "t": "@end",
+          "x": 0.32,
+          "y": 0.47
+         }
+        ],
+        "tag": [
+         {
+          "t": "@b2>You get a code for your transponder. And now+0.04",
+          "l1": "172AV",
+          "l2": "4,500"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "chat",
+      "box": [
+       1000,
+       200,
+       860
+      ],
+      "t": 0.2,
+      "fs": 46,
+      "h": 420
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>You get-0.06",
+       "@end"
+      ],
+      "text": "Code 4211: that is you",
+      "xy": [
+       1430,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "six miles west of Aviationary,",
+        "t": "@y1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "a",
+        "s": "four thousand five hundred,",
+        "t": "@y1>Cessna One Seven Two Alpha Victor, six miles west of Aviationary,"
+       },
+       {
+        "k": "t",
+        "s": "to Cedar Flats,",
+        "t": "@y1>Cessna One Seven Two Alpha Victor, six miles west of Aviationary, four thousand five hundred,"
+       },
+       {
+        "k": "w",
+        "s": "request flight following.",
+        "t": "@y1>Cessna One Seven Two Alpha Victor, six miles west of Aviationary, four thousand five hundred, to Cedar Flats,"
+       }
+      ],
+      "hl": [
+       "w:hl"
+      ],
+      "strip": false
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You know the calls from Section {7|seven}. You say who you are, where you are, and where you want to go.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "gap": 0.3
+    },
+    {
+     "id": "y1",
+     "text": "Cessna One Seven Two Alpha Victor, six miles west of Aviationary, four thousand five hundred, to Cedar Flats, request flight following.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "b2",
+     "text": "You get a code for your transponder. And now the controller knows which dot is you.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Help, not a guarantee",
+   "about": "From the pilot seat: the land outside, another airplane ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": 6,
+     "pitch": -5,
+     "hfov": 70
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         4500
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 16,
+        "p": [
+         -6.5,
+         0.67,
+         4500
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     },
+     "p2": {
+      "k": 0.02,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.42,
+         0.8,
+         4560
+        ],
+        "hdg": 200
+       },
+       {
+        "t": 16,
+        "p": [
+         -6.62,
+         0.4,
+         4560
+        ],
+        "hdg": 200
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>What does the controller do for you?-0.06",
+       "@c1>What does the controller do for you? Tell you about other airplanes near your way. Maybe one that you did not see. But it is only help. Controllers can be busy, and say no.+0.04"
+      ],
+      "text": "Tells you about traffic",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>What does the controller do for you? Tell you about other airplanes near your way. Maybe one that you did not see. But it is only help. Controllers can be busy, and say no.-0.06",
+       "@end"
+      ],
+      "text": "You still look outside",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What does the controller do for you? Tell you about other airplanes near your way. Maybe one that you did not see. But it is only help. Controllers can be busy, and say no. And looking outside is still your job, not theirs.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "3 rules",
+   "about": "Three rules in a list, then the code 1200",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "3 rules",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>There are {3|three} rules.-0.06",
+       "@end"
+      ],
+      "text": "1  Stay on the frequency",
+      "xy": [
+       960,
+       300
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>There are {3|three} rules. Stay on the frequency, and listen all the time.-0.06",
+       "@end"
+      ],
+      "text": "2  New altitude: say it first",
+      "xy": [
+       960,
+       440
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>There are {3|three} rules. Stay on the frequency, and listen all the time. Say it before you change your altitude.-0.06",
+       "@end"
+      ],
+      "text": "3  Leaving: say it first",
+      "xy": [
+       960,
+       580
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>There are {3|three} rules. Stay on the frequency, and listen all the time. Say it before you change your altitude. And before you leave the frequency, tell the controller. Then set the code-0.16",
+       "@end"
+      ],
+      "text": "Then: code 1200",
+      "xy": [
+       960,
+       770
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "There are {3|three} rules. Stay on the frequency, and listen all the time. Say it before you change your altitude. And before you leave the frequency, tell the controller. Then set the code {1200|one thousand two hundred} again.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The person who can find you",
+   "about": "The radar screen: your dot gets a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "scope",
+      "box": [
+       60,
+       60,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 900,
+      "h": 960,
+      "tg": [
+       {
+        "id": "o1",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.2,
+          "y": 0.3
+         },
+         {
+          "t": "@end",
+          "x": 0.27,
+          "y": 0.34
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o2",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.84,
+          "y": 0.2
+         },
+         {
+          "t": "@end",
+          "x": 0.8,
+          "y": 0.25
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "o3",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.3,
+          "y": 0.78
+         },
+         {
+          "t": "@end",
+          "x": 0.33,
+          "y": 0.7
+         }
+        ],
+        "tone": "#8FD3C4"
+       },
+       {
+        "id": "me",
+        "keys": [
+         {
+          "t": 0,
+          "x": 0.28,
+          "y": 0.465
+         },
+         {
+          "t": "@end",
+          "x": 0.22,
+          "y": 0.455
+         }
+        ],
+        "tag": [
+         {
+          "t": 0,
+          "l1": "172AV",
+          "l2": "4,500"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And the best part: if you ever get lost, this is the person who-0.06",
+       "@end"
+      ],
+      "text": "Can find you",
+      "xy": [
+       1430,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And the best part: if you ever get lost, this is the person who can find you. More about that in the next module.",
+     "cite": [
+      "aim-6-2-1",
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question; the answer: tell the controller",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       420,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "What comes first?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@g1>Your turn. You see-0.06"
+      ],
+      "text": "Your turn",
+      "xy": [
+       960,
+       230
+      ],
+      "kind": "big",
+      "fs": 90
+     },
+     {
+      "t": [
+       "@g1>Your turn. You see-0.06",
+       "@end"
+      ],
+      "text": "Cedar Flats in sight",
+      "xy": [
+       960,
+       230
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "Tell the controller",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You see Cedar Flats, and you want to change to its frequency. What comes first?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "h1",
+     "text": "You tell the controller.",
+     "cite": [
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Recap",
+   "about": "The Cessna over the mountains; three sentences",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.5,
+      -6.5,
+      13500
+     ],
+     "t": [
+      -14,
+      3,
+      3200
+     ],
+     "hfov": 50
+    },
+    "planes": {
+     "you": {
+      "k": 0.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -8.4,
+         0.87,
+         5600
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 12,
+        "p": [
+         -12.0,
+         1.24,
+         5600
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@f1>So:-0.06",
+       "@end"
+      ],
+      "text": "1  GPS: good, but not alone",
+      "xy": [
+       440,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So: GPS shows you where you are, but it can be wrong.-0.06",
+       "@end"
+      ],
+      "text": "2  First the chart",
+      "xy": [
+       440,
+       242
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@f1>So: GPS shows you where you are, but it can be wrong. First the chart, then the line.-0.06",
+       "@end"
+      ],
+      "text": "3  A controller can help",
+      "xy": [
+       440,
+       354
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So: GPS shows you where you are, but it can be wrong. First the chart, then the line. And a controller can watch with you. But you stay the pilot.",
+     "cite": [
+      "phak-16-32",
+      "aim-4-1-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

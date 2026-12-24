@@ -1,0 +1,682 @@
+{
+ "id": "nv-15-v4",
+ "module": 15,
+ "n": 4,
+ "type": "Lost",
+ "title": "What you do, in the right order",
+ "music": 0,
+ "poster": 70,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Nothing fits",
+   "about": "Out of the window: haze and fields without any landmark",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -20.4,
+      9.6,
+      3900
+     ],
+     "t": [
+      -24.73012701892219,
+      12.1,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -19.53397459621556,
+         9.1,
+         3900
+        ],
+        "hdg": 300
+       },
+       {
+        "t": 20,
+        "p": [
+         -19.620577136594004,
+         9.15,
+         3900
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "haze": 0.9,
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>And one day it happens. You look down, you look at the chart, and nothing fits.-0.06",
+       "@a1>And one day it happens. You look down, you look at the chart, and nothing fits. You are lost. That happens to good pilots, too. Stay calm.+0.04"
+      ],
+      "text": "Lost?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@a1>And one day it happens. You look down, you look at the chart, and nothing fits. You are lost. That happens to good pilots, too. Stay calm.-0.06",
+       "@end"
+      ],
+      "text": "Stay calm: the right order",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "And one day it happens. You look down, you look at the chart, and nothing fits. You are lost. That happens to good pilots, too. Stay calm. Now only one thing counts: the right order.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1 Hold the heading",
+   "about": "Two ways: a straight one with a check, a tangled one with a cross",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "svg": "<path d=\"M330.0 900.0L330.0 306.4\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M330.0 260.0L366.0 318.0L294.0 318.0Z\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M330.0 900.0L330.0 306.4\" stroke=\"#1E7A46\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Number {1|one}: fly, and hold your heading.-0.06",
+       "@end"
+      ],
+      "svg": "<path id=\"z\" d=\"M1180 900C1180 640 1500 640 1480 470C1460 330 1240 360 1270 520C1300 700 1680 620 1650 420C1630 290 1420 250 1380 300\" fill=\"none\" stroke=\"#fff\" stroke-width=\"30\"/><path d=\"M1180 900C1180 640 1500 640 1480 470C1460 330 1240 360 1270 520C1300 700 1680 620 1650 420C1630 290 1420 250 1380 300\" fill=\"none\" stroke=\"#C62A1F\" stroke-width=\"18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 900) rotate(0)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Number {1|one}: fly, and hold your heading.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1180 900) rotate(0)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Number {1|one}: fly, and-0.06",
+       "@end"
+      ],
+      "text": "1  Hold your heading",
+      "xy": [
+       800,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Number {1|one}: fly, and hold your heading.-0.06",
+       "@end"
+      ],
+      "text": "Do not search in circles",
+      "xy": [
+       1600,
+       1000
+      ],
+      "kind": "big",
+      "fs": 48
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number {1|one}: fly, and hold your heading. Do not turn around, and do not search in circles. If you hold the heading, you still know something. If you turn here and there, you know nothing. The FAA has a short sentence for it: if confused, hold the heading.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2 The clock",
+   "about": "The chart: a ring of 9 miles around the pass",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.8,
+      "view": [
+       -34.0,
+       -8.53,
+       2.0,
+       11.72
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@c1>Number {2|two}: look at the clock. Your last sure place was-0.06",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 54,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@c1>Number {2|two}: look at the clock. Your last sure place was the pass, at {10|ten}:{10|ten}. Now it is {10|ten}:{16|sixteen}. {6|six} minutes, with {90|ninety} knots: that is-0.06",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 480
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         "@c1>Number {2|two}: look at the clock. Your last sure place was the pass, at {10|ten}:{10|ten}. Now it is {10|ten}:{16|sixteen}. {6|six} minutes, with {90|ninety} knots: that is-0.06",
+         null
+        ],
+        "pts": [
+         [
+          -13.13,
+          1.6
+         ],
+         [
+          -22.1,
+          2.3
+         ]
+        ],
+        "tone": "hot",
+        "d": 0.8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Number {2|two}: look at-0.06",
+       "@end"
+      ],
+      "text": "2  Look at the clock",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Number {2|two}: look at the clock. Your last sure place was the pass, at {10|ten}:{10|ten}. Now it is {10|ten}:{16|sixteen}. {6|six} minutes, with {90|ninety} knots: that is-0.06",
+       "@end"
+      ],
+      "text": "6 minutes: 9 miles",
+      "xy": [
+       1450,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Number {2|two}: look at the clock. Your last sure place was the pass, at {10|ten}:{10|ten}. Now it is {10|ten}:{16|sixteen}. {6|six} minutes, with {90|ninety} knots: that is {9|nine} miles. So you cannot be farther away than this. Your problem just became small.",
+     "cite": [
+      "phak-16-13",
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "3 Climb",
+   "about": "From the side: the airplane climbs; its view over the hills becomes wider, the station receives it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#BFE0F6\"/><path d=\"M0 930C260 920 420 900 560 800C660 730 760 730 860 810C980 900 1200 930 1920 930V1080H0Z\" fill=\"#8DBB6C\" stroke=\"#4A7A3A\" stroke-width=\"7\"/><g transform=\"translate(1680 905) scale(0.8)\"><ellipse cx=\"0\" cy=\"30\" rx=\"130\" ry=\"26\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-34\" width=\"68\" height=\"62\" fill=\"#F4F5F3\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-20\" width=\"68\" height=\"14\" fill=\"#E2572C\"/><ellipse cx=\"0\" cy=\"-36\" rx=\"86\" ry=\"15\" fill=\"#C6CCD0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M-17 -40L0 -120L17 -40Z\" fill=\"#FBFBF8\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Number {3|three}: climb, if the clouds and the airspace allow it.+0.34",
+       "@end"
+      ],
+      "svg": "<path d=\"M360 330L1660 820\" stroke=\"#1E7A46\" stroke-width=\"13\" stroke-dasharray=\"26 18\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 300,
+        "y": 780,
+        "rot": 0
+       },
+       {
+        "t": "@d1>Number {3|three}:+0.04",
+        "x": 300,
+        "y": 780,
+        "rot": 0
+       },
+       {
+        "t": "@d1>Number {3|three}:+2.24",
+        "x": 330,
+        "y": 310,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 330,
+        "y": 310,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Number {3|three}:-0.06",
+       "@end"
+      ],
+      "text": "3  Climb",
+      "xy": [
+       1300,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Number {3|three}: climb, if the clouds and the airspace allow it. From higher up-0.06",
+       "@end"
+      ],
+      "text": "See more, hear more",
+      "xy": [
+       1300,
+       300
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number {3|three}: climb, if the clouds and the airspace allow it. From higher up you see more. And the radio, the VOR, and the radar work better. That is because they all need a free, straight line. A low airplane behind a hill is hard to find.",
+     "cite": [
+      "phak-16-34",
+      "aim-6-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "4 Use everything",
+   "about": "Three pictures: the station, a GPS box, a water tower with the word Cedar Flats",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Number {4|four}: use everything that you have.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(110 300)\"><rect width=\"520\" height=\"460\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(260 280) scale(1.5)\"><ellipse cx=\"0\" cy=\"30\" rx=\"130\" ry=\"26\" fill=\"#8C979F\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-34\" width=\"68\" height=\"62\" fill=\"#F4F5F3\" stroke=\"#14181B\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-20\" width=\"68\" height=\"14\" fill=\"#E2572C\"/><ellipse cx=\"0\" cy=\"-36\" rx=\"86\" ry=\"15\" fill=\"#C6CCD0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M-17 -40L0 -120L17 -40Z\" fill=\"#FBFBF8\" stroke=\"#14181B\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Number {4|four}: use everything that you have. The VOR gives you a line.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(700 300)\"><rect width=\"520\" height=\"460\" rx=\"26\" fill=\"#DCE7C4\" stroke=\"#fff\" stroke-width=\"8\"/><rect x=\"130\" y=\"60\" width=\"260\" height=\"340\" rx=\"28\" fill=\"#14181B\" stroke=\"#3A444C\" stroke-width=\"8\"/><rect x=\"152\" y=\"84\" width=\"216\" height=\"220\" fill=\"#16324F\"/><path d=\"M160 280L350 110\" stroke=\"#E8509F\" stroke-width=\"9\"/><g transform=\"translate(240 208) rotate(48)\"><g transform=\"scale(0.55)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><rect x=\"186\" y=\"322\" width=\"148\" height=\"56\" rx=\"10\" fill=\"#FF5E1A\"/><text x=\"260\" y=\"364\" text-anchor=\"middle\"  style=\"font:800 28px Archivo;fill:#fff\">NEAREST</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Number {4|four}: use everything that you have. The VOR gives you a line. The GPS has a button for the nearest airport.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1290 300)\"><rect width=\"520\" height=\"460\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M190 440L215 230M330 440L305 230M205 330H315M210 390L312 280M310 390L208 280\" stroke=\"#5B6770\" stroke-width=\"11\"/><ellipse cx=\"260\" cy=\"170\" rx=\"180\" ry=\"84\" fill=\"#EEF2F4\" stroke=\"#5B6770\" stroke-width=\"9\"/><path d=\"M110 122Q260 30 410 122Z\" fill=\"#C9D2D8\" stroke=\"#5B6770\" stroke-width=\"9\"/><text x=\"260\" y=\"188\" text-anchor=\"middle\"  style=\"font:800 42px Archivo;fill:#1257C4\">CEDAR FLATS</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "4  Use everything",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Number {4|four}: use everything that you have.-0.06",
+       "@end"
+      ],
+      "text": "VOR",
+      "xy": [
+       370,
+       850
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Number {4|four}: use everything that you have. The VOR gives you a line.-0.06",
+       "@end"
+      ],
+      "text": "GPS",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Number {4|four}: use everything that you have. The VOR gives you a line. The GPS has a button for the nearest airport.-0.06",
+       "@end"
+      ],
+      "text": "Water tower",
+      "xy": [
+       1550,
+       850
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Number {4|four}: use everything that you have. The VOR gives you a line. The GPS has a button for the nearest airport. And on many a water tower, you can read the name of the town. If you know the place, you also know the way.",
+     "cite": [
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "5 Ask early",
+   "about": "Large numbers: 121.5 on the radio, 7700 on the transponder",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets dangerous, with little fuel, or bad weather:-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 430)\"><rect width=\"560\" height=\"270\" rx=\"26\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"280\" y=\"175\" text-anchor=\"middle\"  style=\"font:800 150px Archivo;fill:#FFB020\">121.5</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets dangerous, with little fuel, or bad weather: {121.5|one hundred twenty-one point five}, and code-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1030 430)\"><rect width=\"560\" height=\"270\" rx=\"26\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"280\" y=\"175\" text-anchor=\"middle\"  style=\"font:800 150px Archivo;fill:#7CE38B\">7700</text></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "5  Ask early",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart-0.26",
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you.+0.04"
+      ],
+      "text": "Radar can find you",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets-0.06",
+       "@end"
+      ],
+      "text": "If it gets dangerous:",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets dangerous, with little fuel, or bad weather:-0.06",
+       "@end"
+      ],
+      "text": "Radio",
+      "xy": [
+       610,
+       790
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@f1>Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets dangerous, with little fuel, or bad weather: {121.5|one hundred twenty-one point five}, and code-0.06",
+       "@end"
+      ],
+      "text": "Transponder",
+      "xy": [
+       1310,
+       790
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Number {5|five}: ask, and ask early. This is not embarrassing, it is smart. Every controller on the chart will help you, and radar can find you. And if it gets dangerous, with little fuel, or bad weather: {121.5|one hundred twenty-one point five}, and code {7700|seven thousand seven hundred}.",
+     "cite": [
+      "phak-16-34",
+      "aim-6-2-1",
+      "aim-6-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

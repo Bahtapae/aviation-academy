@@ -78,7 +78,7 @@ def v3():
 
 
 def v4():
-    v = NAV(F + '/v4', 14, 4, 'Watch out', 'Four things that make it wrong', music=0, poster=50); S, E = v.S, v.E
+    v = NAV(F + '/v4', 14, 4, 'Watch out', 'Four things that make it wrong', music=0, poster=62); S, E = v.S, v.E
     a1 = v.n('a1', 'GPS is wonderful, and very exact. But 4 things can make it wrong, or dark. If you know them, you notice it in time.', 'phak-16-32')
     v.sh('SCENE', '4 things', 'The GPS card with a question', flat('sky', cards=[G(4, 7)], words=[lab([S('a1', '4 things', -.1), '@end'], '4 things', x=1420, y=400, kind='big hot', fs=100)]), [a1], sfx=ENG12)
     b1 = v.n('b1', 'Number 1: it does not see enough satellites. Your receiver needs a free look at the sky. In a small one behind the window, the airplane itself is in the way. Then the signal can disappear.', 'phak-16-32')
@@ -98,21 +98,21 @@ def v4():
 
 def v5():
     from rx7 import scope, dot
-    v = NAV(F + '/v5', 14, 5, 'Radar help and recap', 'Someone watches with you', music=1, poster=30, verify=['The code 4211 is made up for these videos, as in Section 7.']); S, E = v.S, v.E
+    v = NAV(F + '/v5', 14, 5, 'Radar help and recap', 'Someone watches with you', music=1, poster=35, verify=['The code 4211 is made up for these videos, as in Section 7.']); S, E = v.S, v.E
     OT = [dot('o1', .20, .30, .27, .34, tone='#8FD3C4'), dot('o2', .84, .20, .80, .25, tone='#8FD3C4'), dot('o3', .30, .78, .33, .70, tone='#8FD3C4')]
-    ME_ = lambda tag: dot('me', .62, .52, .48, .48, tag=tag)
+    ME_ = lambda tag, a=(.50, .50, .43, .49): dot('me', *a, tag=tag)
     a1 = v.n('a1', 'There is one more helper, and this one is a human. A controller sits in front of a radar screen. And if you ask, the controller also watches over you. Pilots call this flight following.', 'aim-4-1-15')
     v.sh('SCENE', 'A radar screen', 'A radar screen with a few dots', flat('sky', cards=[scope([*OT, ME_([])], t=.05)], words=[lab([.2, S('a1', 'flight following', -.1)], 'One more helper', x=1430, y=400, fs=66), lab([S('a1', 'flight following', -.1), '@end'], 'Flight following', x=1430, y=400, kind='big hot', fs=74)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'You know the calls from Section 7. You say who you are, where you are, and where you want to go.', 'aim-4-1-15', gap=.3)
     y1 = v.call('y1', 'you', [('n', ME + ','), ('p', 'six miles west of Aviationary,'), ('a', 'four thousand five hundred,'), ('t', 'to Cedar Flats,'), ('w', 'request flight following.')], 'aim-4-1-15', hl=['w:hl'])
     b2 = v.n('b2', 'You get a code for your transponder. And now the controller knows which dot is you.', 'aim-4-1-15')
-    v.sh('TEACH', 'Ask for it', 'The radar screen; your call is written beside it; then one dot gets your name', flat('sky', cards=[scope([*OT, ME_([{'t': S('b2', 'the controller knows'), 'l1': '172AV', 'l2': '4,500'}])], t=.05), chat([1000, 200, 860], 420, fs=46)], words=[lab([S('b2', 'a code', -.1), '@end'], 'Code 4211: that is you', x=1430, y=760, kind='big hot', fs=58)]), [b1, y1, b2], sfx=QUIET)
+    v.sh('TEACH', 'Ask for it', 'The radar screen; your call is written beside it; then one dot gets your name', flat('sky', cards=[scope([*OT, ME_([{'t': S('b2', 'the controller knows'), 'l1': '172AV', 'l2': '4,500'}], (.38, .48, .32, .47))], t=.05), chat([1000, 200, 860], 420, fs=46)], words=[lab([S('b2', 'a code', -.1), '@end'], 'Code 4211: that is you', x=1430, y=760, kind='big hot', fs=58)]), [b1, y1, b2], sfx=QUIET)
     c1 = v.n('c1', 'What does the controller do for you? Tell you about other airplanes near your way. Maybe one that you did not see. But it is only help. Controllers can be busy, and say no. And looking outside is still your job, not theirs.', 'aim-4-1-15')
     v.sh('TEACH', 'Help, not a guarantee', 'From the pilot seat: the land outside, another airplane ahead', nav(seat9(yaw=6, pitch=-5, hfov=70), {'you': fly((0, (-6.0, .62, 4500), 276), (16, (-6.5, .67, 4500), 276), k=REAL, drop=False), 'p2': fly((0, (-6.42, .80, 4560), 200), (16, (-6.62, .40, 4560), 200), k=.02, drop=False)}, words=[lab([S('c1', 'Tell you', -.1), S('c1', 'And looking')], 'Tells you about traffic', y=130, fs=62), lab([S('c1', 'And looking', -.1), '@end'], 'You still look outside', y=130, kind='big hot', fs=72)]), [c1], sfx=[snd('cabin', -22)])
     d1 = v.n('d1', 'There are 3 rules. Stay on the frequency, and listen all the time. Say it before you change your altitude. And before you leave the frequency, tell the controller. Then set the code 1200 again.', 'aim-4-1-15')
     v.sh('LIST', '3 rules', 'Three rules in a list, then the code 1200', flat('sky', words=[lab([.2, '@end'], '3 rules', y=140, kind='big hot', fs=80), *three(None, [(S('d1', 'Stay on', -.1), 'Stay on the frequency'), (S('d1', 'Say it before', -.1), 'New altitude: say it first'), (S('d1', 'And before you', -.1), 'Leaving: say it first')], y=300, dy=140, fs=66), lab([S('d1', '1200', -.2), '@end'], 'Then: code 1200', y=770, fs=66)]), [d1], sfx=QUIET)
     e1 = v.n('e1', 'And the best part: if you ever get lost, this is the person who can find you. More about that in the next module.', 'aim-6-2-1', 'phak-16-34')
-    v.sh('TEACH', 'The person who can find you', 'The radar screen: your dot gets a ring', flat('sky', cards=[scope([*OT, ME_([{'t': 0, 'l1': '172AV', 'l2': '4,500'}])], t=.05)], words=[lab([S('e1', 'can find you', -.1), '@end'], 'Can find you', x=1430, y=420, kind='big hot', fs=84)]), [e1], sfx=QUIET)
+    v.sh('TEACH', 'The person who can find you', 'The radar screen: your dot gets a ring', flat('sky', cards=[scope([*OT, ME_([{'t': 0, 'l1': '172AV', 'l2': '4,500'}], (.28, .465, .22, .455))], t=.05)], words=[lab([S('e1', 'can find you', -.1), '@end'], 'Can find you', x=1430, y=420, kind='big hot', fs=84)]), [e1], sfx=QUIET)
     g1 = v.n('g1', 'Your turn. You see Cedar Flats, and you want to change to its frequency. What comes first?', wait=2.4); h1 = v.n('h1', 'You tell the controller.', 'aim-4-1-15')
     v.sh('LIST', 'Your turn', 'A question; the answer: tell the controller', quiz(cards=[turn([640, 420, 640], E('g1', '$', .1), S('h1', None, -.1), text='What comes first?')], words=[lab([.2, S('g1', 'Cedar Flats', -.1)], 'Your turn', y=230, fs=90), lab([S('g1', 'Cedar Flats', -.1), '@end'], 'Cedar Flats in sight', y=230, fs=70), lab([S('h1'), '@end'], 'Tell the controller', y=480, kind='big hot', fs=88)]), [g1, h1], sfx=[*QUIET, beep(E('g1', '$', .1))])
     f1 = v.n('f1', 'So: GPS shows you where you are, but it can be wrong. First the chart, then the line. And a controller can watch with you. But you stay the pilot.', 'phak-16-32', 'aim-4-1-15')

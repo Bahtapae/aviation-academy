@@ -1,0 +1,730 @@
+{
+ "id": "jd-4-v2",
+ "module": 4,
+ "n": 2,
+ "type": "The key idea",
+ "title": "Legal is not the same as safe for you",
+ "music": 1,
+ "poster": 30,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "One law for everybody",
+   "about": "Lee and Sam side by side: many years, and one week",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -0.95,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "cross",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "sam",
+      "at": [
+       0.95,
+       0,
+       0
+      ],
+      "face": 185,
+      "pose": "stand",
+      "mood": "worry",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>But there is a law for the weather. Why is that not enough? Because the law is-0.06",
+       "@end"
+      ],
+      "text": "The same law",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>But there is a law for the weather. Why is that not enough? Because the law is the same for everybody. For a pilot with-0.06",
+       "@end"
+      ],
+      "text": "20 years",
+      "xy": [
+       610,
+       960
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>But there is a law for the weather. Why is that not enough? Because the law is the same for everybody. For a pilot with {20|twenty} years of practice, and for you,-0.06",
+       "@end"
+      ],
+      "text": "1 week",
+      "xy": [
+       1320,
+       960
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "But there is a law for the weather. Why is that not enough? Because the law is the same for everybody. For a pilot with {20|twenty} years of practice, and for you, one week after your exam.",
+     "cite": [
+      "rmh-2-1",
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Legal, but not nice",
+   "about": "Night: the Cessna under low clouds; only a few lights in the haze",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4,
+         -9,
+         2900
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@end",
+        "p": [
+         -5.0,
+         -8.8,
+         2900
+        ],
+        "hdg": 282
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "night",
+    "haze": 0.35,
+    "wx": {
+     "ceil": {
+      "ft": [
+       3700,
+       3600
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -14,
+        -8
+       ]
+      ],
+      "dk": 0.5,
+      "o": 0.9
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>For example, at night, low clouds, only a little more than-0.06",
+       "@b1>For example, at night, low clouds, only a little more than {3|three} miles of visibility.+0.04"
+      ],
+      "text": "Night, only 3 miles",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>For example, at night, low clouds, only a little more than {3|three} miles of visibility.-0.06",
+       "@b1>For example, at night, low clouds, only a little more than {3|three} miles of visibility. That can be legal. But would you feel good there, alone? Perhaps in {5|five} years. Legal only means: you do not break a rule.+0.04"
+      ],
+      "text": "Legal: no rule broken",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>For example, at night, low clouds, only a little more than {3|three} miles of visibility. That can be legal. But would you feel good there, alone? Perhaps in {5|five} years. Legal only means: you do not break a rule.-0.06",
+       "@end"
+      ],
+      "text": "Not the same as safe",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "For example, at night, low clouds, only a little more than {3|three} miles of visibility. That can be legal. But would you feel good there, alone? Perhaps in {5|five} years. Legal only means: you do not break a rule. It does not mean that you will be safe.",
+     "cite": [
+      "rmh-2-1",
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Current",
+   "about": "A calendar line with 90 days; three landings lie at the very beginning",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "line",
+      "box": [
+       220,
+       380,
+       1480
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1480,
+      "pts": [
+       {
+        "t": "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called current. But {3|three} landings,-0.06",
+        "x": 0.02,
+        "text": "3 landings",
+        "up": true,
+        "tone": "hot"
+       },
+       {
+        "t": "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last-0.06",
+        "x": 0,
+        "text": "90 days ago",
+        "up": false
+       },
+       {
+        "t": "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last-0.06",
+        "x": 1,
+        "text": "Today",
+        "up": false
+       }
+      ],
+      "h": 280
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>The same is true for your training. The law wants-0.06"
+      ],
+      "text": "The law, and passengers",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>The same is true for your training. The law wants-0.06",
+       "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called-0.06"
+      ],
+      "text": "3 takeoffs, 3 landings",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called-0.06",
+       "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called current. But {3|three} landings, {89|eighty-nine} days ago? You are current.+0.04"
+      ],
+      "text": "Current: the law is happy",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@c1>The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called current. But {3|three} landings, {89|eighty-nine} days ago? You are current.-0.06",
+       "@end"
+      ],
+      "text": "But are you good?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The same is true for your training. The law wants {3|three} takeoffs and landings in the last {90|ninety} days, if you take passengers. That is called current. But {3|three} landings, {89|eighty-nine} days ago? You are current. Are you good?",
+     "cite": [
+      "cfr-61-57",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Proficient",
+   "about": "In the airplane: Maya flies, calm hands on the yoke",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@d1>Good means proficient. You can do it well, and today. Landing in a crosswind. Finding the airport. Staying calm, when the engine sounds strange. Current is on paper.+0.04",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Good means-0.06",
+       "@d1>Good means proficient. You can do it well, and today. Landing in a crosswind. Finding the airport. Staying calm, when the engine sounds strange.+0.04"
+      ],
+      "text": "Proficient: you do it well",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>Good means proficient. You can do it well, and today. Landing in a crosswind. Finding the airport. Staying calm, when the engine sounds strange.-0.06",
+       "@end"
+      ],
+      "text": "Current: on paper",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>Good means proficient. You can do it well, and today. Landing in a crosswind. Finding the airport. Staying calm, when the engine sounds strange. Current is on paper.-0.06",
+       "@end"
+      ],
+      "text": "Proficient: in your hands",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Good means proficient. You can do it well, and today. Landing in a crosswind. Finding the airport. Staying calm, when the engine sounds strange. Current is on paper. Proficient is in your hands.",
+     "cite": [
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Leave some space",
+   "about": "Two lines: the lower one is the law, the higher one is yours; the space between them is marked",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"300\" y=\"800\" width=\"1320\" height=\"16\" rx=\"8\" fill=\"#D8352A\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>So your own line must be higher than the line of the law. Think of a river. The law shows you where the water begins. But at night, on wet stones, you do not walk with your toes on the edge.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"300\" y=\"430\" width=\"1320\" height=\"370\" fill=\"#BFE7CB\" opacity=\".8\"/><rect x=\"300\" y=\"414\" width=\"1320\" height=\"16\" rx=\"8\" fill=\"#1E7A46\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>So your own line must be higher than the line of the law. Think of a river. The law shows you where the water begins. But at night, on wet stones, you do not walk with your toes on the edge. You leave some space. The FAA calls it a-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960.0 780.0L960.0 491.8\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M960.0 450.0L992.4 502.2L927.6 502.2Z\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 780.0L960.0 491.8\" stroke=\"#1E7A46\" stroke-width=\"18\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The line of the law",
+      "xy": [
+       560,
+       875
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@e1>So your own line must be higher than the line of the law. Think of a river. The law shows you where the water begins. But at night, on wet stones, you do not walk with your toes on the edge.-0.06",
+       "@end"
+      ],
+      "text": "Your line",
+      "xy": [
+       440,
+       350
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>So your own line must be higher than the line of the law. Think of a river. The law shows you where the water begins. But at night, on wet stones, you do not walk with your toes on the edge. You leave some space. The FAA calls it a-0.06",
+       "@end"
+      ],
+      "text": "Safety margin",
+      "xy": [
+       1300,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So your own line must be higher than the line of the law. Think of a river. The law shows you where the water begins. But at night, on wet stones, you do not walk with your toes on the edge. You leave some space. The FAA calls it a safety margin.",
+     "cite": [
+      "rmh-2-1",
+      "rmh-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Legal, and a good idea; Legal, but not a good idea. The answer: Legal, but not a good idea",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Your last {3|three} landings were {85|eighty-five} days ago. May you take a friend with you,-0.06",
+        "text": "Legal, and a good idea"
+       },
+       {
+        "t": "@g1>Your turn. Your last {3|three} landings were {85|eighty-five} days ago. May you take a friend with you, by the law? And is it-0.06",
+        "text": "Legal, but not a good idea"
+       }
+      ],
+      "q": "3 landings, 85 days ago",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Your last {3|three} landings were {85|eighty-five} days ago. May you take a friend with you, by the law? And is it a good idea?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "By the law, yes. A good idea? No. First fly some landings alone, or with an instructor.",
+     "cite": [
+      "cfr-61-57",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

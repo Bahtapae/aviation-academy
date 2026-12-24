@@ -5,7 +5,7 @@ NOSE = cam((-8.5, -1.5, 1.7), (1.6, .3, 1.2), 46)          # a person at the lef
 
 
 def v1():
-    v = JD(F + '/v1', 5, 1, 'Start here', 'May this airplane fly today?', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 5, 1, 'Start here', 'May this airplane fly today?', poster=9); S, E = v.S, v.E
     a1 = v.n('a1', 'You are fit. Now the second letter of PAVE: A, the aircraft. Somebody at the airport tells you: she flew yesterday, she is fine. Everybody nods. Is that enough?', 'phak-2-9', 'cfr-91-7')
     v.sh('SCENE', 'She flew yesterday', 'Max shows thumbs up, Maya looks at the Cessna and thinks', ramp([who('max', (-3.6, .4), 100, 'thumbs', 'smile', look='maya', say=[[S('a1', 'she flew'), S('a1', 'Is that')]]), who('maya', (-2.4, 1.9), 225, 'stand', 'think', look='max', keys=[K(S('a1', 'Is that'), pose='chin', look='cam')])], cam_=R1, words=[big([S('a1', 'she flew', -.1), '@end'], '“She flew yesterday”', y=130, fs=70)]), [a1], sfx=RAMPS)
     b1 = v.n('b1', 'No. Because the law asks you, the pilot in command. Nobody may fly an airplane that is not airworthy. And it is you who decides if it is in a condition for safe flight. Not the last pilot. Not the owner. Today, before this flight.', 'cfr-91-7')
@@ -21,7 +21,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 5, 2, 'Key steps', 'Something is broken. May you still fly?', poster=26); S, E = v.S, v.E
+    v = JD(F + '/v2', 5, 2, 'Key steps', 'Something is broken. May you still fly?', poster=56); S, E = v.S, v.E
     a1 = v.n('a1', 'Airplanes are like cars: a small thing is often broken. The clock. A radio. A light. Do you have to stay on the ground for every small thing? No. But you may not simply shrug, and go. You must ask 4 questions.', 'cfr-91-213', 'rmh-3-7')
     v.sh('SCENE', 'A small thing is broken', 'Jordan in the cockpit looks at the panel', parked([seat('jordan', 'L', 'throttle', 'think', look=[-2, -.3, 0], keys=[K(S('a1', 'No. But', -.1), pose='yoke', mood='smile', look='cam')])], PILOTC, words=[big([S('a1', 'a small thing', -.1), S('a1', '4 questions')], 'A small thing is broken', y=130, fs=70), hot([S('a1', '4 questions', -.1), '@end'], '4 questions', y=130)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Question 1: does the law want this part for my kind of flight? For a flight by day, there is a list: for example the altimeter, the compass, the fuel gauges, the seat belts. At night, also position lights, and a few more things. If a part of this list is broken, you stay on the ground.', 'cfr-91-205', 'cfr-91-213')
@@ -31,7 +31,7 @@ def v2():
     d1 = v.n('d1', 'Three times no? Then the part must be switched off, or taken out. And a small sign goes on it: inoperative. So that nobody trusts it by mistake, not even the next pilot tomorrow.', 'cfr-91-213')
     v.sh('SCENE', 'Off, and a sign on it', 'A sign with the word inoperative beside Rosa', studio([who('rosa', (0, 0), 172, 'open', 'smile', look='cam', keys=[K(S('d1', 'And a small'), pose='pointl', mood='smile', look=[.9, 0, 1.2])])], [thing('tag', (.86, .1, 1.42), 172, s=5.4, t=[S('d1', 'And a small', -.1), 999])], STUDL, 'mint', words=[big([S('d1', 'switched off', -.1), '@end'], 'Off, or out', x=1500, y=170, fs=74), big([S('d1', 'nobody trusts', -.1), '@end'], 'Nobody trusts it by mistake', x=1340, y=900, fs=60)]), [d1], sfx=QUIET)
     e1 = v.n('e1', 'And question 4, the most important one: is it a danger today? A pilot or a mechanic must decide that it is not. The landing light is broken. For a flight at noon, no problem. For a landing at 9 in the evening, a big one. The same light, but another flight.', 'cfr-91-213', 'rmh-3-7')
-    v.sh('SCENE', 'Question 4: today?', 'Evening: the runway lies in the dark, only its lights are seen', final(cam((0, -420, 34), (0, 300, 0), 46), None, dict(rwy=dict(w=30, len=1200, no='27', far='9'), papi=True, lights=1, town=1, seed=4), mood='night', cards=[letters([80, 60, 900], [L('4', 'A danger today?', S('e1', 'is it a danger', -.1))], fs=58, tone='hot')], words=[big([S('e1', 'at noon', -.1), S('e1', 'For a landing')], 'At noon: no problem', y=960, fs=68), hot([S('e1', '9 in the', -.1), '@end'], 'At 9 in the evening: a big one', y=960, fs=66)]), [e1], sfx=QUIET)
+    v.sh('SCENE', 'Question 4: today?', 'Evening: the runway lies in the dark, only its lights are seen', final(cam((0, -420, 38), (0, 300, 0), 46), None, dict(rwy=dict(w=30, len=1200, no='27', far='9'), papi=True, lights=1, town=1, seed=4), mood='night', cards=[letters([80, 60, 900], [L('4', 'A danger today?', S('e1', 'is it a danger', -.1))], fs=58, tone='hot')], words=[big([S('e1', 'at noon', -.1), S('e1', 'For a landing')], 'At noon: no problem', y=960, fs=68), hot([S('e1', '9 in the', -.1), '@end'], 'At 9 in the evening: a big one', y=960, fs=66)]), [e1], sfx=QUIET)
     v.ask('Your turn. A flight at noon, and the compass is broken. All else is fine. May you go?', 'No. The compass is on the list of the law, also by day.', [('and the compass', 'Yes, I have GPS'), ('May you', 'No')], 1, head='Noon, no compass', cites=['cfr-91-205', 'cfr-91-213'], pid='jordan')
     v.save()
 
@@ -57,7 +57,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 5, 4, 'Key steps', 'Long enough, light enough, cool enough', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v4', 5, 4, 'Key steps', 'Long enough, light enough, cool enough', poster=42); S, E = v.S, v.E
     a1 = v.n('a1', 'The airplane is healthy. But can it do what you want today? A perfect Cessna can still be the wrong airplane, for a short runway, on a hot day, with four people and their bags inside.', 'rmh-3-6', 'phak-2-9')
     v.sh('SCENE', 'The right airplane?', 'Four people with bags in front of the Cessna on a hot day', ramp([who('maya', (-3.6, -2.4), 150, 'chin', 'think', look=[0, 0, 1.5]), who('sam', (-1.9, -3.1), 200, 'stand', 'smile', look='maya'), who('ana', (-.9, -3.4), 210, 'stand', 'smile', look='maya'), who('max', (.1, -3.6), 215, 'stand', 'smile', look='maya')], [thing('suitcase', (-1.4, -3.6)), thing('bag', (-.4, -3.9)), thing('suitcase', (.7, -3.9), c='#c65a3b')], cam_=R6, words=[big([S('a1', 'can it do', -.1), '@end'], 'Can it do that today?', y=130, fs=74)]), [a1], sfx=RAMPS)
     b1 = v.n('b1', 'The law wants you to know 2 numbers for every flight: how long is the runway? And how much runway do I need, for the takeoff, and for the landing?', 'cfr-91-103')

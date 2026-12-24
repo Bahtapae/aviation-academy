@@ -1,0 +1,700 @@
+{
+ "id": "jd-4-v3",
+ "module": 4,
+ "n": 3,
+ "type": "Key steps",
+ "title": "Write your own numbers",
+ "music": 2,
+ "poster": 68.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Look back",
+   "about": "Maya at the desk with a tablet, she thinks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "deskchin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@a1>How do you find your numbers? Not from the internet, and not from a friend. Look back at the last {12|twelve} months.+0.04",
+        "pose": "desk",
+        "look": "cam",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -0.6,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "list"
+     },
+     {
+      "kind": "clipboard",
+      "at": [
+       -1.15,
+       -0.55,
+       0.765
+      ],
+      "face": 180,
+      "tilt": -90
+     }
+    ],
+    "mood": "day",
+    "words": [
+     {
+      "t": [
+       "@a1>How do you find your numbers? Not from the internet, and not from a friend. Look back at-0.06",
+       "@end"
+      ],
+      "text": "The last 12 months",
+      "xy": [
+       1400,
+       250
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>How do you find your numbers? Not from the internet, and not from a friend. Look back at the last {12|twelve} months. In what weather did you really fly,-0.06",
+       "@end"
+      ],
+      "text": "Where did I feel good?",
+      "xy": [
+       1400,
+       410
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How do you find your numbers? Not from the internet, and not from a friend. Look back at the last {12|twelve} months. In what weather did you really fly, and feel good? Not the one day when you were just lucky.",
+     "cite": [
+      "rmh-2-2",
+      "rmh-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "By day",
+   "about": "A table with two rows: clouds 2,500 feet, visibility 4 miles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       420,
+       330,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "name": "Clouds, day",
+        "mine": "2,500 ft",
+        "today": "",
+        "t": "@b1>Here is an example of the FAA. This pilot flies often in summer haze, over flat land. So the numbers for the day are:-0.06",
+        "tm": "@b1>Here is an example of the FAA. This pilot flies often in summer haze, over flat land. So the numbers for the day are: clouds not lower than-0.06"
+       },
+       {
+        "name": "Visibility, day",
+        "mine": "4 miles",
+        "today": "",
+        "t": "@b1>Here is an example of the FAA. This pilot flies often in summer haze, over flat land. So the numbers for the day are: clouds not lower than {2,500|two thousand five hundred} feet.-0.06",
+        "tm": "@b1>Here is an example of the FAA. This pilot flies often in summer haze, over flat land. So the numbers for the day are: clouds not lower than {2,500|two thousand five hundred} feet. Visibility:-0.06"
+       }
+      ],
+      "two": true,
+      "head": [
+       "An example",
+       "Not less than"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "By day",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Here is an example of the FAA. This pilot flies often in-0.06",
+       "@end"
+      ],
+      "text": "Summer haze, flat land",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here is an example of the FAA. This pilot flies often in summer haze, over flat land. So the numbers for the day are: clouds not lower than {2,500|two thousand five hundred} feet. Visibility: {4|four} miles.",
+     "cite": [
+      "rmh-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "By night",
+   "about": "The same table for the night: 5,000 feet, 8 miles",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "dusk",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       420,
+       330,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "name": "Clouds, night",
+        "mine": "5,000 ft",
+        "today": "",
+        "t": "@c1>At night, everything is harder to see. So at night:-0.06",
+        "tm": "@c1>At night, everything is harder to see. So at night: clouds not lower than-0.06"
+       },
+       {
+        "name": "Visibility, night",
+        "mine": "8 miles",
+        "today": "",
+        "t": "@c1>At night, everything is harder to see. So at night: clouds not lower than {5,000|five thousand} feet, and-0.56",
+        "tm": "@c1>At night, everything is harder to see. So at night: clouds not lower than {5,000|five thousand} feet, and-0.06"
+       }
+      ],
+      "two": true,
+      "head": [
+       "An example",
+       "Not less than"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>At night, everything is harder to see. So at night: clouds not lower than {5,000|five thousand} feet, and {8|eight} miles.-0.06"
+      ],
+      "text": "At night",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>At night, everything is harder to see. So at night: clouds not lower than {5,000|five thousand} feet, and {8|eight} miles.-0.06",
+       "@end"
+      ],
+      "text": "At night: double",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "At night, everything is harder to see. So at night: clouds not lower than {5,000|five thousand} feet, and {8|eight} miles. That is double! And it is right, because at night, you cannot see a dark cloud.",
+     "cite": [
+      "rmh-2-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Wind and runway",
+   "about": "The table goes on: wind 10 knots, gusts 5, crosswind 7, runway 2,500 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       360,
+       260,
+       1200
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "name": "Wind",
+        "mine": "10 knots",
+        "today": "",
+        "t": "@d1>Then the wind.-0.26",
+        "tm": "@d1>Then the wind. Not more than-0.06"
+       },
+       {
+        "name": "Gusts",
+        "mine": "5 knots more",
+        "today": "",
+        "t": "@d1>Then the wind. Not more than {10|ten} knots.-0.06",
+        "tm": "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than-0.06"
+       },
+       {
+        "name": "From the side",
+        "mine": "7 knots",
+        "today": "",
+        "t": "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top.-0.06",
+        "tm": "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than-0.06"
+       },
+       {
+        "name": "Shortest runway",
+        "mine": "2,500 ft",
+        "today": "",
+        "t": "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than {7|seven}. And-0.06",
+        "tm": "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than {7|seven}. And the shortest runway:-0.06"
+       }
+      ],
+      "two": true,
+      "head": [
+       "An example",
+       "The limit"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than {7|seven}. And the shortest runway: {2,500|two thousand five hundred} feet.+0.04"
+      ],
+      "text": "Wind and runway",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than {7|seven}. And the shortest runway: {2,500|two thousand five hundred} feet.-0.06",
+       "@end"
+      ],
+      "text": "Only what you really did",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then the wind. Not more than {10|ten} knots. Gusts, not more than {5|five} on top. From the side, not more than {7|seven}. And the shortest runway: {2,500|two thousand five hundred} feet. If you never landed on a runway shorter than {5,000|five thousand} feet, then write {5,000|five thousand}!",
+     "cite": [
+      "rmh-2-3",
+      "rmh-2-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Stricter, when you need it",
+   "about": "Maya beside three changes: plus 500 feet clouds, plus 500 feet runway, minus 5 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to.+0.04",
+        "pose": "yawn",
+        "mood": "sleepy"
+       },
+       {
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher.+0.04",
+        "pose": "shrug",
+        "mood": "think"
+       },
+       {
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher. A strange airport? The runway, {500|five hundred} feet longer.+0.04",
+        "pose": "look",
+        "mood": "worry",
+        "look": null,
+        "hold": {
+         "R": {
+          "kind": "phone"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       800,
+       200,
+       1040
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "P",
+        "name": "Tired, or no practice",
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to.-0.06",
+        "q": "Clouds: 500 feet higher",
+        "tq": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be-0.06"
+       },
+       {
+        "k": "V",
+        "name": "A strange airport",
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher.-0.06",
+        "q": "Runway: 500 feet longer",
+        "tq": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher. A strange airport? The runway,-0.06"
+       },
+       {
+        "k": "E",
+        "name": "Somebody is waiting",
+        "t": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher. A strange airport? The runway, {500|five hundred} feet longer.-0.06",
+        "q": "Wind: 5 knots less",
+        "tq": "@e1>But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher. A strange airport? The runway, {500|five hundred} feet longer. And somebody is waiting for you?-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "But you are not the same every day. So make the numbers stricter when you need to. Tired, stressed, or no flight for weeks? The clouds must be {500|five hundred} feet higher. A strange airport? The runway, {500|five hundred} feet longer. And somebody is waiting for you? Take {5|five} knots off the wind.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: 15 knots; 10 knots; 5 knots. The answer: 5 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "15 knots"
+       },
+       {
+        "t": 0.1,
+        "text": "10 knots"
+       },
+       {
+        "t": 0.1,
+        "text": "5 knots"
+       }
+      ],
+      "q": "My wind: 10 knots. A wedding!",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Your line for the wind is {10|ten} knots. But today there is a wedding, and everybody is waiting. What is your line now?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{5|five} knots. Pressure makes you braver, so the line must be stricter.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

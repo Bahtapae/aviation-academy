@@ -1,0 +1,685 @@
+{
+ "id": "jd-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Never move the line on the day of the flight",
+ "music": 4,
+ "poster": 22,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Only a little",
+   "about": "Max beside the airplane with a paper, he looks at the windsock",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 225,
+      "pose": "clip",
+      "mood": "think",
+      "look": [
+       -33,
+       24,
+       5
+      ],
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>Now comes the hardest part. You have your numbers. The day is here, and one number is not good.+0.04",
+        "mood": "smug",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "wind": 0.9,
+    "words": [
+     {
+      "t": [
+       "@a1>Now comes the hardest part. You have your numbers. The day is here, and one number is not good.-0.06",
+       "@end"
+      ],
+      "text": "“Only a little too much”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now comes the hardest part. You have your numbers. The day is here, and one number is not good. Only a little! Nobody will know it. And a voice in your head begins to talk. Let us listen to Max.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The voice",
+   "about": "Max crosses out 10 and writes 12",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smug",
+      "look": "cam",
+      "say": [
+       [
+        "@b1",
+        "@b1$-0.05"
+       ]
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       830,
+       330,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "rows": [
+       {
+        "name": "Wind",
+        "mine": "10 knots",
+        "today": "12 knots",
+        "t": 0.05,
+        "m2": {
+         "t": "@b1>It is {12|twelve} knots, and my line is {10|ten}. That is almost the same, isn’t it? I am a good pilot. I will just-0.06",
+         "v": "12 knots"
+        }
+       }
+      ],
+      "head": [
+       "",
+       "My number",
+       "Today"
+      ]
+     }
+    ],
+    "words": []
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It is {12|twelve} knots, and my line is {10|ten}. That is almost the same, isn’t it? I am a good pilot. I will just write {12|twelve} today.",
+     "cite": [
+      "rmh-2-5"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Rule 1",
+   "about": "Lee holds up a hand; the first rule appears",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stop",
+      "mood": "firm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>Stop! Now the line is not a line anymore. It is made of rubber. The FAA has {3|three} rules for that.+0.04",
+        "pose": "pointup"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       230,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Never for one flight",
+        "t": "@c1>Stop! Now the line is not a line anymore. It is made of rubber. The FAA has {3|three} rules for that. Rule {1|one}:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Stop! Now the line is not a line anymore. It is made of-0.06",
+       "@c1>Stop! Now the line is not a line anymore. It is made of rubber. The FAA has {3|three} rules for that.+0.04"
+      ],
+      "text": "A line made of rubber",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Stop! Now the line is not a line anymore. It is made of rubber. The FAA has {3|three} rules for that. Rule {1|one}: never change a number for one special flight. Because you do not change it for a good reason. You change it because you want to go.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Rules 2 and 3",
+   "about": "All three rules beside Lee",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       230,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Never for one flight",
+        "t": 0.05
+       },
+       {
+        "k": "2",
+        "name": "One number at a time",
+        "t": "@d1>Rule {2|two}: when you change something, change-0.06"
+       },
+       {
+        "k": "3",
+        "name": "First with an instructor",
+        "t": "@d1>Rule {2|two}: when you change something, change only one number at a time. Not the wind, and the clouds, and the night together. And rule {3|three}:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Rule {2|two}: when you change something, change only one number at a time. Not the wind, and the clouds, and the night together. And rule {3|three}: talk to an instructor first, and practice. Fly in {12|twelve} knots together. If it goes well, a few times, then-0.06",
+       "@end"
+      ],
+      "text": "Then write it, at home",
+      "xy": [
+       1340,
+       770
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Rule {2|two}: when you change something, change only one number at a time. Not the wind, and the clouds, and the night together. And rule {3|three}: talk to an instructor first, and practice. Fly in {12|twelve} knots together. If it goes well, a few times, then you can write a new number. At home, and not on the ramp.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Also in the air",
+   "about": "The Cessna under clouds that get lower ahead; it turns away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4,
+         -9,
+         2600
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are under {3,000|three thousand}. That is your line. So you do not wait and hope that it gets better.+0.04",
+        "p": [
+         -5.0,
+         -8.8,
+         2550
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@end",
+        "p": [
+         -5.1,
+         -8.6,
+         2550
+        ],
+        "hdg": 330,
+        "bank": 22
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "ceil": {
+      "ft": [
+       4000,
+       2700
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -11,
+        -8
+       ]
+      ],
+      "dk": 0.35,
+      "o": 0.9
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at-0.06",
+       "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are+0.04"
+      ],
+      "text": "Planned: 4,000 feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are-0.06",
+       "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are under {3,000|three thousand}. That is your line. So you do not wait and hope that it gets better.+0.04"
+      ],
+      "text": "Now: under 3,000",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are under {3,000|three thousand}. That is your line. So you do not wait and hope that it gets better.-0.06",
+       "@end"
+      ],
+      "text": "Turn around, or land",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And in the air, the line still counts. The weather does not read your plan. You planned with clouds at {4,000|four thousand} feet. On the way, they come down, and now you see that they are under {3,000|three thousand}. That is your line. So you do not wait and hope that it gets better. You turn around, or you land somewhere else. Nobody will be angry with you for that.",
+     "cite": [
+      "rmh-2-5",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: “Okay, only this time”; “Today we stay”. The answer: “Today we stay”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The wind is {2|two} knots over your line. Your passenger says:-0.06",
+        "text": "“Okay, only this time”"
+       },
+       {
+        "t": "@g1>Your turn. The wind is {2|two} knots over your line. Your passenger says: come on, only {2|two}!-0.06",
+        "text": "“Today we stay”"
+       }
+      ],
+      "q": "2 knots over the line",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The wind is {2|two} knots over your line. Your passenger says: come on, only {2|two}! What do you say?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "“My line is {10|ten}, and today we stay.” No long story.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

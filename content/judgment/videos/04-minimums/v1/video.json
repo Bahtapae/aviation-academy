@@ -1,0 +1,914 @@
+{
+ "id": "jd-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Start here",
+ "title": "A line that you draw for yourself",
+ "music": 0,
+ "poster": 23.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A little low, a little strong",
+   "about": "A grey morning on the ramp: Maya looks at the sky, two friends wait with bags",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -4.2,
+      -11,
+      2.6
+     ],
+     "t": [
+      1.5,
+      1.5,
+      1.2
+     ],
+     "hfov": 58
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.6,
+       -2.6,
+       0
+      ],
+      "face": 200,
+      "pose": "hips",
+      "mood": "worry",
+      "look": [
+       -6,
+       -14,
+       7
+      ],
+      "keys": [
+       {
+        "t": "@a1>It is Saturday morning. The clouds are a little low, the wind is a little strong. Go, or stay? You look at the sky, and you feel… something.+0.04",
+        "look": "sam",
+        "mood": "think"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -1.2,
+       -3.2,
+       0
+      ],
+      "face": 205,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@a1>It is Saturday morning. The clouds are a little low, the wind is a little strong. Go, or stay? You look at the sky, and you feel… something.+0.04",
+        "pose": "shrug",
+        "mood": "wow"
+       }
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       -0.3,
+       -3.4,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "maya"
+     }
+    ],
+    "things": [
+     {
+      "kind": "suitcase",
+      "at": [
+       0.3,
+       -3.3,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "bag",
+      "at": [
+       -1.8,
+       -3.6,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "grey",
+    "wind": 0.8,
+    "words": [
+     {
+      "t": [
+       "@a1>It is Saturday morning. The clouds are a little low, the wind is a little strong.-0.06",
+       "@end"
+      ],
+      "text": "Go, or stay?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is Saturday morning. The clouds are a little low, the wind is a little strong. Go, or stay? You look at the sky, and you feel… something. And your friends look at you.",
+     "cite": [
+      "rmh-2-5",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The worst moment",
+   "about": "Maya thinks; words around her: they are waiting, it will be fine",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "worry",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>That is the worst moment to think about your limits. Because now you want to go. You packed, you drove here, you promised something.+0.04",
+        "pose": "shrug",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@b1>That is-0.06",
+       "@end"
+      ],
+      "text": "The worst moment",
+      "xy": [
+       1340,
+       230
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>That is the worst moment to think about your limits. Because now-0.06",
+       "@end"
+      ],
+      "text": "“I want to go”",
+      "xy": [
+       1340,
+       430
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>That is the worst moment to think about your limits. Because now you want to go. You packed, you drove here, you promised something.-0.06",
+       "@end"
+      ],
+      "text": "“It will be okay”",
+      "xy": [
+       1340,
+       590
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "That is the worst moment to think about your limits. Because now you want to go. You packed, you drove here, you promised something. So you find a reason why it is okay.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "At the kitchen table",
+   "about": "At home in the evening: Maya writes numbers on a paper",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "smile"
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.5,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     },
+     {
+      "kind": "clipboard",
+      "at": [
+       -1.0,
+       -0.55,
+       0.765
+      ],
+      "face": 180,
+      "tilt": -90
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       -0.45,
+       -0.35,
+       0.74
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "dusk",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       1010,
+       330,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "rows": [
+       {
+        "name": "Clouds",
+        "mine": "not lower than …",
+        "today": "",
+        "t": "@c1>So good pilots do it earlier. At home, at the kitchen table, with nobody waiting. There, they draw a line for themselves.-0.06"
+       },
+       {
+        "name": "Wind",
+        "mine": "not stronger than …",
+        "today": "",
+        "t": "@c1>So good pilots do it earlier. At home, at the kitchen table, with nobody waiting. There, they draw a line for themselves. If the clouds are lower than this number, I do not fly.-0.06"
+       }
+      ],
+      "two": true,
+      "head": [
+       "",
+       "My line"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So good pilots do it earlier.-0.06",
+       "@end"
+      ],
+      "text": "Earlier, at home",
+      "xy": [
+       1420,
+       190
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So good pilots do it earlier. At home, at the kitchen table, with nobody waiting. There, they draw a line for themselves. If the clouds are lower than this number, I do not fly. If the wind is stronger than this number, I do not fly.",
+     "cite": [
+      "rmh-2-1",
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Personal minimums",
+   "about": "Maya and Max side by side, with two different lines on the wall",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.95,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "max",
+      "at": [
+       0.95,
+       0,
+       0
+      ],
+      "face": 185,
+      "pose": "hips",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@d1>These numbers are called-0.06",
+       "@end"
+      ],
+      "text": "Personal minimums",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>These numbers are called personal minimums. Personal, because-0.06",
+       "@end"
+      ],
+      "text": "Her line",
+      "xy": [
+       610,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>These numbers are called personal minimums. Personal, because they are yours.-0.06",
+       "@end"
+      ],
+      "text": "Another line",
+      "xy": [
+       1320,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "These numbers are called personal minimums. Personal, because they are yours. Another pilot has other numbers, and that is fine. Somebody with {1,000|one thousand} hours of practice can fly in a wind that is too much for you.",
+     "cite": [
+      "rmh-2-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "You only compare",
+   "about": "A cloud comes down to a line; above the line: go, below the line: stay",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"260\" y=\"618\" width=\"1400\" height=\"14\" rx=\"7\" fill=\"#1C5FA8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<rect x=\"260\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"330\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"400\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"470\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"540\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"610\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"680\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"750\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"820\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"890\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"960\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1030\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1100\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1170\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1240\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1310\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1380\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1450\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1520\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/><rect x=\"1590\" y=\"618\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#FFFFFF\"/>"
+     }
+    ],
+    "sprites": [],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "My line",
+      "xy": [
+       1500,
+       690
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1>And on the day of the flight? You do not ask your feeling anymore.-0.06",
+       "@e1>And on the day of the flight? You do not ask your feeling anymore. You only compare. Today’s number, my number. Is it on the good side of the line? Then go. If not, stay.-0.06"
+      ],
+      "text": "Today, or my line?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And on the day of the flight? You do not ask your feeling anymore. You only compare. Today’s number, my number. Is it on the good side of the line? Then go. If not, stay.-0.06",
+       "@end"
+      ],
+      "text": "Already decided",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>And on the day of the flight? You do not ask your feeling anymore. You only compare. Today’s number, my number. Is it on the good side of the line?-0.06",
+       "@end"
+      ],
+      "text": "Above: go",
+      "xy": [
+       520,
+       540
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>And on the day of the flight? You do not ask your feeling anymore. You only compare. Today’s number, my number. Is it on the good side of the line? Then go.-0.06",
+       "@end"
+      ],
+      "text": "Below: stay",
+      "xy": [
+       520,
+       712
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And on the day of the flight? You do not ask your feeling anymore. You only compare. Today’s number, my number. Is it on the good side of the line? Then go. If not, stay. The decision is already made. It is almost boring. And boring is good!",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Easier to say no",
+   "about": "Maya shows a paper to Sam and Ana",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 160,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "sam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     },
+     {
+      "id": "sam",
+      "at": [
+       0.35,
+       0.1,
+       0
+      ],
+      "face": 205,
+      "pose": "open",
+      "mood": "calm",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@f1>And one more thing. If you have it on paper, it is easier to say no to your friends. It is not you who says no.+0.04",
+        "pose": "thumbs",
+        "mood": "smile"
+       }
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       1.2,
+       0.3,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@f1>And one more thing. If you have it-0.06",
+       "@f1>And one more thing. If you have it on paper, it is easier to say no to your friends. It is not you who says no.+0.04"
+      ],
+      "text": "Write it down",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And one more thing. If you have it on paper, it is easier to say no to your friends. It is not you who says no.-0.06",
+       "@end"
+      ],
+      "text": "“It is my line”",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And one more thing. If you have it on paper, it is easier to say no to your friends. It is not you who says no. It is the line.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: A week before; On the ramp. The answer: A week before",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. When is the best time to write your minimums:-0.06",
+        "text": "A week before"
+       },
+       {
+        "t": "@g1>Your turn. When is the best time to write your minimums: a week before the flight, or-0.06",
+        "text": "On the ramp"
+       }
+      ],
+      "q": "When do you write them?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. When is the best time to write your minimums: a week before the flight, or on the ramp, when you see the weather?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "A week before. Then you are calm, and honest with yourself.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

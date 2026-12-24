@@ -1,0 +1,711 @@
+{
+ "id": "jd-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it",
+ "title": "Jordan compares: 4 numbers, one answer",
+ "music": 3,
+ "poster": 62,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Breakfast by airplane",
+   "about": "Morning at home: Jordan with a cup and a paper",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "mug",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>Let us watch a pilot do it. Jordan got the license {3|three} months ago. Today, Jordan wants to fly to a small airport for breakfast, half an hour away.+0.04",
+        "pose": "clip",
+        "mood": "smile",
+        "look": null,
+        "hold": {
+         "L": {
+          "kind": "clipboard"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       1.5,
+       0.4,
+       0
+      ],
+      "face": 180,
+      "r": 0.6
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.3,
+       1.2,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "morning",
+    "words": [
+     {
+      "t": [
+       "@a1>Let us watch a pilot do it. Jordan got the license-0.06",
+       "@a1>Let us watch a pilot do it. Jordan got the license {3|three} months ago. Today, Jordan wants to fly to a small airport for breakfast, half an hour away.+0.04"
+      ],
+      "text": "A pilot for 3 months",
+      "xy": [
+       1380,
+       200
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Let us watch a pilot do it. Jordan got the license {3|three} months ago. Today, Jordan wants to fly to a small airport for breakfast, half an hour away.-0.06",
+       "@end"
+      ],
+      "text": "The paper with the numbers",
+      "xy": [
+       1380,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let us watch a pilot do it. Jordan got the license {3|three} months ago. Today, Jordan wants to fly to a small airport for breakfast, half an hour away. The paper with the numbers is on the refrigerator.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "My numbers",
+   "about": "The table fills with Jordan’s numbers",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       230,
+       260,
+       1460
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "name": "Clouds",
+        "mine": "3,000 ft",
+        "today": "4,500 ft",
+        "t": "@b1>Jordan’s numbers:-0.06",
+        "tt": 999
+       },
+       {
+        "name": "Visibility",
+        "mine": "5 miles",
+        "today": "8 miles",
+        "t": "@b1>Jordan’s numbers: clouds not lower than {3,000|three thousand} feet.-0.06",
+        "tt": 999
+       },
+       {
+        "name": "Crosswind",
+        "mine": "10 knots",
+        "today": "14 knots",
+        "t": "@b1>Jordan’s numbers: clouds not lower than {3,000|three thousand} feet. Visibility, at least {5|five} miles.-0.06",
+        "tt": 999
+       },
+       {
+        "name": "Landing",
+        "mine": "before sunset",
+        "today": "10 AM",
+        "t": "@b1>Jordan’s numbers: clouds not lower than {3,000|three thousand} feet. Visibility, at least {5|five} miles. Crosswind, not more than {10|ten} knots.-0.06",
+        "tt": 999
+       }
+      ],
+      "head": [
+       "Jordan",
+       "My number",
+       "Today"
+      ],
+      "th": 999
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "My numbers",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Jordan’s numbers: clouds not lower than {3,000|three thousand} feet. Visibility, at least {5|five} miles. Crosswind, not more than {10|ten} knots. And always land before sunset, because Jordan has not enough practice at night.",
+     "cite": [
+      "rmh-2-2",
+      "rmh-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Today",
+   "about": "Today’s numbers appear beside them; three green marks",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       230,
+       260,
+       1460
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "name": "Clouds",
+        "mine": "3,000 ft",
+        "today": "4,500 ft",
+        "t": 0,
+        "tt": "@c1>And now today’s weather. The clouds are at-0.06",
+        "v": "@c1>And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}.-0.06",
+        "ok": true
+       },
+       {
+        "name": "Visibility",
+        "mine": "5 miles",
+        "today": "8 miles",
+        "t": 0,
+        "tt": "@c1>And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}. Good. Visibility,-0.06",
+        "v": "@c1>And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}. Good. Visibility, {8|eight} miles.+0.94",
+        "ok": true
+       },
+       {
+        "name": "Crosswind",
+        "mine": "10 knots",
+        "today": "14 knots",
+        "t": 0,
+        "tt": 999
+       },
+       {
+        "name": "Landing",
+        "mine": "before sunset",
+        "today": "10 AM",
+        "t": 0,
+        "tt": "@c1>And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}. Good. Visibility, {8|eight} miles. More than {5|five}. Good. Landing at-0.06",
+        "v": "@c1>And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}. Good. Visibility, {8|eight} miles. More than {5|five}. Good. Landing at+1.14",
+        "ok": true
+       }
+      ],
+      "head": [
+       "Jordan",
+       "My number",
+       "Today"
+      ],
+      "th": "@c1>And now-0.06"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "And today?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now today’s weather. The clouds are at {4,500|four thousand five hundred} feet. Higher than {3,000|three thousand}. Good. Visibility, {8|eight} miles. More than {5|five}. Good. Landing at {10|ten} in the morning, long before sunset. Good. So far, it looks like breakfast.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One bad number is enough",
+   "about": "The crosswind row turns red: 14 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "mins",
+      "box": [
+       230,
+       260,
+       1460
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "name": "Clouds",
+        "mine": "3,000 ft",
+        "today": "4,500 ft",
+        "t": 0,
+        "v": 0,
+        "ok": true
+       },
+       {
+        "name": "Visibility",
+        "mine": "5 miles",
+        "today": "8 miles",
+        "t": 0,
+        "v": 0,
+        "ok": true
+       },
+       {
+        "name": "Crosswind",
+        "mine": "10 knots",
+        "today": "14 knots",
+        "t": 0,
+        "tt": "@d1>And the crosswind?-0.06",
+        "v": "@d1>And the crosswind? {14|fourteen} knots. That is more than {10|ten}.-0.06",
+        "ok": false
+       },
+       {
+        "name": "Landing",
+        "mine": "before sunset",
+        "today": "10 AM",
+        "t": 0,
+        "v": 0,
+        "ok": true
+       }
+      ],
+      "head": [
+       "Jordan",
+       "My number",
+       "Today"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the crosswind? {14|fourteen} knots. That is more than {10|ten}. So: no.-0.06",
+       "@d1>And the crosswind? {14|fourteen} knots. That is more than {10|ten}. So: no. {3|three} good numbers, and {1|one} bad one. Is that not enough? No! A number is not a vote.+0.04"
+      ],
+      "text": "3 good, 1 bad",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And the crosswind? {14|fourteen} knots. That is more than {10|ten}. So: no. {3|three} good numbers, and {1|one} bad one. Is that not enough? No! A number is not a vote.-0.06",
+       "@end"
+      ],
+      "text": "One bad number: stay",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the crosswind? {14|fourteen} knots. That is more than {10|ten}. So: no. {3|three} good numbers, and {1|one} bad one. Is that not enough? No! A number is not a vote. One bad number is enough to stay on the ground. The good weather cannot hold the airplane on the runway, when the wind pushes it to the side.",
+     "cite": [
+      "rmh-2-5",
+      "rmh-2-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A coffee in the afternoon",
+   "about": "Afternoon: Jordan and Ana beside the airplane, a calm windsock",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -2.6,
+       1.7,
+       0
+      ],
+      "face": 235,
+      "pose": "mug",
+      "mood": "happy",
+      "look": "ana",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      }
+     },
+     {
+      "id": "ana",
+      "at": [
+       -3.6,
+       0.7,
+       0
+      ],
+      "face": 60,
+      "pose": "mug",
+      "mood": "smile",
+      "look": "jordan",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "day",
+    "wind": 0.25,
+    "words": [
+     {
+      "t": [
+       "@e1>Is the day lost? Not at all. Jordan looks again: at-0.06",
+       "@e1>Is the day lost? Not at all. Jordan looks again: at {4|four} in the afternoon, the wind will be only {6|six} knots.+0.04"
+      ],
+      "text": "4 PM: 6 knots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Is the day lost? Not at all. Jordan looks again: at {4|four} in the afternoon, the wind will be only {6|six} knots.-0.06",
+       "@end"
+      ],
+      "text": "Breakfast becomes a coffee",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Is the day lost? Not at all. Jordan looks again: at {4|four} in the afternoon, the wind will be only {6|six} knots. The breakfast becomes a coffee. Same airplane, same friends, and no risk that Jordan did not want.",
+     "cite": [
+      "rmh-5-1",
+      "rmh-5-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Go; Stay. The answer: Stay",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. My visibility: {5|five} miles. Today: {4|four} miles, everything else is perfect.-0.06",
+        "text": "Go"
+       },
+       {
+        "t": "@g1>Your turn. My visibility: {5|five} miles. Today: {4|four} miles, everything else is perfect. Go,-0.06",
+        "text": "Stay"
+       }
+      ],
+      "q": "Mine: 5 miles. Today: 4",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. My visibility: {5|five} miles. Today: {4|four} miles, everything else is perfect. Go, or stay?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Stay. {4|four} is less than {5|five}, and one number is enough.",
+     "cite": [
+      "rmh-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

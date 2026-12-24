@@ -1,0 +1,675 @@
+{
+ "id": "jd-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Your turn",
+ "title": "You decide: read this day",
+ "music": 1,
+ "poster": 61.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Jordan’s plan",
+   "about": "At home: Jordan at a table with a laptop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desklook",
+      "mood": "smile"
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -1.0,
+       -0.45,
+       0.745
+      ],
+      "face": 0
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -0.45,
+       -0.45,
+       0.745
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       170,
+       850
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "There: noon to 1:00",
+        "t": "@a1>Now you are the pilot. Jordan wants to fly to a friend, {100|one hundred} miles away.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Back: at 5:00",
+        "t": "@a1>Now you are the pilot. Jordan wants to fly to a friend, {100|one hundred} miles away. Start at noon, there at {1|one}.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now you are the pilot. Jordan wants to fly to a friend, {100|one hundred} miles away. Start at noon, there at {1|one}. Back home at {5|five}. Here is what the weather says. Think along, and say your decision out loud.",
+     "cite": [
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The way there",
+   "about": "Three lines appear, each with a green mark: here, on the way, there",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       200,
+       230,
+       1520
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "Here: 10 miles, few clouds",
+        "t": "@b1>At noon, here:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "On the way: broken, 6,000",
+        "t": "@b1>At noon, here: {10|ten} miles, only a few clouds. Is that good? Yes. On the way:-0.06",
+        "q": "Jordan’s own line: 3,000",
+        "tq": "@b1>At noon, here: {10|ten} miles, only a few clouds. Is that good? Yes. On the way: broken clouds at {6,000|six thousand} feet. Is that good? Jordan’s-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "There: wind 8 knots",
+        "t": "@b1>At noon, here: {10|ten} miles, only a few clouds. Is that good? Yes. On the way: broken clouds at {6,000|six thousand} feet. Is that good? Jordan’s line is {3,000|three thousand}. So yes. At the friend’s airport, at {1|one}:-0.06",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The way there",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "At noon, here: {10|ten} miles, only a few clouds. Is that good? Yes. On the way: broken clouds at {6,000|six thousand} feet. Is that good? Jordan’s line is {3,000|three thousand}. So yes. At the friend’s airport, at {1|one}: wind {8|eight} knots, right along the runway. Very good. That is {3|three} times green.",
+     "cite": [
+      "rmh-2-5",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "And the way home?",
+   "about": "Two more lines with a red mark: thunderstorms, gusts",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       200,
+       230,
+       1520
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "✗",
+        "name": "Thunderstorms in the vicinity",
+        "t": "@c1>So go? Stop. A flight is not finished when you are there. Jordan wants to come home too. So what does the forecast say for {5|five} o’clock?-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "✗",
+        "name": "Wind 18, gusting 30",
+        "t": "@c1>So go? Stop. A flight is not finished when you are there. Jordan wants to come home too. So what does the forecast say for {5|five} o’clock? Thunderstorms in the vicinity, from {4|four} to {8|eight}.-0.06",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So go?-0.06",
+       "@end"
+      ],
+      "text": "And the way home?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So go? Stop. A flight is not finished when you are there. Jordan wants to come home too. So what does the forecast say for {5|five} o’clock? Thunderstorms in the vicinity, from {4|four} to {8|eight}. Wind {18|eighteen}, gusting {30|thirty}. That is twice red.",
+     "cite": [
+      "cfr-91-103",
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "In the evening",
+   "about": "The dark wall of a storm in the evening",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      4,
+      -10,
+      5200
+     ],
+     "t": [
+      -24,
+      2,
+      7400
+     ],
+     "hfov": 56
+    },
+    "planes": {},
+    "mood": "storm",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -28,
+        -9,
+        3300
+       ],
+       "w": 14,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      },
+      {
+       "p": [
+        -29,
+        3,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         1.9
+        ]
+       ],
+       "flip": true
+      },
+      {
+       "p": [
+        -28,
+        15,
+        3300
+       ],
+       "w": 13,
+       "u": [
+        [
+         0,
+         2.1
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28,
+        3,
+        5200
+       ],
+       "w": 8,
+       "o": 0.8
+      }
+     ],
+     "bolts": [
+      {
+       "t": "@d1>Many people see only the first half of the day. It is beautiful, so they go. And in the evening, they stand at a strange airport, everybody wants to go home, and there is+0.24",
+       "p": [
+        -28,
+        4
+       ]
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>Many people see only the first half of the day. It is beautiful, so they go. And in the evening, they stand at a strange airport, everybody wants to go home, and there is-0.06",
+       "@end"
+      ],
+      "text": "And everybody wants to go home",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Many people see only the first half of the day. It is beautiful, so they go. And in the evening, they stand at a strange airport, everybody wants to go home, and there is a black wall in the west.",
+     "cite": [
+      "phak-2-22",
+      "rmh-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Good ideas",
+   "about": "Three good ideas beside Jordan",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>What are Jordan’s ideas? Fly home earlier, and be back at {3|three}. Or sleep at the friend’s house, and take a toothbrush. Or go tomorrow. All {3|three} are good.+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Back at 3:00",
+        "t": "@e1>What are Jordan’s ideas?-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Stay for the night",
+        "t": "@e1>What are Jordan’s ideas? Fly home earlier, and be back at {3|three}.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Go tomorrow",
+        "t": "@e1>What are Jordan’s ideas? Fly home earlier, and be back at {3|three}. Or sleep at the friend’s house, and take a toothbrush.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>What are Jordan’s ideas? Fly home earlier, and be back at {3|three}. Or sleep at the friend’s house, and take a toothbrush. Or go tomorrow. All {3|three} are good. Only one idea is bad:-0.06",
+       "@end"
+      ],
+      "text": "Bad: “we will see”",
+      "xy": [
+       1340,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What are Jordan’s ideas? Fly home earlier, and be back at {3|three}. Or sleep at the friend’s house, and take a toothbrush. Or go tomorrow. All {3|three} are good. Only one idea is bad: we will see. That is not a plan. That is hope.",
+     "cite": [
+      "rmh-5-1",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: In the evening, there; Now, before I go. The answer: Now, before I go",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The way there is perfect.-0.06",
+        "text": "In the evening, there"
+       },
+       {
+        "t": "@g1>Your turn. The way there is perfect. For the way back, thunderstorms are in the forecast.-0.06",
+        "text": "Now, before I go"
+       }
+      ],
+      "q": "Perfect there, storms back",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The way there is perfect. For the way back, thunderstorms are in the forecast. When do you decide about the way back?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Now, at home. Before the first flight.",
+     "cite": [
+      "cfr-91-103",
+      "rmh-5-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

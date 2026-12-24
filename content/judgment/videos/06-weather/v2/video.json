@@ -1,0 +1,722 @@
+{
+ "id": "jd-6-v2",
+ "module": 6,
+ "n": 2,
+ "type": "Key words",
+ "title": "Five words in every weather briefing",
+ "music": 3,
+ "poster": 32.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "5 words",
+   "about": "Sam looks at a long list and scratches the chin",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "tablet",
+      "mood": "worry",
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "list"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well.+0.04",
+        "pose": "open",
+        "mood": "smile",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>A weather briefing is full of-0.06",
+       "@a1>A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well.-0.06"
+      ],
+      "text": "So many strange words",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well.-0.06",
+       "@a1>A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well. Then you can read it like a message from a friend. Let us-0.06"
+      ],
+      "text": "Like a message from a friend",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@a1>A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well. Then you can read it like a message from a friend. Let us-0.06",
+       "@end"
+      ],
+      "text": "5 words",
+      "xy": [
+       1340,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 110
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well. Then you can read it like a message from a friend. Let us take {5|five}.",
+     "cite": [
+      "aim-7-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ceiling",
+   "about": "Clouds fill the sky step by step: a few, half, more than half, all",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A6D8F5\"/><path d=\"M0 860Q480 780 960 850T1920 820V1080H0Z\" fill=\"#A9CF8C\"/><path d=\"M0 960Q520 900 1040 950T1920 930V1080H0Z\" fill=\"#8FBF72\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky.-0.06",
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling.+0.04"
+      ],
+      "svg": "<g transform=\"translate(485.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling.-0.06",
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling.+0.04"
+      ],
+      "svg": "<g transform=\"translate(295.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(675.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1435.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling.-0.06",
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered,+0.04"
+      ],
+      "svg": "<g transform=\"translate(295.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(485.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(865.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1625.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered,-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(295.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(485.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(675.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(865.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1435.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1625.0 470) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered, or all of it,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M180 480H1740\" stroke=\"#D8352A\" stroke-width=\"12\"/><path d=\"M960.0 850.0L960.0 528.2\" stroke=\"#fff\" stroke-width=\"20\" /><path d=\"M960.0 505.0L978.0 534.0L942.0 534.0Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 850.0L960.0 528.2\" stroke=\"#D8352A\" stroke-width=\"10\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Word 1: ceiling",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky.-0.06",
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling.+0.04"
+      ],
+      "text": "No ceiling",
+      "xy": [
+       960,
+       640
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered, or all of it,-0.06",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1200,
+       640
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Word {1|one}: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered, or all of it, then you have a ceiling. The ceiling is the lowest layer like that.",
+     "cite": [
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Broken, overcast",
+   "about": "A layer of clouds, an arrow from the ground up to it: 2,500 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A6D8F5\"/><path d=\"M0 860Q480 780 960 850T1920 820V1080H0Z\" fill=\"#A9CF8C\"/><path d=\"M0 960Q520 900 1040 950T1920 930V1080H0Z\" fill=\"#8FBF72\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@c1>In the report, it says broken, that is more than half.+0.04"
+      ],
+      "svg": "<g transform=\"translate(295.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(485.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(865.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1625.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>In the report, it says broken, that is more than half.-0.06",
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything.+0.04"
+      ],
+      "svg": "<g transform=\"translate(295.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(485.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(675.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(865.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1435.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1625.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(295.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(485.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(865.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1055.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1245.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><g transform=\"translate(1625.0 420) scale(1.064)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything. And the number? Broken, {2,500|two thousand five hundred} means:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960.0 880.0L960.0 472.8\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M960.0 445.0L981.6 479.8L938.4 479.8Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 880.0L960.0 472.8\" stroke=\"#D8352A\" stroke-width=\"12\" /><path d=\"M960.0 700.0L960.0 857.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M960.0 885.0L938.4 850.2L981.6 850.2Z\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 700.0L960.0 857.2\" stroke=\"#D8352A\" stroke-width=\"12\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>In the report, it says-0.06",
+       "@c1>In the report, it says broken, that is more than half.+0.04"
+      ],
+      "text": "Broken: more than half",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>In the report, it says broken, that is more than half.-0.06",
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything.+0.04"
+      ],
+      "text": "Overcast: everything",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything. And the number?-0.06",
+       "@end"
+      ],
+      "text": "Broken, 2,500",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>In the report, it says broken, that is more than half. Or overcast, that is everything. And the number? Broken, {2,500|two thousand five hundred} means: from the ground to the clouds,-0.06",
+       "@end"
+      ],
+      "text": "2,500 ft",
+      "xy": [
+       1230,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In the report, it says broken, that is more than half. Or overcast, that is everything. And the number? Broken, {2,500|two thousand five hundred} means: from the ground to the clouds, there are {2,500|two thousand five hundred} feet of free air. That is your room.",
+     "cite": [
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Visibility and gusts",
+   "about": "Jordan holds on in the wind; two words with their meaning",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      1.6,
+      0.3,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "calm",
+      "look": [
+       -33,
+       24,
+       5
+      ],
+      "keys": [
+       {
+        "t": "@d1>Word {2|two}: visibility. How far can you see? {10|ten} miles is a clear day. {3|three} miles is a grey wall.+0.04",
+        "pose": "hips",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "mood": "grey",
+    "wind": 0.95,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1110,
+       60,
+       760
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "2",
+        "name": "Visibility",
+        "t": "@d1-0.1",
+        "q": "How far you can see",
+        "tq": "@d1>Word {2|two}: visibility.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Gusts",
+        "t": "@d1>Word {2|two}: visibility. How far can you see? {10|ten} miles is a clear day. {3|three} miles is a grey wall.-0.06",
+        "q": "It hits you suddenly",
+        "tq": "@d1>Word {2|two}: visibility. How far can you see? {10|ten} miles is a clear day. {3|three} miles is a grey wall. Word {3|three}: gusts. {15|fifteen} knots, gusting {25|twenty-five}: the wind blows with {15|fifteen},-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Word {2|two}: visibility. How far can you see? {10|ten} miles is a clear day. {3|three} miles is a grey wall. Word {3|three}: gusts.-0.06",
+       "@end"
+      ],
+      "text": "15 knots, gusting 25",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Word {2|two}: visibility. How far can you see? {10|ten} miles is a clear day. {3|three} miles is a grey wall. Word {3|three}: gusts. {15|fifteen} knots, gusting {25|twenty-five}: the wind blows with {15|fifteen}, and then it hits you suddenly with {25|twenty-five}, exactly when you want to land.",
+     "cite": [
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "En route and vicinity",
+   "about": "An airport from above with a ring; a dark cloud stands between the rings",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>Word {4|four}: en route. That only means: on the way.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"0\" width=\"1920\" height=\"1080\" fill=\"#DDEBCB\"/><circle cx=\"960\" cy=\"600\" r=\"380\" fill=\"#FFD9C7\" stroke=\"#D8352A\" stroke-width=\"6\" stroke-dasharray=\"22 16\"/><circle cx=\"960\" cy=\"600\" r=\"190\" fill=\"#DDEBCB\" stroke=\"#56616A\" stroke-width=\"6\" stroke-dasharray=\"22 16\"/><rect x=\"890\" y=\"586\" width=\"140\" height=\"28\" rx=\"4\" fill=\"#56616A\"/><path d=\"M905 600H1015\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"16 10\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Word {4|four}: en route. That only means: on the way. Word {5|five}: vicinity. Thunderstorm in the vicinity says: not at the airport itself, but-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1210 470)\"><g transform=\"translate(0 0) scale(1.150)\" opacity=\"1\"><path d=\"M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z\" fill=\"#fff\" stroke=\"#C3D2DC\" stroke-width=\"5\"/></g><path d=\"M-12 14L-34 62H-8L-24 112L34 44H6L24 14Z\" fill=\"#F7B500\" stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       140,
+       60,
+       800
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "4",
+        "name": "En route: on the way",
+        "t": "@e1-0.1"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       980,
+       60,
+       760
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "5",
+        "name": "Vicinity: close to it",
+        "t": "@e1>Word {4|four}: en route. That only means: on the way.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Word {4|four}: en route. That only means: on the way. Word {5|five}: vicinity. Thunderstorm in the vicinity says: not at the airport itself, but close to it,-0.06",
+       "@end"
+      ],
+      "text": "5 to 10 miles",
+      "xy": [
+       1480,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Word {4|four}: en route. That only means: on the way. Word {5|five}: vicinity. Thunderstorm in the vicinity says: not at the airport itself, but close to it, {5|five} to {10|ten} miles away. For you, that is not far. That is about {5|five} minutes, and the storm moves too.",
+     "cite": [
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: 2,000 feet; 4,000 feet. The answer: 4,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The report says:-0.06",
+        "text": "2,000 feet"
+       },
+       {
+        "t": "@g1>Your turn. The report says: few clouds at {2,000|two thousand},-0.06",
+        "text": "4,000 feet"
+       }
+      ],
+      "q": "Few 2,000. Broken 4,000",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The report says: few clouds at {2,000|two thousand}, broken at {4,000|four thousand}. Where is the ceiling?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "At {4,000|four thousand} feet. A few clouds are no ceiling.",
+     "cite": [
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

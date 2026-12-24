@@ -4,7 +4,7 @@ F = '07-pressure'
 
 
 def v1():
-    v = JD(F + '/v1', 7, 1, 'Start here', 'The passenger that nobody can see', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 7, 1, 'Start here', 'The passenger that nobody can see', poster=12); S, E = v.S, v.E
     a1 = v.n('a1', 'Maya sits in the airplane with Sam. 2 people. But there is a third passenger in this cockpit. You cannot see it, and it says only one sentence, again and again, right into your ear: we must be there at 1!', 'phak-2-9', 'rmh-3-8')
     v.sh('SCENE', 'A third passenger', 'Maya and Sam in the airplane on the ramp; an invisible voice says: we must be there at 1', parked([M_('throttle', 'calm', look=[-3, -.3, 1.7], keys=[K(S('a1', 'But there'), mood='worry', look='cam')]), S_('ride', 'smile', look=[-3, .4, 1.7])], FRONT, words=[big([S('a1', 'a third', -.1), S('a1', 'we must be')], 'A third passenger?', y=130, fs=72), hot([S('a1', 'we must be', -.1), '@end'], '“We must be there at 1!”', y=130, fs=76)]), [a1], sfx=RAMPS)
     b1 = v.n('b1', 'That is the E of PAVE: external pressures. External means: from outside. It is not the wind, and it is not the engine. It is everything outside of the flight that pushes you to go. A family that waits. A hotel that is already paid. A boss with a meeting.', 'phak-2-9', 'rmh-3-8')

@@ -1,0 +1,718 @@
+{
+ "id": "jd-6-v4",
+ "module": 6,
+ "n": 4,
+ "type": "Watch out",
+ "title": "The quiet traps: low clouds, ice and fog",
+ "music": 0,
+ "poster": 50.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three quiet traps",
+   "about": "The Cessna under a grey sky",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2,
+         -9,
+         4200
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.2,
+         -8.3,
+         4200
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "ceil": {
+      "ft": [
+       6200,
+       5000
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -14,
+        -3
+       ]
+      ],
+      "dk": 0.25,
+      "o": 0.9
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A thunderstorm is loud. Everybody is afraid of it. But there is weather that comes very quietly, and it is just as dangerous for a small airplane. No thunder, no lightning. There are-0.06",
+       "@end"
+      ],
+      "text": "3 quiet traps",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A thunderstorm is loud. Everybody is afraid of it. But there is weather that comes very quietly, and it is just as dangerous for a small airplane. No thunder, no lightning. There are {3|three} of them.",
+     "cite": [
+      "rmh-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Trap 1: low clouds",
+   "about": "The Cessna flies toward a ridge; the clouds sink onto its top",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9,
+         -9,
+         4000
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@b1>Trap {1|one}: low clouds. You fly under them.+0.04",
+        "p": [
+         -9.7,
+         -8.6,
+         4000
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -11.2,
+         -7.7,
+         3100
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "ceil": {
+      "ft": [
+       5200,
+       4000
+      ],
+      "along": [
+       [
+        -9,
+        -9
+       ],
+       [
+        -16,
+        -5
+       ]
+      ],
+      "dk": 0.4,
+      "o": 0.95
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Trap {1|one}:-0.06",
+       "@b1>Trap {1|one}: low clouds. You fly under them. Then they get a little lower, and you go a little lower too. And again.+0.04"
+      ],
+      "text": "Trap 1: low clouds",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Trap {1|one}: low clouds. You fly under them. Then they get a little lower, and you go a little lower too. And again.-0.06",
+       "@end"
+      ],
+      "text": "Between the clouds and the hills",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Trap {1|one}: low clouds. You fly under them. Then they get a little lower, and you go a little lower too. And again. Soon you are between the clouds and the hills. Many pilots died this way, with an airplane that was perfectly fine.",
+     "cite": [
+      "rmh-3-3",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trap 2: ice",
+   "about": "The section of a wing; ice grows on its nose",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 600)\"><path d=\"M-520 10C-520 -90 -330 -150 -120 -140C160 -128 400 -40 560 20C380 34 -200 70 -380 66C-470 62 -520 50 -520 10Z\" fill=\"#EEF3F6\" stroke=\"#56616A\" stroke-width=\"9\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Trap {2|two}: ice. In clouds or in rain, when it is colder than about {2|two} degrees Celsius,-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 600)\"><path d=\"M-400 -100C-470 -120 -500 -80 -530 -100C-560 -90 -556 -50 -590 -40C-570 -14 -600 20 -566 34C-574 70 -520 74 -500 92C-470 80 -440 78 -400 64C-470 60 -520 50 -520 10C-520 -40 -470 -76 -400 -100Z\" fill=\"#8FD0F2\" stroke=\"#2D7FB3\" stroke-width=\"7\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Trap {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "Trap 2: ice",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>Trap {2|two}: ice. In clouds or in rain, when it is-0.06",
+       "@end"
+      ],
+      "text": "In clouds or rain, and cold",
+      "xy": [
+       960,
+       270
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Trap {2|two}: ice. In clouds or in rain, when it is colder than about {2|two} degrees Celsius, ice can grow on your airplane. The wing gets a new, bad shape.-0.06",
+       "@end"
+      ],
+      "text": "It carries less, it weighs more",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Trap {2|two}: ice. In clouds or in rain, when it is colder than about {2|two} degrees Celsius, ice can grow on your airplane. The wing gets a new, bad shape. It carries less, and the airplane gets heavier. A small Cessna has nothing against ice.-0.06",
+       "@end"
+      ],
+      "text": "Stay out. Ice comes? Leave at once",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Trap {2|two}: ice. In clouds or in rain, when it is colder than about {2|two} degrees Celsius, ice can grow on your airplane. The wing gets a new, bad shape. It carries less, and the airplane gets heavier. A small Cessna has nothing against ice. So stay out of there. And if ice comes, leave at once.",
+     "cite": [
+      "aim-7-1-19",
+      "rmh-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Trap 3: fog",
+   "about": "Two numbers come close together: temperature and dew point",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A6D8F5\"/><path d=\"M0 860Q480 780 960 850T1920 820V1080H0Z\" fill=\"#A9CF8C\"/><path d=\"M0 960Q520 900 1040 950T1920 930V1080H0Z\" fill=\"#8FBF72\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Trap {3|three}: fog.+0.24",
+       "@end"
+      ],
+      "svg": "<path d=\"M-40 800h760\" stroke=\"#fff\" stroke-width=\"90\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M520 850h900\" stroke=\"#fff\" stroke-width=\"110\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M1180 790h820\" stroke=\"#fff\" stroke-width=\"90\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M60 930h1000\" stroke=\"#fff\" stroke-width=\"120\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M1000 950h1000\" stroke=\"#fff\" stroke-width=\"120\" stroke-linecap=\"round\" opacity=\".6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report,-0.06",
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and the dew point. The dew point tells you how cold the air must get, until water comes out of it.+0.04"
+      ],
+      "svg": "<rect x=\"560\" y=\"330\" width=\"120\" height=\"520\" rx=\"60\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"7\"/><rect x=\"584\" y=\"420\" width=\"72\" height=\"406\" rx=\"36\" fill=\"#D8352A\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1240\" y=\"330\" width=\"120\" height=\"520\" rx=\"60\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"7\"/><rect x=\"1264\" y=\"620\" width=\"72\" height=\"206\" rx=\"36\" fill=\"#2C7FD6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and the dew point. The dew point tells you how cold the air must get, until water comes out of it.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"330\" width=\"120\" height=\"520\" rx=\"60\" fill=\"#fff\" stroke=\"#56616A\" stroke-width=\"7\"/><rect x=\"584\" y=\"596\" width=\"72\" height=\"230\" rx=\"36\" fill=\"#D8352A\"/><path d=\"M700 596H1230M700 620H1230\" stroke=\"#14181B\" stroke-width=\"5\" stroke-dasharray=\"18 14\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Trap {3|three}:-0.06",
+       "@end"
+      ],
+      "text": "Trap 3: fog",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report,-0.06",
+       "@end"
+      ],
+      "text": "Temperature",
+      "xy": [
+       620,
+       930
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and-0.06",
+       "@end"
+      ],
+      "text": "Dew point",
+      "xy": [
+       1300,
+       930
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and the dew point. The dew point tells you how cold the air must get, until water comes out of it. When the {2|two} come close together,-0.06",
+       "@end"
+      ],
+      "text": "Close: fog",
+      "xy": [
+       960,
+       500
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Trap {3|three}: fog. It comes when the air gets cold, often in the evening. There is a good warning for it: {2|two} numbers in the report, the temperature and the dew point. The dew point tells you how cold the air must get, until water comes out of it. When the {2|two} come close together, fog may be near.",
+     "cite": [
+      "afh-11",
+      "aim-7-1-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The same answer",
+   "about": "Maya beside three words: low clouds, ice, fog",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>All {3|three} have the same answer. Look for them before the flight, in the report and in the forecast. Know your numbers. And if one of them is on your way,+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       220,
+       980
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Low clouds",
+        "t": 0.1
+       },
+       {
+        "k": "2",
+        "name": "Ice",
+        "t": 0.3
+       },
+       {
+        "k": "3",
+        "name": "Fog",
+        "t": 0.5
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>All {3|three} have the same answer. Look for them before the flight, in the report and in the forecast. Know your numbers. And if one of them is on your way,-0.06",
+       "@end"
+      ],
+      "text": "Do not go “to have a look”",
+      "xy": [
+       1340,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "All {3|three} have the same answer. Look for them before the flight, in the report and in the forecast. Know your numbers. And if one of them is on your way, do not go to have a look. Going to have a look is how it begins.",
+     "cite": [
+      "rmh-5-1",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: A thunderstorm; Fog. The answer: Fog",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is evening. The temperature is {12|twelve} degrees,-0.06",
+        "text": "A thunderstorm"
+       },
+       {
+        "t": "@g1>Your turn. It is evening. The temperature is {12|twelve} degrees, the dew point {11|eleven}, and the air gets colder.-0.06",
+        "text": "Fog"
+       }
+      ],
+      "q": "Temperature 12, dew point 11",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is evening. The temperature is {12|twelve} degrees, the dew point {11|eleven}, and the air gets colder. What may come?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Fog. The {2|two} numbers almost touch.",
+     "cite": [
+      "afh-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

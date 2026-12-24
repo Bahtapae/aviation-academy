@@ -3,6 +3,15 @@ from jd import *  # noqa: F401,F403
 F = '06-weather'
 
 
+def cover():
+    """a thick grey layer of clouds in front of the storms: from the pilot's seat they are not to be seen"""
+    import random
+    r = random.Random(3); B = ''.join(f'<ellipse cx="{r.uniform(-60, 1980):.0f}" cy="{y + r.uniform(-30, 30):.0f}" rx="{r.uniform(170, 330):.0f}" ry="{r.uniform(26, 60):.0f}" fill="{r.choice(["#C3CBD2", "#A3AEB8", "#B6BFC8"])}" opacity=".75"/>' for y in range(40, 640, 60) for _ in range(7))
+    return ('<defs><linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B3BC"/><stop offset=".8" stop-color="#B3BCC4"/><stop offset="1" stop-color="#B3BCC4" stop-opacity="0"/></linearGradient>'
+            '<filter id="cb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="26 14"/></filter></defs>'
+            f'<rect width="1920" height="800" fill="url(#cv)"/><g filter="url(#cb)">{B}</g>')
+
+
 def puff(x, y, w, o=1):
     """one flat cloud w px wide, its flat base at y"""
     k = w / 200; return f'<g transform="translate({x} {y}) scale({k:.3f})" opacity="{o}"><path d="M-92 0C-112 0 -112 -36 -84 -38C-84 -72 -38 -84 -22 -60C-6 -98 52 -92 54 -56C88 -62 112 -4 84 0Z" fill="#fff" stroke="#C3D2DC" stroke-width="5"/></g>'
@@ -15,7 +24,7 @@ def layer(n, y, x0=200, x1=1720):
 
 
 def v1():
-    v = JD(F + '/v1', 6, 1, 'Start here', 'Is the weather good? Good where, and when?', poster=38); S, E = v.S, v.E
+    v = JD(F + '/v1', 6, 1, 'Start here', 'Is the weather good? Good where, and when?', poster=64); S, E = v.S, v.E
     a1 = v.n('a1', 'Now the V of PAVE, the environment. The environment is everything around you, and the biggest part of it is the weather. Sam looks out of the window: blue sky! So we can go?', 'phak-2-9', 'rmh-3-7')
     v.sh('SCENE', 'Blue sky at the window', 'Sam points to the window: blue sky; Maya looks at a tablet', room('fbo', [who('sam', (-1.25, .3), 165, 'pointl', 'happy', look=[.4, 3, 1.6], say=[[S('a1', 'blue sky'), S('a1', 'blue sky', 1.6)]], keys=[K(S('a1', 'So we can'), pose='open', mood='smile', look='maya')]), who('maya', (1.35, 0), 160, 'tablet', 'think', hold={'both': {'kind': 'tablet', 'screen': 'list'}})], (), words=[big([S('a1', 'blue sky', -.1), '@end'], '“Blue sky!”', x=880, y=110, fs=72)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'The window shows you only one place, and one moment: here, and now. But a flight has 3 places. The airport where you start. The land on the way. And the airport where you want to land.', 'cfr-91-103', 'aim-7-1-5')
@@ -33,7 +42,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 6, 2, 'Key words', 'Five words in every weather briefing', poster=24); S, E = v.S, v.E
+    v = JD(F + '/v2', 6, 2, 'Key words', 'Five words in every weather briefing', poster=32); S, E = v.S, v.E
     a1 = v.n('a1', 'A weather briefing is full of strange words. Do not learn them all today. You only need to know a few of them really well. Then you can read it like a message from a friend. Let us take 5.', 'aim-7-1-5')
     v.sh('LIST', '5 words', 'Sam looks at a long list and scratches the chin', studio([who('sam', (0, 0), 172, 'tablet', 'worry', hold={'both': {'kind': 'tablet', 'screen': 'list'}}, keys=[K(S('a1', 'Then you can'), pose='open', mood='smile', look='cam', hold={})])], (), STUDL, 'sky', words=[big([S('a1', 'strange words', -.1), S('a1', 'Then you can', -.1)], 'So many strange words', x=1340, y=420, fs=64), big([S('a1', 'Then you can', -.1), S('a1', 'take 5', -.1)], 'Like a message from a friend', x=1340, y=420, fs=58), hot([S('a1', 'take 5', -.1), '@end'], '5 words', x=1340, y=420, fs=110)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Word 1: ceiling. Look at the sky. A few clouds: that is no ceiling. Half of the sky? Still no ceiling. But when more than half of the sky is covered, or all of it, then you have a ceiling. The ceiling is the lowest layer like that.', 'aim-7-1-28')
@@ -50,13 +59,13 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 6, 3, 'Watch out', 'Thunderstorms in the forecast', poster=20); S, E = v.S, v.E
+    v = JD(F + '/v3', 6, 3, 'Watch out', 'Thunderstorms in the forecast', poster=12); S, E = v.S, v.E
     a1 = v.n('a1', 'There is one kind of weather, where the best pilots of the world do the same as you: they stay away. A thunderstorm. In it are winds that go up and down like an elevator, ice balls as big as eggs, and lightning.'.replace(', ice balls as big as eggs, and lightning', ', hail, that means balls of ice, and lightning'), 'aim-7-1-27', 'rmh-3-7')
     v.sh('SCENE', 'A thunderstorm', 'A huge thunderstorm with lightning over the land', nav(cam((-6, -14, 7000), (-26, 0, 9500), 56), {}, mood='storm', wx=dict(cells=[dict(p=[-28, -3, 3300], w=17, u=[[0, 1.4], ['@end', 2.2]])], rain=[dict(p=[-27.5, -3, 5200], w=8, o=.8)], bolts=[dict(t=S('a1', 'A thunderstorm', .2), p=[-27, -3]), dict(t=S('a1', 'and lightning', .1), p=[-27.5, -2])]), words=[hot([S('a1', 'they stay away', -.1), '@end'], 'Everybody stays away', y=960, fs=74)]), [a1], sfx=[snd('wind', -16)])
     b1 = v.n('b1', 'If storms are really dangerous for airplanes, a special warning comes. Its name is long: convective SIGMET. You do not have to love the name. Just remember what it means: strong thunderstorms. Stay out of that area. And look again later: every hour, there is a new one.'.replace('SIGMET', '{SIGMET|sig-met}'), 'aim-7-1-6', 'aim-7-1-27')
     v.sh('TEACH', 'Convective SIGMET', 'Two words: convective SIGMET; under them: strong thunderstorms', studio([who('lee', (0, 0), 172, 'talk', 'firm', look='cam', keys=[K(S('b1', 'Stay out'), pose='stop', mood='firm')])], (), STUDL, 'rose', words=[hot([S('b1', 'convective', -.1), '@end'], 'Convective SIGMET', x=1340, y=290, fs=78), big([S('b1', 'strong thunder', -.1), '@end'], 'Strong thunderstorms', x=1340, y=460, fs=68), big([S('b1', 'Stay out', -.1), '@end'], 'Stay out of that area', x=1340, y=610, fs=68)]), [b1], sfx=QUIET)
     c1 = v.n('c1', 'It comes for a line of storms, like a wall. For storms with very strong wind, big hail, or tornadoes. And for storms that hide inside other clouds. Those are called embedded. You do not see them, until you are in them.', 'aim-7-1-6')
-    v.sh('SCENE', 'A line like a wall', 'Four thunderstorms side by side form a wall', nav(cam((6, 2, 8000), (-24, 2, 8500), 66), {}, mood='storm', wx=dict(cells=[dict(p=[-28 - (i % 2), -17 + 6.5 * i, 3300], w=13 + (i % 3), u=[[0, 1.7 + .13 * (i % 4)]], flip=bool(i % 2)) for i in range(6)], rain=[dict(p=[-28, -4, 5200], w=7, o=.75), dict(p=[-28, 18, 5200], w=7, o=.75)]), words=[big([S('c1', 'a line of', -.1), S('c1', 'And for storms')], 'A line, like a wall', y=960, fs=70), hot([S('c1', 'embedded', -.1), '@end'], 'Embedded: hidden in other clouds', y=960, fs=64)]), [c1], sfx=[snd('wind', -18)])
+    v.sh('SCENE', 'A line like a wall', 'Four thunderstorms side by side form a wall', nav(cam((6, 2, 8000), (-24, 2, 8500), 66), {}, mood='storm', wx=dict(cells=[dict(p=[-28 - (i % 2), -17 + 6.5 * i, 3300], w=13 + (i % 3), u=[[0, 1.7 + .13 * (i % 4)]], flip=bool(i % 2)) for i in range(6)], rain=[dict(p=[-28, -4, 5200], w=7, o=.75), dict(p=[-28, 18, 5200], w=7, o=.75)]), marks=[html([S('c1', 'And for storms'), '@end'], cover())], words=[big([S('c1', 'a line of', -.1), S('c1', 'And for storms')], 'A line, like a wall', y=960, fs=70), hot([S('c1', 'embedded', -.1), '@end'], 'Embedded: hidden in other clouds', y=960, fs=64)]), [c1], sfx=[snd('wind', -18)])
     d1 = v.n('d1', 'And now the good news. Storms do not stay forever. They move on, and they die. So the strongest thing that you can do is also the simplest: wait. On the ground, with a coffee, and with your airplane tied down outside.', 'aim-7-1-27', 'rmh-5-1')
     v.sh('SCENE', 'Wait on the ground', 'Maya and Sam sit in armchairs in the airport building; rain outside', room('fbo', [who('maya', (-.75, .2), 165, 'sit+mug', 'smile', look='sam', hold={'R': {'kind': 'mug'}}), who('sam', (.75, .2), 195, 'sit', 'smile', look='maya')], [thing('armchair', (-.75, .25), 165), thing('armchair', (.75, .25), 195)], mood='storm', words=[hot([S('d1', 'wait', -.1), '@end'], 'Wait on the ground', y=140, fs=78)]), [d1], sfx=[snd('wind', -24)])
     e1 = v.n('e1', 'Or go before them. The storms are in the forecast for 4 in the afternoon, and your flight takes 1 hour? Then 9 in the morning is a good plan. But 2:30 is not. Because a forecast is not a train. Storms may come an hour earlier. So leave a lot of time in between.', 'rmh-5-1', 'aim-7-1-5')
@@ -66,7 +75,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 6, 4, 'Watch out', 'The quiet traps: low clouds, ice and fog', poster=20); S, E = v.S, v.E
+    v = JD(F + '/v4', 6, 4, 'Watch out', 'The quiet traps: low clouds, ice and fog', poster=50); S, E = v.S, v.E
     a1 = v.n('a1', 'A thunderstorm is loud. Everybody is afraid of it. But there is weather that comes very quietly, and it is just as dangerous for a small airplane. No thunder, no lightning. There are 3 of them.', 'rmh-3-7')
     v.sh('SCENE', 'Three quiet traps', 'The Cessna under a grey sky', nav(CHASEH, {'you': fly((0, (-2, -9, 4200), 300), ('@end', (-3.2, -8.3, 4200), 300), k=REAL, drop=False)}, mood='grey', wx=dict(ceil=dict(ft=[6200, 5000], along=[[0, -9], [-14, -3]], dk=.25, o=.9)), words=[hot([S('a1', '3 of them', -.1), '@end'], '3 quiet traps', y=960, fs=76)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'Trap 1: low clouds. You fly under them. Then they get a little lower, and you go a little lower too. And again. Soon you are between the clouds and the hills. Many pilots died this way, with an airplane that was perfectly fine.', 'rmh-3-3', 'phak-2-22')
@@ -82,7 +91,7 @@ def v4():
 
 
 def v5():
-    v = JD(F + '/v5', 6, 5, 'Your turn', 'You decide: read this day', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v5', 6, 5, 'Your turn', 'You decide: read this day', poster=61); S, E = v.S, v.E
     a1 = v.n('a1', 'Now you are the pilot. Jordan wants to fly to a friend, 100 miles away. Start at noon, there at 1. Back home at 5. Here is what the weather says. Think along, and say your decision out loud.', 'cfr-91-103')
     v.sh('SCENE', 'Jordan’s plan', 'At home: Jordan at a table with a laptop', room('home', [who('jordan', (-1.0, 0), 180, 'desklook', 'smile', look=None)], [thing('desk', (-1.0, -.45), 0), thing('chair', (-1.0, .05), 180), thing('laptop', (-1.0, -.45, .745), 0), thing('mug', (-.45, -.45, .745)), thing('plant', (2.2, 1.1))], cards=[letters([1010, 170, 850], [L('1', 'There: noon to 1:00', S('a1', 'Start at', -.1)), L('2', 'Back: at 5:00', S('a1', 'Back home', -.1))], fs=54)]), [a1], sfx=QUIET)
     T = lambda rows: letters([200, 230, 1520], rows, fs=60)

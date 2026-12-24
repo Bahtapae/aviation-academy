@@ -1,0 +1,846 @@
+{
+ "id": "nv-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "The key idea",
+ "title": "The air is a river",
+ "music": 2,
+ "poster": 20,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A boat on a river",
+   "about": "From above: a boat points straight across a river, and the current carries it sideways, far past the flag",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#6DB6E6\"/><path d=\"M0 150q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M211 247q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M422 344q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M633 441q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M844 538q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1055 635q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1266 732q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1477 829q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1688 166q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1899 263q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M210 360q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M421 457q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M632 554q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M843 651q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1054 748q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1265 845q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1476 182q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1687 279q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1898 376q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M209 473q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M420 570q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M631 667q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><rect width=\"1920\" height=\"130\" fill=\"#8DBB6C\"/><rect y=\"950\" width=\"1920\" height=\"130\" fill=\"#8DBB6C\"/><path d=\"M0 130H1920M0 950H1920\" stroke=\"#C9B37A\" stroke-width=\"16\"/><circle cx=\"700\" cy=\"66\" r=\"34\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 -70C34 -36 36 40 28 66H-28C-36 40 -34 -36 0 -70Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M0 -36C16 -16 18 20 14 40H-14C-18 20 -16 -16 0 -36Z\" fill=\"#B9553A\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 700,
+        "y": 900,
+        "rot": 0
+       },
+       {
+        "t": "@a1>Forget airplanes for a moment. This is a river, and a small boat. The boat wants to go to the orange flag, straight across. So it points straight at the flag, and-0.36",
+        "x": 700,
+        "y": 900,
+        "rot": 0
+       },
+       {
+        "t": "@a2>But the water moves, and it takes the boat",
+        "x": 980,
+        "y": 600,
+        "rot": 0
+       },
+       {
+        "t": "@a2>But the water moves, and it takes the boat along. The boat always pointed straight across. And still it arrives far+0.4",
+        "x": 1420,
+        "y": 170,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a2>But+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M180.0 330.0L378.2 330.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 330.0L367.8 362.4L367.8 297.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 330.0L378.2 330.0\" stroke=\"#1257C4\" stroke-width=\"18\" /><path d=\"M180.0 540.0L378.2 540.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 540.0L367.8 572.4L367.8 507.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 540.0L378.2 540.0\" stroke=\"#1257C4\" stroke-width=\"18\" /><path d=\"M180.0 750.0L378.2 750.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 750.0L367.8 782.4L367.8 717.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 750.0L378.2 750.0\" stroke=\"#1257C4\" stroke-width=\"18\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Forget airplanes for a moment. This is a river, and a small boat. The boat wants to go to the orange flag,+0.04",
+       "@a2"
+      ],
+      "text": "Straight across",
+      "xy": [
+       1300,
+       560
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a2>But the water moves, and it takes the boat along. The boat always pointed straight across.+0.04",
+       "@end"
+      ],
+      "text": "Carried away",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Forget airplanes for a moment. This is a river, and a small boat. The boat wants to go to the orange flag, straight across. So it points straight at the flag, and off it goes.",
+     "cite": [
+      "phak-16-9"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "But the water moves, and it takes the boat along. The boat always pointed straight across. And still it arrives far down the river.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The sky is a river, too",
+   "about": "The Cessna in 3D, blue arrows show the moving air around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -9.4,
+      -5.4,
+      8300
+     ],
+     "t": [
+      -9.9,
+      0.6,
+      4600
+     ],
+     "hfov": 48
+    },
+    "planes": {
+     "you": {
+      "k": 0.7,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.8,
+         1.9,
+         5200
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 15,
+        "p": [
+         -12.6,
+         1.2,
+         5200
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -13.6,
+        4.4,
+        5200
+       ],
+       [
+        -12.185867258689612,
+        2.714702225138249,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+0.29",
+       "@end"
+      ],
+      "path": [
+       [
+        -10.9,
+        4.4,
+        5200
+       ],
+       [
+        -9.485867258689613,
+        2.714702225138249,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+0.54",
+       "@end"
+      ],
+      "path": [
+       [
+        -8.2,
+        4.4,
+        5200
+       ],
+       [
+        -6.7858672586896125,
+        2.714702225138249,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+0.79",
+       "@end"
+      ],
+      "path": [
+       [
+        -12.6,
+        -0.4,
+        5200
+       ],
+       [
+        -11.185867258689612,
+        -2.0852977748617514,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+1.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -9.6,
+        -0.4,
+        5200
+       ],
+       [
+        -8.185867258689612,
+        -2.0852977748617514,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       "@b1>The sky is the same.+1.29",
+       "@end"
+      ],
+      "path": [
+       [
+        -6.6,
+        -0.4,
+        5200
+       ],
+       [
+        -5.185867258689613,
+        -2.0852977748617514,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The sky is the same. Air moves, and we call it+0.04",
+       "@end"
+      ],
+      "text": "Wind: moving air",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The sky is the same. Air moves, and we call it wind. An airplane flies inside this moving air. So the whole piece of air takes the airplane along, like a river.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Drift",
+   "about": "From above over fields: the nose points left along the road, but the airplane slides away from the road",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><path d=\"M0 540H1920\" stroke=\"#fff\" stroke-width=\"30\"/><path d=\"M0 540H1920\" stroke=\"#7D8890\" stroke-width=\"20\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "svg": "<g opacity=\"0.8\"><path d=\"M250.0 120.0L250.0 222.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M250.0 250.0L228.4 215.2L271.6 215.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M250.0 120.0L250.0 222.2\" stroke=\"#1257C4\" stroke-width=\"12\" /><path d=\"M600.0 120.0L600.0 222.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M600.0 250.0L578.4 215.2L621.6 215.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M600.0 120.0L600.0 222.2\" stroke=\"#1257C4\" stroke-width=\"12\" /><path d=\"M950.0 120.0L950.0 222.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M950.0 250.0L928.4 215.2L971.6 215.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M950.0 120.0L950.0 222.2\" stroke=\"#1257C4\" stroke-width=\"12\" /><path d=\"M1300.0 120.0L1300.0 222.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M1300.0 250.0L1278.4 215.2L1321.6 215.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1300.0 120.0L1300.0 222.2\" stroke=\"#1257C4\" stroke-width=\"12\" /><path d=\"M1650.0 120.0L1650.0 222.2\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M1650.0 250.0L1628.4 215.2L1671.6 215.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1650.0 120.0L1650.0 222.2\" stroke=\"#1257C4\" stroke-width=\"12\" /></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(0 0) rotate(270)\"><g transform=\"scale(1.7)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1700,
+        "y": 540,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 420,
+        "y": 880,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>And here is the strange part. Inside the airplane, you do not feel it. No push, no pull. The airplane flies quite normally through its air. Only when you look at the ground, you see that+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1000.0 560.0L1000.0 662.9\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M1000.0 700.0L971.2 653.6L1028.8 653.6Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1000.0 560.0L1000.0 662.9\" stroke=\"#FF5E1A\" stroke-width=\"16\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And here is the strange part. Inside the airplane,+0.04",
+       "@c1>And here is the strange part. Inside the airplane, you do not feel it. No push, no pull. The airplane flies quite normally through its air.+0.04"
+      ],
+      "text": "You do not feel it",
+      "xy": [
+       960,
+       980
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>And here is the strange part. Inside the airplane, you do not feel it. No push, no pull. The airplane flies quite normally through its air. Only when you look at the ground, you see that you move sideways. Pilots call that-0.16",
+       "@end"
+      ],
+      "text": "Drift",
+      "xy": [
+       1420,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And here is the strange part. Inside the airplane, you do not feel it. No push, no pull. The airplane flies quite normally through its air. Only when you look at the ground, you see that you move sideways. Pilots call that drift.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A balloon goes with the air",
+   "about": "A balloon drifts from the left to the right along a scale: after one hour it is 20 nautical miles away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M120.0 230.0L373.6 230.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M420.0 230.0L362.0 266.0L362.0 194.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M120.0 230.0L373.6 230.0\" stroke=\"#1257C4\" stroke-width=\"20\" /><path d=\"M120.0 330.0L373.6 330.0\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M420.0 330.0L362.0 366.0L362.0 294.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M120.0 330.0L373.6 330.0\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M330 850H1610\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M330 850H1610M330 815V885M1610 815V885\" stroke=\"#14181B\" stroke-width=\"9\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 -110C74 -110 104 -56 92 -4C82 40 40 70 26 96H-26C-40 70 -82 40 -92 -4C-104 -56 -74 -110 0 -110Z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"5\"/><path d=\"M0 -110C34 -80 40 40 12 96H-12C-40 40 -34 -80 0 -110Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"4\"/><path d=\"M-22 96L-16 130M22 96L16 130\" stroke=\"#14181B\" stroke-width=\"4\"/><rect x=\"-20\" y=\"130\" width=\"40\" height=\"32\" rx=\"5\" fill=\"#8C5A44\" stroke=\"#14181B\" stroke-width=\"4\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 330,
+        "y": 560,
+        "rot": 0
+       },
+       {
+        "t": "@c2>Think of a balloon. It has no engine, so it goes where the air goes.+0.04",
+        "x": 450,
+        "y": 560,
+        "rot": 0
+       },
+       {
+        "t": "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots, after one hour, the balloon is {20|twenty} nautical miles away",
+        "x": 1610,
+        "y": 540,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of-0.16",
+       "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots, after one hour, the balloon is {20|twenty} nautical miles away.+0.04"
+      ],
+      "text": "Wind: 20 knots",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 70,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots, after one hour, the balloon is-0.16",
+       "@end"
+      ],
+      "text": "1 hour: 20 NM",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c2>Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots, after one hour, the balloon is {20|twenty} nautical miles away.+0.04",
+       "@end"
+      ],
+      "text": "It moves you just as far",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "Think of a balloon. It has no engine, so it goes where the air goes. In a wind of {20|twenty} knots, after one hour, the balloon is {20|twenty} nautical miles away. The air moves your airplane exactly as far. The only difference: you have an engine, and you add your own speed.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three miles too far south",
+   "about": "The chart: the course line through the pass, and the real path of the airplane, 3 miles south of the pass at the Ridge",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -22.5,
+       -6.31,
+       3.5,
+       8.31
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest.+0.04",
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -13.13,
+          -1.55
+         ]
+        ],
+        "tone": "blue",
+        "d": 3.6
+       },
+       {
+        "t": [
+         "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains, you are+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -13.13,
+          1.2
+         ],
+         [
+          -13.13,
+          -1.35
+         ]
+        ],
+        "tone": "blue",
+        "w": 8,
+        "d": 0.6
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points-0.26",
+         "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass.+0.04"
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 70
+       },
+       {
+        "t": [
+         "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains, you are+0.04",
+         "@end"
+        ],
+        "x": -13.13,
+        "y": -1.55,
+        "r": 70,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@d1>How bad is it? Take your trip,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M330.0 180.0L447.2 319.9\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M480.0 359.0L408.7 335.5L469.3 284.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M330.0 180.0L447.2 319.9\" stroke=\"#1257C4\" stroke-width=\"22\" /><text x=\"300\" y=\"150\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#1257C4\">30 knots</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains,+0.04",
+       "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains, you are {3|three} miles too far south.+0.04"
+      ],
+      "text": "3 miles too far south",
+      "xy": [
+       1180,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains, you are {3|three} miles too far south.+0.04",
+       "@end"
+      ],
+      "text": "No pass. Only rock.",
+      "xy": [
+       1180,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How bad is it? Take your trip, with a wind of {30|thirty} knots from the northwest. Your nose points exactly at the pass. When you reach the mountains, you are {3|three} miles too far south. There is no pass there. Only rock.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The answer",
+   "about": "The boat points a little against the current and arrives exactly at the flag",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#6DB6E6\"/><path d=\"M0 150q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M211 247q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M422 344q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M633 441q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M844 538q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1055 635q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1266 732q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1477 829q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1688 166q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1899 263q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M210 360q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M421 457q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M632 554q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M843 651q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1054 748q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1265 845q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1476 182q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1687 279q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M1898 376q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M209 473q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M420 570q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><path d=\"M631 667q40 -16 80 0t80 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" opacity=\".55\"/><rect width=\"1920\" height=\"130\" fill=\"#8DBB6C\"/><rect y=\"950\" width=\"1920\" height=\"130\" fill=\"#8DBB6C\"/><path d=\"M0 130H1920M0 950H1920\" stroke=\"#C9B37A\" stroke-width=\"16\"/><circle cx=\"700\" cy=\"66\" r=\"34\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M180.0 330.0L378.2 330.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 330.0L367.8 362.4L367.8 297.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 330.0L378.2 330.0\" stroke=\"#1257C4\" stroke-width=\"18\" /><path d=\"M180.0 540.0L378.2 540.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 540.0L367.8 572.4L367.8 507.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 540.0L378.2 540.0\" stroke=\"#1257C4\" stroke-width=\"18\" /><path d=\"M180.0 750.0L378.2 750.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M420.0 750.0L367.8 782.4L367.8 717.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M180.0 750.0L378.2 750.0\" stroke=\"#1257C4\" stroke-width=\"18\" />"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 -70C34 -36 36 40 28 66H-28C-36 40 -34 -36 0 -70Z\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M0 -36C16 -16 18 20 14 40H-14C-18 20 -16 -16 0 -36Z\" fill=\"#B9553A\"/>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 700,
+        "y": 900,
+        "rot": 0
+       },
+       {
+        "t": "@e1>The boat has an easy answer:+0.04",
+        "x": 700,
+        "y": 900,
+        "rot": 0
+       },
+       {
+        "t": "@e1>The boat has an easy answer: point the nose a little up the river-0.4",
+        "x": 700,
+        "y": 860,
+        "rot": -38
+       },
+       {
+        "t": "@e1>The boat has an easy answer: point the nose a little up the river. Then the water brings it exactly to the flag+0.3",
+        "x": 700,
+        "y": 170,
+        "rot": -38
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The boat has an easy answer:+0.04",
+       "@end"
+      ],
+      "text": "Point into the current",
+      "xy": [
+       1330,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The boat has an easy answer: point the nose a little up the river. Then the water brings it exactly to the flag. How much up the river? That depends on the speed of the water, and on the speed of the boat. In this module, you learn to do the same with an airplane.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

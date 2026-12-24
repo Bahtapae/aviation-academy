@@ -1,0 +1,813 @@
+{
+ "id": "nv-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Your trip, with wind",
+ "music": 0,
+ "poster": 70,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "What we know",
+   "about": "The chart with the course line; three facts: true course 276, wind from 320 at 30, airspeed 114",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.2,
+       -8.16,
+       3.8,
+       10.96
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@a1>Your trip again. True course: {276|two seven six}. The forecast says:+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M700.0 200.0L819.1 341.4\" stroke=\"#fff\" stroke-width=\"34\" /><path d=\"M855.0 384.0L777.2 358.6L843.2 303.0Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M700.0 200.0L819.1 341.4\" stroke=\"#1257C4\" stroke-width=\"24\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Your trip again. True course:-0.36",
+       "@end"
+      ],
+      "text": "True course 276°",
+      "xy": [
+       430,
+       770
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>Your trip again. True course: {276|two seven six}. The forecast says: wind from-0.36",
+       "@end"
+      ],
+      "text": "Wind from 320° at 30",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@a1>Your trip again. True course: {276|two seven six}. The forecast says: wind from {320|three two zero}, at {30|thirty} knots. And your airplane does-0.36",
+       "@end"
+      ],
+      "text": "114 knots",
+      "xy": [
+       1500,
+       770
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Your trip again. True course: {276|two seven six}. The forecast says: wind from {320|three two zero}, at {30|thirty} knots. And your airplane does {114|one hundred fourteen} knots through the air. What must the nose do?",
+     "cite": [
+      "phak-16-13",
+      "aim-7-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "First, think",
+   "about": "The compass circle with the course to the left, 276, and the wind arrow from the upper left, 320",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       130,
+       150,
+       800
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 770,
+      "keys": [
+       {
+        "t": 0,
+        "hdg": 276
+       },
+       {
+        "t": 0.01,
+        "hdg": 276
+       }
+      ],
+      "rays": [
+       {
+        "t": [
+         0.2,
+         null
+        ],
+        "brg": 276,
+        "tone": "hot",
+        "text": "276"
+       },
+       {
+        "t": [
+         "@b1>First, think. The wind comes from-0.26",
+         null
+        ],
+        "brg": 320,
+        "tone": "blue",
+        "text": "320"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>First, think. The wind comes from {320|three two zero}. You fly {276|two seven six}. So the wind comes+0.04",
+       "@end"
+      ],
+      "text": "From ahead",
+      "xy": [
+       1420,
+       330
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>First, think. The wind comes from {320|three two zero}. You fly {276|two seven six}. So the wind comes from ahead, and+0.04",
+       "@end"
+      ],
+      "text": "and from the right",
+      "xy": [
+       1420,
+       450
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>First, think. The wind comes from {320|three two zero}. You fly {276|two seven six}. So the wind comes from ahead, and from the right. Then the nose must go-0.16",
+       "@end"
+      ],
+      "text": "Nose to the right",
+      "xy": [
+       1420,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>First, think. The wind comes from {320|three two zero}. You fly {276|two seven six}. So the wind comes from ahead, and from the right. Then the nose must go to the right. And you will be-0.26",
+       "@end"
+      ],
+      "text": "Slower over the ground",
+      "xy": [
+       1420,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First, think. The wind comes from {320|three two zero}. You fly {276|two seven six}. So the wind comes from ahead, and from the right. Then the nose must go to the right. And you will be slower over the ground.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The triangle",
+   "about": "Squared paper: the dashed course line, then the wind, then the airplane arrow that fits; at last the angle of 11 degrees and the 90 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"60\" width=\"1800\" height=\"960\" rx=\"30\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M140 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M220 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M300 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M380 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M460 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M540 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M620 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M700 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M780 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M860 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M940 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1020 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1100 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1180 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1260 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1340 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1420 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1500 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1580 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1660 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1740 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1820 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 140H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 220H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 300H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 380H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 460H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 540H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 620H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 700H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 780H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 860H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 940H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the triangle.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540 800L180 657\" stroke=\"#FF5E1A\" stroke-width=\"7\" stroke-dasharray=\"26 18\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the triangle. Draw the course line. That is where the track must be.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M667.9 533.4L792.3 681.7\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M822.1 717.2L757.3 695.9L812.4 649.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M667.9 533.4L792.3 681.7\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the triangle. Draw the course line. That is where the track must be. Draw the wind arrow.+0.84",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540.0 800.0L712.2 546.9\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M667.9 533.4L733.8 515.9L712.8 584.7Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 800.0L712.2 546.9\" stroke=\"#14181B\" stroke-width=\"20\" /><g transform=\"translate(1540 800) rotate(287)\"><g transform=\"scale(1.3)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Now the triangle. Draw the course line. That is w-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540.0 800.0L872.8 723.1\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M822.1 717.2L890.0 685.2L881.0 763.8Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 800.0L872.8 723.1\" stroke=\"#FF5E1A\" stroke-width=\"22\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c2>Measure it. The nose points to {287|two eight seven}. That is-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540 800L1122.3 756.1L1123.5 746.1L1124.9 736.1L1126.5 726.2L1128.4 716.3L1130.6 706.4L1132.9 696.6L1135.5 686.9L1138.4 677.2Z\" fill=\"#1E7A46\" opacity=\".2\"/><path d=\"M1122.3 756.1L1123.5 746.1L1124.9 736.1L1126.5 726.2L1128.4 716.3L1130.6 706.4L1132.9 696.6L1135.5 686.9L1138.4 677.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"17\"/><path d=\"M1122.3 756.1L1123.5 746.1L1124.9 736.1L1126.5 726.2L1128.4 716.3L1130.6 706.4L1132.9 696.6L1135.5 686.9L1138.4 677.2\" fill=\"none\" stroke=\"#1E7A46\" stroke-width=\"9\"/><path transform=\"translate(1138.4 677.2) rotate(287)\" d=\"M20 0L-14 -20V20Z\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"4\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now the triangle.+0.04",
+       "@c1>Now the triangle. Draw the course line. That is where the track must be.+0.04"
+      ],
+      "text": "1  The course line",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Now the triangle. Draw the course line. That is where the track must be.+0.04",
+       "@c1>Now the triangle. Draw the course line. That is where the track must be. Draw the wind arrow.+0.04"
+      ],
+      "text": "2  The wind",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>Now the triangle. Draw the course line. That is where the track must be. Draw the wind arrow.+0.04",
+       "@c2"
+      ],
+      "text": "3  The airplane: 114 knots",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c2>Measure it. The nose points to-0.26",
+       "@c2>Measure it. The nose points to {287|two eight seven}. That is+0.04"
+      ],
+      "text": "The nose: 287°",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c2>Measure it. The nose points to {287|two eight seven}. That is-0.16",
+       "@end"
+      ],
+      "text": "11° to the right",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c2>Measure it. The nose points to {287|two eight seven}. That is {11|eleven} degrees to the right of the course. And the orange arrow is-0.36",
+       "@end"
+      ],
+      "text": "90 knots",
+      "xy": [
+       1130,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the triangle. Draw the course line. That is where the track must be. Draw the wind arrow. Then find the airplane arrow, {114|one hundred fourteen} knots long, that closes the triangle. It has only one place where it fits: here.",
+     "cite": [
+      "phak-16-13"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "Measure it. The nose points to {287|two eight seven}. That is {11|eleven} degrees to the right of the course. And the orange arrow is {90|ninety} knots long.",
+     "cite": [
+      "phak-16-13",
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "True heading",
+   "about": "A paper strip: true course 276, plus 11, true heading 287",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lad",
+      "box": [
+       460,
+       200,
+       1000
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "TC",
+        "name": "True course",
+        "v": "276°",
+        "t": 0.1
+       },
+       {
+        "op": true,
+        "name": "Wind correction",
+        "v": "+11°",
+        "t": "@d1>So the wind correction angle is {11|eleven} degrees, to the right. {276|two seven six},-0.16"
+       },
+       {
+        "k": "TH",
+        "name": "True heading",
+        "v": "287°",
+        "t": "@d1>So the wind correction angle is {11|eleven} degrees, to the right. {276|two seven six}, plus {11|eleven},-0.06",
+        "hot": true
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So the wind correction angle is {11|eleven} degrees, to the right. {276|two seven six}, plus {11|eleven}, is {287|two eight seven}. This number is called the true heading. It is+0.04",
+       "@end"
+      ],
+      "text": "The nose points here",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So the wind correction angle is {11|eleven} degrees, to the right. {276|two seven six}, plus {11|eleven}, is {287|two eight seven}. This number is called the true heading. It is where the nose must point.",
+     "cite": [
+      "phak-16-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Does it make sense?",
+   "about": "Two checks: nose to the right, slower over the ground",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       430,
+       260,
+       1060
+      ],
+      "t": 0.2,
+      "fs": 62,
+      "items": [
+       {
+        "t": "@d2>Now compare it with what we thought before. Nose to the right?+0.04",
+        "name": "Nose to the right: 287",
+        "ok": true,
+        "vt": "@d2>Now compare it with what we thought before. Nose to the right?+0.04"
+       },
+       {
+        "t": "@d2>Now compare it with what we thought before. Nose to the right? Yes, {287|two eight seven} is to the right of {276|two seven six}. Slower over the ground?+0.04",
+        "name": "Slower: 90, not 114",
+        "ok": true,
+        "vt": "@d2>Now compare it with what we thought before. Nose to the right? Yes, {287|two eight seven} is to the right of {276|two seven six}. Slower over the ground?+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2>Now+0.04",
+       "@end"
+      ],
+      "text": "Does it make sense?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d2>Now compare it with what we thought before. Nose to the right? Yes, {287|two eight seven} is to the right of {276|two seven six}. Slower over the ground? Yes, {90|ninety} is less than {114|one hundred fourteen}. The numbers make sense. In module {8|eight},+0.04",
+       "@end"
+      ],
+      "text": "Module 8: the flight computer",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d2",
+     "text": "Now compare it with what we thought before. Nose to the right? Yes, {287|two eight seven} is to the right of {276|two seven six}. Slower over the ground? Yes, {90|ninety} is less than {114|one hundred fourteen}. The numbers make sense. In module {8|eight}, a flight computer does all this in {20|twenty} seconds. But now you know what it does.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Crabbing",
+   "about": "The Cessna in 3D with its nose to the right of its path; the path runs exactly to the pass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -6.6,
+      -0.6,
+      6600
+     ],
+     "t": [
+      -12.0,
+      1.3,
+      4600
+     ],
+     "hfov": 48
+    },
+    "planes": {
+     "you": {
+      "k": 0.55,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.8,
+         0.81,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 17,
+        "p": [
+         -10.6,
+         1.1,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       "@e1>And now watch it fly. The nose points to the right of the pass. It looks wrong!+0.04",
+       "@end"
+      ],
+      "path": [
+       [
+        -7.8,
+        0.81,
+        5150
+       ],
+       [
+        -13.13,
+        1.36,
+        5150
+       ]
+      ],
+      "dur": 1.6,
+      "straight": true,
+      "head": true,
+      "color": "#FF5E1A",
+      "w": 11
+     },
+     {
+      "type": "path",
+      "t": [
+       0.5,
+       "@end"
+      ],
+      "path": [
+       [
+        -11.2,
+        2.9,
+        5200
+       ],
+       [
+        -10.492933629344806,
+        2.0573511125691244,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       0.7,
+       "@end"
+      ],
+      "path": [
+       [
+        -9.8,
+        2.6,
+        5200
+       ],
+       [
+        -9.092933629344808,
+        1.7573511125691244,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And now watch it fly. The nose points to the right of the pass.+0.04",
+       "@e1>And now watch it fly. The nose points to the right of the pass. It looks wrong!+0.04"
+      ],
+      "text": "It looks wrong!",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>And now watch it fly. The nose points to the right of the pass. It looks wrong! But the airplane goes exactly to the pass. A little sideways, like the boat. Pilots call this-0.16",
+       "@end"
+      ],
+      "text": "Crabbing",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@e1>And now watch it fly. The nose points to the right of the pass. It looks wrong! But the airplane goes+0.04",
+       "@end"
+      ],
+      "text": "The pass",
+      "p": [
+       -13.13,
+       1.6,
+       4150
+      ],
+      "dx": -170,
+      "dy": 120,
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And now watch it fly. The nose points to the right of the pass. It looks wrong! But the airplane goes exactly to the pass. A little sideways, like the boat. Pilots call this crabbing. If it looks a bit crooked, it is right.",
+     "cite": [
+      "phak-16-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

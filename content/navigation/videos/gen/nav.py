@@ -133,6 +133,10 @@ def wheel(box, t=.05, **kw): return card('wheel', box, t, size=box[2] - 20, **kw
 def wside(box, t=.05, **kw): return card('wside', box, t, size=box[2] - 20, **kw)
 def watch(box, *keys, t=.05, **kw): return card('watch', box, t, size=box[2] - 60, keys=[{'t': q[0], 's': q[1]} for q in keys], **kw)
 def gps(box, *keys, t=.05, h=None, ok=True, **kw): return card('gps', box, t, size=box[2], **({'h': h} if h else {}), ok=ok, keys=[{'t': q[0], 'x': q[1], 'y': q[2], 'trk': q[3], 'gs': q[4] if len(q) > 4 else 90} for q in keys], **kw)
+def gpsbox(box, *keys, t=.05, h=None, notes=(), **kw):
+    """the big colored moving map. keys (t, x, y, true track, groundspeed); notes [(time, 'WORDS'), ...]; line: when the line appears; hl [(time, 'GS'), ...]; off: when it goes dark"""
+    kw['hl'] = [{'t': list(q[0]) if isinstance(q[0], (list, tuple)) else [q[0], None], 'k': q[1]} for q in kw.get('hl', ())]
+    return card('gpsbox', box, t, size=box[2], **({'h': h} if h else {}), notes=[{'t': list(q[0]) if isinstance(q[0], (list, tuple)) else [q[0], None], 'text': q[1]} for q in notes], keys=[{'t': q[0], 'x': q[1], 'y': q[2], 'trk': q[3], 'gs': q[4] if len(q) > 4 else 90} for q in keys], **kw)
 def three(t0, items, x=960, y=150, dy=118, fs=62, end='@end', first=1):
     """a numbered list that grows while it is said: [(time, text), ...]"""
     return [lab([t, end], f'{i + first}  {s}', x=x, y=y + dy * i, fs=fs, kind='big') for i, (t, s) in enumerate(items)]

@@ -10,8 +10,8 @@ const el = (tag, a = {}, p = null) => { const e = document.createElementNS(NS, t
 const d3 = (d) => String(Math.round(((d % 360) + 360) % 360) || 360).padStart(3, '0');
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// host: an element; opts: { obs, knob (true: the student turns it), size, onObs(obs), label }
-export function createCDI(host, { obs = 360, knob = true, size = 220, onObs = null, label = 'VOR course deviation indicator' } = {}) {
+// host: an element; opts: { obs, knob (true: the student turns it), size, onObs(obs), label, still (true: the needle jumps to its place, for videos) }
+export function createCDI(host, { obs = 360, knob = true, size = 220, onObs = null, label = 'VOR course deviation indicator', still = false } = {}) {
   const st = { obs: norm(obs), flag: 'OFF', dev: 0, shown: 0, raf: 0 };
   const box = document.createElement('div'); box.className = 'cdi' + (knob ? ' has-knob' : ''); host.appendChild(box);
   const svg = el('svg', { viewBox: '-110 -110 220 220', width: size, height: size, role: 'img', 'aria-label': label }, box);
@@ -79,7 +79,7 @@ export function createCDI(host, { obs = 360, knob = true, size = 220, onObs = nu
   // the needle moves smoothly (a real one swings), at once with reduced motion
   function animate() {
     st.target = Math.max(-12, Math.min(12, st.dev)) / 2 * u;
-    if (RM() || document.hidden) { st.shown = st.target; place(); return; }
+    if (still || RM() || document.hidden) { st.shown = st.target; place(); return; }
     if (st.raf) return;
     const step = () => { st.raf = 0; const d = st.target - st.shown; st.shown += Math.abs(d) < 0.3 ? d : d * 0.25; place(); if (Math.abs(st.target - st.shown) > 0.05) st.raf = requestAnimationFrame(step); };
     st.raf = requestAnimationFrame(step);

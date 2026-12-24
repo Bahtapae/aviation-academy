@@ -1,0 +1,717 @@
+{
+ "id": "nv-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "How it works",
+ "title": "The wind triangle",
+ "music": 4,
+ "poster": 50,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "How much?",
+   "about": "The Cessna from above and behind, its nose turned into the wind, blue wind arrows around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -7.2,
+      -4.0,
+      7600
+     ],
+     "t": [
+      -9.4,
+      0.8,
+      4900
+     ],
+     "hfov": 46
+    },
+    "planes": {
+     "you": {
+      "k": 0.75,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.4,
+         0.77,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 14,
+        "p": [
+         -11.0,
+         1.14,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "trees": false,
+    "marks": [
+     {
+      "type": "path",
+      "t": [
+       0.4,
+       "@end"
+      ],
+      "path": [
+       [
+        -12.4,
+        3.6,
+        5200
+       ],
+       [
+        -11.178703541595576,
+        2.144515558073942,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       0.6000000000000001,
+       "@end"
+      ],
+      "path": [
+       [
+        -10.2,
+        3.6,
+        5200
+       ],
+       [
+        -8.978703541595575,
+        2.144515558073942,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     },
+     {
+      "type": "path",
+      "t": [
+       0.8,
+       "@end"
+      ],
+      "path": [
+       [
+        -8.0,
+        3.6,
+        5200
+       ],
+       [
+        -6.778703541595575,
+        2.144515558073942,
+        5200
+       ]
+      ],
+      "dur": 0.9,
+      "head": true,
+      "color": "#1257C4",
+      "w": 13,
+      "straight": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1",
+       "@a1>How much must you turn into the wind? {5|five} degrees? {20|twenty}? You do not have to guess.+0.04"
+      ],
+      "text": "How much?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>How much must you turn into the wind? {5|five} degrees? {20|twenty}? You do not have to guess. You can draw it, with+0.04",
+       "@end"
+      ],
+      "text": "Three arrows",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How much must you turn into the wind? {5|five} degrees? {20|twenty}? You do not have to guess. You can draw it, with three arrows. This is how every pilot learns it.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Arrow 1: the airplane",
+   "about": "Squared paper: a long black arrow starts at the airplane and points where the nose points",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"60\" width=\"1800\" height=\"960\" rx=\"30\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M140 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M220 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M300 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M380 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M460 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M540 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M620 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M700 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M780 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M860 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M940 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1020 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1100 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1180 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1260 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1340 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1420 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1500 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1580 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1660 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1740 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1820 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 140H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 220H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 300H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 380H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 460H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 540H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 620H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 700H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 780H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 860H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 940H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Arrow one:-0.16",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1540 830) rotate(287)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Arrow one: the airplane in still air.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M667.9 563.4L733.8 545.9L712.8 614.7Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#14181B\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Arrow one: the airplane in still air. It points where the nose points. Its length is your speed through the air: the true airspeed. Here, {114|one hundred fourteen} knots. So in one hour,+0.04",
+       "@end"
+      ],
+      "svg": "<circle cx=\"667.8500625617116\" cy=\"563.3570052928642\" r=\"46\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"11\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Arrow one: the airplane in still air.+0.04",
+       "@end"
+      ],
+      "text": "1  The airplane through the air",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>Arrow one: the airplane in still air. It points where the nose points. Its length is your speed through the air: the true airspeed. Here,+0.04",
+       "@end"
+      ],
+      "text": "114 knots",
+      "xy": [
+       1180,
+       600
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Arrow one: the airplane in still air. It points where the nose points. Its length is your speed through the air: the true airspeed. Here, {114|one hundred fourteen} knots. So in one hour, you would be here.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Arrow 2: the wind",
+   "about": "At the end of the first arrow, a short blue arrow points down and to the right; a small compass shows from northwest to southeast",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"60\" width=\"1800\" height=\"960\" rx=\"30\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M140 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M220 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M300 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M380 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M460 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M540 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M620 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M700 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M780 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M860 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M940 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1020 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1100 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1180 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1260 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1340 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1420 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1500 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1580 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1660 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1740 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1820 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 140H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 220H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 300H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 380H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 460H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 540H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 620H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 700H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 780H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 860H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 940H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><g transform=\"translate(1540 830) rotate(287)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M667.9 563.4L733.8 545.9L712.8 614.7Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#14181B\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Arrow two: the wind. It starts where the first arrow ends. Careful: the wind has the name of the direction it comes from. A northwest wind comes from the northwest.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M667.9 563.4L792.3 711.7\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M822.1 747.2L757.3 725.9L812.4 679.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M667.9 563.4L792.3 711.7\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Arrow two: the wind. It starts where the first arrow ends. Careful: the wind has the name of the direction it comes from.+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 740)\"><circle r=\"150\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"0\" y=\"-168\" text-anchor=\"middle\"  style=\"font:800 46px Archivo;fill:#14181B\">N</text><text x=\"-190\" y=\"16\" text-anchor=\"middle\"  style=\"font:800 46px Archivo;fill:#14181B\">W</text></g><path d=\"M234.0 625.0L391.2 813.0\" stroke=\"#fff\" stroke-width=\"28\" /><path d=\"M418.0 845.0L359.7 825.7L409.3 784.2Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M234.0 625.0L391.2 813.0\" stroke=\"#1257C4\" stroke-width=\"18\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Arrow two:+0.04",
+       "@end"
+      ],
+      "text": "2  The wind: named after FROM",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>Arrow two: the wind. It starts where the first arrow ends. Careful: the wind has the name of the direction it comes from. A northwest wind comes from the northwest. So its arrow points to the southeast. The length:-0.26",
+       "@end"
+      ],
+      "text": "30 knots",
+      "xy": [
+       690,
+       850
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Arrow two: the wind. It starts where the first arrow ends. Careful: the wind has the name of the direction it comes from. A northwest wind comes from the northwest. So its arrow points to the southeast. The length: {30|thirty} knots.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Arrow 3: over the ground",
+   "about": "The orange arrow closes the triangle; its direction is the track, its length the groundspeed, 90 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"60\" y=\"60\" width=\"1800\" height=\"960\" rx=\"30\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M140 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M220 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M300 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M380 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M460 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M540 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M620 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M700 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M780 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M860 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M940 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1020 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1100 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1180 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1260 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1340 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1420 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1500 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1580 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1660 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1740 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M1820 60V1020\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 140H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 220H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 300H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 380H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 460H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 540H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 620H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 700H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 780H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 860H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><path d=\"M60 940H1860\" stroke=\"#CFE0EC\" stroke-width=\"2\"/><g transform=\"translate(1540 830) rotate(287)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g><path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M667.9 563.4L733.8 545.9L712.8 614.7Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 830.0L712.2 576.9\" stroke=\"#14181B\" stroke-width=\"20\" /><path d=\"M667.9 563.4L792.3 711.7\" stroke=\"#fff\" stroke-width=\"30\" /><path d=\"M822.1 747.2L757.3 725.9L812.4 679.7Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M667.9 563.4L792.3 711.7\" stroke=\"#1257C4\" stroke-width=\"20\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>And arrow three closes the triangle:+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1540.0 830.0L872.8 753.1\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M822.1 747.2L890.0 715.2L881.0 793.8Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1540.0 830.0L872.8 753.1\" stroke=\"#FF5E1A\" stroke-width=\"22\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And-0.06",
+       "@end"
+      ],
+      "text": "3  What really happens",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>And arrow three closes the triangle: from the start to the end. That is what really happens over the ground. Its direction is-0.16",
+       "@end"
+      ],
+      "text": "Direction: track",
+      "xy": [
+       620,
+       880
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>And arrow three closes the triangle: from the start to the end. That is what really happens over the ground. Its direction is your track. Its length is your speed over the ground:-0.16",
+       "@end"
+      ],
+      "text": "Length: groundspeed",
+      "xy": [
+       620,
+       970
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>And arrow three closes the triangle: from the start to the end. That is what really happens over the ground. Its direction is your track. Its length is your speed over the ground: the groundspeed. Here,-0.16",
+       "@end"
+      ],
+      "text": "90 knots",
+      "xy": [
+       1150,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And arrow three closes the triangle: from the start to the end. That is what really happens over the ground. Its direction is your track. Its length is your speed over the ground: the groundspeed. Here, {90|ninety} knots.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Headwind and tailwind",
+   "about": "Bars: 114 knots through the air; 90 over the ground with a headwind; a longer bar with a tailwind",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "svg": "<rect x=\"250\" y=\"280\" width=\"1026\" height=\"84\" rx=\"12\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\"/><text x=\"275\" y=\"338\" text-anchor=\"start\"  style=\"font:800 46px Archivo;fill:#fff\">Through the air: 114</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Look at the lengths. {114|one hundred fourteen} through the air,+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"250\" y=\"420\" width=\"810\" height=\"84\" rx=\"12\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\"/><text x=\"275\" y=\"478\" text-anchor=\"start\"  style=\"font:800 46px Archivo;fill:#fff\">Over the ground: 90</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Look at the lengths. {114|one hundred fourteen} through the air, but only {90|ninety} over the ground. This wind blows partly against you: a headwind. It makes you slower.+0.04",
+       "@end"
+      ],
+      "svg": "<rect x=\"250\" y=\"660\" width=\"1215\" height=\"84\" rx=\"12\" fill=\"#1E7A46\" stroke=\"#fff\" stroke-width=\"6\"/><text x=\"275\" y=\"718\" text-anchor=\"start\"  style=\"font:800 46px Archivo;fill:#fff\">Going home: over the ground</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Look at the lengths. {114|one hundred fourteen} through the air, but only {90|ninety} over the ground. This wind blows partly against you:-0.16",
+       "@end"
+      ],
+      "text": "Headwind: slower",
+      "xy": [
+       1500,
+       460
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Look at the lengths. {114|one hundred fourteen} through the air, but only {90|ninety} over the ground. This wind blows partly against you: a headwind. It makes you slower. Turn around, and it pushes from behind:-0.16",
+       "@end"
+      ],
+      "text": "Tailwind: faster",
+      "xy": [
+       960,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       0.2,
+       "@e1>Look at the lengths. {114|one hundred fourteen} through the air, but only {90|ninety} over the ground. This wind blows partly against you: a headwind. It makes you slower. Turn around, and it pushes from behind:-0.16"
+      ],
+      "text": "Look at the lengths",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Look at the lengths. {114|one hundred fourteen} through the air, but only {90|ninety} over the ground. This wind blows partly against you: a headwind. It makes you slower. Turn around, and it pushes from behind: a tailwind. Then you are faster over the ground than through the air.",
+     "cite": [
+      "phak-16-9",
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What makes the angle bigger?",
+   "about": "Three small triangles: more wind, a wide angle; a slow airplane, a wide angle; wind from straight ahead, no angle",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>And what makes the angle bigger?+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(110 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/></g><path d=\"M580.0 580.0L237.3 367.9\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M211.7 352.0L256.0 352.0L231.4 391.7Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M580.0 580.0L237.3 367.9\" stroke=\"#14181B\" stroke-width=\"13\" /><path d=\"M211.7 352.0L211.7 549.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M211.7 580.0L188.3 542.3L235.0 542.3Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M211.7 352.0L211.7 549.8\" stroke=\"#1257C4\" stroke-width=\"13\" /><path d=\"M580.0 580.0L244.1 580.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M211.7 580.0L252.3 554.8L252.3 605.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M580.0 580.0L244.1 580.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>And what makes the angle bigger? More wind. Or+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(700 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/></g><path d=\"M1080.0 580.0L877.5 463.1\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M851.4 448.0L895.7 446.6L872.3 487.1Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1080.0 580.0L877.5 463.1\" stroke=\"#14181B\" stroke-width=\"13\" /><path d=\"M851.4 448.0L851.4 549.8\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M851.4 580.0L828.0 542.3L874.7 542.3Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M851.4 448.0L851.4 549.8\" stroke=\"#1257C4\" stroke-width=\"13\" /><path d=\"M1080.0 580.0L883.8 580.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M851.4 580.0L892.0 554.8L892.0 605.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1080.0 580.0L883.8 580.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>And what makes the angle bigger? More wind. Or a slower airplane. A fast jet hardly feels this wind. Your small Cessna feels it a lot. And if the wind comes+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1290 260)\"><rect width=\"520\" height=\"440\" rx=\"26\" fill=\"#FFFDF4\" stroke=\"#fff\" stroke-width=\"8\"/></g><path d=\"M1760.0 440.0L1370.2 440.0\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M1340.0 440.0L1377.7 416.6L1377.7 463.4Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1760.0 440.0L1370.2 440.0\" stroke=\"#14181B\" stroke-width=\"13\" /><path d=\"M1340.0 520.0L1439.8 520.0\" stroke=\"#fff\" stroke-width=\"23\" /><path d=\"M1470.0 520.0L1432.3 543.4L1432.3 496.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1340.0 520.0L1439.8 520.0\" stroke=\"#1257C4\" stroke-width=\"13\" /><path d=\"M1760.0 600.0L1508.5 600.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1476.0 600.0L1516.6 574.8L1516.6 625.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1760.0 600.0L1508.5 600.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@f1>And what makes the angle bigger?+0.04"
+      ],
+      "text": "A bigger angle?",
+      "xy": [
+       960,
+       420
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@f1>And what makes the angle bigger?+0.04",
+       "@end"
+      ],
+      "text": "More wind",
+      "xy": [
+       370,
+       800
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@f1>And what makes the angle bigger? More wind. Or+0.04",
+       "@end"
+      ],
+      "text": "Slower airplane",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@f1>And what makes the angle bigger? More wind. Or a slower airplane. A fast jet hardly feels this wind. Your small Cessna feels it a lot. And if the wind comes straight from ahead,-0.16",
+       "@end"
+      ],
+      "text": "From ahead: no angle",
+      "xy": [
+       1550,
+       800
+      ],
+      "kind": "big",
+      "fs": 46
+     },
+     {
+      "t": [
+       "@f1>And what makes the angle bigger?+0.04",
+       "@end"
+      ],
+      "text": "What makes the angle bigger?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And what makes the angle bigger? More wind. Or a slower airplane. A fast jet hardly feels this wind. Your small Cessna feels it a lot. And if the wind comes straight from ahead, there is no angle at all. You only get slower. That is why pilots love a day without wind.",
+     "cite": [
+      "phak-16-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

@@ -11,6 +11,7 @@
 //   wside   its wind side. az: [{ t, v, d }] the number under TRUE INDEX; gr: [{ t, v, d }] the speed under the center;
 //           dot: { t, dir, spd }; hot: [{ t: [a, b], k: 'index'|'dot'|'center'|'curve' (v: speed)|'angle' (a: degrees, right +) }]; view as above
 //   watch   a stopwatch: keys: [{ t, s, d }] seconds shown (runs evenly between keys)
+//   gpsbox  a bigger moving map with colors and large figures, for videos
 //   gps     the moving map of the lesson. keys: [{ t, x, y, trk, gs }]
 //   tape    a scale to measure with: see make in gen/nav.py
 import { ease, seg, lerp } from './anim.js';
@@ -19,6 +20,7 @@ import { TONE } from './rxcards.js';
 import { createCDI } from '../../nav/cdi.js';
 import { cdi as reading } from '../../nav/vormath.js';
 import { createGpsMap } from '../../nav/gpsmap.js';
+import { REGION, elevFt } from '../../airspace/geo.js';
 
 const D2R = Math.PI / 180, on = (t, a, d = .35) => ease(seg(t, a, a + d)), spans = (L) => (L || []).map((x) => ({ ...x, t: span(x.t) })), live = (x, t) => t >= x.t[0] && (x.t[1] == null || t < x.t[1]), gone = (x, t) => (x.t[1] == null ? 1 : 1 - ease(seg(t, x.t[1] - .3, x.t[1])));
 const d3 = (d) => String(Math.round(((d % 360) + 360) % 360) || 360).padStart(3, '0'), col = (q, d = '#FF5E1A') => TONE[q?.tone] || q?.tone || d;
@@ -29,12 +31,14 @@ const plane = (x, y, r, s, c = '#FF5E1A') => `<g transform="translate(${x} ${y})
 const tag = (x, y, s, c = '#14181B', fs = 44) => { const w = s.length * fs * .58 + fs * .9; return `<rect x="${x - w / 2}" y="${y - fs * .8}" width="${w}" height="${fs * 1.6}" rx="${fs * .3}" fill="#fff" stroke="${c}" stroke-width="5"/><text x="${x}" y="${y + fs * .34}" text-anchor="middle" style="font:800 ${fs}px Archivo;fill:${c}">${esc(s)}</text>`; };
 
 function cdi(c, body) {
-  const z = c.size || 560, I = createCDI(body, { obs: c.obs?.[0]?.obs ?? 360, knob: false, size: z }); I.el.style.cssText = `display:flex;justify-content:center`; const O = c.obs || [{ t: -9, obs: 360 }], H = spans(c.hl), needle = body.querySelector('svg'); const N = needle, nd = [...N.querySelectorAll('line')].pop(); void nd;
+  const z = c.size || 560, I = createCDI(body, { obs: c.obs?.[0]?.obs ?? 360, knob: false, size: z, still: true }); I.el.style.cssText = `display:flex;justify-content:center`; const O = c.obs || [{ t: -9, obs: 360 }], H = spans(c.hl), needle = body.querySelector('svg'); const N = needle, win = [...N.querySelectorAll('g')].find((g) => g.getAttribute('transform') === 'translate(0,-46)'), nd = [...N.children].filter((e) => e.tagName === 'line').pop(); if (win && nd) N.insertBefore(nd, win);   // the needle passes behind the figures
   const ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.setAttribute('viewBox', '-110 -110 220 220'); ov.setAttribute('width', z); ov.setAttribute('height', z); ov.style.cssText = 'position:absolute;left:0;top:0'; body.style.position = 'relative'; body.appendChild(ov); let shown = 0;
   const pos = (t) => { const K = c.at; let i = 0; while (i + 1 < K.length && t >= K[i + 1].t) i++; const a = K[i], b = K[Math.min(K.length - 1, i + 1)], k = a === b ? 0 : seg(t, a.t, b.t); return [lerp(a.x, b.x, k), lerp(a.y, b.y, k)]; };
-  const BOX = { needle: () => [shown * 1 - 10, -62, 20, 124], flag: () => null, obs: () => [-24, -106, 48, 34], dots: () => [-64, -9, 128, 18] };
+  const BOX = { obs: () => [-26, -107, 52, 74], dots: () => [-64, -9, 128, 18], flag: () => [12, -50, 44, 28], knob: () => [-108, 72, 38, 37.5] };
+  // the knob that turns the card (OBS), at the lower left corner as on a real instrument
+  const knob = (o) => `<g transform="translate(-89 91)"><circle r="17" fill="#2a333d" stroke="#0c1015" stroke-width="2"/>${Array.from({ length: 16 }, (_, i) => `<path d="M0-17V-13" stroke="#cfd8e1" stroke-width="2.2" transform="rotate(${i * 22.5 + o * 3})"/>`).join('')}<text y="3.4" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">OBS</text></g>`;
   return (t) => { const obs = val(O, 'obs', t, true); I.setObs(obs); let r; if (c.at) { const [x, y] = pos(t); r = reading(((obs % 360) + 360) % 360, x, y); } else { let f = 'OFF'; for (const q of c.dev) if (t >= q.t && q.flag) f = q.flag; r = { flag: f, dev: val(c.dev, 'dev', t) }; }
-    I.set(r); shown = +(N.querySelector('line[x1]') ? 0 : 0); let g = ''; for (const h of H) { if (!live(h, t)) continue; const f = [...N.querySelectorAll('text')].find((e) => /^(TO|FR|OFF)$/.test(e.textContent)); let b = BOX[h.k]?.(); if (h.k === 'flag' && f) { const q = f.getBBox(); b = [q.x - 8, q.y - 5, q.width + 16, q.height + 10]; } if (h.k === 'needle') { const dv = Math.max(-12, Math.min(12, r.flag === 'OFF' ? 0 : r.dev)); const L = [...N.querySelectorAll('line')].find((e) => e.getAttribute('x1') === e.getAttribute('x2') && Math.abs(e.getAttribute('y2') - e.getAttribute('y1')) > 60); const x = L ? +L.getAttribute('x1') : dv * 5; b = [x - 9, -66, 18, 132]; } if (b) g += `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" fill="none" stroke="#FF5E1A" stroke-width="4.5" opacity="${(on(t, h.t[0]) * gone(h, t)).toFixed(3)}"/>`; } ov.innerHTML = g; };
+    I.set(r); shown = +(N.querySelector('line[x1]') ? 0 : 0); let g = knob(obs); for (const h of H) { if (!live(h, t)) continue; let b = BOX[h.k]?.(); if (h.k === 'needle') { const dv = Math.max(-12, Math.min(12, r.flag === 'OFF' ? 0 : r.dev)); const L = [...N.querySelectorAll('line')].find((e) => e.getAttribute('x1') === e.getAttribute('x2') && Math.abs(e.getAttribute('y2') - e.getAttribute('y1')) > 60); const x = L ? +L.getAttribute('x1') : dv * 5; b = [x - 9, -66, 18, 132]; } if (b) g += `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" fill="none" stroke="#FF5E1A" stroke-width="4.5" opacity="${(on(t, h.t[0]) * gone(h, t)).toFixed(3)}"/>`; } ov.innerHTML = g; };
 }
 
 function rose(c, body) {
@@ -99,11 +103,45 @@ function gps(c, body) {
   return (t) => { let i = 0; while (i + 1 < K.length && t >= K[i + 1].t) i++; const a = K[i], b = K[Math.min(K.length - 1, i + 1)], u = a === b ? 0 : seg(t, a.t, b.t); M.draw([lerp(a.x, b.x, u), lerp(a.y, b.y, u)], a.trk + ((((b.trk ?? a.trk) - a.trk + 540) % 360 + 360) % 360 - 180) * u, lerp(a.gs || 90, b.gs || a.gs || 90, u)); };
 }
 
-export const NVCARDS = { cdi, rose, wet, lad, nlog, wheel, wside, watch, gps };
+// the same moving map as a bigger box with colors: the land with its heights, water, towns, roads, airports, the Class D ring, the
+// airplane, the line, and the numbers in large figures. keys [{ t, x, y, trk, gs }]; from, to: places; name: what it flies to;
+// line: when the line appears; hl [{ t, k: 'DTK' | 'TRK' | 'GS' | 'DIS' | 'ETE' }]; note: words over the map; off: when it goes dark
+const MAP = { x0: -46, y0: -34, x1: 54, y1: 38, px: 9 }; let LANDPIC = null;
+function landPic() {
+  if (LANDPIC) return LANDPIC; const { x0, y0, x1, y1, px } = MAP, W = (x1 - x0) * px, H = (y1 - y0) * px, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H), h = new Float32Array((W + 1) * (H + 1));
+  for (let j = 0; j <= H; j++) for (let i = 0; i <= W; i++) h[j * (W + 1) + i] = elevFt(x0 + i / px, y1 - j / px);
+  const C = [[1300, 74, 122, 74], [1900, 108, 146, 86], [2600, 156, 160, 100], [3600, 170, 134, 86], [4800, 146, 106, 74], [6200, 196, 180, 164]];
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const a = h[j * (W + 1) + i], dx = h[j * (W + 1) + i + 1] - a, dy = h[(j + 1) * (W + 1) + i] - a, sh = Math.max(.55, Math.min(1.35, 1 - (dx + dy) * .0011)); let n = 1; while (n < C.length - 1 && a > C[n][0]) n++;
+    const p = C[n - 1], q = C[n], k = Math.max(0, Math.min(1, (a - p[0]) / (q[0] - p[0]))), o = (j * W + i) * 4; for (let m = 0; m < 3; m++) im.data[o + m] = lerp(p[m + 1], q[m + 1], k) * sh; im.data[o + 3] = 255; }
+  g.putImageData(im, 0, 0); return LANDPIC = cv.toDataURL('image/jpeg', .9);
+}
+function gpsbox(c, body) {
+  const W = c.size || 860, H = c.h || Math.round(W * 1.1), B = 26, bar = Math.round(W * .145), K = c.keys, L = REGION.land, k = (W / 860) * (c.zoom || 40), cx = W / 2, cy = bar + (H - bar) * .68, HL = spans(c.hl), ln = c.line == null ? null : c.line, fs = W * .047, TO = c.to || [-27, 2.8], FR = c.from || [0, 0], { x0, y0, x1, y1 } = MAP, off = c.off, NT = spans(c.notes);
+  const P = (pts) => 'M' + pts.map((q) => `${q[0]},${-q[1]}`).join('L'), sw = (w) => (w / k).toFixed(4), id = 'gb' + Math.random().toString(36).slice(2, 7), F = ['DTK', 'TRK', 'GS', 'DIS', 'ETE'], fw = (W - 2 * B) / 5;
+  const st = `<image href="${landPic()}" x="${x0}" y="${-y1}" width="${x1 - x0}" height="${y1 - y0}" preserveAspectRatio="none"/><ellipse cx="${L.lake.x}" cy="${-L.lake.y}" rx="${L.lake.rx}" ry="${L.lake.ry}" fill="#2F78C4"/>`
+    + L.cities.map((q) => `<circle cx="${q.x}" cy="${-q.y}" r="${q.r}" fill="#E8C95A" opacity=".85"/>`).join('') + L.rivers.map((q) => `<path d="${P(q.pts)}" fill="none" stroke="#4C9BE0" stroke-width="${sw(6)}" stroke-linejoin="round"/>`).join('')
+    + L.roads.map((q) => `<path d="${P(q.pts)}" fill="none" stroke="#1d242b" stroke-width="${sw(11)}" stroke-linejoin="round"/><path d="${P(q.pts)}" fill="none" stroke="#F0E9D8" stroke-width="${sw(6)}" stroke-linejoin="round"/>`).join('')
+    + REGION.airspace.filter((a) => a.id === 'd-xyz').map((a) => `<circle cx="${a.shape.cx}" cy="${-a.shape.cy}" r="${a.shape.r}" fill="none" stroke="#8FC4FF" stroke-width="${sw(7)}" stroke-dasharray="${sw(20)} ${sw(12)}"/>`).join('');
+  body.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><clipPath id="${id}"><rect x="${B}" y="${bar + B}" width="${W - 2 * B}" height="${H - bar - 2 * B}" rx="8"/></clipPath></defs><rect width="${W}" height="${H}" rx="44" fill="#1C232A"/><rect x="${B - 6}" y="${B - 6}" width="${W - 2 * B + 12}" height="${H - 2 * B + 12}" rx="16" fill="#05080B"/><g class="fd"></g><g clip-path="url(#${id})"><g class="mp">${st}<g class="ln"></g></g><g class="lb"></g></g><g class="top"></g></svg>`;
+  const $ = (q) => body.querySelector(q), mp = $('.mp'), lb = $('.lb'), fd = $('.fd'), li = $('.ln'), tp = $('.top'), T = (x, y, t, z, f, a = 'middle', o = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" style="font:800 ${z.toFixed(1)}px Archivo;fill:${f};${o}">${t}</text>`;
+  const brg = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]) / D2R, PT = [...REGION.airports.map((a) => [a.x, a.y, a.id.replace(/^K/, '')]), ...(c.points || [])];
+  return (t) => { let i = 0; while (i + 1 < K.length && t >= K[i + 1].t) i++; const a = K[i], b = K[Math.min(K.length - 1, i + 1)], u = a === b ? 0 : seg(t, a.t, b.t), p = [lerp(a.x, b.x, u), lerp(a.y, b.y, u)], trk = a.trk + ((((b.trk ?? a.trk) - a.trk + 540) % 360 + 360) % 360 - 180) * u, gs = lerp(a.gs || 90, b.gs || a.gs || 90, u);
+    const co = Math.cos(trk * D2R), si = Math.sin(trk * D2R), S = (x, y) => { const dx = x - p[0], dy = y - p[1]; return [cx + (dx * co - dy * si) * k, cy - (dx * si + dy * co) * k]; };
+    mp.setAttribute('transform', `translate(${cx} ${cy}) rotate(${(-trk).toFixed(3)}) scale(${k}) translate(${-p[0]} ${p[1]})`); const has = ln == null || t >= ln, kk = ln == null ? 1 : ease(seg(t, ln, ln + 1.2)), e = [lerp(FR[0], TO[0], kk), lerp(FR[1], TO[1], kk)];
+    li.innerHTML = has ? `<path d="${P([FR, e])}" stroke="#fff" stroke-width="${sw(20)}"/><path d="${P([FR, e])}" stroke="#E8399A" stroke-width="${sw(13)}"/>` : '';
+    lb.innerHTML = PT.map(([x, y, n]) => { const [X, Y] = S(x, y); if (X < -60 || X > W + 60 || Y < bar || Y > H + 40) return ''; return `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="13" fill="#C01C78" stroke="#fff" stroke-width="5"/>` + T(X + 24, Y + 12, n, 34, '#fff', 'start', 'paint-order:stroke;stroke:#10161b;stroke-width:9px;stroke-linejoin:round'); }).join('') + `<g transform="translate(${cx} ${cy}) scale(.92)"><path d="${PLANE}" fill="#10161b" stroke="#10161b" stroke-width="13" stroke-linejoin="round"/><path d="${PLANE}" fill="#fff"/></g>`;
+    const dis = Math.hypot(TO[0] - p[0], TO[1] - p[1]), ete = dis / gs * 60, V = { DTK: has ? d3(brg(p, TO) + 10) + '°' : '---', TRK: d3(trk + 10) + '°', GS: String(Math.round(gs)), DIS: has ? dis.toFixed(1) : '---', ETE: has ? `${Math.floor(ete)}:${String(Math.floor(ete % 1 * 60)).padStart(2, '0')}` : '--:--' };
+    fd.innerHTML = F.map((n, j) => { const x = B + fw * j, q = HL.find((h) => h.k === n && live(h, t)); return `<rect x="${x + 4}" y="${B}" width="${fw - 8}" height="${bar - 8}" rx="12" fill="${q ? '#3A2413' : '#16202A'}" stroke="${q ? '#FF5E1A' : '#2C3946'}" stroke-width="${q ? 7 : 3}"/>` + T(x + fw / 2, B + bar * .3, n, fs * .72, '#8FC4FF') + T(x + fw / 2, B + bar * .74, V[n], fs * 1.22, '#fff'); }).join('');
+    let o = ''; for (const n of NT) if (live(n, t)) o += `<g opacity="${(on(t, n.t[0]) * gone(n, t)).toFixed(3)}"><rect x="${W * .12}" y="${bar + B + 26}" width="${W * .76}" height="78" rx="14" fill="#10161b" stroke="#FFB020" stroke-width="6"/>${T(cx, bar + B + 79, n.text, 42, '#FFB020')}</g>`;
+    if (off != null && t > off) o += `<rect x="${B - 6}" y="${B - 6}" width="${W - 2 * B + 12}" height="${H - 2 * B + 12}" rx="16" fill="#05080B" opacity="${ease(seg(t, off, off + .5)).toFixed(3)}"/>`; tp.innerHTML = o; };
+}
+
+export const NVCARDS = { cdi, rose, wet, lad, nlog, wheel, wside, watch, gps, gpsbox };
 export const NVCSS = `
 .lad{display:flex;flex-direction:column;gap:.18em;font-family:Archivo}.lad .rg{display:grid;grid-template-columns:1.7em 1fr auto;align-items:center;gap:.6em;background:#F1F6FA;border:3px solid #C9D6DF;border-radius:.32em;padding:.2em .6em}.lad .rg em{font:850 .9em/1.45 Archivo;font-style:normal;text-align:center;color:#fff;background:#14181B;border-radius:.24em}.lad .rg.T em{background:#1E7A46}.lad .rg.M em{background:#C01C78}.lad .rg.C em{background:#B86E00}.lad .rg span{font-weight:700}.lad .rg b{font:850 1.35em/1.1 Archivo}.lad .op{display:flex;gap:.7em;align-items:center;padding:.02em 0 .02em 2.6em;color:#38454e}.lad .op b{font:850 1.15em/1.2 Archivo;color:#FF5E1A;min-width:2.5em}.lad .op span{font-weight:650;font-size:.86em}.lad .lit.rg{border-color:#FF5E1A;background:#FFF1EA}
 .nlog{border-collapse:collapse;font-family:Archivo;table-layout:fixed}.nlog th{font:750 .62em/1.15 Archivo;color:#fff;background:#24323c;padding:.5em .3em;border:2px solid #fff;vertical-align:middle}.nlog th i{display:block;font:600 .84em/1.1 Archivo;font-style:normal;opacity:.8}.nlog td{border:2px solid #AEBCC6;padding:.34em .3em;text-align:center;background:#fff}.nlog td b{font:800 .95em/1.15 Archivo}.nlog td.lit{background:#FFE7DB}.nlog td.hot{background:#FFE7DB;outline:5px solid #FF5E1A;outline-offset:-5px}.nlog th.hot{background:#FF5E1A}
 .wc-gps{background:#0E141A!important;padding:0!important;overflow:hidden}.gpsmap{color:#dfe8ef;font:600 10px Archivo;width:220px}.gpsmap svg{display:block}.gps-data{display:flex;flex-wrap:wrap;gap:2px 9px;padding:5px 8px 7px;font:700 10.5px "IBM Plex Mono",monospace}.gps-data b{color:#8fb6d6}
+.wc-gpsbox{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}.wc-gpsbox svg{display:block;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}
 .cdi svg{display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .wc-cdi,.wc-rose,.wc-wet,.wc-wheel,.wc-wside,.wc-watch{padding:.5em!important}
 `;

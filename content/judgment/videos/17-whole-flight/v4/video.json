@@ -1,0 +1,806 @@
+{
+ "id": "jd-17-v4",
+ "module": 17,
+ "n": 4,
+ "type": "Key steps",
+ "title": "The other landing, and two tries",
+ "music": 1,
+ "poster": 30.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "What do I have to know?",
+   "about": "Cedar Flats lies ahead; four lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -330,
+      -620,
+      210
+     ],
+     "t": [
+      30,
+      520,
+      0
+     ],
+     "hfov": 46
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": true,
+     "apt": "small",
+     "seed": 8
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       620
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Wind: 100 at 5",
+        "t": "@a1>A new airport in {8|eight} minutes. What does Maya have to know? The wind:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "So: Runway 9",
+        "t": "@a1>A new airport in {8|eight} minutes. What does Maya have to know? The wind: from {100|one hundred} degrees, {5|five} knots.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "2,950 feet long",
+        "t": "@a1>A new airport in {8|eight} minutes. What does Maya have to know? The wind: from {100|one hundred} degrees, {5|five} knots. So Runway {9|nine}, there it comes from the front. The length:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "60 feet wide",
+        "t": "@a1>A new airport in {8|eight} minutes. What does Maya have to know? The wind: from {100|one hundred} degrees, {5|five} knots. So Runway {9|nine}, there it comes from the front. The length: {2,950|two thousand nine hundred fifty} feet, that is enough. The width:-0.06"
+       },
+       {
+        "k": "5",
+        "name": "Fuel: good",
+        "t": "@a1>A new airport in {8|eight} minutes. What does Maya have to know? The wind: from {100|one hundred} degrees, {5|five} knots. So Runway {9|nine}, there it comes from the front. The length: {2,950|two thousand nine hundred fifty} feet, that is enough. The width: only {60|sixty} feet.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A new airport in {8|eight} minutes. What does Maya have to know? The wind: from {100|one hundred} degrees, {5|five} knots. So Runway {9|nine}, there it comes from the front. The length: {2,950|two thousand nine hundred fifty} feet, that is enough. The width: only {60|sixty} feet. And the fuel is good.",
+     "cite": [
+      "phak-16-34",
+      "aim-4-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The first try",
+   "about": "The narrow runway from the seat; the lights show 3 white, 1 red",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.2
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -895
+       ],
+       "up": 77.6,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -455
+       ],
+       "up": 49.15,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": false,
+     "apt": "small",
+     "seed": 8
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights:-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"150\" y=\"174\" width=\"500\" height=\"152\" rx=\"28\" fill=\"#22282D\"/><circle cx=\"229\" cy=\"250\" r=\"44\" fill=\"#FFFFFF\"/><circle cx=\"343\" cy=\"250\" r=\"44\" fill=\"#FFFFFF\"/><circle cx=\"457\" cy=\"250\" r=\"44\" fill=\"#FFFFFF\"/><circle cx=\"571\" cy=\"250\" r=\"44\" fill=\"#E0332B\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says:-0.06",
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick.+0.04"
+      ],
+      "text": "“Too high!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights: {3|three} white, {1|one} red. This time,-0.06",
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights: {3|three} white, {1|one} red. This time, she really is a little high.+0.04"
+      ],
+      "text": "A little high",
+      "xy": [
+       400,
+       430
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights: {3|three} white, {1|one} red. This time, she really is a little high.-0.06",
+       "@end"
+      ],
+      "text": "500 feet: 80 knots, not 65",
+      "xy": [
+       1330,
+       250
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights: {3|three} white, {1|one} red. This time, she really is a little high. And at {500|five hundred} feet, the speed is still {80|eighty}, instead of {65|sixty-five}.-0.06",
+       "@end"
+      ],
+      "text": "Land, or go around?",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The final approach. The runway is thin, like a ribbon, and her head says: too high! She knows that trick. So she looks at the lights: {3|three} white, {1|one} red. This time, she really is a little high. And at {500|five hundred} feet, the speed is still {80|eighty}, instead of {65|sixty-five}. Land, or go around?",
+     "cite": [
+      "aim-8-1-5",
+      "aim-2-1-2",
+      "afh-9-6"
+     ],
+     "wait": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Go around",
+   "about": "The Cessna climbs away over the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      1.5,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -120
+       ],
+       "up": 24,
+       "pitch": 1
+      },
+      {
+       "t": "@c1>Go around.+0.04",
+       "at": [
+        0,
+        40
+       ],
+       "up": 18,
+       "pitch": 1
+      },
+      {
+       "t": "@c1>Go around. Full power.+0.04",
+       "at": [
+        0,
+        130
+       ],
+       "up": 21,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        820
+       ],
+       "up": 98,
+       "pitch": 7
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": true,
+     "apt": "small",
+     "seed": 8
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Go around.-0.06",
+       "@c1>Go around. Full power.+0.04"
+      ],
+      "text": "1 Full power",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Go around. Full power.-0.06",
+       "@c1>Go around. Full power. The nose up a little.+0.04"
+      ],
+      "text": "2 Nose up a little",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Go around. Full power. The nose up a little.-0.06",
+       "@c1>Go around. Full power. The nose up a little. And the flaps, step by step.+0.04"
+      ],
+      "text": "3 Flaps, step by step",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Go around. Full power. The nose up a little. And the flaps, step by step. Is Sam frightened? No. Maya told Sam before, that it can happen, and-0.06",
+       "@end"
+      ],
+      "text": "It is normal",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Go around. Full power. The nose up a little. And the flaps, step by step. Is Sam frightened? No. Maya told Sam before, that it can happen, and that it is normal. One more round, and there is time to breathe.",
+     "cite": [
+      "afh-9-10",
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The second try",
+   "about": "The Cessna lands on the narrow runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -15,
+      -11,
+      3.0
+     ],
+     "t": [
+      2,
+      6,
+      0
+     ],
+     "hfov": 48
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -330
+       ],
+       "up": 34,
+       "pitch": 1
+      },
+      {
+       "t": "@d1>The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway. At {500|five hundred} feet, Maya says it out loud: stable.+0.04",
+       "at": [
+        0,
+        90
+       ],
+       "up": 9,
+       "pitch": 1
+      },
+      {
+       "t": "@d1>The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway. At {500|five hundred} feet, Maya says it out loud: stable. And a little later, the wheels touch the ground,+0.04",
+       "at": [
+        0,
+        262
+       ],
+       "up": 0.25,
+       "pitch": 5
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        400
+       ],
+       "up": 0,
+       "pitch": 1
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 1070,
+      "no": "9",
+      "far": "27"
+     },
+     "papi": true,
+     "apt": "small",
+     "seed": 8
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>The second try.-0.06",
+       "@d1>The second try. {2|two} white, {2|two} red.+0.04"
+      ],
+      "text": "2 white, 2 red",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>The second try. {2|two} white, {2|two} red.-0.06",
+       "@d1>The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway.+0.04"
+      ],
+      "text": "65 knots, in the middle",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway. At {500|five hundred} feet, Maya says it out loud:-0.06",
+       "@d1>The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway. At {500|five hundred} feet, Maya says it out loud: stable.+0.04"
+      ],
+      "text": "“Stable!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 90
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The second try. {2|two} white, {2|two} red. {65|sixty-five} knots. The middle of the runway. At {500|five hundred} feet, Maya says it out loud: stable. And a little later, the wheels touch the ground, softly. Nobody claps. Sam does.",
+     "cite": [
+      "afh-9-6",
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Three small questions",
+   "about": "Maya and Sam stand beside the Cessna in the sun",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 150,
+      "pose": "talk",
+      "mood": "happy",
+      "look": "sam",
+      "say": [
+       [
+        "@e1>Now there is ice cream. And Maya asks {3|three} small questions.+0.04",
+        "@e1>Now there is ice cream. And Maya asks {3|three} small questions. What went well? What surprised me? And what will I do differently next time?+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.2,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "thumbs",
+      "mood": "happy",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Now there is ice cream. And Maya asks {3|three} small questions.-0.06",
+       "@end"
+      ],
+      "text": "1 What went well?",
+      "xy": [
+       1200,
+       110
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>Now there is ice cream. And Maya asks {3|three} small questions. What went well?-0.06",
+       "@end"
+      ],
+      "text": "2 What surprised me?",
+      "xy": [
+       1200,
+       210
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>Now there is ice cream. And Maya asks {3|three} small questions. What went well? What surprised me?-0.06",
+       "@end"
+      ],
+      "text": "3 What next time?",
+      "xy": [
+       1200,
+       310
+      ],
+      "kind": "big",
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now there is ice cream. And Maya asks {3|three} small questions. What went well? What surprised me? And what will I do differently next time? That takes {5|five} minutes, and it is how flying hours turn into experience.",
+     "cite": [
+      "phak-2-18",
+      "phak-2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Yes, they turned around; No, a very good one. The answer: No, a very good one",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Yes, they turned around"
+       },
+       {
+        "t": "@g1>Your turn. They did not get to Lakeport.-0.06",
+        "text": "No, a very good one"
+       }
+      ],
+      "q": "A bad flight?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. They did not get to Lakeport. Was it a bad flight?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No, a very good one. They did not need any luck.",
+     "cite": [
+      "phak-2-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

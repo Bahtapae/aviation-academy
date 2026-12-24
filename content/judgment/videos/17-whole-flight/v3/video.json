@@ -1,0 +1,787 @@
+{
+ "id": "jd-17-v3",
+ "module": 17,
+ "n": 3,
+ "type": "The key idea",
+ "title": "In the air: the sky changes its mind",
+ "music": 0,
+ "poster": 60,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Time for the 5 Ps",
+   "about": "The Cessna in cruise; five lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         -9,
+         4300
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -1.2,
+         -8.3,
+         4300
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       600
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "rows": [
+       {
+        "k": "P",
+        "name": "Plan",
+        "t": "@a1>Up here, it is calm. Time for the {5|five} Ps.-0.06",
+        "q": "10 minutes later",
+        "tq": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be-0.06"
+       },
+       {
+        "k": "P",
+        "name": "Plane",
+        "t": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later.-0.06",
+        "q": "All fine",
+        "tq": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane:-0.06"
+       },
+       {
+        "k": "P",
+        "name": "Pilot",
+        "t": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine.-0.06",
+        "q": "Awake",
+        "tq": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot:-0.06"
+       },
+       {
+        "k": "P",
+        "name": "Passenger",
+        "t": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot: awake.-0.06",
+        "q": "Happy",
+        "tq": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot: awake. The passenger:-0.06"
+       },
+       {
+        "k": "P",
+        "name": "Programming",
+        "t": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot: awake. The passenger: happy.-0.06",
+        "q": "GPS",
+        "tq": "@a1>Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot: awake. The passenger: happy. And the programming: the {GPS|G P S}-0.56"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Up here, it is calm. Time for the {5|five} Ps. The plan: the wind from the front is stronger, they will be {10|ten} minutes later. The plane: all fine. The pilot: awake. The passenger: happy. And the programming: the {GPS|G P S} shows the way. And the fuel? More than enough.",
+     "cite": [
+      "phak-2-13",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A call to Flight Service",
+   "about": "Maya listens on the radio; the new weather appears",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer:+0.04",
+        "mood": "think"
+       }
+      ],
+      "say": [
+       [
+        "@b1>Then Maya calls Flight Service,+0.04",
+        "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.448,
+       1.76,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer: clouds now at {2,500|two thousand five hundred} feet, and they are going down.+0.04",
+        "look": "maya",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer:-0.06",
+       "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer: clouds now at {2,500|two thousand five hundred} feet, and they are going down. Earlier than in the forecast.+0.04"
+      ],
+      "text": "Lakeport now: 2,500 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer: clouds now at {2,500|two thousand five hundred} feet, and they are going down. Earlier than in the forecast. That happens.-0.06",
+       "@end"
+      ],
+      "text": "A forecast is not a promise",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Then Maya calls Flight Service, and asks for the weather in Lakeport. The answer: clouds now at {2,500|two thousand five hundred} feet, and they are going down. Earlier than in the forecast. That happens. A forecast is a good guess, but it is not a promise.",
+     "cite": [
+      "phak-2-14",
+      "aim-7-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It gets loud in the head",
+   "about": "Maya thinks; three voices around her, then the number from home",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets …+0.04",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head.-0.06",
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets …+0.04"
+      ],
+      "text": "“It is only 500 feet!”",
+      "xy": [
+       520,
+       250
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says:-0.06",
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets …+0.04"
+      ],
+      "text": "“I am going under!”",
+      "xy": [
+       520,
+       400
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work.-0.06",
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets …+0.04"
+      ],
+      "text": "“The tickets …”",
+      "xy": [
+       520,
+       550
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets … This is exactly the moment,-0.06",
+       "@end"
+      ],
+      "text": "My number: 3,000 feet",
+      "xy": [
+       520,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "{2,500|two thousand five hundred}. Her own number is {3,000|three thousand}. And now, it gets loud in her head. It is only {500|five hundred} feet! On the radio, somebody says: I am going under, that will work. And then the tickets … This is exactly the moment, for which she wrote the number at home.",
+     "cite": [
+      "rmh-2-5",
+      "phak-2-9",
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "See it, think, do it",
+   "about": "Grey clouds ahead; the Cessna turns to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3,
+         -9,
+         4000
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun, {8|eight} minutes away.+0.04",
+        "p": [
+         -4.2,
+         -8.3,
+         4000
+        ],
+        "hdg": 300,
+        "bank": -2
+       },
+       {
+        "t": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun, {8|eight} minutes away.+1.24",
+        "p": [
+         -4.4,
+         -8.4,
+         4000
+        ],
+        "hdg": 288,
+        "bank": -22
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.6,
+         -9.6,
+         4000
+        ],
+        "hdg": 215,
+        "bank": -20
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "ceil": {
+      "ft": [
+       5600,
+       4300
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -14,
+        -3
+       ]
+      ],
+      "dk": 0.35,
+      "o": 0.95
+     }
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       640
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "See it",
+        "t": "@d1>So: see it, think, do it.-0.06",
+        "q": "Below my number",
+        "tq": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Think",
+        "t": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number.-0.06",
+        "q": "Cedar Flats: 8 minutes",
+        "tq": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Do it",
+        "t": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun, {8|eight} minutes away.-0.06",
+        "q": "Turn now",
+        "tq": "@d1>So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun, {8|eight} minutes away. Do it:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So: see it, think, do it. See it: the clouds in Lakeport are below my number. Think: they are going down, not up. And at the left is Cedar Flats, in the sun, {8|eight} minutes away. Do it: turn. Now, while it is an easy turn.",
+     "cite": [
+      "phak-2-15",
+      "phak-2-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Many open doors",
+   "about": "The Cessna flies in the sun; four things that Maya still has",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3,
+         -10,
+         4300
+        ],
+        "hdg": 215
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.6,
+         -11.2,
+         4000
+        ],
+        "hdg": 215
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       620
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "3 hours of fuel",
+        "t": "@e1>Is Maya sad? A little. But look at what she still has:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "Daylight",
+        "t": "@e1>Is Maya sad? A little. But look at what she still has: {3|three} hours of fuel.-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "A free sky",
+        "t": "@e1>Is Maya sad? A little. But look at what she still has: {3|three} hours of fuel. Daylight.-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "A runway in the sun",
+        "t": "@e1>Is Maya sad? A little. But look at what she still has: {3|three} hours of fuel. Daylight. A free sky,-0.06",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Is Maya sad? A little. But look at what she still has: {3|three} hours of fuel. Daylight. A free sky, and a runway in the sun.-0.06",
+       "@end"
+      ],
+      "text": "Turn early: many open doors",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Is Maya sad? A little. But look at what she still has: {3|three} hours of fuel. Daylight. A free sky, and a runway in the sun. Whoever turns early, has many open doors. Whoever waits, hears one door close after the other.",
+     "cite": [
+      "phak-2-17",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Good idea, just look; Then it is harder. The answer: Then it is harder",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Good idea, just look"
+       },
+       {
+        "t": "@g1>Your turn. Why not fly on for {15|fifteen} minutes,-0.06",
+        "text": "Then it is harder"
+       }
+      ],
+      "q": "15 minutes more?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Why not fly on for {15|fifteen} minutes, and then decide?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Because then the clouds are lower, and the turn is harder.",
+     "cite": [
+      "phak-2-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

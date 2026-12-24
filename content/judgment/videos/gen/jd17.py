@@ -22,7 +22,7 @@ def hold(p, t, hfov, x0=-32.6, y0=3.2, y1=20.8):
 
 
 def v1():
-    v = JD(F + '/v1', 17, 1, 'Start here', 'Four boxes at breakfast', poster=70); S, E = v.S, v.E
+    v = JD(F + '/v1', 17, 1, 'Start here', 'Four boxes at breakfast', poster=39); S, E = v.S, v.E
     a1 = v.n('a1', 'Everything that you have learned in 16 parts, now comes together, in one flight. Maya is the pilot, and Sam comes along. On Saturday, they want to visit a museum with old airplanes in Lakeport, 1 hour away. Let us watch how a good pilot thinks, from breakfast to the last minute.', 'phak-2-8')
     v.sh('SCENE', 'Saturday: to the museum', 'Maya and Sam on the ramp beside the Cessna', ramp([who('maya', (-3.7, 1.9), 150, 'talk', 'smile', look='sam', say=[[S('a1', 'On Saturday'), S('a1', 'Let us')]]), who('sam', (-2.2, 1.4), 255, 'stand', 'happy', look='maya')], (), cam_=R1, words=[big([S('a1', 'On Saturday', -.1), S('a1', 'Let us')], 'Saturday: to the museum', x=1200, y=130, fs=60), hot([S('a1', 'how a good', -.1), '@end'], 'How does a good pilot think?', x=1200, y=130, fs=54)]), [a1], sfx=RAMPS)
     b1 = v.n('b1', 'Box 1 of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness, no medicine, no alcohol. No big worries. 8 hours of sleep, and now a good breakfast. All fine.', 'phak-2-8', 'rmh-3-5')
@@ -87,7 +87,7 @@ def v4():
 
 
 def v5():
-    v = JD(F + '/v5', 17, 5, 'Practice', 'Now you: the lunch flight', poster=20); S, E = v.S, v.E
+    v = JD(F + '/v5', 17, 5, 'Practice', 'Now you: the lunch flight', poster=22); S, E = v.S, v.E
     a1 = v.n('a1', 'And now, it is your turn. In this section, a flight is waiting for you: the lunch flight. This time, you are Maya. Sam sits on your right. You fly to a family lunch at Ridgeview, 1 hour and 10 minutes away. And near the middle, a little to the south, there is Cedar Flats.')
     MAP = '<path d="M1420 800L520 330" stroke="#1C5FA8" stroke-width="12" stroke-dasharray="36 22"/><circle cx="1420" cy="800" r="26" fill="#1C5FA8" stroke="#fff" stroke-width="8"/>'
     v.sh('TEACH', 'The lunch flight', 'A map: from the home airport to Ridgeview; Cedar Flats a little south of the middle', flat('sky', marks=[html([S('a1', 'You fly to', -.1), '@end'], MAP), html([S('a1', 'at Ridgeview', -.1), '@end'], '<circle cx="520" cy="330" r="26" fill="#1C5FA8" stroke="#fff" stroke-width="8"/>'), html([S('a1', 'there is Cedar', -.1), '@end'], '<circle cx="900" cy="730" r="24" fill="#2F9E4F" stroke="#fff" stroke-width="8"/>'),

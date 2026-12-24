@@ -1,0 +1,782 @@
+{
+ "id": "jd-17-v1",
+ "module": 17,
+ "n": 1,
+ "type": "Start here",
+ "title": "Four boxes at breakfast",
+ "music": 3,
+ "poster": 39.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Saturday: to the museum",
+   "about": "Maya and Sam on the ramp beside the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.7,
+       1.9,
+       0
+      ],
+      "face": 150,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "sam",
+      "say": [
+       [
+        "@a1>Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along.+0.04",
+        "@a1>Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along. On Saturday, they want to visit a museum with old airplanes in Lakeport, {1|one} hour away.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.2,
+       1.4,
+       0
+      ],
+      "face": 255,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along.-0.06",
+       "@a1>Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along. On Saturday, they want to visit a museum with old airplanes in Lakeport, {1|one} hour away.+0.04"
+      ],
+      "text": "Saturday: to the museum",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along. On Saturday, they want to visit a museum with old airplanes in Lakeport, {1|one} hour away. Let us watch-0.06",
+       "@end"
+      ],
+      "text": "How does a good pilot think?",
+      "xy": [
+       1200,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Everything that you have learned in {16|sixteen} parts, now comes together, in one flight. Maya is the pilot, and Sam comes along. On Saturday, they want to visit a museum with old airplanes in Lakeport, {1|one} hour away. Let us watch how a good pilot thinks, from breakfast to the last minute.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "P, the pilot",
+   "about": "Maya at home in the morning with a mug",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0.7,
+       0.1,
+       0
+      ],
+      "face": 185,
+      "pose": "mug",
+      "mood": "smile",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "armchair",
+      "at": [
+       1.8,
+       0.5,
+       0
+      ],
+      "face": 215
+     },
+     {
+      "kind": "plant",
+      "at": [
+       -2.3,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       700
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "P",
+        "name": "Pilot",
+        "t": "@b1>Box {1|one} of PAVE is-0.06"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       80,
+       210,
+       700
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "Healthy, no medicine",
+        "t": "@b1>Box {1|one} of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness,-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "No alcohol, no big worries",
+        "t": "@b1>Box {1|one} of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness, no medicine,-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "8 hours of sleep",
+        "t": "@b1>Box {1|one} of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness, no medicine, no alcohol. No big worries.-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "Breakfast",
+        "t": "@b1>Box {1|one} of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness, no medicine, no alcohol. No big worries. {8|eight} hours of sleep, and now-0.06",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Box {1|one} of PAVE is the pilot. That is Maya, at breakfast. I’M SAFE. No illness, no medicine, no alcohol. No big worries. {8|eight} hours of sleep, and now a good breakfast. All fine.",
+     "cite": [
+      "phak-2-8",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A, the aircraft",
+   "about": "Maya holds a fuel sample against the light",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.6,
+       1.9,
+       0
+      ],
+      "face": 215,
+      "pose": "hold",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "tester",
+        "water": 0
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       50,
+       560
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "A",
+        "name": "Aircraft",
+        "t": "@c1>Box {2|two},-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Box {2|two}, the aircraft.-0.06",
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good.+0.04"
+      ],
+      "text": "Papers: in order. Oil: good",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup,-0.06",
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup, the fuel is clear and blue, and there is no water underneath.+0.04"
+      ],
+      "text": "Fuel: clear and blue, no water",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup, the fuel is clear and blue, and there is no water underneath. The tanks hold-0.06",
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup, the fuel is clear and blue, and there is no water underneath. The tanks hold {4|four} hours.+0.04"
+      ],
+      "text": "4 hours in the tanks",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup, the fuel is clear and blue, and there is no water underneath. The tanks hold {4|four} hours.-0.06",
+       "@end"
+      ],
+      "text": "The runway is long enough",
+      "xy": [
+       1250,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Box {2|two}, the aircraft. The papers are in order. The oil is good. In the little cup, the fuel is clear and blue, and there is no water underneath. The tanks hold {4|four} hours. And the runway in Lakeport is long enough. Fine, too.",
+     "cite": [
+      "phak-2-9",
+      "afh-2",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "V, the environment",
+   "about": "A table: my number and Lakeport at noon; then the line after 3 o’clock",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       700
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "V",
+        "name": "enVironment",
+        "t": "@d1>Box {3|three},-0.06"
+       }
+      ]
+     },
+     {
+      "type": "mins",
+      "box": [
+       300,
+       270,
+       1320
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "name": "Clouds",
+        "mine": "3,000 ft",
+        "today": "3,500 ft",
+        "t": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers.-0.06",
+        "tm": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants-0.06",
+        "td": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are-0.06"
+       },
+       {
+        "name": "Visibility",
+        "mine": "5 miles",
+        "today": "6 miles",
+        "t": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are {3,500|three thousand five hundred}.-0.06",
+        "tm": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are {3,500|three thousand five hundred}. Visibility: she wants-0.06",
+        "td": "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are {3,500|three thousand five hundred}. Visibility: she wants {5|five} miles, and-0.06"
+       }
+      ],
+      "head": [
+       "",
+       "My number",
+       "At noon"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are {3,500|three thousand five hundred}. Visibility: she wants {5|five} miles, and there are {6|six}. Allowed. But there is one more line in the report.-0.06",
+       "@end"
+      ],
+      "text": "After 3 o’clock: 2,000 feet",
+      "xy": [
+       960,
+       830
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Box {3|three}, the environment. Maya puts the weather in Lakeport next to her own numbers. Clouds: she wants {3,000|three thousand} feet, and at noon, there are {3,500|three thousand five hundred}. Visibility: she wants {5|five} miles, and there are {6|six}. Allowed. But there is one more line in the report. After {3|three} o’clock: clouds at {2,000|two thousand} feet.",
+     "cite": [
+      "phak-2-9",
+      "rmh-2-3",
+      "aim-7-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "E, the pressure",
+   "about": "Sam on the phone; a message about the tickets, then the way out",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "phone",
+      "mood": "smile",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      },
+      "say": [
+       [
+        "@e2",
+        "@e2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@e2-0.1",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "plant",
+      "at": [
+       2.4,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       50,
+       860
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "E",
+        "name": "External pressures",
+        "t": "@e1>Box {4|four},-0.06"
+       }
+      ]
+     },
+     {
+      "type": "phone",
+      "box": [
+       1160,
+       130,
+       640
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "who": "Maya and Sam",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@e1>Box {4|four}, the pressure from outside. Sam writes:-0.06",
+        "text": "The tickets are only good today!",
+        "me": 1
+       },
+       {
+        "t": "@e1>Box {4|four}, the pressure from outside. Sam writes: the tickets are only good today! So Maya calls right away: if the clouds come earlier,-0.06",
+        "text": "Clouds too early? Then Cedar Flats, and ice cream"
+       },
+       {
+        "t": "@e2-0.1",
+        "text": "Ice cream is always okay!",
+        "me": 1
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Box {4|four}, the pressure from outside. Sam writes: the tickets are only good today! So Maya calls right away: if the clouds come earlier, we land at Cedar Flats, and eat ice cream there. Is that okay?",
+     "cite": [
+      "phak-2-10",
+      "rmh-3-8"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Ice cream is always okay!",
+     "cite": [],
+     "voice": "am_puck",
+     "speed": 0.95,
+     "who": "Sam"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: The pilot; The environment. The answer: The environment",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "The pilot"
+       },
+       {
+        "t": "@g1>Your turn. {4|four} boxes.-0.06",
+        "text": "The environment"
+       }
+      ],
+      "q": "Which box?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. {4|four} boxes. Which one do you watch most today?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The environment. The clouds come down after {3|three}, and maybe earlier.",
+     "cite": [
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

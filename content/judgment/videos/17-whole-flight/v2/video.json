@@ -1,0 +1,859 @@
+{
+ "id": "jd-17-v2",
+ "module": 17,
+ "n": 2,
+ "type": "Key steps",
+ "title": "On the ground: from the ramp into the air",
+ "music": 4,
+ "poster": 30,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A second pair of eyes",
+   "about": "On the ground, in the seats: Maya explains, Sam listens",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "look": "sam",
+      "say": [
+       [
+        "@a1>In the cockpit, Maya tells Sam what counts today.+0.04",
+        "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me.+0.04",
+        "pose": "stop"
+       },
+       {
+        "t": "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment.+0.04",
+        "pose": "ride"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment. That takes {1|one} minute.+0.04",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>In the cockpit, Maya tells Sam what counts today.-0.06",
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door.+0.04"
+      ],
+      "text": "Belt, door",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door.-0.06",
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me.+0.04"
+      ],
+      "text": "“See an airplane? Tell me”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me.-0.06",
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment. That takes {1|one} minute.+0.04"
+      ],
+      "text": "Hand up: quiet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment. That takes {1|one} minute.-0.06",
+       "@end"
+      ],
+      "text": "A second pair of eyes",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In the cockpit, Maya tells Sam what counts today. The belt. The door. If you see another airplane, tell me. And if I lift my hand, we are quiet for a moment. That takes {1|one} minute. And now, Sam is not only a passenger. Sam is a second pair of eyes.",
+     "cite": [
+      "afh-2",
+      "cfr-91-107",
+      "phak-2-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Hold short",
+   "about": "The Cessna rolls to the runway and stops before the line; words of the tower and of Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -55,
+      -20,
+      9
+     ],
+     "t": [
+      -32,
+      14,
+      1.2
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -56,
+        12
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}.+0.84",
+       "at": [
+        -41.5,
+        12
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@end",
+       "at": [
+        -41.5,
+        12
+       ],
+       "up": 0,
+       "hdg": 90
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": false,
+     "apt": "big"
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<path d=\"M1278.2 705.7L1295.8 702.0L802.8 545.0L788.1 546.8Z\" fill=\"#F0B81C\"/><path d=\"M1309.4 699.2L1326.6 695.6L828.6 541.9L814.2 543.6Z\" fill=\"#F0B81C\"/><path d=\"M1339.9 692.9L1356.6 689.4L1317.7 677.7L1301.1 681.1Z\" fill=\"#F0B81C\"/><path d=\"M1271.5 672.0L1288.0 668.8L1252.2 658.1L1235.8 661.2Z\" fill=\"#F0B81C\"/><path d=\"M1208.5 652.9L1224.8 649.9L1191.6 640.0L1175.5 642.8Z\" fill=\"#F0B81C\"/><path d=\"M1150.3 635.1L1166.3 632.4L1135.6 623.2L1119.7 625.8Z\" fill=\"#F0B81C\"/><path d=\"M1096.3 618.7L1112.0 616.1L1083.4 607.6L1067.8 610.0Z\" fill=\"#F0B81C\"/><path d=\"M1046.0 603.4L1061.5 601.0L1034.9 593.0L1019.5 595.3Z\" fill=\"#F0B81C\"/><path d=\"M999.2 589.1L1014.4 586.9L989.5 579.4L974.5 581.6Z\" fill=\"#F0B81C\"/><path d=\"M955.4 575.8L970.4 573.7L947.1 566.7L932.3 568.7Z\" fill=\"#F0B81C\"/><path d=\"M914.4 563.3L929.1 561.3L907.2 554.8L892.7 556.7Z\" fill=\"#F0B81C\"/><path d=\"M876.0 551.6L890.4 549.7L869.8 543.6L855.5 545.3Z\" fill=\"#F0B81C\"/><path d=\"M1369.6 686.7L1385.9 683.3L1346.8 671.9L1330.6 675.2Z\" fill=\"#F0B81C\"/><path d=\"M1300.8 666.4L1316.9 663.2L1280.9 652.7L1264.9 655.7Z\" fill=\"#F0B81C\"/><path d=\"M1237.4 647.6L1253.3 644.7L1219.9 635.0L1204.2 637.8Z\" fill=\"#F0B81C\"/><path d=\"M1178.7 630.2L1194.3 627.6L1163.4 618.6L1147.9 621.1Z\" fill=\"#F0B81C\"/><path d=\"M1124.2 614.1L1139.6 611.6L1110.8 603.3L1095.5 605.7Z\" fill=\"#F0B81C\"/><path d=\"M1073.5 599.1L1088.7 596.8L1061.8 589.0L1046.8 591.2Z\" fill=\"#F0B81C\"/><path d=\"M1026.2 585.2L1041.1 583.0L1016.0 575.7L1001.2 577.8Z\" fill=\"#F0B81C\"/><path d=\"M982.0 572.1L996.6 570.0L973.1 563.2L958.6 565.2Z\" fill=\"#F0B81C\"/><path d=\"M940.5 559.8L954.9 557.9L932.8 551.5L918.6 553.3Z\" fill=\"#F0B81C\"/><path d=\"M901.6 548.3L915.8 546.5L895.0 540.5L880.9 542.2Z\" fill=\"#F0B81C\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>They roll to the runway. The tower says:-0.06",
+       "@b1>They roll to the runway. The tower says: hold short.+0.04"
+      ],
+      "text": "Tower: “Hold short of Runway 27”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word:-0.06",
+       "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}. And she stops before the line.+0.04"
+      ],
+      "text": "Maya: “Hold short, Runway 27”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}. And she stops before the line. At that moment, Sam asks:-0.06",
+       "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}. And she stops before the line. At that moment, Sam asks: is that our runway?+0.04"
+      ],
+      "text": "Sam: “Is that our runway?”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}. And she stops before the line. At that moment, Sam asks: is that our runway?-0.06",
+       "@end"
+      ],
+      "text": "Hand up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "They roll to the runway. The tower says: hold short. Maya says it back, word for word: hold short, Runway {27|twenty-seven}. And she stops before the line. At that moment, Sam asks: is that our runway? The hand goes up. Sam sees it, and is quiet.",
+     "cite": [
+      "aim-4-3-18",
+      "aim-4-4-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Not so fast",
+   "about": "Maya reads the checklist line by line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "clip",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "cam",
+      "hold": {
+       "R": "clipboard"
+      },
+      "keys": [
+       {
+        "t": "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly!+0.04",
+        "mood": "firm"
+       },
+       {
+        "t": "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly! She knows this thought. It is impulsivity, and its answer is: not so fast, think first.+0.04",
+        "mood": "calm",
+        "look": [
+         -1.466,
+         -1.393,
+         1.0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it:-0.06",
+       "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly!+0.04"
+      ],
+      "text": "“Quickly, quickly!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly! She knows this thought. It is impulsivity, and its answer is:-0.06",
+       "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly! She knows this thought. It is impulsivity, and its answer is: not so fast, think first.+0.04"
+      ],
+      "text": "Not so fast. Think first",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly! She knows this thought. It is impulsivity, and its answer is: not so fast, think first.-0.06",
+       "@end"
+      ],
+      "text": "Line by line",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the checklist before the takeoff. Behind them, another airplane is waiting. Maya feels it: quickly, quickly! She knows this thought. It is impulsivity, and its answer is: not so fast, think first. So she reads the whole list, line by line. It takes {2|two} minutes.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3",
+      "afh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The plan for the bad case",
+   "about": "Maya says the takeoff briefing out loud",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.285,
+       -1.966,
+       1.7
+      ],
+      "say": [
+       [
+        "@d1>And one more thing, out loud: the plan for the bad case.+0.04",
+        "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake. If it stops up there: nose down, and into the field ahead.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake. If it stops up there: nose down, and into the field ahead.+0.04",
+        "mood": "smile",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And one more thing, out loud: the plan for the bad case.-0.06",
+       "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake.+0.04"
+      ],
+      "text": "On the runway: brake",
+      "xy": [
+       560,
+       900
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake.-0.06",
+       "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake. If it stops up there: nose down, and into the field ahead.+0.04"
+      ],
+      "text": "Up there: nose down, field ahead",
+      "xy": [
+       600,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake. If it stops up there: nose down, and into the field ahead. Do you notice?-0.06",
+       "@end"
+      ],
+      "text": "You know it already",
+      "xy": [
+       560,
+       900
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And one more thing, out loud: the plan for the bad case. If the engine stops on the runway, I brake. If it stops up there: nose down, and into the field ahead. Do you notice? You already know every sentence in this cockpit.",
+     "cite": [
+      "afh-2",
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Into the air",
+   "about": "The Cessna takes off and climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -9,
+      -20,
+      4.5
+     ],
+     "t": [
+      1.5,
+      14,
+      0
+     ],
+     "hfov": 50
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        260
+       ],
+       "up": 0,
+       "pitch": 0
+      },
+      {
+       "t": "@e1>Full power.+0.04",
+       "at": [
+        0,
+        470
+       ],
+       "up": 0.3,
+       "pitch": 7
+      },
+      {
+       "t": "@e1>Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred},+0.04",
+       "at": [
+        0,
+        800
+       ],
+       "up": 46,
+       "pitch": 8
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        1330
+       ],
+       "up": 100,
+       "pitch": 8
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>Full power. The wheels leave the ground.-0.06",
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet,-0.01"
+      ],
+      "text": "100 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet,-0.01",
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred},-0.01"
+      ],
+      "text": "200 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred},-0.01",
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred}, {300|three hundred}. The engine runs, like almost always.+0.04"
+      ],
+      "text": "300 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred}, {300|three hundred}. The engine runs, like almost always. But until they are high enough,-0.06",
+       "@end"
+      ],
+      "text": "The field ahead",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Full power. The wheels leave the ground. {100|one hundred} feet, {200|two hundred}, {300|three hundred}. The engine runs, like almost always. But until they are high enough, Maya looks at the field ahead. Not out of fear. So that she does not have to search for it.",
+     "cite": [
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: The tower; Sam; Flying. The answer: Flying",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You are climbing.-0.06",
+        "text": "The tower"
+       },
+       {
+        "t": "@g1>Your turn. You are climbing. The tower calls,-0.06",
+        "text": "Sam"
+       },
+       {
+        "t": "@g1>Your turn. You are climbing. The tower calls, and Sam asks something, both at the same moment.-0.06",
+        "text": "Flying"
+       }
+      ],
+      "q": "Everything at once",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You are climbing. The tower calls, and Sam asks something, both at the same moment. What comes first?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You fly. Then the tower, and then Sam.",
+     "cite": [
+      "faa-fly"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

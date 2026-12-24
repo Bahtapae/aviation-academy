@@ -1,0 +1,846 @@
+{
+ "id": "jd-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "Key steps",
+ "title": "Tired, stressed, or upset",
+ "music": 1,
+ "poster": 30,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "You do not notice it",
+   "about": "Evening in the airplane: the eyes of the pilot close for a moment",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "tired",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@a1>Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired.+0.04",
+        "mood": "smile",
+        "look": "cam"
+       },
+       {
+        "t": "@a1>Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired. You feel okay. You drove to the airport, you talked to your friends, everything works.+0.04",
+        "mood": "sleepy",
+        "look": null
+       }
+      ]
+     }
+    ],
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@a1-0.1",
+       "@a1>Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired.+0.04"
+      ],
+      "text": "F, fatigue: tired",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired.-0.06",
+       "@end"
+      ],
+      "text": "“I feel okay”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired. You feel okay. You drove to the airport, you talked to your friends, everything works. Until the first-0.06",
+       "@end"
+      ],
+      "text": "Until the first big mistake",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Tired is the most dangerous letter. Why? Because a tired head does not notice that it is tired. You feel okay. You drove to the airport, you talked to your friends, everything works. Until the first big mistake.",
+     "cite": [
+      "aim-8-1-1",
+      "phak-17-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What it does",
+   "about": "Max rubs the eyes; three signs appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#8fa3d4",
+     "#dfe5f5",
+     "#c6cfe6"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "eyes",
+      "mood": "sleepy",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>What does it do? You look at one instrument, and forget the others.+0.04",
+        "pose": "yawn"
+       },
+       {
+        "t": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong.+0.04",
+        "pose": "shrug",
+        "mood": "tired"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       130,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Only 1 instrument",
+        "t": "@b1>What does it do?-0.06",
+        "q": "You forget the others",
+        "tq": "@b1>What does it do? You look at one instrument,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Wrong numbers",
+        "t": "@b1>What does it do? You look at one instrument, and forget the others.-0.06",
+        "q": "Even the second time",
+        "tq": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Hard landings",
+        "t": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong.-0.06",
+        "q": "“That was okay”",
+        "tq": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong. You land hard, and think:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "More risk",
+        "t": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong. You land hard, and think: that was okay.-0.06",
+        "q": "Not like on a good day",
+        "tq": "@b1>What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong. You land hard, and think: that was okay. And you take a risk that-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What does it do? You look at one instrument, and forget the others. You read a number twice, and still it is wrong. You land hard, and think: that was okay. And you take a risk that you never take on a good day.",
+     "cite": [
+      "phak-17-13",
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Only sleep helps",
+   "about": "At night: Max sleeps in bed; the clock moves from evening to morning",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "bedroom",
+     "rug": null
+    },
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0.95,
+       0.55,
+       0.6
+      ],
+      "face": 90,
+      "pose": "stand",
+      "mood": "closed",
+      "lie": true
+     }
+    ],
+    "things": [
+     {
+      "kind": "bed",
+      "at": [
+       0.2,
+       0.55,
+       0
+      ],
+      "face": 90
+     },
+     {
+      "kind": "nightstand",
+      "at": [
+       -1.55,
+       1.5,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       -1.55,
+       1.5,
+       0.5
+      ],
+      "face": 180
+     },
+     {
+      "kind": "duvet",
+      "at": [
+       0.5,
+       0.55,
+       0.5
+      ],
+      "face": 90
+     }
+    ],
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@c1>What helps?-0.06",
+       "@c1>What helps? Not coffee.+0.04"
+      ],
+      "text": "Coffee?  No",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>What helps? Not coffee.-0.06",
+       "@c1>What helps? Not coffee. Not training, and not a strong will.+0.04"
+      ],
+      "text": "Training?  No",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>What helps? Not coffee. Not training, and not a strong will.-0.06",
+       "@c1>What helps? Not coffee. Not training, and not a strong will. Only sleep. For most people, that is+0.04"
+      ],
+      "text": "Only sleep",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>What helps? Not coffee. Not training, and not a strong will. Only sleep. For most people, that is-0.06",
+       "@end"
+      ],
+      "text": "About 8 hours a night",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>What helps? Not coffee. Not training, and not a strong will. Only sleep. For most people, that is about {8|eight} hours a night. If you sleep badly for many days, one good night is not enough. Then you need-0.06",
+       "@end"
+      ],
+      "text": "Many bad nights: a long rest",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What helps? Not coffee. Not training, and not a strong will. Only sleep. For most people, that is about {8|eight} hours a night. If you sleep badly for many days, one good night is not enough. Then you need a long rest.",
+     "cite": [
+      "phak-17-13",
+      "aim-8-1-1",
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Stress adds up",
+   "about": "Jordan stands beside bags that pile up: work, child, bill",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -4.7,
+      1.45
+     ],
+     "t": [
+      0.35,
+      0,
+      1.1
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -0.55,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>S, stress. A little stress is good. You are awake, and you look carefully.+0.04",
+        "pose": "stand",
+        "mood": "think"
+       },
+       {
+        "t": "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work.+0.04",
+        "mood": "worry"
+       },
+       {
+        "t": "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work. A sick child. A big bill. Alone, each bag is okay.+0.04",
+        "pose": "head",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "suitcase",
+      "at": [
+       0.75,
+       0.1,
+       0
+      ],
+      "face": 180,
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders.-0.06",
+       null
+      ]
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       0.75,
+       0.1,
+       0.62
+      ],
+      "face": 180,
+      "c": "#c65a3b",
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work.-0.06",
+       null
+      ]
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       0.75,
+       0.1,
+       1.24
+      ],
+      "face": 180,
+      "c": "#4c7a50",
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work. A sick child.-0.06",
+       null
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>S, stress. A little stress-0.06",
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully.+0.04"
+      ],
+      "text": "A little: good",
+      "xy": [
+       1380,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress-0.06",
+       "@end"
+      ],
+      "text": "It adds up",
+      "xy": [
+       1560,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders.-0.06",
+       "@end"
+      ],
+      "text": "Work",
+      "xy": [
+       1560,
+       770
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work.-0.06",
+       "@end"
+      ],
+      "text": "Sick child",
+      "xy": [
+       1560,
+       560
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work. A sick child.-0.06",
+       "@end"
+      ],
+      "text": "Money",
+      "xy": [
+       1560,
+       350
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "S, stress. A little stress is good. You are awake, and you look carefully. But stress adds up, like bags on your shoulders. A bad day at work. A sick child. A big bill. Alone, each bag is okay. All together, there is no space for one more problem in the air. And you cannot leave the bags on the ground. They fly with you.",
+     "cite": [
+      "phak-2-21",
+      "phak-17-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The head is somewhere else",
+   "about": "Ana sits in the airplane on the ramp and looks sad",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": false
+    },
+    "folk": [
+     {
+      "id": "ana",
+      "seat": "L",
+      "pose": "ride",
+      "mood": "sad",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       0,
+       -2,
+       0.9
+      ],
+      "keys": [
+       {
+        "t": "@e1>E, emotion. You had a fight. Somebody died. You lost your job. Then your body sits in the airplane, but your head is somewhere else. Small things, like a call on the radio, become hard.+0.04",
+        "mood": "calm",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>E, emotion. You had a fight. Somebody died. You lost your job.+0.04"
+      ],
+      "text": "E, emotion",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>E, emotion. You had a fight. Somebody died. You lost your job. Then-0.06",
+       "@e1>E, emotion. You had a fight. Somebody died. You lost your job. Then your body sits in the airplane, but your head is somewhere else. Small things, like a call on the radio, become hard.+0.04"
+      ],
+      "text": "The body is here. The head?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>E, emotion. You had a fight. Somebody died. You lost your job. Then your body sits in the airplane, but your head is somewhere else. Small things, like a call on the radio, become hard. The FAA says:-0.06",
+       "@end"
+      ],
+      "text": "Wait until you feel better",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "E, emotion. You had a fight. Somebody died. You lost your job. Then your body sits in the airplane, but your head is somewhere else. Small things, like a call on the radio, become hard. The FAA says: wait, until you feel better.",
+     "cite": [
+      "aim-8-1-1",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Yes, I feel awake; No. The answer: No",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You drove for {5|five} hours, you slept {4|four} hours, and you had {3|three} cups of coffee.-0.06",
+        "text": "Yes, I feel awake"
+       },
+       {
+        "t": "@g1>Your turn. You drove for {5|five} hours, you slept {4|four} hours, and you had {3|three} cups of coffee. You feel awake.-0.06",
+        "text": "No"
+       }
+      ],
+      "q": "4 hours of sleep, 3 coffees",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You drove for {5|five} hours, you slept {4|four} hours, and you had {3|three} cups of coffee. You feel awake. Can you fly?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Coffee hides it, but you are still tired.",
+     "cite": [
+      "phak-17-13",
+      "aim-8-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

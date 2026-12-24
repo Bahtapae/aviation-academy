@@ -1,0 +1,823 @@
+{
+ "id": "jd-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Can they fly today? Four pilots",
+ "music": 3,
+ "poster": 4.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Four pilots",
+   "about": "Four pilots stand in a row in front of the hangar",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.8,
+      1.45
+     ],
+     "t": [
+      0,
+      0,
+      1.0
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       -1.5,
+       0,
+       0
+      ],
+      "face": 175,
+      "pose": "hips",
+      "mood": "smug",
+      "look": "cam"
+     },
+     {
+      "id": "ana",
+      "at": [
+       -0.5,
+       0,
+       0
+      ],
+      "face": 178,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "cam"
+     },
+     {
+      "id": "jordan",
+      "at": [
+       0.5,
+       0,
+       0
+      ],
+      "face": 182,
+      "pose": "cross",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "maya",
+      "at": [
+       1.5,
+       0,
+       0
+      ],
+      "face": 185,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@a1>Four pilots want to fly today.+0.04"
+      ],
+      "text": "4 pilots want to fly",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Four pilots want to fly today.-0.06",
+       "@end"
+      ],
+      "text": "You decide",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Four pilots want to fly today. You decide who may go. {Use|yooz} the {6|six} letters: I’M SAFE.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Pilot 1: Max",
+   "about": "Max; the facts: slept 9 hours, healthy, 2 glasses of wine at 10",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hips",
+      "mood": "smug",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b2>The law says {8|eight} hours, and this is {9|nine}.+0.04",
+        "pose": "shrug",
+        "mood": "worry"
+       },
+       {
+        "t": "@b2>The law says {8|eight} hours, and this is {9|nine}. But the FAA says: better {12|twelve} to {24|twenty-four}.+0.04",
+        "pose": "stand",
+        "mood": "calm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Slept 9 hours",
+        "t": "@b1>Pilot {1|one}. Max slept for-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Healthy",
+        "t": "@b1>Pilot {1|one}. Max slept for {9|nine} hours, and is-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Wine at 10 PM",
+        "t": "@b1>Pilot {1|one}. Max slept for {9|nine} hours, and is healthy. Yesterday evening,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Now: 7 AM",
+        "t": "@b1>Pilot {1|one}. Max slept for {9|nine} hours, and is healthy. Yesterday evening, {2|two} glasses of wine at {10|ten}. Now it is-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b2>The law says-0.06",
+       "@b2>The law says {8|eight} hours, and this is {9|nine}. But the FAA says:+0.04"
+      ],
+      "text": "Law: 8 hours. Here: 9",
+      "xy": [
+       1340,
+       850
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b2>The law says {8|eight} hours, and this is {9|nine}. But the FAA says:-0.06",
+       "@end"
+      ],
+      "text": "Better: wait",
+      "xy": [
+       1340,
+       850
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Pilot {1|one}. Max slept for {9|nine} hours, and is healthy. Yesterday evening, {2|two} glasses of wine at {10|ten}. Now it is {7|seven} in the morning. Can Max fly?",
+     "cite": [
+      "cfr-91-17"
+     ],
+     "wait": 1.6
+    },
+    {
+     "id": "b2",
+     "text": "The law says {8|eight} hours, and this is {9|nine}. But the FAA says: better {12|twelve} to {24|twenty-four}. So Max waits until the afternoon.",
+     "cite": [
+      "cfr-91-17",
+      "aim-8-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Pilot 2: Ana",
+   "about": "Ana; the facts: awake, no alcohol, a new pill since yesterday",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>Pilot {2|two}. Ana is awake and happy, no alcohol. Since yesterday,+0.04",
+        "pose": "hold",
+        "mood": "calm",
+        "look": null,
+        "hold": {
+         "R": {
+          "kind": "pills"
+         }
+        }
+       },
+       {
+        "t": "@c2>M, medication. Pills against hay fever often make you sleepy, and {48|forty-eight} hours are not over.-0.06",
+        "pose": "stand",
+        "mood": "sad",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Awake and happy",
+        "t": "@c1>Pilot {2|two}. Ana is-0.06"
+       },
+       {
+        "k": "2",
+        "name": "No alcohol",
+        "t": "@c1>Pilot {2|two}. Ana is awake and happy,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "A new pill, since yesterday",
+        "t": "@c1>Pilot {2|two}. Ana is awake and happy, no alcohol.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c2-0.1",
+       "@end"
+      ],
+      "text": "M, medication: no",
+      "xy": [
+       1340,
+       735
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c2>M, medication. Pills against hay fever often make you sleepy, and-0.06",
+       "@end"
+      ],
+      "text": "Not even 48 hours",
+      "xy": [
+       1340,
+       850
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Pilot {2|two}. Ana is awake and happy, no alcohol. Since yesterday, a new pill against hay fever. Ana feels nothing special.",
+     "cite": [
+      "phak-17-18",
+      "phak-17-16"
+     ],
+     "wait": 1.6
+    },
+    {
+     "id": "c2",
+     "text": "M, medication. Pills against hay fever often make you sleepy, and {48|forty-eight} hours are not over. No. And before Ana flies with it, an examiner should say yes.",
+     "cite": [
+      "phak-17-18",
+      "phak-17-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Pilot 3: Jordan",
+   "about": "Jordan; the facts: slept 5 hours, the fourth time this week, a lot of work",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#8fa3d4",
+     "#dfe5f5",
+     "#c6cfe6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "tired",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>Pilot {3|three}. Jordan slept {5|five} hours, because the baby cried.+0.04",
+        "pose": "eyes",
+        "mood": "sleepy"
+       },
+       {
+        "t": "@d2>F and S. Tired, and stress on top. Two small things, and together they are a big one.-0.06",
+        "pose": "yawn",
+        "mood": "sleepy"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Slept 5 hours",
+        "t": "@d1>Pilot {3|three}. Jordan slept-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The 4th time this week",
+        "t": "@d1>Pilot {3|three}. Jordan slept {5|five} hours, because the baby cried. This week, that is-0.06"
+       },
+       {
+        "k": "3",
+        "name": "A lot of work",
+        "t": "@d1>Pilot {3|three}. Jordan slept {5|five} hours, because the baby cried. This week, that is the fourth time. And there is-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2-0.1",
+       "@end"
+      ],
+      "text": "Tired and stressed: no",
+      "xy": [
+       1340,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Pilot {3|three}. Jordan slept {5|five} hours, because the baby cried. This week, that is the fourth time. And there is a lot of work.",
+     "cite": [
+      "phak-17-13",
+      "phak-2-21"
+     ],
+     "wait": 1.6
+    },
+    {
+     "id": "d2",
+     "text": "F and S. Tired, and stress on top. Two small things, and together they are a big one. No. Jordan sleeps first.",
+     "cite": [
+      "phak-17-13",
+      "phak-2-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Pilot 4: Maya",
+   "about": "Maya; the facts: slept 8 hours, breakfast, water, nothing else; thumbs up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e2",
+        "pose": "thumbs",
+        "mood": "happy"
+       },
+       {
+        "t": "@e2>Maya can go! And you know now how it feels: {1|one} yes, and {3|three} times no. That is normal.+0.04",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Slept 8 hours",
+        "t": "@e1>Pilot {4|four}. Maya slept-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Breakfast, water",
+        "t": "@e1>Pilot {4|four}. Maya slept {8|eight} hours,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "No cold, pills, wine, worries",
+        "t": "@e1>Pilot {4|four}. Maya slept {8|eight} hours, ate breakfast, drank a lot of water.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e2-0.1",
+       "@e2>Maya can go! And you know now how it feels: {1|one} yes, and {3|three} times no. That is normal.+0.04"
+      ],
+      "text": "Yes, go!",
+      "xy": [
+       1340,
+       780
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e2>Maya can go! And you know now how it feels: {1|one} yes, and {3|three} times no. That is normal.-0.06",
+       "@end"
+      ],
+      "text": "An honest no is normal",
+      "xy": [
+       1340,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Pilot {4|four}. Maya slept {8|eight} hours, ate breakfast, drank a lot of water. No cold, no pills, no wine, no worries. All {6|six} letters are fine.",
+     "cite": [
+      "phak-2-8",
+      "rmh-3-5"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Maya can go! And you know now how it feels: {1|one} yes, and {3|three} times no. That is normal. An honest no is part of being a pilot.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: The money; How I feel. The answer: How I feel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn, for the last time. You feel sick, but you-0.06",
+        "text": "The money"
+       },
+       {
+        "t": "@g1>Your turn, for the last time. You feel sick, but you already paid for the airplane.-0.06",
+        "text": "How I feel"
+       }
+      ],
+      "q": "Sick, but already paid",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn, for the last time. You feel sick, but you already paid for the airplane. What counts?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "How you feel. The money is gone, but you are still here.",
+     "cite": [
+      "rmh-3-5",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

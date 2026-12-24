@@ -1,0 +1,853 @@
+{
+ "id": "jd-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key steps",
+ "title": "Medicine and alcohol",
+ "music": 0,
+ "poster": 44,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "From the supermarket",
+   "about": "Sam with a red nose looks at a box of pills",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "tissue",
+      "mood": "sick",
+      "look": "cam",
+      "wear": [
+       "rednose"
+      ],
+      "hold": {
+       "R": {
+        "kind": "tissue"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>Sam has a cold. In the supermarket,+0.04",
+        "pose": "hold",
+        "mood": "smile",
+        "look": null,
+        "hold": {
+         "R": {
+          "kind": "pills"
+         }
+        }
+       },
+       {
+        "t": "@a1>Sam has a cold. In the supermarket, there is a medicine for it, without a doctor. That cannot be bad for flying,+0.04",
+        "pose": "hold",
+        "mood": "think",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>Sam has a cold. In the supermarket, there is a medicine for it,-0.06",
+       "@end"
+      ],
+      "text": "No doctor needed",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Sam has a cold. In the supermarket, there is a medicine for it, without a doctor. That cannot be bad for flying,-0.16",
+       "@end"
+      ],
+      "text": "So, no problem?",
+      "xy": [
+       1340,
+       510
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sam has a cold. In the supermarket, there is a medicine for it, without a doctor. That cannot be bad for flying, can it?",
+     "cite": [
+      "phak-17-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Sleepy and slow",
+   "about": "In the airplane: Sam holds the yoke and almost falls asleep",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "sleepy",
+      "wear": [
+       "headset",
+       "rednose"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>It can. Many medicines for a cold or an allergy make you-0.06",
+       "@end"
+      ],
+      "text": "Sleepy and slow",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air,-0.06",
+       "@b1>It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air, you miss a call on the radio,+0.04"
+      ],
+      "text": "Misses a call",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air, you miss a call on the radio,+0.14",
+       "@b1>It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air, you miss a call on the radio, or you calculate wrong.+0.04"
+      ],
+      "text": "Calculates wrong",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air, you miss a call on the radio, or you calculate wrong. And up high, your brain gets-0.06",
+       "@end"
+      ],
+      "text": "Less oxygen up here",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It can. Many medicines for a cold or an allergy make you sleepy and slow. On the ground, you only yawn. In the air, you miss a call on the radio, or you calculate wrong. And up high, your brain gets less oxygen, so it can be worse.",
+     "cite": [
+      "phak-17-16",
+      "aim-8-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ask a doctor for pilots",
+   "about": "In the doctor’s room: the doctor explains something to Sam",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "doctor"
+    },
+    "folk": [
+     {
+      "id": "doc",
+      "at": [
+       -0.9,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stop",
+      "mood": "firm",
+      "look": "sam",
+      "keys": [
+       {
+        "t": "@c1>What is the safest rule? With any medicine: do not fly, unless the FAA allows it.+0.04",
+        "pose": "talk",
+        "mood": "smile"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       0.75,
+       0,
+       0
+      ],
+      "face": 150,
+      "pose": "stand",
+      "mood": "worry",
+      "look": "doc",
+      "wear": [
+       "rednose"
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "examtable",
+      "at": [
+       2.2,
+       1.0,
+       0
+      ],
+      "face": 200
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>What is the safest rule?-0.06",
+       "@c1>What is the safest rule? With any medicine: do not fly, unless the FAA allows it. If you are not sure,+0.04"
+      ],
+      "text": "Medicine? Do not fly, first ask",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>What is the safest rule? With any medicine: do not fly, unless the FAA allows it. If you are not sure,-0.06",
+       "@end"
+      ],
+      "text": "Aviation medical examiner (AME)",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What is the safest rule? With any medicine: do not fly, unless the FAA allows it. If you are not sure, ask a doctor for pilots. The name is aviation medical examiner, A M E.",
+     "cite": [
+      "aim-8-1-1",
+      "phak-17-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "48 hours, and five times",
+   "about": "A box of pills; under it the calculation: 5 times 6 hours is 30 hours",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [],
+    "things": [
+     {
+      "kind": "pills",
+      "at": [
+       -0.95,
+       0,
+       0.735
+      ],
+      "face": 200,
+      "s": 5.5
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.95,
+       0,
+       0
+      ],
+      "face": 180,
+      "r": 0.55
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>A new medicine? Wait at least-0.06",
+       "@d1>A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you.+0.04"
+      ],
+      "text": "New: wait 48 hours",
+      "xy": [
+       1300,
+       300
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you. If it can make you sleepy,-0.06",
+       "@end"
+      ],
+      "text": "After the last pill:",
+      "xy": [
+       1300,
+       300
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you. If it can make you sleepy, wait even longer after the last one: {5|five} times the time between two pills. A pill every {6|six} hours?-0.06",
+       "@d1>A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you. If it can make you sleepy, wait even longer after the last one: {5|five} times the time between two pills. A pill every {6|six} hours? {5|five} times {6|six} is-0.06"
+      ],
+      "text": "5 × 6 hours",
+      "xy": [
+       1300,
+       460
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@d1>A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you. If it can make you sleepy, wait even longer after the last one: {5|five} times the time between two pills. A pill every {6|six} hours? {5|five} times {6|six} is-0.06",
+       "@end"
+      ],
+      "text": "5 × 6 = 30 hours",
+      "xy": [
+       1300,
+       460
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A new medicine? Wait at least {48|forty-eight} hours after the first one, and see what it does with you. If it can make you sleepy, wait even longer after the last one: {5|five} times the time between two pills. A pill every {6|six} hours? {5|five} times {6|six} is {30|thirty} hours.",
+     "cite": [
+      "phak-17-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The law: three rules",
+   "about": "A glass of beer beside three rules",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [],
+    "things": [
+     {
+      "kind": "beer",
+      "at": [
+       -0.95,
+       0,
+       0.735
+      ],
+      "face": 200,
+      "s": 4
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.95,
+       0,
+       0
+      ],
+      "face": 180,
+      "r": 0.55
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       880,
+       220,
+       950
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "8 hours",
+        "t": "@e1>Now alcohol. The law says:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Under 0.04 percent",
+        "t": "@e1>Now alcohol. The law says: {8|eight} hours between the last drink and the flight. And-0.06"
+       },
+       {
+        "k": "3",
+        "name": "You do not feel it",
+        "t": "@e1>Now alcohol. The law says: {8|eight} hours between the last drink and the flight. And less than {0.04|zero point zero four} percent in your blood. And:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now alcohol. The law says: {8|eight} hours between the last drink and the flight. And less than {0.04|zero point zero four} percent in your blood. And: never while you still feel it.-0.06",
+       "@end"
+      ],
+      "text": "All 3 together",
+      "xy": [
+       1355,
+       870
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now alcohol. The law says: {8|eight} hours between the last drink and the flight. And less than {0.04|zero point zero four} percent in your blood. And: never while you still feel it. All {3|three} must be right.",
+     "cite": [
+      "cfr-91-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Bottle to throttle",
+   "about": "A time line: 8 hours is the law, 12 to 24 hours is the better rule",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "line",
+      "box": [
+       180,
+       400,
+       1560
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1560,
+      "pts": [
+       {
+        "t": "@f1>But one beer needs about {3|three} hours to leave your body.-0.16",
+        "x": 0,
+        "text": "Last drink",
+        "up": true
+       },
+       {
+        "t": "@f1>But one beer needs about {3|three} hours to leave your body. After a long party,-0.06",
+        "x": 0.333,
+        "text": "8 hours: the law",
+        "up": true
+       },
+       {
+        "t": "@f1>But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a hangover, you are still slow. So the FAA says: better-0.06",
+        "x": 0.5,
+        "text": "12",
+        "up": true,
+        "tone": "ok"
+       },
+       {
+        "t": "@f1>But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a hangover, you are still slow. So the FAA says: better+0.44",
+        "x": 1,
+        "text": "24 hours",
+        "up": true,
+        "tone": "ok"
+       }
+      ],
+      "h": 260
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>But one beer needs-0.06",
+       "@f1>But one beer needs about {3|three} hours to leave your body.+0.04"
+      ],
+      "text": "1 beer: about 3 hours",
+      "xy": [
+       960,
+       190
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@f1>But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a-0.06",
+       "@f1>But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a hangover, you are still slow. So the FAA says: better-0.06"
+      ],
+      "text": "Hangover: still slow",
+      "xy": [
+       960,
+       190
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a hangover, you are still slow. So the FAA says: better-0.06",
+       "@end"
+      ],
+      "text": "Better: 12 to 24 hours",
+      "xy": [
+       960,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "But one beer needs about {3|three} hours to leave your body. After a long party, {8|eight} hours are not enough. And with a hangover, you are still slow. So the FAA says: better {12|twelve} to {24|twenty-four} hours. Bottle to throttle.",
+     "cite": [
+      "phak-17-15",
+      "aim-8-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, 9 is more than 8; No. The answer: No",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The party ended at midnight, with many drinks. It is {9|nine} in the morning, and your head hurts.-0.06",
+        "text": "Yes, 9 is more than 8"
+       },
+       {
+        "t": "@g1>Your turn. The party ended at midnight, with many drinks. It is {9|nine} in the morning, and your head hurts. {9|nine} hours!-0.06",
+        "text": "No"
+       }
+      ],
+      "q": "9 hours, and a headache",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The party ended at midnight, with many drinks. It is {9|nine} in the morning, and your head hurts. {9|nine} hours! Can you fly?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. {8|eight} hours is only the minimum, and your body is not done yet.",
+     "cite": [
+      "cfr-91-17",
+      "aim-8-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

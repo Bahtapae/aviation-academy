@@ -1,0 +1,846 @@
+{
+ "id": "jd-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "The key idea",
+ "title": "How big is a risk? A table with two questions",
+ "music": 3,
+ "poster": 66,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Two questions",
+   "about": "Maya shrugs; then two questions appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "shrug",
+      "mood": "think",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@a1>How big is a risk? A feeling is not enough. When you are in a hurry, your feeling becomes very friendly.+0.04",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       330,
+       980
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "rows": [
+       {
+        "k": "1",
+        "name": "How likely?",
+        "t": "@a1>How big is a risk? A feeling is not enough. When you are in a hurry, your feeling becomes very friendly. So pilots have a simple table. It asks only {2|two} questions:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "How bad?",
+        "t": "@a1>How big is a risk? A feeling is not enough. When you are in a hurry, your feeling becomes very friendly. So pilots have a simple table. It asks only {2|two} questions: how likely, and-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "How big is the risk?",
+      "xy": [
+       1340,
+       180
+      ],
+      "kind": "big",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How big is a risk? A feeling is not enough. When you are in a hurry, your feeling becomes very friendly. So pilots have a simple table. It asks only {2|two} questions: how likely, and how bad?",
+     "cite": [
+      "rmh-4-1",
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How likely: 4 words",
+   "about": "The left side of the table: probable, occasional, remote, improbable, each with its meaning",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       260,
+       260,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Probable",
+        "t": "@b1>First: how likely is it? There are {4|four} words.-0.06",
+        "q": "It may happen several times",
+        "tq": "@b1>First: how likely is it? There are {4|four} words. Probable:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Occasional",
+        "t": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times.-0.06",
+        "q": "It may happen sometime",
+        "tq": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Remote",
+        "t": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional: it may happen sometime.-0.06",
+        "q": "Not likely, but possible",
+        "tq": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional: it may happen sometime. Remote:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Improbable",
+        "t": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional: it may happen sometime. Remote: it is not likely, but possible. And-0.06",
+        "q": "Very unlikely",
+        "tq": "@b1>First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional: it may happen sometime. Remote: it is not likely, but possible. And improbable:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "How likely?",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First: how likely is it? There are {4|four} words. Probable: it may happen several times. Occasional: it may happen sometime. Remote: it is not likely, but possible. And improbable: very, very unlikely.",
+     "cite": [
+      "rmh-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How bad: 4 words",
+   "about": "The top of the table: catastrophic, critical, marginal, negligible, each with its meaning",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       260,
+       260,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Catastrophic",
+        "t": "@c1>Second: how bad would it be? Again, {4|four} words.-0.06",
+        "q": "People die, or the airplane is destroyed",
+        "tq": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic:-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "2",
+        "name": "Critical",
+        "t": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed.-0.06",
+        "q": "Badly hurt, or big damage",
+        "tq": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical:-0.06",
+        "tone": "#E8722A"
+       },
+       {
+        "k": "3",
+        "name": "Marginal",
+        "t": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical: somebody is badly hurt, or there is big damage.-0.06",
+        "q": "A small injury, or a little damage",
+        "tq": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical: somebody is badly hurt, or there is big damage. Marginal:-0.06",
+        "tone": "#C99A00"
+       },
+       {
+        "k": "4",
+        "name": "Negligible",
+        "t": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical: somebody is badly hurt, or there is big damage. Marginal: a small injury, or a little damage. And-0.06",
+        "q": "Almost nothing",
+        "tq": "@c1>Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical: somebody is badly hurt, or there is big damage. Marginal: a small injury, or a little damage. And negligible:-0.06",
+        "tone": "#5E9A3C"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "How bad?",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Second: how bad would it be? Again, {4|four} words. Catastrophic: people die, or the airplane is destroyed. Critical: somebody is badly hurt, or there is big damage. Marginal: a small injury, or a little damage. And negligible: almost nothing.",
+     "cite": [
+      "rmh-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The table and its colors",
+   "about": "The risk matrix builds up: the left side, the top, then red, yellow, green and white",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "matrix",
+      "box": [
+       300,
+       200,
+       1320
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 1320,
+      "rows": [
+       "@d1>Now put both together. On the left side:-0.06"
+      ],
+      "cols": [
+       "@d1>Now put both together. On the left side: how likely. At the top:-0.06"
+      ],
+      "fill": [
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color. Red is a high risk. Yellow is serious. Green is medium. And-0.06",
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color. Red is a high risk. Yellow is serious.-0.06",
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color. Red is a high risk.-0.06",
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color.-0.06"
+      ],
+      "dots": [],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color.+0.04"
+      ],
+      "text": "Put both together",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color.-0.06",
+       "@end"
+      ],
+      "text": "The color is the risk",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now put both together. On the left side: how likely. At the top: how bad. Where they meet, you find a color. Red is a high risk. Yellow is serious. Green is medium. And white is low.",
+     "cite": [
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Through a thunderstorm: red",
+   "about": "Behind the table a dark storm; a mark moves to probable and catastrophic",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      4,
+      -13,
+      6500
+     ],
+     "t": [
+      -24,
+      1,
+      7600
+     ],
+     "hfov": 58
+    },
+    "planes": {},
+    "mood": "storm",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -30,
+        -9,
+        3300
+       ],
+       "w": 15,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -29.5,
+        -9,
+        5200
+       ],
+       "w": 7,
+       "o": 0.75
+      }
+     ],
+     "bolts": [
+      {
+       "t": "@e1>Let us try it. Somebody wants to fly through+0.24",
+       "p": [
+        -28,
+        -8
+       ]
+      },
+      {
+       "t": "@e1>Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that+0.24",
+       "p": [
+        -28.5,
+        -9
+       ]
+      }
+     ]
+    },
+    "cards": [
+     {
+      "type": "matrix",
+      "box": [
+       800,
+       330,
+       1060
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 1060,
+      "rows": [
+       0
+      ],
+      "cols": [
+       0
+      ],
+      "fill": [
+       0
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e1>Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that the airplane breaks?-0.06",
+         "@e1>Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that the airplane breaks? Probable. How bad would that be?+0.54"
+        ],
+        "r": 0
+       }
+      ],
+      "dots": [
+       {
+        "t": [
+         "@e1>Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that the airplane breaks? Probable. How bad would that be?-0.06",
+         null
+        ],
+        "r": 0,
+        "c": 0,
+        "text": "Storm"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that the airplane breaks? Probable. How bad would that be? Catastrophic.-0.06",
+       "@end"
+      ],
+      "text": "Red: a high risk",
+      "xy": [
+       1330,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Let us try it. Somebody wants to fly through a thunderstorm. How likely is it that the airplane breaks? Probable. How bad would that be? Catastrophic. Red!",
+     "cite": [
+      "rmh-4-1",
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A short runway: yellow",
+   "about": "The Cessna lands on a short runway and comes close to its end; a mark on the table at occasional and critical",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -17,
+      688,
+      7
+     ],
+     "t": [
+      -10.5,
+      600,
+      0
+     ],
+     "hfov": 50
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        210
+       ],
+       "up": 9,
+       "pitch": 3
+      },
+      {
+       "t": 2.4,
+       "at": [
+        0,
+        330
+       ],
+       "up": 0.2,
+       "pitch": 5
+      },
+      {
+       "t": 4,
+       "at": [
+        0,
+        400
+       ],
+       "up": 0,
+       "pitch": 0
+      },
+      {
+       "t": 9,
+       "at": [
+        0,
+        590
+       ],
+       "up": 0,
+       "pitch": -1
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        634
+       ],
+       "up": 0,
+       "pitch": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 18.3,
+      "len": 650,
+      "no": "9",
+      "far": "27"
+     },
+     "apt": false,
+     "seed": 6
+    },
+    "cards": [
+     {
+      "type": "matrix",
+      "box": [
+       830,
+       60,
+       1040
+      ],
+      "t": "@f1>Or this: a runway that is just long enough. Do you roll over the end?-0.56",
+      "fs": 32,
+      "size": 1040,
+      "rows": [
+       0
+      ],
+      "cols": [
+       0
+      ],
+      "fill": [
+       0
+      ],
+      "dots": [
+       {
+        "t": [
+         "@f1>Or this: a runway that is just long enough. Do you roll over the end? Occasional, that may happen sometime. How bad?-0.06",
+         null
+        ],
+        "r": 1,
+        "c": 1,
+        "text": "Short runway"
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@f1>Or this: a runway that is just long enough. Do you roll over the end?-0.06",
+         "@f1>Or this: a runway that is just long enough. Do you roll over the end? Occasional, that may happen sometime. How bad?+0.34"
+        ],
+        "r": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Or this: a runway that is just long enough. Do you roll over the end? Occasional, that may happen sometime. How bad? Critical: big damage, and somebody may be badly hurt.-0.06",
+       "@end"
+      ],
+      "text": "Yellow: serious",
+      "xy": [
+       1350,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Or this: a runway that is just long enough. Do you roll over the end? Occasional, that may happen sometime. How bad? Critical: big damage, and somebody may be badly hurt. Yellow: a serious risk.",
+     "cite": [
+      "rmh-4-1",
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Red: high; White: low. The answer: White: low",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is noon, and the landing light does not work. Improbable that something happens, and the damage is negligible.-0.06",
+        "text": "Red: high"
+       },
+       {
+        "t": "@g1>Your turn. It is noon, and the landing light does not work. Improbable that something happens, and the damage is negligible. Red,-0.06",
+        "text": "White: low"
+       }
+      ],
+      "q": "No landing light, at noon",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is noon, and the landing light does not work. Improbable that something happens, and the damage is negligible. Red, or white?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "White, a low risk. At night, the same broken light is a different story.",
+     "cite": [
+      "rmh-4-2",
+      "rmh-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

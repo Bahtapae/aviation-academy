@@ -1,0 +1,957 @@
+{
+ "id": "jd-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Your turn",
+ "title": "One flight, four boxes, one table",
+ "music": 2,
+ "poster": 26,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Thursday evening",
+   "about": "Jordan at the desk with a laptop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@a1>Now everything together. On Saturday, Jordan wants to fly to a lake with two friends. It is Thursday,+0.04",
+        "pose": "deskchin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -0.6,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "map"
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.5,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@a1>Now everything together.-0.06",
+       "@a1>Now everything together. On Saturday, Jordan wants to fly to a lake with two friends.+0.04"
+      ],
+      "text": "Saturday: to the lake",
+      "xy": [
+       1400,
+       330
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Now everything together. On Saturday, Jordan wants to fly to a lake with two friends.-0.06",
+       "@end"
+      ],
+      "text": "Thursday: time to think",
+      "xy": [
+       1400,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now everything together. On Saturday, Jordan wants to fly to a lake with two friends. It is Thursday, so there is time to think. That is the best moment for it.",
+     "cite": [
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "P: 7 weeks without a landing",
+   "about": "The table; a mark moves from yellow to green; the idea stands at the left",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       780
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "P",
+        "name": "Pilot",
+        "t": 0.05
+       }
+      ]
+     },
+     {
+      "type": "matrix",
+      "box": [
+       760,
+       230,
+       1110
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 1110,
+      "rows": [
+       0
+      ],
+      "cols": [
+       0
+      ],
+      "fill": [
+       0
+      ],
+      "dots": [
+       {
+        "t": [
+         "@b1>P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing?+0.64",
+         null
+        ],
+        "r": 1,
+        "c": 1,
+        "text": "Landing",
+        "to": [
+         {
+          "t": "@b1>P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing? Occasional, and critical. Yellow. The idea: on Friday, {3|three} landings with the instructor. Then+0.04",
+          "r": 3,
+          "c": 1
+         }
+        ]
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>P, the pilot. Jordan is healthy. But the last landing was-0.06",
+       "@b1>P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing? Occasional, and critical. Yellow.+0.04"
+      ],
+      "text": "7 weeks ago",
+      "xy": [
+       400,
+       420
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing? Occasional, and critical. Yellow. The idea: on Friday,-0.06",
+       "@end"
+      ],
+      "text": "3 landings,",
+      "xy": [
+       400,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing? Occasional, and critical. Yellow. The idea: on Friday, {3|three} landings-0.06",
+       "@end"
+      ],
+      "text": "with the instructor",
+      "xy": [
+       400,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "P, the pilot. Jordan is healthy. But the last landing was {7|seven} weeks ago. A bad landing? Occasional, and critical. Yellow. The idea: on Friday, {3|three} landings with the instructor. Then it is improbable. Green.",
+     "cite": [
+      "rmh-3-5",
+      "rmh-4-2",
+      "rmh-5-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A: too heavy",
+   "about": "The Cessna on the ramp with three people beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7,
+      -9,
+      1.7
+     ],
+     "t": [
+      0.4,
+      0,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -3.5,
+       -2.4,
+       0
+      ],
+      "face": 150,
+      "pose": "chin",
+      "mood": "think",
+      "look": [
+       0,
+       0,
+       1.5
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       -1.7,
+       -3.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "jordan"
+     },
+     {
+      "id": "max",
+      "at": [
+       -0.7,
+       -3.4,
+       0
+      ],
+      "face": 215,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "jordan"
+     }
+    ],
+    "things": [
+     {
+      "kind": "bag",
+      "at": [
+       -1.2,
+       -3.6,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       -0.2,
+       -3.4,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       620
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "A",
+        "name": "Aircraft",
+        "t": 0.05
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>A, the aircraft. With {3|three} people and full tanks, it is-0.06",
+       "@c1>A, the aircraft. With {3|three} people and full tanks, it is too heavy. That is a clear no.+0.04"
+      ],
+      "text": "Too heavy",
+      "xy": [
+       1250,
+       120
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>A, the aircraft. With {3|three} people and full tanks, it is too heavy. That is a clear no. The idea:-0.06",
+       "@end"
+      ],
+      "text": "Less fuel, and a stop",
+      "xy": [
+       1250,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A, the aircraft. With {3|three} people and full tanks, it is too heavy. That is a clear no. The idea: less fuel, and a fuel stop at the lake. Now the weight is right, and the airplane can climb.",
+     "cite": [
+      "rmh-3-6",
+      "phak-2-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "V: storms after two",
+   "about": "The table; the mark for storms is red, then it moves down",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       780
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "V",
+        "name": "enVironment",
+        "t": 0.05
+       }
+      ]
+     },
+     {
+      "type": "matrix",
+      "box": [
+       760,
+       230,
+       1110
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 1110,
+      "rows": [
+       0
+      ],
+      "cols": [
+       0
+      ],
+      "fill": [
+       0
+      ],
+      "dots": [
+       {
+        "t": [
+         "@d1>V, the environment. The morning is clear. After {2|two} o’clock,-0.06",
+         null
+        ],
+        "r": 1,
+        "c": 0,
+        "text": "Storm",
+        "to": [
+         {
+          "t": "@d1>V, the environment. The morning is clear. After {2|two} o’clock, thunderstorms. In the afternoon, that is red. The idea: leave at {8|eight}, and be home at noon.+0.04",
+          "r": 3,
+          "c": 0
+         }
+        ]
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>V, the environment. The morning is clear.-0.06",
+       "@d1>V, the environment. The morning is clear. After {2|two} o’clock, thunderstorms. In the afternoon, that is red.+0.04"
+      ],
+      "text": "After 2: storms",
+      "xy": [
+       400,
+       420
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>V, the environment. The morning is clear. After {2|two} o’clock, thunderstorms. In the afternoon, that is red. The idea:-0.06",
+       "@end"
+      ],
+      "text": "Leave at 8,",
+      "xy": [
+       400,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>V, the environment. The morning is clear. After {2|two} o’clock, thunderstorms. In the afternoon, that is red. The idea: leave at {8|eight}, and-0.06",
+       "@end"
+      ],
+      "text": "home at noon",
+      "xy": [
+       400,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "V, the environment. The morning is clear. After {2|two} o’clock, thunderstorms. In the afternoon, that is red. The idea: leave at {8|eight}, and be home at noon. Then there is no storm on the way.",
+     "cite": [
+      "rmh-3-7",
+      "rmh-5-1",
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "E: the boat is paid",
+   "about": "Jordan writes a message",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "look",
+      "mood": "smile",
+      "hold": {
+       "R": {
+        "kind": "phone"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       800,
+       60,
+       760
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "E",
+        "name": "External pressures",
+        "t": 0.05
+       }
+      ]
+     },
+     {
+      "type": "phone",
+      "box": [
+       960,
+       210,
+       760
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "who": "Ana",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@e1>E, external pressures. The friends-0.06",
+        "text": "I already paid for the boat!"
+       },
+       {
+        "t": "@e1>E, external pressures. The friends already paid for a boat. Paid money pulls very hard. So Jordan writes to them today, and not on Saturday:-0.06",
+        "text": "If the weather is bad, we take the car.",
+        "me": 1
+       },
+       {
+        "t": "@e1>E, external pressures. The friends already paid for a boat. Paid money pulls very hard. So Jordan writes to them today, and not on Saturday: if the weather is bad,+0.94",
+        "text": "Good idea."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "E, external pressures. The friends already paid for a boat. Paid money pulls very hard. So Jordan writes to them today, and not on Saturday: if the weather is bad, we take the car.",
+     "cite": [
+      "rmh-5-2",
+      "phak-2-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "A form with points",
+   "about": "A form: wind, night, short sleep, each with points; the needle climbs",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       820,
+       150,
+       560
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "+",
+        "name": "Wind",
+        "t": "@f1>Some pilots do this with points on a form. A little for-0.06"
+       },
+       {
+        "k": "+",
+        "name": "Night",
+        "t": "@f1>Some pilots do this with points on a form. A little for the wind, a little for-0.06"
+       },
+       {
+        "k": "+",
+        "name": "Short sleep",
+        "t": "@f1>Some pilots do this with points on a form. A little for the wind, a little for the night, a little for-0.06"
+       }
+      ],
+      "tone": "hot"
+     },
+     {
+      "type": "risk",
+      "box": [
+       1410,
+       150,
+       460
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 460,
+      "label": "Points",
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.04
+       },
+       {
+        "t": "@f1>Some pilots do this with points on a form. A little for+0.04",
+        "v": 0.25
+       },
+       {
+        "t": "@f1>Some pilots do this with points on a form. A little for the wind, a little for+0.04",
+        "v": 0.5
+       },
+       {
+        "t": "@f1>Some pilots do this with points on a form. A little for the wind, a little for the night, a little for+0.04",
+        "v": 0.8
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Some pilots do this with points on a form. A little for the wind, a little for the night, a little for a short sleep. Many points, a big risk. Such a form is called-0.06",
+       "@end"
+      ],
+      "text": "Flight risk assessment tool",
+      "xy": [
+       1335,
+       640
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Some pilots do this with points on a form. A little for the wind, a little for the night, a little for a short sleep. Many points, a big risk. Such a form is called a flight risk assessment tool.",
+     "cite": [
+      "rmh-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Fly; Look again. The answer: Look again",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. On Saturday morning, everything on the table is still green, from Thursday.-0.06",
+        "text": "Fly"
+       },
+       {
+        "t": "@g1>Your turn. On Saturday morning, everything on the table is still green, from Thursday. Fly,-0.06",
+        "text": "Look again"
+       }
+      ],
+      "q": "Saturday morning",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. On Saturday morning, everything on the table is still green, from Thursday. Fly, or look again?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Look again. Hazards can change over night.",
+     "cite": [
+      "rmh-4-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

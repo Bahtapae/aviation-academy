@@ -1,0 +1,867 @@
+{
+ "id": "jd-3-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Start here",
+ "title": "Six questions about you: IMSAFE",
+ "music": 4,
+ "poster": 75.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Check the pilot, too",
+   "about": "Maya looks at the nose of the Cessna, then turns to us",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 262,
+      "pose": "clip",
+      "mood": "calm",
+      "look": [
+       -0.8,
+       0.3,
+       1.3
+      ],
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>Before every flight, you check the airplane. The oil. The fuel. The wheels.+0.04",
+        "face": 225,
+        "pose": "stand",
+        "mood": "think",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Before every flight, you check the airplane.-0.06",
+       "@a1>Before every flight, you check the airplane. The oil. The fuel. The wheels.+0.04"
+      ],
+      "text": "The airplane: checked",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Before every flight, you check the airplane. The oil. The fuel. The wheels. But there is one part that many pilots forget to check.-0.06",
+       "@end"
+      ],
+      "text": "And the pilot?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before every flight, you check the airplane. The oil. The fuel. The wheels. But there is one part that many pilots forget to check. Themselves. And without that part, the best airplane does not help.",
+     "cite": [
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "I’M SAFE",
+   "about": "Six letters appear beside Maya: I, M, S, A, F, E",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1090,
+       90,
+       500
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "I",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:-0.06"
+       },
+       {
+        "k": "M",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:+0.1"
+       },
+       {
+        "k": "S",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:+0.26"
+       },
+       {
+        "k": "A",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:+0.42"
+       },
+       {
+        "k": "F",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:+0.58"
+       },
+       {
+        "k": "E",
+        "name": "",
+        "t": "@b1>For that, there is a word that you can say in the shower:+0.74"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "For that, there is a word that you can say in the shower: I’M SAFE. {6|six} letters, {6|six} questions.",
+     "cite": [
+      "phak-2-8",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "I, M, S",
+   "about": "Three letters with their words and questions: illness, medication, stress",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "tissue",
+      "mood": "sick",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "tissue"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>I, illness. Am I sick? Even a simple cold counts.+0.04",
+        "pose": "hold",
+        "mood": "think",
+        "look": null,
+        "hold": {
+         "R": {
+          "kind": "pills"
+         }
+        }
+       },
+       {
+        "t": "@c1>I, illness. Am I sick? Even a simple cold counts. M, medication. Did I take any medicine? Also the kind from the supermarket.+0.04",
+        "pose": "head",
+        "mood": "worry",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       200,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "I",
+        "name": "Illness",
+        "t": "@c1-0.1",
+        "q": "Am I sick?",
+        "tq": "@c1>I, illness.-0.06"
+       },
+       {
+        "k": "M",
+        "name": "Medication",
+        "t": "@c1>I, illness. Am I sick? Even a simple cold counts.-0.06",
+        "q": "Did I take any medicine?",
+        "tq": "@c1>I, illness. Am I sick? Even a simple cold counts. M, medication.-0.06"
+       },
+       {
+        "k": "S",
+        "name": "Stress",
+        "t": "@c1>I, illness. Am I sick? Even a simple cold counts. M, medication. Did I take any medicine? Also the kind from the supermarket.-0.06",
+        "q": "Do I have big worries?",
+        "tq": "@c1>I, illness. Am I sick? Even a simple cold counts. M, medication. Did I take any medicine? Also the kind from the supermarket. S, stress.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "I, illness. Am I sick? Even a simple cold counts. M, medication. Did I take any medicine? Also the kind from the supermarket. S, stress. Do I have big worries at work, at home, or about money?",
+     "cite": [
+      "rmh-3-5",
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "A, F, E",
+   "about": "Three letters with their words and questions: alcohol, fatigue, emotion",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#8fa3d4",
+     "#dfe5f5",
+     "#c6cfe6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hold",
+      "mood": "think",
+      "hold": {
+       "R": {
+        "kind": "beer"
+       }
+      },
+      "keys": [
+       {
+        "t": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}.+0.04",
+        "pose": "eyes",
+        "mood": "sleepy",
+        "look": "cam",
+        "hold": {}
+       },
+       {
+        "t": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}. F, fatigue. That means tired. Did I sleep enough? And-0.26",
+        "pose": "stand",
+        "mood": "sad",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       830,
+       200,
+       1010
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "A",
+        "name": "Alcohol",
+        "t": "@d1-0.1",
+        "q": "Did I drink anything?",
+        "tq": "@d1>A, alcohol.-0.06"
+       },
+       {
+        "k": "F",
+        "name": "Fatigue",
+        "t": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}.-0.06",
+        "q": "Am I tired?",
+        "tq": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}. F, fatigue. That means tired.-0.06"
+       },
+       {
+        "k": "E",
+        "name": "Emotion",
+        "t": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}. F, fatigue. That means tired. Did I sleep enough? And-0.06",
+        "q": "Am I angry, or sad?",
+        "tq": "@d1>A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}. F, fatigue. That means tired. Did I sleep enough? And E, emotion.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A, alcohol. Did I drink anything? In the last {8|eight} hours, but also in the last {24|twenty-four}. F, fatigue. That means tired. Did I sleep enough? And E, emotion. Am I angry, or very sad? Did something happen today?",
+     "cite": [
+      "rmh-3-5",
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One bad answer is enough",
+   "about": "Six letters in a row; five turn green, one turns red",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">I</text></g><g transform=\"translate(582 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">M</text></g><g transform=\"translate(834 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">S</text></g><g transform=\"translate(1086 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">A</text></g><g transform=\"translate(1338 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">F</text></g><g transform=\"translate(1590 470)\"><rect x=\"-100\" y=\"-120\" width=\"200\" height=\"240\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#0F2B3D\" stroke-width=\"5\"/><text x=\"0\" y=\"52\" text-anchor=\"middle\" font-size=\"150\" font-weight=\"800\" fill=\"#1C5FA8\" font-family=\"Archivo, Arial, sans-serif\">E</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(330 690)\"><circle r=\"52\" fill=\"#1E7A46\"/><path d=\"M-24 2 L-7 20 L26 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where+0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(582 690)\"><circle r=\"52\" fill=\"#1E7A46\"/><path d=\"M-24 2 L-7 20 L26 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where+0.18",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(834 690)\"><circle r=\"52\" fill=\"#1E7A46\"/><path d=\"M-24 2 L-7 20 L26 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where+0.3",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1086 690)\"><circle r=\"52\" fill=\"#1E7A46\"/><path d=\"M-24 2 L-7 20 L26 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where+0.42",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1590 690)\"><circle r=\"52\" fill=\"#1E7A46\"/><path d=\"M-24 2 L-7 20 L26 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Be careful: this is no school test, where {5|five} of {6|six} is a good grade.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1338 690)\"><circle r=\"52\" fill=\"#D8352A\"/><path d=\"M-20 -20 L20 20 M20 -20 L-20 20\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e1>Be careful: this is no school test, where {5|five} of {6|six} is a good grade.-0.06"
+      ],
+      "text": "Not a school test",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Be careful: this is no school test, where {5|five} of {6|six} is a good grade.-0.06",
+       "@end"
+      ],
+      "text": "One bad answer: do not fly",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Be careful: this is no school test, where {5|five} of {6|six} is a good grade. One bad answer is enough. Then you do not fly today. Or you fly with an instructor beside you.",
+     "cite": [
+      "rmh-5-1",
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ask at home",
+   "about": "At home in the morning, Maya with a cup",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "mug",
+      "mood": "think",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      },
+      "keys": [
+       {
+        "t": "@f1>And do it early, before you go to the airport. At home it is easy to say:+0.04",
+        "pose": "stop",
+        "mood": "firm",
+        "hold": {}
+       },
+       {
+        "t": "@f1>And do it early, before you go to the airport. At home it is easy to say: not today.+0.04",
+        "pose": "stand",
+        "mood": "worry"
+       },
+       {
+        "t": "@f1>And do it early, before you go to the airport. At home it is easy to say: not today. On the ramp, with your friends beside you, it is much harder.+0.04",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "armchair",
+      "at": [
+       1.9,
+       0.8,
+       0
+      ],
+      "face": 215
+     },
+     {
+      "kind": "plant",
+      "at": [
+       0.9,
+       1.3,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "morning",
+    "words": [
+     {
+      "t": [
+       "@f1>And do it early,-0.06",
+       "@end"
+      ],
+      "text": "Ask at home",
+      "xy": [
+       1380,
+       190
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And do it early, before you go to the airport. At home it is easy to say:-0.06",
+       "@f1>And do it early, before you go to the airport. At home it is easy to say: not today. On the ramp, with your friends beside you, it is much harder.+0.04"
+      ],
+      "text": "“Not today” is easy here",
+      "xy": [
+       1380,
+       340
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@f1>And do it early, before you go to the airport. At home it is easy to say: not today. On the ramp, with your friends beside you, it is much harder. Some pilots add-0.06",
+       "@end"
+      ],
+      "text": "One more E: eating",
+      "xy": [
+       1380,
+       340
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And do it early, before you go to the airport. At home it is easy to say: not today. On the ramp, with your friends beside you, it is much harder. Some pilots add one more E, for eating. No breakfast? Then your head is slow, and that is a small link in the chain.",
+     "cite": [
+      "phak-2-13",
+      "phak-2-8",
+      "rmh-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: S, stress; F, fatigue; E, emotion. The answer: E, emotion",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "S, stress"
+       },
+       {
+        "t": 0.1,
+        "text": "F, fatigue"
+       },
+       {
+        "t": 0.1,
+        "text": "E, emotion"
+       }
+      ],
+      "q": "A big fight this morning",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Healthy, awake, no medicine, no alcohol. But this morning, a big fight at home. Which letter stops you?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "E, emotion. An angry head does not fly well.",
+     "cite": [
+      "rmh-3-5",
+      "phak-2-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

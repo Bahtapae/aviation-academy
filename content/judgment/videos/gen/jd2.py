@@ -44,7 +44,7 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 2, 3, 'Key steps', 'Four ways to make a risk smaller: TEAM', poster=12); S, E = v.S, v.E
+    v = JD(F + '/v3', 2, 3, 'Key steps', 'Four ways to make a risk smaller: TEAM', poster=22); S, E = v.S, v.E
     a1 = v.n('a1', 'You found a big risk. That is not the end of your flight. It is the beginning of an idea. There are 4 things you can do, and the first letters make a word: TEAM.', 'phak-2-16')
     T_ = [('T', 'Transfer', 'Ask someone who knows more'), ('E', 'Eliminate', 'Take the hazard away'), ('A', 'Accept', 'Small, and worth it'), ('M', 'Mitigate', 'Make it smaller')]
     v.sh('LIST', 'TEAM', 'Four letters: T, E, A, M', studio([who('lee', (0, 0), 172, 'talk', 'smile', look='cam')], (), STUDL, 'sky', cards=[letters([850, 200, 980], [L(k, '', S('a1', 'TEAM', -.1 + .25 * i)) for i, (k, _, _) in enumerate(T_)], fs=66, tone='hot')], words=[big([.1, S('a1', 'TEAM', -.1)], '4 things you can do', x=1340, y=480, fs=72)]), [a1], sfx=QUIET)

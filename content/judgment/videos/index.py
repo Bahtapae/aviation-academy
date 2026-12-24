@@ -28,7 +28,7 @@ MODULES = [(1, '01-start', 'Start here: you, risk and the chain', '?start=study'
            (14, '14-landing', 'The landing: stable, or go around', '?start=fly'),
            (15, '15-emergency', 'When something breaks', '?start=study'),
            (16, '16-night', 'Flying at night', '?start=study'),
-           (17, '17-lunch-flight', 'The lunch flight: everything together', '?start=fly')]
+           (17, '17-whole-flight', 'One whole flight: everything together', '?start=fly')]
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 

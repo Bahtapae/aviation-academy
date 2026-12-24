@@ -23,7 +23,7 @@ API = f'https://video.bunnycdn.com/library/{LIB}/videos'
 VIDEOS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(VIDEOS, 'bunny.json')
 MODS = ['01-start', '02-risk', '03-fit', '04-minimums', '05-airplane', '06-weather', '07-pressure', '08-attitudes', '09-tools', '10-body', '11-workload', '12-storms',
-        '13-fuel-divert', '14-landing', '15-emergency', '16-night', '17-lunch-flight']
+        '13-fuel-divert', '14-landing', '15-emergency', '16-night', '17-whole-flight']
 
 
 def headers(extra=None):

@@ -1,0 +1,822 @@
+{
+ "id": "jd-15-v4",
+ "module": 15,
+ "n": 4,
+ "type": "Watch out",
+ "title": "Smoke, a dead generator, and an open door",
+ "music": 4,
+ "poster": 50.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "It smells like burning",
+   "about": "Maya smells something and switches the electricity off; Sam is worried",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}:+0.04",
+        "mood": "worry",
+        "look": [
+         -1.732,
+         1.0,
+         0
+        ]
+       },
+       {
+        "t": "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable.+0.04",
+        "pose": "throttle",
+        "mood": "firm"
+       },
+       {
+        "t": "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable. Turn the main switch off. Yes, everything goes dark. But the engine runs on without it.+0.04",
+        "pose": "yoke",
+        "mood": "calm",
+        "look": [
+         -2.748,
+         1.24,
+         1.6
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.448,
+       1.76,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}:+0.04",
+        "mood": "worry",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}:-0.06",
+       "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable.+0.04"
+      ],
+      "text": "1 A burning smell",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable.-0.06",
+       "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable. Turn the main switch off. Yes, everything goes dark. But the engine runs on without it.+0.04"
+      ],
+      "text": "Main switch off",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable. Turn the main switch off. Yes, everything goes dark. But the engine runs on without it.-0.06",
+       "@end"
+      ],
+      "text": "Land as soon as you can",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Not every problem is quiet. Here are {5|five} of them. Problem {1|one}: it smells like burning plastic. That is often a cable. Turn the main switch off. Yes, everything goes dark. But the engine runs on without it. And then, land as soon as you can.",
+     "cite": [
+      "afh-18-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Smoke in the cabin",
+   "about": "Lee; three steps: extinguisher, air, watch",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       170,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Fire extinguisher",
+        "t": "@b1>Problem {2|two}: there is smoke in the cabin.-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "2",
+        "name": "Open the air",
+        "t": "@b1>Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that,-0.06",
+        "q": "Let the smoke out",
+        "tq": "@b1>Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "3",
+        "name": "More smoke?",
+        "t": "@b1>Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and let the smoke out. But watch it.-0.06",
+        "q": "Close the air again",
+        "tq": "@b1>Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and let the smoke out. But watch it. If there is more smoke than before,-0.06",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and let the smoke out. But watch it. If there is more smoke than before, close the air again. It feeds the fire.-0.06",
+       "@end"
+      ],
+      "text": "Go down, and land",
+      "xy": [
+       1330,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Problem {2|two}: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and let the smoke out. But watch it. If there is more smoke than before, close the air again. It feeds the fire. And go down, and land.",
+     "cite": [
+      "afh-18-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Take the fuel away",
+   "about": "A tank, a pipe and a burning engine; the valve closes and the flames go out",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"260\" y=\"380\" width=\"330\" height=\"190\" rx=\"26\" fill=\"#F7E9CF\" stroke=\"#56616A\" stroke-width=\"9\"/><rect x=\"282\" y=\"450\" width=\"286\" height=\"100\" rx=\"14\" fill=\"#5AA0E0\"/><path d=\"M590 500H1240\" stroke=\"#56616A\" stroke-width=\"30\"/><path d=\"M590 500H1240\" stroke=\"#5AA0E0\" stroke-width=\"14\"/><rect x=\"1240\" y=\"380\" width=\"320\" height=\"230\" rx=\"26\" fill=\"#9AA5AD\" stroke=\"#56616A\" stroke-width=\"9\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Problem {3|three}:-0.06",
+       "@c1>Problem {3|three}: the engine itself burns. First, take the food away from the fire: the mixture to off, the fuel to off. Now you are a glider.+0.44"
+      ],
+      "svg": "<g transform=\"translate(1330 372) scale(1.25)\"><path d=\"M0 0C-70 -60 -30 -120 -44 -190C10 -150 24 -120 30 -84C44 -104 46 -124 42 -150C96 -96 92 -30 40 0Z\" fill=\"#F0701E\"/><path d=\"M4 0C-30 -36 -6 -70 -8 -110C30 -76 48 -34 26 0Z\" fill=\"#FFD24A\"/></g><g transform=\"translate(1450 372) scale(1.0)\"><path d=\"M0 0C-70 -60 -30 -120 -44 -190C10 -150 24 -120 30 -84C44 -104 46 -124 42 -150C96 -96 92 -30 40 0Z\" fill=\"#F0701E\"/><path d=\"M4 0C-30 -36 -6 -70 -8 -110C30 -76 48 -34 26 0Z\" fill=\"#FFD24A\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Problem {3|three}: the engine itself burns. First, take the food away from the fire: the mixture to off,-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"900\" cy=\"500\" r=\"62\" fill=\"#D8352A\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M862 462L938 538M938 462L862 538\" stroke=\"#fff\" stroke-width=\"16\" stroke-linecap=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Fuel",
+      "xy": [
+       425,
+       640
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Engine",
+      "xy": [
+       1400,
+       680
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@c1>Problem {3|three}: the engine itself burns. First, take the food away from the fire:-0.06",
+       "@c1>Problem {3|three}: the engine itself burns. First, take the food away from the fire: the mixture to off, the fuel to off. Now you are a glider.+0.04"
+      ],
+      "text": "Mixture off, fuel off",
+      "xy": [
+       900,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Problem {3|three}: the engine itself burns. First, take the food away from the fire: the mixture to off, the fuel to off. Now you are a glider. And if the flames go out,-0.06",
+       "@end"
+      ],
+      "text": "Never start it again",
+      "xy": [
+       900,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Problem {3|three}: the engine itself burns. First, take the food away from the fire: the mixture to off, the fuel to off. Now you are a glider. And if the flames go out, never start the engine again. The FAA says: the airplane does not matter. Only the people in it.",
+     "cite": [
+      "afh-18-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Only the battery",
+   "about": "A red lamp, and a battery that gets empty; with less switched on it holds longer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Problem {4|four}:-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"330\" cy=\"530\" r=\"86\" fill=\"#D8352A\" opacity=\".25\"/><circle cx=\"330\" cy=\"530\" r=\"58\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"420\" width=\"760\" height=\"220\" rx=\"34\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"12\"/><rect x=\"1326\" y=\"480\" width=\"34\" height=\"100\" rx=\"12\" fill=\"#14181B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is-0.06",
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery,+0.04"
+      ],
+      "svg": "<rect x=\"580\" y=\"440\" width=\"720\" height=\"180\" rx=\"20\" fill=\"#3FA45B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery,-0.01",
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty.+0.04"
+      ],
+      "svg": "<rect x=\"580\" y=\"440\" width=\"470\" height=\"180\" rx=\"20\" fill=\"#E09A14\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty.-0.01",
+       "@end"
+      ],
+      "svg": "<rect x=\"580\" y=\"440\" width=\"210\" height=\"180\" rx=\"20\" fill=\"#D8352A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is-0.06",
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty.+0.04"
+      ],
+      "text": "Only the battery",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty. With everything on, perhaps in-0.06",
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty. With everything on, perhaps in {10|ten} minutes.+0.04"
+      ],
+      "text": "10 minutes?",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty. With everything on, perhaps in {10|ten} minutes.-0.06",
+       "@end"
+      ],
+      "text": "Switch off what you do not need",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty. With everything on, perhaps in {10|ten} minutes. So switch off what you do not need, and land at-0.06",
+       "@end"
+      ],
+      "text": "The nearest good airport",
+      "xy": [
+       960,
+       790
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Problem {4|four}: a small red lamp. The generator makes no more electricity. Now there is only the battery, and it gets empty. With everything on, perhaps in {10|ten} minutes. So switch off what you do not need, and land at the nearest good airport. Not at the one where your car is.",
+     "cite": [
+      "afh-18-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Bang! The door",
+   "about": "The door beside Sam is a little open; Maya keeps flying",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {
+      "door_R": 0
+     },
+     "spin": true,
+     "keys": [
+      {
+       "t": "@e1>And problem {5|five} is the loudest, and the most harmless.+0.04",
+       "door_R": 0.16,
+       "d": 0.3
+      }
+     ]
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@e1>And problem {5|five} is the loudest, and the most harmless.+0.04",
+        "mood": "wow",
+        "look": "sam"
+       },
+       {
+        "t": "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around.+0.04",
+        "mood": "firm",
+        "look": [
+         -2.748,
+         1.24,
+         1.6
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e1>And problem {5|five} is the loudest, and the most harmless.+0.04",
+        "mood": "fear",
+        "look": [
+         2.705,
+         0.286,
+         1.4
+        ]
+       },
+       {
+        "t": "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around. But the airplane flies on. People do not crash because of the door, but because they reach for it, and nobody flies.+0.04",
+        "mood": "calm",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And problem {5|five} is the loudest, and the most harmless.-0.01",
+       "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open.+0.44"
+      ],
+      "text": "Bang!",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around.-0.06",
+       "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around. But the airplane flies on. People do not crash because of the door, but because they reach for it, and nobody flies.+0.04"
+      ],
+      "text": "The airplane flies on",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around. But the airplane flies on. People do not crash because of the door, but because they reach for it, and nobody flies.-0.06",
+       "@end"
+      ],
+      "text": "Leave it. Land normally",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And problem {5|five} is the loudest, and the most harmless. Bang! A door is open. Wind, noise, paper flies around. But the airplane flies on. People do not crash because of the door, but because they reach for it, and nobody flies. Leave it open. Land normally, and close it on the ground.",
+     "cite": [
+      "afh-18-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Quickly pull it shut; Fly, and land normally. The answer: Fly, and land normally",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Quickly pull it shut"
+       },
+       {
+        "t": "@g1>Your turn. Right after takeoff, the door beside Sam opens with a bang.-0.06",
+        "text": "Fly, and land normally"
+       }
+      ],
+      "q": "Bang!",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Right after takeoff, the door beside Sam opens with a bang. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You fly. A normal circle, and a normal landing.",
+     "cite": [
+      "afh-18-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

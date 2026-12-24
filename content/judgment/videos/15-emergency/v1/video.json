@@ -1,0 +1,792 @@
+{
+ "id": "jd-15-v1",
+ "module": 15,
+ "n": 1,
+ "type": "Start here",
+ "title": "The first minute: an order that always works",
+ "music": 1,
+ "poster": 38.5,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "This cannot be true",
+   "about": "Max in the cockpit hears a noise, and cannot believe it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "max",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.6
+      ],
+      "keys": [
+       {
+        "t": "@a1>Something breaks up there. That is rare.+0.04",
+        "mood": "wow",
+        "look": [
+         -1.882,
+         0.74,
+         0
+        ]
+       },
+       {
+        "t": "@a1>Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says: no, this cannot be true.+0.04",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says:-0.06",
+       "@a1>Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says: no, this cannot be true. It does not want to believe it. The FAA calls that a trap.+0.04"
+      ],
+      "text": "“This cannot be true!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says: no, this cannot be true. It does not want to believe it. The FAA calls that a trap. Because while you do not believe it,-0.06",
+       "@end"
+      ],
+      "text": "The trap: you do nothing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says: no, this cannot be true. It does not want to believe it. The FAA calls that a trap. Because while you do not believe it, you do nothing.",
+     "cite": [
+      "afh-18-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Fly, a place, the list, the radio",
+   "about": "The Cessna over fields; four steps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -3.0,
+      -17,
+      4.8
+     ],
+     "t": [
+      -3.0,
+      30,
+      -5
+     ],
+     "hfov": 48
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -900
+       ],
+       "up": 300,
+       "pitch": 1
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -200
+       ],
+       "up": 280,
+       "pitch": 1
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "seed": 8,
+     "fields": [
+      {
+       "box": [
+        -120,
+        0,
+        130,
+        900
+       ],
+       "kind": "stubble"
+      },
+      {
+       "box": [
+        170,
+        150,
+        330,
+        620
+       ],
+       "kind": "grass"
+      }
+     ],
+     "roads": [
+      [
+       [
+        150,
+        -1500
+       ],
+       [
+        150,
+        2600
+       ]
+      ]
+     ],
+     "wires": [
+      [
+       [
+        158,
+        -1500
+       ],
+       [
+        158,
+        2600
+       ]
+      ]
+     ],
+     "houses": [
+      [
+       -260,
+       300,
+       90
+      ],
+      [
+       -300,
+       380,
+       120
+      ]
+     ],
+     "nearAt": [
+      [
+       0,
+       0,
+       700
+      ],
+      [
+       0,
+       700,
+       700
+      ]
+     ]
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       60,
+       60,
+       560
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Fly",
+        "t": "@b1>So you need an order that runs by itself. {1|one}:-0.06",
+        "q": "Nose, speed, wings",
+        "tq": "@b1>So you need an order that runs by itself. {1|one}: fly.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "A place",
+        "t": "@b1>So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}:-0.06",
+        "q": "Where can I land?",
+        "tq": "@b1>So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}: a place.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "The checklist",
+        "t": "@b1>So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}: a place. Where can I land, if it gets worse? {3|three}:-0.06",
+        "q": "It thinks for you",
+        "tq": "@b1>So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}: a place. Where can I land, if it gets worse? {3|three}: the checklist.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "The radio",
+        "t": "@b1>So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}: a place. Where can I land, if it gets worse? {3|three}: the checklist. It thinks for you, when you cannot think well. And {4|four}:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So you need an order that runs by itself. {1|one}: fly. The nose, the speed, wings level. {2|two}: a place. Where can I land, if it gets worse? {3|three}: the checklist. It thinks for you, when you cannot think well. And {4|four}: the radio. In this order.",
+     "cite": [
+      "faa-fly",
+      "acs-emerg"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Call early",
+   "about": "Lee; fuel, place, weather: already urgent",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "?",
+        "name": "My fuel",
+        "t": "@c1>And when do you call? Early. The FAA says: from the moment when you are not sure anymore,-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "?",
+        "name": "My place",
+        "t": "@c1>And when do you call? Early. The FAA says: from the moment when you are not sure anymore, about your fuel,-0.06",
+        "tone": "#D8352A"
+       },
+       {
+        "k": "?",
+        "name": "The weather",
+        "t": "@c1>And when do you call? Early. The FAA says: from the moment when you are not sure anymore, about your fuel, your place,-0.06",
+        "tone": "#D8352A"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And when do you call?-0.06",
+       "@c1>And when do you call? Early. The FAA says: from the moment when you are not sure anymore,-0.16"
+      ],
+      "text": "Early!",
+      "xy": [
+       1330,
+       330
+      ],
+      "kind": "big",
+      "fs": 90
+     },
+     {
+      "t": [
+       "@c1>And when do you call? Early. The FAA says: from the moment when you are not sure anymore, about your fuel, your place, or the weather,-0.06",
+       "@end"
+      ],
+      "text": "Not sure? Call now",
+      "xy": [
+       1330,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And when do you call? Early. The FAA says: from the moment when you are not sure anymore, about your fuel, your place, or the weather, it is already urgent. That is the time to ask for help. Not when it burns.",
+     "cite": [
+      "aim-6-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Mayday, or pan-pan",
+   "about": "Maya calls for help on the radio",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "say": [
+       [
+        "@d1>How do you say it?+0.04",
+        "@d1>How do you say it? Mayday, {3|three} times:+0.04"
+       ],
+       [
+        "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet.+0.04",
+        "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times:+0.04"
+       ],
+       [
+        "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times: it is urgent, but not yet dangerous. And if you forget the words, say it in your own:+0.04",
+        "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times: it is urgent, but not yet dangerous. And if you forget the words, say it in your own: I have a problem, and I need help"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How do you say it?-0.06",
+       "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet.-0.06"
+      ],
+      "text": "Mayday: danger, now",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet.-0.06",
+       "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times: it is urgent, but not yet dangerous.+0.04"
+      ],
+      "text": "Pan-pan: urgent",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times: it is urgent, but not yet dangerous. And if you forget the words, say it in your own:-0.06",
+       "@end"
+      ],
+      "text": "“I have a problem, and I need help.”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How do you say it? Mayday, {3|three} times: I am in danger, now. Everybody else on the radio is quiet. Pan-pan, {3|three} times: it is urgent, but not yet dangerous. And if you forget the words, say it in your own: I have a problem, and I need help.",
+     "cite": [
+      "aim-6-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The law is on your side",
+   "about": "Lee explains the law",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>Will you get into trouble for that?-0.06",
+       "@end"
+      ],
+      "text": "The law is on your side",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>Will you get into trouble for that? The law is on your side. In an emergency, the pilot-0.06",
+       "@end"
+      ],
+      "text": "Break a rule, if needed",
+      "xy": [
+       1340,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>Will you get into trouble for that? The law is on your side. In an emergency, the pilot may break any flight rule, as far as it is needed. And later,-0.06",
+       "@end"
+      ],
+      "text": "A report: only if asked",
+      "xy": [
+       1340,
+       630
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Will you get into trouble for that? The law is on your side. In an emergency, the pilot may break any flight rule, as far as it is needed. And later, you only write a report if they ask you for one. So nobody should die of being too polite.",
+     "cite": [
+      "cfr-91-3",
+      "aim-6-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Wait, it sounds good; Call now. The answer: Call now",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The oil pressure falls,-0.06",
+        "text": "Wait, it sounds good"
+       },
+       {
+        "t": "@g1>Your turn. The oil pressure falls, but the engine still sounds good.-0.06",
+        "text": "Call now"
+       }
+      ],
+      "q": "The oil pressure falls",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The oil pressure falls, but the engine still sounds good. Do you call now, or do you wait until it gets loud?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Call now. It is already urgent.",
+     "cite": [
+      "aim-6-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

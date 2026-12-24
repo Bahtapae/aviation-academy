@@ -1,0 +1,838 @@
+{
+ "id": "jd-15-v2",
+ "module": 15,
+ "n": 2,
+ "type": "The key idea",
+ "title": "The engine stops, right after takeoff",
+ "music": 2,
+ "poster": 40.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "It gets quiet",
+   "about": "The Cessna climbs after takeoff; the propeller stops",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -15,
+      -14,
+      1.5
+     ],
+     "t": [
+      1.5,
+      5,
+      0
+     ],
+     "hfov": 50
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "engine": [
+      {
+       "t": "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then,+0.04",
+       "on": false
+      }
+     ],
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        1000
+       ],
+       "up": 40,
+       "pitch": 8
+      },
+      {
+       "t": "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground.+0.04",
+       "at": [
+        0,
+        1290
+       ],
+       "up": 92,
+       "pitch": 8
+      },
+      {
+       "t": "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet. The engine has stopped.+0.04",
+       "at": [
+        0,
+        1420
+       ],
+       "up": 98,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        1660
+       ],
+       "up": 86,
+       "pitch": 2
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big",
+     "fields": [
+      {
+       "box": [
+        -210,
+        1960,
+        260,
+        2900
+       ],
+       "kind": "stubble"
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Full power, the nose points into the sky, the runway gets smaller. You are-0.06",
+       "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet.+0.04"
+      ],
+      "text": "300 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet.-0.06",
+       "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet. The engine has stopped.+0.04"
+      ],
+      "text": "The engine has stopped",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet. The engine has stopped. The FAA counts-0.06",
+       "@end"
+      ],
+      "text": "4 seconds of surprise",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then, it gets quiet. The engine has stopped. The FAA counts {4|four} seconds, until a surprised pilot does anything at all. You do not have many seconds.",
+     "cite": [
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6,
+     "t1": "@a1>Full power, the nose points into the sky, the runway gets smaller. You are {300|three hundred} feet above the ground. And then,+0.24"
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nose down, at once",
+   "about": "Two airplanes from the side: nose up gets slow and falls, nose down keeps flying",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near.-0.16",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 380,
+        "y": 560,
+        "rot": -18
+       },
+       {
+        "t": "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane+0.04",
+        "x": 560,
+        "y": 520,
+        "rot": -24
+       },
+       {
+        "t": "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower,+0.04",
+        "x": 640,
+        "y": 520,
+        "rot": -28
+       },
+       {
+        "t": "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls.+0.04",
+        "x": 720,
+        "y": 760,
+        "rot": 50
+       },
+       {
+        "t": "@end",
+        "x": 720,
+        "y": 760,
+        "rot": 50
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls.-0.16",
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1160,
+        "y": 560,
+        "rot": 10
+       },
+       {
+        "t": "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls.+0.04",
+        "x": 1160,
+        "y": 560,
+        "rot": 10
+       },
+       {
+        "t": "@end",
+        "x": 1640,
+        "y": 700,
+        "rot": 10
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So the first thing is:-0.06",
+       "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near.+0.04"
+      ],
+      "text": "Nose down",
+      "xy": [
+       960,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 110
+     },
+     {
+      "t": [
+       "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane-0.06",
+       "@end"
+      ],
+      "text": "Nose up: slower",
+      "xy": [
+       560,
+       250
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls. Nose down, and it-0.06",
+       "@end"
+      ],
+      "text": "Nose down: it flies",
+      "xy": [
+       1400,
+       250
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls. Nose down, and it keeps its speed. And as long as it has speed, you can fly it.",
+     "cite": [
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Straight ahead",
+   "about": "The Cessna glides to the field behind the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      -17,
+      4.8
+     ],
+     "t": [
+      0,
+      30,
+      -5
+     ],
+     "hfov": 48
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "engine": [
+      {
+       "t": 0,
+       "on": false
+      }
+     ],
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        1700
+       ],
+       "up": 86,
+       "pitch": -3
+      },
+      {
+       "t": "@c1>And where to? Straight ahead. Or a little to the left or right, where there is the most space. A field, a meadow, even high corn. You land into the wind, slowly, and you control the airplane until the end.+0.04",
+       "at": [
+        12,
+        2260
+       ],
+       "up": 26,
+       "pitch": -2
+      },
+      {
+       "t": "@end",
+       "at": [
+        14,
+        2420
+       ],
+       "up": 9,
+       "pitch": 1
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big",
+     "fields": [
+      {
+       "box": [
+        -210,
+        1960,
+        260,
+        2900
+       ],
+       "kind": "stubble"
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>And where to?-0.06",
+       "@c1>And where to? Straight ahead. Or a little to the left or right, where there is the most space. A field, a meadow, even high corn.+0.04"
+      ],
+      "text": "Straight ahead",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>And where to? Straight ahead. Or a little to the left or right, where there is the most space. A field, a meadow, even high corn.-0.06",
+       "@end"
+      ],
+      "text": "Into the wind, slowly",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And where to? Straight ahead. Or a little to the left or right, where there is the most space. A field, a meadow, even high corn. You land into the wind, slowly, and you control the airplane until the end. The FAA says: usually, that is the choice with the lowest risk.",
+     "cite": [
+      "afh-18-7",
+      "afh-18-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The impossible turn",
+   "about": "From above: the runway, and the long way back to it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect x=\"905\" y=\"620\" width=\"110\" height=\"400\" rx=\"6\" fill=\"#5D666D\"/><path d=\"M960 650V1000\" stroke=\"#fff\" stroke-width=\"8\" stroke-dasharray=\"34 24\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>But there is a runway, right behind you! Yes.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960 900V560C960 250 1500 250 1500 560C1500 700 1400 760 1250 800\" fill=\"none\" stroke=\"#D8352A\" stroke-width=\"12\" stroke-dasharray=\"30 20\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.3)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 960,
+        "y": 470,
+        "rot": 0
+       },
+       {
+        "t": "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet,+0.04",
+        "x": 960,
+        "y": 470,
+        "rot": 0
+       },
+       {
+        "t": "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet,+1.44",
+        "x": 1080,
+        "y": 350,
+        "rot": 55
+       },
+       {
+        "t": "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet,+2.84",
+        "x": 1330,
+        "y": 340,
+        "rot": 110
+       },
+       {
+        "t": "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet,+4.24",
+        "x": 1490,
+        "y": 530,
+        "rot": 175
+       },
+       {
+        "t": "@end",
+        "x": 1490,
+        "y": 590,
+        "rot": 185
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet, with a gentle turn, you need about-0.06",
+       "@end"
+      ],
+      "text": "The turn needs: 1,300 feet",
+      "xy": [
+       440,
+       300
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet, with a gentle turn, you need about {1,300|one thousand three hundred} feet of height, until you point at the runway again.-0.06",
+       "@end"
+      ],
+      "text": "You have: 300 feet",
+      "xy": [
+       440,
+       440
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But there is a runway, right behind you! Yes. And that is the trap. The FAA has done the math: from {300|three hundred} feet, with a gentle turn, you need about {1,300|one thousand three hundred} feet of height, until you point at the runway again. You only have {300|three hundred}. That is why it is called: the impossible turn.",
+     "cite": [
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Decide it before",
+   "about": "Maya says the takeoff briefing out loud on the ground, Sam listens",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.285,
+       -1.966,
+       1.7
+      ],
+      "say": [
+       [
+        "@e1>That is why Maya decides it before the takeoff, out loud.+0.04",
+        "@e1>That is why Maya decides it before the takeoff, out loud. If the engine stops on the runway, I brake. If it stops up there: nose down, and I land in the field ahead.+0.04"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@e1>That is why Maya decides it before the takeoff, out loud. If the engine stops on the runway, I brake. If it stops up there: nose down, and I land in the field ahead.+0.04",
+        "mood": "smile",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>That is why Maya decides it before the takeoff, out loud.-0.06",
+       "@e1>That is why Maya decides it before the takeoff, out loud. If the engine stops on the runway, I brake.+0.04"
+      ],
+      "text": "On the runway: brake",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>That is why Maya decides it before the takeoff, out loud. If the engine stops on the runway, I brake.-0.06",
+       "@end"
+      ],
+      "text": "Up there: nose down, field ahead",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "That is why Maya decides it before the takeoff, out loud. If the engine stops on the runway, I brake. If it stops up there: nose down, and I land in the field ahead. So later, her head does not have to search. It already knows.",
+     "cite": [
+      "afh-2",
+      "phak-2-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Turn back; Call the tower; Nose down. The answer: Nose down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Turn back"
+       },
+       {
+        "t": "@g1>Your turn. {200|two hundred} feet after takeoff,-0.06",
+        "text": "Call the tower"
+       },
+       {
+        "t": "@g1>Your turn. {200|two hundred} feet after takeoff, the engine stops.-0.06",
+        "text": "Nose down"
+       }
+      ],
+      "q": "200 feet, and quiet",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. {200|two hundred} feet after takeoff, the engine stops. What is the very first thing that you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Nose down. Then land ahead.",
+     "cite": [
+      "afh-18-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -9,7 +9,7 @@ OFF = [{'t': 0, 'on': False}]
 
 
 def v1():
-    v = JD(F + '/v1', 15, 1, 'Start here', 'The first minute: an order that always works', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v1', 15, 1, 'Start here', 'The first minute: an order that always works', poster=38.5); S, E = v.S, v.E
     a1 = v.n('a1', 'Something breaks up there. That is rare. But when it happens, the first seconds are strange. Your head says: no, this cannot be true. It does not want to believe it. The FAA calls that a trap. Because while you do not believe it, you do nothing.', 'afh-18-1')
     v.sh('SCENE', 'This cannot be true', 'Max in the cockpit hears a noise, and cannot believe it', cabin([seat('max', 'L', 'yoke', 'calm', look=inp(-3, -.3, 1.6), keys=[K(S('a1', 'But when it'), mood='wow', look=inp(-2, -.3, 0)), K(S('a1', 'It does not want'), mood='worry')])], PILOTC, words=[big([S('a1', 'no, this', -.1), S('a1', 'Because while')], '“This cannot be true!”', y=130, fs=66), hot([S('a1', 'you do nothing', -.1), '@end'], 'The trap: you do nothing', y=130, fs=66)]), [a1], sfx=CAB)
     b1 = v.n('b1', 'So you need an order that runs by itself. 1: fly. The nose, the speed, wings level. 2: a place. Where can I land, if it gets worse? 3: the checklist. It thinks for you, when you cannot think well. And 4: the radio. In this order.', 'faa-fly', 'acs-emerg')
@@ -25,7 +25,7 @@ def v1():
 
 
 def v2():
-    v = JD(F + '/v2', 15, 2, 'The key idea', 'The engine stops, right after takeoff', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v2', 15, 2, 'The key idea', 'The engine stops, right after takeoff', poster=40); S, E = v.S, v.E
     a1 = v.n('a1', 'Full power, the nose points into the sky, the runway gets smaller. You are 300 feet above the ground. And then, it gets quiet. The engine has stopped. The FAA counts 4 seconds, until a surprised pilot does anything at all. You do not have many seconds.', 'afh-18-7')
     v.sh('SCENE', 'It gets quiet', 'The Cessna climbs after takeoff; the propeller stops', final({'follow': True, 'p': [-15, -14, 1.5], 't': [1.5, 5, 0], 'hfov': 50}, way((0, 0, 1000, 40, {'pitch': 8}), (S('a1', 'And then, it'), 0, 1290, 92, {'pitch': 8}), (S('a1', 'The FAA counts'), 0, 1420, 98, {'pitch': 7}), ('@end', 0, 1660, 86, {'pitch': 2}), engine=[{'t': S('a1', 'it gets quiet'), 'on': False}]), AFTER, words=[big([S('a1', '300 feet', -.1), S('a1', 'The engine')], '300 feet', y=960, fs=76), hot([S('a1', 'The engine', -.1), S('a1', 'The FAA')], 'The engine has stopped', y=960, fs=76), big([S('a1', '4 seconds', -.1), '@end'], '4 seconds of surprise', y=960, fs=70)]), [a1], sfx=[snd('cruise', -20, t1=S('a1', 'it gets quiet', .2)), snd('wind', -24)])
     b1 = v.n('b1', 'So the first thing is: nose down. At once. It feels wrong, because the ground is so near. But without the engine, and with the nose up, the airplane gets slower and slower, until the wing stalls. Nose down, and it keeps its speed. And as long as it has speed, you can fly it.', 'afh-18-7')
@@ -48,7 +48,7 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 15, 3, 'The key idea', 'The engine stops high up: you are a glider now', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v3', 15, 3, 'The key idea', 'The engine stops high up: you are a glider now', poster=40); S, E = v.S, v.E
     a1 = v.n('a1', '3,000 feet above the fields, a sunny day. And it gets quiet. Now listen well: an airplane without an engine does not fall. It glides, like a paper plane. A small one loses about 1,000 feet in a minute. So you have 3 minutes.', 'afh-18-7', 'afh-9-28')
     v.sh('SCENE', 'It glides', 'The Cessna glides over fields, the propeller stands still', final({'follow': True, 'p': [-15, -13, 2.5], 't': [1.5, 5, 0], 'hfov': 50}, way((0, 60, -2600, 700, {'pitch': 0, 'hdg': 0}), ('@end', 60, -2000, 610, {'pitch': -3, 'hdg': 0}), engine=[{'t': S('a1', 'And it gets', .4), 'on': False}]), OPEN, words=[hot([S('a1', 'does not fall', -.1), S('a1', 'A small one')], 'It does not fall. It glides', y=960, fs=70), big([S('a1', '1,000 feet', -.1), S('a1', 'So you')], '1,000 feet in a minute', y=960, fs=66), big([S('a1', '3 minutes', -.1), '@end'], '3 minutes', y=960, fs=84)]), [a1], sfx=[snd('cruise', -20, t1=S('a1', 'And it gets', .6)), snd('wind', -22)])
     b1 = v.n('b1', 'First, the speed. There is one speed at which the airplane glides the farthest: best glide. You find it in its book, and you learn it by heart. If you fly slower, to stretch the way, you come down earlier. If you fly faster, too. So take this speed, and hold it.', 'afh-9-24', 'afh-9-28')
@@ -67,7 +67,7 @@ def v3():
 
 
 def v4():
-    v = JD(F + '/v4', 15, 4, 'Watch out', 'Smoke, a dead generator, and an open door', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v4', 15, 4, 'Watch out', 'Smoke, a dead generator, and an open door', poster=50); S, E = v.S, v.E
     a1 = v.n('a1', 'Not every problem is quiet. Here are 5 of them. Problem 1: it smells like burning plastic. That is often a cable. Turn the main switch off. Yes, everything goes dark. But the engine runs on without it. And then, land as soon as you can.', 'afh-18-9')
     v.sh('SCENE', 'It smells like burning', 'Maya smells something and switches the electricity off; Sam is worried', cabin([M_('yoke', 'calm', look=inp(-3, -.3, 1.6), keys=[K(S('a1', 'it smells'), mood='worry', look=inp(-2, 0, 0)), K(S('a1', 'Turn the main'), pose='throttle', mood='firm'), K(S('a1', 'And then'), pose='yoke', mood='calm', look=inp(-3, -.3, 1.6))]), S_('ride', 'calm', look=inp(-3, .3, 1.6), keys=[K(S('a1', 'it smells'), mood='worry', look='maya')])], FRONT, words=[big([S('a1', 'it smells', -.1), S('a1', 'Turn the main')], '1 A burning smell', y=960, fs=74), hot([S('a1', 'Turn the main', -.1), S('a1', 'And then')], 'Main switch off', y=960, fs=80), big([S('a1', 'And then', -.1), '@end'], 'Land as soon as you can', y=960, fs=68)]), [a1], sfx=CAB)
     b1 = v.n('b1', 'Problem 2: there is smoke in the cabin. If you have a fire extinguisher, {use|yooz} it first. After that, open the air, and let the smoke out. But watch it. If there is more smoke than before, close the air again. It feeds the fire. And go down, and land.', 'afh-18-9')

@@ -1,0 +1,711 @@
+{
+ "id": "jd-8-v2",
+ "module": 8,
+ "n": 2,
+ "type": "Watch out",
+ "title": "“Don’t tell me!” and “Do it quickly!”",
+ "music": 0,
+ "poster": 75.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "“Don’t tell me!”",
+   "about": "Rosa talks to Max on the ramp; Max crosses the arms",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -3.5,
+       1.9,
+       0
+      ],
+      "face": 225,
+      "pose": "talk",
+      "mood": "firm",
+      "look": "max",
+      "say": [
+       [
+        "@a1>Thought number {1|one}. Rosa says to Max:+0.04",
+        "@a1>Thought number {1|one}. Rosa says to Max: please do not taxi so fast.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "max",
+      "at": [
+       -2.1,
+       1.5,
+       0
+      ],
+      "face": 245,
+      "pose": "cross",
+      "mood": "angry",
+      "look": "rosa",
+      "say": [
+       [
+        "@a2",
+        "@a2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@a2+0.1",
+        "pose": "open",
+        "mood": "angry",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Thought number {1|one}. Rosa says to Max:-0.06",
+       "@a2-0.1"
+      ],
+      "text": "“Please do not taxi so fast”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a2+0.1",
+       "@end"
+      ],
+      "text": "“Don’t tell me!”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Thought number {1|one}. Rosa says to Max: please do not taxi so fast. And Max thinks:",
+     "cite": [
+      "phak-2-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Don’t tell me what to do! These rules are for beginners.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Anti-authority",
+   "about": "The thought, its name and the antidote beside Max",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "cross",
+      "mood": "angry",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>The name: anti-authority. Anti means against, and authority is somebody who may tell you something. The rule, the checklist, the controller. You feel it as a little anger, warm in your stomach. When you feel that, stop. And the antidote?+0.04",
+        "pose": "chin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "!",
+        "name": "“Don’t tell me!”",
+        "t": 0.05,
+        "q": "Anti-authority",
+        "tone": "#FF5E1A"
+       },
+       {
+        "k": "✓",
+        "name": "Follow the rules. They are usually right.",
+        "t": "@b1>The name: anti-authority. Anti means against, and authority is somebody who may tell you something. The rule, the checklist, the controller. You feel it as a little anger, warm in your stomach. When you feel that, stop. And the antidote?-0.06",
+        "q": "The antidote",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "words": []
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The name: anti-authority. Anti means against, and authority is somebody who may tell you something. The rule, the checklist, the controller. You feel it as a little anger, warm in your stomach. When you feel that, stop. And the antidote? Follow the rules. They are usually right.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Behind the rule",
+   "about": "Lee and Max sit and talk at a table",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "fbo"
+    },
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -0.95,
+       0.2,
+       0
+      ],
+      "face": 160,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "max",
+      "say": [
+       [
+        "@c1",
+        "@c1>Usually right, that is an honest sentence. Behind almost every rule in aviation, there is an accident. Somebody paid for it, so that you do not have to pay again.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "max",
+      "at": [
+       0.55,
+       0.15,
+       0
+      ],
+      "face": 200,
+      "pose": "chin",
+      "mood": "think",
+      "look": "lee"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@c1>Usually right, that is an honest sentence. Behind almost every rule in aviation,-0.06",
+       "@c1>Usually right, that is an honest sentence. Behind almost every rule in aviation, there is an accident. Somebody paid for it, so that you do not have to pay again.+0.04"
+      ],
+      "text": "Behind the rule: an accident",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Usually right, that is an honest sentence. Behind almost every rule in aviation, there is an accident. Somebody paid for it, so that you do not have to pay again. If you think a rule is wrong:-0.06",
+       "@end"
+      ],
+      "text": "Ask why. On the ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Usually right, that is an honest sentence. Behind almost every rule in aviation, there is an accident. Somebody paid for it, so that you do not have to pay again. If you think a rule is wrong: ask why it is there. The FAA even says: you may question it. But ask on the ground, not with {100|one hundred} knots.",
+     "cite": [
+      "rmh-3-3",
+      "rmh-1-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "“Do it quickly!”",
+   "about": "In the cockpit: Jordan is startled and reaches across",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@d1>Thought number {2|two}. In the climb, a door pops open.+0.04",
+        "mood": "wow",
+        "look": [
+         2.852,
+         -0.261,
+         1.4
+        ],
+        "d": 0.2
+       },
+       {
+        "t": "@d1>Thought number {2|two}. In the climb, a door pops open. Bang! Wind, noise. And the first thing in Jordan’s head is:+0.04",
+        "pose": "throttle",
+        "mood": "fear"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Thought number {2|two}. In the climb, a door pops open.-0.06",
+       "@d1>Thought number {2|two}. In the climb, a door pops open. Bang! Wind, noise. And the first thing in Jordan’s head is:+0.04"
+      ],
+      "text": "Bang! The door is open",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Thought number {2|two}. In the climb, a door pops open. Bang! Wind, noise. And the first thing in Jordan’s head is:-0.06",
+       "@end"
+      ],
+      "text": "“Do something! Quickly!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Thought number {2|two}. In the climb, a door pops open. Bang! Wind, noise. And the first thing in Jordan’s head is: do something! Anything! Quickly! Pull, push, turn, no matter what.",
+     "cite": [
+      "phak-2-5",
+      "afh-18-17"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Impulsivity",
+   "about": "The thought, its name and the antidote beside Jordan",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "wow",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>Its name is impulsivity. You act, and only then you think. The antidote:+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       },
+       {
+        "t": "@e1>Its name is impulsivity. You act, and only then you think. The antidote: not so fast. Think first. An open door is loud, but the airplane still flies. If you grab for it, and forget to fly, then it gets dangerous.+0.04",
+        "pose": "stand",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "!",
+        "name": "“Do it quickly!”",
+        "t": 0.05,
+        "q": "Impulsivity",
+        "tone": "#FF5E1A"
+       },
+       {
+        "k": "✓",
+        "name": "Not so fast. Think first.",
+        "t": "@e1>Its name is impulsivity. You act, and only then you think. The antidote:-0.06",
+        "q": "The antidote",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Its name is impulsivity. You act, and only then you think. The antidote: not so fast. Think first. An open door is loud, but the airplane still flies. If you grab for it, and forget to fly, then it gets dangerous.-0.06",
+       "@end"
+      ],
+      "text": "Breathe. Fly. Think.",
+      "xy": [
+       1340,
+       760
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Its name is impulsivity. You act, and only then you think. The antidote: not so fast. Think first. An open door is loud, but the airplane still flies. If you grab for it, and forget to fly, then it gets dangerous. So: breathe. Fly the airplane. Then think. Almost always, you have more time than you feel.",
+     "cite": [
+      "phak-2-5",
+      "afh-18-17",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Follow the rules; Not so fast. Think first. The answer: Not so fast. Think first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The tower gives you a new runway.-0.06",
+        "text": "Follow the rules"
+       },
+       {
+        "t": "@g1>Your turn. The tower gives you a new runway. You feel hot, and you want to turn at once.-0.06",
+        "text": "Not so fast. Think first"
+       }
+      ],
+      "q": "A new runway!",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The tower gives you a new runway. You feel hot, and you want to turn at once. Which antidote helps?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Not so fast. Think first.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

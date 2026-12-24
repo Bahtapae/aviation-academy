@@ -44,7 +44,7 @@ def v2():
 
 
 def v3():
-    v = JD(F + '/v3', 8, 3, 'Watch out', '“It won’t happen to me” and “I can do it!”', poster=12); S, E = v.S, v.E
+    v = JD(F + '/v3', 8, 3, 'Watch out', '“It won’t happen to me” and “I can do it!”', poster=56); S, E = v.S, v.E
     a1 = v.n('a1', 'Thought number 3 is very quiet. It does not shout. It smiles. And that is why it is so hard to catch. Sam asks: is there enough fuel? Do we want to measure it? And Max says:', 'phak-2-5')
     a2 = v.say('a2', 'max', 'I have flown this airplane for years. It has always been enough.', 'phak-2-5', 'rmh-3-2')
     v.sh('SCENE', '“It has always been enough”', 'Sam holds a dipstick, Max waves it away', ramp([who('sam', (-3.6, 1.9), 220, 'hold', 'worry', look='max', hold={'R': {'kind': 'dipstick', 's': 1.3}}, say=[[S('a1', 'is there enough'), S('a1', 'And Max')]]), who('max', (-2.2, 1.5), 250, 'hips', 'smug', look='sam', say=v.mouth('a2'), keys=[K(S('a2', None, .1), pose='open', mood='smug')])], cam_=R1, words=[big([S('a1', 'is there enough', -.1), S('a2', None, -.1)], '“Is there enough fuel?”', y=130, fs=68), hot([S('a2', None, .1), '@end'], '“It has always been enough”', y=130, fs=66)]), [a1, a2], sfx=RAMPS)
@@ -80,7 +80,7 @@ def v4():
 
 
 def v5():
-    v = JD(F + '/v5', 8, 5, 'Your turn', 'The game: which thought is speaking?', poster=30); S, E = v.S, v.E
+    v = JD(F + '/v5', 8, 5, 'Your turn', 'The game: which thought is speaking?', poster=9); S, E = v.S, v.E
     a1 = v.n('a1', 'Let us play. You hear a sentence, and you say which of the 5 thoughts it is. You have a few seconds each time. Say it out loud, together with its antidote if you know it. Ready?', 'phak-2-5')
     v.sh('LIST', 'The five again', 'Lee beside the five sentences', studio([who('lee', (0, 0), 172, 'open', 'smile', look='cam')], (), STUDL, 'sky', cards=[letters([860, 130, 960], [L(FIVE[i][0], FIVE[i][1], .2 + .3 * i) for i in range(5)], fs=48, tone='hot')]), [a1], sfx=QUIET)
     def game(n, who_, bg, line, short, ans, ti, name, chap, cite, extra=None):

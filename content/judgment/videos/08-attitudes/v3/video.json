@@ -1,0 +1,719 @@
+{
+ "id": "jd-8-v3",
+ "module": 8,
+ "n": 3,
+ "type": "Watch out",
+ "title": "“It won’t happen to me” and “I can do it!”",
+ "music": 1,
+ "poster": 56.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "“It has always been enough”",
+   "about": "Sam holds a dipstick, Max waves it away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       -3.6,
+       1.9,
+       0
+      ],
+      "face": 220,
+      "pose": "hold",
+      "mood": "worry",
+      "look": "max",
+      "hold": {
+       "R": {
+        "kind": "dipstick",
+        "s": 1.3
+       }
+      },
+      "say": [
+       [
+        "@a1>Thought number {3|three} is very quiet. It does not shout. It smiles. And that is why it is so hard to catch. Sam asks:+0.04",
+        "@a1>Thought number {3|three} is very quiet. It does not shout. It smiles. And that is why it is so hard to catch. Sam asks: is there enough fuel? Do we want to measure it?+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "max",
+      "at": [
+       -2.2,
+       1.5,
+       0
+      ],
+      "face": 250,
+      "pose": "hips",
+      "mood": "smug",
+      "look": "sam",
+      "say": [
+       [
+        "@a2",
+        "@a2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@a2+0.1",
+        "pose": "open",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Thought number {3|three} is very quiet. It does not shout. It smiles. And that is why it is so hard to catch. Sam asks:-0.06",
+       "@a2-0.1"
+      ],
+      "text": "“Is there enough fuel?”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a2+0.1",
+       "@end"
+      ],
+      "text": "“It has always been enough”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Thought number {3|three} is very quiet. It does not shout. It smiles. And that is why it is so hard to catch. Sam asks: is there enough fuel? Do we want to measure it? And Max says:",
+     "cite": [
+      "phak-2-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "I have flown this airplane for years. It has always been enough.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Invulnerability",
+   "about": "The thought, its name and the antidote beside Max",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hips",
+      "mood": "smug",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>The name is long: invulnerability. It means: nothing can hurt me. Accidents happen to others. But think about it: the others thought exactly the same, on the morning of that day. The antidote is short:+0.04",
+        "pose": "chin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "!",
+        "name": "“It won’t happen to me.”",
+        "t": 0.05,
+        "q": "Invulnerability",
+        "tone": "#FF5E1A"
+       },
+       {
+        "k": "✓",
+        "name": "It could happen to me.",
+        "t": "@b1>The name is long: invulnerability. It means: nothing can hurt me. Accidents happen to others. But think about it: the others thought exactly the same, on the morning of that day. The antidote is short:-0.06",
+        "q": "The antidote",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The name is long: invulnerability. It means: nothing can hurt me. Accidents happen to others. But think about it: the others thought exactly the same, on the morning of that day. The antidote is short: it could happen to me.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Luck feels like skill",
+   "about": "The Cessna flies in the evening light over the fields",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1,
+         -9,
+         4600
+        ],
+        "hdg": 290
+       },
+       {
+        "t": "@end",
+        "p": [
+         -2.6,
+         -8.4,
+         4600
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "dusk",
+    "words": [
+     {
+      "t": [
+       "@c1>This thought grows with every flight that goes well.-0.06",
+       "@c1>This thought grows with every flight that goes well. {100|one hundred} good flights, and you think: I am good.+0.04"
+      ],
+      "text": "100 good flights",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>This thought grows with every flight that goes well. {100|one hundred} good flights, and you think: I am good. But perhaps you were only lucky, {100|one hundred} times.-0.06",
+       "@end"
+      ],
+      "text": "Luck feels like skill",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "This thought grows with every flight that goes well. {100|one hundred} good flights, and you think: I am good. But perhaps you were only lucky, {100|one hundred} times. Luck feels exactly like skill. The only difference is that luck ends one day.",
+     "cite": [
+      "rmh-3-1",
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "“I can do it!”",
+   "about": "The Cessna on final approach, blown to the side by a strong crosswind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -26,
+      215,
+      5.5
+     ],
+     "t": [
+      0,
+      160,
+      9
+     ],
+     "hfov": 52
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        14,
+        20
+       ],
+       "up": 16,
+       "pitch": 2,
+       "hdg": 14,
+       "bank": 4
+      },
+      {
+       "t": "@d1>Thought number {4|four} is louder. The wind blows hard across the runway. {2|two} airplanes have already flown away. And at the fence, there are people who watch.+0.04",
+       "at": [
+        6,
+        130
+       ],
+       "up": 9,
+       "pitch": 3,
+       "hdg": 13,
+       "bank": -7
+      },
+      {
+       "t": "@end",
+       "at": [
+        -2,
+        190
+       ],
+       "up": 5.5,
+       "pitch": 3,
+       "hdg": 12,
+       "bank": 6
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "wind": 1.0,
+    "mood": "grey",
+    "words": [
+     {
+      "t": [
+       "@d1>Thought number {4|four} is louder.-0.06",
+       "@d2-0.1"
+      ],
+      "text": "Strong wind from the side",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d2+0.1",
+       "@end"
+      ],
+      "text": "“I can do it! Watch me”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Thought number {4|four} is louder. The wind blows hard across the runway. {2|two} airplanes have already flown away. And at the fence, there are people who watch. Now the chest gets bigger:",
+     "cite": [
+      "phak-2-5"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "I can do it! Watch me.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -14,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Macho",
+   "about": "The thought, its name and the antidote beside Ana",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hips",
+      "mood": "smug",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>The name is macho. You want to show something, to others, or to yourself. And women can think it just as well as men. The antidote:+0.04",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "!",
+        "name": "“I can do it!”",
+        "t": 0.05,
+        "q": "Macho",
+        "tone": "#FF5E1A"
+       },
+       {
+        "k": "✓",
+        "name": "Taking chances is foolish.",
+        "t": "@e1>The name is macho. You want to show something, to others, or to yourself. And women can think it just as well as men. The antidote:-0.06",
+        "q": "The antidote",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The name is macho. You want to show something, to others, or to yourself. And women can think it just as well as men. The antidote: taking chances is foolish. Nobody at the fence remembers a perfect landing. But everybody remembers a crash. A real professional is the one who flies away, and lands somewhere else.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: “Do it quickly!”; “I can do it!”; “What’s the use?”. The answer: “I can do it!”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "“Do it quickly!”"
+       },
+       {
+        "t": "@g1>Your turn. A friend films with a phone. You think:-0.06",
+        "text": "“I can do it!”"
+       },
+       {
+        "t": "@g1>Your turn. A friend films with a phone. You think: one low pass over the house, that looks great.-0.06",
+        "text": "“What’s the use?”"
+       }
+      ],
+      "q": "A low pass over the house",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A friend films with a phone. You think: one low pass over the house, that looks great. Which thought is that?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Macho. And the antidote is: taking chances is foolish.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,725 @@
+{
+ "id": "jd-8-v4",
+ "module": 8,
+ "n": 4,
+ "type": "Watch out",
+ "title": "“What’s the use?” and how to use the antidotes",
+ "music": 2,
+ "poster": 14,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "“What’s the use?”",
+   "about": "Sam in the left seat, sad, the hands down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.5
+      ],
+      "say": [
+       [
+        "@a2",
+        "@a2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@a1>Thought number {5|five} is the saddest one. Sam learns to fly, and today is a bad day. The landing goes wrong: the airplane is too high, and too fast.+0.04",
+        "pose": "ride",
+        "mood": "sad"
+       },
+       {
+        "t": "@a2+0.1",
+        "mood": "sad",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Thought number {5|five} is the saddest one. Sam learns to fly, and today is a bad day. The landing goes wrong: the airplane is-0.06",
+       "@a2-0.1"
+      ],
+      "text": "Too high, too fast",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a2+0.1",
+       "@end"
+      ],
+      "text": "“What’s the use?”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Thought number {5|five} is the saddest one. Sam learns to fly, and today is a bad day. The landing goes wrong: the airplane is too high, and too fast. And Sam lets the hands sink:",
+     "cite": [
+      "phak-2-5"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "What’s the use? I cannot do anything about it.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-2"
+     ],
+     "voice": "am_puck",
+     "speed": 0.95,
+     "who": "Sam"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Resignation",
+   "about": "The thought, its name and the antidote beside Sam",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "sad",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>Its name: resignation. To resign means to give up. The others will do it. The instructor, the controller, or luck. You sit in the airplane like in a bus. But in this seat, there is only one driver, and that is you. The antidote: I’m+0.04",
+        "pose": "hips",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "!",
+        "name": "“What’s the use?”",
+        "t": 0.05,
+        "q": "Resignation",
+        "tone": "#FF5E1A"
+       },
+       {
+        "k": "✓",
+        "name": "I’m not helpless. I can make a difference.",
+        "t": "@b1>Its name: resignation. To resign means to give up. The others will do it. The instructor, the controller, or luck. You sit in the airplane like in a bus. But in this seat, there is only one driver, and that is you. The antidote: I’m-0.36",
+        "q": "The antidote",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Its name: resignation. To resign means to give up. The others will do it. The instructor, the controller, or luck. You sit in the airplane like in a bus. But in this seat, there is only one driver, and that is you. The antidote: I’m not helpless. I can make a difference.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It makes a difference",
+   "about": "The Cessna goes around: it stops sinking over the runway and climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      1.5,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        60
+       ],
+       "up": 26,
+       "pitch": -1
+      },
+      {
+       "t": "@c1>And really, look:+0.04",
+       "at": [
+        0,
+        190
+       ],
+       "up": 15,
+       "pitch": -1
+      },
+      {
+       "t": "@c1>And really, look: full power,+0.64",
+       "at": [
+        0,
+        280
+       ],
+       "up": 13,
+       "pitch": 7
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        640
+       ],
+       "up": 46,
+       "pitch": 8
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>And really, look:-0.06",
+       "@c1>And really, look: full power, nose up, and the airplane climbs away.+0.04"
+      ],
+      "text": "Full power, climb away",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>And really, look: full power, nose up, and the airplane climbs away.-0.06",
+       "@end"
+      ],
+      "text": "Try it again",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And really, look: full power, nose up, and the airplane climbs away. Sam can try it again, with more time. One hand on the throttle was the difference. There is almost always something that you can do.",
+     "cite": [
+      "afh-9-10",
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The five and their medicine",
+   "about": "A table: five thoughts at the left, five antidotes at the right",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       130,
+       780
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "rows": [
+       {
+        "k": "1",
+        "name": "“Don’t tell me!”",
+        "t": "@d1>Now all {5|five} with their medicine.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "“Do it quickly!”",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "“It won’t happen to me.”",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "“I can do it!”",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me: it could happen to me.-0.06"
+       },
+       {
+        "k": "5",
+        "name": "“What’s the use?”",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me: it could happen to me. I can do it: taking chances is foolish.-0.06"
+       }
+      ],
+      "tone": "hot"
+     },
+     {
+      "type": "letters",
+      "box": [
+       910,
+       130,
+       930
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "rows": [
+       {
+        "k": "✓",
+        "name": "Follow the rules",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "Not so fast. Think first",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "It could happen to me",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "Taking chances is foolish",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me: it could happen to me. I can do it:-0.06",
+        "tone": "#2F9E4F"
+       },
+       {
+        "k": "✓",
+        "name": "I can make a difference",
+        "t": "@d1>Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me: it could happen to me. I can do it: taking chances is foolish. What’s the use: I’m-0.06",
+        "tone": "#2F9E4F"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now all {5|five} with their medicine. Don’t tell me: follow the rules, they are usually right. Do it quickly: not so fast, think first. It won’t happen to me: it could happen to me. I can do it: taking chances is foolish. What’s the use: I’m not helpless, I can make a difference.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Say it out loud",
+   "about": "Maya in the cockpit says a sentence out loud, Sam nods",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@e1>And why out loud? Because a thought in your head is fast. It is gone, before you catch it.+0.04",
+        "mood": "firm",
+        "look": "cam"
+       }
+      ],
+      "say": [
+       [
+        "@e1>And why out loud? Because a thought in your head is fast. It is gone, before you catch it.+0.04",
+        "@e1>And why out loud? Because a thought in your head is fast. It is gone, before you catch it. A sentence that you say is slow. Everybody hears it: your passenger, and you too. It sounds a little funny, and that helps.+0.04"
+       ]
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e1>And why out loud? Because a thought in your head is fast. It is gone, before you catch it. A sentence that you say is slow. Everybody hears it: your passenger,+0.04",
+        "pose": "thumbs",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And why out loud? Because a thought in your head is fast. It is gone, before you catch it.-0.06",
+       "@end"
+      ],
+      "text": "Say it out loud",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And why out loud? Because a thought in your head is fast. It is gone, before you catch it. A sentence that you say is slow. Everybody hears it: your passenger, and you too. It sounds a little funny, and that helps. And one moment to think is often all that you need.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: “Taking chances is foolish”; “I can make a difference”. The answer: “I can make a difference”",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "“Taking chances is foolish”"
+       },
+       {
+        "t": "@g1>Your turn. What is the antidote against:-0.06",
+        "text": "“I can make a difference”"
+       }
+      ],
+      "q": "“What’s the use?”",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. What is the antidote against: what’s the use?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "I’m not helpless. I can make a difference.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

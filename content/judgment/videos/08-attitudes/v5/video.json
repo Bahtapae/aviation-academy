@@ -1,0 +1,979 @@
+{
+ "id": "jd-8-v5",
+ "module": 8,
+ "n": 5,
+ "type": "Your turn",
+ "title": "The game: which thought is speaking?",
+ "music": 3,
+ "poster": 9.0,
+ "verify": [
+  "The people, the airports, the weather reports and the flights in these videos are made up for training. The numbers of the pilots in the stories are examples: work out your own with a flight instructor.",
+  "Engine gauge readings and airplane numbers in the pictures are examples. Use the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "The five again",
+   "about": "Lee beside the five sentences",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       860,
+       130,
+       960
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "1",
+        "name": "“Don’t tell me!”",
+        "t": 0.2
+       },
+       {
+        "k": "2",
+        "name": "“Do it quickly!”",
+        "t": 0.5
+       },
+       {
+        "k": "3",
+        "name": "“It won’t happen to me.”",
+        "t": 0.8
+       },
+       {
+        "k": "4",
+        "name": "“I can do it!”",
+        "t": 1.0999999999999999
+       },
+       {
+        "k": "5",
+        "name": "“What’s the use?”",
+        "t": 1.4
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let us play. You hear a sentence, and you say which of the {5|five} thoughts it is. You have a few seconds each time. Say it out loud, together with its antidote if you know it. Ready?",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sentence 1",
+   "about": "Max says a sentence; then its name: Anti-authority",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "angry",
+      "look": "cam",
+      "say": [
+       [
+        "@q1",
+        "@q1$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@r1+0.1",
+        "pose": "chin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1020,
+       480,
+       640
+      ],
+      "t": [
+       "@q1$+0.1",
+       "@r1-0.1"
+      ],
+      "fs": 32,
+      "a": "@q1$+0.1",
+      "b": "@r1-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@r1+0.05"
+      ],
+      "text": "“I do not need a checklist”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r1+0.1",
+       "@end"
+      ],
+      "text": "Anti-authority",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r1>Anti-authority. Don’t tell me! The antidote:-0.06",
+       "@end"
+      ],
+      "text": "Follow the rules",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q1",
+     "text": "The checklist? I do not need a piece of paper to tell me how to start my own airplane. I have done that a thousand times.",
+     "cite": [
+      "rmh-3-2"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "who": "Max",
+     "wait": 2.6
+    },
+    {
+     "id": "r1",
+     "text": "Anti-authority. Don’t tell me! The antidote: follow the rules. They are usually right.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sentence 2",
+   "about": "Jordan says a sentence; then its name: Invulnerability",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smug",
+      "look": "cam",
+      "say": [
+       [
+        "@q2",
+        "@q2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@r2+0.1",
+        "pose": "chin",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1020,
+       480,
+       640
+      ],
+      "t": [
+       "@q2$+0.1",
+       "@r2-0.1"
+      ],
+      "fs": 32,
+      "a": "@q2$+0.1",
+      "b": "@r2-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@r2+0.05"
+      ],
+      "text": "“Others crash with that”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r2+0.1",
+       "@end"
+      ],
+      "text": "Invulnerability",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r2>Invulnerability. It won’t happen to me. The antidote:-0.06",
+       "@end"
+      ],
+      "text": "It could happen to me.",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q2",
+     "text": "Ice on the wings? Ah, others crash with that. I have never had a problem in all these years.",
+     "cite": [
+      "rmh-3-2"
+     ],
+     "voice": "am_liam",
+     "speed": 0.93,
+     "who": "Jordan",
+     "wait": 2.6
+    },
+    {
+     "id": "r2",
+     "text": "Invulnerability. It won’t happen to me. The antidote: it could happen to me.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q2$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sentence 3",
+   "about": "Maya says a sentence; then its name: Impulsivity",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "fear",
+      "look": "cam",
+      "say": [
+       [
+        "@q3",
+        "@q3$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@r3+0.1",
+        "pose": "stand",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1020,
+       480,
+       640
+      ],
+      "t": [
+       "@q3$+0.1",
+       "@r3-0.1"
+      ],
+      "fs": 32,
+      "a": "@q3$+0.1",
+      "b": "@r3-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@r3+0.05"
+      ],
+      "text": "“Quick, land somewhere!”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r3+0.1",
+       "@end"
+      ],
+      "text": "Impulsivity",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r3>Impulsivity. Do it quickly! The antidote:-0.06",
+       "@end"
+      ],
+      "text": "Not so fast. Think first.",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q3",
+     "text": "The engine sounds strange! Quick, land somewhere, there, no, over there!",
+     "cite": [
+      "rmh-3-2"
+     ],
+     "voice": "af_nova",
+     "speed": 0.92,
+     "who": "Maya",
+     "wait": 2.6
+    },
+    {
+     "id": "r3",
+     "text": "Impulsivity. Do it quickly! The antidote: not so fast. Think first.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q3$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sentence 4",
+   "about": "Sam says a sentence; then its name: Resignation",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "sad",
+      "look": "cam",
+      "say": [
+       [
+        "@q4",
+        "@q4$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@r4+0.1",
+        "pose": "hips",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1020,
+       480,
+       640
+      ],
+      "t": [
+       "@q4$+0.1",
+       "@r4-0.1"
+      ],
+      "fs": 32,
+      "a": "@q4$+0.1",
+      "b": "@r4-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@r4+0.05"
+      ],
+      "text": "“It does not matter”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r4+0.1",
+       "@end"
+      ],
+      "text": "Resignation",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r4>Resignation. What’s the use? The antidote: I’m-0.06",
+       "@end"
+      ],
+      "text": "I can make a difference.",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q4",
+     "text": "We are lost anyway. The controller will notice it some day, or not. It does not matter what I do now.",
+     "cite": [
+      "rmh-3-2"
+     ],
+     "voice": "am_puck",
+     "speed": 0.95,
+     "who": "Sam",
+     "wait": 2.6
+    },
+    {
+     "id": "r4",
+     "text": "Resignation. What’s the use? The antidote: I’m not helpless. I can make a difference.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q4$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sentence 5",
+   "about": "Ana says a sentence; then its name: Macho",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smug",
+      "look": "cam",
+      "say": [
+       [
+        "@q5",
+        "@q5$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@r5+0.1",
+        "pose": "open",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1020,
+       480,
+       640
+      ],
+      "t": [
+       "@q5$+0.1",
+       "@r5-0.1"
+      ],
+      "fs": 32,
+      "a": "@q5$+0.1",
+      "b": "@r5-0.1",
+      "text": "Which one?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.25,
+       "@r5+0.05"
+      ],
+      "text": "“Hold my coffee”",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@r5+0.1",
+       "@end"
+      ],
+      "text": "Macho",
+      "xy": [
+       1340,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@r5>Macho. I can do it! The antidote:-0.06",
+       "@end"
+      ],
+      "text": "Taking chances is foolish.",
+      "xy": [
+       1340,
+       500
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "q5",
+     "text": "A short runway, and wind from the side? And everybody else went home? Hold my coffee.",
+     "cite": [
+      "rmh-3-2"
+     ],
+     "voice": "af_sarah",
+     "speed": 0.94,
+     "who": "Ana",
+     "wait": 2.6
+    },
+    {
+     "id": "r5",
+     "text": "Macho. I can do it! The antidote: taking chances is foolish.",
+     "cite": [
+      "phak-2-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@q5$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Which one is yours?",
+   "about": "Lee smiles; the five sentences",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "thumbs",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       860,
+       130,
+       960
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "1",
+        "name": "“Don’t tell me!”",
+        "t": 0.05
+       },
+       {
+        "k": "2",
+        "name": "“Do it quickly!”",
+        "t": 0.05
+       },
+       {
+        "k": "3",
+        "name": "“It won’t happen to me.”",
+        "t": 0.05
+       },
+       {
+        "k": "4",
+        "name": "“I can do it!”",
+        "t": 0.05
+       },
+       {
+        "k": "5",
+        "name": "“What’s the use?”",
+        "t": 0.05
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@z1>How many did you know? If it was all {5|five}, very good. And if one of these sentences sounded a little like you, even better. Because now you know which one-0.06",
+       "@end"
+      ],
+      "text": "Which one is yours?",
+      "xy": [
+       1340,
+       860
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "z1",
+     "text": "How many did you know? If it was all {5|five}, very good. And if one of these sentences sounded a little like you, even better. Because now you know which one you have to listen for. In the next part, you get tools for the decision itself.",
+     "cite": [
+      "phak-2-5",
+      "rmh-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Pilot Judgment and Risk",
+ "enddemo": "wend",
+ "course": "judgment",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms, land and Cessna (no AI footage). In the pictures of the whole region heights are stretched 2 times, and some airplanes and clouds are drawn larger than life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,939 @@
+{
+ "id": "nv-9-v2",
+ "module": 9,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Odd and even",
+ "music": 3,
+ "poster": 50.5,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "They come from every side",
+   "about": "Two Cessnas fly toward each other over the fields, one of them higher",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -4.6,
+      -3.2,
+      7400
+     ],
+     "t": [
+      -4.8,
+      0.5,
+      5400
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.42,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.6,
+         0.3,
+         5500
+        ],
+        "hdg": 276
+       },
+       {
+        "t": 14,
+        "p": [
+         -5.0,
+         0.55,
+         5500
+        ],
+        "hdg": 276
+       }
+      ],
+      "drop": true
+     },
+     "b": {
+      "k": 0.42,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -7.4,
+         0.7,
+         6400
+        ],
+        "hdg": 96
+       },
+       {
+        "t": 14,
+        "p": [
+         -5.0,
+         0.5,
+         6400
+        ],
+        "hdg": 96
+       }
+      ],
+      "drop": true
+     }
+    },
+    "trees": false,
+    "words": [
+     {
+      "t": [
+       "@a1>Out here, there is no controller who keeps the airplanes apart.+0.04",
+       "@a1>Out here, there is no controller who keeps the airplanes apart. They come from every side. So there is-0.06"
+      ],
+      "text": "From every side",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>Out here, there is no controller who keeps the airplanes apart. They come from every side. So there is-0.06",
+       "@end"
+      ],
+      "text": "A simple rule for heights",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Out here, there is no controller who keeps the airplanes apart. They come from every side. So there is a very simple rule, and it makes sure that they do not meet at the same height.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two halves",
+   "about": "The compass circle in two halves: east blue, west orange",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner}-0.16"
+      ],
+      "svg": "<circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"16\"/><circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M560.0 170.0L560.0 198.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 176.1L624.6 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 194.1L687.2 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 223.6L746.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 263.6L799.1 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 312.9L845.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 370.0L882.2 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 433.2L909.6 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 500.5L926.3 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M960.0 570.0L932.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 639.5L926.3 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 706.8L909.6 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 770.0L882.2 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 827.1L845.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 876.4L799.1 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 916.4L746.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 945.9L687.2 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 963.9L624.6 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M560.0 970.0L560.0 942.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 963.9L495.4 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 945.9L432.8 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 916.4L374.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 876.4L320.9 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 827.1L275.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 770.0L237.8 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 706.8L210.4 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 639.5L193.7 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M160.0 570.0L188.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 500.5L193.7 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 433.2L210.4 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 370.0L237.8 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 312.9L275.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 263.6L320.9 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 223.6L374.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 194.1L432.8 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 176.1L495.4 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"560\" y=\"145\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">N</text><text x=\"560\" y=\"1040\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">S</text><text x=\"120\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">W</text><text x=\"1000\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner}-0.16",
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner} is the east half. Everything from {180|one eight zero} to {359|three five niner}-0.16"
+      ],
+      "svg": "<circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"16\"/><path d=\"M560 170A400 400 0 0 1 560 970Z\" fill=\"#1257C4\" opacity=\".88\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M560.0 170.0L560.0 198.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 176.1L624.6 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 194.1L687.2 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 223.6L746.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 263.6L799.1 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 312.9L845.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 370.0L882.2 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 433.2L909.6 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 500.5L926.3 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M960.0 570.0L932.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 639.5L926.3 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 706.8L909.6 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 770.0L882.2 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 827.1L845.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 876.4L799.1 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 916.4L746.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 945.9L687.2 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 963.9L624.6 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M560.0 970.0L560.0 942.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 963.9L495.4 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 945.9L432.8 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 916.4L374.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 876.4L320.9 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 827.1L275.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 770.0L237.8 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 706.8L210.4 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 639.5L193.7 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M160.0 570.0L188.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 500.5L193.7 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 433.2L210.4 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 370.0L237.8 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 312.9L275.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 263.6L320.9 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 223.6L374.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 194.1L432.8 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 176.1L495.4 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"560\" y=\"145\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">N</text><text x=\"560\" y=\"1040\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">S</text><text x=\"120\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">W</text><text x=\"1000\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">E</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner} is the east half. Everything from {180|one eight zero} to {359|three five niner}-0.16",
+       "@end"
+      ],
+      "svg": "<circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"16\"/><path d=\"M560 170A400 400 0 0 1 560 970Z\" fill=\"#1257C4\" opacity=\".88\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M560 170A400 400 0 0 0 560 970Z\" fill=\"#FF5E1A\" opacity=\".9\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"560\" cy=\"570\" r=\"400\" fill=\"none\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M560.0 170.0L560.0 198.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 176.1L624.6 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 194.1L687.2 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 223.6L746.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 263.6L799.1 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 312.9L845.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 370.0L882.2 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 433.2L909.6 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 500.5L926.3 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M960.0 570.0L932.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M953.9 639.5L926.3 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M935.9 706.8L909.6 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M906.4 770.0L882.2 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M866.4 827.1L845.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M817.1 876.4L799.1 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M760.0 916.4L746.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M696.8 945.9L687.2 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M629.5 963.9L624.6 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M560.0 970.0L560.0 942.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 963.9L495.4 936.3\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 945.9L432.8 919.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 916.4L374.0 892.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 876.4L320.9 855.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 827.1L275.0 809.1\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 770.0L237.8 756.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 706.8L210.4 697.2\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 639.5L193.7 634.6\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M160.0 570.0L188.0 570.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M166.1 500.5L193.7 505.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M184.1 433.2L210.4 442.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M213.6 370.0L237.8 384.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M253.6 312.9L275.0 330.9\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M302.9 263.6L320.9 285.0\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M360.0 223.6L374.0 247.8\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M423.2 194.1L432.8 220.4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M490.5 176.1L495.4 203.7\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"560\" y=\"145\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">N</text><text x=\"560\" y=\"1040\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">S</text><text x=\"120\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">W</text><text x=\"1000\" y=\"590\" text-anchor=\"middle\"  style=\"font:800 56px Archivo;fill:#14181B\">E</text>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Your magnetic course",
+      "xy": [
+       1430,
+       230
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to-0.16",
+       "@end"
+      ],
+      "text": "000 to 179: east",
+      "xy": [
+       1430,
+       430
+      ],
+      "kind": "big",
+      "fs": 62,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@b1>Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner} is the east half. Everything from {180|one eight zero} to-0.16",
+       "@end"
+      ],
+      "text": "180 to 359: west",
+      "xy": [
+       1430,
+       600
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at your magnetic course. Everything from {000|zero zero zero} to {179|one seven niner} is the east half. Everything from {180|one eight zero} to {359|three five niner} is the west half.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Odd and even",
+   "about": "Six height lines: 3,500, 5,500 and 7,500 with airplanes to the right in blue; 4,500, 6,500 and 8,500 with airplanes to the left in orange",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M420.0 900.0L727.5 900.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M760.0 900.0L719.4 925.2L719.4 874.8Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M420.0 900.0L727.5 900.0\" stroke=\"#1257C4\" stroke-width=\"14\" /><path d=\"M160 900H1760\" stroke=\"#1257C4\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(330 900) rotate(90)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#1257C4\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M420.0 640.0L727.5 640.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M760.0 640.0L719.4 665.2L719.4 614.8Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M420.0 640.0L727.5 640.0\" stroke=\"#1257C4\" stroke-width=\"14\" /><path d=\"M160 640H1760\" stroke=\"#1257C4\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(330 640) rotate(90)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#1257C4\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M420.0 380.0L727.5 380.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M760.0 380.0L719.4 405.2L719.4 354.8Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M420.0 380.0L727.5 380.0\" stroke=\"#1257C4\" stroke-width=\"14\" /><path d=\"M160 380H1760\" stroke=\"#1257C4\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(330 380) rotate(90)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#1257C4\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}.-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1500.0 770.0L1192.5 770.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1160.0 770.0L1200.6 744.8L1200.6 795.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 770.0L1192.5 770.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><path d=\"M160 770H1760\" stroke=\"#FF5E1A\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(1590 770) rotate(270)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}. {4,500|four thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1500.0 510.0L1192.5 510.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1160.0 510.0L1200.6 484.8L1200.6 535.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 510.0L1192.5 510.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><path d=\"M160 510H1760\" stroke=\"#FF5E1A\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(1590 510) rotate(270)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}. {4,500|four thousand five hundred}, or {6,500|six thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1500.0 250.0L1192.5 250.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1160.0 250.0L1200.6 224.8L1200.6 275.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 250.0L1192.5 250.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><path d=\"M160 250H1760\" stroke=\"#FF5E1A\" stroke-width=\"4\" stroke-dasharray=\"16 16\" opacity=\".6\"/><g transform=\"translate(1590 250) rotate(270)\"><g transform=\"scale(0.85)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@c1>You fly in the east half? Then take+0.04"
+      ],
+      "text": "In the east half",
+      "xy": [
+       960,
+       540
+      ],
+      "kind": "big",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So-0.16",
+       "@end"
+      ],
+      "text": "3,500",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big",
+      "fs": 54,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}.-0.16",
+       "@end"
+      ],
+      "text": "4,500",
+      "xy": [
+       960,
+       770
+      ],
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "text": "5,500",
+      "xy": [
+       960,
+       640
+      ],
+      "kind": "big",
+      "fs": 54,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}. {4,500|four thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "text": "6,500",
+      "xy": [
+       960,
+       510
+      ],
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "text": "7,500",
+      "xy": [
+       960,
+       380
+      ],
+      "kind": "big",
+      "fs": 54,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}. {4,500|four thousand five hundred}, or {6,500|six thousand five hundred}, or-0.16",
+       "@end"
+      ],
+      "text": "8,500",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take+0.04",
+       "@end"
+      ],
+      "text": "East: odd + 500",
+      "xy": [
+       480,
+       110
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@c1>You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half?+0.04",
+       "@end"
+      ],
+      "text": "West: even + 500",
+      "xy": [
+       1430,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You fly in the east half? Then take an odd number of thousands, plus {500|five hundred}. So {3,500|three thousand five hundred}, or {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred} feet. In the west half? An even number, plus {500|five hundred}. {4,500|four thousand five hundred}, or {6,500|six thousand five hundred}, or {8,500|eight thousand five hundred}.",
+     "cite": [
+      "cfr-91-159",
+      "aim-3-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1,000 feet between them",
+   "about": "Two airplanes from the side pass each other with 1,000 feet between them",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#BFE0F6\"/><path d=\"M0 930C300 900 700 950 1000 925S1700 900 1920 930V1080H0Z\" fill=\"#8DBB6C\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.5)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 260,
+        "y": 760,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1000,
+        "y": 760,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(-1 1)\"><g transform=\"scale(1.5)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1720,
+        "y": 350,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 930,
+        "y": 350,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>So if two airplanes come straight at each other, there are always-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M965.0 510.0L965.0 465.5\" stroke=\"#fff\" stroke-width=\"21\" /><path d=\"M965.0 440.0L984.8 471.9L945.2 471.9Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M965.0 510.0L965.0 465.5\" stroke=\"#14181B\" stroke-width=\"11\" /><path d=\"M965.0 570.0L965.0 614.5\" stroke=\"#fff\" stroke-width=\"21\" /><path d=\"M965.0 640.0L945.2 608.1L984.8 608.1Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M965.0 570.0L965.0 614.5\" stroke=\"#14181B\" stroke-width=\"11\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So if two airplanes come straight at each other, there are always-0.06",
+       "@end"
+      ],
+      "text": "1,000 feet",
+      "xy": [
+       1240,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>So if two airplanes come straight at each other, there are always {1,000|one thousand} feet between them. And you can remember it like this:+0.04",
+       "@end"
+      ],
+      "text": "West = even",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So if two airplanes come straight at each other, there are always {1,000|one thousand} feet between them. And you can remember it like this: west is even. Say it twice: west, even.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where it begins",
+   "about": "From the side: sea level, the ground at 1,450 feet, and a line 3,000 feet above it at 4,450",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#BFE0F6\"/><rect y=\"960\" width=\"1920\" height=\"120\" fill=\"#5FA8E0\"/><path d=\"M0 760C300 740 700 780 1000 755S1700 740 1920 760V960H0Z\" fill=\"#8DBB6C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>When does the rule count? In cruise, more than {3,000|three thousand} feet above the ground. Above the ground, not above the sea! Our fields lie at-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M420.0 960.0L420.0 796.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M420.0 764.0L445.2 804.6L394.8 804.6Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M420.0 960.0L420.0 796.5\" stroke=\"#1257C4\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>When does the rule count? In cruise,+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M960.0 755.0L960.0 389.1\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M960.0 352.0L988.8 398.4L931.2 398.4Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 755.0L960.0 389.1\" stroke=\"#FF5E1A\" stroke-width=\"16\" /><path d=\"M0 345H1920\" stroke=\"#FF5E1A\" stroke-width=\"9\" stroke-dasharray=\"30 20\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>When does the rule count? In cruise,+0.24",
+       "@end"
+      ],
+      "text": "3,000 feet above the ground",
+      "xy": [
+       1390,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>When does the rule count? In cruise, more than {3,000|three thousand} feet above the ground. Above the ground, not above the sea! Our fields lie at-0.06",
+       "@end"
+      ],
+      "text": "1,450",
+      "xy": [
+       600,
+       870
+      ],
+      "kind": "big",
+      "fs": 56,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e1>When does the rule count? In cruise, more than {3,000|three thousand} feet above the ground. Above the ground, not above the sea! Our fields lie at {1,450|one thousand four hundred fifty} feet. So here it begins at-0.16",
+       "@end"
+      ],
+      "text": "From 4,450 feet",
+      "xy": [
+       420,
+       250
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "Sea level",
+      "xy": [
+       1700,
+       1015
+      ],
+      "kind": "big",
+      "fs": 46
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "When does the rule count? In cruise, more than {3,000|three thousand} feet above the ground. Above the ground, not above the sea! Our fields lie at {1,450|one thousand four hundred fifty} feet. So here it begins at {4,450|four thousand four hundred fifty}.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your trip: 286, west, even",
+   "about": "A list: magnetic course with a check, heading with a cross, true course with a cross; then the three heights",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       110,
+       260,
+       900
+      ],
+      "t": 0.2,
+      "fs": 62,
+      "items": [
+       {
+        "t": "@f1>And be careful.+0.04",
+        "name": "Magnetic course",
+        "ok": true,
+        "vt": "@f1>And be careful.+0.04"
+       },
+       {
+        "t": "@f1>And be careful. It is the magnetic course.+0.04",
+        "name": "Heading",
+        "ok": false,
+        "vt": "@f1>And be careful. It is the magnetic course.+0.04"
+       },
+       {
+        "t": "@f1>And be careful. It is the magnetic course. Not the heading,+0.04",
+        "name": "True course",
+        "ok": false,
+        "vt": "@f1>And be careful. It is the magnetic course. Not the heading,+0.04"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@f1>And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course-0.16"
+      ],
+      "text": "Be careful!",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f1>And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course-0.16",
+       "@end"
+      ],
+      "text": "286: west, even",
+      "xy": [
+       1430,
+       290
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@f1>And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course {286|two eight six}. That is west. So-0.06",
+       "@end"
+      ],
+      "text": "4,500",
+      "xy": [
+       1430,
+       690
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@f1>And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course {286|two eight six}. That is west. So {4,500|four thousand five hundred}, or-0.06",
+       "@end"
+      ],
+      "text": "6,500",
+      "xy": [
+       1430,
+       570
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@f1>And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course {286|two eight six}. That is west. So {4,500|four thousand five hundred}, or {6,500|six thousand five hundred}, or-0.06",
+       "@end"
+      ],
+      "text": "8,500",
+      "xy": [
+       1430,
+       450
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And be careful. It is the magnetic course. Not the heading, and not the true course. Your trip: magnetic course {286|two eight six}. That is west. So {4,500|four thousand five hundred}, or {6,500|six thousand five hundred}, or {8,500|eight thousand five hundred}.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The question: magnetic course 106; the answer: odd",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(460 200)\"><rect width=\"1000\" height=\"260\" rx=\"26\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/></g>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Odd or even?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>Your turn. The way home: magnetic course-0.16",
+       "@end"
+      ],
+      "text": "Magnetic course 106°",
+      "xy": [
+       960,
+       335
+      ],
+      "kind": "big",
+      "fs": 82
+     },
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "Odd: 5,500 or 7,500",
+      "xy": [
+       960,
+       720
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The way home: magnetic course {106|one zero six}. Odd or even?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Odd: {5,500|five thousand five hundred}, or {7,500|seven thousand five hundred}.",
+     "cite": [
+      "cfr-91-159"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

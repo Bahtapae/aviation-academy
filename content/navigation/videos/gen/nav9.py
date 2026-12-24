@@ -37,7 +37,7 @@ def v1():
 
 
 def v2():
-    v = NAV(F + '/v2', 9, 2, 'Key terms', 'Odd and even', music=3, poster=66); S, E = v.S, v.E
+    v = NAV(F + '/v2', 9, 2, 'Key terms', 'Odd and even', music=3, poster=50.5); S, E = v.S, v.E
     a1 = v.n('a1', 'Out here, there is no controller who keeps the airplanes apart. They come from every side. So there is a very simple rule, and it makes sure that they do not meet at the same height.', 'cfr-91-159')
     v.sh('SCENE', 'They come from every side', 'Two Cessnas fly toward each other over the fields, one of them higher', nav(cam((-4.6, -3.2, 7400), (-4.8, .5, 5400), 52), {'you': fly((0, (-2.6, .3, 5500), 276), (14, (-5.0, .55, 5500), 276), k=.42, drop=True), 'b': fly((0, (-7.4, .7, 6400), 96), (14, (-5.0, .5, 6400), 96), k=.42, drop=True)}, trees=False, words=[lab([S('a1', 'They come'), S('a1', 'a very simple', -.1)], 'From every side', y=150, fs=66), lab([S('a1', 'a very simple', -.1), '@end'], 'A simple rule for heights', y=150, kind='big hot', fs=70)]), [a1], sfx=[snd('engine', -22)])
     b1 = v.n('b1', 'Look at your magnetic course. Everything from ~000 to ~179 is the east half. Everything from ~180 to ~359 is the west half.', 'cfr-91-159')
@@ -58,7 +58,7 @@ def v2():
 
 
 def v3():
-    v = NAV(F + '/v3', 9, 3, 'How it works', 'How high over the Ridge?', music=4, poster=70); S, E = v.S, v.E
+    v = NAV(F + '/v3', 9, 3, 'How it works', 'How high over the Ridge?', music=4, poster=53); S, E = v.S, v.E
     a1 = v.n('a1', 'Three heights are allowed for your trip: 4,500, 6,500 and 8,500 feet. Which one is the best? Ask the mountains first. Your chart knows how high they are.', 'cfr-91-159', 'cfr-91-119')
     LD = PR9.land(); L_ = lambda ft, col=INK9: PR9.level(ft, col)
     FT = lambda t, ft, x=300, **kw: lab(t, f'{ft:,}', x=x, y=PR9.y(ft), fs=50, **kw)
@@ -83,7 +83,7 @@ def log9(T, box=(60, 210, 1800), fs=46, **kw):
     """the practice leg's log; T: when each column shows (name, compass, miles, minutes, fuel, plan), a number or a list of five times (ground, climb, pass, elevator, Cedar Flats)"""
     N = [('Aviationary', '', '', '', '1.3', '10:00'), ('Top of climb', '299', '11.6', '9', '1.8', '10:09'), ('Ridge Pass', '299', '1.6', '1', '0.2', '10:10'), ('Grain elevator', '299', '11.6', '8', '1.1', '10:18'), ('Cedar Flats', '299', '2.3', '1.5', '0.2', '10:19')]
     at = lambda c, r: (T[c][r] if isinstance(T[c], (list, tuple)) else T[c])
-    cell = lambda t, x: c9(.05, '\u00a0') if isinstance(t, int) and t == 99 else c9(t, x)  # 99 = this box stays empty
+    cell = lambda t, x: c9(-9, '\u00a0') if isinstance(t, int) and t == 99 else c9(t, x)  # 99 = this box stays empty
     return nlog(list(box), HEAD9, [[cell(at(c, r), N[r][c]) for c in range(6)] + [cell(99, '')] for r in range(5)], W9, fs=fs, **kw)
 
 
@@ -129,10 +129,10 @@ def v4():
 
 
 def v5():
-    v = NAV(F + '/v5', 9, 5, 'Mistakes and recap', 'Before you start the engine', music=1, poster=36); S, E = v.S, v.E
+    v = NAV(F + '/v5', 9, 5, 'Mistakes and recap', 'Before you start the engine', music=1, poster=62); S, E = v.S, v.E
     a1 = v.n('a1', 'Your log is ready. Before you start the engine, two things are left. Somebody must know where you go. And you need a plan B, for the day when it does not work.', 'phak-16-21', 'cfr-91-103')
     v.sh('SCENE', 'Two things are left', 'The Cessna on the ramp; two lines: somebody must know, plan B', ramp9(words=[lab([.2, S('a1', 'Somebody')], 'Your log is ready', y=870, fs=66), lab([S('a1', 'Somebody'), '@end'], '1  Somebody must know', y=870, fs=62), lab([S('a1', 'a plan B', -.1), '@end'], '2  Plan B', y=985, fs=62)]), [a1], sfx=[snd('wind', -26)])
-    b1 = v.n('b1', 'One: the flight plan. For a flight like yours, the law does not ask for it. But file it anyway. If you do not arrive, people begin to look for you, and they know where. That can save your life.', 'phak-16-21', 'aim-6-2-6')
+    b1 = v.n('b1', 'One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours, the law does not ask for it. But file it anyway. If you do not arrive, people begin to look for you, and they know where. That can save your life.', 'phak-16-21', 'aim-6-2-6')
     v.sh('TEACH', 'The flight plan', 'A sheet: who, which airplane, which way, how long, how much fuel, how many people', flat('sky', marks=[html([.1, '@end'], PAPER9(140, 190, 760, 760, txt(380, 96, 'FLIGHT PLAN', 62) + ''.join(txt(60, 200 + 88 * i, s, 46, INK9, 750, 'start') + f'<path d="M400 {208 + 88 * i}H700" stroke="#8C979F" stroke-width="5"/>' for i, s in enumerate(('Airplane', 'From', 'To', 'Time', 'Fuel', 'People')))))], words=[lab([S('b1', 'the law does'), S('b1', 'If you do')], 'Not required, but smart', x=1420, y=360, fs=54), lab([S('b1', 'If you do'), '@end'], 'If you do not arrive:', x=1420, y=360, fs=54), lab([S('b1', 'people begin'), '@end'], 'they look for you', x=1420, y=480, kind='big hot', fs=62)]), [b1], sfx=QUIET)
     c1 = v.n('c1', 'You give it to Flight Service, by phone or online. That is called filing. After takeoff, you open it by radio. And after the landing, you close it, best by phone.', 'phak-16-21', 'aim-5-1-4', 'aim-5-1-14')
     v.sh('TEACH', 'File, open, close', 'Three steps from left to right: file on the ground, open after takeoff, close after landing', flat('sky', marks=[html([S('c1', 'You give it', .2), '@end'], tile9(130, 330, 500, 400, PAPER9(150, 60, 200, 270, ''.join(f'<path d="M30 {60 + 44 * i}H170" stroke="#8C979F" stroke-width="10"/>' for i in range(5))), '#EAF6FD')), html([S('c1', 'After takeoff'), '@end'], arr(640, 530, 704, 530, INK9, 12) + tile9(710, 330, 500, 400, at_(250, 210, '<g transform="rotate(-10)">' + sideplane(1.3) + '</g>'), '#EAF6FD')), html([S('c1', 'And after the'), '@end'], arr(1220, 530, 1284, 530, INK9, 12) + tile9(1290, 330, 500, 400, '<path d="M0 320H500V374A26 26 0 0 1 474 400H26A26 26 0 0 1 0 374Z" fill="#8C979F"/>' + at_(250, 274, sideplane(1.3)), '#EAF6FD'))], words=[lab([S('c1', 'filing', -.2), '@end'], '1  File', x=380, y=820, fs=66), lab([S('c1', 'you open it', -.1), '@end'], '2  Open', x=960, y=820, fs=66), lab([S('c1', 'you close it', -.1), '@end'], '3  Close', x=1540, y=820, kind='big hot', fs=66), lab([.2, '@end'], 'Flight Service', y=170, fs=66)]), [c1], sfx=QUIET)

@@ -1,0 +1,779 @@
+{
+ "id": "nv-9-v5",
+ "module": 9,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Before you start the engine",
+ "music": 1,
+ "poster": 62,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two things are left",
+   "about": "The Cessna on the ramp; two lines: somebody must know, plan B",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -0.0815,
+      0.1475,
+      1459
+     ],
+     "t": [
+      -0.103,
+      0.178,
+      1452.5
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -0.095,
+         0.165,
+         1450
+        ],
+        "hdg": 300
+       }
+      ],
+      "prop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@a1>Your log is ready. Before you start the engine, two things are left.+0.04"
+      ],
+      "text": "Your log is ready",
+      "xy": [
+       960,
+       870
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@a1>Your log is ready. Before you start the engine, two things are left.+0.04",
+       "@end"
+      ],
+      "text": "1  Somebody must know",
+      "xy": [
+       960,
+       870
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>Your log is ready. Before you start the engine, two things are left. Somebody must know where you go. And you need-0.06",
+       "@end"
+      ],
+      "text": "2  Plan B",
+      "xy": [
+       960,
+       985
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Your log is ready. Before you start the engine, two things are left. Somebody must know where you go. And you need a plan B, for the day when it does not work.",
+     "cite": [
+      "phak-16-21",
+      "cfr-91-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The flight plan",
+   "about": "A sheet: who, which airplane, which way, how long, how much fuel, how many people",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(140 190)\"><rect x=\"10\" y=\"12\" width=\"760\" height=\"760\" rx=\"14\" fill=\"#14181B\" opacity=\".18\"/><rect width=\"760\" height=\"760\" rx=\"14\" fill=\"#FFFDF4\" stroke=\"#14181B\" stroke-width=\"6\"/><text x=\"380\" y=\"96\" text-anchor=\"middle\"  style=\"font:800 62px Archivo;fill:#14181B\">FLIGHT PLAN</text><text x=\"60\" y=\"200\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">Airplane</text><path d=\"M400 208H700\" stroke=\"#8C979F\" stroke-width=\"5\"/><text x=\"60\" y=\"288\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">From</text><path d=\"M400 296H700\" stroke=\"#8C979F\" stroke-width=\"5\"/><text x=\"60\" y=\"376\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">To</text><path d=\"M400 384H700\" stroke=\"#8C979F\" stroke-width=\"5\"/><text x=\"60\" y=\"464\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">Time</text><path d=\"M400 472H700\" stroke=\"#8C979F\" stroke-width=\"5\"/><text x=\"60\" y=\"552\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">Fuel</text><path d=\"M400 560H700\" stroke=\"#8C979F\" stroke-width=\"5\"/><text x=\"60\" y=\"640\" text-anchor=\"start\"  style=\"font:750 46px Archivo;fill:#14181B\">People</text><path d=\"M400 648H700\" stroke=\"#8C979F\" stroke-width=\"5\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours,+0.04",
+       "@b1>One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours, the law does not ask for it. But file it anyway.+0.04"
+      ],
+      "text": "Not required, but smart",
+      "xy": [
+       1420,
+       360
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours, the law does not ask for it. But file it anyway.+0.04",
+       "@end"
+      ],
+      "text": "If you do not arrive:",
+      "xy": [
+       1420,
+       360
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours, the law does not ask for it. But file it anyway. If you do not arrive,+0.04",
+       "@end"
+      ],
+      "text": "they look for you",
+      "xy": [
+       1420,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: the flight plan. It says which airplane, from where to where, how long, how much fuel, and how many people. For a flight like yours, the law does not ask for it. But file it anyway. If you do not arrive, people begin to look for you, and they know where. That can save your life.",
+     "cite": [
+      "phak-16-21",
+      "aim-6-2-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "File, open, close",
+   "about": "Three steps from left to right: file on the ground, open after takeoff, close after landing",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1+0.2",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(130 330)\"><rect width=\"500\" height=\"400\" rx=\"26\" fill=\"#EAF6FD\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(150 60)\"><rect x=\"10\" y=\"12\" width=\"200\" height=\"270\" rx=\"14\" fill=\"#14181B\" opacity=\".18\"/><rect width=\"200\" height=\"270\" rx=\"14\" fill=\"#FFFDF4\" stroke=\"#14181B\" stroke-width=\"6\"/><path d=\"M30 60H170\" stroke=\"#8C979F\" stroke-width=\"10\"/><path d=\"M30 104H170\" stroke=\"#8C979F\" stroke-width=\"10\"/><path d=\"M30 148H170\" stroke=\"#8C979F\" stroke-width=\"10\"/><path d=\"M30 192H170\" stroke=\"#8C979F\" stroke-width=\"10\"/><path d=\"M30 236H170\" stroke=\"#8C979F\" stroke-width=\"10\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You give it to Flight Service, by phone or online. That is called filing.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M640.0 530.0L676.2 530.0\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M704.0 530.0L669.2 551.6L669.2 508.4Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M640.0 530.0L676.2 530.0\" stroke=\"#14181B\" stroke-width=\"12\" /><g transform=\"translate(710 330)\"><rect width=\"500\" height=\"400\" rx=\"26\" fill=\"#EAF6FD\" stroke=\"#fff\" stroke-width=\"8\"/><g transform=\"translate(250 210) rotate(0)\"><g transform=\"rotate(-10)\"><g transform=\"scale(1.3)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You give it to Flight Service, by phone or online. That is called filing. After takeoff, you open it by radio.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1220.0 530.0L1256.2 530.0\" stroke=\"#fff\" stroke-width=\"22\" /><path d=\"M1284.0 530.0L1249.2 551.6L1249.2 508.4Z\" fill=\"#14181B\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1220.0 530.0L1256.2 530.0\" stroke=\"#14181B\" stroke-width=\"12\" /><g transform=\"translate(1290 330)\"><rect width=\"500\" height=\"400\" rx=\"26\" fill=\"#EAF6FD\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 320H500V374A26 26 0 0 1 474 400H26A26 26 0 0 1 0 374Z\" fill=\"#8C979F\"/><g transform=\"translate(250 274) rotate(0)\"><g transform=\"scale(1.3)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You give it to Flight Service, by phone or online. That is called-0.16",
+       "@end"
+      ],
+      "text": "1  File",
+      "xy": [
+       380,
+       820
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>You give it to Flight Service, by phone or online. That is called filing. After takeoff,-0.06",
+       "@end"
+      ],
+      "text": "2  Open",
+      "xy": [
+       960,
+       820
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>You give it to Flight Service, by phone or online. That is called filing. After takeoff, you open it by radio. And after the landing,-0.06",
+       "@end"
+      ],
+      "text": "3  Close",
+      "xy": [
+       1540,
+       820
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Flight Service",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You give it to Flight Service, by phone or online. That is called filing. After takeoff, you open it by radio. And after the landing, you close it, best by phone.",
+     "cite": [
+      "phak-16-21",
+      "aim-5-1-4",
+      "aim-5-1-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Never forget to close it",
+   "about": "A clock: 30 minutes after the planned arrival the search begins",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(470 560) rotate(0)\"><circle r=\"330\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"13\"/><path d=\"M0.0 -280.0L0.0 -312.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M140.0 -242.5L156.0 -270.2\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M242.5 -140.0L270.2 -156.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M280.0 -0.0L312.0 -0.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M242.5 140.0L270.2 156.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M140.0 242.5L156.0 270.2\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M0.0 280.0L0.0 312.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M-140.0 242.5L-156.0 270.2\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M-242.5 140.0L-270.2 156.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M-280.0 0.0L-312.0 0.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M-242.5 -140.0L-270.2 -156.0\" stroke=\"#14181B\" stroke-width=\"9\"/><path d=\"M-140.0 -242.5L-156.0 -270.2\" stroke=\"#14181B\" stroke-width=\"9\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Never forget the closing.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(470 560) rotate(0)\"><path d=\"M0 0L239.3 106.6L226.9 131.0L212.0 154.0L194.7 175.3L175.3 194.7L154.0 212.0L131.0 226.9L106.6 239.3L81.0 249.2L54.5 256.3L27.4 260.6L0.0 262.0L-27.4 260.6L-54.5 256.3L-81.0 249.2L-106.6 239.3L-131.0 226.9L-154.0 212.0L-175.3 194.7L-194.7 175.3L-212.0 154.0L-226.9 131.0L-239.3 106.6L-249.2 81.0L-256.3 54.5L-260.6 27.4L-262.0 0.0L-260.6 -27.4L-256.3 -54.5L-249.2 -81.0L-239.3 -106.6Z\" fill=\"#FF5E1A\" opacity=\".85\"/></g><text x=\"470\" y=\"720\" text-anchor=\"middle\"  style=\"font:800 74px Archivo;fill:#14181B\">30 min</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(470 560) rotate(0)\"><path d=\"M0 0L239.3 106.6\" stroke=\"#14181B\" stroke-width=\"15\" stroke-linecap=\"round\"/><circle r=\"20\" fill=\"#14181B\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Never forget-0.06",
+       "@end"
+      ],
+      "text": "Close it!",
+      "xy": [
+       1390,
+       260
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@d1>Never forget the closing. {30|thirty} minutes after your planned arrival,+0.04",
+       "@end"
+      ],
+      "text": "30 minutes late: they search",
+      "xy": [
+       1390,
+       440
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Never forget the closing. {30|thirty} minutes after your planned arrival, they begin to search for you.+0.04",
+       "@end"
+      ],
+      "text": "The tower does not do it",
+      "xy": [
+       1390,
+       580
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>Never forget the closing. {30|thirty} minutes after your planned arrival, they begin to search for you. A tower does not close it for you.+0.04",
+       "@end"
+      ],
+      "text": "Keys on the flight plan",
+      "xy": [
+       1390,
+       720
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Never forget the closing. {30|thirty} minutes after your planned arrival, they begin to search for you. A tower does not close it for you. So put your car keys on the flight plan, or find your own trick.",
+     "cite": [
+      "aim-5-1-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Plan B",
+   "about": "The chart with the course to Cedar Flats; then an arrow to Northfork in the north",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.7,
+      "view": [
+       -36.0,
+       -4.0,
+       12.0,
+       23.0
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@e1>Two: plan B. What if there is a cloud in the pass? Then you turn around, and that is right. But where do you go? Choose a second airport now, while you sit at your table, and not in the air. For this trip:-0.16",
+         null
+        ],
+        "pts": [
+         [
+          -9.6,
+          1.0
+         ],
+         [
+          -3,
+          21
+         ]
+        ],
+        "tone": "blue",
+        "d": 1.6
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@e1>Two: plan B. What if there is a cloud in the pass? Then you turn around, and that is right. But where do you go? Choose a second airport now, while you sit at your table, and not in the air. For this trip:+0.44",
+         null
+        ],
+        "x": -3,
+        "y": 21,
+        "r": 66,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Two:-0.06",
+       "@end"
+      ],
+      "text": "Plan B",
+      "xy": [
+       380,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Two: plan B. What if there is a cloud in the pass? Then you turn around, and that is right. But where do you go? Choose a second airport now, while you sit at your table, and not in the air. For this trip:+0.24",
+       "@end"
+      ],
+      "text": "Northfork",
+      "xy": [
+       1480,
+       230
+      ],
+      "kind": "big",
+      "fs": 60,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Two: plan B. What if there is a cloud in the pass? Then you turn around, and that is right. But where do you go? Choose a second airport now, while you sit at your table, and not in the air. For this trip: Northfork, in the north. In module {15|fifteen}, you will need it.",
+     "cite": [
+      "cfr-91-103",
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Ready",
+   "about": "A list with checks: chart folded, log on the knee, pencil, watch, frequencies",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       430,
+       220,
+       1060
+      ],
+      "t": 0.2,
+      "fs": 66,
+      "items": [
+       {
+        "t": "@f1>Then make your cockpit ready.+0.04",
+        "name": "Chart: course on top",
+        "ok": true,
+        "vt": "@f1>Then make your cockpit ready.+0.04"
+       },
+       {
+        "t": "@f1>Then make your cockpit ready. The chart is folded, with your course on top.+0.04",
+        "name": "Log on your knee",
+        "ok": true,
+        "vt": "@f1>Then make your cockpit ready. The chart is folded, with your course on top.+0.04"
+       },
+       {
+        "t": "@f1>Then make your cockpit ready. The chart is folded, with your course on top. The log is on your knee.+0.04",
+        "name": "Pencil and watch",
+        "ok": true,
+        "vt": "@f1>Then make your cockpit ready. The chart is folded, with your course on top. The log is on your knee.+0.04"
+       },
+       {
+        "t": "@f1>Then make your cockpit ready. The chart is folded, with your course on top. The log is on your knee. Pencil, watch,-0.06",
+        "name": "Frequencies",
+        "ok": true,
+        "vt": "@f1>Then make your cockpit ready. The chart is folded, with your course on top. The log is on your knee. Pencil, watch,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Cockpit ready",
+      "xy": [
+       960,
+       125
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Then make your cockpit ready. The chart is folded, with your course on top. The log is on your knee. Pencil, watch, frequencies: all of it in reach. In the air, you should never have to look for anything.",
+     "cite": [
+      "phak-16-16",
+      "phak-16-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The question after the landing; the answer: close the flight plan",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       640,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "What is open?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "You have landed",
+      "xy": [
+       960,
+       340
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "The flight plan!",
+      "xy": [
+       960,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You landed, and you tied down the airplane. What is still open?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "Your flight plan. Close it!",
+     "cite": [
+      "aim-5-1-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

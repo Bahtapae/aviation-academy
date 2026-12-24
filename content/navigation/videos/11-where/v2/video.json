@@ -1,0 +1,787 @@
+{
+ "id": "nv-11-v2",
+ "module": 11,
+ "n": 2,
+ "type": "Key terms",
+ "title": "A line and a point",
+ "music": 3,
+ "poster": 50,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Lines and points",
+   "about": "Out of the window: a river, a highway and a town",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -5.6,
+      -5.6,
+      4200
+     ],
+     "t": [
+      -2.3860619515673034,
+      -1.7697777844051097,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.242787609686539,
+         -6.3660444431189775,
+         4200
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 20,
+        "p": [
+         -6.178508848717885,
+         -6.2894399988070795,
+         4200
+        ],
+        "hdg": 40
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Before you practice, one idea that helps you all your life. Some things on the ground-0.06",
+       "@end"
+      ],
+      "text": "Lines",
+      "xy": [
+       500,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Before you practice, one idea that helps you all your life. Some things on the ground are lines. Others-0.06",
+       "@end"
+      ],
+      "text": "Points",
+      "xy": [
+       1420,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Before you practice, one idea that helps you all your life. Some things on the ground+0.34",
+       "@end"
+      ],
+      "text": "Highway",
+      "p": [
+       -2.94,
+       -4.38,
+       1353
+      ],
+      "dx": 90,
+      "dy": 150,
+      "fs": 54
+     },
+     {
+      "t": [
+       "@a1>Before you practice, one idea that helps you all your life. Some things on the ground are lines. Others+0.34",
+       "@end"
+      ],
+      "text": "Town",
+      "p": [
+       -2.1,
+       -2.2,
+       1480
+      ],
+      "dx": 60,
+      "dy": -170,
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before you practice, one idea that helps you all your life. Some things on the ground are lines. Others are points. Both help you to find your place. But they tell you very different things.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A line: half an answer",
+   "about": "The chart with interstate 9 marked; the airplane stands at three different places on it, with question marks",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.3,
+      "view": [
+       -26.5,
+       -9.94,
+       19.5,
+       15.94
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         "@b1",
+         null
+        ],
+        "pts": [
+         [
+          2.8,
+          -22
+         ],
+         [
+          -2.6,
+          -6.5
+         ],
+         [
+          -3.9,
+          4
+         ],
+         [
+          -4.5,
+          19.4
+         ],
+         [
+          -5.8,
+          32
+         ]
+        ],
+        "tone": "hot",
+        "d": 1.2
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@b1>A highway is a line. A river is a line. If you are above one, you know: I am somewhere on it.-0.06",
+         null
+        ],
+        "x": -1.0,
+        "y": -11,
+        "r": 60,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@b1>A highway is a line. A river is a line. If you are above one, you know: I am somewhere on it.+0.24",
+         null
+        ],
+        "x": -3.9,
+        "y": 4,
+        "r": 60,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@b1>A highway is a line. A river is a line. If you are above one, you know: I am somewhere on it.+0.54",
+         null
+        ],
+        "x": -4.3,
+        "y": 13.5,
+        "r": 60,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1",
+       "@end"
+      ],
+      "text": "A line",
+      "xy": [
+       400,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>A highway is a line. A river is a line. If you are above one, you know: I am-0.06",
+       "@end"
+      ],
+      "text": "Somewhere on it",
+      "xy": [
+       400,
+       270
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>A highway is a line. A river is a line. If you are above one, you know: I am somewhere on it. But where? It is {70|seventy} miles long. And every mile of it looks the same. So a line alone is only-0.06",
+       "@end"
+      ],
+      "text": "Half an answer",
+      "xy": [
+       400,
+       390
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A highway is a line. A river is a line. If you are above one, you know: I am somewhere on it. But where? It is {70|seventy} miles long. And every mile of it looks the same. So a line alone is only half an answer.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two lines: a point",
+   "about": "The chart: interstate 9 and Ridge Creek; where they cross, a ring",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.4,
+      "view": [
+       -10.7,
+       -6.42,
+       4.3,
+       2.02
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          -2.6,
+          -6.5
+         ],
+         [
+          -3.3,
+          -1.75
+         ],
+         [
+          -3.9,
+          4
+         ]
+        ],
+        "tone": "hot",
+        "d": 0.1
+       },
+       {
+        "t": [
+         "@c1>But look what happens, if a second line crosses it. The highway,+0.04",
+         null
+        ],
+        "pts": [
+         [
+          -11,
+          -0.2
+         ],
+         [
+          -8.4,
+          -1.1
+         ],
+         [
+          -5.6,
+          -2.0
+         ],
+         [
+          -2.6,
+          -2.9
+         ],
+         [
+          -1.7,
+          -2.98
+         ]
+        ],
+        "tone": "blue",
+        "d": 1.0
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@c1>But look what happens, if a second line crosses it. The highway, and the river. Follow both with your finger. They meet in-0.06",
+         null
+        ],
+        "x": -3.06,
+        "y": -2.76,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But look what happens, if a second line crosses it. The highway, and the river. Follow both with your finger. They meet in only one place.+0.04",
+       "@end"
+      ],
+      "text": "Two lines: a point",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But look what happens, if a second line crosses it. The highway, and the river. Follow both with your finger. They meet in only one place. Two lines that cross make a point. Now you have the whole answer.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Good checkpoints",
+   "about": "Three pictures: road over river, railroad over highway, a single lake",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings:+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(130 270)\"><rect width=\"500\" height=\"440\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 250C150 200 330 320 500 240\" stroke=\"#5FA8E0\" stroke-width=\"52\" fill=\"none\"/><path d=\"M230 0L280 440\" stroke=\"#fff\" stroke-width=\"40\"/><path d=\"M230 0L280 440\" stroke=\"#5B656D\" stroke-width=\"28\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings: a road over a river,+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(710 270)\"><rect width=\"500\" height=\"440\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 300L500 190\" stroke=\"#fff\" stroke-width=\"44\"/><path d=\"M0 300L500 190\" stroke=\"#5B656D\" stroke-width=\"32\"/><path d=\"M170 0L320 440\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M153 6L187 -6\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M167 46L201 34\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M180 86L214 74\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M194 126L228 114\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M208 166L242 154\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M221 206L255 194\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M235 246L269 234\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M248 286L282 274\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M262 326L296 314\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M276 366L310 354\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M289 406L323 394\" stroke=\"#14181B\" stroke-width=\"8\"/><path d=\"M303 446L337 434\" stroke=\"#14181B\" stroke-width=\"8\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that+0.04",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(1290 270)\"><rect width=\"500\" height=\"440\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M90 240C110 130 230 110 320 140S440 220 390 300S190 350 130 320S70 300 90 240Z\" fill=\"#7CC0EA\" stroke=\"#1D5FA8\" stroke-width=\"6\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Good checkpoints",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings:+0.04",
+       "@d1>Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that exists only once: the lake, the pass, the elevator.+0.04"
+      ],
+      "text": "Crossings",
+      "xy": [
+       670,
+       800
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that+0.04",
+       "@d1>Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that exists only once: the lake, the pass, the elevator.+0.04"
+      ],
+      "text": "Only once",
+      "xy": [
+       1540,
+       800
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that exists only once: the lake, the pass, the elevator. Remember this idea. In the next module,-0.06",
+       "@end"
+      ],
+      "text": "Soon: a line from a radio",
+      "xy": [
+       960,
+       880
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now you know why good checkpoints are crossings: a road over a river, or a railroad over a highway. Or something that exists only once: the lake, the pass, the elevator. Remember this idea. In the next module, a radio gives you such a line, straight through the air. And two of these lines give you a point.",
+     "cite": [
+      "phak-16-12",
+      "phak-16-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How far away?",
+   "about": "From the side: the airplane 3,000 feet up; a line goes down at half of a right angle; the point on the ground is half a mile away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#BFE0F6\"/><path d=\"M0 880H1920V1080H0Z\" fill=\"#8DBB6C\"/><g transform=\"translate(620 330) rotate(0)\"><g transform=\"scale(1.0)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M620.0 400.0L620.0 843.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M620.0 876.0L594.8 835.4L645.2 835.4Z\" fill=\"#1257C4\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M620.0 400.0L620.0 843.5\" stroke=\"#1257C4\" stroke-width=\"14\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly {3,000|three thousand} feet above the ground. That is half a mile.+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M660 370L1160 870\" stroke=\"#FF5E1A\" stroke-width=\"14\" stroke-dasharray=\"30 18\"/><path d=\"M620 440A110 110 0 0 0 698 408\" stroke=\"#14181B\" stroke-width=\"8\" fill=\"none\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly {3,000|three thousand} feet above the ground. That is half a mile. Look down at half: exactly between the horizon and straight down. What you see there+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M630.0 930.0L1127.5 930.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1160.0 930.0L1119.4 955.2L1119.4 904.8Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M630.0 930.0L1127.5 930.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly-0.06",
+       "@end"
+      ],
+      "text": "3,000 ft: half a mile",
+      "xy": [
+       330,
+       620
+      ],
+      "kind": "big",
+      "fs": 50,
+      "color": "blue"
+     },
+     {
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly {3,000|three thousand} feet above the ground. That is half a mile.+0.04",
+       "@end"
+      ],
+      "text": "Half way down",
+      "xy": [
+       1130,
+       560
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1>And how far away is something? Here is a trick. You fly {3,000|three thousand} feet above the ground. That is half a mile. Look down at half: exactly between the horizon and straight down. What you see there+0.04",
+       "@end"
+      ],
+      "text": "Half a mile",
+      "xy": [
+       895,
+       1010
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>And how far away is something? Here is-0.06",
+       "@end"
+      ],
+      "text": "How far away?",
+      "xy": [
+       1380,
+       170
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And how far away is something? Here is a trick. You fly {3,000|three thousand} feet above the ground. That is half a mile. Look down at half: exactly between the horizon and straight down. What you see there is also half a mile away. Everything above that line is farther.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "The airplane above a long river; the answer: only half",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(0.4)\"><g stroke=\"#14181B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-150 -14L-172 -70H-140L-104 -22Z\" fill=\"#FF5E1A\"/><path d=\"M-160 -20C-110 -26 -60 -34 -40 -38L-14 -58H34C48 -52 58 -40 64 -28L112 -22C124 -18 126 6 112 12L60 20H-20C-70 14 -120 0 -160 -8Z\" fill=\"#FFFFFF\"/><path d=\"M-10 -52L-26 -32H8V-52ZM16 -52V-32H56C50 -42 42 -50 32 -52Z\" fill=\"#BFE4F7\" stroke-width=\"4\"/><path d=\"M-150 -6C-80 0 20 4 118 -4\" stroke=\"#FF5E1A\" stroke-width=\"7\" fill=\"none\"/><rect x=\"-36\" y=\"-70\" width=\"92\" height=\"13\" rx=\"6\" fill=\"#FFFFFF\"/><path d=\"M14 18L2 44M92 14L96 42M46 -56L30 14\" fill=\"none\"/><circle cx=\"0\" cy=\"46\" r=\"11\" fill=\"#39424A\"/><circle cx=\"97\" cy=\"44\" r=\"9\" fill=\"#39424A\"/><path d=\"M126 -44V34\" stroke=\"#56616A\" stroke-width=\"6\"/></g></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": -120,
+        "y": 74,
+        "rot": 0
+       },
+       {
+        "t": "@end",
+        "x": 1500,
+        "y": 74,
+        "rot": 0
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(560 170)\"><rect width=\"800\" height=\"420\" rx=\"26\" fill=\"#C5DAA3\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 260C160 130 300 330 460 220S700 130 800 240\" stroke=\"#5FA8E0\" stroke-width=\"54\" fill=\"none\"/></g><g transform=\"translate(980 400) rotate(80)\"><g transform=\"scale(1.5)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@h1>Only half. You are somewhere on this line. Now look for+0.04",
+       "@end"
+      ],
+      "svg": "<path d=\"M1180 170L1120 590\" stroke=\"#fff\" stroke-width=\"34\"/><path d=\"M1180 170L1120 590\" stroke=\"#5B656D\" stroke-width=\"24\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       640,
+       690,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Do you know it?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@h1",
+       "@end"
+      ],
+      "text": "Only half: a line",
+      "xy": [
+       960,
+       770
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You fly above a long river. You see nothing else. Do you know where you are?",
+     "cite": [],
+     "wait": 2.0
+    },
+    {
+     "id": "h1",
+     "text": "Only half. You are somewhere on this line. Now look for a second one.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

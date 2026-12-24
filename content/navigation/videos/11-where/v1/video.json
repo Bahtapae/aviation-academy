@@ -1,0 +1,746 @@
+{
+ "id": "nv-11-v1",
+ "module": 11,
+ "n": 1,
+ "type": "The key idea",
+ "title": "Where am I?",
+ "music": 2,
+ "poster": 57,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Fields, fields, fields",
+   "about": "Out of the window: farmland up to the horizon, a hill far away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -3.4,
+      6.8,
+      4200
+     ],
+     "t": [
+      -2.105904774487396,
+      11.629629131445341,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.6588190451025207,
+         5.834074173710931,
+         4200
+        ],
+        "hdg": 15
+       },
+       {
+        "t": 20,
+        "p": [
+         -3.6329371405922686,
+         5.930666756339838,
+         4200
+        ],
+        "hdg": 15
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>You look out of the window. Fields, fields, and more fields. And suddenly you ask yourself:-0.06",
+       "@a1>You look out of the window. Fields, fields, and more fields. And suddenly you ask yourself: where am I? Every pilot knows this moment. It is not bad, and it does not mean that you are lost. You only need-0.06"
+      ],
+      "text": "Where am I?",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@a1>You look out of the window. Fields, fields, and more fields. And suddenly you ask yourself: where am I? Every pilot knows this moment. It is not bad, and it does not mean that you are lost. You only need-0.06",
+       "@end"
+      ],
+      "text": "4 steps",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You look out of the window. Fields, fields, and more fields. And suddenly you ask yourself: where am I? Every pilot knows this moment. It is not bad, and it does not mean that you are lost. You only need a method. Here is a good one. It has {4|four} steps.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1 The last sure place",
+   "about": "The chart; a ring on the pass; the time 10:10",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.5,
+       -4.67,
+       -7.5,
+       8.27
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         "@b1>Step {1|one}: the last place that you were sure about. Look at your log. At {10|ten}:{10|ten}, you were-0.06",
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 80
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Step {1|one}:-0.06",
+       "@end"
+      ],
+      "text": "1  The last sure place",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>Step {1|one}: the last place that you were sure about. Look at your log. At-0.06",
+       "@end"
+      ],
+      "text": "10:10: over the pass",
+      "xy": [
+       1450,
+       860
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step {1|one}: the last place that you were sure about. Look at your log. At {10|ten}:{10|ten}, you were over the pass. You saw it with your own eyes, and you wrote it down. So this is your starting point. Everything before it does not matter any more.",
+     "cite": [
+      "phak-16-13",
+      "phak-16-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2 The time",
+   "about": "On the chart: from the pass 8 miles along the line, then a circle: you are somewhere here",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.9,
+      "view": [
+       -30.5,
+       -4.67,
+       -7.5,
+       8.27
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "lines": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -27,
+          2.8
+         ]
+        ]
+       },
+       {
+        "t": [
+         "@c1>Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for {6|six} minutes. With {80|eighty} knots, that is-0.16",
+         null
+        ],
+        "pts": [
+         [
+          -13.12997347480106,
+          1.361626878868258
+         ],
+         [
+          -21.087533156498676,
+          2.186855290303566
+         ]
+        ],
+        "tone": "blue",
+        "d": 1.0
+       }
+      ],
+      "rings": [
+       {
+        "t": [
+         0.05,
+         null
+        ],
+        "x": -13.13,
+        "y": 1.6,
+        "r": 60
+       },
+       {
+        "t": [
+         "@c1>Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for {6|six} minutes. With {80|eighty} knots, that is {8|eight} miles. So you cannot be just anywhere. You-0.16",
+         null
+        ],
+        "x": -21.087533156498676,
+        "y": 2.186855290303566,
+        "r": 160,
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Step {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "2  The time",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for-0.06",
+       "@end"
+      ],
+      "text": "6 minutes",
+      "xy": [
+       1450,
+       800
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for {6|six} minutes. With {80|eighty} knots, that is-0.06",
+       "@end"
+      ],
+      "text": "80 knots: 8 miles",
+      "xy": [
+       1450,
+       910
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for {6|six} minutes. With {80|eighty} knots, that is {8|eight} miles. So you cannot be just anywhere. You-0.06",
+       "@end"
+      ],
+      "text": "Somewhere here",
+      "xy": [
+       560,
+       830
+      ],
+      "kind": "big",
+      "fs": 58,
+      "color": "blue"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step {2|two}: the time. Now it is {10|ten}:{16|sixteen}. So you have flown for {6|six} minutes. With {80|eighty} knots, that is {8|eight} miles. So you cannot be just anywhere. You must be here, about {8|eight} miles behind the pass, close to your line. That makes the search very small.",
+     "cite": [
+      "phak-16-13",
+      "phak-16-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "3 From big to small",
+   "about": "Out of the window behind the Ridge: the highway, then the water tank and the grain elevator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -17.0,
+      0.7,
+      3600
+     ],
+     "t": [
+      -21.69846310392954,
+      2.410100716628345,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -16.06030737921409,
+         0.35797985667433097,
+         3600
+        ],
+        "hdg": 290
+       },
+       {
+        "t": 20,
+        "p": [
+         -16.154276641292682,
+         0.39218187100689783,
+         3600
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>Step {3|three}: look-0.06",
+       "@end"
+      ],
+      "text": "3  From big to small",
+      "xy": [
+       520,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Step {3|three}: look from big to small. First the big things: mountains, a lake,+0.04",
+       "@end"
+      ],
+      "text": "Big: the highway",
+      "p": [
+       -20.02,
+       1.5,
+       1743
+      ],
+      "dx": -330,
+      "dy": -90,
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Step {3|three}: look from big to small. First the big things: mountains, a lake, a highway. They tell you the area. Then the small things:+0.04",
+       "@end"
+      ],
+      "text": "Small: a water tank",
+      "p": [
+       -19.6,
+       2.35,
+       1750
+      ],
+      "dx": 190,
+      "dy": -150,
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step {3|three}: look from big to small. First the big things: mountains, a lake, a highway. They tell you the area. Then the small things: a tank, a bridge, a farm. They tell you the exact place. If you begin with a farm, you will find a hundred of them.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "4 Three things must fit",
+   "about": "On the chart: highway, water tank and grain elevator get a check one after the other",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.8,
+      "view": [
+       -27.4,
+       -0.77,
+       -15.4,
+       5.97
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@e1>Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms. But a highway, and-0.06",
+         null
+        ],
+        "x": -19.6,
+        "y": 2.35,
+        "r": 60,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@e1>Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms. But a highway, and a water tank to the right of it,-0.06",
+         null
+        ],
+        "x": -24.6,
+        "y": 3.1,
+        "r": 60,
+        "tone": "blue"
+       }
+      ],
+      "lines": [
+       {
+        "t": [
+         "@e1>Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms.-0.06",
+         null
+        ],
+        "pts": [
+         [
+          -28,
+          1.32
+         ],
+         [
+          -20,
+          1.5
+         ],
+         [
+          -16.2,
+          1.6
+         ]
+        ],
+        "tone": "blue",
+        "d": 0.7
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": "@e1>Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms. But a highway, and a water tank to the right of it, and a grain elevator behind it?-0.06",
+         "x": -17.0,
+         "y": 0.7,
+         "hdg": 290
+        },
+        {
+         "t": "@end",
+         "x": -17.6,
+         "y": 0.92,
+         "hdg": 290
+        }
+       ],
+       "s": 1.5
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Step {4|four}:-0.06",
+       "@end"
+      ],
+      "text": "4  Three things must fit",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms. But a highway, and a water tank to the right of it, and a grain elevator behind it?+0.04",
+       "@end"
+      ],
+      "text": "Here you are!",
+      "xy": [
+       1050,
+       960
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Step {4|four}: {3|three} things must fit. One thing proves nothing. There are many roads, and many farms. But a highway, and a water tank to the right of it, and a grain elevator behind it? That exists only once.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The four steps",
+   "about": "A list of the four steps",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Where am I?",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@g1>Say the {4|four} steps with me.-0.06",
+       "@end"
+      ],
+      "text": "1  The last sure place",
+      "xy": [
+       960,
+       320
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@g1>Say the {4|four} steps with me. The last sure place.-0.06",
+       "@end"
+      ],
+      "text": "2  The time",
+      "xy": [
+       960,
+       460
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@g1>Say the {4|four} steps with me. The last sure place. The time.-0.06",
+       "@end"
+      ],
+      "text": "3  From big to small",
+      "xy": [
+       960,
+       600
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@g1>Say the {4|four} steps with me. The last sure place. The time. From big to small.-0.06",
+       "@end"
+      ],
+      "text": "4  Three things must fit",
+      "xy": [
+       960,
+       740
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Say the {4|four} steps with me. The last sure place. The time. From big to small. {3|three} things must fit. Now let us practice. You will get {5|five} windows, and you find the place.",
+     "cite": []
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}

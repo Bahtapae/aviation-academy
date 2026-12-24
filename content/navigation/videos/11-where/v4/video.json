@@ -1,0 +1,1039 @@
+{
+ "id": "nv-11-v4",
+ "module": 11,
+ "n": 4,
+ "type": "Practice",
+ "title": "Find the place: windows 3, 4 and 5",
+ "music": 0,
+ "poster": 6,
+ "verify": [
+  "The region, its airports, towns, frequencies, VOR and chart in these videos are fictional (Section 9's own). Never use them for a real flight: use a current FAA chart, Chart Supplement and NOTAMs.",
+  "Cruise speed and fuel flow in the examples come from a copy of the Cessna 172S handbook's tables, not from the handbook itself: check them against the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three more windows",
+   "about": "The Cessna from behind over the farmland",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.0075,
+      -0.021,
+      60
+     ],
+     "t": [
+      0,
+      0.004,
+      -10
+     ],
+     "hfov": 48,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.0,
+         0.62,
+         5200
+        ],
+        "hdg": 287
+       },
+       {
+        "t": 14,
+        "p": [
+         -6.36,
+         0.66,
+         5200
+        ],
+        "hdg": 287
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@j1>{3|three} more windows, and now it gets a little harder. Think of the {4|four} steps. First the direction, then the big things, then the small ones. And be honest:+0.04"
+      ],
+      "text": "3 more windows",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@j1>{3|three} more windows, and now it gets a little harder. Think of the {4|four} steps. First the direction, then the big things, then the small ones. And be honest:+0.04",
+       "@end"
+      ],
+      "text": "Three things must fit",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "j1",
+     "text": "{3|three} more windows, and now it gets a little harder. Think of the {4|four} steps. First the direction, then the big things, then the small ones. And be honest: {3|three} things must fit, not {2|two}.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Window 3",
+   "about": "Out of the window: dry land with round fields, a highway, a water tank, a grain elevator far away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -17.0,
+      0.7,
+      3600
+     ],
+     "t": [
+      -21.69846310392954,
+      2.410100716628345,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -16.06030737921409,
+         0.35797985667433097,
+         3600
+        ],
+        "hdg": 290
+       },
+       {
+        "t": 20,
+        "p": [
+         -16.154276641292682,
+         0.39218187100689783,
+         3600
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Window 3",
+      "xy": [
+       330,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>Window {3|three}. The land looks different here: dry, with round green fields. You fly to the west.+0.04",
+       "@end"
+      ],
+      "text": "Highway",
+      "p": [
+       -20.02,
+       1.5,
+       1743
+      ],
+      "dx": -230,
+      "dy": -60,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@a1>Window {3|three}. The land looks different here: dry, with round green fields. You fly to the west. A highway goes ahead of you. To the right of it stands-0.06",
+       "@end"
+      ],
+      "text": "Water tank",
+      "p": [
+       -19.6,
+       2.35,
+       1750
+      ],
+      "dx": 150,
+      "dy": -150,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@a1>Window {3|three}. The land looks different here: dry, with round green fields. You fly to the west. A highway goes ahead of you. To the right of it stands a water tank. Far behind it,-0.06",
+       "@end"
+      ],
+      "text": "Tall building",
+      "p": [
+       -24.6,
+       3.1,
+       1640
+      ],
+      "dx": -60,
+      "dy": -150,
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Window {3|three}. The land looks different here: dry, with round green fields. You fly to the west. A highway goes ahead of you. To the right of it stands a water tank. Far behind it, a tall white building. And there are no mountains in front of you.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Where are you?",
+   "about": "The chart with three places: A, B and C; after a pause the airplane stands at the right one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.7,
+      "view": [
+       -30.0,
+       -6.09,
+       -3.0,
+       9.09
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -17.0,
+        "y": 0.7,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -22.0,
+        "y": -4.6,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -8.0,
+        "y": 5.2,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@c1",
+         null
+        ],
+        "x": -17.0,
+        "y": 0.7,
+        "r": 90
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -17.0,
+        "y": 0.7,
+        "text": "A",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -22.0,
+        "y": -4.6,
+        "text": "B",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -8.0,
+        "y": 5.2,
+        "text": "C",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": "@c1",
+         "x": -17.0,
+         "y": 0.7,
+         "hdg": 290
+        },
+        {
+         "t": "@end",
+         "x": -17.751754096628726,
+         "y": 0.9736161146605351,
+         "hdg": 290
+        }
+       ],
+       "s": 1.4,
+       "t": "@c1"
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       600,
+       200,
+       640
+      ],
+      "t": [
+       "@b1$+0.1",
+       "@c1-0.1"
+      ],
+      "fs": 32,
+      "a": "@b1$+0.1",
+      "b": "@c1-0.1",
+      "text": "A, B or C?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@c1"
+      ],
+      "text": "Where are you?",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1",
+       "@end"
+      ],
+      "text": "A: behind the Ridge",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Where are you?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "c1",
+     "text": "A: behind the Ridge, about {10|ten} miles before Cedar Flats. The tall building is the grain elevator. And the mountains? They are behind you now.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@b1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Window 4",
+   "about": "Out of the window: a small town at a highway and a river, a grass strip of an airport to the right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -1.9,
+      15.2,
+      4200
+     ],
+     "t": [
+      -4.266662265747915,
+      20.27532360740524,
+      1300
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1.4773817382593006,
+         14.29369221296335,
+         4200
+        ],
+        "hdg": 335
+       },
+       {
+        "t": 20,
+        "p": [
+         -1.5196435644333706,
+         14.384322991667014,
+         4200
+        ],
+        "hdg": 335
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Window 4",
+      "xy": [
+       330,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Window {4|four}. This one is harder. You fly to the northwest.+0.04",
+       "@end"
+      ],
+      "text": "Town",
+      "p": [
+       -4.7,
+       20.3,
+       1620
+      ],
+      "dx": -20,
+      "dy": -190,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Window {4|four}. This one is harder. You fly to the northwest. A town. Beside it,+0.04",
+       "@end"
+      ],
+      "text": "River",
+      "p": [
+       -5.95,
+       18.6,
+       1600
+      ],
+      "dx": -170,
+      "dy": -150,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Window {4|four}. This one is harder. You fly to the northwest. A town. Beside it, a river and+0.04",
+       "@end"
+      ],
+      "text": "Highway",
+      "p": [
+       -4.46,
+       17.36,
+       1581
+      ],
+      "dx": -120,
+      "dy": 170,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Window {4|four}. This one is harder. You fly to the northwest. A town. Beside it, a river and a big highway. And to the right,+0.04",
+       "@end"
+      ],
+      "text": "Runway",
+      "p": [
+       -3,
+       21,
+       1620
+      ],
+      "dx": 170,
+      "dy": -150,
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Window {4|four}. This one is harder. You fly to the northwest. A town. Beside it, a river and a big highway. And to the right, a single runway. You have a town, a river, a highway and a runway. That is a lot!",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Which town?",
+   "about": "The chart with three places: A, B and C; after a pause the airplane stands at the right one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 1.3,
+      "view": [
+       -36.5,
+       -8.06,
+       13.5,
+       20.06
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -24.4,
+        "y": 0.6,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -1.9,
+        "y": 15.2,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": 1.4,
+        "y": -4.6,
+        "r": 62,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@f1",
+         null
+        ],
+        "x": -1.9,
+        "y": 15.2,
+        "r": 90
+       }
+      ],
+      "tags": [
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -24.4,
+        "y": 0.6,
+        "text": "A",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": -1.9,
+        "y": 15.2,
+        "text": "B",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       },
+       {
+        "t": [
+         0.3,
+         null
+        ],
+        "x": 1.4,
+        "y": -4.6,
+        "text": "C",
+        "dx": 0,
+        "dy": -104,
+        "tone": "blue"
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": "@f1",
+         "x": -1.9,
+         "y": 15.2,
+         "hdg": 335
+        },
+        {
+         "t": "@end",
+         "x": -2.2380946093925593,
+         "y": 15.92504622962932,
+         "hdg": 335
+        }
+       ],
+       "s": 1.4,
+       "t": "@f1"
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       700,
+       420,
+       620
+      ],
+      "t": [
+       "@e1$+0.1",
+       "@f1-0.1"
+      ],
+      "fs": 32,
+      "a": "@e1$+0.1",
+      "b": "@f1-0.1",
+      "text": "A, B or C?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@f1"
+      ],
+      "text": "Where are you?",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@f1",
+       "@end"
+      ],
+      "text": "B: Northfork",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "There are three towns with an airport on this piece of the chart. Which one is it?",
+     "cite": [],
+     "wait": 2.8
+    },
+    {
+     "id": "f1",
+     "text": "B: Northfork. Aviationary has two runways, and a lake close by. And Cedar Flats has no river. So only one is left. That works very often: do not search for the right one. Cross out the wrong ones.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@e1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Window 5",
+   "about": "Out of the window: a town at a creek, a highway in front of it, a lake at the right edge",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -5.6,
+      -5.6,
+      4200
+     ],
+     "t": [
+      -2.3860619515673034,
+      -1.7697777844051097,
+      1300
+     ],
+     "hfov": 66
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6.242787609686539,
+         -6.3660444431189775,
+         4200
+        ],
+        "hdg": 40
+       },
+       {
+        "t": 20,
+        "p": [
+         -6.178508848717885,
+         -6.2894399988070795,
+         4200
+        ],
+        "hdg": 40
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "text": "Window 5",
+      "xy": [
+       330,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@g1>Window {5|five}, the last one.+0.04",
+       "@end"
+      ],
+      "text": "Town",
+      "p": [
+       -2.1,
+       -2.2,
+       1480
+      ],
+      "dx": 0,
+      "dy": -190,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@g1>Window {5|five}, the last one. A big town, right at a river.+0.04",
+       "@end"
+      ],
+      "text": "Highway",
+      "p": [
+       -2.99,
+       -3.98,
+       1344
+      ],
+      "dx": 150,
+      "dy": 170,
+      "fs": 56
+     },
+     {
+      "t": [
+       "@g1>Window {5|five}, the last one. A big town, right at a river. A highway passes it on this side. And at the right edge: the beginning-0.06",
+       "@end"
+      ],
+      "text": "Lake",
+      "p": [
+       3.9,
+       -1.3,
+       1450
+      ],
+      "dx": -40,
+      "dy": -150,
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Window {5|five}, the last one. A big town, right at a river. A highway passes it on this side. And at the right edge: the beginning of a lake. Do you remember this lake?",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "You are home",
+   "about": "The chart; after a pause the airplane stands southwest of Aviationary",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "sect",
+      "box": [
+       0,
+       0,
+       1920
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1920,
+      "h": 1080,
+      "s": 2.0,
+      "view": [
+       -12.5,
+       -8.11,
+       8.5,
+       3.71
+      ],
+      "still": true,
+      "bare": true,
+      "nav": true,
+      "vor": false,
+      "vorBox": false,
+      "rings": [
+       {
+        "t": [
+         "@i1",
+         null
+        ],
+        "x": -5.6,
+        "y": -5.6,
+        "r": 90
+       }
+      ],
+      "you": {
+       "keys": [
+        {
+         "t": "@i1",
+         "x": -5.6,
+         "y": -5.6,
+         "hdg": 40
+        },
+        {
+         "t": "@end",
+         "x": -5.0,
+         "y": -4.9,
+         "hdg": 40
+        }
+       ],
+       "s": 1.5,
+       "t": "@i1"
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       620,
+       830,
+       680
+      ],
+      "t": [
+       "@h1$+0.1",
+       "@i1-0.1"
+      ],
+      "fs": 32,
+      "a": "@h1$+0.1",
+      "b": "@i1-0.1",
+      "text": "Where are you?"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@i1",
+       "@end"
+      ],
+      "text": "Aviationary: you are home",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "h1",
+     "text": "You do not need A, B, C any more, do you?",
+     "cite": [],
+     "wait": 2.4
+    },
+    {
+     "id": "i1",
+     "text": "Aviationary! You are home, {5|five} miles southwest of the town.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@h1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Charts and Navigation",
+ "enddemo": "wend",
+ "course": "navigation",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, chart, instruments and Cessna (no AI footage). Heights are stretched 2 times, and landmarks and some airplanes are drawn larger than life, or they could not be seen. The voices are computer voices (Kokoro)."
+}
